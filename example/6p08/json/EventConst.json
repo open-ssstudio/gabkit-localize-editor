@@ -1,0 +1,10 @@
+﻿{
+  "$namespace": "EventData",
+  "passive_5001": {
+    "PercentChance": 0.3,
+    "Item": {
+      "Id": 1199,
+      "Amount": 2
+    }
+  }
+}

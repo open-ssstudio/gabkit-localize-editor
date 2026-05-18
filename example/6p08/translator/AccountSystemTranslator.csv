@@ -1,0 +1,75 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh-Hans),Chinese (Traditional)(zh-Hant),French(fr),Japanese(ja)
+account_already_linked,,This account is linked to other save data. Load game to continue.,Tài khoản này được liên kết với dữ liệu lưu game khác. Hãy tải dữ liệu game để tiếp tục.,此账号已关联其他存档。加载游戏以继续。,此帳號已關聯其他存檔。請載入遊戲以繼續。,Ce compte est lié à d'autres données de sauvegarde. Charger le jeu pour continuer.,このアカウントは他のセーブデータと連携されております。続行するにはロードしてください。
+account_center,3103209758720,Hexpion Account Center,Trung tâm tài khoản Hexpion,Hexpion 账号中心,Hexpion 帳號中心,Centre de comptes Hexpion,Hexpionアカウントセンター
+already_account,81054924800,Already have an account? <style.account_center_1>Log in,Đã có tài khoản? <style.account_center_1>Đăng nhập,已有账号？<style.account_center_1>登录,已有帳號？<style.account_center_1>登入,Vous avez déjà un compte ? <style.account_center_1>Connecter,すでにアカウントをお持ちですか？ <style.account_center_1>ログイン
+apple_link,81021370368,Sign in with Apple,Đăng nhập bằng Apple,使用 Apple 登录,使用 Apple 登入,S'identifier avec Apple,Appleアカウントでサインイン
+cannot_empty,5912748332417024,This field cannot empty,Phần này không được để trống,此栏位不能为空,此欄位不能為空,Ce champ ne peut pas être vide,この項目は入力必須です
+cannot_less_than,6881601942192128,Cannot less than {0} characters,Không được ít hơn {0} ký tự,不能少于{0}个字符,不能少於{0}個字元,Ne peut être inférieur à {0} caractères,{0}文字以上でご入力ください
+change_password,80769712128,Change password,Thay đổi mật khẩu,更改密码,變更密碼,Modifier le mot de passe,パスワードを変更
+change_user_name,5912748261113856,Change Hexpion ID,Thay đổi Hexpion ID,更改 Hexpion ID,變更 Hexpion ID,Modifier l'identifiant Hexpion,Hexpion IDを変更
+current_password_title,81063313408,Please enter your current password,Vui lòng nhập mật khẩu hiện tại của bạn,请输入当前密码,請輸入目前密碼,Veuillez saisir votre mot de passe actuel,現在のパスワードをご入力ください
+delete_account,81029758976,Delete Account,loại bỏ tài khoản,删除账号,刪除帳號,Supprimer le compte,アカウントを削除
+dont_have_account,80799072256,Don't have an account? <style.account_center_1>Sign up</style>,Bạn chưa có tài khoản? <style.account_center_1>Đăng ký</style>,没有账号？<style.account_center_1>注册</style>,沒有帳號？<style.account_center_1>註冊</style>,Vous n'avez pas de compte ? <style.account_center_1>S'inscrire</style>,アカウントをお持ちでない場合は <style.account_center_1>新規登録</style>
+email_already_taken,92677978136576,"<style.account_center_2>Email already taken, please use a different one</style>","<style.account_center_2>Email đã được sử dụng, vui lòng sử dụng email khác</style>",<style.account_center_2>邮箱已被使用，请换一个</style>,<style.account_center_2>電子郵件已被使用，請換一個</style>,"<style.account_center_2>Email déjà pris, veuillez en utiliser un autre</style>",<style.account_center_2>このメールアドレスは既に使用されております。別のものをご利用ください</style>
+email_tile,80811655168,Please enter your Email,Vui lòng nhập Email của bạn,请输入邮箱,請輸入電子郵件,Veuillez saisir votre adresse électronique,メールアドレスをご入力ください
+enter_code,81088479232,Enter code,Nhập mã,输入验证码,輸入驗證碼,Saisir le code,認証コードをご入力ください
+enter_code_title,81080090624,Please enter the code that has been sent to the email of your Hexpion account,Vui lòng nhập mã đã được gửi đến email của tài khoản Hexpion của bạn,请输入已发送至您 Hexpion 账号邮箱的验证码,請輸入已傳送至您 Hexpion 帳號信箱的驗證碼,Veuillez saisir le code qui vous a été envoyé à l'adresse électronique de votre compte Hexpion.,Hexpionアカウントに登録されたメールアドレス宛に送信されたコードをご入力ください
+enter_email,80815849472,Enter email,Nhập email,输入邮箱,輸入電子郵件,Saisir l'adresse électronique,メールアドレスをご入力ください
+enter_password,80828432384,Enter password,Nhập mật khẩu,输入密码,輸入密碼,Saisir le mot de passe,パスワードをご入力ください
+enter_username,2580309702287360,Enter your Hexpion ID,Nhập Hexpion ID của bạn,输入 Hexpion ID,輸入 Hexpion ID,Saisissez votre identifiant Hexpion,Hexpion IDをご入力ください
+enter_username_mail,80841015296,Enter Hexpion ID/Email,Nhập Hexpion ID/Email,输入 Hexpion ID/邮箱,輸入 Hexpion ID/電子郵件,Entrer l'ID/Email Hexpion,Hexpion ID／メールアドレスをご入力ください
+error,6940971006689280,Error,Lỗi,错误,錯誤,Erreur,エラーが発生しました
+forgot_password,80849403904,Forgot password,Quên mật khẩu,忘记密码,忘記密碼,Mot de passe oublié,パスワードをお忘れの場合
+gg_link,81012981760,Sign in with Google,Đăng nhập bằng Google,使用 Google 登录,使用 Google 登入,Se connecter avec Google,Googleアカウントでサインイン
+guest_sign_in,81042341888,Sign in as guest,Đăng nhập với tư cách khách,以访客身份登录,以訪客身分登入,Se connecter en tant qu'invité,ゲストとしてプレイ
+hexpion_account_link,80979427328,Hexpion Account Link,Liên kết tài khoản Hexpion,Hexpion 账号关联,Hexpion 帳號連結,Lien du compte Hexpion,Hexpionアカウント連携
+hexpion_sign_in,80992010240,Sign in with Hexpion,Đăng nhập bằng Hexpion,使用 Hexpion 登录,使用 Hexpion 登入,S'identifier avec Hexpion,Hexpionでサインイン
+hexpion_welcome,6881602021883904,Welcome to Hexpion,Chào mừng đến với Hexpion,欢迎来到 Hexpion,歡迎來到 Hexpion,Bienvenue à Hexpion,Hexpionへようこそ
+iap_deferred_purchase,3734464101818368,Your purchase is pending and will take up to 5 days to process. Rewards will be delivered when the transaction is complete.,Giao dịch mua hàng của bạn đang chờ xử lý và sẽ mất tối đa 5 ngày để xử lý. Phần thưởng sẽ được gửi khi giao dịch hoàn tất.,您的购买正在处理中，最长需要5天。交易完成后将发放奖励。,您的購買正在處理中，最長需要5天。交易完成後將發放獎勵。,Votre achat est en attente et son traitement peut prendre jusqu'à 5 jours. Les Récompenses seront délivrées lorsque la transaction sera terminée.,ご購入は現在処理中です。完了まで最大5日ほどかかる場合がございます。取引完了後に報酬が配布されます。
+iap_duplicate_transaction,2541922500943876,The transaction has already been completed successfully,Giao dịch đã được hoàn tất thành công,交易已成功完成,交易已成功完成,La transaction a déjà été effectuée avec succès,取引は正常に完了しております
+iap_error,2541922500943879,Something went wrong,Có gì đó không đúng,出现问题,發生問題,Quelque chose n'a pas fonctionné,エラーが発生しました
+iap_existing_purchase_pending,2541922500943874,Another purchase is already in progress,Một giao dịch mua khác đang được tiến hành,另一笔购买正在处理中,另一筆購買正在處理中,Un autre achat est déjà en cours,他の購入処理がすでに進行中です
+iap_product_unavailable,2541922500943875,The product is not available for purchase,Sản phẩm không có sẵn để mua,该商品无法购买,此商品無法購買,Le produit n'est pas disponible à l'achat,本商品はご購入いただけません
+iap_store_not_connected,2541922500943878,Cannot connect to the store,Không thể kết nối với cửa hàng,无法连接到商店,無法連線至商店,Impossible de se connecter au magasin,ストアに接続できませんでした
+iap_try_again_later,2541922500943880,Something went wrong! Please try again later.,Có lỗi xảy ra! Vui lòng thử lại sau.,出现问题！请稍后重试。,發生問題！請稍後再試。,Quelque chose n'a pas fonctionné ! Veuillez réessayer plus tard.,エラーが発生しました。しばらくしてから再度お試しください
+iap_validation_failure,2541922500943877,Transaction failed verification performed by the TX Verifier service,Giao dịch không thành công do dịch vụ TX Verifier thực hiện,交易验证失败,交易驗證失敗,Échec de la vérification de la transaction effectuée par le service TX Verifier,TX Verifierサービスによる検証に失敗しました
+incorrect_password,80857792512,<style.account_center_2>Incorrect Password</style>,<style.account_center_2>Mật khẩu không đúng</style>,<style.account_center_2>密码错误</style>,<style.account_center_2>密碼錯誤</style>,<style.account_center_2>Mot de passe incorrect</style>,<style.account_center_2>パスワードが正しくありません</style>
+invalid_username,3017997509140480,"Hexpion ID must be 3-32 characters long, start with a letter, and contain only letters and numbers.","ID Hexpion phải dài từ 3-32 ký tự, bắt đầu bằng chữ cái và chỉ chứa chữ cái và số.",Hexpion ID 须为3-32个字符，以字母开头，且只能包含字母和数字。,Hexpion ID 須為3至32個字元，以字母開頭，且只能包含字母和數字。,"L'identifiant Hexpion doit comporter de 3 à 32 caractères, commencer par une lettre et ne contenir que des lettres et des chiffres.",Hexpion IDは3～32文字で、英字で始まり、英数字のみご使用いただけます
+linked_success,6881602000912384,<style.account_center_3>Your account has been linked successfully.</style>,<style.account_center_3>Tài khoản của bạn đã được liên kết thành công.</style>,<style.account_center_3>您的账号已成功关联。</style>,<style.account_center_3>您的帳號已成功連結。</style>,<style.account_center_3>Votre compte a été lié avec succès.</style>,<style.account_center_3>アカウントの連携が正常に完了しました</style>
+login_button,80870375424,Login,Đăng nhập,登录,登入,Connexion,ログイン
+login_method,6881602009300992,Login methods,Phương pháp đăng nhập,登录方式,登入方式,Méthodes de connexion,ログイン方法
+mail_invalid,6881601979940864,Mail is invalid,Mail không hợp lệ,邮箱格式不正确,電子郵件格式不正確,Le courrier n'est pas valide,メールアドレスの形式が正しくありません
+must_contain,6881601971552256,Must contains number and character,Phải chứa số và ký tự,必须包含数字和字母,必須包含數字和字母,Doit contenir un nombre et un caractère,英字と数字の両方を含めてください
+name_change_once,5912748303056896,Hexpion ID can only be changed onced in {0} days,Hexpion ID chỉ có thể được thay đổi trong {0} ngày,Hexpion ID 每{0}天只能修改一次,Hexpion ID 每{0}天只能修改一次,L'identifiant Hexpion ne peut être modifié qu'une seule fois en {0} jours.,Hexpion IDは{0}日ごとに1回のみ変更可能です
+name_welcome,5912748361777152,"<style.account_center_3>{0},</style> welcome!",Chào mừng <style.account_center_3>{0}</style>!,<style.account_center_3>{0}，</style>欢迎！,<style.account_center_3>{0}，</style>歡迎！,"<style.account_center_3>{0},</style> bienvenue !",<style.account_center_3>{0}様、</style>ようこそ
+new_password_title,81071702016,Please enter your new password,Vui lòng nhập mật khẩu mới của bạn,请输入新密码,請輸入新密碼,Veuillez saisir votre nouveau mot de passe,新しいパスワードをご入力ください
+next,1891609550848,Next,Kế tiếp,下一步,下一步,Suivant,次へ
+pass_saved,6881601988329472,<style.account_center_2>Password saved</style>,<style.account_center_3>Mật khẩu đã được lưu</style>,<style.account_center_2>密码已保存</style>,<style.account_center_2>密碼已儲存</style>,<style.account_center_2>Mot de passe enregistré</style>,<style.account_center_2>パスワードが保存されました</style>
+password_not_match,80882958336,Re-enter password not matched,Mật khẩu không khớp,两次输入的密码不一致,兩次輸入的密碼不一致,Le mot de passe saisi à nouveau ne correspond pas,再入力されたパスワードが一致しておりません
+password_title,80895541248,Please enter your Password,Vui lòng nhập mật khẩu của bạn,请输入密码,請輸入密碼,Veuillez saisir votre mot de passe,パスワードをご入力ください
+previous,70443221852160,Previous,Trước,上一步,上一步,Précédent,前へ
+re_enter_password,80903929856,Re-enter password,Nhập lại mật khẩu,再次输入密码,再次輸入密碼,Réintroduire le mot de passe,パスワード（再入力）
+re_enter_password_title,80920707072,Please re-enter your Password,Vui lòng nhập lại mật khẩu của bạn,请再次输入密码,請再次輸入密碼,Veuillez saisir à nouveau votre mot de passe,パスワードを再度ご入力ください
+recovery_password,80929095680,Recovery password,Mật khẩu khôi phục,恢复密码,恢復密碼,Récupération du mot de passe,パスワード再設定
+register_error,92677969747968,<style.account_center_2>Registration Error</style>,<style.account_center_2>Lỗi đăng ký</style>,<style.account_center_2>注册错误</style>,<style.account_center_2>註冊錯誤</style>,<style.account_center_2>Erreur d'enregistrement</style>,<style.account_center_2>登録エラーが発生しました</style>
+save_button,5912748311445504,Save,Lưu,保存,儲存,Économiser,保存
+saved_name,5912748324028416,<style.account_center_3>{0}</style> saved,<style.account_center_3>{0}</style> đã lưu,<style.account_center_3>{0}</style> 已保存,<style.account_center_3>{0}</style> 已儲存,<style.account_center_3>{0}</style> sauvegardé,<style.account_center_3>{0}</style>を保存しました
+send_code_veri,5912748340805632,The verification code has been sent to <style.account_center_3>{0}</style> Please enter the code to proceed,Mã xác minh đã được gửi đến <style.account_center_3>{0}</style> Vui lòng nhập mã để tiếp tục,验证码已发送至 <style.account_center_3>{0}</style>，请输入验证码以继续,驗證碼已傳送至 <style.account_center_3>{0}</style>，請輸入驗證碼以繼續,Le code de vérification a été envoyé à <style.account_center_3>{0}</style> Veuillez saisir le code pour continuer.,認証コードを<style.account_center_3>{0}</style>宛に送信しました。コードをご入力のうえ続行してください
+set_password,6873970926157824,Set Password,Đặt mật khẩu,设置密码,設定密碼,Définir le mot de passe,パスワードを設定
+set_username,6873970896797696,Set Hexpion ID,Đặt Hexpion ID,设置 Hexpion ID,設定 Hexpion ID,Définir l'identifiant Hexpion,Hexpion IDを設定
+sign_in_button,80937484288,Sign In,Đăng nhập,登录,登入,Se connecter,サインイン
+sign_up_button,80950067200,Sign Up,Đăng ký,注册,註冊,S'inscrire,新規登録
+social_links,81000398848,Social Media Account Links,Liên kết tài khoản mạng xã hội,社交媒体账号关联,社群媒體帳號連結,Liens vers les comptes de médias sociaux,SNSアカウント連携
+tap_in_blank,5912748349194240,Tap in blank space to leave,Nhấn vào khoảng trống để thoát,点击空白处退出,點擊空白處離開,Tapez dans l'espace vide pour quitter,空白部分をタップすると閉じます
+thank_you,3734464252813312,Thank you!,Cảm ơn nhen!,谢谢！,謝謝！,Merci de votre attention !,ご利用ありがとうございます！
+use_this_email,80958455808,You can use this email,Bạn có thể sử dụng email này,此邮箱可以使用,此電子郵件可以使用,Vous pouvez utiliser cet e-mail,このメールアドレスはご利用いただけます
+username_already_taken,92677973942272,"<style.account_center_2>Hexpion ID already taken, please use a different one</style>","<style.account_center_2>Hexpion ID đã được sử dụng, vui lòng sử dụng tên khác</style>",<style.account_center_2>Hexpion ID 已被使用，请换一个</style>,<style.account_center_2>Hexpion ID 已被使用，請換一個</style>,"<style.account_center_2>Hexpion ID déjà pris, veuillez en utiliser un autre</style>",<style.account_center_2>このHexpion IDは既に使用されています。別のIDをご利用ください</style>
+username_email_tile,80962650112,Please enter your Hexpion ID/Email,Vui lòng nhập Hexpion ID/Email của bạn,请输入 Hexpion ID/邮箱,請輸入 Hexpion ID/電子郵件,Veuillez saisir votre ID/Email Hexpion,Hexpion ID／メールアドレスをご入力ください
+username_not_set,818052228128768,Hexpion ID not set,Hexpion ID chưa được thiết lập,Hexpion ID 未设置,Hexpion ID 尚未設定,L'identifiant Hexpion n'est pas défini,Hexpion IDが設定されておりません
+username_title,5912748290473984,Please enter your Hexpion ID,Vui lòng nhập Hexpion ID của bạn,请输入 Hexpion ID,請輸入 Hexpion ID,Veuillez saisir votre identifiant Hexpion,Hexpion IDをご入力ください
+username_unchanged,2541922500943873,<style.account_center_2>Your new Hexpion ID is the same as your current Hexpion ID</style>,<style.account_center_2>Hexpion ID mới của bạn giống với Hexpion ID hiện tại của bạn</style>,<style.account_center_2>新 Hexpion ID 与当前 Hexpion ID 相同</style>,<style.account_center_2>新 Hexpion ID 與目前 Hexpion ID 相同</style>,<style.account_center_2>Votre nouvel identifiant Hexpion est le même que votre identifiant Hexpion actuel</style>,<style.account_center_2>新しいHexpion IDが現在のIDと同一です</style>
+username_update_too_soon,2541922500943872,<style.account_center_2>Hexpion ID can be changed every {0} days You will be able to change it again on {1}</style>,<style.account_center_2>Hexpion ID có thể được thay đổi sau mỗi {0} ngày. Bạn sẽ có thể thay đổi lại vào {1}</style>,<style.account_center_2>Hexpion ID 每{0}天可修改一次，下次可修改时间为{1}</style>,<style.account_center_2>Hexpion ID 每{0}天可修改一次，下次可修改時間為{1}</style>,<style.account_center_2>L'identifiant de l'expulsion peut être modifié tous les {0} jours Vous pourrez le modifier à nouveau le {1}</style>.,<style.account_center_2>Hexpion IDは{0}日ごとに変更可能です。次回は{1}以降に変更いただけます</style>
+ask_to_save,,"It’s been a while that you not save the game, want to save right now","Đã lâu rồi bạn chưa lưu game, muốn lưu ngay bây giờ không?",距离上次保存已有一段时间，现在要保存吗？,,,
+do_it_later,,I'll do it later,Tôi sẽ làm sau.,以后再说,稍後再說,Je le ferai plus tard,後で行います
+user_name,,User Name,Tên người dùng,用户名,使用者名稱,Nom d'utilisateur,ユーザー名
+copy_to_clipboard,,Copy to clipboard,Sao chép vào clipboard,复制到剪贴板,複製到剪貼簿,Copier dans le presse-papiers,クリップボードにコピー

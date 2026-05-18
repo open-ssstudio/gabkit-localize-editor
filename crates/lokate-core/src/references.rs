@@ -1,0 +1,381 @@
+use crate::parser::{parse_text, Token};
+use crate::workspace::Workspace;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
+pub struct EntryId {
+    pub table: String,
+    pub key: String,
+    pub language: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum ReferenceTarget {
+    Csv { table: String, key: String },
+    Json { file: String, path: Vec<String> },
+    Style { theme: String, style: String },
+    Format { format: String },
+    Placeholder { name: String },
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ReferenceEdge {
+    pub from: EntryId,
+    pub to: ReferenceTarget,
+    pub kind: String,
+    pub raw_text: String,
+    pub span: (usize, usize),
+    pub status: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UnusedKey {
+    pub table: String,
+    pub key: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ReferenceReport {
+    pub edges: Vec<ReferenceEdge>,
+    pub broken: Vec<ReferenceEdge>,
+    pub unused: Vec<UnusedKey>,
+    pub cycles: Vec<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct KeyReferenceReport {
+    pub key: String,
+    pub incoming: Vec<ReferenceEdge>,
+    pub outgoing: Vec<ReferenceEdge>,
+    pub transitive_incoming: Vec<ReferenceEdge>,
+    pub transitive_outgoing: Vec<ReferenceEdge>,
+    pub broken: Vec<ReferenceEdge>,
+}
+
+pub fn build_reference_report(workspace: &Workspace) -> ReferenceReport {
+    let mut report = ReferenceReport::default();
+    let mut incoming_csv = BTreeSet::new();
+
+    for table in workspace.tables.values() {
+        for entry in table.entries.values() {
+            for (language, value) in &entry.values {
+                for edge in
+                    analyze_value_references(workspace, &table.key, &entry.key, language, value)
+                {
+                    if matches!(edge.to, ReferenceTarget::Csv { .. }) && edge.status == "ok" {
+                        if let ReferenceTarget::Csv { table, key } = &edge.to {
+                            incoming_csv.insert(format!("{table}#{key}"));
+                        }
+                    }
+                    if edge.status != "ok" {
+                        report.broken.push(edge.clone());
+                    }
+                    report.edges.push(edge);
+                }
+            }
+            if let Some(format) = &entry.format {
+                for edge in analyze_value_references(workspace, &table.key, &entry.key, "", format)
+                {
+                    if edge.status != "ok" {
+                        report.broken.push(edge.clone());
+                    }
+                    report.edges.push(edge);
+                }
+            }
+        }
+    }
+
+    for table in workspace.tables.values() {
+        for key in &table.order {
+            let id = format!("{}#{}", table.key, key);
+            if !incoming_csv.contains(&id) {
+                report.unused.push(UnusedKey {
+                    table: table.key.clone(),
+                    key: key.clone(),
+                });
+            }
+        }
+    }
+
+    report.cycles = detect_cycles(&report.edges);
+    report
+}
+
+pub fn key_reference_report(workspace: &Workspace, table: &str, key: &str) -> KeyReferenceReport {
+    let key_id = format!("{}#{}", table.to_lowercase(), key);
+    let report = build_reference_report(workspace);
+    let outgoing = report
+        .edges
+        .iter()
+        .filter(|edge| format!("{}#{}", edge.from.table, edge.from.key) == key_id)
+        .cloned()
+        .collect::<Vec<_>>();
+    let incoming = report
+        .edges
+        .iter()
+        .filter(|edge| edge_target_id(edge).as_deref() == Some(&key_id))
+        .cloned()
+        .collect::<Vec<_>>();
+    let transitive_outgoing = transitive_edges(&report.edges, &key_id, Direction::Outgoing);
+    let transitive_incoming = transitive_edges(&report.edges, &key_id, Direction::Incoming);
+    let broken = outgoing
+        .iter()
+        .chain(incoming.iter())
+        .filter(|edge| edge.status != "ok")
+        .cloned()
+        .collect();
+    KeyReferenceReport {
+        key: key_id,
+        incoming,
+        outgoing,
+        transitive_incoming,
+        transitive_outgoing,
+        broken,
+    }
+}
+
+pub fn analyze_value_references(
+    workspace: &Workspace,
+    table: &str,
+    key: &str,
+    language: &str,
+    value: &str,
+) -> Vec<ReferenceEdge> {
+    let from = EntryId {
+        table: table.to_string(),
+        key: key.to_string(),
+        language: language.to_string(),
+    };
+    let mut edges = Vec::new();
+    for token in parse_text(value) {
+        match token {
+            Token::CsvReference {
+                table,
+                key,
+                raw,
+                span,
+            } => {
+                let status = match workspace.table(&table) {
+                    None => "missing_table",
+                    Some(target_table) if !target_table.entries.contains_key(&key) => "missing_key",
+                    Some(_) => "ok",
+                };
+                edges.push(ReferenceEdge {
+                    from: from.clone(),
+                    to: ReferenceTarget::Csv { table, key },
+                    kind: "csv".to_string(),
+                    raw_text: raw,
+                    span,
+                    status: status.to_string(),
+                });
+            }
+            Token::JsonReference {
+                file,
+                path,
+                raw,
+                span,
+                ..
+            } => {
+                let status = match workspace.json_sources.get(&file) {
+                    None => "missing_json_file",
+                    Some(value) if json_path(value, &path).is_none() => "missing_json_path",
+                    Some(_) => "ok",
+                };
+                edges.push(ReferenceEdge {
+                    from: from.clone(),
+                    to: ReferenceTarget::Json { file, path },
+                    kind: "json".to_string(),
+                    raw_text: raw,
+                    span,
+                    status: status.to_string(),
+                });
+            }
+            Token::StyleOpen { style, raw, span } => {
+                let theme = "default_hightlight1".to_string();
+                let style = style.unwrap_or_else(|| theme.clone());
+                let status = if style == theme {
+                    "ok"
+                } else if workspace
+                    .styles
+                    .get(&theme)
+                    .is_some_and(|theme_styles| theme_styles.contains_key(&style))
+                {
+                    "ok"
+                } else {
+                    "missing_style"
+                };
+                edges.push(ReferenceEdge {
+                    from: from.clone(),
+                    to: ReferenceTarget::Style { theme, style },
+                    kind: "style".to_string(),
+                    raw_text: raw,
+                    span,
+                    status: status.to_string(),
+                });
+            }
+            Token::FormatExpression {
+                format, raw, span, ..
+            } => {
+                edges.push(ReferenceEdge {
+                    from: from.clone(),
+                    to: ReferenceTarget::Format { format },
+                    kind: "format".to_string(),
+                    raw_text: raw,
+                    span,
+                    status: "ok".to_string(),
+                });
+            }
+            Token::Placeholder { name, raw, span } => {
+                edges.push(ReferenceEdge {
+                    from: from.clone(),
+                    to: ReferenceTarget::Placeholder { name },
+                    kind: "placeholder".to_string(),
+                    raw_text: raw,
+                    span,
+                    status: "ok".to_string(),
+                });
+            }
+            Token::Malformed { raw, span, .. } => edges.push(ReferenceEdge {
+                from: from.clone(),
+                to: ReferenceTarget::Format {
+                    format: raw.clone(),
+                },
+                kind: "malformed".to_string(),
+                raw_text: raw,
+                span,
+                status: "malformed".to_string(),
+            }),
+            _ => {}
+        }
+    }
+    edges
+}
+
+pub fn json_path<'a>(value: &'a Value, path: &[String]) -> Option<&'a Value> {
+    let mut current = value;
+    for segment in path {
+        if let Ok(index) = segment.parse::<usize>() {
+            current = current.get(index)?;
+        } else {
+            current = current.get(segment)?;
+        }
+    }
+    Some(current)
+}
+
+fn edge_target_id(edge: &ReferenceEdge) -> Option<String> {
+    match &edge.to {
+        ReferenceTarget::Csv { table, key } => Some(format!("{table}#{key}")),
+        _ => None,
+    }
+}
+
+#[derive(Copy, Clone)]
+enum Direction {
+    Incoming,
+    Outgoing,
+}
+
+fn transitive_edges(
+    edges: &[ReferenceEdge],
+    start: &str,
+    direction: Direction,
+) -> Vec<ReferenceEdge> {
+    let mut result = Vec::new();
+    let mut seen_nodes = BTreeSet::new();
+    let mut seen_edges = BTreeSet::new();
+    let mut queue = VecDeque::from([start.to_string()]);
+
+    while let Some(node) = queue.pop_front() {
+        if !seen_nodes.insert(node.clone()) {
+            continue;
+        }
+        for edge in edges {
+            let from = format!("{}#{}", edge.from.table, edge.from.key);
+            let to = edge_target_id(edge);
+            let matched = match direction {
+                Direction::Outgoing => from == node,
+                Direction::Incoming => to.as_deref() == Some(&node),
+            };
+            if !matched {
+                continue;
+            }
+            let edge_id = format!("{}>{:?}>{}", from, edge.to, edge.raw_text);
+            if seen_edges.insert(edge_id) {
+                result.push(edge.clone());
+            }
+            match direction {
+                Direction::Outgoing => {
+                    if let Some(next) = to {
+                        queue.push_back(next);
+                    }
+                }
+                Direction::Incoming => queue.push_back(from),
+            }
+        }
+    }
+
+    result
+}
+
+fn detect_cycles(edges: &[ReferenceEdge]) -> Vec<Vec<String>> {
+    let mut graph: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for edge in edges {
+        if let Some(to) = edge_target_id(edge) {
+            let from = format!("{}#{}", edge.from.table, edge.from.key);
+            graph.entry(from).or_default().push(to);
+        }
+    }
+
+    let mut cycles = Vec::new();
+    for node in graph.keys() {
+        let mut stack = Vec::new();
+        let mut visiting = BTreeSet::new();
+        dfs_cycle(node, &graph, &mut visiting, &mut stack, &mut cycles);
+    }
+    cycles.sort();
+    cycles.dedup();
+    cycles
+}
+
+fn dfs_cycle(
+    node: &str,
+    graph: &BTreeMap<String, Vec<String>>,
+    visiting: &mut BTreeSet<String>,
+    stack: &mut Vec<String>,
+    cycles: &mut Vec<Vec<String>>,
+) {
+    if let Some(index) = stack.iter().position(|item| item == node) {
+        cycles.push(stack[index..].to_vec());
+        return;
+    }
+    if !visiting.insert(node.to_string()) {
+        return;
+    }
+    stack.push(node.to_string());
+    if let Some(nexts) = graph.get(node) {
+        for next in nexts {
+            dfs_cycle(next, graph, visiting, stack, cycles);
+        }
+    }
+    stack.pop();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::workspace::Workspace;
+
+    #[test]
+    fn reports_key_references() {
+        let ws = Workspace::load("../../csv-localizer/testdata/workspaces/simple").ok();
+        if ws.is_none() {
+            return;
+        }
+        let report = build_reference_report(&ws.unwrap());
+        assert!(report.edges.iter().any(|edge| edge.kind == "placeholder"));
+    }
+}

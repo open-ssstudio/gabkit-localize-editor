@@ -1,0 +1,404 @@
+﻿Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh-Hans),Chinese (Traditional)(zh-Hant),French(fr),Japanese(ja)
+always_has,,"This unit always has at least {number1} {effect1}, {number2} {effect2} and {number3} {effect3}","Đơn vị này luôn có ít nhất {number1} {effect1}, {number2} {effect2} và {number3} {effect3}",该单位始终拥有至少{number1}{effect1}、{number2}{effect2}和{number3}{effect3},此單位始終擁有至少{number1}{effect1}、{number2}{effect2}和{number3}{effect3},"Cette unité a toujours au moins {number1} {effect1}, {number2} {effect2} et {number3} {effect3}",このユニットは常に{number1} {effect1}、{number2} {effect2}および{number3} {effect3}を最低限保持する
+gain_two_buff,,Gain {number1} {effect1} and {number2} {effect2},Nhận {number1} {effect1} và {number2} {effect2},获得{number1}{effect1}并获得{number2}{effect2},獲得{number1}{effect1}並獲得{number2}{effect2},Gagnez {number1} {effect1} et {number2} {effect2},{number1} {effect1}を獲得してから、{number2} {effect2}を獲得する
+inflict_attacker,,"Every {percent} {icon_hp} this unit loses when it gets hit in turn, inflict {number} {effect} on attacker","Mỗi {percent} {icon_hp} mà đơn vị này mất đi khi bị tấn công trong lượt, gây ra {number} {effect} cho kẻ tấn công",该单位每次在回合中受到攻击时，每损失{percent}{icon_hp}，就对攻击者施加{number}{effect},此單位每次在回合中受到攻擊時，每損失{percent}{icon_hp}，就對攻擊者施加{number}{effect},"Chaque {percent} {icon_hp} que cette unité perd lorsqu'elle se fait frapper à son tour, inflige {number} {effect} à l'attaquant.",このユニットがターン中に被弾して{percent} {icon_hp}を失うごとに、攻撃者へ{number} {effect}を付与する
+keyword101_des,,Unit's health point.,Máu của đơn vị.,单位的生命值。,單位的生命值。,Point de vie de l'unité.,ユニットの体力値。
+keyword102_des,,"Block all damage, except {icon_pierce} damage.
+At the start of unit's turn, lose all {icon_block}.","Chặn toàn bộ sát thương, ngoại trừ sát thương {icon_pierce}.
+Khi bắt đầu lượt của đơn vị, mất toàn bộ {icon_block}.","格挡所有伤害，除{icon_pierce}伤害外。
+在单位回合开始时，失去所有{icon_block}。","格擋所有傷害，除{icon_pierce}傷害外。
+在單位回合開始時，失去所有{icon_block}。","Bloque tous les dégâts, sauf les dégâts {icon_pierce}.
+Au début du tour de l'unité, perdez tous les {icon_block}.","{icon_pierce}ダメージを除き、すべてのダメージを無効化する。
+ユニットのターン開始時、{icon_block}をすべて失う。"
+keyword103_des,,Bypasses {icon_block}.,Bỏ qua {icon_block}.,绕过{icon_block}。,繞過{icon_block}。,Contourne {icon_block}.,{icon_block}を無視する。
+keyword106_des,,"Disappears after {number} turns.
+Make some items float on the surface.
+At the start of your turn, remove {effect} from items in the machine.","Biến mất sau {number} lượt.
+Làm cho một số vật phẩm nổi trên bề mặt.
+Khi bắt đầu lượt của bạn, loại bỏ {effect} khỏi các vật phẩm trong máy.","{number} 回合后消失。
+使部分道具漂浮于表面。
+在你的回合开始时，移除机器内道具的 {effect}。
+","{number} 回合後消失。
+使部分道具漂浮於表面。
+在你的回合開始時，移除機台內道具的 {effect}。","Disparaître après {number} tours.
+Faire flotter certains objets à la surface de l'eau.
+Au début de votre tour, supprimez {effect} des objets se trouvant dans la Machine.","{number}ターン後に消える。
+いくつかのアイテムを水面に浮上させる。
+ターン開始時、マシン内のアイテムから{effect}を除去する。"
+keyword107_des,,Item make from {material1} and {material2},Vật phẩm được làm từ {material1} và {material2},由{material1}和{material2}製成的道具,由{material1}和{material2}製成的道具,Objet fabriqué à partir de {material1} et de {material2},{material1}および{material2}で錬成されたアイテム
+keyword109_des,,Damage that instantly kills normal enemies or deal damage equal to {percent} {icon_maxhp} for bosses.,Sát thương giết kẻ địch thông thường ngay lập tức hoặc gây sát thương bằng {percent} {icon_maxhp} của trùm.,对普通敌人造成即死伤害，对Boss造成等于{percent}{icon_maxhp}的伤害。,對普通敵人造成即死傷害，對Boss造成等於{percent}{icon_maxhp}的傷害。,Dégâts qui tuent instantanément les ennemis normaux ou infligent des dégâts égaux à {percent} {icon_maxhp} pour les boss.,通常の敵を即死させるかボスに{percent} {icon_maxhp}に相当するダメージ。
+keyword110_des,,"Damage is applied to {nature_hp} after {icon_block}, before {icon_hp}.
+{nature_hp} negates {shadow_hp}.","Sát thương được áp dụng lên {nature_hp} sau {icon_block}, trước khi tính lên {icon_hp}.
+{nature_hp} vô hiệu hóa {shadow_hp}.","伤害在{icon_block}之后、{icon_hp}之前施加于{nature_hp}。
+{nature_hp}可抵消{shadow_hp}。","傷害在{icon_block}之後、{icon_hp}之前施加於{nature_hp}。
+{nature_hp}可抵消{shadow_hp}。","Les dégâts sont appliqués à {nature_hp} après {icon_block}, avant {icon_hp}.
+{nature_hp} annule {shadow_hp}.","ダメージは{icon_block}の後および{icon_hp}の前に{nature_hp}へ適用される。
+{nature_hp}は{shadow_hp}を相殺する。"
+keyword111_des,,"If {shadow_hp} exceeds unit current {icon_hp}, it will be defeated.
+{shadow_hp} negate {nature_hp}.","Nếu {shadow_hp} vượt quá {icon_hp} hiện tại của đơn vị, nó sẽ bị đánh bại.
+{shadow_hp} vô hiệu hóa {nature_hp}.","若{shadow_hp}超过单位当前{icon_hp}，该单位将被击败。
+{shadow_hp}可抵消{nature_hp}。","若{shadow_hp}超過單位當前{icon_hp}，該單位將被擊敗。
+{shadow_hp}可抵消{nature_hp}。","Si {shadow_hp} dépasse le {icon_hp} actuel de l'unité, celle-ci sera vaincue.
+Les {shadow_hp} annulent les {nature_hp}.","{shadow_hp}が現在の{icon_hp}を上回ると、撃破される。
+{shadow_hp}は{nature_hp}を相殺する。"
+keyword201_des,,Increase ATK by {percent} per {effect}.,Tăng ATK thêm {percent} với mỗi {effect}.,每有一个{effect}，攻击提升{percent}。,每有一個{effect}，攻擊力提升{percent}。,Augmente l'ATK de {percent} par {effect}.,{effect}ごとに攻撃力が{percent}増加する。
+keyword202_des,,"When unit attack, Gain {icon_hp} equal to {percent} of the damage dealt then remove {number} {effect}.","Khi đơn vị tấn công, tăng {icon_hp} bằng {percent} sát thương gây ra sau đó loại bỏ {number} {effect}.",当单位攻击时，获得等于所造成伤害{percent}的{icon_hp}，然后移除{number}{effect}。,當單位攻擊時，獲得等於所造成傷害{percent}的{icon_hp}，然後移除{number}{effect}。,"Lorsque l'unité attaque, gagnez {icon_hp} égal à {percent} des Infligâts infligés puis supprimez {number} {effect}.",ユニットの攻撃時に、与えたダメージの{percent}分の{icon_hp}を回復し、{number} {effect}を除去する。
+keyword203_des,,Deals [{percent} ATK] damage per {effect} back to the attacker when get hit.,Gây [{percent} ATK] sát thương cho kẻ tấn công khi bị tấn công với mỗi {effect}.,受到攻击时，每有{effect}便向攻击者造成[{percent}攻击]伤害。,受到攻擊時，每有{effect}便向攻擊者造成[{percent}攻擊]傷害。,Inflige [{percent} ATK] dégâts par {effect} à l'attaquant lorsqu'il se fait frapper.,攻撃を受ける時、{effect}ごとに[{percent} 攻撃力]のダメージを攻撃者へ反射する。
+keyword204_des,,"Works when there are {number1}+ {effect1}, allow the unit to prevent the damage when it get hit then remove {number2} {effect2}.
+Against Boss attacks, requires {number3}+ {effect3} to activate.","Có hiệu lực khi có {number1}+ {effect1}, cho phép đơn vị ngăn chặn sát thương khi bị tấn công, sau đó loại bỏ {number2} {effect2}.
+Khi đối đầu với Trùm, cần {number3}+ {effect3} để kích hoạt.","需要{number1}+个{effect1}时生效，允许单位在受到攻击时抵消伤害，然后移除{number2}{effect2}。
+对Boss攻击，需要{number3}+个{effect3}才能激活。","需要{number1}+個{effect1}時生效，允許單位在受到攻擊時抵消傷害，然後移除{number2}{effect2}。
+對Boss攻擊，需要{number3}+個{effect3}才能啟動。","Fonctionne lorsqu'il y a {number1}+ {effect1}, permet à l'unité d'éviter les dégâts lorsqu'elle se fait frapper puis supprime {number2}. {effect2}.
+Contre les attaques de Boss, nécessite {number3}+ {effect3} pour être activé.","{effect1}が{number1}以上ある場合に発動する。被ダメージ時、そのダメージを無効化し、{number2} {effect2}を消費する。
+ボスの攻撃に対しては、発動に{effect3}が{number3}以上必要になる。"
+keyword205_des,,"At the end of your turn, gain {nature_hp} equal to {percent} of your {icon_maxhp} per {effect1} then remove {number} {effect2}
+If this unit has {effect4}, prevent {effect5} from reducing","Khi kết thúc lượt của bạn, nhận được {nature_hp} bằng {percent} lượng {icon_maxhp} của bạn với mỗi {effect1} sau đó loại bỏ {number} {effect2} Nếu đơn vị này có {effect4}, ngăn chặn {effect5} giảm đi","在你的回合结束时，每有{effect1}便获得等于{icon_maxhp}{percent}的{nature_hp}，然后移除{number}{effect2}
+若此单位拥有{effect4}，则阻止{effect5}的减少
+","在你的回合結束時，每有{effect1}便獲得等於{icon_maxhp}{percent}的{nature_hp}，然後移除{number}{effect2}
+若此單位擁有{effect4}，則阻止{effect5}的減少
+","À la fin de votre tour, gagnez {nature_hp} équivalents à {percent} de votre {icon_maxhp} pour chaque {effect1}, puis supprimez {number} {effect2}.
+Si cette unité possède {effect4}, empêchez la réduction de {effect5}.","ターン終了時、{effect1}ごとに{icon_maxhp}の{percent}に等しい{nature_hp}を獲得し、{number} {effect2}を除去する。
+このユニットが{effect4}を持つ場合、{effect5}による減少を防ぐ。"
+keyword206_des,,"At the end of unit's turn, heal [{percent} HA] {icon_hp} per {effect1} then remove {number} {effect2}.","Vào cuối lượt của đơn vị, hồi [{percent} HA] {icon_hp} với mỗi {effect1} sau đó loại bỏ {number} {effect2}.",在单位回合结束时，每有{effect1}便治疗[{percent}HA]{icon_hp}，然后移除{number}{effect2}。,在單位回合結束時，每有{effect1}便治療[{percent}HA]{icon_hp}，然後移除{number}{effect2}。,"A la fin du tour de l'unité, soigne [{percent} HA] {icon_hp} par {effect1} puis supprime {number} {effect2}.",ユニットのターン終了時、{effect1}ごとに[{percent} 行動力] {icon_hp}を回復し、{number} {effect2}を除去する。
+keyword207_des,,Can't take damage until the start of unit's turn. Except {icon_execute} execute damage,Không thể chịu sát thương cho đến khi lượt của đơn vị bắt đầu. Trừ sát thương {icon_execute},在单位回合开始之前无法受到伤害，除{icon_execute}即死伤害外。,在單位回合開始之前無法受到傷害，除{icon_execute}即死傷害外。,Ne peut pas subir de dégâts avant le début du tour de l'unité. Sauf {icon_execute} exécuter des dégâts,ユニットのターン開始までダメージを受けない。ただし、{icon_execute}ダメージは除く。
+keyword208_des,,"At the end of unit's turn, gain [{percent} DEF] {icon_block} per {effect1} then remove {number} {effect2}.","Vào cuối lượt của đơn vị, nhận [{percent} DEF] {icon_block} với mỗi {effect1} sau đó loại bỏ {number} {effect2}.",在单位回合结束时，每有{effect1}便获得[{percent}防御]{icon_block}，然后移除{number}{effect2}。,在單位回合結束時，每有{effect1}便獲得[{percent}防禦]{icon_block}，然後移除{number}{effect2}。,"À la fin du tour de l'unité, gagnez [{percent} DEF] {icon_block} par {effect1} puis supprimez {number} {effect2}.",ユニットのターン終了時、{effect1}ごとに[{percent} 防御力] {icon_block}を獲得し、{number} {effect2}を除去する。
+keyword209_des,,"Whenever this unit suffer {number} {effect1}, prevent it then remove {number} {effect2}.","Bất cứ khi nào đơn vị này bị {number} {effect1}, Chặn nó sau đó loại bỏ {number} {effect2}.",每当此单位承受{number}{effect1}时，将其抵消，然后移除{number}{effect2}。,每當此單位承受{number}{effect1}時，將其抵消，然後移除{number}{effect2}。,"Chaque fois que cette unité souffre de {number} {effect1}, empêchez-la puis retirez {number} {effect2}.",このユニットが{number} {effect1}を受けるたびに、それを無効化し、{number} {effect2}を除去する。
+keyword211_des,,"Whenever this unit reaches {number1} {effect1}, the next attack will attack 1 more time, then remove {number2} {effect2} and {number3} {effect3}.","Bất cứ khi nào đơn vị này đạt đến {number1} {effect1}, đòn tấn công tiếp theo sẽ tấn công thêm 1 lần nữa, sau đó loại bỏ {number2} {effect2} và {number3} {effect3}.",每当此单位达到{number1}{effect1}时，下次攻击将额外攻击1次，然后移除{number2}{effect2}和{number3}{effect3}。,每當此單位達到{number1}{effect1}時，下次攻擊將額外攻擊1次，然後移除{number2}{effect2}和{number3}{effect3}。,"Chaque fois que cette unité atteint {number1} {effect1}, l'attaque suivante attaquera 1 fois de plus, puis enlèvera {number2}. {effect2} et {number3} {effect3}.",このユニットが{number1} {effect1}に到達すると、次の攻撃が1回追加され、{number2} {effect2}と{number3} {effect3}を除去する。
+keyword212_des,,This unit only trigger {effect1} effect when has {number1} {effect2} instead of {number2}.,Đơn vị này chỉ kích hoạt hiệu ứng {effect1} khi có {number1} {effect2} thay vì {number2}.,此单位仅在拥有{number1}{effect2}时触发{effect1}效果，而非{number2}。,此單位僅在擁有{number1}{effect2}時觸發{effect1}效果，而非{number2}。,Cette unité ne déclenche l'effet {effect1} que lorsqu'elle a {number1} {effect2} au lieu de {number2}.,このユニットは、{number2}の代わりに{number1} {effect2}を所持している場合のみ{effect1}効果を発動する。
+keyword213_des,,"At the start of unit's turn, retain {percent} {icon_block} from the previous turn per {effect}.","Khi bắt đầu lượt của đơn vị, giữ lại {percent} {icon_block} từ lượt trước với mỗi {effect}.",在单位回合开始时，保留上一回合每有{effect}的{percent}{icon_block}。,在單位回合開始時，保留上一回合每有{effect}的{percent}{icon_block}。,"Au début du tour de l'unité, conservez {percent} {icon_block}} du tour précédent par {effect}.",ユニットのターン開始時、{effect}ごとに、前ターンの{icon_block}を{percent}保持する。
+keyword214_des,,"At the start of unit's turn, gain {number} {effect1} per {effect2}.","Khi bắt đầu lượt của đơn vị, nhận {number} {effect1} với mỗi {effect2}.",在单位回合开始时，每有{effect2}便获得{number}{effect1}。,在單位回合開始時，每有{effect2}便獲得{number}{effect1}。,"Au début du tour de l'unité, gagnez {number} {effect1} par {effect2}.",ユニットのターン開始時、{effect2}ごとに{number} {effect1}を獲得する。
+keyword215_des,,Deal more {percent} damage to the enemy in the backline.,Gây thêm {percent} sát thương cho kẻ địch ở tuyến sau.,对后排敌人造成额外{percent}伤害。,對後排敵人造成額外{percent}傷害。,Inflige plus de {percent} de dégâts à l'ennemi en ligne de fond.,後列の敵に、追加でダメージを{percent}与える。
+keyword216_des,,All {icon_arrow} items you use trigger 1 extra time.,Tất cả các vật phẩm {icon_arrow} sử dụng đều kích hoạt thêm 1 lần.,你使用的所有{icon_arrow}道具额外触发1次。,你使用的所有{icon_arrow}道具額外觸發1次。,ous các objets {icon_arrow} que vous utilisez se déclenchent 1 fois de plus.,使用するすべての{icon_arrow}アイテムは、追加で1回発動する。
+keyword217_des,,"The next {icon_swords} items you use deal crit damage, then remove 1 {effect}","Vật phẩm {icon_swords} bạn sử dụng tiếp theo sẽ gây sát thương chí mạng, sau đó bỏ 1 {effect}",你接下来使用的{icon_swords}道具造成暴击伤害，然后移除1{effect}。,你接下來使用的{icon_swords}道具造成暴擊傷害，然後移除1{effect}。,"Les prochains objets {icon_swords} que vous utilisez infligent des Infliger Dégâts, puis enlèvent 1 {effect}.",次に使用する{icon_swords}アイテムは、会心ダメージを与え、1 {effect}を消去する。
+keyword218_des,,"When this unit is defeated, it will inflict {number} {effect} on you.","Khi đơn vị này bị tiệu diệt, nó sẽ gây ra {number} {effect} cho bạn.",当此单位被击败时，将向你施加{number}{effect}。,當此單位被擊敗時，將向你施加{number}{effect}。,"Lorsque cette unité est vaincue, elle vous inflige {number} {effect}.",このユニットが倒された時、あなたに{number} {effect}を付与する。
+keyword219_des,,"When this unit is defeated, drop {number} {item} in to your machine.","Khi đơn vị này bị tiệu diệt, thả {number} {item} vào máy của bạn.",当此单位被击败时，将{number}{item}投入你的机器。,當此單位被擊敗時，將{number}{item}投入你的機台。,"Lorsque cette unité est défaite, déposez {number} {item} dans votre Machine.",このユニットが倒された時、マシンに{item}を{number}個ドロップする。
+keyword220_des,,"At the start of unit's turn, Heal [{percent} HA] and remove {effect1}.
+When get hit, remove {effect2}.","Vào đầu lượt đơn vị, hồi máu [{percent} HA] và loại bỏ {effect1}.
+Khi bị tấn công, loại bỏ {effect2}.","在单位回合开始时，治疗[{percent}HA]并移除{effect1}。
+受到攻击时，移除{effect2}。","在單位回合開始時，治療[{percent}HA]並移除{effect1}。
+受到攻擊時，移除{effect2}。","Au début du tour de l'unité, soigne [{percent} HA] et supprime {effect1}.
+Lorsqu'elle se fait frapper, supprime {effect2}.","ユニットのターン開始時、[{percent} 行動力]を回復し、{effect1}を除去する。
+被弾時、{effect2}を除去する。"
+keyword221_des,,Your attacks prioritize this enemy in {number} turns.,Các đòn tấn công của bạn sẽ ưu tiên kẻ địch này trong {number} lượt.,你的攻击在{number}回合内优先针对此敌人。,你的攻擊在{number}回合內優先針對此敵人。,Vos attaques donnent la priorité à cet ennemi pendant {number} tours.,あなたの攻撃は、{number}ターンの間にこの敵を優先する。
+keyword223_des,,Splits into {number} slime upon death.,Tách thành {number} quái nhờn khi chết.,死亡时分裂为{number}个史莱姆。,死亡時分裂為{number}個史萊姆。,Se divise en {number} baveux à la mort.,死亡時、{number}体のスライムに分裂する。
+keyword224_des,,Gains +{percent} ATK and unit's intent is always 'Strike'. The flag also takes damage for this unit.,Tăng +{percent} ATK và ý định của đơn vị luôn là 'Đánh'. Lá cờ sẽ đỡ sát thương cho đơn vị,攻击提升{percent}，且单位意图始终为「攻击」。旗帜也会为此单位承受伤害。,攻擊力提升{percent}，且單位意圖始終為「攻擊」。旗幟也會為此單位承受傷害。,Gagne +{percent} ATK et l'intention de l'unité est toujours 'Frapper'. Le drapeau subit également des dégâts pour cette unité.,攻撃力が{percent}増加し、行動は常に「ストライク」となる。旗はこのユニットの代わりにダメージを受ける。
+keyword225_des,,"Every {percent} {icon_hp} this unit loses when it gets hit in turn, gain {number} {effect}.","Mỗi {percent} {icon_hp} mà đơn vị này mất đi khi bị tấn công trong lượt, sẽ nhận được {number} {effect}.",此单位在回合中每受到攻击损失{percent}{icon_hp}，便获得{number}{effect}。,此單位在回合中每受到攻擊損失{percent}{icon_hp}，便獲得{number}{effect}。,"Chaque {percent} {icon_hp} que cette unité perd lorsqu'elle se fait frapper au tour, gagnez {number} {effect}.",このユニットがターン中に被弾して{percent} {icon_hp}を失うごとに、{number} {effect}を獲得する。
+keyword226_des,,"This unit is immune to all damage sources. Instead, it loses {percent} {icon_hp} each time an ally is defeated in battle.","Đơn vị này miễn nhiễm với mọi nguồn sát thương. Thay vào đó, nó sẽ mất {percent} {icon_hp} mỗi khi một đồng minh bị tiệu diệt trong trận chiến.",此单位对所有伤害免疫。取而代之，每当战斗中有盟友被击败，它就失去{percent}{icon_hp}。,此單位對所有傷害免疫。取而代之，每當戰鬥中有隊友被擊敗，它就失去{percent}{icon_hp}。,"Cette unité est immunisée contre toutes les sources de dégâts. Au lieu de cela, elle perd {percent} {icon_hp} à chaque fois qu'un allié est vaincu dans la bataille.",このユニットはすべてのダメージを無効化する。代わりに、味方が倒されるたびに{icon_hp}を{percent}失う。
+keyword228_des,,"Perfect Evolution: Survive in cocoon form for {number} turns.
+Failed Evolution: The cocoon runs out of {icon_hp}.","Tiến hóa hoàn hảo: Sống sót trong dạng kén trong {number} lượt.
+Tiến hóa thất bại: Kén hết {icon_hp}.","完美进化：在蛹形态存活{number}回合。
+进化失败：蛹的{icon_hp}耗尽。","完美進化：在蛹形態存活{number}回合。
+進化失敗：蛹的{icon_hp}耗盡。","Evolution parfaite : Survivre sous forme de cocon pendant {number} tours.
+Évolution ratée : Le cocon n'a plus de {icon_hp}.","完全進化：繭の姿で{number}のターンに生存する。
+失敗進化：繭の{icon_hp}が尽きる。"
+keyword229_des,,Comback to the body when out of {icon_hp}.,Trở về cơ thể khi hết {icon_hp}.,{icon_hp}耗尽时返回本体。,{icon_hp}耗盡時返回本體。,Revenir au corps lorsqu'il n'y a plus de {icon_hp}.,{icon_hp}が尽きると、本体へ戻る。
+keyword230_des,,"Armored Guardian, without its head, only takes {percent} of damage received.","Armored Guardian, không có đầu, chỉ chịu {percent} sát thương nhận được.",重甲守卫，失去头颅后，只承受{percent}的伤害。,重甲守衛，失去頭顱後，只承受{percent}的傷害。,"Gardien blindé, sans sa tête, ne subit que {percent} des dégâts reçus.",頭部を失った装甲守護者は、受けるダメージが{percent}になる
+keyword231_des,,"When this unit is alive, your machine has obstacles floating inside.","Khi đơn vị này tồn tại, máy của bạn sẽ có vật cản trôi nổi bên trong.",此单位存活时，你的机器内会有障碍物漂浮。,此單位存活時，你的機台內會有障礙物漂浮。,"Lorsque cette unité est vivante, votre Machine a des obstacles qui flottent à l'intérieur.",このユニットが生存している間、マシン内に障害物が浮遊する。
+keyword232_des,,Your attacks prioritize this enemy.,Các đòn tấn công của bạn sẽ ưu tiên kẻ địch này.,你的攻击优先针对此敌人。,你的攻擊優先針對此敵人。,Vos attaques donnent la priorité à cet ennemi.,あなたの攻撃はこの敵を優先する。
+keyword233_des,,Advance to the next phase when at {percent} {icon_hp}.,Tiến tới giai đoạn tiếp theo khi đạt {percent} {icon_hp}.,在{icon_hp}降至{percent}时进入下一阶段。,在{icon_hp}降至{percent}時進入下一階段。,Passez à la phase suivante lorsque vous êtes à {percent} {icon_hp}.,{icon_hp}が{percent}に到達すると、次のフェーズへ移行する。
+keyword234_des,,"Whenever you get hit, deal [{percent} ATK] to the attacker, then remove {number} {effect}.","Bất cứ khi nào bạn bị tấn công, gây [{percent} ATK] cho kẻ tấn công, sau đó loại bỏ {number} {effect}.",每当你受到攻击时，对攻击者造成[{percent}攻击]伤害，然后移除{number}{effect}。,每當你受到攻擊時，對攻擊者造成[{percent}攻擊]傷害，然後移除{number}{effect}。,"Chaque fois que vous vous faites frapper, infligez [{percent} ATK] à l'attaquant, puis supprimez {number} {effect}.",攻撃を受ける時、攻撃者に[{percent} 攻撃力]を与え、{number} {effect}を除去する。
+keyword235_des,,"Whenever out of {icon_hp} in battle, revive with {percent} {icon_maxhp} and gain {number} {effect}.","Bất cứ khi nào hết {icon_hp} trong trận chiến, hồi sinh với {percent} {icon_maxhp} và nhận được {number} {effect}.",每当战斗中{icon_hp}耗尽时，以{percent}{icon_maxhp}复活并获得{number}{effect}。,每當戰鬥中{icon_hp}耗盡時，以{percent}{icon_maxhp}復活並獲得{number}{effect}。,"Lorsqu'il n'y a plus de {icon_hp} en bataille, vous revivez avec {percent} {icon_maxhp} et gagnez {number} {effect}.",戦闘中に{icon_hp}が0になると、{icon_maxhp}の{percent}で復活し、{number} {effect}を獲得する。
+keyword236_des,,Increase crit hit chance by {percent}.,Tăng tỉ lệ chí mạng thêm {percent}.,暴击率提升{percent}。,暴擊率提升{percent}。,Augmente les chances de succès de CRIT de {percent}.,会心率を{percent}増加させる。
+keyword238_des,,"Whenever this unit suffer {effect1}, gain {number} {effect2}","Bất cứ khi nào đơn vị này chịu {effect1}, sẽ nhận được {number} {effect2}",每当此单位承受{effect1}时，获得{number}{effect2}。,每當此單位承受{effect1}時，獲得{number}{effect2}。,"Chaque fois que cette unité souffre de {effect1}, gagnez {number} {effect2}",このユニットが{effect1}を受けるたびに、{number} {effect2}を獲得する。
+keyword240_des,,"At the start of your turn, drop {number1} {item} into your machine
+For each {material} item in your machine, gain {number2} {effect1} and {number3} {effect2}.","Khi bắt đầu lượt chơi của bạn, thả {number1} {item} vào máy của bạn
+Bạn sẽ nhận được {number2} {effect1} và {number3} {effect2} với mỗi vật phẩm {material} trong máy.","在你的回合开始时，将{number1}{item}投入你的机器
+机器中每有{material}道具，便获得{number2}{effect1}和{number3}{effect2}。","在你的回合開始時，將{number1}{item}投入你的機台
+機台中每有{material}道具，便獲得{number2}{effect1}和{number3}{effect2}。","Au début de votre tour, déposez {number1} {item} dans votre Machine
+Pour chaque objet {material} dans votre Machine, gagnez {number2} {effect1} et {number3} {effect2}.","ターン開始時、マシンに{item}を{number1}個ドロップする。
+マシン内の1個の{material}アイテムごとに、{number2} {effect1}と{number3} {effect2}を獲得する。"
+keyword243_des,,"Whenever {icon_hp} drops below {percent} {icon_maxhp}, gain {effect} (countdown {number} turns)
+","Bất cứ khi nào {icon_hp} giảm xuống dưới {percent} {icon_maxhp}, nhận được {effect} (hồi trong {number} lượt)
+","每当{icon_hp}降至{percent}{icon_maxhp}以下时，获得{effect}（倒计时{number}回合）
+","每當{icon_hp}降至{percent}{icon_maxhp}以下時，獲得{effect}（倒數{number}回合）
+","Chaque fois que {icon_hp} tombe en dessous de {percent} {icon_maxhp}, gagnez {effect} (compte à rebours {number} tours)
+",{icon_hp}が{icon_maxhp}の{percent}未満になると、{effect}を獲得する（{number}ターン持続）
+keyword244_des,,"Unit's health has {number1} Stack HP, 
+At the start of unit's turn, remove {number2} Stack HP and Heal {percent} {icon_maxhp}.
+Whenever this unit gets hit, remove {number3} stack of HP.
+Whenever this unit suffers {effect}, regen {number4} stack of HP.","Máu của đơn vị có {number1} điểm HP cộng dồn,
+Khi bắt đầu lượt của đơn vị, loại bỏ {number2} điểm HP cộng dồn và hồi {percent} {icon_maxhp}
+Mỗi khi đơn vị này bị tấn công, loại bỏ {number3} điểm HP cộng dồn
+Mỗi khi đơn vị này bị {effect}, hồi lại {number4} điểm HP cộng dồn","单位生命值拥有{number1}层叠加生命值，
+在单位回合开始时，移除{number2}层叠加生命值并恢复{percent}{icon_maxhp}。
+每当此单位受到攻击，移除{number3}层生命值。
+每当此单位承受{effect}时，恢复{number4}层生命值。","單位生命值擁有{number1}層疊加HP，
+在單位回合開始時，移除{number2}層疊加HP並恢復{percent}{icon_maxhp}。
+每當此單位受到攻擊，移除{number3}層HP。
+每當此單位承受{effect}時，恢復{number4}層HP。","La santé de l'unité a {number1} HP en pile,
+Au début du tour de l'unité, retirez {number2} HP et soigne {percent} {icon_maxhp}.
+Chaque fois que cette unité se fait frapper, retirez {number3} pile de HP.
+Lorsque cette unité souffre d'un {effect}, elle régénère {number4} pile de HP.","ユニットの体力は、体力の{number1}スタックを持つ。
+ユニットのターン開始時、体力の{number2}スタックを失い、{icon_maxhp}を{percent}回復する。
+ユニットが攻撃を受けるたびに、体力の{number3}スタックを失う。
+ユニットが{effect}を受けるたびに、体力の{number4}スタックを回復する。"
+keyword245_des,,"For each {effect1} this unit has, increase {percent} {icon_maxhp}.
+When this unit gets hit, if it is holding your item, it will return 1 item and remove 1 {effect2}.","Tăng {percent} {icon_maxhp} với mỗi {effect1}.
+Khi đơn vị này bị tấn công, nếu nó đang giữ vật phẩm của bạn, trả 1 item và giảm 1 {effect2}.","此单位每有{effect1}，{icon_maxhp}提升{percent}。
+当此单位受到攻击时，若持有你的道具，将归还1件道具并移除1{effect2}。","此單位每有{effect1}，{icon_maxhp}提升{percent}。
+當此單位受到攻擊時，若持有你的道具，將歸還1件道具並移除1{effect2}。","Pour chaque {effect1} que cette unité a, augmentez {percent} {icon_maxhp}.
+Lorsque cette unité se fait frapper, si elle tient votre objet, elle rend 1 objet et retire 1 {effect2}.","このユニットが持つ{effect1}ごとに、{icon_maxhp}を{percent}増加させる。
+このユニットが攻撃を受けるたびに、あなたのアイテムを保持している場合、アイテム1個を返却し、1 {effect2}を除去する。"
+keyword248_des,,"When this unit attack and make target lost {icon_hp}, inflict {number} {effect} to the target","Khi đơn vị này tấn công và khiến mục tiêu mất {icon_hp}, gây {number} {effect} lên mục tiêu.",当此单位攻击并使目标损失{icon_hp}时，对目标施加{number}{effect}。,當此單位攻擊並使目標損失{icon_hp}時，對目標施加{number}{effect}。,"Lorsque cette unité attaque et fait perdre {icon_hp} à la cible, inflige {number} {effect} à la cible.",このユニットが攻撃して対象の{icon_hp}を減少させた時、対象に{number} {effect}を付与する。
+keyword250_des,,"Whenever you use {item_tag} item, Increase [{percent1} ATK],+[{percent2} ATK] damage per {effect1} you have then remove {number} {effect2}.","Mỗi khi bạn dùng vật phẩm {item_tag}, tăng [{percent1} ATK],+[{percent2} ATK] sát thương với mỗi {effect1} bạn có, sau đó loại bỏ {number} {effect2}.",每当你使用{item_tag}道具时，每有{effect1}便增加[{percent1}攻击]+[{percent2}攻击]伤害，然后移除{number}{effect2}。,每當你使用{item_tag}道具時，每有{effect1}便增加[{percent1}攻擊]+[{percent2}攻擊]傷害，然後移除{number}{effect2}。,"Chaque fois que vous utilisez l'objet {item_tag}, augmentez les dégâts de [{percent1} ATK],+[{percent2} ATK] par {effect1} que vous avez puis supprimez {number} {effect2}.",{item_tag}アイテムを使用するたびに、[{percent1} 攻撃力]が増加し、所持する{effect1}ごとに[{percent2} 攻撃力]ダメージを追加し、{number} {effect2}を除去する。
+keyword251_des,,"When this unit was defeated by {effect}, Revive with full {icon_hp}
+For every {number1} {effect1} it had before being defeated, gain {number2} {effect2}, {number3} {effect3}, {number4} {effect4}, {number5} {effect5}","Khi đơn vị này bị đánh bại bởi {effect}, Hồi sinh với đầy {icon_hp}
+Với mỗi {number1} {effect1} mà nó có trước khi bị đánh bại, nhận được {number2} {effect2}, {number3} {effect3}, {number4} {effect4}, {number5} {effect5}","当此单位被{effect}击败时，以满{icon_hp}复活
+被击败前每有{number1}{effect1}，便获得{number2}{effect2}、{number3}{effect3}、{number4}{effect4}、{number5}{effect5}","當此單位被{effect}擊敗時，以滿{icon_hp}復活
+被擊敗前每有{number1}{effect1}，便獲得{number2}{effect2}、{number3}{effect3}、{number4}{effect4}、{number5}{effect5}","Lorsque cette unité a été vaincue par {effect}, elle revit avec une {icon_hp} complète.
+Pour chaque {number1} {effect1} qu'elle avait avant d'être vaincue, gagnez {number2} {effect2}, {number3} {effect3}, {number4} {effect4}, {number5} {effect5}","このユニットが{effect}により倒された場合、最大{icon_hp}で復活する。
+倒される前の{number1} {effect1}のごとに、{number2} {effect2}、{number3} {effect3}、{number4} {effect4}と{number5} {effect5}を獲得する。"
+keyword252_des,,"When using {item_type} item, 
+{effect1} bonus effect trigger twice then remove {number} {effect2}","Khi sử dụng vật phẩm {item_type},
+Hiệu ứng của {effect1} kích hoạt hai lần sau đó loại bỏ {number} {effect2}","使用{item_type}道具时，
+{effect1}附加效果触发两次，然后移除{number}{effect2}","使用{item_type}道具時，
+{effect1}附加效果觸發兩次，然後移除{number}{effect2}","En utilisant l'objet {item_type},
+{effect1} l'effet bonus se déclenche deux fois puis supprime {number} {effect2}",{item_type}アイテム使用時、{effect1}の追加効果は2回発動し、{number} {effect2}を除去する。
+keyword253_des,,"At the start of unit's turn, gain {number} {effect1} per {effect2}","Khi bắt đầu lượt của đơn vị, nhận được {number} {effect1} với mỗi {effect2}",在单位回合开始时，每有{effect2}便获得{number}{effect1},在單位回合開始時，每有{effect2}便獲得{number}{effect1},"Au début du tour de l'unité, gagnez {number} {effect1} par {effect2}",ユニットのターン開始時、{effect2}ごとに{number} {effect1}を獲得する。
+keyword254_des,,"Prevent elemental damage in the next turn ({effect1}, {effect2}, {effect3}). Then remove {percent} stack of the effect
+At the end of unit's turn, remove {number} {effect}.","Ngăn chặn sát thương nguyên tố trong lượt tiếp theo ({effect1}, {effect2}, {effect3}). Sau đó loại bỏ {percent} điểm cộng dồn của hiệu ứng.
+Vào cuối lượt của đơn vị, loại bỏ {number} {effect}.","在下一回合阻止元素伤害（{effect1}、{effect2}、{effect3}）。然后移除效果的{percent}层
+在单位回合结束时，移除{number}{effect}。","在下一回合阻止元素傷害（{effect1}、{effect2}、{effect3}）。然後移除效果的{percent}層
+在單位回合結束時，移除{number}{effect}。","Empêchez les dégâts élémentaires au prochain tour ({effect1}, {effect2}, {effect3}). Retirez ensuite {percent} de la pile de l'effet.
+À la fin du tour de l'unité, supprimez {number} {effect}.","次のターンの属性ダメージ（{effect1}、{effect2}、{effect3}）を無効化し、スタックを{percent}減少させる。
+ユニットのターン終了時、{number} {effect}を除去する。"
+keyword255_des,,"{item_type} items trigger their bonus effects when you have enough {effect1}.
+More {effect2} also increases the grabber's size.","Các vật phẩm {item_type} kích hoạt hiệu ứng phụ khi bạn có đủ {effect1}.
+Càng nhiều {effect2} thì kích thước của đồ gắp càng tăng.","{item_type}道具在拥有足够{effect1}时触发附加效果。
+更多{effect2}也会增加抓取器的尺寸。","{item_type}道具在擁有足夠{effect1}時觸發附加效果。
+更多{effect2}也會增加抓取器的尺寸。","Les objets de type {item_type} déclenchent leurs effets bonus lorsque vous avez suffisamment d'{effect1}.
+Une plus grande quantité d'{effect2} augmente également la taille du grappin.","自分が十分な{effect1}がある場合、{item_type}アイテムは追加効果を発動する。
+{effect2}が多いほどグラバーのサイズが増加する。"
+keyword256_des,,"Cannot gain {nature_hp} and {shadow_hp}
+If you have {effect1}, whenever you use an item, trigger it an extra time, then remove {number} {effect2}","Không thể nhận {nature_hp} và {shadow_hp}
+Nếu bạn có {effect1}, mỗi khi bạn sử dụng một vật phẩm, kích hoạt nó thêm một lần, sau đó loại bỏ {number} {effect2}","无法获得{nature_hp}和{shadow_hp}
+若你拥有{effect1}，每当你使用道具时，额外触发一次，然后移除{number}{effect2}","無法獲得{nature_hp}和{shadow_hp}
+若你擁有{effect1}，每當你使用道具時，額外觸發一次，然後移除{number}{effect2}","Impossible de gagner {nature_hp} et {shadow_hp}
+Si vous avez {effect1}, chaque fois que vous utilisez un objet, le Déclencher une fois de plus, puis retirer {number} {effect2}.","{nature_hp}と{shadow_hp}を獲得できない。
+{effect1}を所持している場合、アイテムを使用するたびに、追加で1回発動し、{number} {effect2}を除去する。"
+keyword301_des,,"At the start of unit's turn, take {icon_pierce} damage equal to {percent} of {icon_maxhp} per {effect1}, then remove {number} {effect2}.","Khi bắt đầu lượt của đơn vị, chịu sát thương {icon_pierce} bằng {percent} của {icon_maxhp} với mỗi {effect1}
+sau đó loại bỏ {number} {effect2}.",在单位回合开始时，每有{effect1}便承受等于{icon_maxhp}{percent}的{icon_pierce}伤害，然后移除{number}{effect2}。,在單位回合開始時，每有{effect1}便承受等於{icon_maxhp}{percent}的{icon_pierce}傷害，然後移除{number}{effect2}。,"Au début du tour de l'unité, subissez des dégâts {icon_pierce} égaux à {percent} de {icon_maxhp} par {effect1}, puis supprimez {number} {effect2}.",ユニットのターン開始時、{effect1}ごとに{percent} {icon_maxhp}分に等しい{icon_pierce}ダメージを受け、{number} {effect2}を除去する。
+keyword302_des,,"At the start of unit's turn, take damage equal to {percent} of {icon_maxhp} per {effect} then remove {number2} {effect2}.","Khi bắt đầu lượt của đơn vị, phải chịu sát thương bằng {percent} của {icon_maxhp} trên mỗi {effect} sau đó loại bỏ {number2} {effect2}.",在单位回合开始时，每有{effect}便承受等于{icon_maxhp}{percent}的伤害，然后移除{number2}{effect2}。,在單位回合開始時，每有{effect}便承受等於{icon_maxhp}{percent}的傷害，然後移除{number2}{effect2}。,"Au début du tour de l'unité, subissez des dégâts égaux à {percent} de {icon_maxhp} par {effect} puis supprimez {number2}. {effect2}.",ユニットのターン開始時、{effect}ごとに{percent} {icon_maxhp}分に等しいダメージを受け、{number2} {effect2}を除去する。
+keyword303_des,,"Works when {number}+ {effect1}.
+Player: skip 1 claw.
+Enemy: skip 1 turn.
+then remove {number} {effect2}.","Bất cứ khi nào đơn vị này đạt đến {number} {effect1}.
+Người chơi: bỏ qua 1 cần gắp.
+Kẻ thù: bỏ qua 1 lượt.
+sau đó loại bỏ {number} {effect2}.","需要{number}+个{effect1}时生效。
+玩家：跳过1次爪子。
+敌人：跳过1个回合。
+然后移除{number}{effect2}。","需要{number}+個{effect1}時生效。
+玩家：跳過1次爪子。
+敵人：跳過1個回合。
+然後移除{number}{effect2}。","Fonctionne avec {number}+ {effect1}.
+Joueur : saute 1 Pince.
+Ennemi : sautez 1 tour.
+puis retirer {number} {effect2}.","{effect1}が{number}以上の時に発動する。
+プレイヤー：爪を1回スキップする。
+敵：1ターンをスキップする。
+その後、{number} {effect2}を除去する。"
+keyword304_des,,This unit will die after round {number}.,Đơn vị này sẽ chết sau vòng {number}.,此单位将在第{number}轮后死亡。,此單位將在第{number}回合後死亡。,Cette unité mourra après la manche {number}.,このユニットは第{number}ラウンド後に死亡する。
+keyword305_des,,Decrease unit's ATK by {percent} per {effect}.,Giảm ATK của đơn vị đi {percent} với mỗi {effect}.,每有{effect}，攻击降低{percent}。,每有{effect}，攻擊力降低{percent}。,Diminue l'ATK de l'unité de {percent} par {effect}.,{effect}ごとにユニットの攻撃力を{percent}減少させる。
+keyword306_des,,"Whenever unit takes damage, take {percent} additional damage per {effect}.","Bất cứ khi nào đơn vị bị sát thương, sẽ phải chịu thêm {percent} sát thương với mỗi {effect}.",每当单位受到伤害时，每有{effect}便额外承受{percent}伤害。,每當單位受到傷害時，每有{effect}便額外承受{percent}傷害。,"Chaque fois que l'unité subit des dégâts, elle subit {percent} de dégâts supplémentaires par {effect}.",ユニットがダメージを受けるたびに、{effect}ごとに追加でダメージを{percent}受ける。
+keyword307_des,,"Whenever you use {icon_attack} item, lose {percent} of {icon_hp} per {effect1}. 
+Remove half {effect2} At the end of its turn.","Bất cứ khi nào bạn sử dụng {icon_attack} item, nó sẽ mất {percent} lượng {icon_hp} tối đa với mỗi {effect1}. 
+Loại bỏ một nửa {effect2} vào cuối lượt của nó.","每当你使用{icon_attack}道具时，每有{effect1}便损失{percent}{icon_hp}。
+在其回合结束时移除一半{effect2}。","每當你使用{icon_attack}道具時，每有{effect1}便損失{percent}{icon_hp}。
+在其回合結束時移除一半{effect2}。","Chaque fois que vous utilisez l'objet {icon_attack}, vous perdez {percent} de {icon_hp} par {effect1}.
+Enlève la moitié de {effect2} À la fin du tour.","{icon_attack}アイテムを使用するたびに、{effect1}ごとに{icon_hp}を{percent}失う。
+ターン終了時、{effect2}の半分を除去する。"
+keyword308_des,,Deal [{percent} ATK] damage to owner after {number} turns.,Gây [{percent} ATK] sát thương lên chủ sở hữu sau {number} lượt.,在{number}回合后对持有者造成[{percent}攻击]伤害。,在{number}回合後對持有者造成[{percent}攻擊]傷害。,Inflige [{percent} ATK] dégâts à son propriétaire après {number} tours.,{number}ターン後に所有者へ[{percent} 攻撃力]ダメージを与える。
+keyword309_des,,"Whenever this unit gets hit, enemies with {effect1} take {percent} of that damage for each {effect2} they have.","Bất cứ khi nào đơn vị này bị tấn công, kẻ địch có {effect1} sẽ phải chịu {percent} sát thương đó với mỗi {effect2} mà chúng có.",每当此单位受到攻击时，拥有{effect1}的敌人每有{effect2}就承受该伤害的{percent}。,每當此單位受到攻擊時，擁有{effect1}的敵人每有{effect2}就承受該傷害的{percent}。,"Lorsque cette unité se fait frapper, les ennemis avec {effect1} subissent {percent} des dégâts pour chaque {effect2} qu'ils ont.",このユニットが攻撃を受けるたびに、{effect1}を持つ敵は所持する{effect2}ごとにその{percent}分のダメージを受ける。
+keyword310_des,,"At the start of your turn, gain {shadow_hp} equal to {percent} of your {icon_maxhp} per {effect}.","Khi bắt đầu lượt của bạn, nhận được {shadow_hp} bằng {percent} {icon_maxhp} của bạn với mỗi {effect}.",在你的回合开始时，每有{effect}便获得等于{icon_maxhp}{percent}的{shadow_hp}。,在你的回合開始時，每有{effect}便獲得等於{icon_maxhp}{percent}的{shadow_hp}。,"Au début de votre tour, gagnez {shadow_hp} égal à {percent} de votre {icon_maxhp} par {effect}.",ターン開始時、{effect}ごとに{icon_maxhp}の{percent}分に等しい{shadow_hp}を獲得する。
+keyword311_des,,"At the start of your turn, take damage equal to {percent} of current {icon_hp} per {effect1}. Whenever you use an item remove {number} {effect2}.","Khi bắt đầu lượt của bạn, chịu sát thương bằng {percent} lượng {icon_hp} hiện tại trên mỗi {effect1}. Mỗi khi sử dụng vật phẩm, loại bỏ {number} {effect2}.",在你的回合开始时，每有{effect1}便承受当前{icon_hp}{percent}的伤害。每当你使用道具时移除{number}{effect2}。,在你的回合開始時，每有{effect1}便承受當前{icon_hp}{percent}的傷害。每當你使用道具時移除{number}{effect2}。,"Au début de votre tour, subissez des dégâts égaux à {percent} de votre {icon_hp} actuelle par {effect1}. Chaque fois que vous utilisez un objet, retirez {number} {effect2}.",ターン開始時、{effect1}ごとに現在の{icon_hp}の{percent}分に等しいダメージを受ける。アイテム使用時に{number} {effect2}を除去する。
+keyword312_des,,"Whenever this unit suffers {effect1}, it suffers {number} additional {effect2} for each {effect3} it has then remove all {effect4}","Mỗi khi đơn vị này chịu {effect1}, nó sẽ chịu thêm {number} {effect2} với mỗi {effect3} mà nó đang có, sau đó loại bỏ tất cả {effect4}.",每当此单位承受{effect1}时，每有{effect3}便额外承受{number}{effect2}，然后移除所有{effect4}。,每當此單位承受{effect1}時，每有{effect3}便額外承受{number}{effect2}，然後移除所有{effect4}。,"Chaque fois que cette unité souffre de {effect1}, elle subit {number} {effect2} supplémentaires pour chaque {effect3} qu'elle a puis supprimez tous les {effect4}.",このユニットが{effect1}を受けるたびに、所持する{effect3}ごとに追加で{number} {effect2}を受け、その後すべての{effect4}を除去する。
+keyword313_des,,"Works when there are {number1}+ {effect1}, the next attack intent of the enemy will fail, then remove {number2} {effect2}.","Có hiệu lực khi có {number1}+ {effect1}, ý định tấn công tiếp theo của kẻ địch sẽ thất bại, sau đó loại bỏ {number2} {effect2}.",需要{number1}+个{effect1}时生效，敌人的下次攻击意图将失效，然后移除{number2}{effect2}。,需要{number1}+個{effect1}時生效，敵人的下次攻擊意圖將失效，然後移除{number2}{effect2}。,"Fonctionne lorsqu'il y a {number1}+ {effect1}, la prochaine intention d'attaque de l'ennemi échoue, puis supprime {number2}. {effect2}.",{effect1}が{number1}以上の時に発動し、敵の次の攻撃意図を失敗させ、{number2} {effect2}を除去する。
+keyword314_des,,"At the end of your turn, for each {effect2}, lose {number} {effect1} then remove all {effect3}.","Vào cuối lượt của bạn, mất {number} {effect1} với mỗi {effect2} sau đó loại bỏ tất cả {effect3}.",在你的回合结束时，每有{effect2}，便损失{number}{effect1}，然后移除所有{effect3}。,在你的回合結束時，每有{effect2}，便損失{number}{effect1}，然後移除所有{effect3}。,"À la fin de votre tour, pour chaque {effect2}, perdez {number} {effect1} puis retirez tous les {effect3}.",ターン終了時、{effect2}ごとに{number} {effect1}を失い、その後すべての{effect3}を除去する。
+keyword315_des,,"If this enemy has allies, whenever it attacks, it will choose a random ally as its target instead of you.
+Remove {number} {effect} when it takes damage.","Nếu kẻ địch này có đồng minh, mỗi khi tấn công, nó sẽ chọn một đồng minh ngẫu nhiên làm mục tiêu thay vì bạn.
+loại bỏ {number} {effect} khi nó nhận sát thương.","若此敌人有盟友，每当它攻击时，会随机选择一名盟友作为目标而非你。
+受到攻击时移除{number}{effect}。","若此敵人有隊友，每當它攻擊時，會隨機選擇一名隊友作為目標而非你。
+受到攻擊時移除{number}{effect}。","Si cet ennemi a des alliés, chaque fois qu'il attaque, il choisit un allié au hasard comme cible à votre place.
+Supprime {number} {effect} lorsqu'il subit des dégâts.","この敵は味方がいる場合、攻撃時にあなたではなくランダムな味方を対象にする。
+ダメージを受けると、{number} {effect}を除去する。"
+keyword316_des,,"If you kill this enemy first, gain {number} {icon_item}.","Nếu bạn tiêu diệt kẻ địch này trước, bạn sẽ nhận được {number} {icon_item}.",若你率先击败此敌人，获得{number}{icon_item}。,若你率先擊敗此敵人，獲得{number}{icon_item}。,"Si vous tuez cet ennemi en premier, gagnez {number} {icon_item}.",この敵を最初に倒すと、{number} {icon_item}を獲得する。
+keyword317_des,,"When get hit, a random ally takes damage equal to {percent} of it's {icon_maxhp}. 
+Drop {number} {item_name} into the machine.","Khi bị tấn công, một đồng minh ngẫu nhiên sẽ chịu sát thương bằng {percent} {icon_maxhp} của đồng minh đó.
+Thả {number} {item_name} vào cỗ máy.","受到攻击时，随机一名盟友承受等于其{icon_maxhp}{percent}的伤害。
+将{number}{item_name}投入机器。","受到攻擊時，隨機一名隊友承受等於其{icon_maxhp}{percent}的傷害。
+將{number}{item_name}投入機台。","Lorsqu'il se fait frapper, un allié aléatoire subit des dégâts égaux à {percent} de sa {icon_maxhp}.
+Déposez {number} {item_name} dans la Machine.","攻撃を受ける時、ランダムな味方は自身の{icon_maxhp}の{percent}分に等しいダメージを受ける。
+マシンに{item_name}を{number}個ドロップする。"
+keyword318_des,,"When this unit gets hit, for each {effect} it has, takes bonus {icon_pierce} damage equal to {percent} of its current {icon_hp}.","Khi đơn vị bị tấn công, nó sẽ phải chịu thêm sát thương từ {icon_pierce} bằng {percent} {icon_hp} hiện tại của nó với mỗi điểm cộng dồn của {effect}.",当此单位受到攻击时，每有{effect}便承受等于当前{icon_hp}{percent}的額外{icon_pierce}伤害。,當此單位受到攻擊時，每有{effect}便承受等於當前{icon_hp}{percent}的額外{icon_pierce}傷害。,"Lorsque cette unité se fait frapper, pour chaque {effect} qu'elle possède, elle subit des dégâts bonus {icon_pierce} égaux à {percent} de sa {icon_hp} actuelle.",このユニットが攻撃を受ける時、所持する{effect}ごとに、現在の{icon_hp}の{percent}分に等しい追加{icon_pierce}ダメージを受ける。
+keyword319_des,,"Whenever this unit attacks or inflict debuff, it has a {percent1} chance to miss then remove {number} {effect1}.
+This chance is increased by {percent2} for each {effect2} it has.","Mỗi khi đơn vị này tấn công hoặc gây hiệu ứng bất lợi, có {percent1} khả năng bị hụt sau đó loại bỏ {number} {effect1}.
+Cơ hội này tăng lên {percent2} với mỗi {effect2} mà nó có.","每当此单位攻击或施加減益时，有{percent1}的概率失误，然后移除{number}{effect1}。
+每有{effect2}，此概率提高{percent2}。","每當此單位攻擊或施加減益時，有{percent1}的機率失誤，然後移除{number}{effect1}。
+每有{effect2}，此機率提高{percent2}。","Chaque fois que cette unité attaque ou inflige un affaiblissement, elle a {percent1} de chances de rater puis de supprimer {number} {effect1}.
+Cette chance est augmentée de {percent2} pour chaque {effect2} qu'elle possède.","このユニットが攻撃またはデバフ付与時、{percent1}の確率でミスし、{number} {effect1}を除去する。
+この確率は所持する{effect2}ごとに{percent2}増加する。"
+keyword320_des,,"After {number} turns, this unit lose {percent} of {icon_maxhp}.","Sau {number} lượt, đơn vị này mất {percent} lượng {icon_maxhp} tối đa.",在{number}回合后，此单位失去{percent}{icon_maxhp}。,在{number}回合後，此單位失去{percent}{icon_maxhp}。,"Après {number} tours, cette unité perd {percent} de {icon_maxhp}.",{number}ターン後、このユニットは{icon_maxhp}を{percent}失う。
+keyword321_des,,"At the end of turn, remove {percent} {icon_block} per {effect1} then remove {number} {effect2}.","Vào cuối lượt chơi, loại bỏ {percent} {icon_block} với mỗi {effect1}, sau đó loại bỏ {number} {effect2}.",在回合结束时，每有{effect1}便移除{percent}{icon_block}，然后移除{number}{effect2}。,在回合結束時，每有{effect1}便移除{percent}{icon_block}，然後移除{number}{effect2}。,"A la fin du tour, retirez {percent} {icon_block} par {effect1} puis supprimez {number} {effect2}.",ターン終了時、{effect1}ごとに{icon_block}を{percent}減少させ、{number} {effect2}を除去する。
+keyword322_des,,"If this unit has more than {number1} {effect1}.
+Remove all {effect1} and gain {number2} {effect2}.","Nếu đơn vị này có nhiều hơn {number1} {effect1}.
+Loại bỏ tất cả {effect1} và nhận {number2} {effect2}.","若此单位拥有超过{number1}{effect1}。
+移除所有{effect1}并获得{number2}{effect2}。","若此單位擁有超過{number1}{effect1}。
+移除所有{effect1}並獲得{number2}{effect2}。","Si cette unité a plus de {number1} {effect1}.
+Supprimez tous les {effect1} et gagnez {number2}. {effect2}.",このユニットが{number1}以上の{effect1}を持つ場合、すべての{effect1}を除去し、{number2} {effect2}を獲得する。
+keyword323_des,,"Whenever this unit takes damage, {percent1} of that damage is converted to {icon_pierce} damage per {effect1}.
+At the end of unit's turn, remove {number} {effect4}","Mỗi khi đơn vị này nhận sát thương, {percent1} sát thương đó được chuyển đổi thành sát thương {icon_pierce} với mỗi {effect1}.
+Vào cuối lượt của đơn vị, loại bỏ {number} {effect4}","每当此单位受到伤害时，每有{effect1}便将该伤害的{percent1}转化为{icon_pierce}伤害。
+在单位回合结束时，移除{number}{effect4}","每當此單位受到傷害時，每有{effect1}便將該傷害的{percent1}轉化為{icon_pierce}傷害。
+在單位回合結束時，移除{number}{effect4}","Chaque fois que cette unité subit des dégâts, {percent1} de ces dégâts est converti en dégâts {icon_pierce} par {effect1}.
+À la fin du tour de l'unité, retirez {number} {effect4}","このユニットがダメージを受けるたびに、{effect1}ごとに、その{percent1}のダメージが{icon_pierce}ダメージに変換される。
+ユニットのターン終了時、{number} {effect4}を除去する。"
+keyword325_des,,"Whenever {effect1} has been triggered,unit will attack a random enemy (including itself)
+At the end of unit's turn, remove {number} {effect2}","Vào đầu lượt của đơn vị, nếu {effect1} được kích hoạt, nó sẽ tấn công một kẻ địch ngẫu nhiên (bao gồm cả chính nó).
+Vào cuối lượt của đơn vị, loại bỏ {number} {effect2}","每当{effect1}被触发时，单位将攻击随机敌人（包括自身）
+在单位回合结束时，移除{number}{effect2}","每當{effect1}被觸發時，單位將攻擊隨機敵人（包括自身）
+在單位回合結束時，移除{number}{effect2}","Lorsque {effect1} a été déclenché, l'unité attaque un ennemi au hasard (y compris elle-même).
+A la fin du tour de l'unité, supprimez {number} {effect2}","{effect1}が発動するたびに、ユニットがランダムな敵を攻撃する（自身も対象に含まれる）
+ユニットのターン終了時、{number} {effect2}を除去する。"
+keyword326_des,,"At the start of unit's turn, all enemies take damage equal to {percent} of this unit's {icon_maxhp} per {effect1}
+then remove {number} {effect2}","Khi bắt đầu lượt của đơn vị, tất cả kẻ địch chịu sát thương bằng {percent} {icon_maxhp} của đơn vị này mỗi {effect1}
+sau đó loại bỏ {number} {effect2}","在单位回合开始时，每有{effect1}，所有敌人承受等于此单位{icon_maxhp}{percent}的伤害
+然后移除{number}{effect2}","在單位回合開始時，每有{effect1}，所有敵人承受等於此單位{icon_maxhp}{percent}的傷害
+然後移除{number}{effect2}","Au début du tour de l'unité, tous les ennemis subissent des dégâts égaux à {percent} de la {icon_maxhp} par {effect1}
+puis retirer {number} {effect2}",ユニットのターン開始時、すべての敵は、{effect1}ごとにこのユニットの{icon_maxhp}の{percent}分に等しいダメージを受け、{number} {effect2}を除去する。
+keyword501_des,,Removed after a limited number of uses per battle.,Bị loại bỏ sau một số lần sử dụng giới hạn trong mỗi trận chiến.,每场战斗使用次数有限，用完后移除。,每場戰鬥使用次數有限，用完後移除。,Supprimée après un nombre limité d'utilisations par bataille.,戦闘中使用回数制限に達すると、解除される。
+keyword502_des,,"After {number} turns in the machine, this item disappears and inflicts {effect} on items in a small radius.","Sau {number} lượt trong máy, vật phẩm này sẽ biến mất và gây hiệu ứng {effect} lên các vật phẩm trong phạm vi nhỏ.",在机器中{number}回合后，此道具消失并对小范围内的道具施加{effect}。,在機台中{number}回合後，此道具消失並對小範圍內的道具施加{effect}。,"Après {number} tours dans la Machine, cet objet disparaît et inflige {effect} aux objets dans un petit rayon.",マシン内の{number}ターン経過後、このアイテムは消え、小範囲のアイテムに{effect}を付与する。
+keyword503_des,,Inflict {number} {effect} on target enemy and {number2} {effect2} on yourself.,Gây {number} hiệu ứng {effect} lên kẻ địch mục tiêu và {number2} {effect2} lên bản thân.,对目标敌人施加{number}{effect}，同时对自身施加{number2}{effect2}。,對目標敵人施加{number}{effect}，同時對自身施加{number2}{effect2}。,Infligez {number} {effect} à l'ennemi ciblé et {number2} {effect2} à vous-même.,対象の敵に{number} {effect}を付与し、自身に{number2} {effect2}を付与する。
+keyword506_des,,This item jumps around unpredictably.,Mục này thay đổi một cách khó lường.,此道具会不规则地四处弹跳。,此道具會不規則地四處彈跳。,Cet objet se déplace de manière imprévisible.,このアイテムは予測不能に跳ね回る。
+keyword507_des,,Decrease size by {percent}.,Giảm kích thước đi {percent}.,尺寸缩小{percent}。,尺寸縮小{percent}。,Diminuer la taille de {percent}.,サイズを{percent}減少させる。
+keyword508_des,,Increase size by {percent}.,Tăng kích thước lên {percent}.,尺寸增大{percent}。,尺寸增大{percent}。,Augmenter la taille de {percent}.,サイズを{percent}増加させる。
+keyword509_des,,This item deal crit damage when use.,Vật phẩm này gây sát thương chí mạng khi sử dụng.,使用时此道具造成暴击伤害。,使用時此道具造成暴擊傷害。,Cet objet inflige des Infligâts crit lorsqu'il est utilisé.,このアイテムは使用時に会心ダメージを与える。
+keyword510_des,,This item deal {icon_pierce} damage.,Vật phẩm này gây ra sát thương {icon_pierce}.,此道具造成{icon_pierce}伤害。,此道具造成{icon_pierce}傷害。,Cet objet inflige des Infligâts {icon_pierce}.,このアイテムは{icon_pierce}ダメージを与える。
+keyword511_des,,This item trigger 1 extra time when use.,Vật phẩm này kích hoạt thêm 1 lần khi sử dụng.,使用时此道具额外触发1次。,使用時此道具額外觸發1次。,Cet objet seclenche 1 fois de plus lors de son utilisation.,このアイテムは使用時に追加で1回発動する。
+keyword512_des,,Increase [{percent} ATK] damage.,Tăng [{percent} ATK] sát thương .,增加[{percent}攻击]伤害。,增加[{percent}攻擊]傷害。,Augmente les dégâts de [{percent} ATK].,[{percent} 攻撃力]ダメージを増加させる。
+keyword513_des,,Bounce times: {number},Số lần nảy: {number},弹跳次数：{number},彈跳次數：{number},Nombre de rebonds : {number},バウンド回数：{number}
+keyword514_des,,Attack times: {number},Số lần đánh: {number},攻击次数：{number},攻擊次數：{number},Nombre d'attaques : {number},攻撃回数：{number}
+keyword516_des,,{effect} absorbed: {number},{effect} đã hấp thụ: {number},{effect}已吸收：{number},{effect}已吸收：{number},{effect} absorbé : {number},吸収した{effect}：{number}
+keyword519_des,,Current energy point: {number},Điểm năng lượng hiện tại: {number},当前能量值：{number},當前能量值：{number},Point d'énergie actuel : {number},現在のエネルギーポイント：{number}
+remove_end_turn,,"At the end of unit's turn, remove {number} {effect}.","Vào cuối lượt của đơn vị, loại bỏ {number} {effect}.",在单位回合结束时，移除{number}{effect}。,在單位回合結束時，移除{number}{effect}。,"À la fin du tour de l'unité, supprimez {number} {effect}.",ユニットのターン終了時、{number} {effect}を除去する。
+remove_start_turn,,"At the start of unit's turn, remove {number} {effect}.","Khi bắt đầu lượt chơi, loại bỏ {number} {effect}.",在单位回合开始时，移除{number}{effect}。,在單位回合開始時，移除{number}{effect}。,"Au début du tour de l'unité, supprimez {number} {effect}.",ユニットのターン開始時、{number} {effect}を除去する。
+turn_fang_stance,,"If this unit didn't lost {icon_hp} in turn, {effect1} change to {effect2}","Nếu đơn vị này không mất {icon_hp} trong lượt, {effect1} chuyển sang {effect2}.",若此单位在回合中未损失{icon_hp}，{effect1}变为{effect2},若此單位在回合中未損失{icon_hp}，{effect1}變為{effect2},"Si cette unité n'a pas perdu {icon_hp} à son tour, {effect1} se transforme en {effect2}",このユニットがそのターン中に{icon_hp}を失わなかった場合、{effect1}は{effect2}に変化される。
+turn_thorn_stance,,"Whenever this unit lost more than {percent} {icon_maxhp} in turn, {effect1} change to {effect2}","Khi đơn vị này mất hơn {percent} {icon_maxhp} trong lượt, {effect1} chuyển sang {effect2}.",每当此单位在回合中损失超过{percent}{icon_maxhp}时，{effect1}变为{effect2},每當此單位在回合中損失超過{percent}{icon_maxhp}時，{effect1}變為{effect2},"Chaque fois que cette unité a perdu plus de {percent} {icon_maxhp} à son tour, {effect1} devient {effect2}",このユニットがそのターン中に{percent}以上の{icon_maxhp}を失った場合、{effect1}は{effect2}に変化される。
+101,,<sprite name=icon_currenthealth> Health,<sprite name=icon_currenthealth> Máu,<sprite name=icon_currenthealth> 生命值,<sprite name=icon_currenthealth> 生命值,<sprite name=icon_currenthealth> Santé,<sprite name=icon_currenthealth> 体力
+102,,<sprite name=icon_keyword_102> Block,<sprite name=icon_keyword_102> Giáp,<sprite name=icon_keyword_102> 格挡,<sprite name=icon_keyword_102> 格擋,<sprite name=icon_keyword_102> Blocage,<sprite name=icon_keyword_102> ブロック
+103,,<sprite name=icon_keyword_103> Pierce,<sprite name=icon_keyword_103> Xuyên Giáp,<sprite name=icon_keyword_103> 穿透,<sprite name=icon_keyword_103> 穿透,<sprite name=icon_keyword_103> Pierce,<sprite name=icon_keyword_103> 貫通
+104,,<sprite name=icon_keyword_104> Mana,<sprite name=icon_keyword_104> Năng lượng,<sprite name=icon_keyword_104> 法力,<sprite name=icon_keyword_104> 法力,<sprite name=icon_keyword_104> Mana,<sprite name=icon_keyword_104> マナ
+105,,<sprite name=icon_keyword_105> Crit,<sprite name=icon_keyword_105> Chí mạng,<sprite name=icon_keyword_105> 暴击,<sprite name=icon_keyword_105> 暴擊,<sprite name=icon_keyword_105> CRIT,<sprite name=icon_keyword_105> 会心
+106,,Water,Nước,水,水,L'eau,水
+107,,Metal,Kim loại,金属,金屬,Métal,金属
+108,,<sprite name=icon_keyword_108> Magic,<sprite name=icon_keyword_108> Phép thuật,<sprite name=icon_keyword_108> 魔法,<sprite name=icon_keyword_108> 魔法,<sprite name=icon_keyword_108> Magie,<sprite name=icon_keyword_108> 魔法
+109,,<sprite name=icon_keyword_109> Execute,<sprite name=icon_keyword_109> Kết liễu,<sprite name=icon_keyword_109> 即死,<sprite name=icon_keyword_109> 即死,<sprite name=icon_keyword_109> Exécuter,<sprite name=icon_keyword_109> 処刑
+110,,Nature HP,HP thiên nhiên,自然生命值,自然生命值,Nature HP,自然体力
+111,,Shadow HP,HP hắc ám,暗影生命值,暗影生命值,Ombre HP,影体力
+201,,<sprite name=icon_keyword_201> Strength,<sprite name=icon_keyword_201> Sức mạnh,<sprite name=icon_keyword_201> 力量,<sprite name=icon_keyword_201> 力量,<sprite name=icon_keyword_201> Force,<sprite name=icon_keyword_201> 筋力
+202,,<sprite name=icon_keyword_202> Life steal,<sprite name=icon_keyword_202> Hút máu,<sprite name=icon_keyword_202> 生命偷取,<sprite name=icon_keyword_202> 生命偷取,<sprite name=icon_keyword_202> Vol de vie,<sprite name=icon_keyword_202> ライフスティール
+203,,<sprite name=icon_keyword_203> Thorn,<sprite name=icon_keyword_203> Gai,<sprite name=icon_keyword_203> 荆棘,<sprite name=icon_keyword_203> 荊棘,<sprite name=icon_keyword_203> Épine,<sprite name=icon_keyword_203> トゲ
+204,,<sprite name=icon_keyword_204> Evasion,<sprite name=icon_keyword_204> Né tránh,<sprite name=icon_keyword_204> 闪避,<sprite name=icon_keyword_204> 閃避,<sprite name=icon_keyword_204> Evasion,<sprite name=icon_keyword_204> 回避
+205,,<sprite name=icon_keyword_205> Nature,<sprite name=icon_keyword_205> Thiên nhiên,<sprite name=icon_keyword_205> 自然,<sprite name=icon_keyword_205> 自然,<sprite name=icon_keyword_205> Nature,<sprite name=icon_keyword_205> 自然
+206,,<sprite name=icon_keyword_206> Regenerate,<sprite name=icon_keyword_206> Hồi phục,<sprite name=icon_keyword_206> 再生,<sprite name=icon_keyword_206> 再生,<sprite name=icon_keyword_206> Régénérer,<sprite name=icon_keyword_206> 再生
+207,,<sprite name=icon_keyword_207> Invincible,<sprite name=icon_keyword_207> Bất khả chiến bại,<sprite name=icon_keyword_207> 无敌,<sprite name=icon_keyword_207> 無敵,<sprite name=icon_keyword_207> Invincible,<sprite name=icon_keyword_207> 無敵
+208,,<sprite name=icon_keyword_208> Safeguard,<sprite name=icon_keyword_208> Bảo vệ,<sprite name=icon_keyword_208> 守护,<sprite name=icon_keyword_208> 守護,<sprite name=icon_keyword_208> Bouclier,<sprite name=icon_keyword_208> 守護
+209,,<sprite name=icon_keyword_209> Flameproof,<sprite name=icon_keyword_209> Kháng lửa,<sprite name=icon_keyword_209> 防火,<sprite name=icon_keyword_209> 防火,<sprite name=icon_keyword_209> Ignifugé,<sprite name=icon_keyword_209> 耐炎
+210,,<sprite name=icon_keyword_210> Poison Resistance,<sprite name=icon_keyword_210> Kháng độc,<sprite name=icon_keyword_210> 毒素抗性,<sprite name=icon_keyword_210> 毒素抗性,<sprite name=icon_keyword_210> Résist. Poison,<sprite name=icon_keyword_210> 毒耐性
+211,,<sprite name=icon_keyword_211> Charge,<sprite name=icon_keyword_211> Sạc điện,<sprite name=icon_keyword_211> 蓄力,<sprite name=icon_keyword_211> 蓄力,<sprite name=icon_keyword_211> Charge,<sprite name=icon_keyword_211> チャージ
+212,,<sprite name=icon_keyword_212> Icebreaker,<sprite name=icon_keyword_212> Kháng Băng,<sprite name=icon_keyword_212> 破冰,<sprite name=icon_keyword_212> 破冰,<sprite name=icon_keyword_212> Icebreaker,<sprite name=icon_keyword_212> 氷砕き
+213,,<sprite name=icon_keyword_213> Sustain,<sprite name=icon_keyword_213> Duy trì,<sprite name=icon_keyword_213> 持续,<sprite name=icon_keyword_213> 持久,<sprite name=icon_keyword_213> Durabilité,<sprite name=icon_keyword_213> 維持力
+214,,<sprite name=icon_keyword_214> Power up,<sprite name=icon_keyword_214> Tăng sức mạnh,<sprite name=icon_keyword_214> 强化,<sprite name=icon_keyword_214> 強化,<sprite name=icon_keyword_214> Montée en puissance,<sprite name=icon_keyword_214> 強化
+215,,<sprite name=icon_keyword_215> Long Bow,<sprite name=icon_keyword_215> Cung dài,<sprite name=icon_keyword_215> 长弓,<sprite name=icon_keyword_215> 長弓,<sprite name=icon_keyword_215> Arc long,<sprite name=icon_keyword_215> 長弓
+216,,<sprite name=icon_keyword_216> Crossbow,<sprite name=icon_keyword_216> Nỏ,<sprite name=icon_keyword_216> 弩,<sprite name=icon_keyword_216> 弩,<sprite name=icon_keyword_216> Arbalète,<sprite name=icon_keyword_216> 弩
+217,,<sprite name=icon_keyword_217> Sharp sword,<sprite name=icon_keyword_217> Kiếm sắc,<sprite name=icon_keyword_217> 利剑,<sprite name=icon_keyword_217> 利劍,<sprite name=icon_keyword_217> Épée tranchante,<sprite name=icon_keyword_217> 鋭刃
+218,,<sprite name=icon_keyword_218> Plague,<sprite name=icon_keyword_218> Dịch hạch,<sprite name=icon_keyword_218> 瘟疫,<sprite name=icon_keyword_218> 瘟疫,<sprite name=icon_keyword_218> Peste,<sprite name=icon_keyword_218> 疫病
+219,,<sprite name=icon_keyword_219> Bonefall,<sprite name=icon_keyword_219> Xương rơi,<sprite name=icon_keyword_219> 落骨,<sprite name=icon_keyword_219> 落骨,<sprite name=icon_keyword_219> Bonefall,<sprite name=icon_keyword_219> ボーンフォール
+220,,<sprite name=icon_keyword_220> Rest,<sprite name=icon_keyword_220> Nghỉ ngơi,<sprite name=icon_keyword_220> 休息,<sprite name=icon_keyword_220> 休息,<sprite name=icon_keyword_220> Repos,<sprite name=icon_keyword_220> 休息
+221,,<sprite name=icon_keyword_221> Taunt,<sprite name=icon_keyword_221> Khiêu khích,<sprite name=icon_keyword_221> 嘲讽,<sprite name=icon_keyword_221> 嘲諷,<sprite name=icon_keyword_221> Provoc,<sprite name=icon_keyword_221> 挑発
+223,,<sprite name=icon_keyword_223> Split,<sprite name=icon_keyword_223> Tách,<sprite name=icon_keyword_223> 分裂,<sprite name=icon_keyword_223> 分裂,<sprite name=icon_keyword_223> Split,<sprite name=icon_keyword_223> 分裂
+224,,<sprite name=icon_keyword_224> Rally,<sprite name=icon_keyword_224> Khích lệ,<sprite name=icon_keyword_224> 集结,<sprite name=icon_keyword_224> 集結,<sprite name=icon_keyword_224> Rallye,<sprite name=icon_keyword_224> ラリー
+225,,<sprite name=icon_keyword_225> Fury,<sprite name=icon_keyword_225> Cơn thịnh nộ,<sprite name=icon_keyword_225> 狂怒,<sprite name=icon_keyword_225> 狂怒,<sprite name=icon_keyword_225> Furie,<sprite name=icon_keyword_225> 激怒
+226,,<sprite name=icon_keyword_226> Stone Heart,<sprite name=icon_keyword_226> Trái tim đá,<sprite name=icon_keyword_226> 石心,<sprite name=icon_keyword_226> 石心,<sprite name=icon_keyword_226> Cœur de pierre,<sprite name=icon_keyword_226> 石の心
+228,,<sprite name=icon_keyword_228> Evolution,<sprite name=icon_keyword_228> Tiến hóa,<sprite name=icon_keyword_228> 进化,<sprite name=icon_keyword_228> 進化,<sprite name=icon_keyword_228> Evolution,<sprite name=icon_keyword_228> 進化
+229,,<sprite name=icon_keyword_229> Fallback,<sprite name=icon_keyword_229> Dự phòng,<sprite name=icon_keyword_229> 退缩,<sprite name=icon_keyword_229> 退縮,<sprite name=icon_keyword_229> Fallback,<sprite name=icon_keyword_229> 後退
+230,,<sprite name=icon_keyword_230> Immortal,<sprite name=icon_keyword_230> Bất tử,<sprite name=icon_keyword_230> 不朽,<sprite name=icon_keyword_230> 不朽,<sprite name=icon_keyword_230> Immortel,<sprite name=icon_keyword_230> 不死
+231,,<sprite name=icon_keyword_231> Obstacle,<sprite name=icon_keyword_231> Chướng ngại vật,<sprite name=icon_keyword_231> 障碍物,<sprite name=icon_keyword_231> 障礙物,<sprite name=icon_keyword_231> Obstacle,<sprite name=icon_keyword_231> 障害物
+232,,<sprite name=icon_keyword_232> Permanent Taunt,<sprite name=icon_keyword_232> Khiêu khích vĩnh viễn,<sprite name=icon_keyword_232> 永久嘲讽,<sprite name=icon_keyword_232> 永久嘲諷,<sprite name=icon_keyword_232> Provoc. permanente,<sprite name=icon_keyword_232> 永続挑発
+233,,<sprite name=icon_keyword_233> Transform,<sprite name=icon_keyword_233> Biến đổi,<sprite name=icon_keyword_233> 变形,<sprite name=icon_keyword_233> 變形,<sprite name=icon_keyword_233> Transformer,<sprite name=icon_keyword_233> 変化
+234,,<sprite name=icon_keyword_234> Counterstrike,<sprite name=icon_keyword_234> Phản công,<sprite name=icon_keyword_234> 反击,<sprite name=icon_keyword_234> 反擊,<sprite name=icon_keyword_234> Contre-attaque,<sprite name=icon_keyword_234> 反撃
+235,,<sprite name=icon_keyword_235> Revive,<sprite name=icon_keyword_235> Hồi sinh,<sprite name=icon_keyword_235> 复活,<sprite name=icon_keyword_235> 復活,<sprite name=icon_keyword_235> Revivre,<sprite name=icon_keyword_235> 復活
+236,,<sprite name=icon_keyword_236> Increase CRIT,<sprite name=icon_keyword_236> Tăng Chí mạng,<sprite name=icon_keyword_236> 提升暴击,<sprite name=icon_keyword_236> 提升暴擊,<sprite name=icon_keyword_236> Augmenter le CRIT,<sprite name=icon_keyword_236> 会心率の上昇
+237,,<sprite name=icon_keyword_237> Toxic Skin,<sprite name=icon_keyword_237> Da độc,<sprite name=icon_keyword_237> 毒皮,<sprite name=icon_keyword_237> 毒皮,<sprite name=icon_keyword_237> Peau Toxique,<sprite name=icon_keyword_237> 毒の皮膚
+238,,<sprite name=icon_keyword_238> Frozen Hide,<sprite name=icon_keyword_238> Giáp đông lạnh,<sprite name=icon_keyword_238> 冰甲,<sprite name=icon_keyword_238> 冰甲,<sprite name=icon_keyword_238> Peau Gelée,<sprite name=icon_keyword_238> 凍結の皮膚
+239,,<sprite name=icon_keyword_239> Fire Skin,<sprite name=icon_keyword_239> Da lửa,<sprite name=icon_keyword_239> 火皮,<sprite name=icon_keyword_239> 火皮,<sprite name=icon_keyword_239> Peau de feu,<sprite name=icon_keyword_239> 炎の皮膚
+240,,<sprite name=icon_keyword_240> Golden Hunger,<sprite name=icon_keyword_240> Kẻ hám vàng,<sprite name=icon_keyword_240> 黄金饥渴,<sprite name=icon_keyword_240> 黃金飢渴,<sprite name=icon_keyword_240> Faim d'or,<sprite name=icon_keyword_240> 黄金の飢え
+241,,<sprite name=icon_keyword_241> Electric Skin,<sprite name=icon_keyword_241> Da điện,<sprite name=icon_keyword_241> 电皮,<sprite name=icon_keyword_241> 電皮,<sprite name=icon_keyword_241> Peau électrique,<sprite name=icon_keyword_241> 電気の皮膚
+242,,<sprite name=icon_keyword_242> Cold Skin,<sprite name=icon_keyword_242> Da lạnh,<sprite name=icon_keyword_242> 寒皮,<sprite name=icon_keyword_242> 寒皮,<sprite name=icon_keyword_242> Peau de glace,<sprite name=icon_keyword_242> 冷気の皮膚
+243,,<sprite name=icon_keyword_243> Safety First,<sprite name=icon_keyword_243> An toàn là trên hết,<sprite name=icon_keyword_243> 安全第一,<sprite name=icon_keyword_243> 安全第一,<sprite name=icon_keyword_243> La sécurité avant tout,<sprite name=icon_keyword_243> 安全第一
+244,,<sprite name=icon_keyword_244> Frozen Palace,<sprite name=icon_keyword_244> Cung điện băng giá,<sprite name=icon_keyword_244> 冰宫,<sprite name=icon_keyword_244> 冰宮,<sprite name=icon_keyword_244> Frozen Palace,<sprite name=icon_keyword_244> 凍てつく宮殿
+245,,<sprite name=icon_keyword_245> Gluttonous,<sprite name=icon_keyword_245> Tham ăn,<sprite name=icon_keyword_245> 贪食,<sprite name=icon_keyword_245> 貪食,<sprite name=icon_keyword_245> Glouton,<sprite name=icon_keyword_245> 貪欲
+246,,<sprite name=icon_keyword_246> Fang Stance,<sprite name=icon_keyword_246> Thế công,<sprite name=icon_keyword_246> 獠牙姿态,<sprite name=icon_keyword_246> 獠牙姿態,<sprite name=icon_keyword_246> Posture du croc,<sprite name=icon_keyword_246> 牙の構え
+247,,<sprite name=icon_keyword_247> Thorn Stance,<sprite name=icon_keyword_247> Thế thủ,<sprite name=icon_keyword_247> 荆棘姿态,<sprite name=icon_keyword_247> 荊棘姿態,<sprite name=icon_keyword_247> Posture d'épines,<sprite name=icon_keyword_247> 棘の構え
+248,,<sprite name=icon_keyword_248> Poisonbound,<sprite name=icon_keyword_248> Đầu độc,<sprite name=icon_keyword_248> 毒缚,<sprite name=icon_keyword_248> 毒縛,<sprite name=icon_keyword_248> Poisonbound,<sprite name=icon_keyword_248> 毒縛
+249,,<sprite name=icon_keyword_249> Electric Resistance,<sprite name=icon_keyword_249> Điện trở,<sprite name=icon_keyword_249> 电阻,<sprite name=icon_keyword_249> 電阻,<sprite name=icon_keyword_249> Résistance électrique,<sprite name=icon_keyword_249> 電撃耐性
+250,,<sprite name=icon_keyword_250> Ember Power,<sprite name=icon_keyword_250> Hỏa ấn,<sprite name=icon_keyword_250> 烬焰之力,<sprite name=icon_keyword_250> 燼焰之力,<sprite name=icon_keyword_250> Puissance de la braise,<sprite name=icon_keyword_250> 燃え上がる力
+251,,<sprite name=icon_keyword_251> Phoenix Rebirth,<sprite name=icon_keyword_251> Phượng hoàng tái sinh,<sprite name=icon_keyword_251> 凤凰重生,<sprite name=icon_keyword_251> 鳳凰重生,<sprite name=icon_keyword_251> Phoenix Rebirth,<sprite name=icon_keyword_251> フェニックスの再生
+252,,<sprite name=icon_keyword_252> Resonance,<sprite name=icon_keyword_252> Cộng hưởng,<sprite name=icon_keyword_252> 共鸣,<sprite name=icon_keyword_252> 共鳴,<sprite name=icon_keyword_252> Résonance,<sprite name=icon_keyword_252> 共鳴
+253,,<sprite name=icon_keyword_253> Aether Regenerate,<sprite name=icon_keyword_253> Hồi phục Aether,<sprite name=icon_keyword_253> 以太再生,<sprite name=icon_keyword_253> 以太再生,<sprite name=icon_keyword_253> Régénération de l'éther,<sprite name=icon_keyword_253> エーテル再生
+254,,<sprite name=icon_keyword_254> Elemental Resistance,<sprite name=icon_keyword_254> Kháng nguyên tố,<sprite name=icon_keyword_254> 元素抗性,<sprite name=icon_keyword_254> 元素抗性,<sprite name=icon_keyword_254> Résistance élémentaire,<sprite name=icon_keyword_254> 属性耐性
+255,,<sprite name=icon_keyword_255> Aether,<sprite name=icon_keyword_255> Aether,<sprite name=icon_keyword_255> 以太,<sprite name=icon_keyword_255> 以太,<sprite name=icon_keyword_255> Ether,<sprite name=icon_keyword_255> エーテル
+256,,<sprite name=icon_keyword_256> Dark Instinct,<sprite name=icon_keyword_256> Bản năng bóng đêm,<sprite name=icon_keyword_256> 暗影本能,<sprite name=icon_keyword_256> 暗影本能,<sprite name=icon_keyword_256> Dark Instinct,<sprite name=icon_keyword_256> 闇の本能
+257,,<sprite name=icon_keyword_257> Magic Broom,<sprite name=icon_keyword_257> Chổi thần kỳ,<sprite name=icon_keyword_257> 魔法扫帚,<sprite name=icon_keyword_257> 魔法掃帚,<sprite name=icon_keyword_257> Balai magique,<sprite name=icon_keyword_257> 魔法の箒
+301,,<sprite name=icon_keyword_301> Poison,<sprite name=icon_keyword_301> Độc,<sprite name=icon_keyword_301> 中毒,<sprite name=icon_keyword_301> 中毒,<sprite name=icon_keyword_301> Poison,<sprite name=icon_keyword_301> 毒
+302,,<sprite name=icon_keyword_302> Burn,<sprite name=icon_keyword_302> Đốt cháy,<sprite name=icon_keyword_302> 燃烧,<sprite name=icon_keyword_302> 燃燒,<sprite name=icon_keyword_302> Brûler,<sprite name=icon_keyword_302> 燃焼
+303,,<sprite name=icon_keyword_303> Freeze,<sprite name=icon_keyword_303> Đóng băng,<sprite name=icon_keyword_303> 冰冻,<sprite name=icon_keyword_303> 冰凍,<sprite name=icon_keyword_303> Geler,<sprite name=icon_keyword_303> 凍結
+304,,<sprite name=icon_keyword_304> Sudden Death,<sprite name=icon_keyword_304> Cái chết bất ngờ,<sprite name=icon_keyword_304> 突然死亡,<sprite name=icon_keyword_304> 突然死亡,<sprite name=icon_keyword_304> Mort subite,<sprite name=icon_keyword_304> 即死
+305,,<sprite name=icon_keyword_305> Weak,<sprite name=icon_keyword_305> Yếu,<sprite name=icon_keyword_305> 虚弱,<sprite name=icon_keyword_305> 虛弱,<sprite name=icon_keyword_305> Faible,<sprite name=icon_keyword_305> 弱体
+306,,<sprite name=icon_keyword_306> Vulnerable,<sprite name=icon_keyword_306> Tổn thương,<sprite name=icon_keyword_306> 易伤,<sprite name=icon_keyword_306> 易傷,<sprite name=icon_keyword_306> Vulnérable,<sprite name=icon_keyword_306> 脆弱
+307,,<sprite name=icon_keyword_307> Bleed,<sprite name=icon_keyword_307> Chảy máu,<sprite name=icon_keyword_307> 流血,<sprite name=icon_keyword_307> 流血,<sprite name=icon_keyword_307> Saignement,<sprite name=icon_keyword_307> 出血
+308,,<sprite name=icon_keyword_308> Time bomb,<sprite name=icon_keyword_308> Bom hẹn giờ,<sprite name=icon_keyword_308> 定时炸弹,<sprite name=icon_keyword_308> 定時炸彈,<sprite name=icon_keyword_308> Bombe à retardement,<sprite name=icon_keyword_308> 時限爆弾
+309,,<sprite name=icon_keyword_309> Bind,<sprite name=icon_keyword_309> Liên kết,<sprite name=icon_keyword_309> 束缚,<sprite name=icon_keyword_309> 束縛,<sprite name=icon_keyword_309> Lier,<sprite name=icon_keyword_309> 拘束
+310,,<sprite name=icon_keyword_310> Shadow,<sprite name=icon_keyword_310> Bóng tối,<sprite name=icon_keyword_310> 暗影,<sprite name=icon_keyword_310> 暗影,<sprite name=icon_keyword_310> Ombre,<sprite name=icon_keyword_310> 影
+311,,<sprite name=icon_keyword_311> Shock,<sprite name=icon_keyword_311> Giật điện,<sprite name=icon_keyword_311> 电击,<sprite name=icon_keyword_311> 電擊,<sprite name=icon_keyword_311> Choc,<sprite name=icon_keyword_311> 感電
+312,,<sprite name=icon_keyword_312> Grease,<sprite name=icon_keyword_312> Dầu Mỡ,<sprite name=icon_keyword_312> 油脂,<sprite name=icon_keyword_312> 油脂,<sprite name=icon_keyword_312> Graisse,<sprite name=icon_keyword_312> 油まみれ
+313,,<sprite name=icon_keyword_313> Wet,<sprite name=icon_keyword_313> Ướt,<sprite name=icon_keyword_313> 潮湿,<sprite name=icon_keyword_313> 潮濕,<sprite name=icon_keyword_313> Humide,<sprite name=icon_keyword_313> 濡れ
+314,,<sprite name=icon_keyword_314> Doping,<sprite name=icon_keyword_314> Thuốc lắc,<sprite name=icon_keyword_314> 兴奋剂,<sprite name=icon_keyword_314> 興奮劑,<sprite name=icon_keyword_314> Dopage,<sprite name=icon_keyword_314> ドーピング
+315,,<sprite name=icon_keyword_315> Charm,<sprite name=icon_keyword_315> Mê hoặc,<sprite name=icon_keyword_315> 魅惑,<sprite name=icon_keyword_315> 魅惑,<sprite name=icon_keyword_315> Charme,<sprite name=icon_keyword_315> 魅了
+316,,<sprite name=icon_keyword_316> Bounty Bonus,<sprite name=icon_keyword_316> Tiền thưởng mục tiêu,<sprite name=icon_keyword_316> 赏金加成,<sprite name=icon_keyword_316> 賞金加成,<sprite name=icon_keyword_316> Bonus de prime,<sprite name=icon_keyword_316> 報酬ボーナス
+317,,<sprite name=icon_keyword_317> Rock Blast,<sprite name=icon_keyword_317> Đá văng,<sprite name=icon_keyword_317> 岩爆,<sprite name=icon_keyword_317> 岩爆,<sprite name=icon_keyword_317> Explosion de rochers,<sprite name=icon_keyword_317> 岩砕き
+318,,<sprite name=icon_keyword_318> Wound,<sprite name=icon_keyword_318> Vết thương,<sprite name=icon_keyword_318> 创伤,<sprite name=icon_keyword_318> 創傷,<sprite name=icon_keyword_318> Plaie,<sprite name=icon_keyword_318> 傷
+319,,<sprite name=icon_keyword_319> Blind,<sprite name=icon_keyword_319> Mù,<sprite name=icon_keyword_319> 致盲,<sprite name=icon_keyword_319> 致盲,<sprite name=icon_keyword_319> Aveugle,<sprite name=icon_keyword_319> 盲目
+320,,<sprite name=icon_keyword_320> Garrote Wire,<sprite name=icon_keyword_320> Dây thắt,<sprite name=icon_keyword_320> 绞索,<sprite name=icon_keyword_320> 絞索,<sprite name=icon_keyword_320> Fil de garrot,<sprite name=icon_keyword_320> 絞殺ワイヤー
+321,,<sprite name=icon_keyword_321> Corrosive,<sprite name=icon_keyword_321> Ăn mòn,<sprite name=icon_keyword_321> 腐蚀,<sprite name=icon_keyword_321> 腐蝕,<sprite name=icon_keyword_321> Corrosif,<sprite name=icon_keyword_321> 腐食性
+322,,<sprite name=icon_keyword_322> Overfed,<sprite name=icon_keyword_322> Đầy bụng,<sprite name=icon_keyword_322> 过饱,<sprite name=icon_keyword_322> 過飽,<sprite name=icon_keyword_322> Suralimenté,<sprite name=icon_keyword_322> 過食
+323,,<sprite name=icon_keyword_323> Frostbite,<sprite name=icon_keyword_323> Bỏng lạnh,<sprite name=icon_keyword_323> 冻伤,<sprite name=icon_keyword_323> 凍傷,<sprite name=icon_keyword_323> Frostbite,<sprite name=icon_keyword_323> 凍傷
+324,,<sprite name=icon_keyword_324> Pandora Curse,<sprite name=icon_keyword_324> Lời nguyền Pandora,<sprite name=icon_keyword_324> 潘多拉诅咒,<sprite name=icon_keyword_324> 潘朵拉詛咒,<sprite name=icon_keyword_324> Malédiction de Pandore,<sprite name=icon_keyword_324> パンドラの呪い
+325,,<sprite name=icon_keyword_325> Obedience,<sprite name=icon_keyword_325> Lệnh của Nữ hoàng,<sprite name=icon_keyword_325> 服从,<sprite name=icon_keyword_325> 服從,<sprite name=icon_keyword_325> Obéissance,<sprite name=icon_keyword_325> 服従
+326,,<sprite name=icon_keyword_326> Overheat,<sprite name=icon_keyword_326> Quá Tải,<sprite name=icon_keyword_326> 过热,<sprite name=icon_keyword_326> 過熱,<sprite name=icon_keyword_326> Gavé,<sprite name=icon_keyword_326> オーバーヒート
+501,,<sprite name=icon_keyword_501> Consume,<sprite name=icon_keyword_501> Tiêu thụ,<sprite name=icon_keyword_501> 消耗,<sprite name=icon_keyword_501> 消耗,<sprite name=icon_keyword_501> Consommer,<sprite name=icon_keyword_501> 消費
+502,,<sprite name=icon_keyword_502> Fire,<sprite name=icon_keyword_502> Lửa,<sprite name=icon_keyword_502> 火焰,<sprite name=icon_keyword_502> 火焰,<sprite name=icon_keyword_502> Feu,<sprite name=icon_keyword_502> 火
+503,,<sprite name=icon_keyword_503> Toxic,<sprite name=icon_keyword_503> Tẩm Độc,<sprite name=icon_keyword_503> 剧毒,<sprite name=icon_keyword_503> 劇毒,<sprite name=icon_keyword_503> Toxique,<sprite name=icon_keyword_503> 毒
+504,,<sprite name=icon_keyword_504> Electric,<sprite name=icon_keyword_504> Điện,<sprite name=icon_keyword_504> 闪电,<sprite name=icon_keyword_504> 閃電,<sprite name=icon_keyword_504> Électrique,<sprite name=icon_keyword_504> 電気
+505,,<sprite name=icon_keyword_505> Ice,<sprite name=icon_keyword_505> Băng,<sprite name=icon_keyword_505> 冰,<sprite name=icon_keyword_505> 冰,<sprite name=icon_keyword_505> Glace,<sprite name=icon_keyword_505> 氷
+515,,<sprite name=icon_keyword_515> Darkness,<sprite name=icon_keyword_515> Bóng tối,<sprite name=icon_keyword_515> 暗黑,<sprite name=icon_keyword_515> 暗黑,<sprite name=icon_keyword_515> Ténèbres,<sprite name=icon_keyword_515> 闇
+518,,<sprite name=icon_keyword_518> Humid,<sprite name=icon_keyword_518> Ẩm ướt,<sprite name=icon_keyword_518> 潮湿,<sprite name=icon_keyword_518> 潮濕,<sprite name=icon_keyword_518> Humide,<sprite name=icon_keyword_518> 湿気
+keywordArrow_name,,<sprite name=icon_arrow> Arrow,<sprite name=icon_arrow> Mũi tên,<sprite name=icon_arrow> 箭矢,<sprite name=icon_arrow> 箭矢,<sprite name=icon_arrow> Flèche,<sprite name=icon_arrow> 矢
+keywordAttack_name,,<sprite name=icon_attack> Attack,<sprite name=icon_attack> Tấn công,<sprite name=icon_attack> 攻击,<sprite name=icon_attack> 攻擊,<sprite name=icon_attack> Attaque,<sprite name=icon_attack> 攻撃
+keywordAura_name,,<sprite name=icon_aura> Aura,<sprite name=icon_aura> Hào quang,<sprite name=icon_aura> 光环,<sprite name=icon_aura> 光環,<sprite name=icon_aura> Aura,<sprite name=icon_aura> オーラ
+keywordAxe_name,,<sprite name=icon_axe> Axe,<sprite name=icon_axe> Rìu,<sprite name=icon_axe> 斧头,<sprite name=icon_axe> 斧頭,<sprite name=icon_axe> Hache,<sprite name=icon_axe> 斧
+keywordBomb_name,,<sprite name=icon_bomb> Bomb,<sprite name=icon_bomb> Bom,<sprite name=icon_bomb> 炸弹,<sprite name=icon_bomb> 炸彈,<sprite name=icon_bomb> Bombe,<sprite name=icon_bomb> 爆弾
+keywordDefense_name,,<sprite name=icon_defense> Defense,<sprite name=icon_defense> Phòng thủ,<sprite name=icon_defense> 防御,<sprite name=icon_defense> 防禦,<sprite name=icon_defense> Défense,<sprite name=icon_defense> 防御
+keywordEnemy_name,,<sprite name=icon_enemy> Enemy,<sprite name=icon_enemy> Kẻ thù,<sprite name=icon_enemy> 敌人,<sprite name=icon_enemy> 敵人,<sprite name=icon_enemy> Ennemi,<sprite name=icon_enemy> 敵
+keywordFluffy_name,,<sprite name=icon_fluffy> Fluffy,<sprite name=icon_fluffy> Bông gòn,<sprite name=icon_fluffy> 毛茸茸,<sprite name=icon_fluffy> 毛茸茸,<sprite name=icon_fluffy> Fluffy,<sprite name=icon_fluffy> フラッフィー
+keywordGlass_name,,<sprite name=icon_glass> Glass,<sprite name=icon_glass> Thủy Tinh,<sprite name=icon_glass> 玻璃,<sprite name=icon_glass> 玻璃,<sprite name=icon_glass> Verre,<sprite name=icon_glass> ガラス
+keywordGold_name,,<sprite name=icon_gold> Gold,<sprite name=icon_gold> Vàng,<sprite name=icon_gold> 黄金,<sprite name=icon_gold> 黃金,<sprite name=icon_gold> Or,<sprite name=icon_gold> ゴールド
+keywordHealing_name,,<sprite name=icon_healing> Healing,<sprite name=icon_healing> Hồi phục,<sprite name=icon_healing> 治疗,<sprite name=icon_healing> 治療,<sprite name=icon_healing> Guérison,<sprite name=icon_healing> 回復
+keywordIron_name,,<sprite name=icon_iron> Iron,<sprite name=icon_iron> Sắt,<sprite name=icon_iron> 铁,<sprite name=icon_iron> 鐵,<sprite name=icon_iron> Fer,<sprite name=icon_iron> 鉄
+keywordLeatherFabric_name,,<sprite name=icon_leatherfabric> Leather/Fabric,<sprite name=icon_leatherfabric> Vải da,<sprite name=icon_leatherfabric> 皮革/布料,<sprite name=icon_leatherfabric> 皮革/布料,<sprite name=icon_leatherfabric> Cuir/Fabrication,<sprite name=icon_leatherfabric> 革／布
+keywordMagic_name,,<sprite name=icon_magic> Magic,<sprite name=icon_magic> Phép thuật,<sprite name=icon_magic> 魔法,<sprite name=icon_magic> 魔法,<sprite name=icon_magic> Magie,<sprite name=icon_magic> 魔法
+keywordOrganic_name,,<sprite name=icon_organic> Organic,<sprite name=icon_organic> Hữu cơ,<sprite name=icon_organic> 有机,<sprite name=icon_organic> 有機,<sprite name=icon_organic> Organique,<sprite name=icon_organic> 有機物
+keywordSupport_name,,<sprite name=icon_support> Support,<sprite name=icon_support> Hỗ trợ,<sprite name=icon_support> 辅助,<sprite name=icon_support> 輔助,<sprite name=icon_support> Support,<sprite name=icon_support> 支援
+keywordSword_name,,<sprite name=icon_sword> Sword,<sprite name=icon_sword> Kiếm,<sprite name=icon_sword> 剑,<sprite name=icon_sword> 劍,<sprite name=icon_sword> Épée,<sprite name=icon_sword> 剣
+keywordUnique_name,,<sprite name=icon_unique> Unique,<sprite name=icon_unique> Độc nhất,<sprite name=icon_unique> 独特,<sprite name=icon_unique> 獨特,<sprite name=icon_unique> Unique,<sprite name=icon_unique> ユニーク
+keywordWood_name,,<sprite name=icon_wood> Wood,<sprite name=icon_wood> Gỗ,<sprite name=icon_wood> 木,<sprite name=icon_wood> 木,<sprite name=icon_wood> Bois,<sprite name=icon_wood> 木

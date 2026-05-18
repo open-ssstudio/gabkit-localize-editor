@@ -1,0 +1,13 @@
+﻿Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh-Hans),Chinese (Traditional)(zh-Hant),French(fr),Japanese(ja)
+purchase_error,,Your payment has failed,Thanh toán của bạn không thành công,付款失败,付款失敗,Votre paiement a échoué,支払いに失敗しました
+purchase_error_desc,,Something went wrong with your payment. Please try again later.,Có lỗi xảy ra với giao dịch thanh toán của bạn. Vui lòng thử lại sau.,付款出现问题，请稍后重试。,付款發生問題，請稍後再試。,Un problème s'est produit lors de votre paiement. Veuillez réessayer plus tard.,支払い処理に問題が発生しました。後ほど再試行してください。
+purchase_success,,Your payment was successful,"
+Thanh toán của bạn đã thành công",付款成功,付款成功,Votre paiement a été effectué avec succès,支払いが完了しました
+sender_admin,,Admin,Quản trị viên,管理员,管理員,Administrateur,管理者
+seven-day-quests-title,,7-Day Event Milestone Reward,Phần thưởng nhiệm vụ 7 ngày,7日活动里程碑奖励,7日活動里程碑獎勵,Récompense d'étape de l'événement de 7 jours,7日間イベントマイルストーンの報酬
+unclaim_reward,,This is your unclaim reward,Đây là phần thưởng chưa được nhận của bạn,这是你未领取的奖励,這是你未領取的獎勵,Voici votre Récompense non réclamée,未受取報酬です
+unexpected_error,,Unexpected Error,Lỗi không mong muốn,意外错误,意外錯誤,Erreur inattendue,予期せぬエラーです
+welcome_des,,Thank you for joining our game! Here is our small gift,Cảm ơn bạn đã tham gia trò chơi của chúng tôi! Đây là một món quà.,感谢加入我们的游戏！这是我们送给你的小礼物。,感謝加入我們的遊戲！這是我們送給你的小禮物。,Merci d'avoir rejoint notre jeu ! Voici notre petit cadeau,ゲームへの参加ありがとうございます！こちらはささやかな贈り物です。
+welcome_title,,Welcome to Claw Quest,Chào mừng đến với Claw Quest,欢迎来到《铁爪探险》,歡迎來到《鐵爪探險》,Bienvenue à Claw Quest,Claw Questへようこそ！
+missing_monthly_title,,Missing Monthly Daily Rewards,Thiếu phần thưởng hàng ngày hàng tháng,补领奖励,未收到每月每日獎勵,Récompenses quotidiennes mensuelles manquantes,未受け取りの月間ログイン報酬
+missing_monthly_des,,Here are the rewards you missed to claim!,Đây là những phần thưởng bạn đã bỏ lỡ!,这些是你尚未领取的奖励！,以下是您錯過的獎勵！,Voici les récompenses que vous n'avez pas pu réclamer !,未獲得の報酬があります！

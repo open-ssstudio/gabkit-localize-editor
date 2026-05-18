@@ -1,0 +1,24 @@
+{
+  "$namespace": "TalentPerkData",
+  "talentPerk_1": {
+    "AdditionalMaxEnergy": 5
+  },
+  "talentPerk_2": {
+    "PercentIncrease": 0.05
+  },
+  "talentPerk_3": {
+    "PercentIncrease": 0.05
+  },
+  "talentPerk_4": {
+    "PercentIncrease": 0.05
+  },
+  "talentPerk_5": {
+    "PercentIncrease": 0.05
+  },
+  "talentPerk_6": {
+    "TimeReduce": -60
+  },
+  "talentPerk_7": {
+    "HourGain": 1
+  }
+}

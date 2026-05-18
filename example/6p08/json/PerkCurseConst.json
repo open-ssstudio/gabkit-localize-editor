@@ -1,0 +1,627 @@
+{
+  "$namespace": "PerkCurseData",
+  "perk_1000": {
+    "PercentMaxHP": 0.1
+  },
+  "perk_1005": {
+    "ItemAmount": 15
+  },
+  "perk_1006": {
+    "PercentMaxHP": 0.15
+  },
+  "perk_1008": {
+    "PercentMaxHP": 0.15
+  },
+  "perk_1009": {
+    "PercentCrit": 0.1
+  },
+  "perk_1010": {
+    "PercentMaxHP": 0.1
+  },
+  "perk_1011": {
+    "PercentDamage": 0.15
+  },
+  "perk_1012": {
+  },
+  "perk_1015": {
+    "PercentMaxHP": 0.03
+  },
+  "perk_1016": {
+    "StackGain": 1
+  },
+  "perk_1017": {
+    "StackGain": 2
+  },
+  "perk_1019": {
+    "StackGain": 2
+  },
+  "perk_1020": {
+    "StackGain": 2
+  },
+  "perk_1021": {
+    "AdditionalDamage": 0.2
+  },
+  "perk_1024": {
+    "PercentHPLost": 0.05,
+    "StackGain": 2
+  },
+  "perk_1025": {
+    "passive": {
+      "type": "Buff",
+      "id": 202,
+      "stack": 2
+    },
+    "condition": {
+      "passive": {
+        "id": 318
+      }
+    }
+  },
+  "perk_1026": {
+    "PercentHPRemain": 0.4,
+    "StackGain": 15
+  },
+  "perk_1027": {
+    "PercentHP": 1.0,
+    "StackGain": 1
+  },
+  "perk_1028": {
+    "PercentHPRemain": 0.4,
+    "AmountGain": 1
+  },
+  "perk_1029": {
+    "AdditionalDamage": 0.25
+  },
+  "perk_1030": {
+    "StackGain": 1
+  },
+  "perk_1032": {
+    "ATKScale": 1.0
+  },
+  "perk_1033": {
+    "StackGain": 4
+  },
+  "perk_1036": {
+    "StackGain": 1
+  },
+  "perk_1037": {
+    "Condition": {
+      "enemy_count": 2
+    },
+    "critical_rate_gain": 0.05
+  },
+  "perk_1038": {
+    "DEFScale": 0.8
+  },
+  "perk_1039": {
+    "StackInflict": 4
+  },
+  "perk_1040": {
+    "StackInflict": 2
+  },
+  "perk_1041": {
+    "ItemUse": 7,
+    "StackGain": 10
+  },
+  "perk_1042": {
+    "MaxHPGain": 0.1
+  },
+  "perk_1043": {
+    "HAScale": 1.5
+  },
+  "perk_1044": {
+    "AdditionalDamage": 0.4
+  },
+  "perk_1045": {
+    "StackGain": 4,
+    "MaxStackGain": 1
+  },
+  "perk_1046": {
+    "AdditionalDamage": 0.1
+  },
+  "perk_1047": {
+    "GoldGain": 50
+  },
+  "perk_1048": {
+    "DamageDecrement": 0.2,
+    "DamageIncrement": 0.3
+  },
+  "perk_1049": {
+    "DEFScale": 2.0,
+    "EnemyGain": 0.5
+  },
+  "perk_1051": {
+    "HPRemain": 0.5
+  },
+  "perk_1053": {
+    "Percent": 0.01,
+    "StatType": "MaxHealth"
+  },
+  "perk_1054": {
+    "Percent": 0.01,
+    "StatType": "MaxHealth"
+  },
+  "perk_1056": {
+    "PercentBlock": 0.25
+  },
+  "perk_1057": {
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 301,
+      "Stack": 1
+    }
+  },
+  "perk_1058": {
+    "Condition": {
+      "Stat": {
+        "Type": "Block"
+      },
+      "PercentGain": 0.25
+    },
+    "Effect": {
+      "Stat": "CriticalChance",
+      "Value": 0.25
+    }
+  },
+  "perk_1059": {
+    "CritGain": 0.1,
+    "Condition": {
+      "Stat": {
+        "Type": "CriticalChance",
+        "Value": 1
+      }
+    },
+    "Effect": {
+      "Stat": "CriticalDamage"
+    }
+  },
+  "perk_1060": {
+    "Condition": {
+      "Passive": {
+        "Type": "Debuff",
+        "Id": 301
+      }
+    },
+    "Effect": {
+      "PercentReduce": 0.15
+    }
+  },
+  "perk_1061": {
+    "Condition": {
+      "Stat": {
+        "Type": "CurrentHealth",
+        "Percent": 0.5
+      }
+    },
+    "Effect": {
+      "Percent": 0.3
+    }
+  },
+  "perk_1062": {
+    "Condition": {
+      "AttackCount": 4,
+      "Stat": {
+        "Type": "CriticalChance",
+        "Percent": 1
+      }
+    },
+    "Effect": {
+      "Stat": {
+        "Type": "CriticalDamage",
+        "Percent": 0.5
+      }
+    }
+  },
+  "perk_1063": {
+    "AdditionalConsumeAmount": 1
+  },
+  "perk_1064": {
+    "PercentlostHP": 0.25
+  },
+  "perk_1065": {
+    "StackGain": 3,
+    "PercentlostHP": 0.2
+  },
+  "perk_1066": {
+    "Item": {
+      "Id": 1137,
+      "Rank": 0
+    },
+    "TriggerTimes": 1
+  },
+  "perk_1067": {
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 301
+    },
+    "Stat": {
+      "Type": "CriticalChance"
+    },
+    "Multiplier": 2
+  },
+  "perk_1068": {
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 318
+    },
+    "Stat": {
+      "Type": "Block"
+    },
+    "Multiplier": 2
+  },
+  "perk_1069": {
+    "Stat": {
+      "Type": "Defense",
+      "Percent": 0.1
+    }
+  },
+  "perk_1070": {
+    "Percent": 0.25,
+    "StatType": "MaxHealth"
+  },
+  "perk_1071": {
+    "Stat": {
+      "Type": "CriticalChance",
+      "Percent": 0.05
+    },
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 318
+    }
+  },
+  "perk_1072": {
+    "Percent": 0.5
+  },
+  "perk_1073": {
+    "ItemUse": 4,
+    "PassiveGain": {
+      "Id": 255,
+      "Stack": 1
+    }
+  },
+    "perk_1074": {
+    "PassiveRequire": {
+      "Id": 255,
+      "LessAmount": 2
+    }
+  },
+  "perk_1075": {
+    "PassiveRetain": {
+      "Id": 255,
+      "Percent": 0.2
+    }
+  },
+  "perk_1076": {
+    "PassiveGain": {
+      "Id": 255,
+      "Stack": 1
+    }
+  },
+  "perk_1077": {
+    "PassiveGain": {
+      "Id": 255
+    },
+    "PassiveConvert": {
+      "Id": 201
+    }
+  },
+  "perk_1078": {
+    "PassiveId": 504
+  },
+  "perk_1079": {
+    "PassiveInflict": {
+      "Id": 311,
+      "Stack": 3
+    }
+  },
+  "perk_1080": {
+    "Item": {
+      "Id": 1149,
+      "Rank": 0,
+      "AmountGain": 1
+    }
+  },
+  "perk_1081": {
+    "Item": {
+      "Id": 1002,
+      "Rank": 0,
+      "AmountGain": 1
+    },
+    "DamageShare": 0.3,
+    "PassiveId": 313
+  },
+  "perk_1082": {
+    "PassiveCheck": {
+      "Id": 311,
+      "Stack": 3
+    },
+    "PassiveGain": {
+      "Id": 204,
+      "Stack": 1
+    }
+  },
+  "perk_1083": {
+    "Item1": {
+      "Id": 1006,
+      "Rank": 0
+    },
+    "Item2": {
+      "Id": 1007,
+      "Rank": 0
+    },
+    "PassiveId1": 302,
+    "PassiveId2": 311,
+    "PassiveConvertId": 326
+  },
+  "perk_1085": {
+    "PassiveInflict": {
+      "Id": 302,
+      "Stack": 1
+    }
+  },
+  "perk_1086": {
+    "PassiveCheckId": 302,
+    "PassiveGain": {
+      "Id": 208,
+      "Stack": 1
+    }
+  },
+  "perk_1090": {
+    "Item": {
+      "Id": 1160,
+      "Rank": 0
+    },
+    "ItemTransformAmount": 2
+  },
+  "perk_1091": {
+    "Item": {
+      "Id": 1008,
+      "Rank": 0
+    },
+    "PassiveId": 505,
+    "AmountGain": 1,
+    "PassiveInflict": {
+      "Id": 305,
+      "Stack": 1
+    }
+  },
+  "perk_1092": {
+    "GrabberAmount": 2
+  },
+  "perk_1093": {
+    "ItemAmount": 3,
+    "PassiveGain": {
+      "Id": 206,
+      "Stack": 1
+    }
+  },
+  "perk_1095": {
+    "MaxHpPercent": 0.1
+  },
+  "perk_1097": {
+    "StackGain": 4
+  },
+  "perk_1098": {
+    "ShadowHealthPercent": 0.1
+  },
+  "perk_1099": {
+    "PassiveInflict": {
+      "Id": 310,
+      "Stack": 5
+    }
+  },
+  "perk_1088": {
+    "AdditionDamage": 0.2
+  },
+  "perk_1089": {
+    "AdditionDamage": 0.1
+  },
+  "perk_1100": {
+    "PassiveGain": {
+      "Id": 256,
+      "Stack": 1
+    }
+  },
+  "perk_1102": {
+    "StatPercent": 0.03
+  },
+  "curse_2000": {
+    "PercentMaxHP": 0.01
+  },
+  "curse_2001": {
+    "PercentMaxHP": 0.3
+  },
+  "curse_2002": {
+    "PercentMaxHP": 0.2
+  },
+  "curse_2003": {
+    "HAScale": 0.5
+  },
+  "curse_2004": {
+    "Rate": 0.25
+  },
+  "curse_2005": {
+    "ItemAmount": 5
+  },
+  "curse_2006": {
+    "CritScale": 0.25
+  },
+  "curse_2008": {
+    "Item": {
+      "Id": 1011,
+      "DropAmount": 2
+    }
+  },
+  "curse_2011": {
+    "PercentHP": 0.5
+  },
+  "curse_2012": {
+    "ItemAmount": 3,
+    "Limit": 15
+  },
+  "curse_2017": {
+    "ClassId": 1
+  },
+  "curse_2018": {
+    "ClassId": 2
+  },
+  "curse_2019": {
+    "PercentHP": 0.5,
+    "StackGain": 1
+  },
+  "curse_2020": {
+    "PercentHP": 0.5
+  },
+  "curse_2021": {
+    "ItemAmount": 4,
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 307,
+      "Stack": 1
+    }
+  },
+  "curse_2022": {
+    "Stat": {
+      "Type": "MaxHealth",
+      "Percent": 0.2
+    }
+  },
+  "curse_2023": {
+    "Passive": {
+      "Type": "Buff",
+      "Id": 204,
+      "Stack": 4
+    }
+  },
+  "curse_2024": {
+    "Passive": {
+      "Type": "Buff",
+      "Id": 207,
+      "Stack": 1
+    }
+  },
+  "curse_2025": {
+    "Stat": {
+      "Type": "CurrentHealth",
+      "Multiplier": 2
+    }
+  },
+  "curse_2026": {
+    "EnemyQuantity": 1,
+    "Passive": {
+      "Type": "Buff",
+      "Id": 221,
+      "Stack": 1,
+      "Timer": 1
+    },
+    "Stat": {
+      "Type": "Block",
+      "SynergyType": "Defense",
+      "Multiplier": 2.0
+    }
+  },
+  "curse_2027": {
+    "Passive": {
+      "Type": "Buff",
+      "Id": 213,
+      "Stack": 2
+    }
+  },
+  "curse_2028": {
+    "Stat": {
+      "Type": "Block",
+      "Multiplier": 0.25
+    }
+  },
+  "curse_2029": {
+    "Passive": {
+      "Type": "Buff",
+      "Id": 208,
+      "StartBattleStack": 4,
+      "StartTurnStack": 1
+    }
+  },
+  "curse_2030": {
+    "Stat": {
+      "Type": "Attack",
+      "Threshold": 0.5,
+      "SynergyType": "CurrentHealth",
+      "AdditionalPercent": 1.0
+    }
+  },
+  "curse_2031": {
+    "Passive": {
+      "Type": "Buff",
+      "Id": 203,
+      "StartBattleStack": 1,
+      "StartTurnStack": 1
+    }
+  },
+  "curse_2032": {
+    "Stat": {
+      "Type": "Block",
+      "PercentGain": 0.5
+    }
+  },
+  "curse_2033": {
+    "EnemyQuantity": 1,
+    "DamageReductionPercent": 0.5
+  },
+  "curse_2035": {
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 307,
+      "Stack": 2
+    }
+  },
+  "curse_2036": {
+    "Stat": {
+      "Type": "Attack",
+      "Percent": 0.05
+    }
+  },
+  "curse_2037": {
+    "ItemQuantity": 6,
+    "Passive": {
+      "Type": "Buff",
+      "Id": 201,
+      "Stack": 3
+    }
+  },
+  "curse_2038": {
+    "DamageReductionCap": 0.7,
+    "ReducePercent": 0.01
+  },
+  "curse_2039": {
+    "Passive": {
+      "Type": "ItemEffect",
+      "Id": 502,
+      "Stack": 1
+    },
+    "Material1": "Wood",
+    "Material2": "LeatherFabric",
+    "ItemAmount": 4
+  },
+  "curse_2040": {
+    "Passive": {
+      "Type": "ItemEffect",
+      "Id": 504,
+      "Stack": 1
+    },
+    "Material": "Iron",
+    "ItemAmount": 4
+  },
+  "curse_2041": {
+    "Stat": {
+      "Type": "Block",
+      "Percent": 0.5
+    }
+  },
+  "curse_2042": {
+    "Passive": {
+      "Type": "Buff",
+      "Id": 201,
+      "Stack": 4
+    }
+  }
+}

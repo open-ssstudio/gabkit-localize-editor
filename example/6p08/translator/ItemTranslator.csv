@@ -1,0 +1,523 @@
+﻿Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh-Hans),Chinese (Traditional)(zh-Hant),French(fr),Japanese(ja)
+add_effect_item,,Add {effect} to {number} items in the machine,Thêm {effect} vào {number} mục trong máy,为机器中的{number}个道具添加{effect},為機台中的{number}個道具添加{effect},Ajouter {effect} aux {number} objets de La Machine,マシン内のアイテム{number}個に{effect}を付与する。
+add_random,,Drop {number} random {rarity} items into the machine.,Thả {number} vật phẩm {rarity} ngẫu nhiên vào máy.,向机器中投入 {number} 个随机 {rarity} 道具。,向機台中投入 {number} 個隨機 {rarity} 道具。,Déposez {number} objets aléatoires {rarity} dans la Machine.,ランダムな{rarity}アイテムを{number}個、マシン内に投入する。
+add_water,,Add {water} into the machine.,Thêm {water} vào máy.,向机器中添加{water}。,向機台中添加{water}。,Ajouter {water} dans la Machine.,{water}をマシン内に投入する。
+add_water_fluffy,,Add {water} and {number} {item_name} into the machine.,Thêm {water} và {number} {item_name} vào máy.,向机器中添加{water}和{number}个{item_name}。,向機台中添加{water}和{number}個{item_name}。,Ajoutez {water} et {number} {item_name} dans la Machine.,{water}および{item_name}を{number}個、マシン内に投入する。
+aether_condition,,"If you have {number}+ {effect}, inflict {effect1} equal to the combined {effect1} of other enemies.","Nếu bạn có {number}+ {effect}, gây sát thương lên {effect1} bằng tổng sát thương {effect1} của các kẻ địch khác.",若你拥有{number}+个{effect}，对所有敌人施加等于其他敌人{effect1}总和的{effect1}。,若你擁有{number}+個{effect}，對所有敵人施加等於其他敵人{effect1}總和的{effect1}。,"Si vous avez {number}+ {effect}, infligez un {effect1} égal au {effect1} combiné des autres ennemis.",自身の{effect}が{number}以上の場合、他の敵の{effect1}合計値に等しい{effect1}を付与する。
+aether_deal_damage_instead,,"If you have {number}+ {effect}, deal [{percent} ATK] damage to all enemies instead.","Nếu bạn có {number}+ {effect}, gây [{percent} ATK] sát thương cho tất cả kẻ địch.",若你拥有{number}+个{effect}，改为对所有敌人造成[{percent}攻击]伤害。,若你擁有{number}+個{effect}，改為對所有敵人造成[{percent}攻擊]傷害。,"Si vous avez {number}+ {effect}, infligez [{percent} ATK] dégâts à tous les ennemis à la place.",自身の{effect}が{number}以上の場合、代わりに敵全体へ[{percent} 攻撃力]のダメージを与える。
+aether_gain_block,,"If you have {number}+ {effect}, gain [{percent} DEF] {icon_block} instead.","Nếu bạn có {number}+ {effect}, nhận [{percent} DEF] {icon_block} thay vì vậy.",若你拥有{number}+个{effect}，改为获得[{percent}防御]{icon_block}。,若你擁有{number}+個{effect}，改為獲得[{percent}防禦]{icon_block}。,"Si vous avez {number}+ {effect}, Gagnez [{percent} DEF] {icon_block} à la place.",自身の{effect}が{number}以上の場合、代わりに[{percent} 防御力]の{icon_block}を獲得する。
+aether_gain_block_effect,,"If you have {number1}+ {effect1}, gain [{percent} DEF] {icon_block} and {number2} {effect2} instead.","Nếu bạn có {number1}+ {effect1}, nhận [{percent} DEF] {icon_block} và {number2} {effect2} thay thế.
+","若你拥有{number1}+个{effect1}，改为获得[{percent}防御]{icon_block}和{number2}{effect2}。
+",若你擁有{number1}+個{effect1}，改為獲得[{percent}防禦]{icon_block}和{number2}{effect2}。,"Si vous avez {number1}+ {effect1}, gagnez [{percent} DEF] {icon_block} et {number2} {effect2}.",自身の{effect1}が{number1}以上の場合、[{percent} 防御値]の{icon_block}および{effect2}を{number2}獲得する。
+aether_increase_stat,,"For each {effect} you have, increase Max HP, ATK, DEF, HA by {percent} in this battle.","Với mỗi hiệu ứng {effect} bạn có, tăng HP tối đa, ATK, DEF, HA lên {percent} trong trận chiến này.",本场战斗中，每有{effect}，最大生命值、攻击、防御、HA提升{percent}。,本場戰鬥中，每有{effect}，最大生命值、攻擊、防禦、HA提升{percent}。,"Pour chaque {effect} que vous avez, augmentez les HP, ATK, DEF, HA maximales de {percent} dans cette bataille.",自身の{effect}1つにつき、この戦闘中に、最大体力・攻撃力・防御力・行動力が{percent}上昇する。
+aether_inflict_all,,"If you have {number1}+ {effect1}, inflict {number2} {effect2} to all enemies","Nếu bạn có {number1} + {effect1}, gây hiệu ứng {number2} {effect2} lên tất cả kẻ địch.",若你拥有{number1}+个{effect1}，对所有敌人施加{number2}{effect2}。,若你擁有{number1}+個{effect1}，對所有敵人施加{number2}{effect2}。,"Si vous avez {number1}+ {effect1}, infligez {number2} {effect2} à tous les ennemis",自身の{effect1}が{number1}以上の場合、敵全体に{effect2}を{number2}付与する。
+aether_inflict_burn,,If you have {number}+ {effect1}: inflict {effect2} equal to {percent} of your {effect3}.,Nếu bạn có {number}+ {effect1}: Gây {effect2} bằng {percent} sát thương của {effect3}.,若你拥有{number}+个{effect1}：施加等于你{effect3}的{percent}的{effect2}。,若你擁有{number}+個{effect1}：施加等於你{effect3}的{percent}的{effect2}。,Si vous avez {number}+ {effect1} : infligez un {effect2} égal à {percent} de votre {effect3}.,自身の{effect1}が{number}以上の場合、自身の{effect3}の{percent}に等しい{effect2}を付与する。
+all_skip_attack,,All enemies skip their intent to attack in {number} turn.,Tất cả kẻ địch sẽ bỏ qua ý định tấn công trong {number} lượt.,在{number}回合内，所有敌人跳过攻击意图。,在{number}回合內，所有敵人跳過攻擊意圖。,Tous les ennemis passent leur intention d'attaquer au {number} tour.,敵全体は{number}ターンの間、攻撃行動を行わない。
+all_skip_block,,All enemies skip their intent to gain {icon_block} in {number} turn.,Tất cả kẻ địch sẽ bỏ qua ý định nhận {icon_block} trong {number} lượt.,在{number}回合内，所有敌人跳过获得{icon_block}的意图。,在{number}回合內，所有敵人跳過獲得{icon_block}的意圖。,Tous les ennemis passent leur intention de gagner {icon_block} au tour {number}.,敵全体は{number}ターンの間、{icon_block}獲得行動を行わない。
+apply_effect_weapon,,Apply {effect} to {number} random {icon_weapon} weapons.,Áp dụng {effect} lên {number} {icon_weapon} vũ khí ngẫu nhiên.,对{number}件随机{icon_weapon}武器施加{effect}。,對{number}件隨機{icon_weapon}武器施加{effect}。,Appliquer {effect} à {number} armes aléatoires {icon_weapon}.,ランダムな{icon_weapon}武器{number}個に{effect}を付与する。
+arrow_crit,,All {icon_arrow} items you use deal crit damage in {number} turn(s).,Tất cả vật phẩm {icon_arrow} khi sử dụng gây sát thương chí mạng trong {number} lượt.,在{number}回合内，你使用的所有{icon_arrow}道具造成暴击伤害。,在{number}回合內，你使用的所有{icon_arrow}道具造成暴擊傷害。,Tous les objets {icon_arrow} que vous utilisez infligent des dégâts crits en {number} tour(s).,{number}ターンの間、使用する{icon_arrow}アイテムはすべてクリティカルダメージを与える。
+arrow_trigger,,All {icon_arrow} items you use trigger 1 extra time in {number} turn(s).,Tất cả vật phẩm {icon_arrow} khi sử dụng kích hoạt thêm 1 lần trong {number} lượt.,在{number}回合内，你使用的所有{icon_arrow}道具额外触发1次。,在{number}回合內，你使用的所有{icon_arrow}道具額外觸發1次。,Tous les objets {icon_arrow} que vous utilisez se déclenchent 1 fois de plus dans {number} tour(s).,{number}ターンの間、使用する{icon_arrow}アイテムは追加で1回発動する。
+auto_use_arrow,,"After using this item, all {icon_arrow} items in your machine will be automatically used and trigger {number} extra times.","Sau khi dùng vật phẩm này, tất cả vật phẩm {icon_arrow} trong máy sẽ tự động được sử dụng và kích hoạt thêm {number} lần.",使用此道具后，机器中所有 {icon_arrow} 道具将自动触发，并额外触发 {number} 次。,使用此道具後，機台中所有 {icon_arrow} 道具將自動觸發，並額外觸發 {number} 次。,"Après avoir utilisé cet objet, tous les objets {icon_arrow} de votre Machine seront automatiquement utilisés et se Déclencheront {number} fois supplémentaires.",このアイテム使用後、マシン内の{icon_arrow}アイテムはすべて自動発動し、追加で{number}回発動する。
+black_hole_des,,"At the start of your turn, attract and shrink all items within a small radius. 
+Apply {effect} to all attracted items.","Khi bắt đầu lượt của bạn, hút và thu nhỏ tất cả các vật phẩm trong một bán kính nhỏ.
+Áp dụng {effect} cho tất cả các vật phẩm bị hút.","在你的回合开始时，吸引并缩小小范围内的所有道具。
+对所有被吸引的道具施加{effect}。","在你的回合開始時，吸引並縮小小範圍內的所有道具。
+對所有被吸引的道具施加{effect}。","Au début de votre tour, attirez et rétrécissez tous les objets dans un petit rayon.
+Appliquez {effect} à tous les objets attirés.",ターン開始時、小範囲内のすべてのアイテムを引き寄せて縮小し、それらに{effect}を付与する。
+black_hole_des_big,,"At the start of your turn, attract and shrink all items within a big radius. 
+Apply {effect} to all attracted items.","Khi bắt đầu lượt của bạn, hút và thu nhỏ tất cả các vật phẩm trong bán kính lớn.
+Áp dụng {effect} cho tất cả các vật phẩm bị hút.","在你的回合开始时，吸引并缩小大范围内的所有道具。
+对所有被吸引的道具施加{effect}。","在你的回合開始時，吸引並縮小大範圍內的所有道具。
+對所有被吸引的道具施加{effect}。","Au début de votre tour, attirez et rétrécissez tous les objets dans un grand rayon.
+Appliquez {effect} à tous les objets attirés.",ターン開始時、大範囲内のすべてのアイテムを引き寄せて縮小し、それらに{effect}を付与する。
+bonus_bounce,,"For each time this item is used in this battle, bounces {number1} additional times. (Max {number2} times)",Nảy thêm {number1} lần với mỗi lần sử dụng trong trận chiến này. (Tối đa {number2} lần),本场战斗中每使用此道具一次，额外弹跳{number1}次。（最多{number2}次）,本場戰鬥中每使用此道具一次，額外彈跳{number1}次。（最多{number2}次）,"Chaque fois que cet objet est utilisé dans cette bataille, il rebondit {number1} fois supplémentaires. (Max {number2} fois).",この戦闘中、このアイテムの使用回数1回につき、跳弾回数が{number1}増加（最大{number2}回）する。
+break_block,,Break {percent} current {icon_block} of the nearest enemy.,Phá vỡ {percent} {icon_block} hiện tại của kẻ địch gần nhất.,破坏最近敌人当前{icon_block}的{percent}。,破壞最近敵人當前{icon_block}的{percent}。,Rupture {percent} actuelle {icon_block} de l'ennemi le plus proche.,最も近い敵の現在の{icon_block}を{percent}破壊する。
+build_cannon_big,,"Build 1 {item_name1} in the machine. At the end of your turn, {item_name2} absorb all items within a big radius.
+At the start of your next turn, {item_name3} fire all these items.","Xây dựng 1 {item_name1}. Vào cuối lượt của bạn, {item_name2} sẽ hấp thụ tất cả các vật phẩm trong phạm vi lớn.
+Vào đầu lượt tiếp theo, {item_name3} sẽ bắn tất cả các vật phẩm này.","在机器中建造1个{item_name1}。在你的回合结束时，{item_name2}吸收大范围内所有道具。
+在你的下一回合开始时，{item_name3}发射所有这些道具。","在機台中建造1個{item_name1}。在你的回合結束時，{item_name2}吸收大範圍內所有道具。
+在你的下一回合開始時，{item_name3}發射所有這些道具。","Construisez 1 {item_name1} dans la Machine. À la fin de votre tour, {item_name2} absorbe tous les objets dans un grand rayon.
+Au début de votre prochain tour, {item_name3} tire tous ces objets.","マシン内に{item_name1}を1つ生成する。ターン終了時、{item_name2}が大範囲内のアイテムをすべて吸収する。
+次ターン開始時、{item_name3}がそれらを一斉発射する。"
+build_cannon_small,,"Build 1 {item_name1}. At the end of your turn, {item_name2} absorb all items within a small radius.
+At the start of your next turn, {item_name3} fire all these items.","Xây dựng 1 {item_name1}. Vào cuối lượt của bạn, {item_name2} sẽ hấp thụ tất cả các vật phẩm trong phạm vi nhỏ.
+Vào đầu lượt tiếp theo, {item_name3} sẽ bắn tất cả các vật phẩm này.","建造1个{item_name1}。在你的回合结束时，{item_name2}吸收小范围内所有道具。
+在你的下一回合开始时，{item_name3}发射所有这些道具。","建造1個{item_name1}。在你的回合結束時，{item_name2}吸收小範圍內所有道具。
+在你的下一回合開始時，{item_name3}發射所有這些道具。","Construisez 1 {item_name1}. À la fin de votre tour, {item_name2} absorbe tous les objets dans un petit rayon.
+Au début de votre prochain tour, {item_name3} tire tous ces objets.","{item_name1}を1つ生成する。ターン終了時、{item_name2}が小範囲内のアイテムをすべて吸収する。
+次ターン開始時、{item_name3}がそれらを一斉発射する。"
+celestial_amor,,"Gain [{percent1} DEF] {icon_block} and receive additional effects when your current {icon_hp}:
+below {percent2} {icon_maxhp}: Gain {number1} {effect1}.
+below {percent3} {icon_maxhp}: Gain {number2} {effect2}.
+below {percent4} {icon_maxhp}: Gain {number3} {effect3}.","Nhận [{percent1} DEF] {icon_block} và nhận thêm hiệu ứng khi {icon_hp} hiện tại:
+dưới {percent2} {icon_maxhp}: Nhận {number1} {effect1}.
+dưới {percent3} {icon_maxhp}: Nhận {number2} {effect2}.
+dưới {percent4} {icon_maxhp}: Nhận {number3} {effect3}.","获得[{percent1}防御]{icon_block}，并根据当前{icon_hp}获得额外效果：
+低于{percent2}{icon_maxhp}：获得{number1}{effect1}。
+低于{percent3}{icon_maxhp}：获得{number2}{effect2}。
+低于{percent4}{icon_maxhp}：获得{number3}{effect3}。","獲得[{percent1}防禦]{icon_block}，並根據當前{icon_hp}獲得額外效果：
+低於{percent2}{icon_maxhp}：獲得{number1}{effect1}。
+低於{percent3}{icon_maxhp}：獲得{number2}{effect2}。
+低於{percent4}{icon_maxhp}：獲得{number3}{effect3}。","Gagnez [{percent1} DEF] {icon_block} et bénéficiez d'effets supplémentaires lorsque votre {icon_hp} actuel :
+en dessous de {percent2} {icon_maxhp} : Gagnez {number1} {effect1}.
+en dessous de {percent3} {icon_maxhp} : Gagnez {number2} {effect2}.
+en dessous de {percent4} {icon_maxhp} : Gagnez {number3} {effect3}.","[{percent1} 防御力]の{icon_block}を獲得し、現在の{icon_hp}に応じて追加効果を獲得する：
+{icon_maxhp}の{percent2}未満：{effect1}を{number1}獲得する。
+{icon_maxhp}の{percent3}未満：{effect2}を{number2}獲得する。
+{icon_maxhp}の{percent4}未満：{effect3}を{number3}獲得する。"
+change_intent,,Change intents of 1 random enemy into {intent_name}.,Thay đổi hành động của 1 kẻ địch ngẫu nhiên thành {intent_name}.,将1个随机敌人的意图改为{intent_name}。,將1個隨機敵人的意圖改為{intent_name}。,Modifier les intentions d'un ennemi aléatoire en {intent_name}.,ランダムな敵1体の行動意図を{intent_name}に変更する。
+convert_effect,,Convert all enemies {effect1} into {effect2},Biến tất cả {effect1} của kẻ thù thành {effect2},将所有敌人的{effect1}转换为{effect2}。,將所有敵人的{effect1}轉換為{effect2}。,Transformez tous les ennemis {effect1} en {effect2},敵全体の{effect1}を{effect2}に変換する。
+convert_effect_value,,Convert {effect1} into {effect2} at {percent} value.,Chuyển đổi {effect1} thành {effect2} với giá trị {percent}.,以{percent}的比例将{effect1}转换为{effect2}。,以{percent}的比例將{effect1}轉換為{effect2}。,Convertir {effect1} en {effect2} à la valeur {percent}.,{effect1}を{percent}の値で{effect2}に変換する。
+convert_health_block,,Convert {percent} your current {icon_hp} into {icon_block} at {number1}:{number2} ratio.,Chuyển đổi {percent} {icon_hp} hiện tại thành {icon_block} theo tỉ lệ {number1}:{number2}.,以{number1}:{number2}的比例将当前{icon_hp}的{percent}转换为{icon_block}。,以{number1}:{number2}的比例將當前{icon_hp}的{percent}轉換為{icon_block}。,Convertit {percent} votre {icon_hp} actuel en {icon_block} au ratio {number1}:{number2}.,現在の{icon_hp}の{percent}を{number1}:{number2}の比率で{icon_block}に変換する。
+deal_all,,Deal [{percent} ATK] damage to all enemies.,Gây [{percent} ATK] sát thương cho tất cả kẻ địch.,对所有敌人造成[{percent}攻击]伤害。,對所有敵人造成[{percent}攻擊]傷害。,Inflige [{percent} ATK] dégâts à tous les ennemis.,敵全体に[{percent} 攻撃力]のダメージを与える。
+deal_all_each_sword,,"For each {icon_sword} item in the machine, deal [{percent} ATK] damage to all enemies.",Gây [{percent} ATK] sát thương cho tất cả kẻ địch với mỗi vật phẩm {icon_sword} trong máy.,机器中每有一件{icon_sword}道具，对所有敌人造成[{percent}攻击]伤害。,機台中每有一件{icon_sword}道具，對所有敵人造成[{percent}攻擊]傷害。,"Pour chaque objet {icon_sword} dans la Machine, infligez [{percent}] de dégâts d'ATK à tous les ennemis.",マシン内の{icon_sword}アイテム1個につき、敵全体に[{percent} 攻撃力]のダメージを与える。
+deal_back,,Deal [{percent} ATK] damage to all enemies in the back.,Gây [{percent} ATK] sát thương cho tất cả kẻ địch ở hàng sau.,对所有后排敌人造成[{percent}攻击]伤害。,對所有後排敵人造成[{percent}攻擊]傷害。,Inflige [{percent} ATK] dégâts à tous les ennemis à l'arrière.,後列の敵全体に[{percent} 攻撃力]のダメージを与える。
+deal_bounce,,"Deal [{percent} ATK] damage to a random enemy, then bounce to a random enemy.","Gây [{percent} ATK] sát thương lên một kẻ địch ngẫu nhiên, sau đó nảy sang kẻ địch khác",对随机敌人造成[{percent}攻击]伤害，然后弹射至随机敌人。,對隨機敵人造成[{percent}攻擊]傷害，然後彈射至隨機敵人。,"Infligez [{percent} ATK] dégâts à un ennemi au hasard, puis rebondissez sur un ennemi au hasard.",ランダムな敵1体に[{percent} 攻撃力]のダメージを与え、さらにランダムな敵へ跳弾する。
+deal_crit_debuff,,"If the enemy has {effect}, deal crit damage instead.","Nếu kẻ địch có {effect}, gây sát thương chí mạng thay vào đó.",若敌人拥有{effect}，改为造成暴击伤害。,若敵人擁有{effect}，改為造成暴擊傷害。,"Si l'ennemi a {effect}, infligez des dégâts de critérium à la place.",対象の敵が{effect}を持つ場合、代わりにクリティカルダメージを与える。
+deal_death_blastser,,"At the start of your turn, absorb all Rare or lower rarity items within a small radius.
+For each item absorbed in this battle, deal [{percent} ATK] damage to furthest enemy.","Vào đầu lượt của bạn, hấp thụ tất cả vật phẩm hiếm hoặc thấp hơn trong phạm vi nhỏ.
+Gây [{percent} ATK] sát thương cho kẻ địch xa nhất với mỗi vật phẩm đã hấp thụ trong trận đấu này.","在你的回合开始时，吸收小范围内所有稀有或更低稀有度的道具。
+本场战斗中每吸收一件道具，对最远的敌人造成[{percent}攻击]伤害。","在你的回合開始時，吸收小範圍內所有稀有或更低稀有度的道具。
+本場戰鬥中每吸收一件道具，對最遠的敵人造成[{percent}攻擊]傷害。","Au début de votre tour, absorbez tous les objets rares ou de rareté inférieure dans un petit rayon.
+Pour chaque objet absorbé au cours de cette bataille, infligez [{percent} ATK] dégâts à l'ennemi plus éloigné.","ターン開始時、小範囲内のレア以下のアイテムをすべて吸収する。
+この戦闘で吸収したアイテム1個につき、最も遠い敵に[{percent} 攻撃力]のダメージを与える。"
+deal_double,,Deal [{percent} ATK] damage if enemy's {icon_hp}% is higher than yours.,Gây [{percent} ATK] sát thương nếu %{icon_hp} của kẻ địch cao hơn bạn.,若敌人的{icon_hp}%高于你，造成[{percent}攻击]伤害。,若敵人的{icon_hp}%高於你，造成[{percent}攻擊]傷害。,Inflige [{percent} ATK] dégâts si le {icon_hp}% de l'ennemi est supérieur au vôtre.,敵の{icon_hp}％が自身を上回る場合、[{percent} 攻撃力]のダメージを与える。
+deal_front,,Deal [{percent} ATK] damage to all enemies in the front.,Gây [{percent} ATK] sát thương cho tất cả kẻ địch ở hàng trước.,对所有前排敌人造成[{percent}攻击]伤害。,對所有前排敵人造成[{percent}攻擊]傷害。,Inflige [{percent} ATK] dégâts à tous les ennemis devant.,前列の敵全体に[{percent} 攻撃力]のダメージを与える。
+deal_front_item_grab,,"For each item that gets grabbed at the same time, deal [{percent} ATK] damage to all enemies in the front.",Gây [{percent} ATK] sát thương cho tất cả kẻ địch ở hàng trước với mỗi vật phẩm được lấy cùng lúc.,每同时抓取一件道具，对所有前排敌人造成[{percent}攻击]伤害。,每同時抓取一件道具，對所有前排敵人造成[{percent}攻擊]傷害。,"Pour chaque objet pris en même temps, infligez [{percent} ATK] dégâts à tous les ennemis devant.",同時に取得したアイテム1個につき、前列の敵全体に[{percent} 攻撃力]のダメージを与える。
+deal_furthest,,Deal [{percent} ATK] damage to furthest enemy.,Gây [{percent} ATK] sát thương cho kẻ địch xa nhất.,对最远的敌人造成[{percent}攻击]伤害。,對最遠的敵人造成[{percent}攻擊]傷害。,Inflige [{percent} ATK] dégâts à l'ennemi plus éloigné.,最も遠い敵に[{percent} 攻撃力]のダメージを与える。
+deal_furthest_times,,Deal [{percent} ATK] damage {number} times to furthest enemy.,Gây [{percent} ATK] sát thương {number} lần lên kẻ địch xa nhất.,对最远的敌人造成{number}次[{percent}攻击]伤害。,對最遠的敵人造成{number}次[{percent}攻擊]傷害。,Inflige [{percent} d'ATK] dégâts {number} fois à l'ennemi plus éloigné.,最も遠い敵に[{percent} 攻撃力]のダメージを{number}回与える。
+deal_lowest,,Deal [{percent} ATK] damage to the enemy with the lowest {icon_hp}.,Gây [{percent} ATK] sát thương cho kẻ địch có {icon_hp} thấp nhất.,对{icon_hp}最低的敌人造成[{percent}攻击]伤害。,對{icon_hp}最低的敵人造成[{percent}攻擊]傷害。,Inflige [{percent} ATK] dégâts à l'ennemi ayant la {icon_hp} la plus faible.,{icon_hp}が最も低い敵に[{percent} 攻撃力]のダメージを与える。
+deal_nearest,,Deal [{percent} ATK] damage to nearest enemy.,Gây [{percent} ATK] sát thương cho kẻ địch gần nhất.,对最近的敌人造成[{percent}攻击]伤害。,對最近的敵人造成[{percent}攻擊]傷害。,Inflige [{percent} ATK] dégâts à l'ennemi le plus proche.,最も近い敵に[{percent} 攻撃力]のダメージを与える。
+deal_nearest_block,,"Deal damage equal to {percent} of your current {icon_block} to nearest enemy, then lose half of your current {icon_block}.","Gây sát thương bằng {percent} {icon_block} hiện tại của bạn lên kẻ địch gần nhất, sau đó mất một nửa {icon_block} hiện tại.",对最近的敌人造成等于当前{icon_block}{percent}的伤害，然后失去当前{icon_block}的一半。,對最近的敵人造成等於當前{icon_block}{percent}的傷害，然後失去當前{icon_block}的一半。,"Infligez des dégâts égaux à {percent} de votre {icon_block} actuel à l'ennemi le plus proche, puis perdez la moitié de votre {icon_block} actuel.",現在の{icon_block}の{percent}に等しいダメージを最も近い敵に与え、その後、自身の{icon_block}を半分失う。
+deal_nearest_times,,Deal [{percent} ATK] damage {number} times to nearest enemy.,Gây [{percent} ATK] sát thương {number} lần lên kẻ địch gần nhất.,对最近的敌人造成{number}次[{percent}攻击]伤害。,對最近的敵人造成{number}次[{percent}攻擊]傷害。,Inflige [{percent} d'ATK] dégâts {number} fois à l'ennemi plus proche.,最も近い敵に[{percent} 攻撃力]のダメージを{number}回与える。
+deal_per_buff_front,,"Deal [{percent1} ATK], +[{percent2} ATK] damage per {effect1} you have to all enemies in the front then gain {number} {effect2}.","Gây [{percent1} ATK], +[{percent2} ATK] sát thương với mỗi {effect1} bạn có lên tất cả kẻ địch ở hàng trước, sau đó nhận {number} {effect2}.",对所有前排敌人造成[{percent1}攻击]+每有{effect1}额外[{percent2}攻击]伤害，然后获得{number}{effect2}。,對所有前排敵人造成[{percent1}攻擊]+每有{effect1}額外[{percent2}攻擊]傷害，然後獲得{number}{effect2}。,"Infligez [{percent1} ATK], +[{percent2} ATK] dégâts par {effect1} que vous avez à tous les ennemis devant puis gagnez {number} {effect2}.",前列の敵全体に[{percent1} 攻撃力]および、自身の{effect1}1つにつき、[{percent2} 攻撃力]のダメージを与える。その後、{effect2}を{number}獲得する。
+deal_per_buff_nearest,,"Deal [{percent1} ATK], +[{percent2} ATK] damage per {effect} you have to nearest enemy.","Gây [{percent1} ATK], +[{percent2} ATK] sát thương với mỗi {effect} bạn có lên tất cả kẻ địch gần nhất.",对最近的敌人造成[{percent1}攻击]+每有{effect}额外[{percent2}攻击]伤害。,對最近的敵人造成[{percent1}攻擊]+每有{effect}額外[{percent2}攻擊]傷害。,"Inflige [{percent1} ATK], + [{percent2} ATK] dégâts par {effect} que vous avez à l'ennemi le plus proche.",最も近い敵に[{percent1} 攻撃力]および自身の{effect}1つにつき、[{percent2} 攻撃力]のダメージを与える。
+deal_per_enemy,,Deal [{percent} ATK] damage per enemy to all enemies.,Gây [{percent} ATK] sát thương với mỗi kẻ địch lên tất cả kẻ địch.,每有一个敌人，对所有敌人造成[{percent}攻击]伤害。,每有一個敵人，對所有敵人造成[{percent}攻擊]傷害。,Inflige [{percent} ATK] dégâts par ennemi à tous les ennemis.,敵1体につき、[{percent} 攻撃力]のダメージを敵全体に与える。
+deal_pierce_all,,Deal [{percent} ATK] {icon_pierce} damage to all enemies.,Gây [{percent} ATK] sát thương {icon_pierce} lên tất cả kẻ địch.,对所有敌人造成[{percent}攻击]{icon_pierce}伤害。,對所有敵人造成[{percent}攻擊]{icon_pierce}傷害。,Inflige [{percent} ATK] {icon_pierce} dégâts à tous les ennemis.,敵全体に[{percent} 攻撃力]の{icon_pierce}ダメージを与える。
+deal_pierce_bounce,,"Deal [{percent} ATK] {icon_pierce} damage to a random enemy, then bounce to a random enemy.","Gây [{percent} ATK] sát thương {icon_pierce} lên một kẻ địch ngẫu nhiên, sau đó nảy sang kẻ địch khác",对随机敌人造成[{percent}攻击]{icon_pierce}伤害，然后弹射至随机敌人。,對隨機敵人造成[{percent}攻擊]{icon_pierce}傷害，然後彈射至隨機敵人。,"Inflige [{percent} ATK] {icon_pierce} dégâts à un ennemi aléatoire, puis rebondit sur un ennemi aléatoire.",ランダムな敵1体に[{percent} 攻撃力]の{icon_pierce}ダメージを与え、さらにランダムな敵へ跳弾する。
+deal_pierce_furthest,,Deal [{percent} ATK] {icon_pierce} damage to furthest enemy.,Gây [{percent} ATK] sát thương {icon_pierce} lên kẻ địch xa nhất.,对最远的敌人造成[{percent}攻击]{icon_pierce}伤害。,對最遠的敵人造成[{percent}攻擊]{icon_pierce}傷害。,Inflige [{percent} d'ATK] {icon_pierce} dégâts à l'ennemi plus éloigné.,最も遠い敵に[{percent} 攻撃力]の{icon_pierce}ダメージを与える。
+deal_pierce_lowest,,Deal [{percent} ATK] {icon_pierce} damage to the enemy with the lowest {icon_hp}.,Gây [{percent} ATK] sát thương {icon_pierce} lên kẻ địch có {icon_hp} thấp nhất.,对{icon_hp}最低的敌人造成[{percent}攻击]{icon_pierce}伤害。,對{icon_hp}最低的敵人造成[{percent}攻擊]{icon_pierce}傷害。,Inflige [{percent} d'ATK] {icon_pierce} de dégâts à l'ennemi ayant la {icon_hp} la plus faible.,{icon_hp}が最も低い敵に[{percent} 攻撃力]の{icon_pierce}ダメージを与える。
+deal_pierce_nearest,,Deal [{percent} ATK] {icon_pierce} damage to nearest enemy,Gây [{percent} ATK] sát thương {icon_pierce} lên kẻ địch gần nhất.,对最近的敌人造成[{percent}攻击]{icon_pierce}伤害。,對最近的敵人造成[{percent}攻擊]{icon_pierce}傷害。,Inflige [{percent} ATK] {icon_pierce} dégâts à l'ennemi plus proche,最も近い敵に[{percent} 攻撃力]の{icon_pierce}ダメージを与える。
+deal_pierce_nearest_all_block,,Deal {icon_pierce} damage to nearest enemy equal to total {icon_block} of all enemies combined.,Gây sát thương {icon_pierce} lên kẻ địch gần nhất bằng tổng {icon_block} của tất cả kẻ địch cộng lại.,对最近的敌人造成等于所有敌人{icon_block}总和的{icon_pierce}伤害。,對最近的敵人造成等於所有敵人{icon_block}總和的{icon_pierce}傷害。,"Inflige {icon_pierce} points de dégâts à l'ennemi le plus proche, égal au total de {icon_block} de tous les ennemis combinés.",敵全体の{icon_block}合計値に等しい{icon_pierce}ダメージを最も近い敵に与える。
+deal_pierce_nearest_block,,Deal {icon_pierce} damage to nearest enemy equal to highest enemy's {icon_block}.,Gây sát thương {icon_pierce} lên kẻ địch gần nhất bằng {icon_block} cao nhất của một kẻ địch.,对最近的敌人造成等于最高敌人{icon_block}的{icon_pierce}伤害。,對最近的敵人造成等於最高敵人{icon_block}的{icon_pierce}傷害。,"Inflige {icon_pierce} points de dégâts à l'ennemi le plus proche, égaux au {icon_block} de l'ennemi le plus élevé.",敵の中で最も高い{icon_block}に等しい{icon_pierce}ダメージを最も近い敵に与える。
+deal_pierce_nearest_times,,Deal [{percent} ATK] {icon_pierce} damage {number} times to nearest enemy,Gây [{percent} ATK] sát thương {icon_pierce} {number} lần lên kẻ địch gần nhất.,对最近的敌人造成{number}次[{percent}攻击]{icon_pierce}伤害。,對最近的敵人造成{number}次[{percent}攻擊]{icon_pierce}傷害。,Inflige [{percent} ATK] {icon_pierce} dégâts {number} fois à l'ennemi le plus proche.,最も近い敵に[{percent} 攻撃力]の{icon_pierce}ダメージを{number}回与える。
+deal_random,,Deal [{percent} ATK] damage to a random enemy,Gây [{percent} ATK] sát thương lên một kẻ địch ngẫu nhiên.,对随机敌人造成[{percent}攻击]伤害。,對隨機敵人造成[{percent}攻擊]傷害。,Infliger [{percent} ATK] dégâts à un ennemi au hasard.,ランダムな敵1体に[{percent} 攻撃力]のダメージを与える。
+deal_random_times,,Deal [{percent} ATK] damage {number} times to random enemies,Gây [{percent} ATK] sát thương {number} lần cho kẻ địch ngẫu nhiên,对随机敌人造成{number}次[{percent}攻击]伤害。,對隨機敵人造成{number}次[{percent}攻擊]傷害。,Infliger [{percent} d'ATK] dégâts {number} fois aux ennemis aléatoires.,ランダムな敵に[{percent} 攻撃力]のダメージを{number}回与える。
+deal_split_among,,Deal [{percent} ATK] and inflict {number} {effect} evenly split among all enemies.,Gây [{percent} ATK] và gây {number} {effect} chia đều cho tất cả kẻ địch.,对所有敌人均分造成[{percent}攻击]伤害并施加{number}{effect}。,對所有敵人均分造成[{percent}攻擊]傷害並施加{number}{effect}。,Inflige [{percent} ATK] et inflige {number} {effect} répartis équitablement entre tous les ennemis.,[{percent} 攻撃力]のダメージを与え、{effect}を{number}均等に全敵へ付与する。
+deal_use_alone,,"If this item is used alone, deal [{percent} ATK] damage.","Nếu vật phẩm này được dùng một mình, gây [{percent} ATK] sát thương.",若此道具单独使用，造成[{percent}攻击]伤害。,若此道具單獨使用，造成[{percent}攻擊]傷害。,"Si cet objet est utilisé seul, il inflige [{percent} ATK] dégâts.",このアイテムを単独で使用した場合、[{percent} 攻撃力]のダメージを与える。
+do_nothing,,Do nothing.,Không làm gì cả.,无效果。,無效果。,Ne rien faire.,何も起こらない。
+double_stat,,Double your {effect}.,Nhân đôi {effect} của bạn.,将你的{effect}翻倍。,將你的{effect}翻倍。,Doublez votre {effect}.,自身の{effect}を2倍にする。
+double_stat_all,,Double {effect} of all enemies.,Nhân đôi {effect} của tất cả kẻ địch.,将所有敌人的{effect}翻倍。,將所有敵人的{effect}翻倍。,Double le {effect} de tous les ennemis.,全敵の{effect}を2倍にする。
+double_stat_its,,Double its {effect}.,Nhân đôi {effect} của nó.,将其{effect}翻倍。,將其{effect}翻倍。,Double son {effect}.,攻撃対象の{effect}を2倍にする。
+double_stat_nearest,,Double {effect} of nearest enemy.,Nhân đôi {effect} của kẻ địch gần nhất.,将最近敌人的{effect}翻倍。,將最近敵人的{effect}翻倍。,Double {effect} de l'ennemi le plus proche.,最も近い敵の{effect}を2倍にする。
+drop_back,,Drop back to the machine after use.,Trở lại máy sau khi sử dụng.,使用后回落至机器中。,使用後回落至機台中。,Remettez-le dans la Machine après utilisation.,使用後、このアイテムはマシンへ戻る。
+drop_item,,Drop {number} {item_name} into the machine.,Thả {number} {item_name} vào máy.,向机器中投入{number}个{item_name}。,向機台中投入{number}個{item_name}。,Déposez {number} {item_name} dans la Machine.,{item_name}を{number}個マシン内に投入する。
+drop_item_if_drop,,"If the machine has less than {number1} {item1}, drop {number2} {item2} into the machine.","Nếu máy có ít hơn {number1} {item1}, thả {number2} {item2} vào máy.",若机器中{item1}少于{number1}个，向机器中投入{number2}个{item2}。,若機台中{item1}少於{number1}個，向機台中投入{number2}個{item2}。,"Si La Machine a moins de {number1} {item1}, déposer {number2} {item2} dans La Machine.",マシン内の{item1}が{number1}未満の場合、{item2}を{number2}個投入する。
+drop_item_upgrade,,Drop {number} {item_name} upgraded into the machine.,Thả {number} {item_name} đã nâng cấp vào máy.,向机器中投入{number}个已升级的{item_name}。,向機台中投入{number}個已升級的{item_name}。,Déposer {number} {item_name} amélioré dans la Machine.,強化済みの{item_name}を{number}個マシン内に投入する。
+duplicate_item,,Duplicate {number} random items in the machine. Add 1 {icon_consume} to those items.,Nhân bản {number} vật phẩm ngẫu nhiên trong máy. Thêm 1 {icon_consume} vào các vật phẩm đó,复制机器中{number}个随机道具，并为其添加1个{icon_consume}。,複製機台中{number}個隨機道具，並為其添加1個{icon_consume}。,Dupliquer {number} objets aléatoires dans La Machine. Ajoutez 1 {icon_consume} à ces objets.,マシン内のランダムなアイテム{number}個を複製し、それらに{icon_consume}を1付与する。
+duplicate_material_item,,Duplicate {number} random {material} items in the machine.,Sao chép {number} vật phẩm {material} ngẫu nhiên vào máy.,复制机器中{number}个随机{material}道具。,複製機台中{number}個隨機{material}道具。,Dupliquer {number} objets aléatoires {material} dans la Machine.,マシン内のランダムな{material}アイテム{number}個を複製する。
+effect_increast_crit,,"For every {number} {effect} you and enemies have, increase CRIT by {percent} for this battle.","Với mỗi {number} {effect} bạn và kẻ thù có, tăng CRIT lên {percent} trong trận chiến này.",你和敌人每拥有{number}个{effect}，本场战斗暴击率提升{percent}。,你和敵人每擁有{number}個{effect}，本場戰鬥暴擊率提升{percent}。,"Pour chaque {number} {effect} que vous et vos ennemis avez, augmentez la CRIT de {percent} pour cette bataille.",自身および敵が持つ{effect}が{number}ごとに、この戦闘中に会心が{percent}上昇する。
+elder_wand_des,,"Deal [{percent1} ATK] to all enemies per {effect1} you and all enemies have
+If you have {number}+ {effect2}: Deal [{percent2} ATK] to nearest enemy per {effect3} you and all enemies have instead.","Gây [{percent1} ATK] cho tất cả kẻ địch dựa trên hiệu ứng {effect1} mà bạn và tất cả kẻ địch có.
+Nếu bạn có {number} + {effect2}: Thay vào đó, gây [{percent2} ATK] cho kẻ địch gần nhất dựa trên hiệu ứng {effect3} mà bạn và tất cả kẻ địch có.","对所有敌人造成每有{effect1}的[{percent1}攻击]伤害
+若你拥有{number}+个{effect2}：改为对最近敌人造成每有{effect3}的[{percent2}攻击]伤害。","對所有敵人造成每有{effect1}的[{percent1}攻擊]傷害
+若你擁有{number}+個{effect2}：改為對最近敵人造成每有{effect3}的[{percent2}攻擊]傷害。","Infligez [{percent1} ATK] à tous les ennemis par {effect1} que vous et tous les ennemis avez.
+Si vous avez {number}+ {effect2} : infligez [{percent2} ATK] à l'ennemi le plus proche par {effect3} que vous avez et que tous les ennemis ont à la place.","自身および全敵の{effect1}1つにつき、敵全体に[{percent1} 攻撃力]のダメージを与える。
+さらに自身の{effect2}が{number}以上の場合、代わりに最も近い敵へ、自身および全敵の{effect3}1つにつき[{percent2} 攻撃力]のダメージを与える。"
+element_staff_skill,,"For each of the following effects on the enemy, ({effect1}, {effect2}, {effect3}, {effect4}, {effect5}), double the damage.
+If you have {number}+ {effect6}: Triple the damage.","Với mỗi hiệu ứng sau đây đang có trên kẻ địch ({effect1}, {effect2}, {effect3}, {effect4}, {effect5}), sát thương sẽ tăng gấp đôi.
+Nếu bạn có {number}+ {effect6}: Sát thương sẽ tăng gấp ba.","敌人每拥有以下效果之一（{effect1}、{effect2}、{effect3}、{effect4}、{effect5}），伤害翻倍。
+若你拥有{number}+个{effect6}：伤害翻三倍。","敵人每擁有以下效果之一（{effect1}、{effect2}、{effect3}、{effect4}、{effect5}），傷害翻倍。
+若你擁有{number}+個{effect6}：傷害翻三倍。","Pour chacun des effets suivants sur l'ennemi, ({effect1}, {effect2}, {effect3}, {effect4}, {effect5}), doublez les dégâts.
+Si vous avez {number}+ {effect6} : Les dégâts sont triplés.","敵が（{effect1}、{effect2}、{effect3}、{effect4}、{effect5}）のいずれかを持つごとに与えるダメージ2倍になる。
+さらに自身の{effect6}が{number}以上の場合、ダメージ3倍になる。"
+execute_hp_low,,"If your {icon_hp} is below {percent} {icon_maxhp}, deal {execute_icon} damage.","Nếu {icon_hp} của bạn dưới {percent} {icon_maxhp}, gây sát thương {execute_icon}.",若你的{icon_hp}低于{percent}{icon_maxhp}，造成{execute_icon}即死伤害。,若你的{icon_hp}低於{percent}{icon_maxhp}，造成{execute_icon}即死傷害。,"Si votre {icon_hp} est inférieur à {percent} {icon_maxhp}, infligez {execute_icon} dégâts.",自身の{icon_hp}が{icon_maxhp}の{percent}％未満の場合、{execute_icon}ダメージを与える。
+explode_defuse,,"This item explode after {number} turns, deal [{percent} ATK] damage to you.
+Grab this item out to defuse.","Vật phẩm này phát nổ sau {number} lượt, gây [{percent} ATK] sát thương cho bạn.
+Lấy vật phẩm này ra để gỡ bỏ.","此道具将在{number}回合后爆炸，对你造成[{percent}攻击]伤害。
+将此道具抓出可拆除引信。","此道具將在{number}回合後爆炸，對你造成[{percent}攻擊]傷害。
+將此道具抓出可拆除引信。","Cet objet explose au bout de {number} tours, et vous inflige [{percent}} de dégâts d'ATK].
+Prenez cet objet pour le désamorcer.","このアイテムは{number}ターン後に爆発し、自身に[{percent} 攻撃力]のダメージを与える。
+取り出すことで解除可能。"
+fire_cannot_destroy,,Items cannot be destroyed by {effect} next turn,Các vật phẩm không thể bị phá hủy bởi {effect} ở lượt tiếp theo.,下一回合道具不会被{effect}摧毁。,下一回合道具不會被{effect}摧毀。,Les objets ne peuvent pas être détruits par {effect} au prochain tour.,次のターン、アイテムは{effect}によって破壊されない。
+for_buff_attack,,"For each {effect} you have, attack 1 more time.",Tấn công thêm 1 lần với mỗi {effect} bạn có,每有{effect}，额外攻击1次。,每有{effect}，額外攻擊1次。,"Pour chaque {effect} que vous avez, attaquez 1 fois de plus.",自身の{effect}1つにつき、攻撃回数が+1される。
+for_buff_block,,"For each {number} you have, gain [{percent} DEF] {icon_block}.",Nhận [{percent} DEF] {icon_block} với mỗi {number} bạn có.,每有{number}，获得[{percent}防御]{icon_block}。,每有{number}，獲得[{percent}防禦]{icon_block}。,"Pour chaque {number} que vous possédez, gagnez [{percent} DEF] {icon_block}.",{number}ごとに、[{percent} 防御力]{icon_block}を得る。
+for_debuff_enemy_attack,,"For each {effect} enemy has, attack {number} more time.",Tấn công thêm {number} lần với mỗi {effect} kẻ thù có.,敌人每有{effect}，额外攻击{number}次。,敵人每有{effect}，額外攻擊{number}次。,"Pour chaque {effect} que l'ennemi a, attaquez {number} de plus.",敵の{effect}1つにつき、攻撃回数が{number}増加する。
+for_many_buff_attack,,"For every {number} {effect} you have, attack 1 more time.",Tấn công thêm 1 lần với mỗi {number} {effect} bạn có.,每有{number}个{effect}，额外攻击1次。,每有{number}個{effect}，額外攻擊1次。,"Pour chaque {number} {effect} que vous avez, attaquez 1 fois de plus.",自身の{number} {effect}ごとに、攻撃回数が+1される。
+freeze_gain_atk,,"Whenever you suffer {effect},
+Increases this item's damage permanently by {percent} while this item exists in your machine.","Mỗi khi bạn chịu {effect}, sát thương của vật phẩm này sẽ tăng vĩnh viễn {percent} nếu vật phẩm này đang nằm trong máy.",此道具存在于你的机器中时，每当你承受{effect}，此道具的伤害永久提升{percent}。,此道具存在於你的機台中時，每當你承受{effect}，此道具的傷害永久提升{percent}。,"Chaque fois que vous souffrez d'un {effect},
+Augmente les dégâts de cet objet de façon permanente de {percent} tant que cet objet existe dans votre Machine.","このアイテムがマシン内に存在する間、{effect}を受けるたび、
+このアイテムのダメージが{percent}永続上昇する。"
+gain_atk_when_kil,,"If you kill the enemy with this item, you gain {percent} of that enemy's ATK permanently.","Nếu bạn giết kẻ địch bằng vật phẩm này, bạn nhận vĩnh viễn {percent} ATK của kẻ địch đó.",若用此道具击杀敌人，永久获得该敌人攻击的{percent}。,若用此道具擊殺敵人，永久獲得該敵人攻擊的{percent}。,"Si vous tuez l'ennemi avec cet objet, vous gagnez {percent} de l'ATK de cet ennemi de façon permanente.",このアイテムで敵を倒した場合、その敵の攻撃力の{percent}を永続的に獲得する。
+gain_attack_permanently,,"Whenever you kill an enemy with this item, it gains {number} attack time(s) permanently.","Mỗi khi bạn giết kẻ địch bằng vật phẩm này, nó cho bạn vĩnh viễn {number} đòn tấn công thêm.",每当用此道具击杀敌人，永久获得{number}次攻击次数。,每當用此道具擊殺敵人，永久獲得{number}次攻擊次數。,"Chaque fois que vous tuez un ennemi avec cet objet, il gagne {number} temps d'attaque de façon permanente.",このアイテムで敵を倒すたび、攻撃回数が{number}永続増加する。
+gain_block,,Gain [{percent} DEF] {icon_block}.,Nhận [{percent} DEF] {icon_block}.,获得[{percent}防御]{icon_block}。,獲得[{percent}防禦]{icon_block}。,Gagnez [{percent} DEF] {icon_block}.,[{percent} 防御力]{icon_block}を獲得する。
+gain_block_defense,,"For each {icon_defense} Defense item in the machine, Gain [{percent} DEF] {icon_block}.",Nhận [{percent} DEF] {icon_block} với mỗi vật phẩm {icon_defense} phòng thủ trong máy.,机器中每有一件{icon_defense}防御道具，获得[{percent}防御]{icon_block}。,機台中每有一件{icon_defense}防禦道具，獲得[{percent}防禦]{icon_block}。,"Pour chaque {icon_defense} Objet de défense dans la Machine, Gagnez [{percent} DEF] {icon_block}.",マシン内の{icon_defense}防御アイテム1個につき、[{percent} 防御力]{icon_block}を獲得する。
+gain_block_each_effect,,"Gain [{percent1} DEF],+[{percent2} DEF] {icon_block} for each {effect} you have","Nhận [{percent1} DEF],+[{percent2} DEF] {icon_block} với mỗi {effect} bạn có",每有{effect}，获得[{percent1}防御]+[{percent2}防御]{icon_block}。,每有{effect}，獲得[{percent1}防禦]+[{percent2}防禦]{icon_block}。,"Gagnez [{percent1} DEF],+[{percent2} DEF] {icon_block} pour chaque {effect} que vous avez.",[{percent1} 防御力]{icon_block}および、さらに自身の{effect}1つにつき、[{percent2} 防御力]を獲得する。
+gain_block_equal,,Gain {icon_block} equal to the total {icon_block} of all enemies combined.,Nhận {icon_block} bằng tổng {icon_block} của tất cả kẻ địch cộng lại.,获得等于所有敌人{icon_block}总和的{icon_block}。,獲得等於所有敵人{icon_block}總和的{icon_block}。,Gagnez un {icon_block} égal au total des {icon_block} de tous les ennemis réunis.,敵全体の{icon_block}合計と同量の{icon_block}を獲得する。
+gain_block_equal_all,,Gain {icon_block} equal to double the total {icon_block} of all enemies combined.,Nhận {icon_block} bằng gấp đôi tổng {icon_block} của tất cả kẻ địch cộng lại.,获得等于所有敌人{icon_block}总和两倍的{icon_block}。,獲得等於所有敵人{icon_block}總和兩倍的{icon_block}。,Gagnez un {icon_block} égal au double du {icon_block} total de tous les ennemis combinés.,敵全体の{icon_block}合計の2倍の{icon_block}を獲得する。
+gain_block_item_grab,,"For each item that gets grabbed at the same time, gain [{percent} DEF] {icon_block}.",Nhận [{percent} DEF] {icon_block} với mỗi vật phẩm được lấy cùng lúc.,每同时抓取一件道具，获得[{percent}防御]{icon_block}。,每同時抓取一件道具，獲得[{percent}防禦]{icon_block}。,"Pour chaque objet pris en même temps, gagnez [{percent} DEF] {icon_block}.",同時に掴まれたアイテム1個につき、[{percent} 防御力]{icon_block}を獲得する。
+gain_block_lost_hp,,Gain {icon_block} equal to your missing {icon_maxhp}.,Nhận {icon_block} bằng với {icon_maxhp} đã mất của bạn.,获得等于你缺失{icon_maxhp}的{icon_block}。,獲得等於你缺失{icon_maxhp}的{icon_block}。,Gagnez {icon_block} égal à votre {icon_maxhp} manquant.,失われた{icon_maxhp}と同量の{icon_block}を獲得する。
+gain_buff_2effect,,Gain {effect1} and {effect2},Nhận {effect1} và {effect2},获得{effect1}和{effect2}。,獲得{effect1}和{effect2}。,Gagnez {effect1} et {effect2},{effect1}と{effect2}を獲得する。
+gain_buff_each_attack,,"For each enemy intending to attack, gain {number} {effect}.",Nhận {number} {effect} với mỗi kẻ địch có ý định tấn công.,每有一个敌人意图攻击，获得{number}{effect}。,每有一個敵人意圖攻擊，獲得{number}{effect}。,"Pour chaque ennemi ayant l'intention d'attaquer, gagnez {number} {effect}.",攻撃予定の敵1体につき、{number} {effect}を獲得する。
+gain_buff_each_crit,,"For each crit attack, gain {number} {effect}.",Nhận {number} {effect} với mỗi đòn tấn công chí mạng.,每次暴击攻击，获得{number}{effect}。,每次暴擊攻擊，獲得{number}{effect}。,"Pour chaque attaque crit, gagnez {number} {effect}.",クリティカル攻撃ごとに、{number} {effect}を獲得する。
+gain_buff_effect,,Gain {number} {effect}.,Nhận {number} {effect}.,获得{number}{effect}。,獲得{number}{effect}。,Gagnez {number} {effect}.,{number} {effect}を獲得する。
+gain_buff_enemy_fullhp,,"If the enemy is at full {icon_hp}, gain {number} {effect} instead.","Nếu kẻ địch đang đầy {icon_hp}, thay vào đó nhận {number} {effect}.",若敌人处于满{icon_hp}状态，改为获得{number}{effect}。,若敵人處於滿{icon_hp}狀態，改為獲得{number}{effect}。,"Si l'ennemi est à pleine {icon_hp}, gagnez {number} {effect} à la place.",対象の敵が最大{icon_hp}の場合、代わりに{number} {effect}を獲得する。
+gain_buff_every_stack,,"For every {number1} {effect1} you have, gain {number2} {effect2}","Với mỗi {number1} {effect1} bạn có, nhận được {number2} {effect2}",每有{number1}个{effect1}，获得{number2}{effect2}。,每有{number1}個{effect1}，獲得{number2}{effect2}。,"Pour chaque {number1} {effect1} que vous avez, gagnez {number2} {effect2}",自身が持つ{number1} {effect1}ごとに、{number2} {effect2}を獲得する。
+gain_buff_per_hit,,"For each target, gain {number} {effect}.",Nhận {number} {effect} với mỗi mục tiêu.,每有一个目标，获得{number}{effect}。,每有一個目標，獲得{number}{effect}。,"Pour chaque cible, gagnez {number} {effect}.",攻撃対象1体につき、{number} {effect}を獲得する。
+gain_buff_when_kil,,"If you kill the enemy with this item, gain {number} {effect}.","Nếu bạn giết kẻ địch bằng vật phẩm này, bạn sẽ nhận được {number} {effect}.",若用此道具击杀敌人，获得{number}{effect}。,若用此道具擊殺敵人，獲得{number}{effect}。,"Si vous tuez l'ennemi avec cet objet, gagnez {number} {effect}.",このアイテムで敵を倒した場合、{number} {effect}を得る。
+gain_claw,,Gain {number} {claw_name} this turn.,Nhận {number} {claw_name} trong lượt này.,本回合获得{number}个{claw_name}。,本回合獲得{number}個{claw_name}。,Gagnez {number} {claw_name} ce tour.,このターン、{claw_name}を{number}獲得する。
+gain_claw_more,,Gain {number} {claw_name} this turn and {percent} chance gain 1 more,Nhận {number} {claw_name} trong lượt này và {percent} cơ hội nhận thêm 1.,本回合获得{number}个{claw_name}，并有{percent}概率额外获得1个。,本回合獲得{number}個{claw_name}，並有{percent}機率額外獲得1個。,Gagnez {number} {claw_name} ce tour et {percent} de chance de gagner 1 de plus.,このターン、{claw_name}を{number}獲得する。さらに{percent}の確率でもう1個獲得する。
+gain_double_block_lost_hp,,Gain {icon_block} equal to double your missing {icon_maxhp}.,Nhận {icon_block} bằng gấp đôi {icon_maxhp} đã mất của bạn.,获得等于你缺失{icon_maxhp}两倍的{icon_block}。,獲得等於你缺失{icon_maxhp}兩倍的{icon_block}。,Gagnez {icon_block} égal au double de votre {icon_maxhp} manquant.,失われた{icon_maxhp}の2倍の{icon_block}を獲得する。
+gain_effect_every_defense,,Gain {number1} {effect} for every {number2} {icon_defense} Defense item in the machine.,Nhận {number1} {effect} với mỗi {number2} {icon_defense} vật phẩm phòng thủ trong máy.,机器中每有{number2}件{icon_defense}防御道具，获得{number1}{effect}。,機台中每有{number2}件{icon_defense}防禦道具，獲得{number1}{effect}。,Gagnez {number1} {effect} pour chaque {number2} {icon_defense} Objet de défense dans La Machine.,マシン内の{icon_defense}防御アイテム{number2}個ごとに、{number1} {effect}を得る。
+gain_evasion_no_block,,If you currently don't have any {icon_block} gain {number} {effect} instead.,"Nếu bạn hiện không có {icon_block}, thay vào đó nhận {number} {effect}.",若你当前没有{icon_block}，改为获得{number}{effect}。,若你當前沒有{icon_block}，改為獲得{number}{effect}。,"Si vous n'avez pas de {icon_block}, gagnez {number} {effect} à la place.",現在{icon_block}がない場合、代わりに{number} {effect}を獲得する。
+gain_evasion_when_kill,,"If you kill the enemy in this grab, gain {number} {effect}.","Nếu bạn giết kẻ địch trong lượt lấy này, nhận {number} {effect}.",若你在本次抓取中击杀敌人，获得{number}{effect}。,若你在本次抓取中擊殺敵人，獲得{number}{effect}。,"Si vous tuez l'ennemi dans cette prise, gagnez {number} {effect}.",このグラブ中に敵を倒した場合、{number} {effect}を獲得する。
+gain_lifesteal_when_not,,"If you don't have any {effect1}, gain {number} {effect2} instead.","Nếu bạn không có {effect1}, thay vào đó nhận {number} {effect2}.",若你没有任何{effect1}，改为获得{number}{effect2}。,若你沒有任何{effect1}，改為獲得{number}{effect2}。,"Si vous n'avez pas de {effect1}, gagnez {number} {effect2} à la place.",{effect1}がない場合、代わりに{number} {effect2}を獲得する。
+gain_random_effect,,Gain {number} of these random effect(s).,Nhận được {number} hiệu ứng ngẫu nhiên này.,随机获得这些效果中的{number}个。,隨機獲得這些效果中的{number}個。,Gagnez {number} de ce(s) effet(s) aléatoire(s).,これらの効果の中からランダムで{number}つを獲得する。
+gain_still_in,,"At the end of your turn, if this item is still in your machine, increase the amount of {effect} gained by {number}","Vào cuối lượt của bạn, nếu vật phẩm này vẫn còn trong máy của bạn, tăng lượng {effect} nhận được lên {number}",在你的回合结束时，若此道具仍在机器中，{effect}的获取量永久增加{number}。,在你的回合結束時，若此道具仍在機台中，{effect}的獲取量永久增加{number}。,"À la fin de votre tour, si cet objet est toujours dans votre Machine, augmentez la quantité de {effect} gagnée de {number}.",ターン終了時、このアイテムがマシン内にある場合、得られる{effect}量が{number}増加する。
+gain_use_when_kil,,"If you kill the enemy with this item, use it 1 more time and permanently increase its damage by [{percent} ATK].","Nếu bạn giết được kẻ địch bằng vật phẩm này, sử dụng nó thêm 1 lần nữa và tăng vĩnh viễn sát thương của nó thêm [{percent} ATK].",若用此道具击杀敌人，再使用1次，并永久增加[{percent}攻击]伤害。,若用此道具擊殺敵人，再使用1次，並永久增加[{percent}攻擊]傷害。,"Si vous tuez l'ennemi avec cet objet, utilisez-le 1 fois de plus et augmentez ses dégâts de façon permanente de [{percent} ATK].",このアイテムで敵を倒した場合、追加で1回発動し、ダメージが[{percent} 攻撃力]永続上昇する。
+garrote_wire,,"Target the enemy with the highest {icon_hp}. After {number} turns, that enemy loses {percent} of its {icon_maxhp}","Nhắm vào kẻ địch có {icon_hp} cao nhất. Sau {number} lượt, kẻ địch đó sẽ mất {percent} {icon_maxhp} của mình.",锁定{icon_hp}最高的敌人。{number}回合后，该敌人失去{percent}{icon_maxhp}。,鎖定{icon_hp}最高的敵人。{number}回合後，該敵人失去{percent}{icon_maxhp}。,"Ciblez l'ennemi ayant la {icon_hp} la plus élevée. Après {number} tours, cet ennemi perd {percent} de sa {icon_maxhp}",最も{icon_hp}が高い敵を対象とする。{number}ターン後、その敵は{icon_maxhp}の{percent}分を失う。
+give_effect_all_ene,,Give {number} {effect} to all enemies.,Ban {number} {effect} cho tất cả kẻ thù.,对所有敌人施加{number}{effect}。,對所有敵人施加{number}{effect}。,Donne {number} {effect} à tous les ennemis.,敵全体に{number} {effect}を付与する。
+golden_mimic,,"At the end of turn, absorb up to {number1} item within a small radius then transport to a random position in the machine. Use all that items when grabbed. 
+Grow bigger the more you absorb, {number2} items will be full.","Vào cuối lượt, hấp thụ tối đa {number1} vật phẩm trong phạm vi nhỏ rồi vận chuyển đến một vị trí ngẫu nhiên trong máy. Sử dụng tất cả vật phẩm đó khi được lấy.
+Càng hấp thụ nhiều, {number2} vật phẩm sẽ đầy.","在回合结束时，吸收小范围内最多{number1}件道具，然后传送至机器中随机位置。被抓取时使用所有这些道具。
+每吸收{number2}件道具将完全长大。","在回合結束時，吸收小範圍內最多{number1}件道具，然後傳送至機台中隨機位置。被抓取時使用所有這些道具。
+每吸收{number2}件道具將完全長大。","À la fin du tour, absorbez jusqu'à {number1} objets dans un petit rayon puis transportez-les vers une position aléatoire dans la Machine. Utilisez tous ces objets lorsque vous les prenez.
+Plus vous absorbez d'objets, plus ils grossissent, {number2} objets seront pleins.","ターン終了時、小範囲内のアイテムを最大{number1}個吸収し、ランダムな位置へ転送する。
+グラブ時にそれらをすべて使用する。
+吸収するほど巨大化し、{number2}個で最大となる。"
+heal_buff_enemy,,"For each {effect} on that enemy, heal [{percent} HA] {icon_hp}.",Hồi [{percent} HA] {icon_hp} với mỗi {effect} trên kẻ thù đó.,该敌人每有{effect}，治疗[{percent}HA]{icon_hp}。,該敵人每有{effect}，治療[{percent}HA]{icon_hp}。,"Pour chaque {effect} sur cet ennemi, soigne [{percent} HA] {icon_hp}.",対象の敵の{effect}1つにつき、[{percent} 行動力]{icon_hp}を回復する。
+heal_effect_deal,,"For each {effect} all enemies have, heal [{percent1} HA], +[{percent2} HA] {icon_hp} then deal the amount you healed to all enemies.","Hồi [{percent1} HA], +[{percent2} HA] {icon_hp} với mỗi {effect} tất cả kẻ thù có và gây một lượng sát thương tương đương lên tất cả kẻ thù.",所有敌人每有{effect}，治疗[{percent1}HA]+[{percent2}HA]{icon_hp}，然后对所有敌人造成等于治疗量的伤害。,所有敵人每有{effect}，治療[{percent1}HA]+[{percent2}HA]{icon_hp}，然後對所有敵人造成等於治療量的傷害。,"Pour chaque {effect} que tous les ennemis ont, soignez [{percent1} HA], +[{percent2} HA] {icon_hp} puis infligez le montant que vous avez soigné à tous les ennemis.","敵全体の{effect}1つにつき、[{percent1} 行動力]{icon_hp}および[{percent2} 行動力]を回復する。
+その回復量と同じダメージを敵全体に与える。"
+heal_hp,,Heal [{percent} HA] {icon_hp}.,Hồi [{percent} HA] {icon_hp}.,治疗[{percent}HA]{icon_hp}。,治療[{percent}HA]{icon_hp}。,Soins [{percent} HA] {icon_hp}.,[{percent} 行動力]{icon_hp}を回復する。
+heal_hp_each_buff,,"For each {effect} you have, heal [{percent} HA] {icon_hp}.",Hồi [{percent} HA] {icon_hp} với mỗi {effect} bạn có.,每有{effect}，治疗[{percent}HA]{icon_hp}。,每有{effect}，治療[{percent}HA]{icon_hp}。,"Pour chaque {effect} que vous avez, guérissez [{percent} HA] {icon_hp}.",自身の{effect}1つにつき、[{percent} 行動力]{icon_hp}を回復する。
+heal_hp_each_grab,,"For each item that gets grabbed at the same time, heal [{percent} HA] {icon_hp}.",Hồi [{percent} HA] {icon_hp} với mỗi vật phẩm được lấy cùng lúc.,每同时抓取一件道具，治疗[{percent}HA]{icon_hp}。,每同時抓取一件道具，治療[{percent}HA]{icon_hp}。,"Pour chaque objet pris en même temps, soigne [{percent} HA] {icon_hp}.",同時に掴まれたアイテム1個につき、[{percent} 行動力]{icon_hp}を回復する。
+heal_hp_each_losing,,"For each 1% of missing {icon_maxhp}, heal [{percent} HA] {icon_hp}.",Hồi [{percent} HA] {icon_hp} với mỗi 1% {icon_maxhp} đang mất.,每缺失1%{icon_maxhp}，治疗[{percent}HA]{icon_hp}。,每缺失1%{icon_maxhp}，治療[{percent}HA]{icon_hp}。,"Pour chaque 1% de {icon_maxhp} manquant, il faut soigner [{percent} HA] {icon_hp}.",失われた{icon_maxhp}1%ごとに、[{percent} 行動力]{icon_hp}を回復する。
+heal_not_buff,,"If you don't have any {effect}, heal [{percent} HA] {icon_hp}.","Nếu bạn không có {effect} nào, hồi [{percent} HA] {icon_hp}.",若你没有任何{effect}，治疗[{percent}HA]{icon_hp}。,若你沒有任何{effect}，治療[{percent}HA]{icon_hp}。,"Si vous n'avez pas d'{effect}, soignez [{percent} HA] {icon_hp}.",{effect}がない場合、[{percent} 行動力]{icon_hp}を回復する。
+healhp_and_exceed_nature,,"Heal [{percent} HA] {icon_hp}, exceed {icon_hp} turn into {icon_nature_hp}","Hồi phục [{percent} HA] {icon_hp}, vượt quá {icon_hp} sẽ chuyển thành {icon_nature_hp}",治疗[{percent}HA]{icon_hp}，超出{icon_hp}上限的部分转化为{icon_nature_hp}。,治療[{percent}HA]{icon_hp}，超出{icon_hp}上限的部分轉化為{icon_nature_hp}。,"Soigne [{percent} HA] {icon_hp}, dépasse {icon_hp} se transforme en {icon_nature_hp}.",[{percent} 行動力] {icon_hp}を回復し、{icon_hp}の超過分は{icon_nature_hp}に変換される。
+hidden_blade,,"Inflict one random effect from {effect1}, {effect2}, {effect3} on it.
+If the enemy already has all {number} effects, deal {icon_execute} damage.","Gây một hiệu ứng ngẫu nhiên từ {effect1}, {effect2}, {effect3} lên nó.
+Nếu kẻ địch đã có đủ {number} hiệu ứng, gây sát thương {icon_execute}.","对其施加{effect1}、{effect2}、{effect3}中随机一种效果。
+若敌人已拥有全部{number}种效果，造成{icon_execute}即死伤害。","對其施加{effect1}、{effect2}、{effect3}中隨機一種效果。
+若敵人已擁有全部{number}種效果，造成{icon_execute}即死傷害。","Lui inflige un effet aléatoire parmi {effect1}, {effect2}, {effect3}.
+Si l'ennemi possède déjà tous les effets de {number}, infligez-lui {icon_execute} de dégâts.","{effect1}、{effect2}、{effect3}の中からランダムで1つ付与する。
+敵がすでに効果の{number}種すべて持つ場合、{icon_execute}ダメージを与える。"
+hide_item,,Your item is hidden inside,Vật phẩm của bạn bị giấu bên trong,你的道具藏在里面。,你的道具藏在裡面。,Votre objet est caché à l'intérieur,このアイテムは内部に隠される。
+hit_same_enemy,,Hits on the same enemy deal double the damage each time.,Mỗi lần tấn công cùng một mục tiêu sẽ gây sát thương gấp đôi.,对同一敌人的每次命中伤害翻倍。,對同一敵人的每次命中傷害翻倍。,Les coups portés sur le même ennemi infligent à chaque fois le double de dégâts.,同一の敵への連続攻撃は、毎回ダメージが2倍になる。
+increase_crit_damage,,Increase CRIT DMG by {percent} in this battle.,Tăng sát thương chí mạng thêm {percent} trong trận này.,本场战斗暴击伤害提升{percent}。,本場戰鬥暴擊傷害提升{percent}。,Augmente le CRIT DMG de {percent} dans cette bataille.,このバトル中、クリティカルダメージが{percent}上昇する。
+increase_crit_rate,,Increase CRIT by {percent} in {number} turn.,Tăng tỉ lệ chí mạng thêm {percent} trong {number} lượt.,在{number}回合内暴击率提升{percent}。,在{number}回合內暴擊率提升{percent}。,Augmente la CRIT de {percent} en {number} tours.,{number}ターンの間、クリティカル率が{percent}上昇する。
+increase_damage_hp_lose,,"For each 1% of missing {icon_maxhp}, Increase [{percent} ATK] damage.",Tăng [{percent} ATK] sát thương với mỗi 1% {icon_maxhp} đang mất.,每缺失1%{icon_maxhp}，增加[{percent}攻击]伤害。,每缺失1%{icon_maxhp}，增加[{percent}攻擊]傷害。,"Pour chaque 1% de {icon_maxhp} manquant, augmente les dégâts de [{percent} ATK].",失われた{icon_maxhp}1%ごとに、[{percent} 攻撃力]ダメージが増加する。
+increase_damage_kill,,"For each enemy killed during this grab, Increase this item damage permanently by [{percent} ATK].",Tăng vĩnh viễn sát thương vật phẩm này thêm [{percent} ATK] với mỗi kẻ địch bị giết trong lượt lấy này.,本次抓取中每击杀一名敌人，此道具伤害永久提升[{percent}攻击]。,本次抓取中每擊殺一名敵人，此道具傷害永久提升[{percent}攻擊]。,"Pour chaque ennemi tué pendant cette prise, augmentez les dégâts de cet objet de façon permanente de [{percent} ATK].",このグラブ中に敵を倒すたび、このアイテムのダメージが[{percent} 攻撃力]永続上昇する。
+increase_damage_trigger,,Increase this item's damage by [{percent} ATK] each time it triggers in this battle.,Tăng [{percent} ATK] sát thương của vật phẩm này mỗi lần nó kích hoạt trong trận này.,本场战斗每触发一次，此道具伤害提升[{percent}攻击]。,本場戰鬥每觸發一次，此道具傷害提升[{percent}攻擊]。,Augmente les dégâts de cet objet de [{percent} d'ATK] à chaque fois qu'il se déclenche dans cette bataille.,このバトル中、発動するたびに該当アイテムのダメージが[{percent} 攻撃力]増加する。
+inflict_all,,Inflict {number} {effect} on all enemies.,Gây {number} {effect} lên tất cả kẻ địch.,对所有敌人施加{number}{effect}。,對所有敵人施加{number}{effect}。,Inflige {number} {effect} à tous les ennemis.,敵全体に{number} {effect}を付与する。
+inflict_all_intent_attack,,Inflict {number} {effect} on all enemies intending to attack you.,Gây {number} {effect} lên tất cả kẻ địch định tấn công bạn.,对所有意图攻击你的敌人施加{number}{effect}。,對所有意圖攻擊你的敵人施加{number}{effect}。,Inflige {number} {effect} à tous les ennemis qui ont l'intention de vous attaquer.,自身を攻撃予定の敵全体に{number} {effect}を付与する。
+inflict_each_attack,,Inflict {number} {effect} each attack,Gây ra {number} {effect} mỗi đòn tấn công,每次攻击施加{number}{effect}。,每次攻擊施加{number}{effect}。,Infliger {number} {effect} à chaque attaque,攻撃ごとに{number} {effect}を付与する。
+inflict_furthest,,Inflict {number} {effect} on furthest enemy.,Gây {number} {effect} lên kẻ địch xa nhất.,对最远的敌人施加{number}{effect}。,對最遠的敵人施加{number}{effect}。,inflige {number} {effect} à l'ennemi plus éloigné.,最も遠い敵に{number} {effect}を付与する。
+inflict_nearest,,Inflict {number} {effect} on nearest enemy.,Gây {number} {effect} lên kẻ địch gần nhất.,对最近的敌人施加{number}{effect}。,對最近的敵人施加{number}{effect}。,Infliger {number} {effect} à l'ennemi le plus proche.,最も近い敵に{number} {effect}を付与する。
+inflict_nearest_per_buff,,"For each {effect2} you have, inflict {number} {effect1} on the enemy.",Gây {number} {effect1} lên kẻ địch với mỗi {effect2} bạn có.,每有{effect2}，对敌人施加{number}{effect1}。,每有{effect2}，對敵人施加{number}{effect1}。,"Pour chaque {effect2} que vous avez, infligez {number} {effect1} à l'ennemi.",自身が持つ{effect2}1つにつき、敵に{number} {effect1}を付与する。
+inflict_nearest_per_debuff,,"For each {effect2} nearest enemy has, inflict {number} {effect1} on it.",Gây {number} {effect1} với mỗi cộng dồn {effect2} lên kẻ địch gần nhất.,最近敌人每有{effect2}，对其施加{number}{effect1}。,最近敵人每有{effect2}，對其施加{number}{effect1}。,"Pour chaque {effect2} que possède l'ennemi le plus proche, infligez-lui {number} {effect1}.",最も近い敵が持つ{effect2}1つにつき、その敵に{number} {effect1}を付与する。
+inflict_random,,Inflict {number} {effect} on an random enemy.,Gây {number} {effect} lên 1 kẻ địch ngẫu nhiên.,对随机敌人施加{number}{effect}。,對隨機敵人施加{number}{effect}。,Inflige {number} {effect} à un ennemi aléatoire.,ランダムな敵1体に{number} {effect}を付与する。
+inflict_random_many,,Inflict {number1} {effect} on {number2} random enemies.,Gây {number1} {effect} lên {number2} kẻ địch ngẫu nhiên.,对{number2}个随机敌人各施加{number1}{effect}。,對{number2}個隨機敵人各施加{number1}{effect}。,Infliger {number1} {effect} sur {number2} ennemis aléatoires.,ランダムな敵{number2}体に{number1} {effect}を付与する。
+inflict_yourself,,Suffer {number} {effect}.,Chịu {number} {effect}.,承受{number}{effect}。,承受{number}{effect}。,Souffrir {number} {effect}.,自身に{number} {effect}を受ける。
+item_disappear,,This item disappear after {number} turns.,Vật phẩm này biến mất sau {number} lượt.,此道具将在{number}回合后消失。,此道具將在{number}回合後消失。,Cet objet disparaît après {number} tours.,このアイテムは{number}ターン後に回収される。
+left_side,,Create a landscape in {number} turns that pushes all items in the machine to left side.,Tạo một địa hình trong {number} lượt khiến các vật phẩm trong máy trượt về phía bên trái.,在{number}回合内创造地形，将机器中所有道具推向左侧。,在{number}回合內創造地形，將機台中所有道具推向左側。,Créez un paysage en {number} tours qui pousse tous les objets de la Machine vers le côté gauche.,{number}ターン後、マシン内のすべてのアイテムを左に押し出す地形を生成する。
+less_buff_gain_block,,"If you have less than {number} {effect}, gain [{percent} DEF] {icon_block} instead.","Nếu bạn có ít hơn {number} {effect}, tăng [{percent} DEF] {icon_block} thay thế.",若你的{effect}少于{number}，改为获得[{percent}防御]{icon_block}。,若你的{effect}少於{number}，改為獲得[{percent}防禦]{icon_block}。,"Si vous avez moins de {number} {effect}, gagnez [{percent} DEF] {icon_block} à la place.",{effect}が{number}未満の場合、代わりに[{percent} 防御力]{icon_block}を獲得する。
+lightning_rod_des,,"At the start of your turn, absorb all {effect1} from items within a small radius.
+On use: Inflict {number} {effect2} on nearest enemy for each {effect3} absorbed.","Khi bắt đầu lượt của bạn, hấp thụ tất cả {effect1} từ các vật phẩm trong bán kính nhỏ.
+Khi sử dụng: Gây {number} {effect2} lên kẻ địch gần nhất với mỗi {effect3} được hấp thụ.","在你的回合开始时，吸收小范围内道具上的所有{effect1}。
+使用时：每吸收一个{effect3}，对最近的敌人施加{number}{effect2}。","在你的回合開始時，吸收小範圍內道具上的所有{effect1}。
+使用時：每吸收一個{effect3}，對最近的敵人施加{number}{effect2}。","Au début de votre tour, absorbez tous les {effect1} des objets situés dans un petit rayon.
+A l'utilisation : Infligez {number} {effect2} à l'ennemi le plus proche pour chaque {effect3} absorbé.","ターン開始時、小範囲内に、アイテムから{effect1}をすべて吸収する。
+使用時：吸収した{effect3}1つにつき、最も近い敵に{number} {effect2}を付与する。"
+lose_effect_end_turn,,"At the end of your turn, lose {number} {effect}.","Cuối lượt của bạn, mất {number} {effect}.",在你的回合结束时，失去{number}{effect}。,在你的回合結束時，失去{number}{effect}。,"À la fin de votre tour, perdez {number} {effect}.",ターン終了時、{number} {effect}を失う。
+lose_hp_item_grab,,"For each item that gets grabbed at the same time, lose {icon_hp} equal {percent} {icon_maxhp}.",Mất {icon_hp} bằng với {percent} {icon_maxhp} với mỗi vật phẩm được lấy cùng lúc.,每同时抓取一件道具，失去等于{percent}{icon_maxhp}的{icon_hp}。,每同時抓取一件道具，失去等於{percent}{icon_maxhp}的{icon_hp}。,"Pour chaque objet qui est pris en même temps, la perte {icon_hp} est égale à {percent} {icon_maxhp}.",同時に掴まれたアイテム1個につき、{percent} {icon_maxhp}分の{icon_hp}を失う。
+lose_hp_maxhp,,Lose {icon_hp} equal {percent} {icon_maxhp}.,Mất {icon_hp} bằng với {percent} {icon_maxhp}.,失去等于{percent}{icon_maxhp}的{icon_hp}。,失去等於{percent}{icon_maxhp}的{icon_hp}。,Perdre {icon_hp} égal {percent} {icon_maxhp}.,{percent} {icon_maxhp}分の{icon_hp}を失う。
+magic_bean_des,,"Grow a Magic Bean Tree in the machine
+At the end of your turn, consume all items with Rarity below Rare in a small radius.
+For every {number1} items consumed, the tree will grow {number2} {fruit_name}.","Trồng cây đậu thần trong máy
+Vào cuối lượt của bạn, tiêu thụ tất cả vật phẩm có độ hiếm dưới mức Hiếm trong bán kính nhỏ.
+Với mỗi {number1} vật phẩm tiêu thụ, cây sẽ mọc thêm {number2} {fruit_name}.","在机器中种植魔法豆树。
+在你的回合结束时，消耗小范围内所有低于稀有品质的道具。
+每消耗{number1}件道具，树上生长{number2}个{fruit_name}。","在機台中種植魔法豆樹。
+在你的回合結束時，消耗小範圍內所有低於稀有品質的道具。
+每消耗{number1}件道具，樹上生長{number2}個{fruit_name}。","Faites pousser un arbre à haricots magiques dans la Machine
+À la fin de votre tour, consommez tous les objets dont la rareté est inférieure à Rare dans un petit rayon.
+Pour chaque {number1} objet consommé, l'arbre fera pousser {number2} {fruit_name}.","マシン内に魔豆の木を生成する。
+ターン終了時、小範囲内に、レア未満のアイテムをすべて消費する。
+アイテムを{number1}個消費するごとに、{number2} {fruit_name}を生成する。"
+magic_broom,,"At the start of your turn, {item_name} will pick 1 random item in your machine to use.","Khi bắt đầu lượt của bạn, {item_name} sẽ chọn ngẫu nhiên 1 vật phẩm trong máy của bạn để sử dụng.",在你的回合开始时，{item_name}将从你的机器中随机选取1件道具使用。,在你的回合開始時，{item_name}將從你的機台中隨機選取1件道具使用。,"Au début de votre tour, {item_name} choisira 1 objet au hasard dans votre Machine à utiliser.",ターン開始時、{item_name}はマシン内のランダムなアイテム1個を使用する。
+max_percent_gain,,(Max gain {percent} per battle),(Nhận tối đa {percent} mỗi trận chiến),（每场战斗最多获得{percent}）,（每場戰鬥最多獲得{percent}）,(Gain maximum {percent} par bataille),（1バトルで最大{percent}まで）
+max_stack_effect,,(Max: {number} stack),(Tối đa: {number} stack),（最多：{number}层）,（最多：{number}層）,(Max : {number} Cumul),（最大: {number}スタック）
+more_sword_deal,,"If you have more than {number} {icon_sword} items in the machine, deal [{percent} ATK] damage instead.","Nếu bạn có nhiều hơn {number} vật phẩm {icon_sword} trong máy, thay vào đó gây [{percent} ATK] sát thương.",若机器中{icon_sword}道具超过{number}件，改为造成[{percent}攻击]伤害。,若機台中{icon_sword}道具超過{number}件，改為造成[{percent}攻擊]傷害。,"Si vous avez plus de {number} objets {icon_sword} dans la Machine, infligez [{percent} ATK] dégâts à la place.",マシン内に{icon_sword}アイテムが{number}以上ある場合、代わりに[{percent} 攻撃力]ダメージを与える。
+no_block_crit,,"If that enemy has no {icon_block}, that hit gains {percent} CRIT.","Nếu kẻ địch đó không có {icon_block}, đòn đánh đó sẽ nhận được {percent} CRIT.",若该敌人没有{icon_block}，本次命中获得{percent}暴击加成。,若該敵人沒有{icon_block}，本次命中獲得{percent}暴擊加成。,"Si l'ennemi n'a pas de {icon_block}, cette touche gagne {percent} CRIT.",対象の敵に{icon_block}がない場合、その攻撃は{percent}のクリティカル率を得る。
+no_block_deal_damage,,"If these enemies has no {icon_block}, deal [{percent1} ATK], +[{percent2} ATK] damage per {effect} instead.","Nếu những kẻ địch này không có {icon_block}, thay vào đó gây [{percent1} ATK] sát thương , +[{percent2} ATK] với mỗi {effect}.",若这些敌人没有{icon_block}，改为造成[{percent1}攻击]+每有{effect}额外[{percent2}攻击]伤害。,若這些敵人沒有{icon_block}，改為造成[{percent1}攻擊]+每有{effect}額外[{percent2}攻擊]傷害。,"Si ces ennemis n'ont pas de {icon_block}, ils infligent à la place [{percent1} ATK], +[{percent2} ATK] dégâts par {effect}.",対象の敵に{icon_block}がない場合、[{percent1} 攻撃力]ダメージおよび、さらに{effect}1つにつき、+[{percent2} 攻撃力]ダメージを与える。
+no_block_deal_nearest,,"If that enemy has no {icon_block}, deal [{percent} ATK] damage and inflict {number} {effect} instead.","Nếu kẻ địch đó không có {icon_block}, gây [{percent} ATK] sát thương và thay vào đó gây ra {number} {effect}.",若该敌人没有{icon_block}，改为造成[{percent}攻击]伤害并施加{number}{effect}。,若該敵人沒有{icon_block}，改為造成[{percent}攻擊]傷害並施加{number}{effect}。,"Si cet ennemi n'a pas de {icon_block}, infligez [{percent} d'ATK] dégâts et infligez {number} {effect} à la place.",対象の敵に{icon_block}がない場合、[{percent} 攻撃力]ダメージを与え、{number} {effect}を付与する。
+no_block_inflict,,"If that enemy has no {icon_block}, inflict {number} {effect} instead.","Nếu kẻ địch không có {icon_block}, gây ra {number} {effect} thay thế.",若该敌人没有{icon_block}，改为施加{number}{effect}。,若該敵人沒有{icon_block}，改為施加{number}{effect}。,"Si cet ennemi n'a pas de {icon_block}, infligez {number} {effect} à la place.",対象の敵に{icon_block}がない場合、代わりに{number} {effect}を付与する。
+no_debuff_inflict,,"If that enemy has no {effect1}, inflict {number} {effect2} on it.","Nếu kẻ thù không có hiệu ứng {effect1}, gây {number} {effect2} lên kẻ thù ấy.",若该敌人没有{effect1}，对其施加{number}{effect2}。,若該敵人沒有{effect1}，對其施加{number}{effect2}。,"Si cet ennemi n'a pas de {effect1}, infligez-lui {number} {effect2}.",対象の敵に{effect1}がない場合、その敵に{number} {effect2}を付与する。
+not_affect_boss,,(Does not affect bosses),(Không ảnh hưởng đến trùm).,（对Boss无效）,（對Boss無效）,(N'affecte pas les patrons),（ボスには無効）
+power_sphere,,"At the start of your turn, each {item_type} item in your machine will give this item {number1} energy points
+When it reaches {number2} energy points, deal [{percent} ATK] to all enemies on next use and reduce {number2} energy points ","Khi bắt đầu lượt của bạn, mỗi vật phẩm {item_type} trong máy của bạn sẽ cung cấp cho vật phẩm này {number1} điểm năng lượng.
+Khi đạt đến {number2} điểm năng lượng, gây [{percent} ATK] sát thương cho tất cả kẻ địch khi sử dụng và giảm {number2} điểm năng lượng.","在你的回合开始时，机器中每件 {item_type} 道具为此道具提供 {number1} 点能量。
+当能量达到 {number2} 时，下次使用对所有敌人造成 [{percent} 攻击] 伤害，并消耗 {number2} 点能量。","在你的回合開始時，機台中每件 {item_type} 道具為此道具提供 {number1} 點能量。
+當能量達到 {number2} 時，下次使用時對所有敵人造成 [{percent} 攻擊] 傷害，並消耗 {number2} 點能量。","Au début de votre tour, chaque objet de {item_type} dans votre Machine donne à cet objet {number1} points d'énergie
+Lorsqu'il atteint {number2} points d'énergie, il inflige [{percent} ATK] à tous les ennemis lors de sa prochaine utilisation et réduit {number2} points d'énergie.","ターン開始時、マシン内の{item_type}1つにつき、このアイテムに{number1}エネルギーを付与する。
+{number2}エネルギーポイントに達すると、次回使用時に敵全体へ[{percent} 攻撃力]ダメージを与え、{number2}エネルギーを消費する。
+"
+purple_gem_des,,"Create a portal at a random location in the machine for {number} turns. 
+Items that pass through the portal are teleported out of the machine.","Tạo một cổng dịch chuyển tại một vị trí ngẫu nhiên trong máy trong {number} lượt.
+Các vật phẩm đi qua cổng dịch chuyển sẽ được dịch chuyển ra khỏi máy.","在机器中随机位置创建一个传送门，持续{number}回合。
+穿过传送门的道具将被传送出机器。","在機台中隨機位置創建一個傳送門，持續{number}回合。
+穿過傳送門的道具將被傳送出機台。","Crée un portail à un endroit aléatoire de la Machine pendant {number} tours.
+Les objets qui traversent le portail sont téléportés hors de la Machine.","マシン内のランダムな位置に、{number}ターンの間ポータルを生成する。
+ポータルを通過したアイテムは、マシンの外へ転送される。"
+radius_arrow_trigger,,"At the start of your turn, make {icon_arrow} items in a small radius trigger 1 extra time",Khiến vật phẩm {icon_arrow} trong phạm vi nhỏ kích hoạt thêm 1 lần.,在你的回合开始时，使小范围内的{icon_arrow}道具额外触发1次。,在你的回合開始時，使小範圍內的{icon_arrow}道具額外觸發1次。,"Au début de votre tour, faites en sorte que les objets {icon_arrow} situés dans un petit rayon se déclenchent 1 fois de plus.",ターン開始時、小範囲内に、{icon_arrow}アイテムは1回追加で発動する。
+radius_iron_weapon_pierce,,"At the start of your turn, make {icon_iron} {icon_weapon} weapon within a small radius deal {icon_pierce} damage.","Đầu lượt của bạn, khiến {icon_weapon} vũ khí {icon_iron} trong phạm vi nhỏ gây sát thương {icon_pierce}.",在你的回合开始时，使小范围内的{icon_iron}{icon_weapon}武器造成{icon_pierce}伤害。,在你的回合開始時，使小範圍內的{icon_iron}{icon_weapon}武器造成{icon_pierce}傷害。,"Au début de votre tour, faites que {icon_iron} {icon_weapon} des armes dans un petit rayon infliger des Infligâts {icon_pierce}.",ターン開始時、小範囲内に、{icon_iron} {icon_weapon}武器は{icon_pierce}ダメージを与える。
+radius_sword_damage,,"At the start of your turn, make {icon_sword} items within a small radius increase [{percent} ATK] damage.","Đầu lượt của bạn, khiến các vật phẩm {icon_sword} trong phạm vi nhỏ tăng [{percent} ATK] sát thương.",在你的回合开始时，使小范围内的{icon_sword}道具增加[{percent}攻击]伤害。,在你的回合開始時，使小範圍內的{icon_sword}道具增加[{percent}攻擊]傷害。,"Au début de votre tour, faites en sorte que les objets {icon_sword} situés dans un petit rayon augmentent les dégâts de [{percent} ATK].",ターン開始時、小範囲内に、{icon_sword}アイテムは[{percent} 攻撃]ダメージを増加させる。
+radius_weapon_pierce,,"At the start of your turn, make {icon_weapon} weapons within a small radius deal {icon_pierce} damage.","Đầu lượt của bạn, khiến tất cả {icon_weapon} trong phạm vi nhỏ gây sát thương {icon_pierce}.",在你的回合开始时，使小范围内的{icon_weapon}武器造成{icon_pierce}伤害。,在你的回合開始時，使小範圍內的{icon_weapon}武器造成{icon_pierce}傷害。,"Au début de votre tour, faites que les armes {icon_weapon} situées dans un petit rayon infligent des Infligâts {icon_pierce}.",ターン開始時、小範囲内に、{icon_weapon}武器は{icon_pierce}ダメージを与える。
+radius_weapon_toxic,,"At the start of your turn, make {icon_weapon} weapons within a small radius apply {effect}.","Đầu lượt của bạn, khiến tất cả {icon_weapon} trong phạm vi nhỏ gây {effect}.",在你的回合开始时，使小范围内的{icon_weapon}武器施加{effect}。,在你的回合開始時，使小範圍內的{icon_weapon}武器施加{effect}。,"Au début de votre tour, faites en sorte que les armes {icon_weapon} situées dans un petit rayon appliquent {effect}.",ターン開始時、小範囲内に、{icon_weapon}武器は{effect}を付与する。
+radius_weapon_trigger,,"At the start of your turn, make {icon_weapon} weapon in a small radius trigger 1 extra time when use",Khiến {icon_weapon} trong phạm vi nhỏ kích hoạt thêm 1 lần khi sử dụng.,在你的回合开始时，使小范围内的{icon_weapon}武器使用时额外触发1次。,在你的回合開始時，使小範圍內的{icon_weapon}武器使用時額外觸發1次。,"Au début de votre tour, l'arme {icon_weapon} dans un petit rayon se déclenche 1 fois de plus lorsqu'elle est utilisée.",ターン開始時、小範囲内に、{icon_weapon}武器は使用時に1回追加で発動する。
+radius_wooden_toxic,,"At the start of your turn, make {icon_material} items within a small radius apply {effect}.","Đầu lượt của bạn, khiến tất cả vật phẩm {icon_material} trong phạm vi nhỏ nhận {effect}.",在你的回合开始时，使小范围内的{icon_material}道具施加{effect}。,在你的回合開始時，使小範圍內的{icon_material}道具施加{effect}。,"Au début de votre tour, faites en sorte que les objets {icon_material} situés dans un petit rayon appliquent {effect}.",ターン開始時、小範囲内に、{icon_material}アイテムは{effect}を付与する。
+remove_buff_self,,Remove all {effect} from you.,Loại bỏ tất cả {effect} khỏi bản thân.,移除你身上所有{effect}。,移除你身上所有{effect}。,Retire tous les {effect} de vous.,自身の{effect}をすべて解除する。
+set_countdown,,Set the countdown to {number}.,Đặt thời gian đếm ngược thành {number}.,将倒计时设为{number}。,將倒數計時設為{number}。,Régler le compte à rebours sur {number}.,カウントダウンを{number}に設定する。
+set_hp,,Set the nearest enemy's {icon_hp}% equal to your {icon_hp}%.,Đặt %{icon_hp} của kẻ địch gần nhất bằng %{icon_hp} của bạn.,将最近敌人的{icon_hp}%设为与你的{icon_hp}%相等。,將最近敵人的{icon_hp}%設為與你的{icon_hp}%相等。,Fixe le {icon_hp}% de l'ennemi le plus proche à votre {icon_hp}%.,最も近い敵の{icon_hp}%を、自身の{icon_hp}%と同じにする。
+set_hp_all,,Set all enemies' {icon_hp}% equal to your {icon_hp}%.,Đặt %{icon_hp} của tất cả kẻ địch bằng %{icon_hp} của bạn.,将所有敌人的{icon_hp}%设为与你的{icon_hp}%相等。,將所有敵人的{icon_hp}%設為與你的{icon_hp}%相等。,Fixe le {icon_hp}% de tous les ennemis à votre {icon_hp}%.,すべての敵の{icon_hp}%を、自身の{icon_hp}%と同じにする。
+set_stack_all,,Set all enemies's {effect} stacks equal to the highest stack among them.,Đặt tất cả các cộng dồn {effect} của kẻ địch bằng với cộng dồn cao nhất trong số chúng.,将所有敌人的{effect}层数设为其中最高的层数。,將所有敵人的{effect}層數設為其中最高的層數。,Fixe les piles de {effect} de tous les ennemis au niveau de la pile la plus élevée d'entre eux.,敵全体の{effect}スタックを、最も高い値に揃える。
+shadow_staff_des,,"If you have odd {effect}: Inflict {number1} {effect1} to all enemies
+If you have even {effect}: Inflict {number2} {effect2} to all enemies","Nếu bạn có {effect} lẻ: Gây hiệu ứng {number1} {effect1} lên tất cả kẻ địch
+Nếu bạn có {effect} chẵn: Gây hiệu ứng {number2} {effect2} lên tất cả kẻ địch","若你的{effect}为奇数：对所有敌人施加{number1}{effect1}
+若你的{effect}为偶数：对所有敌人施加{number2}{effect2}","若你的{effect}為奇數：對所有敵人施加{number1}{effect1}
+若你的{effect}為偶數：對所有敵人施加{number2}{effect2}","Si vous avez un {effect} impair : Infligez {number1} {effect1} à tous les ennemis
+Si vous avez {effect} pair : infligez {number2} {effect2} à tous les ennemis.","自身の{effect}が奇数の場合：敵全体に{effect1}を{number1}付与する
+自身の{effect}が偶数の場合：敵全体に{effect2}を{number2}付与する"
+shrink_item,,Shrink {number} random item in the machine.,Thu nhỏ {number} vật phẩm ngẫu nhiên trong máy.,缩小机器中{number}个随机道具。,縮小機台中{number}個隨機道具。,Rétracter {number} objet aléatoire dans la Machine.,マシン内のランダムなアイテムを{number}個縮小する。
+start_infl_all_item_big,,"At the start of your turn, inflict {effect} on all items in a big radius.","Khi bắt đầu lượt của bạn, gây hiệu ứng {effect} lên tất cả các vật phẩm trong phạm vi bán kính lớn.",在你的回合开始时，对大范围内所有道具施加{effect}。,在你的回合開始時，對大範圍內所有道具施加{effect}。,"Au début de votre tour, infligez {effect} à tous les objets dans un grand rayon.",ターン開始時、大範囲内に、すべてのアイテムに{effect}を付与する。
+start_infl_all_item_small,,"At the start of your turn, inflict {effect} on all items in a small radius.","Khi bắt đầu lượt của bạn, gây hiệu ứng {effect} lên tất cả các vật phẩm trong một bán kính nhỏ.",在你的回合开始时，对小范围内所有道具施加{effect}。,在你的回合開始時，對小範圍內所有道具施加{effect}。,"Au début de votre tour, infligez {effect} à tous les objets dans un petit rayon.",ターン開始時、小範囲内に、すべてのアイテムに{effect}を付与する。
+start_turn_combine_damage,,"At the start of your turn, this item will merge with another {item_name} to combine the damage.","Khi bắt đầu lượt của bạn, vật phẩm này sẽ hợp nhất với một {item_name} khác để cộng dồn sát thương.",在你的回合开始时，此道具将与另一个{item_name}合并，叠加伤害。,在你的回合開始時，此道具將與另一個{item_name}合併，疊加傷害。,"Au début de votre tour, cet objet fusionne avec un autre {item_name} pour combiner les dégâts.",ターン開始時、このアイテムは他の{item_name}と合体し、ダメージを合算する。
+stick_item,,This item stick to other item,Mục này dính vào mục khác,此道具会粘附在其他道具上。,此道具會黏附在其他道具上。,Cet objet se colle à un autre objet,このアイテムは他のアイテムに付着する。
+stick_touching_item,,Cause touching items made of the same material stick together.,"Khi được kích hoạt, các vật thể làm từ cùng một chất liệu đang chạm vào nhau sẽ dính chặt lại.",使接触到的相同材质道具粘在一起。,使接觸到的相同材質道具黏在一起。,Fait que des objets de même matériel qui se touchent se collent l'un à l'autre.,同じ素材のアイテム同士が接触すると、互いに付着する。
+summon_tornado,,Summon a tornado that sweeps through the machine {number} time(s).,Triệu hồi một cơn lốc xoáy quét qua máy {number} lần.,召唤一个龙卷风横扫机器{number}次。,召喚一個龍捲風橫掃機台{number}次。,Convoquer une tornade qui balaie la Machine {number} fois.,マシン内を{number}回通過する竜巻を召喚する。
+swap_hp,,"If your {icon_hp} below {percent} {icon_maxhp}, swap your current {icon_hp} with your missing {icon_maxhp}.","Nếu {icon_hp} của bạn dưới {percent} {icon_maxhp}, hoán đổi {icon_hp} hiện tại với {icon_maxhp} đã mất.",若你的{icon_hp}低于{percent}{icon_maxhp}，将当前{icon_hp}与缺失的{icon_maxhp}互换。,若你的{icon_hp}低於{percent}{icon_maxhp}，將當前{icon_hp}與缺失的{icon_maxhp}互換。,"Si votre {icon_hp} est inférieur à {percent} {icon_maxhp}, remplacez votre {icon_hp} actuel par votre {icon_maxhp} manquant.",自身の{icon_hp}が{percent} {icon_maxhp}未満の場合、現在の{icon_hp}と失われた{icon_maxhp}を入れ替える。
+sword_all_crit,,The next {number} {icon_sword} items use deal crit damage.,"Vào {number} lần sử dụng vật phẩm {icon_sword}, gây sát thương chí mạng.",接下来{number}件{icon_sword}道具使用时造成暴击伤害。,接下來{number}件{icon_sword}道具使用時造成暴擊傷害。,Les prochains {number} objets {icon_sword} utilisés infligent des dégâts crits.,次に{number}個の{icon_sword}アイテムを使用すると、クリティカルになる。
+thanos_glove,,"When you use this item, each enemy has {percent} chance take {icon_execute} damage","Khi sử dụng vật phẩm này, mỗi kẻ địch có {percent} cơ hội nhận sát thương {icon_execute}",使用此道具时，每个敌人有{percent}概率承受{icon_execute}即死伤害。,使用此道具時，每個敵人有{percent}機率承受{icon_execute}即死傷害。,"Lorsque vous utilisez cet objet, chaque ennemi a {percent} de chances de subir {icon_execute} dégâts.",このアイテム使用時、各敵は{percent}の確率で{icon_execute}ダメージを受ける。
+transfer_effect,,"Transfer all your {effect1}, {effect2}, {effect3} effects to a random enemy.
+Suffer {effect4} equal to {percent} of the total stacks transferred.","Chuyển tất cả các hiệu ứng {effect1}, {effect2}, {effect3} của bạn sang một kẻ địch ngẫu nhiên.
+
+Chịu số lượng {effect4} bằng {percent} tổng số hiệu ứng đã chuyển.","将你所有的{effect1}、{effect2}、{effect3}转移给随机敌人。
+承受等于转移总层数{percent}的{effect4}。","將你所有的{effect1}、{effect2}、{effect3}轉移給隨機敵人。
+承受等於轉移總層數{percent}的{effect4}。","Transférez tous vos effets {effect1}, {effect2}, {effect3} à un ennemi aléatoire.
+Souffrez d'un {effect4} égal à {percent} du total des piles transférées.","自身の{effect1}、{effect2}、{effect3}をランダムな敵に転移する。
+転移した総スタックの{percent}分の{effect4}を受ける。"
+transform_fluffy,,Transform all fluffy type in the machine into {item_name}.,Biến tất cả loại bông mềm trong máy thành {item_name}.,将机器中所有毛茸茸类道具变形为{item_name}。,將機台中所有毛茸茸類道具變形為{item_name}。,Transformez tous les types de peluches dans la Machine en {item_name}.,マシン内のすべてのフラッフィー系を{item_name}に変化させる。
+tripple_stat,,Triple your {effect}.,Nhân ba {effect} của bạn.,将你的{effect}增至三倍。,將你的{effect}增至三倍。,Triplez votre {effect}.,自身の{effect}を3倍にする。
+tripple_stat_all,,Triple {effect} of all enemies.,Nhân ba {effect} của tất cả kẻ địch.,将所有敌人的{effect}增至三倍。,將所有敵人的{effect}增至三倍。,Triple {effect} de tous les ennemis.,敵全体の{effect}を3倍にする。
+tripple_stat_its,,Triple unit's {effect}.,Nhân ba {effect} của đơn vị.,将单位的 {effect} 增至三倍。,將單位的 {effect} 增至三倍。,Triple {effect} unité,ユニットの{effect}を3倍にする。
+upgrade_random,,Upgrade {number} random items in your machine this battle.,Nâng cấp {number} vật phẩm ngẫu nhiên trong máy của bạn trong trận chiến này.,本场战斗升级机器中{number}个随机道具。,本場戰鬥升級機台中{number}個隨機道具。,Améliorez {number} objets aléatoires de votre Machine au cours de cette bataille.,このバトル中、マシン内のランダムなアイテムを{number}個強化する。
+vampire_teeth,,"For each enemy affected by {effect}, Heal [{percent} HA] {icon_hp} more
+Deal the exact amount you heal to that enemy's {icon_hp}","với mỗi kẻ địch bị ảnh hưởng bởi {effect}, hồi thêm [{percent} HA] {icon_hp}.
+Gây sát thương bằng đúng lượng {icon_hp} bạn hồi lên kẻ địch đó.","受{effect}影响的每个敌人，额外治疗[{percent}HA]{icon_hp}
+对该敌人造成等于治疗量的{icon_hp}伤害。","受{effect}影響的每個敵人，額外治療[{percent}HA]{icon_hp}
+對該敵人造成等於治療量的{icon_hp}傷害。","Pour chaque ennemi affecté par {effect}, Soigne [{percent} HA] {icon_hp} de plus
+Apporte le montant exact de vos soins à la {icon_hp} de cet ennemi.","{effect}状態の敵1体につき、[{percent} 行動力] {icon_hp}を追加回復する。
+回復量と同じダメージをその敵の{icon_hp}に与える。"
+weapon_item_effect,,All {icon_weapon} weapon within a small radius receive {number} {effect}.,Tất cả {icon_weapon} vũ khí trong phạm vi nhỏ sẽ nhận được {number} {effect}.,小范围内所有{icon_weapon}武器获得{number}{effect}。,小範圍內所有{icon_weapon}武器獲得{number}{effect}。,Toutes les armes {icon_weapon} dans un petit rayon reçoivent {number} {effect}.,小範囲内に、すべての{icon_weapon}武器に{effect}を{number}付与する。
+wood_item_effect,,All {icon_wood} {icon_weapon} weapon within a small radius receive {number} {effect}.,Tất cả {icon_weapon} vũ khí {icon_wood} trong phạm vi bán kính nhỏ đều nhận được {number} {effect}.,小范围内所有{icon_wood}{icon_weapon}武器获得{number}{effect}。,小範圍內所有{icon_wood}{icon_weapon}武器獲得{number}{effect}。,Toutes les armes {icon_wood} {icon_weapon} dans un petit rayon reçoivent {number} {effect}.,小範囲内に、すべての{icon_wood} {icon_weapon}武器に{effect}を{number}付与する。
+zeus_thunder_bolt,,"Deal [{percent1} ATK] damage per {effect1} to the enemy with the highest {effect2}, then remove all {effect3}. 
+Other enemies take {percent2} of that damage.","Gây [{percent1} ATK] sát thương với mỗi {effect1} lên kẻ địch có {effect2} cao nhất, sau đó loại bỏ tất cả {effect3}.
+Những kẻ địch khác chịu {percent2} sát thương đó.","对拥有最高{effect2}的敌人造成每有{effect1}的[{percent1}攻击]伤害，然后移除所有{effect3}。
+其他敌人承受该伤害的{percent2}。","對擁有最高{effect2}的敵人造成每有{effect1}的[{percent1}攻擊]傷害，然後移除所有{effect3}。
+其他敵人承受該傷害的{percent2}。","Inflige [{percent1} ATK] dégâts par {effect1} à l'ennemi ayant le {effect2} le plus élevé, puis supprime tous les {effect3}.
+Les autres ennemis subissent {percent2} de ces dégâts.","{effect2}が最も高い敵に、{effect1}1つにつき[{percent1} 攻撃]ダメージを与え、その後すべての{effect3}を解除する。
+他の敵はその{percent2}のダメージを受ける。"
+1001,,Shrink Scroll,Cuộn thu nhỏ,缩小卷轴,縮小卷軸,Réduire le défilement,縮小のスクロール
+1002,,Water Bottle,Bình nước,水瓶,水瓶,Bouteille d'eau,水のボトル
+1003,,Synergy Potion,Thuốc kết nối,协同药水,協同藥水,Potion de synergie,共鳴ポーション
+1004,,Holy Totem,Tổ vật thiêng liêng,神圣图腾,神聖圖騰,Totem sacré,聖なるトーテム
+1005,,Poison Orb,Quả cầu độc,毒素宝珠,毒素寶珠,Orbe de poison,毒のオーブ
+1006,,Fire Orb,Quả cầu lửa,火焰宝珠,火焰寶珠,Orbe de feu,炎のオーブ
+1007,,Electric Orb,Quả cầu điện,电击宝珠,電擊寶珠,Orbe électrique,雷のオーブ
+1008,,Ice Orb,Quả cầu băng,冰霜宝珠,冰霜寶珠,Orbe de glace,氷のオーブ
+1009,,Coin,Đồng xu,硬币,硬幣,Pièce de monnaie,コイン
+1010,,Fluffy,Bông gòn,毛茸茸,毛茸茸,Pelucheux,フラッフィー
+1011,,Spike Ball,Bóng gai,尖刺球,尖刺球,Ballon à pointes,スパイクボール
+1012,,Wet Fluffy,Bông gòn ướt,湿毛茸茸,濕毛茸茸,Pelucheux humide,濡れたフラッフィー
+1013,,Fire Fluffy,Bông gòn lửa,火焰毛茸茸,火焰毛茸茸,Pelucheux de feu,炎のフラッフィー
+1014,,Toxic Fluffy,Bông gòn độc,剧毒毛茸茸,劇毒毛茸茸,Pelucheux toxique,毒のフラッフィー
+1015,,Electric Fluffy,Bộng gòn điện,电击毛茸茸,電擊毛茸茸,Pelucheux électrique,雷のフラッフィー
+1016,,Ice Fluffy,Bông gòn băng,冰霜毛茸茸,冰霜毛茸茸,Pelucheux de glace,氷のフラッフィー
+1017,,Bone,Xương,骨头,骨頭,Os,骨
+1018,,Time Bomb,Bom hẹn giờ,定时炸弹,定時炸彈,Bombe à retardement,時限爆弾
+1019,,Wooden Shield,Khiên gỗ,木盾,木盾,Bouclier en bois,木の盾
+1020,,Dagger,Dao găm,匕首,匕首,Poignard,短剣
+1021,,Woodcutter,Rìu đốn củi,伐木斧,伐木斧,Bûcheron,伐採斧
+1022,,Health Potion,Thuốc sức khỏe,生命药水,生命藥水,Potion de santé,回復ポーション
+1023,,Normal Claw,Cần gắp thường,普通爪子,普通爪子,La Pince normale,通常の爪
+1024,,Ring of Power,Nhẫn quyền năng,力量之戒,力量之戒,Anneau de pouvoir,力の指輪
+1025,,Long Sword,Kiếm dài,长剑,長劍,Épée longue,ロングソード
+1026,,Glass Sword,Kiếm thủy tinh,玻璃剑,玻璃劍,Épée de verre,ガラスの剣
+1027,,Wooden Sword,Kiếm gỗ,木剑,木劍,Épée en bois,木の剣
+1028,,Dumbbell,Tạ,哑铃,啞鈴,Haltères,ダンベル
+1029,,Sharpening Oil,Dầu mài,磨刀油,磨刀油,Huile d'affûtage,研磨オイル
+1030,,Doping,Thuốc lắc,兴奋剂,興奮劑,Dopage,ドーピング
+1031,,Strength Elixir,Thuốc sức mạnh,力量药剂,力量藥劑,Élixir de force,力の霊薬
+1032,,Dual Blade,Song kiếm,双刃剑,雙刃劍,Double lame,双剣
+1033,,Plated Gauntlet,Giáp tay,鳞甲护手,鱗甲護手,Gantelet plaqué,装甲ガントレット
+1034,,Synergy Sword,Kiếm kết nối,协同之剑,協同之劍,Épée synergique,共鳴の剣
+1035,,Scabbard,Vỏ kiếm,剑鞘,劍鞘,Fourreau,剣の鞘
+1036,,Master Sword,Sư kiếm,神剑,神劍,L'épée de maître,マスターソード
+1037,,Holy Sword,Thần kiếm,圣剑,聖劍,L'épée sacrée,聖なる剣
+1038,,Excalibur,Thánh kiếm,王者之剑,王者之劍,Excalibur,聖剣エクスカリバー
+1039,,Sword Belt,Đai kiếm,剑带,劍帶,Ceinture-épée,ソードベルト
+1040,,Headband,Băng đô,头带,頭帶,Bandeau,ヘッドバンド
+1041,,Battle Axe,Rìu chiến,战斧,戰斧,Hache de bataille,戦斧
+1042,,Curse Axe,Rìu nguyền rủa,诅咒斧,詛咒斧,Hache de Malédiction,呪いの斧
+1043,,Unyielding Axe,Rìu kiên cường,不屈之斧,不屈之斧,Hache inflexible,不屈の斧
+1044,,Scale of Justice,Cán cân công lý,正义天平,正義天平,L'échelle de la justice,正義の天秤
+1045,,Life Sandglass,Đồng hồ sinh mệnh,生命沙漏,生命沙漏,Le sablier de la vie,命の砂時計
+1046,,Revenger Axe,Rìu báo thù,复仇之斧,復仇之斧,Hache Revenger,復讐の斧
+1047,,Machete,Dao rựa,砍刀,砍刀,Machette,マチェット
+1048,,Rusty Dagger,Dao gỉ sét,锈蚀匕首,鏽蝕匕首,Poignard rouillé,錆びた短剣
+1049,,Healing Amulet,Bùa trị thương,治愈护符,治癒護符,Amulette de guérison,回復のアミュレット
+1050,,Bloodthirst Amulet,Bùa hút máu,嗜血护符,嗜血護符,Amulette de la soif de sang,渇血のアミュレット
+1051,,Blood Scythe,Lưỡi hái máu,血镰,血鐮,La faux de sang,血の大鎌
+1052,,Double-edged Sword,Đao hai lưỡi,双刃,雙刃,Une épée à double tranchant,両刃の剣
+1053,,Blood Dagger,Dao găm máu,血刃匕首,血刃匕首,Poignard de sang,血の短剣
+1054,,Bandage,Băng gạc,绷带,繃帶,Bandage,包帯
+1055,,Blood Sword,Huyết kiếm,血剑,血劍,L'épée de sang,血の剣
+1056,,Rapier,Kiếm chọt,细剑,細劍,Rapière,レイピア
+1057,,Wooden Spear,Giáo gỗ,木矛,木矛,Lance en bois,木の槍
+1058,,War Lance,Chiến thương,战矛,戰矛,Lance de guerre,ウォーランス
+1059,,Brass Knuckle,Nắm đấm vàng,拳刃,拳刃,Joint en laiton,ブラスナックル
+1060,,Grindstone,Đá mài,磨刀石,磨刀石,Pierre meulière,砥石
+1061,,Ancient Spear,Thương cổ đại,远古长矛,遠古長矛,Lance antique,古代の槍
+1062,,Echo Shield,Khiên vọng,回响盾,回響盾,Bouclier d'Echo,反響の盾
+1063,,Wooden Arrow,Mũi tên gỗ,木箭,木箭,Flèche en bois,木の矢
+1064,,Leather Boot,Giày bốt da,皮革靴,皮革靴,Botte en cuir,レザーブーツ
+1065,,Crossbow Grabber,Nỏ gắp đồ,弩爪,弩爪,Pince à arbalète,クロスボウグラバー
+1066,,Iron Arrow,Mũi tên sắt,铁箭,鐵箭,Flèche de fer,鉄の矢
+1067,,Boomerang,Boomerang,回旋镖,回旋鏢,Boomerang,ブーメラン
+1068,,Kunai,Dao kunai,苦无,苦無,Kunai,苦無
+1069,,Quiver,Bao tên,箭袋,箭袋,Carquois,矢筒
+1070,,Grasping Rope,Dây thừng,抓取绳,抓取繩,Corde de préhension,捕縛ロープ
+1071,,Longbow,Cung,长弓,長弓,Arc long,ロングボウ
+1072,,Crossbow,Nỏ,弩,弩,Arbalète,クロスボウ
+1073,,Golden Feather,Lông vũ vàng,黄金羽毛,黃金羽毛,Plume d'or,黄金の羽
+1074,,Yaka Arrow,Mũi tên Yaka,雅卡箭,雅卡箭,Flèche Yaka,夜火の矢
+1075,,Clockwork Bomb,Bom cơ khí,发条炸弹,發條炸彈,Bombe d'horlogerie,機械仕掛けの爆弾
+1076,,Mini Bomb,Bom nhỏ,迷你炸弹,迷你炸彈,Mini bombe,小型爆弾
+1077,,Bear Trap,Bẫy gấu,熊夹,熊夾,Piège à ours,熊用トラップ
+1078,,Deathblaster,Súng tử thần,死亡轰炸机,死亡轟炸機,Le sabre de la mort,デスブラスター
+1079,,Treasure Chest,Rương kho báu,宝箱,寶箱,Coffre au trésor,宝箱
+1080,,Trap Net,Lưới bẫy,捕网陷阱,捕網陷阱,Filet piège,トラップネット
+1081,,Eye Patch,Miếng bịt mắt,眼罩,眼罩,Patch pour les yeux,眼帯
+1082,,Archery Board,Bảng bắn cung,射箭靶,射箭靶,Conseil du tir à l'arc,射撃ボード
+1083,,Love Arrow,Mũi tên tình yêu,爱心箭,愛心箭,Flèche d'amour,愛の矢
+1084,,Slingshots,Súng cao su,弹弓,彈弓,Lance-pierres,スリングショット
+1085,,Daze Bomb,Bom choáng,眩晕炸弹,眩暈炸彈,Daze Bomb,気絶爆弾
+1086,,Stealth Cloak,Áo choàng lén lút,隐身斗篷,隱身斗篷,Manteau furtif,隠密の外套
+1087,,Leather Hood,Mũ trùm đầu,皮革头巾,皮革頭巾,Capuche en cuir,レザーフード
+1088,,Chain Armor,Giáp xích,锁子甲,鎖子甲,Armure en chaîne,鎖鎧
+1089,,Talaria,Talaria,飞翼靴,飛翼靴,Talaria,タラリア
+1090,,Keris,Dao rắn,克里斯剑,克里斯劍,Keris,クリス
+1091,,Poison Dagger,Dao độc,毒素匕首,毒素匕首,Poignard empoisonné,毒の短剣
+1092,,Poison Arrow,Mũi tên độc,毒箭,毒箭,Flèche empoisonnée,毒の矢
+1093,,Blowpipe,Tiêu độc,吹箭,吹箭,Sarbacane,吹き矢
+1094,,Poison Mushroom,Nấm độc,毒蘑菇,毒蘑菇,Champignon vénéneux,毒キノコ
+1095,,Antidote,Thuốc giải độc,解毒药,解毒藥,Antidote,解毒薬
+1096,,Poison Apple,Táo độc,毒苹果,毒蘋果,Pomme empoisonnée,毒リンゴ
+1097,,Sai,Kiếm ngắn,铁叉,鐵叉,Sai,サイ
+1098,,Shuriken,Phi tiêu,手里剑,手裡劍,Shuriken,手裏剣
+1099,,Shark Knife,Dao cá mập,鲨鱼刀,鯊魚刀,Couteau à requin,シャークナイフ
+1100,,Garrote Wire,Dây thắt,绞索,絞索,Fil de garrot,絞殺ワイヤー
+1101,,Hidden Blade,Lưỡi dao tàng hình,隐刃,隱刃,Lame cachée,隠し刃
+1102,,Glacier Knife,Dao băng,冰川刀,冰川刀,Couteau de glacier,氷のナイフ
+1103,,Iron Shield,Khiên sắt,铁盾,鐵盾,Bouclier de fer,鉄の盾
+1104,,Wooden Club,Gậy gỗ,木棍,木棍,Club en bois,木のこん棒
+1105,,Magnet Grabber,Nam châm hút đồ,磁铁爪,磁鐵爪,Grappin à aimant,マグネットグラバー
+1106,,Iron Chestplate,Áo giáp sắt,铁胸甲,鐵胸甲,Plaque de poitrine en fer,鉄の胸当て
+1107,,Synergy Shield,Khiên kết hợp,协同盾,協同盾,Bouclier synergique,共鳴の盾
+1108,,Guardian Sword,Kiếm bảo vệ,守护之剑,守護之劍,L'épée gardienne,守護の剣
+1109,,Glass Shield,Khiên thủy tinh,玻璃盾,玻璃盾,Bouclier de verre,ガラスの盾
+1110,,Thorn Armor,Giáp gai gỗ,荆棘护甲,荊棘護甲,Armure d'épine,棘の鎧
+1111,,Spike Armor,Giáp gai sắt,尖刺护甲,尖刺護甲,Armure à pointes,鋲鎧
+1112,,Smoke Bomb,Bom khói,烟雾弹,煙霧彈,Bombe fumigène,煙幕弾
+1113,,Dual Crimson,Song huyết kiếm,双猩红刃,雙猩紅刃,Double cramoisi,紅の双剣
+1114,,Vampire Teeth,Răng ma cà rồng,吸血鬼牙,吸血鬼牙,Dents de vampire,吸血牙
+1115,,Blood Shield,Khiên máu,血盾,血盾,Bouclier de sang,血の盾
+1116,,Morning Star,Chùy sao mai,晨星,晨星,Étoile du matin,モーニングスター
+1117,,Barbute,Mủ sắt,大礼帽盔,大禮帽盔,Barbute,バルビュート
+1118,,Titan Breaker,Gậy khổng lồ,泰坦破碎者,泰坦破碎者,Titan Breaker,タイタンブレイカー
+1119,,Clone Mirror,Gương nhân bản,克隆镜,克隆鏡,Miroir clone,分身の鏡
+1120,,Golden Armor,Giáp Vàng,黄金护甲,黃金護甲,Armure d'or,黄金の鎧
+1121,,Leviathan Axe,Rìu Giao Long,利维坦斧,利維坦斧,Hache Léviathan,リヴァイアサンアックス
+1122,,Celestial Armor,Giáp thiên thể,天界护甲,天界護甲,Armure céleste,天の鎧
+1123,,Abyssfang,Nanh hắc vực,深渊獠牙,深淵獠牙,Abyssfang,深淵の牙
+1124,,Stormpiercer,Stormpiercer,风暴穿刺者,風暴穿刺者,Stormpiercer,嵐穿つ槍
+1125,,Pandora Box,Hộp Pandora,潘多拉魔盒,潘朵拉魔盒,Boîte de Pandore,パンドラの箱
+1126,,Rock,Đá,石块,石塊,Le rocher,石
+1127,,Poison Ball,Banh độc,毒素球,毒素球,Boule de poison,毒の玉
+1128,,Sticky Web,Tơ dính,蜘蛛网,蜘蛛網,Web collant,粘着の網
+1129,,Folding Shield,Khiên gấp,折叠盾,折疊盾,Bouclier pliant,折りたたみ盾
+1130,,Dwarven's Anvil,Đe của người lùn,矮人铁砧,矮人鐵砧,Enclume de nain,ドワーフの金床
+1131,,Bloodfang Claw,Móng vuốt Nanh Máu,血獠爪,血獠爪,La Pince Bloodfang,血牙の爪
+1132,,Rebounding Glaives,Phi tiêu khổng lồ,回弹战镰,回彈戰鐮,Couteaux à rebondir,リバウンドグレイブ
+1133,,Poison Bomb,Bom độc,毒素炸弹,毒素炸彈,Bombe à poison,毒爆弾
+1134,,Butterfly,Dao bướm,蝴蝶,蝴蝶,Papillon,蝶
+1135,,Twin Dagger,Dao găm đôi,双匕首,雙匕首,Poignard double,双短剣
+1136,,Phantom Edge,Kiếm bóng đêm,幻影刃,幻影刃,Phantom Edge,幻影の刃
+1137,,Cannon,Đại bác,大炮,大砲,Canon,大砲
+1138,,Guarding Rapier,Kiếm công thủ,守护细剑,守護細劍,Rapière de garde,守護のレイピア
+1139,,Bomb Strap,Dây đeo bom,炸弹带,炸彈帶,Sangle anti-bombe,爆裂の帯
+1140,,Golden Mimic,Golden Mimic,黄金拟态怪,黃金擬態怪,Mimique d'or,黄金のミミック
+1141,,Serpent Venom,Nọc rắn,蛇毒,蛇毒,Venin de serpent,蛇の毒
+1142,,Plague Scythe,Lưỡi hái dịch hạch,瘟疫镰刀,瘟疫鐮刀,Scythe de la peste,疫病の大鎌
+1143,,Chainmail,Áo giáp xích,锁链甲,鎖鏈甲,Cotte de mailles,チェインメイル
+1144,,Cocoon,Kén,蛹,蛹,Cocon,繭
+1146,,Sparkling Ball,Quả cầu lấp lánh,闪光球,閃光球,Boule étincelante,輝く球
+1147,,Yellow Gem,Viên ngọc vàng,黄色宝石,黃色寶石,Gemme jaune,黄色い宝石
+1148,,Electric Glove,Găng tay điện,电击手套,電擊手套,Gant électrique,電撃グローブ
+1149,,Recharger,Bộ sạc,充电器,充電器,Recharger,リチャージャー
+1150,,Trident,Đinh ba,三叉戟,三叉戟,Trident,トライデント
+1151,,Lightning Rod,Cột thu lôi,避雷针,避雷針,paratonnerre,避雷の杖
+1152,,Zeus's Thunder Bolt,Tia sét của thần Zeus,宙斯雷霆,宙斯雷霆,L'éclair de Zeus,ゼウスの雷撃
+1153,,Oil Bottle,Chai dầu,油瓶,油瓶,Bouteille d'huile,オイルボトル
+1154,,Red Gem,Viên ngọc đỏ,红色宝石,紅色寶石,Gemmes rouges,赤い宝石
+1155,,Fire Torch,Ngọn đuốc lửa,火把,火把,Torche à feu,火の松明
+1156,,Ring Of Fire,Hỏa nhẫn,火焰戒指,火焰戒指,Cercle de feu,炎の指輪
+1157,,Flame Blade,Hỏa kiếm,烈焰之刃,烈焰之刃,Lame de flamme,炎の剣
+1158,,Iron Fan,Quạt sắt,铁扇,鐵扇,Ventilateur en fer,鉄扇
+1159,,Phoenix Egg,Trứng Phượng Hoàng,凤凰蛋,鳳凰蛋,Œuf de Phoenix,不死鳥の卵
+1160,,Ice Shard,Mảnh băng,冰晶碎片,冰晶碎片,Fragment de glace,氷の欠片
+1161,,Blue Gem,Viên ngọc xanh,蓝色宝石,藍色寶石,Gemmes bleues,青い宝石
+1162,,Frost Wand,Gậy băng giá,冰霜魔杖,冰霜魔杖,Baguette de givre,氷の杖
+1163,,Snow Ball,Cầu tuyết,雪球,雪球,Boule de neige,雪玉
+1164,,Frozen Shield,Khiên Băng,冰霜盾,冰霜盾,Bouclier gelé,凍てつく盾
+1165,,Frost Axe,Rìu hàn băng,霜斧,霜斧,Hache de givre,氷の斧
+1166,,Ice Queen Crown,Vương miện Nữ hoàng băng giá,冰雪女王冠,冰雪女王冠,Couronne de la reine des glaces,氷の女王の冠
+1167,,Aether Bottle,Bình Aether,以太瓶,以太瓶,Bouteille d'éther,エーテルボトル
+1168,,Wooden Staff,Gậy gỗ,木法杖,木法杖,Bâton en bois,木の杖
+1169,,Magic Shield,Khiên ma thuật,魔法盾,魔法盾,Bouclier magique,魔法の盾
+1170,,Magic Goblet,Chiếc cốc thần kỳ,魔法圣杯,魔法聖杯,Gobelet magique,魔法の杯
+1171,,Power Sphere,Quả cầu năng lượng,力量球,力量球,Sphère de puissance,力の球
+1172,,Tear of Mermaid,Nước mắt tiên cá,美人鱼之泪,美人魚之淚,Larme de sirène,人魚の涙
+1173,,Element Staff,Gậy nguyên tố,元素法杖,元素法杖,Personnel des éléments,精霊の杖
+1174,,Magic Grabber,Gậy phép gắp đồ,魔法爪,魔法爪,Grappin magique,マジックグラバー
+1175,,Aether Necklace,Vòng cổ Aether,以太项链,以太項鍊,Collier d'éther,エーテルネックレス
+1176,,Witch Hat,Mũ phù thủy,女巫帽,女巫帽,Chapeau de sorcière,魔女の帽子
+1177,,Magic Broom,Chổi thần,魔法扫帚,魔法掃帚,Balai magique,魔法の箒
+1178,,Flower Charm,Bùa hoa,花朵护符,花朵護符,Breloque en forme de fleur,花のお守り
+1179,,Watering Can,Bình tưới cây,浇水壶,澆水壺,Arrosoir,じょうろ
+1180,,Green Gem,Viên ngọc xanh,绿色宝石,綠色寶石,Gemmes vertes,緑の宝石
+1181,,Four-leaf Clover,Cỏ bốn lá,四叶草,四葉草,Trèfle à quatre feuilles,四つ葉のクローバー
+1182,,Verdant Heart,Trái tim xanh tươi,翠绿之心,翠綠之心,Cœur verdoyant,緑の心
+1183,,Magic Fruit,Trái cây thần kỳ,魔法果实,魔法果實,Fruits magiques,魔法の果実
+1184,,Book Of Nature,Sách Thiên Nhiên,自然之书,自然之書,Livre de la nature,自然の書
+1185,,Magic Bean,Hạt đậu thần,魔法豆,魔法豆,Haricot magique,魔法の豆
+1186,,Black Hole,Hố đen,黑洞,黑洞,Trou noir,ブラックホール
+1187,,One Ring,Độc nhẫn,至尊魔戒,至尊魔戒,Un anneau,唯一の指輪
+1188,,Elder Wand,Đũa phép Elder,老魔杖,老魔杖,Baguette de sureau,古の杖
+1189,,Curse Doll,Búp bê nguyền rủa,诅咒娃娃,詛咒娃娃,Poupée Malédiction,呪いの人形
+1190,,Purple Gem,Viên ngọc tím,紫色宝石,紫色寶石,Gemmes violettes,紫の宝石
+1191,,Shadow Staff,Gậy bóng tối,暗影法杖,暗影法杖,Personnel de l'ombre,影の杖
+1192,,Shadow Bomb,Bom bóng tối,暗影炸弹,暗影炸彈,La bombe de l'ombre,影の爆弾
+1193,,Eternity Glove,Găng tay vô cực,永久手套,永恆手套,Gant d'éternité,永遠の手袋
+1194,,Horse Shoe,Móng ngựa,马蹄铁,馬蹄鐵,Fer à cheval,馬の蹄
+event_item_des,,This is an Event Item. Collect it to receive 1 Seed Packet at the end of the adventure.,Đây là vật phẩm sự kiện. Thu thập nó để nhận được 1 gói hạt giống khi kết thúc hành trình.,这是活动道具。收集后，将在冒险结束时获得1个种子包。,這是活動道具。冒險結束後，收集此物可獲得 1 個種子包。,Il s'agit d'un objet d'événement. Récupérez-le pour recevoir 1 paquet de graines à la fin de l'aventure.,イベント限定アイテム。冒険終了時に種子パック1個と交換できます。

@@ -1,0 +1,26 @@
+[
+  {
+    "key": "item_const",
+    "path": "json/ItemConst.json"
+  },
+  {
+    "key": "perk_curse_const",
+    "path": "json/PerkCurseConst.json"
+  },
+  {
+    "key": "skill_const",
+    "path": "json/SkillConst.json"
+  },
+  {
+    "key": "keyword_const",
+    "path": "json/KeywordConst.json"
+  },
+  {
+    "key": "intent_const",
+    "path": "json/IntentConst.json"
+  },
+  {
+    "key": "spell_const",
+    "path": "json/SpellConst.json"
+  }
+]

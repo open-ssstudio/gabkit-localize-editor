@@ -1,0 +1,16 @@
+[package]
+name = "lokate-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "lokate"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+lokate-core = { path = "../lokate-core" }
+lokate-db = { path = "../lokate-db" }
+serde_json.workspace = true

@@ -1,0 +1,313 @@
+{
+  "$namespace": "IntentData",
+  "intent_101": {
+    "ATKPercent": 0.4
+  },
+  "intent_102": {
+    "ATKPercent": 0.6
+  },
+  "intent_103": {
+    "ATKPercent": 0.2
+  },
+  "intent_104": {
+    "ATKPercent": 0.2
+  },
+  "intent_105": {
+    "ATKPercent": 0.4
+  },
+  "intent_106": {
+    "ATKPercent": 0.1
+  },
+  "intent_107": {
+    "BlockRemovePercent": 0.5
+  },
+  "intent_108": {
+    "DEFPercent": 0.5
+  },
+  "intent_109": {
+    "DEFPercent": 0.8
+  },
+  "intent_110": {
+    "DEFPercent": 1
+  },
+  "intent_112": {
+    "PassiveId": 201,
+    "PassiveStack": 4
+  },
+  "intent_113": {
+    "HAPercent": 0.5
+  },
+  "intent_114": {
+    "HAPercent": 1
+  },
+  "intent_115": {
+    "PassiveId": 201,
+    "PassiveStack": 4
+  },
+  "intent_116": {
+    "ItemId": 1011,
+    "ItemAmount": 3
+  },
+  "intent_117": {
+    "EnemyId": 1001
+  },
+  "intent_118": {
+    "EnemyId": 1002
+  },
+  "intent_119": {
+    "EnemyId": 1006
+  },
+  "intent_122": {
+    "HAPercent": 0.9
+  },
+  "intent_123": {
+    "HAPercent": 1.8
+  },
+  "intent_124": {
+    "ItemId": 1017,
+    "ItemAmount": 2
+  },
+  "intent_1241": {
+    "ItemId": 1017,
+    "ItemAmount": 3
+  },
+  "intent_1242": {
+    "ItemId": 1017,
+    "ItemAmount": 4
+  },
+  "intent_125": {
+    "EnemyId": 1011
+  },
+  "intent_126": {
+    "ItemAmount": 3
+  },
+  "intent_1261": {
+    "ItemAmount": 4
+  },
+  "intent_1262": {
+    "ItemAmount": 5
+  },
+  "intent_127": {
+    "ItemAmount": 3,
+    "ItemScale": 1.2
+  },
+  "intent_1271": {
+    "ItemAmount": 4,
+    "ItemScale": 1.2
+  },
+  "intent_1272": {
+    "ItemAmount": 5,
+    "ItemScale": 1.2
+  },
+  "intent_128": {
+    "ItemId": 1018,
+    "ItemAmount": 3
+  },
+  "intent_1281": {
+    "ItemId": 1018,
+    "ItemAmount": 4
+  },
+  "intent_1282": {
+    "ItemId": 1018,
+    "ItemAmount": 5
+  },
+  "intent_129": {
+    "PassiveId": 307,
+    "PassiveStack": 3
+  },
+  "intent_1291": {
+    "PassiveId": 307,
+    "PassiveStack": 4
+  },
+  "intent_1292": {
+    "PassiveId": 307,
+    "PassiveStack": 5
+  },
+  "intent_130": {
+    "PassiveId": 301,
+    "PassiveStack": 3
+  },
+  "intent_1301": {
+    "PassiveId": 301,
+    "PassiveStack": 4
+  },
+  "intent_1302": {
+    "PassiveId": 301,
+    "PassiveStack": 5
+  },
+  "intent_131": {
+    "PassiveId": 302,
+    "PassiveStack": 3
+  },
+  "intent_1311": {
+    "PassiveId": 302,
+    "PassiveStack": 4
+  },
+  "intent_1312": {
+    "PassiveId": 302,
+    "PassiveStack": 5
+  },
+  "intent_132": {
+    "PassiveId": 303,
+    "PassiveStack": 2
+  },
+  "intent_1321": {
+    "PassiveId": 303,
+    "PassiveStack": 3
+  },
+  "intent_1322": {
+    "PassiveId": 303,
+    "PassiveStack": 4
+  },
+  "intent_133": {
+    "PassiveId": 311,
+    "PassiveStack": 3
+  },
+  "intent_134": {
+    "TurnCount": 2
+  },
+  "intent_135": {
+    "PassiveId": 220,
+    "PassiveStack": 1
+  },
+  "intent_137": {
+    "PassiveId": 204,
+    "PassiveStack": 4
+  },
+  "intent_1371": {
+    "PassiveId": 204,
+    "PassiveStack": 6
+  },
+  "intent_1372": {
+    "PassiveId": 204,
+    "PassiveStack": 8
+  },
+  "intent_138": {
+    "EnemyId": 1015
+  },
+  "intent_139": {
+    "EnemyId": 1016
+  },
+  "intent_140": {
+    "EnemyId": 1017
+  },
+  "intent_141": {
+    "EnemyId": 1018
+  },
+  "intent_142": {
+    "EnemyId": 1019
+  },
+  "intent_143": {
+    "TurnCount": 3
+  },
+  "intent_144": {
+    "PassiveId": 224,
+    "PassiveStack": 5,
+    "ATKPercent": 0.5
+  },
+  "intent_145": {
+    "EnemyId": 1005
+  },
+  "intent_147": {
+    "MaxHealthPercent": 0.2,
+    "EnemyId": 1053
+  },
+  "intent_148": {
+    "ItemId": 1126,
+    "ItemAmount": 5
+  },
+  "intent_149": {
+    "EnemyId": 1007
+  },
+  "intent_150": {
+    "ItemAmount": 3,
+    "PassiveStack": 1
+  },
+  "intent_1501": {
+    "ItemAmount": 4,
+    "PassiveStack": 1
+  },
+  "intent_1502": {
+    "ItemAmount": 5,
+    "PassiveStack": 1
+  },
+  "intent_151": {
+    "ItemAmount": 3,
+    "PassiveStack": 1
+  },
+  "intent_1511": {
+    "ItemAmount": 4,
+    "PassiveStack": 1
+  },
+  "intent_1512": {
+    "ItemAmount": 5,
+    "PassiveStack": 1
+  },
+  "intent_152": {
+    "ItemAmount": 3,
+    "PassiveStack": 1
+  },
+  "intent_1521": {
+    "ItemAmount": 4,
+    "PassiveStack": 1
+  },
+  "intent_1522": {
+    "ItemAmount": 5,
+    "PassiveStack": 1
+  },
+  "intent_153": {
+    "ItemAmount": 3,
+    "PassiveStack": 1
+  },
+  "intent_1531": {
+    "ItemAmount": 4,
+    "PassiveStack": 1
+  },
+  "intent_1532": {
+    "ItemAmount": 5,
+    "PassiveStack": 1
+  },
+  "intent_154": {
+    "ItemId": 1128,
+    "ItemAmount": 3
+  },
+  "intent_155": {
+    "ItemId": 1127,
+    "ItemAmount": 3
+  },
+  "intent_156": {
+    "EnemyId": 1025
+  },
+  "intent_157": {
+    "TurnCount": 2
+  },
+  "intent_158": {
+    "PassiveId": 502,
+    "PassiveStack": 1
+  },
+  "intent_159": {
+    "TurnCount": 2
+  },
+  "intent_160": {
+    "EnemyId": 1036,
+    "PercentHP": 0.5
+  },
+  "intent_161": {
+    "PercentHP": 0.1,
+    "PassiveId": 245,
+    "PassiveStack": 5
+  },
+  "intent_162": {
+    "ItemAmount": 3,
+    "PercentHP": 0.1,
+    "PassiveId": 245,
+    "PassiveStack": 5
+  },
+  "intent_163": {
+    "ItemId": 1144,
+    "ItemAmount": 5
+  },
+  "intent_164": {
+    "TurnCount": 2
+  }
+}

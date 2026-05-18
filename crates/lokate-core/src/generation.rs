@@ -1,0 +1,322 @@
+use crate::diagnostics::Severity;
+use crate::parser::{parse_text, Token};
+use crate::references::json_path;
+use crate::validation::validate_workspace;
+use crate::workspace::{atomic_write, Workspace, WorkspaceError};
+use csv::WriterBuilder;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::collections::BTreeMap;
+use std::fs;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GeneratedFile {
+    pub key: String,
+    pub path: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct GenerateResult {
+    pub generated_files: Vec<GeneratedFile>,
+    pub warnings: Vec<String>,
+}
+
+pub fn generate_workspace(workspace: &Workspace) -> crate::workspace::Result<GenerateResult> {
+    let report = validate_workspace(workspace);
+    if report
+        .diagnostics
+        .iter()
+        .any(|diagnostic| diagnostic.severity == Severity::Error)
+    {
+        return Err(WorkspaceError::Message(format!(
+            "generation blocked by {} validation error(s)",
+            report.error_count()
+        )));
+    }
+
+    let mut result = GenerateResult::default();
+    for table in workspace.tables.values().filter(|table| !table.is_resource) {
+        let Some(output) = table.output_path() else {
+            continue;
+        };
+        if !table.is_translator {
+            continue;
+        }
+
+        let mut writer = WriterBuilder::new().from_writer(Vec::new());
+        let mut header = vec!["Key".to_string(), "Id".to_string()];
+        header.extend(workspace.languages.iter().cloned());
+        writer.write_record(header)?;
+
+        for key in &table.order {
+            let Some(entry) = table.entries.get(key) else {
+                continue;
+            };
+            let placeholder_map = source_placeholder_map(
+                entry
+                    .values
+                    .get(&workspace.source_language)
+                    .map(String::as_str)
+                    .unwrap_or_default(),
+            );
+            let mut record = vec![entry.key.clone(), entry.id.clone()];
+            for language in &workspace.languages {
+                let value = entry.values.get(language).cloned().unwrap_or_default();
+                let value = compile_placeholders(&value, &placeholder_map);
+                let value = resolve_value(workspace, &table.key, &value, language);
+                record.push(value);
+            }
+            writer.write_record(record)?;
+        }
+        let bytes = writer.into_inner().map_err(|err| {
+            WorkspaceError::Message(format!("failed to finish csv writer: {}", err.error()))
+        })?;
+        let full_path = workspace.root.join(output);
+        if full_path.exists() {
+            snapshot_file(workspace, &full_path)?;
+        }
+        atomic_write(&full_path, &bytes)?;
+        result.generated_files.push(GeneratedFile {
+            key: table.key.clone(),
+            path: full_path.display().to_string(),
+        });
+    }
+    Ok(result)
+}
+
+pub fn resolve_value(
+    workspace: &Workspace,
+    current_table: &str,
+    value: &str,
+    language: &str,
+) -> String {
+    let mut output = String::new();
+    let mut style_stack = Vec::new();
+    for token in parse_text(value) {
+        match token {
+            Token::Literal { value, .. } | Token::Placeholder { raw: value, .. } => {
+                output.push_str(&value)
+            }
+            Token::CsvReference {
+                table, key, raw, ..
+            } => {
+                if let Some(entry) = workspace.entry(&table, &key) {
+                    let replacement = entry
+                        .values
+                        .get(language)
+                        .or_else(|| entry.values.get(&workspace.source_language))
+                        .cloned()
+                        .or_else(|| entry.format.clone())
+                        .unwrap_or_default();
+                    let nested = if table == current_table {
+                        replacement
+                    } else {
+                        resolve_value(workspace, &table, &replacement, language)
+                    };
+                    output.push_str(&nested);
+                } else {
+                    output.push_str(&format!("<missing {raw}>"));
+                }
+            }
+            Token::JsonReference {
+                file,
+                path,
+                format,
+                raw,
+                ..
+            } => {
+                let replacement = workspace
+                    .json_sources
+                    .get(&file)
+                    .and_then(|value| json_path(value, &path))
+                    .map(json_to_string)
+                    .map(|value| apply_json_format(&value, format.as_deref()))
+                    .unwrap_or_else(|| format!("<ERR_JSON#{raw}>"));
+                output.push_str(&replacement);
+            }
+            Token::FormatExpression { format, args, .. } => {
+                let format = resolve_value(workspace, current_table, &format, language);
+                let mut resolved = format;
+                for (index, arg) in args.iter().enumerate() {
+                    resolved = resolved.replace(&format!("{{{index}}}"), arg);
+                }
+                output.push_str(&resolved);
+            }
+            Token::StyleOpen { style, raw, .. } => {
+                let style = style.or_else(|| {
+                    workspace
+                        .table(current_table)
+                        .and_then(|table| table.style.clone())
+                });
+                let Some(style) = style else {
+                    output.push_str(&raw);
+                    continue;
+                };
+                style_stack.push(style.clone());
+                output.push_str(&style_open(workspace, &style));
+            }
+            Token::StyleClose { raw, .. } => {
+                if let Some(style) = style_stack.pop() {
+                    output.push_str(&style_close(workspace, &style));
+                } else {
+                    output.push_str(&raw);
+                }
+            }
+            Token::Malformed { raw, .. } => output.push_str(&raw),
+        }
+    }
+    output
+}
+
+fn source_placeholder_map(source: &str) -> BTreeMap<String, String> {
+    let mut map = BTreeMap::new();
+    let mut next = 0usize;
+    for token in parse_text(source) {
+        if let Token::Placeholder { raw, .. } = token {
+            map.entry(raw).or_insert_with(|| {
+                let value = format!("{{{next}}}");
+                next += 1;
+                value
+            });
+        }
+    }
+    map
+}
+
+fn compile_placeholders(value: &str, map: &BTreeMap<String, String>) -> String {
+    let mut output = value.to_string();
+    for (raw, indexed) in map {
+        output = output.replace(raw, indexed);
+    }
+    output
+}
+
+fn json_to_string(value: &Value) -> String {
+    match value {
+        Value::Null => String::new(),
+        Value::Bool(v) => v.to_string(),
+        Value::Number(v) => v.to_string(),
+        Value::String(v) => v.clone(),
+        _ => value.to_string(),
+    }
+}
+
+fn apply_json_format(value: &str, format: Option<&str>) -> String {
+    let Some(format) = format else {
+        return value.to_string();
+    };
+    if format == "P" {
+        return value
+            .parse::<f64>()
+            .map(|number| format!("{}%", trim_float(number * 100.0)))
+            .unwrap_or_else(|_| value.to_string());
+    }
+    if let Some(width) = format
+        .strip_prefix('D')
+        .and_then(|v| v.parse::<usize>().ok())
+    {
+        return value
+            .parse::<i64>()
+            .map(|number| format!("{number:0width$}"))
+            .unwrap_or_else(|_| value.to_string());
+    }
+    if let Some(offset) = format.strip_prefix('O').and_then(|v| v.parse::<i64>().ok()) {
+        return value
+            .parse::<i64>()
+            .map(|number| (number + offset).to_string())
+            .unwrap_or_else(|_| value.to_string());
+    }
+    value.to_string()
+}
+
+fn trim_float(value: f64) -> String {
+    let mut text = format!("{value:.6}");
+    while text.contains('.') && text.ends_with('0') {
+        text.pop();
+    }
+    if text.ends_with('.') {
+        text.pop();
+    }
+    text
+}
+
+fn style_open(workspace: &Workspace, style: &str) -> String {
+    let Some(entry) = workspace
+        .styles
+        .get("default_hightlight1")
+        .and_then(|theme| theme.get(style))
+    else {
+        return String::new();
+    };
+    if !entry.start.is_empty() {
+        return entry.start.clone();
+    }
+    let mut out = String::new();
+    for font_style in entry.style.split(',') {
+        match font_style.trim() {
+            "bold" => out = format!("<b>{out}"),
+            "italic" => out = format!("<i>{out}"),
+            _ => {}
+        }
+    }
+    if !entry.color.is_empty() {
+        out = format!("<color={}>{out}", entry.color);
+    }
+    if !entry.size.is_empty() {
+        out = format!("<size={}>{out}", entry.size);
+    }
+    out
+}
+
+fn style_close(workspace: &Workspace, style: &str) -> String {
+    let Some(entry) = workspace
+        .styles
+        .get("default_hightlight1")
+        .and_then(|theme| theme.get(style))
+    else {
+        return String::new();
+    };
+    if !entry.end.is_empty() {
+        return entry.end.clone();
+    }
+    let mut out = String::new();
+    for font_style in entry.style.split(',') {
+        match font_style.trim() {
+            "bold" => out.push_str("</b>"),
+            "italic" => out.push_str("</i>"),
+            _ => {}
+        }
+    }
+    if !entry.color.is_empty() {
+        out.push_str("</color>");
+    }
+    if !entry.size.is_empty() {
+        out.push_str("</size>");
+    }
+    out
+}
+
+fn snapshot_file(workspace: &Workspace, path: &std::path::Path) -> crate::workspace::Result<()> {
+    let snapshot_dir = workspace.root.join(".lokate").join("snapshots");
+    fs::create_dir_all(&snapshot_dir)?;
+    let name = path
+        .file_name()
+        .and_then(|v| v.to_str())
+        .unwrap_or("output.csv");
+    let stamp = chrono::Utc::now().format("%Y%m%d%H%M%S");
+    let snapshot = snapshot_dir.join(format!("{stamp}-{name}"));
+    fs::copy(path, snapshot)?;
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn applies_json_format() {
+        assert_eq!(apply_json_format("0.25", Some("P")), "25%");
+        assert_eq!(apply_json_format("7", Some("D3")), "007");
+        assert_eq!(apply_json_format("7", Some("O2")), "9");
+    }
+}

@@ -1,0 +1,1953 @@
+{
+  "$namespace": "ItemData",
+  "item_1001": {
+    "ItemCount#Get": [
+      3,
+      5
+    ],
+    "PassiveType": "ItemEffect",
+    "PassiveId": 507,
+    "PassiveStack": 1
+  },
+  "item_1002": {
+    "ItemId": 1012,
+    "ItemAmount": 10
+  },
+  "item_1003": {
+    "BaseHA#Get": [
+      0.6,
+      0.9
+    ]
+  },
+  "item_1004": {
+    "PassiveId1": 207,
+    "PassiveStack1": 1,
+    "PassiveId2": 208,
+    "PassiveStack2": 5
+  },
+  "item_1005": {
+    "ItemAmount#Get": [
+      2,
+      3
+    ],
+    "Passive": {
+      "Type": "ItemEffect",
+      "Id": 503
+    },
+    "NewItemId": 1014
+  },
+  "item_1006": {
+    "ItemAmount#Get": [
+      2,
+      3
+    ],
+    "Passive": {
+      "Type": "ItemEffect",
+      "Id": 502
+    },
+    "NewItemId": 1013
+  },
+  "item_1007": {
+    "ItemAmount#Get": [
+      3,
+      4
+    ],
+    "Passive": {
+      "Type": "ItemEffect",
+      "Id": 504
+    },
+    "NewItemId": 1015
+  },
+  "item_1008": {
+    "ItemAmount#Get": [
+      3,
+      4
+    ],
+    "Passive": {
+      "Type": "ItemEffect",
+      "Id": 505
+    },
+    "NewItemId": 1016
+  },
+  "item_1009": {
+    "CurrencyAmount": 1
+  },
+  "item_1010": {
+  },
+  "item_1011": {
+    "HealthPercent": 0.06
+  },
+  "item_1012": {
+    "PassiveId": 313,
+    "PassiveStack": 1
+  },
+  "item_1013": {
+    "PassiveId": 302,
+    "PassiveStack": 1
+  },
+  "item_1014": {
+    "PassiveId": 301,
+    "PassiveStack": 1
+  },
+  "item_1015": {
+    "PassiveId": 311,
+    "PassiveStack": 1
+  },
+  "item_1016": {
+    "PassiveId": 303,
+    "PassiveStack": 1
+  },
+  "item_1017": {
+  },
+  "item_1018": {
+    "TurnCount": 3,
+    "BaseATK": 1.0
+  },
+  "item_1019": {
+    "BaseDEF#Get": [
+      1.2,
+      1.8
+    ]
+  },
+  "item_1020": {
+    "BaseATK#Get": [
+      0.8,
+      1.2
+    ]
+  },
+  "item_1021": {
+    "BaseATK1#Get": [
+      0.9,
+      1.35
+    ],
+    "BaseATK2#Get": [
+      0.05,
+      0.075
+    ],
+    "PassiveId": 201
+  },
+  "item_1022": {
+    "BaseHA#Get": [
+      1.6,
+      2.4
+    ]
+  },
+  "item_1023": {
+    "TokenAmount": 1,
+    "ChanceGain": 0.5
+  },
+  "item_1024": {
+    "PassiveId": 201,
+    "PassiveStack#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1025": {
+    "BaseATK#Get": [
+      0.85,
+      1.3
+    ]
+  },
+  "item_1026": {
+    "BaseATK#Get": [
+      1.7,
+      2.6
+    ]
+  },
+  "item_1027": {
+    "BaseATK#Get": [
+      0.5,
+      0.75
+    ],
+    "PassiveId": 201,
+    "PassiveStack#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1028": {
+    "PassiveId": 214,
+    "PassiveStack#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1029": {
+    "PassiveId": 217,
+    "PassiveStack#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1030": {
+    "PassiveId1": 201,
+    "PassiveStack1#Get": [
+      6,
+      8
+    ],
+    "PassiveId2": 314,
+    "PassiveStack2": 1,
+    "PassiveStack1Lose": 4
+  },
+  "item_1031": {
+    "PassiveId": 201,
+    "PassiveMultiply#Get": [
+      2,
+      3
+    ],
+    "MaxGain#Get": [
+      10,
+      15
+    ]
+  },
+  "item_1032": {
+    "BaseATK#Get": [
+      0.4,
+      0.6
+    ],
+    "AttackTimes": 2,
+    "PassiveId": 201,
+    "AdditionalPerStrength": 3
+  },
+  "item_1033": {
+    "BaseDEF#Get": [
+      1.0,
+      1.5
+    ],
+    "BlockPercent#Get": [
+      0.5,
+      1.0
+    ]
+  },
+  "item_1034": {
+    "BaseATK#Get": [
+      0.8,
+      1.2
+    ]
+  },
+  "item_1035": {
+    "BaseATKBuff#Get": [
+      0.6,
+      0.9
+    ],
+    "PassiveId": 512
+  },
+  "item_1036": {
+    "BaseATK1#Get": [
+      1.5,
+      2.25
+    ],
+    "BaseATK2#Get": [
+      3.5,
+      4.75
+    ],
+    "SwordRequire": 4
+  },
+  "item_1037": {
+    "BaseATK#Get": [
+      2.5,
+      3.0
+    ],
+    "PassiveId": 306,
+    "PassiveStack#Get": [
+      6,
+      12
+    ]
+  },
+  "item_1038": {
+    "BaseATK#Get": [
+      2.0,
+      3.0
+    ]
+  },
+  "item_1039": {
+    "ItemId": 1026,
+    "ItemAmount#Get": [
+      3,
+      5
+    ]
+  },
+  "item_1040": {
+    "PassiveId": 258,
+    "PassiveStack#Get": [
+      3,
+      5
+    ]
+  },
+  "item_1041": {
+    "BaseATK#Get": [
+      1.0,
+      1.5
+    ],
+    "BaseATK2#Get": [
+      2.5,
+      3.75
+    ]
+  },
+  "item_1042": {
+    "BaseATK#Get": [
+      3.0,
+      4.5
+    ],
+    "PercentHealthLost#Get": [
+      0.03,
+      0.02
+    ],
+    "PassiveId": 258,
+    "PassiveStack#Get": [
+      1,
+      1
+    ]
+  },
+  "item_1043": {
+    "BaseATK#Get": [
+      2.0,
+      2.5
+    ],
+    "AdditionalPercent": 0.01,
+    "AdditionalPerPercent#Get": [
+      0.06,
+      0.09
+    ]
+  },
+  "item_1044": {
+    "PassiveId": 258,
+    "PassiveStack#Get": [
+      1,
+      2
+    ],
+    "DEFPercent#Get": [
+      1.5,
+      1.0
+    ]
+  },
+  "item_1045": {
+    "HealthRequire": 0.8,
+    "BlockMultiply#Get": [
+      1.5,
+      2.25
+    ]
+  },
+  "item_1046": {
+    "BaseATK#Get": [
+      2.5,
+      3.0
+    ],
+    "HealthLowerRequire#Get": [
+      0.3,
+      0.45
+    ]
+  },
+  "item_1047": {
+    "BaseATK#Get": [
+      0.3,
+      0.45
+    ],
+    "AttackTimes": 2,
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 318,
+      "Stack#Get": [
+        1,
+        1
+      ]
+    }
+  },
+  "item_1048": {
+    "PassiveId1": 301,
+    "PassiveId2": 318,
+    "PassiveStack1#Get": [
+      1,
+      1
+    ],
+    "PassiveStack2#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1049": {
+    "PassiveId": 206,
+    "PassiveStack#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1050": {
+    "PassiveId": 202,
+    "PassiveStack#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1051": {
+    "BaseATK#Get": [
+      0.8,
+      1.2
+    ],
+    "PassiveId": 202,
+    "PassiveStack#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1052": {
+    "BaseATK#Get": [
+      1.4,
+      2.1
+    ],
+    "HealthLost": 0.05
+  },
+  "item_1053": {
+    "BaseATK#Get": [
+      0.8,
+      1.2
+    ],
+    "PassiveId": 202,
+    "PassiveStack#Get": [
+      1,
+      2
+    ],
+    "PassiveStackInstead#Get": [
+      2,
+      4
+    ]
+  },
+  "item_1054": {
+    "BaseHA#Get": [
+      0.2,
+      0.3
+    ],
+    "PassiveId": 201
+  },
+  "item_1055": {
+    "BaseATK#Get": [
+      0.8,
+      1.2
+    ],
+    "PassiveId": 202,
+    "PassiveStack1#Get": [
+      3,
+      4
+    ],
+    "PassiveStack2#Get": [
+      6,
+      8
+    ]
+  },
+  "item_1056": {
+    "BaseATK#Get": [
+      0.6,
+      0.6
+    ],
+    "AttackTimes#Get": [
+      3,
+      4
+    ]
+  },
+  "item_1057": {
+    "BaseATK#Get": [
+      1.0,
+      1.5
+    ]
+  },
+  "item_1058": {
+    "BaseATK#Get": [
+      1.5,
+      2.25
+    ]
+  },
+  "item_1059": {
+    "BaseATK#Get": [
+      1.0,
+      1.5
+    ],
+    "AdditionalATK#Get": [
+      0.4,
+      0.6
+    ]
+  },
+  "item_1060": {
+    "PassiveId": 510
+  },
+  "item_1061": {
+  },
+  "item_1062": {
+  },
+  "item_1063": {
+    "BaseATK#Get": [
+      0.9,
+      1.35
+    ]
+  },
+  "item_1064": {
+    "PassiveId": 204,
+    "PassiveStack#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1065": {
+    "TokenAmount": 1,
+    "ChanceGain": 0.5
+  },
+  "item_1066": {
+    "BaseATK#Get": [
+      1.0,
+      1.5
+    ]
+  },
+  "item_1067": {
+    "BaseATK#Get": [
+      0.5,
+      0.75
+    ],
+    "BaseATKIncrease#Get": [
+      0.5,
+      0.75
+    ]
+  },
+  "item_1068": {
+    "BaseATK#Get": [
+      0.4,
+      0.6
+    ],
+    "AttackTimes": 2,
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 321,
+      "Stack#Get": [
+        1,
+        2
+      ]
+    }
+  },
+  "item_1069": {
+    "ItemAmount": 4,
+    "ItemID#Get": [
+      1063,
+      1066
+    ]
+  },
+  "item_1070": {
+    "PassiveId": 309,
+    "PassiveStack#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1071": {
+    "PassiveId": 215,
+    "PassiveStack#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1072": {
+    "PassiveId": 216,
+    "PassiveStack#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1073": {
+    "PassiveId": 511
+  },
+  "item_1074": {
+    "BaseATK#Get": [
+      1.2,
+      1.6
+    ],
+    "RicochetMaxTimes#Get": [
+      16,
+      24
+    ],
+    "RicochetIncrease#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1075": {
+    "PassiveId": 308,
+    "PassiveStack#Get": [
+      1,
+      1
+    ],
+    "CountDown#Get": [
+      3,
+      2
+    ]
+  },
+  "item_1076": {
+    "BaseATK#Get": [
+      1.25,
+      1.75
+    ],
+    "PassiveId": 318,
+    "PassiveInflict#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1077": {
+    "BaseATK#Get": [
+      0.5,
+      0.75
+    ],
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 318,
+      "Stack#Get": [
+        3,
+        5
+      ]
+    }
+  },
+  "item_1078": {
+    "BaseATK#Get": [
+      0.5,
+      0.75
+    ]
+  },
+  "item_1079": {
+    "ItemAmount#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1080": {
+    "PassiveId": 305,
+    "PassiveStack#Get": [
+      4,
+      6
+    ]
+  },
+  "item_1081": {
+    "Passive": {
+      "Type": "Buff",
+      "Id": 236,
+      "Stack#Get": [
+        1,
+        2
+      ]
+    }
+  },
+  "item_1082": {
+    "BaseCRD#Get": [
+      0.5,
+      0.75
+    ],
+    "CritChanceBelow": 0.3,
+    "BelowCRD#Get": [
+      1.5,
+      2.25
+    ]
+  },
+  "item_1083": {
+    "BaseATK#Get": [
+      0.8,
+      1.2
+    ],
+    "PassiveId": 315,
+    "PassiveStack#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1084": {
+    "PassiveId": 305,
+    "PassiveStack#Get": [
+      4,
+      6
+    ]
+  },
+  "item_1085": {
+    "PassiveId": 305,
+    "EnemyTurn#Get": [
+      4,
+      6
+    ]
+  },
+  "item_1086": {
+    "HealPerStack": {
+      "Passive": {
+        "Id": 204
+      },
+      "Stat": {
+        "Type": "HealAmplify",
+        "Percent#Get": [
+          0.2,
+          0.25
+        ]
+      }
+    },
+    "Gain": {
+      "Passive": {
+        "Type": "Buff",
+        "Id": 206,
+        "Stack#Get": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "item_1087": {
+    "PassiveId": 204,
+    "PassiveStack#Get": [
+      3,
+      4
+    ]
+  },
+  "item_1088": {
+    "BaseDEF#Get": [
+      0.6,
+      0.9
+    ]
+  },
+  "item_1089": {
+    "PassiveId": 204,
+    "PassiveStack#Get": [
+      3,
+      4
+    ],
+    "PassiveStackInstead#Get": [
+      5,
+      7
+    ]
+  },
+  "item_1090": {
+    "BaseATK#Get": [
+      2.5,
+      3.75
+    ],
+    "Passive": {
+      "Type": "Buff",
+      "Id": 204,
+      "Stack#Get": [
+        3,
+        5
+      ]
+    }
+  },
+  "item_1091": {
+    "BaseATK#Get": [
+      0.8,
+      1.2
+    ],
+    "PassiveId": 301,
+    "PassiveStack#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1092": {
+    "BaseATK#Get": [
+      0.8,
+      1.2
+    ],
+    "PassiveId": 301,
+    "PassiveStack#Get": [
+      3,
+      4
+    ]
+  },
+  "item_1093": {
+    "BaseATK#Get": [
+      0.5,
+      0.75
+    ],
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 319,
+      "Stack#Get": [
+        1,
+        1
+      ]
+    }
+  },
+  "item_1094": {
+    "PassiveId": 301,
+    "PassiveMultiply#Get": [
+      2,
+      2
+    ],
+    "MaxGain#Get": [
+      15,
+      15
+    ]
+  },
+  "item_1095": {
+    "PassiveId": 301,
+    "BaseHA#Get": [
+      1.5,
+      2.25
+    ]
+  },
+  "item_1096": {
+    "PassiveId": 503,
+    "PassiveStack": 1,
+    "Radius#Get":[
+      1.3,
+      2
+    ]
+  },
+  "item_1097": {
+    "Stat": {
+      "Type": "Block",
+      "Threshold": 0,
+      "ReducePercent#Get": [
+        0.5,
+        0.75
+      ]
+    },
+    "BaseATK#Get": [
+      1.0,
+      1.5
+    ],
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 321,
+      "Stack#Get": [
+        4,
+        6
+      ]
+    }
+  },
+  "item_1098": {
+    "BaseATK": 0.75,
+    "AttackTimes#Get": [
+      2,
+      3
+    ],
+    "Condition": {
+      "Stat": {
+        "Type": "Block",
+        "Min": 0
+      }
+    },
+    "Effect": {
+      "Stat": {
+        "Type": "CriticalChance",
+        "Amount#Get": [
+          0.25,
+          0.25
+        ]
+      }
+    },
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 321,
+      "Stack#Get": [
+        2,
+        2
+      ]
+    }
+  },
+  "item_1099": {
+    "BaseATK#Get": [
+      1.2,
+      1.8
+    ],
+    "Passive": {
+      "Id": 318,
+      "HealPerStack": {
+        "Stat": {
+          "Type": "HealAmplify"
+        },
+        "Percent#Get": [
+          0.2,
+          0.3
+        ]
+      }
+    }
+  },
+  "item_1100": {
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 320,
+      "Stack": 1,
+      "Timer#Get": [
+        2,
+        1
+      ]
+    }
+  },
+  "item_1101": {
+    "BaseATK#Get": [
+      2.5,
+      3.5
+    ],
+    "AdditionalATK#Get": [
+      0.5,
+      0.75
+    ]
+  },
+  "item_1102": {
+    "BaseATK#Get": [
+      1.1,
+      1.6
+    ],
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 318,
+      "StackMultiplier": 2
+    }
+  },
+  "item_1103": {
+    "BaseDEF#Get": [
+      1.2,
+      1.5
+    ],
+    "PassiveId": 208,
+    "PassiveStack#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1104": {
+    "PassiveId": 306,
+    "PassiveStack#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1105": {
+    "TokenAmount": 1,
+    "ChanceGain": 0.5
+  },
+  "item_1106": {
+    "StatMultiply#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1107": {
+    "BaseDEF#Get": [
+      0.8,
+      1.2
+    ]
+  },
+  "item_1108": {
+    "BaseATK#Get": [
+      0.7,
+      1.05
+    ],
+    "PassiveId": 208,
+    "PassiveStack#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1109": {
+    "BaseDEF#Get": [
+      1.6,
+      2.4
+    ]
+  },
+  "item_1110": {
+    "PassiveId": 203,
+    "PassiveStack#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1111": {
+    "BaseDEF#Get": [
+      1.2,
+      1.8
+    ],
+    "PassiveId": 203,
+    "AmountRequire": 3,
+    "PassiveStack#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1112": {
+    "EnemyTurn#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1113": {
+    "BaseATK#Get": [
+      0.8,
+      1.2
+    ],
+    "AttackTimes": 2,
+    "Passive": {
+      "Id": 204,
+      "AdditionalAttackPerStack#Get": [
+        2,
+        2
+      ]
+    }
+  },
+  "item_1114": {
+    "BaseHA#Get": [
+      0.5,
+      0.75
+    ],
+    "BaseHAMultiply#Get": [
+      0.5,
+      0.75
+    ],
+    "Passive": {
+      "Id": 318
+    }
+  },
+  "item_1115": {
+    "HealthPercentConvert#Get": [
+      0.25,
+      0.25
+    ],
+    "Ratio1#Get": [
+      1,
+      1
+    ],
+    "Ratio2#Get": [
+      2,
+      3
+    ],
+    "PassiveId": 258,
+    "PassiveStack#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1116": {
+    "BaseDEF#Get": [
+      0.5,
+      0.5
+    ],
+    "DamageByBlock#Get": [
+      3.0,
+      4.5
+    ]
+  },
+  "item_1117": {
+    "PassiveId": 208,
+    "PassiveStack#Get": [
+      3,
+      4
+    ]
+  },
+  "item_1118": {
+    "BaseATK#Get": [
+      2.5,
+      3.0
+    ],
+    "PassiveId1": 306,
+    "PassiveStack#Get": [
+      1,
+      2
+    ],
+    "PassiveId2": 201
+  },
+  "item_1119": {
+    "ItemAmount#Get": [
+      3,
+      5
+    ]
+  },
+  "item_1120": {
+    "PassiveMultiply#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1121": {
+    "BaseATK": 5.0,
+    "ATKPercentSteal#Get": [
+      0.05,
+      0.08
+    ]
+  },
+  "item_1122": {
+    "BaseDEF#Get": [
+      5.0,
+      7.5
+    ],
+    "PassiveId1": 203,
+    "PassiveStack1": 5,
+    "HealthBelow1#Get": [
+      0.9,
+      0.95
+    ],
+    "PassiveId2": 258,
+    "PassiveStack2": 4,
+    "HealthBelow2#Get": [
+      0.7,
+      0.8
+    ],
+    "PassiveId3": 213,
+    "PassiveStack3": 1,
+    "HealthBelow3#Get": [
+      0.5,
+      0.6
+    ]
+  },
+  "item_1123": {
+    "BaseATK#Get": [
+      2.0,
+      3.0
+    ],
+    "ATKTimes": 1,
+    "ATKTimesDefault": 2
+  },
+  "item_1124": {
+    "AttackTimes#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1125": {
+    "ItemAmount#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1126": {
+    "BaseATK": 0.3,
+    "Turn": 3
+  },
+  "item_1127": {
+    "PassiveId": 301,
+    "StackGain": 2
+  },
+  "item_1129": {
+    "BaseDEF#Get": [
+      0.6,
+      0.9
+    ],
+    "Passive": {
+      "Type": "Buff",
+      "Id": 234,
+      "Stack#Get": [
+        1,
+        2
+      ]
+    }
+  },
+  "item_1130": {
+    "ItemCount#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1131": {
+    "BaseATK#Get": [
+      0.6,
+      0.9
+    ],
+    "AttackTimes": 2,
+    "Passive": {
+      "Id": 318,
+      "AdditionalAttackPerStack": 1,
+      "Stack#Get": [2,3]
+    }
+  },
+  "item_1132": {
+    "BaseATK#Get": [
+      1.0,
+      1.5
+    ],
+    "BounceTimes": 1,
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 306,
+      "Stack#Get": [
+        3,
+        5
+      ]
+    }
+  },
+  "item_1133": {
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 301,
+      "StackInflict#Get": [
+        4,
+        6
+      ],
+      "StackSuffer#Get": [
+        2,
+        3
+      ]
+    }
+  },
+  "item_1134": {
+    "BaseATK#Get": [
+      0.8,
+      1.2
+    ],
+    "AttackTimes#Get": [
+      4,
+      4
+    ],
+    "Passive": {
+      "Type": "Buff",
+      "Id": 204,
+      "AdditionalAttackPerStack": 1,
+      "StackGainPerCrit#Get": [
+        1,
+        1
+      ]
+    }
+  },
+  "item_1135": {
+    "BaseATK#Get": [
+      0.5,
+      0.75
+    ],
+    "AttackTimes": 2
+  },
+  "item_1136": {
+    "BaseATK#Get": [
+      4.0,
+      6.0
+    ],
+    "Condition": {
+      "Stat": {
+        "Type": "Block"
+      }
+    },
+    "AdvanceATK#Get": [
+      3.0,
+      4.5
+    ],
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 321,
+      "BonusATK#Get": [
+        0.25,
+        0.35
+      ]
+    }
+  },
+  "item_1137": {
+    "Radius#Get": [
+      2,
+      4
+    ]
+  },
+  "item_1138": {
+    "BaseATK#Get": [
+      1.5,
+      2.25
+    ],
+    "Passive1": {
+      "Type": "Buff",
+      "Id": 204,
+      "Stack#Get": [
+        2,
+        3
+      ]
+    },
+    "Passive2": {
+      "Type": "Debuff",
+      "Id": 321,
+      "Passive1Stack": 2,
+      "Stack": 1
+    }
+  },
+  "item_1139": {
+    "ItemId": 1076,
+    "ItemRank#Get": [
+      0,
+      1
+    ],
+    "ItemAmount": 3
+  },
+  "item_1140": {
+    "ItemAmount#Get": [
+      4,
+      6
+    ],
+    "InventoryCapacity#Get": [
+      12,
+      18
+    ],
+    "ScaleFactor": 0.05
+  },
+  "item_1141": {
+    "BlockPercent#Get": [
+      0.75,
+      1.0
+    ],
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 301,
+      "Stack#Get": [
+        4,
+        6
+      ]
+    }
+  },
+  "item_1142": {
+    "BaseATK#Get": [
+      1.0,
+      1.5
+    ],
+    "Passive": {
+      "Id": 301
+    }
+  },
+  "item_1143": {
+    "BaseDEF#Get": [
+      1.5,
+      2.25
+    ],
+    "Condition": {
+      "Passive": {
+        "Type": "Buff",
+        "Id": 204,
+        "Stack": 4
+      }
+    },
+    "AdvanceDEF#Get": [
+      3.0,
+      4.5
+    ]
+  },
+  "item_1146": {
+    "PassiveId": 504,
+    "PassiveStack": 1,
+    "Radius#Get":[
+      2,
+      3
+    ]
+  },
+  "item_1148": {
+    "BaseDEF#Get": [
+      0.2,
+      0.3
+    ],
+    "PassiveId": 311,
+     "PassiveCount": 1,
+    "PassiveInflict": {
+      "Type": "Debuff",
+      "Id": 311,
+      "Stack#Get": [
+        3,
+        3
+      ]
+    }
+  },
+  "item_1149": {
+    "PassiveGain": {
+      "Type": "Buff",
+      "Id": 211,
+      "Stack#Get": [
+        1,
+        2
+      ]
+    },
+    "PassiveStack": 5,
+    "PassiveId": 311,
+    "PassiveInflict": {
+      "Type": "Debuff",
+      "Id": 311,
+      "Stack#Get": [
+        5,
+        5
+      ]
+    }
+  },
+  "item_1150": {
+    "BaseATK#Get": [
+      3.0,
+      4.5
+    ],
+    "Aether" : 5
+    ,
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 311
+    }
+  },
+  "item_1151": {
+    "PassiveAbsorb": {
+      "Type": "ItemEffect",
+      "Id": 504
+    },
+    "PassiveInflict": {
+      "Type": "Debuff",
+      "Id": 311,
+      "Stack#Get": [
+        2,
+        3
+      ]
+    },
+    "Passive": {
+      "Type": "ItemEffect",
+      "Id": 516,
+      "Stack": 1
+    }
+  },
+  "item_1152": {
+    "PerStackATK#Get": [
+      0.3,
+      0.4
+    ],
+    "OtherATK#Get": [
+      0.2,
+      0.3
+    ],
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 311,
+      "Stack#Get": [
+        5,
+        7
+      ]
+    }
+  },
+  "item_1153": {
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 312,
+      "Stack#Get": [
+        2,
+        3
+      ]
+    }
+  },
+  "item_1154": {
+    "PassiveId": 502,
+    "PassiveStack": 1,
+    "ItemAmount": 3
+  },
+  "item_1155": {
+    "PassiveId": 302,
+    "PassiveType": "Debuff",
+    "PassiveStack#Get": [
+      4,
+      6
+    ]
+  },
+  "item_1156": {
+    "Passive1":
+    {
+      "Type": "Debuff",
+      "Id": 302,
+      "Stack#Get": [
+        10,
+        10
+      ]
+    },
+    "Passive2":
+    {
+      "Type": "Buff",
+      "Id": 250,
+      "Stack#Get": [
+        2,
+        3
+      ]
+    }
+  },
+  "item_1157": {
+    "BaseATK#Get": [
+      1.5,
+      2.25
+    ],
+    "PassiveId": 302,
+    "PassiveType": "Debuff",
+    "Passive1Ratio#Get":[
+      0.5,
+      0.75
+    ],
+    "Passive2Ratio#Get":[
+      1.0,
+      1.5
+    ],
+    "Aether1#Get": [
+      5,
+      5
+    ],
+    "Aether2#Get": [
+      10,
+      10
+    ]
+  },
+  "item_1158": {
+    "Round#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1159": {
+    "Passive1Id": 251,
+    "Passive1Type": "Buff",
+    "Passive1Stack": 1,
+    "Passive2Id": 302,
+    "Passive2Type": "Debuff",
+    "Passive2Stack#Get": [
+      20,
+      30
+    ]
+  },
+  "item_1160": {
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 323,
+      "Stack#Get": [
+        1,
+        2
+      ]
+    },
+    "MaxItems#Get": [
+      8,
+      12
+    ],
+    "DropItems#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1161": {
+    "TurnCount": 2
+  },
+  "item_1162": {
+    "BaseATK#Get": [
+      1.0,
+      1.5
+    ],
+    "Passive1": {
+      "Type": "Debuff",
+      "Id": 303,
+      "Stack": 1
+    },
+    "Passive2": {
+      "Type": "Debuff",
+      "Id": 323,
+      "Stack": 3
+    },
+    "Aether": 10
+  },
+  "item_1163": {
+    "BaseATK#Get": [
+      1.0,
+      1.5
+    ],
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 303,
+      "Stack#Get": [
+        2,
+        3
+      ]
+    },
+    "Aether": 5
+  },
+  "item_1164": {
+    "BaseDEF#Get": [
+      2.0,
+      3.0
+    ],
+    "DEF#Get": [
+      0.5,
+      0.75
+    ],
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 303,
+      "Stack": 1
+    }
+  },
+  "item_1165": {
+    "BaseATK#Get": [
+      1.0,
+      1.5
+    ],
+    "ATKGain#Get": [
+      0.2,
+      0.3
+    ],
+    "MaxATKGain#Get": [
+      2,
+      3
+    ],
+    "Passive": {
+      "Type": "Debuff",
+      "Id": 303
+    }
+  },
+  "item_1166":{
+    "Passive1":{
+      "Type": "Debuff",
+      "Id": 303,
+      "Stack#Get":[
+        3,
+        5
+      ]
+    },
+    "Passive2":{
+      "Type": "Debuff",
+      "Id": 325,
+      "Stack#Get":[
+        1,
+        2
+      ]
+    }
+  },
+  "item_1167":{
+    "Aether": {
+      "Id": 255,
+      "Stack#Get": [
+        2,
+        3
+      ]
+    }
+  },
+  "item_1168":{
+    "BaseATK#Get": [
+      0.5,
+      0.75
+    ],
+    "ATK1#Get": [
+      1.0,
+      1.5
+    ],
+    "ATK2#Get": [
+      2.0,
+      3.0
+    ],
+    "Aether1": 5,
+    "Aether2": 10
+  },
+  "item_1169":{
+    "BaseDEF#Get": [
+      0.7,
+      1.05
+    ],
+    "DEF1#Get": [
+      1.4,
+      2.25
+    ],
+    "Passive": {
+      "Type": "Buff",
+      "Id": 208,
+      "Stack#Get": [
+        1,
+        2
+      ]
+    },
+    "Aether1": 5,
+    "Aether2": 15
+  },
+  "item_1170":{
+    "Aether":
+    {
+      "Id": 255,
+      "BaseStack#Get": [
+        2,
+        3
+      ],
+      "StackPerRound#Get": [
+        2,
+        3
+      ]
+    }
+  },
+  "item_1171":{
+    "BaseATK#Get": [
+      1.5,
+      2.25
+    ],
+    "EnergyPoint#Get": [
+      3,
+      5
+    ],
+    "EnergyATK": 15,
+    "EnergyMaxPoint": 100
+  },
+  "item_1172": {
+    "Aether":
+    {
+      "Id": 255,
+      "Stack#Get": [
+        4,
+        6
+      ]
+    },
+    "Passive": {
+      "Type": "Buff",
+      "Id": 252,
+      "Stack#Get": [
+        1,
+        2
+      ]
+    }
+  },
+  "item_1173": {
+    "BaseATK#Get": [
+      0.5,
+      0.75
+    ],
+    "BaseMultiply": 2,
+    "AetherMultiply": 3,
+    "Aether": 20
+  },
+  "item_1174": {
+    "TokenAmount": 1,
+    "ChanceGain": 0.5
+  },
+  "item_1175": {
+    "Passive": {
+      "Type": "Buff",
+      "Id": 253,
+      "Stack#Get": [
+        1,
+        2
+      ]
+    }
+  },
+  "item_1176": {
+    "PercentStatGain#Get": [
+      0.01,
+      0.02
+    ]
+  },
+  "item_1177": {
+    "Passive": {
+      "Type": "Buff",
+      "Id": 257,
+      "Stack#Get": [
+        1,
+        2
+      ]
+    }
+  },
+  "item_1178": {
+    "Passive": {
+      "Type": "Buff",
+      "Id": 205,
+      "Stack#Get": [
+        5,
+        7
+      ],
+      "StackGive#Get": [
+        3,
+        5
+      ]
+    }
+  },
+  "item_1179": {
+    "BaseDEF#Get": [
+      1.0,
+      1.5
+    ],
+    "ItemAmount#Get": [
+      4,
+      6
+    ]
+  },
+  "item_1180": {
+    "ItemAmount": 3
+  },
+  "item_1181": {
+    "CritGain": 0.01,
+    "Passive": {
+      "Type": "Buff",
+      "Id": 205,
+      "Stack#Get": [
+        3,
+        2
+      ]
+    }
+  },
+  "item_1182": {
+    "Passive": {
+      "Type": "Buff",
+      "Id": 213,
+      "Stack#Get": [
+        1,
+        2
+      ]
+    },
+    "BlockGainMul#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1183": {
+    "Passive1": {
+      "Type": "Buff",
+      "Id": 201,
+      "Stack": 3
+    },
+    "Passive2": {
+      "Type": "Buff",
+      "Id": 208,
+      "Stack": 3
+    },
+    "Passive3": {
+      "Type": "Buff",
+      "Id": 207,
+      "Stack": 1
+    },
+    "Passive4": {
+      "Type": "Buff",
+      "Id": 205,
+      "Stack": 5
+    },
+    "PassiveAmount#Get": [
+      1,
+      2
+    ]
+  },
+  "item_1184": {
+    "BaseHA#Get": [
+      2.0,
+      3.0
+    ]
+  },
+  "item_1185": {
+    "ItemConsume": {
+      "Rarity": "Rare",
+      "Amount#Get": [
+        3,
+        3
+      ]
+    },
+    "ItemGrow": {
+      "Id": 1183,
+      "Amount#Get": [
+        1,
+        2
+      ]
+    },
+    "Radius#Get": [
+      2,
+      4
+    ]
+  },
+  "item_1186": {
+    "Passive1": {
+      "Type": "ItemEffect",
+      "Id": 515,
+      "Stack": 1
+    },
+    "Passive2": {
+      "Type": "ItemEffect",
+      "Id": 507,
+      "Stack": 1
+    },
+    "Radius#Get": [
+      2,
+      3
+    ]
+  },
+  "item_1187": {
+    "PassiveGain":{
+      "Type": "Buff",
+      "Id": 204,
+      "Stack#Get": [
+        8,
+        12
+      ]
+    },
+    "PassiveSuffer":{
+      "Type": "Debuff",
+      "Id": 310,
+      "Stack#Get": [
+        3,
+        6
+      ]
+    }
+  },
+  "item_1188": {
+    "PassiveSuffer":{
+      "Type": "Debuff",
+      "Id": 310,
+      "Stack#Get": [
+        5,
+        5
+      ]
+    },
+    "BaseATK#Get": [
+      0.5,
+      0.75
+    ],
+    "AetherATK#Get": [
+      1.0,
+      1.5
+    ],
+    "Aether": 25
+  },
+  "item_1189": {
+    "Passive1": {
+      "Type": "Debuff",
+      "Id": 302
+    },
+    "Passive2": {
+      "Type": "Debuff",
+      "Id": 303
+    },
+    "Passive3": {
+      "Type": "Debuff",
+      "Id": 311
+    },
+    "PassiveSuffer": {
+      "Type": "Debuff",
+      "Id": 310
+    },
+    "Percent#Get": [
+      0.75,
+      0.5
+    ]
+  },
+    "item_1190": {
+    "TurnCount": 2
+  },
+  "item_1191":{
+    "BaseATK#Get": [
+      1.5,
+      2.25
+    ],
+    "PassiveOddAether": {
+      "Type": "Debuff",
+      "Id": 319,
+      "Stack#Get": [
+        3,4
+      ]
+    },
+    "PassiveEvenAether": {
+      "Type": "Debuff",
+      "Id": 310,
+      "Stack#Get": [4,6]
+    }
+  },
+  "item_1192": {
+    "PassiveInflict": {
+      "Type": "Debuff",
+      "Id": 319,
+      "Stack#Get": [
+        2,
+        3
+      ]
+    },
+    "PassiveSuffer": {
+      "Type": "Debuff",
+      "Id": 310,
+      "Stack#Get": [
+        2,
+        2
+      ]
+    }
+  },
+  "item_1193": {
+    "SnapChance": 0.5,
+    "ConsumeTimes": 6
+  },
+  "item_1194": {
+    "BaseATK#Get": [
+      0.3,
+      0.5
+    ],
+    "AttackTimes": 6,
+    "DamageMul": 2
+  }
+}

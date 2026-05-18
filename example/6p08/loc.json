@@ -1,0 +1,159 @@
+﻿[
+  {
+    "key": "item_format",
+    "path": "translator/ItemTranslator.csv",
+    "istranslator": true
+  },
+   {
+    "key": "spell_format",
+    "path": "translator/SpellTranslator.csv",
+     "istranslator": true
+  },
+  {
+    "key": "passive_format",
+    "path": "translator/PassiveTranslator.csv",
+    "istranslator": true
+  },
+  {
+    "key": "keyword_format",
+    "path": "translator/KeywordTranslator.csv",
+    "istranslator": true
+  },
+  {
+    "key": "intent_format",
+    "path": "translator/IntentTranslator.csv",
+    "istranslator": true
+  },
+    {
+    "key": "stageevent_format",
+    "path": "translator/StageEventTranslator.csv",
+    "istranslator": true
+  },
+  {
+    "key": "icon",
+    "path": "translator/Icon.csv",
+    "istranslator": true
+  },
+  {
+    "key": "general",
+    "path": "translator/UITranslator.csv",
+    "istranslator": true
+  },
+  {
+    "key": "stageevent",
+    "path": "translator/StageEventTranslator.csv",
+    "istranslator": true
+  },
+  {
+    "key": "keyword",
+    "path": "translator/KeywordTranslator.csv",
+    "stylize": true,
+    "istranslator": true
+  },
+  {
+    "key": "item",
+    "path": "translator/ItemTranslator.csv",
+    "stylize": true,
+    "istranslator": true
+  },
+    {
+    "key": "spell",
+    "path": "translator/SpellTranslator.csv",
+    "stylize": true,
+    "istranslator": true
+  },
+   {
+    "key": "othername",
+    "path": "translator/OtherNameTranslator.csv"
+  },
+  
+  {
+    "key": "ItemLocalize",
+    "path": "format/ItemFormat.csv",
+    "output": "final/ItemLocalize.csv",
+    "keyword": "keyword/ItemLinkedKeyword.csv",
+    "style": "info"
+  },
+    {
+    "key": "SpellLocalize",
+    "path": "format/SpellFormat.csv",
+    "output": "final/SpellLocalize.csv",
+    "keyword": "keyword/SpellLinkedKeyword.csv",
+    "style": "info"
+  },
+  {
+    "key": "PerCurseLocalize",
+    "path": "format/PerkCurseFormat.csv",
+    "output": "final/PerkCurseLocalize.csv",
+    "keyword": "keyword/PerkCurseLinkedKeyword.csv",
+    "style": "info"
+  },
+   {
+    "key": "EquipmnentLocalize",
+    "path": "format/EquipmentFormat.csv",
+    "output": "final/EquipmentLocalize.csv"
+  },
+  {
+    "key": "IntentTranslator",
+    "path": "format/IntentFormat.csv",
+    "output": "final/IntentLocalize.csv",
+    "keyword": "keyword/IntentLinkedKeyword.csv",
+    "style": "tooltip"
+  },
+  {
+    "key": "KeywordTranslator",
+    "path": "format/KeywordFormat.csv",
+    "output": "final/KeywordLocalize.csv",
+    "keyword": "keyword/KeywordLinkedKeyword.csv",
+    "style": "tooltip"
+  },
+  {
+    "key": "UITranslator",
+    "path": "translator/UITranslator.csv",
+    "output": "final/UILocalize.csv",
+    "istranslator": true
+  },
+   {
+    "key": "MailTranslator",
+    "path": "translator/MailTranslator.csv",
+    "output": "final/MailLocalize.csv",
+     "istranslator": true
+  },
+  {
+    "key": "StageEventTranslator",
+    "path": "translator/StageEventTranslator.csv",
+    "output": "final/StageEventLocalize.csv",
+    "style": "stageevent1",
+    "istranslator": true
+  },
+  {
+    "key": "QuestTranslator",
+    "path": "translator/QuestTranslator.csv",
+    "output": "final/QuestLocalize.csv",
+    "istranslator": true
+  },
+  {
+    "key": "TutorialTranslator",
+    "path": "translator/TutorialTranslator.csv",
+    "output": "final/TutorialLocalize.csv",
+    "istranslator": true
+  },
+  {
+    "key": "GameModeTranslator",
+    "path": "translator/GameModeTranslator.csv",
+    "output": "final/GameModeLocalize.csv",
+    "istranslator": true
+  },
+   {
+    "key": "AccountSystemTranslator",
+    "path": "translator/AccountSystemTranslator.csv",
+    "output": "final/AccountSystemLocalize.csv",
+     "istranslator": true
+  },
+   {
+    "key": "OtherNameTranslator",
+    "path": "translator/OtherNameTranslator.csv",
+    "output": "final/OtherNameTranslatorLocalize.csv",
+     "istranslator": true
+  }
+]

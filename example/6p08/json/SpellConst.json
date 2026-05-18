@@ -1,0 +1,27 @@
+{
+  "$namespace": "SpellData",
+  "spell_01": {
+    "HPPercent": 0.2
+  },
+  "spell_03": {
+    "TokenAmount": 1,
+    "ClawId": 1
+  },
+  "spell_05": {
+    "ClawId": 3
+  },
+  "spell_10": {
+    "CurseAmount": 1
+  },
+  "spell_11": {
+    "ItemId": 1128,
+    "Amount": 3
+  },
+  "spell_12": {
+    "ClawId": 5
+  },
+  "spell_15": {
+    "ItemChoose": 3,
+    "ItemTransform": 3
+  }
+}

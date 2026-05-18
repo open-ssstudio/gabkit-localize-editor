@@ -1,0 +1,34 @@
+﻿Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh-Hans),Chinese (Traditional)(zh-Hant),French(fr),Japanese(ja)
+activate_mega_drop_x,,Activate Mega Drop {number} times,Kich hoạt Mega Drop {number} times,激活超级掉落{number}次,啟動超級掉落{number}次,Activer le Mega Drop {number} fois,メガドロップを{number}回発動
+ascend_x_equipment,,Ascend {number} Epic Equipment,Cường hóa {number} trang bị Sử Thi,晋升{number}件史诗装备,晉升{number}件史詩裝備,Éveiller {number} Équipement Épique,エピック装備を{number}個昇華
+buy_x_item_in_merchant,,Buy {number} items in Merchant,Mua {number} vật phẩm tại Thương Gia,在商人处购买{number}件道具,在商人處購買{number}件道具,Acheter {number} objets chez Marchand,商人でアイテムを{number}個購入
+complete_challenge_chapter_x,,Complete Challenge Chapter {number} with any difficulty,Hoàn thành Chương Thử thách {number} ở bất kỳ độ khó nào,以任意难度完成挑战关卡{number},以任意難度完成挑戰關卡{number},Terminer le défi du chapitre {number} avec n'importe quelle difficulté,第{number}挑戦章をクリア（難易度不問）
+complete_chapter_x,,Complete Chapter {number},Hoàn thành chương {number},完成第{number}章,完成第{number}章,Terminer le chapitre {number},第{number}章をクリア
+complete_x_floor_gold_mine,,Complete {number} floor in Gold Mine,Hoàn thành {number} tầng trong Mỏ Vàng,在金矿完成{number}层,在金礦完成{number}層,Terminer {number} étage dans la mine d'or,金鉱山で{number}階をクリア
+consume_x_stamina_energy,,Consume {number} Stamina Energy,Tiêu thụ {number} Năng lượng,消耗{number}点体力,消耗{number}點體力,Consommer {number} énergie d'endurance,スタミナエネルギーを{number}消費
+craft_x_item,,"During the adventure, craft {number} items in <sprite name=icon_btn_alchemist> Alchemist.",Chế tạo {number} vật phẩm trong <sprite name=icon_btn_alchemist> Giả Kim.,冒险中，在<sprite name=icon_btn_alchemist>炼金术士处合成{number}件道具。,冒險中，在<sprite name=icon_btn_alchemist>煉金術士處合成{number}件道具。,"Au cours de l'aventure, fabriquez {number} objets dans <sprite name=icon_btn_alchemist> Alchimiste.",冒険中、<sprite name=icon_btn_alchemist>錬金術師の所でアイテムを{number}個錬成
+craft_x_item_rarity,,"During the adventure, craft {number} {rarity} items in <sprite name=icon_btn_alchemist> Alchemist.",Chế tạo {number} vật phẩm {rarity} bằng <sprite name=icon_btn_alchemist>thuật Giả Kim,冒险中，在<sprite name=icon_btn_alchemist>炼金术士处合成{number}件{rarity}道具。,冒險中，在<sprite name=icon_btn_alchemist>煉金術士處合成{number}件{rarity}道具。,"Au cours de l'aventure, fabriquez {number} {rarity} objets dans <sprite name=icon_btn_alchemist> Alchimiste.",冒険中、<sprite name=icon_btn_alchemist>錬金術師の所で{rarity}のアイテムを{number}個錬成
+defeat_x_boss,,Defeat {number} Boss,Đánh bại {number} trùm,击败{number}个Boss,擊敗{number}個Boss,Vaincre {number} Boss,ボスを{number}体撃破
+defeat_x_enemy,,Defeat {number} Enemy,Đánh bại {number} kẻ thù,击败{number}名敌人,擊敗{number}名敵人,Vaincre {number} ennemi,敵を{number}体撃破
+join_discord,,Join Discord Channel,Tham gia Discord của game,加入Discord频道,加入Discord頻道,Rejoindre le canal Discord,Discordチャネルに参加
+login_game_x,,Log in game {number} times,Đăng nhập vào game {number} lần,登录游戏{number}次,登入遊戲{number}次,Se connecter au jeu {number} fois,{number}回ログイン
+make_x_iap_purchase,,Make {number} In-App Purchase,Thực hiện {number} lần mua gói bán trong game,进行{number}次内购,進行{number}次內購,Effectuer {number} achats dans l'application,アプリで{number}回課金
+open_x_equipment_chest,,Open {number} Equipment Chest,Mở {number} Rương trang bị,开启{number}个装备宝箱,開啟{number}個裝備寶箱,Ouvrir le Coffre {number} de l'Équipement,装備宝箱を{number}回開封
+play_pachinko_machine_x,,Play the Plinko Machine {number} times,Chơi trò chơi Plinko {number} lần,游玩Plinko机器{number}次,遊玩Plinko機台{number}次,Jouer à la La Machine {number} fois,プリンコを{number}回プレイ
+purchase_x_item_daily_shop,,Purchase {number} item in daily shop,Mua {number} vật phẩm trong cửa hàng hàng ngày,在每日商店购买{number}件道具,在每日商店購買{number}件道具,Acheter {number} objet dans le magasin du jour,デイリーショップでアイテムを{number}回購入
+quick_claim_idle_reward_x_time,,Quick Claim Idle Reward {number} times,Nhận nhanh phần thưởng tự động {number} lần,快速领取离线奖励{number}次,快速領取離線獎勵{number}次,Récupérer rapidement la Récompense d'inactivité {number} fois,放置報酬を{number}回即時受取
+reach_account_level_x,,Reach Account Level {number},Tài khoản đạt đến cấp độ {number},账号等级达到{number},帳號等級達到{number},Atteindre le niveau de compte {number},アカウントLv.{number}到達
+reach_class_level_x,,Reach Level {number} Class Warrior,Đạt cấp {number} chức nghiệp Chiến binh,战士职业等级达到{number},戰士職業等級達到{number},Atteindre le niveau {number} Classe Guerrier,戦士Lv.{number}到達
+reach_x_combat_power,,Reach {number} Combat Power,Đạt {number} Sức mạnh chiến đấu,战力达到{number},戰力達到{number},Atteindre {number} Puissance de combat,戦闘力{number}到達
+spend_x_diamond,,Spend {number} Diamond,Tiêu {number} Kim cương,消耗{number}颗钻石,消耗{number}顆鑽石,Dépenser {number} Diamant,ダイヤを{number}個消費
+unlock_talent_tree_x_time,,Unlock talent tree {number} time,Mở khóa cây thiên phú {number} lần,解锁天赋树{number}次,解鎖天賦樹{number}次,Déverrouiller l'arbre à talents {number} temps,才能ツリーを{number}回解放
+upgrade_equipment_to_level_x,,Upgrade 1 Equipment to level {number},Nâng cấp 1 trang bị lên cấp {number},将1件装备升级至{number}级,將1件裝備升級至{number}級,Améliorer 1 Équipement au niveau {number},装備1個をLv.{number}まで強化
+upgrade_x_success_item,,Upgrade {number} items successfully in Blacksmiths or Merchant,Nâng cấp thành công {number} vật phẩm ở Thợ rèn hoặc Thương nhân,在铁匠或商人处成功升级{number}件道具,在鐵匠或商人處成功升級{number}件道具,Améliorer {number} objets avec succès dans Forgeron ou Marchand,鍛冶屋または商人で{number}個のアイテム強化に成功
+use_item_x_to_kill_y_enemy,,Use item {item_name} to kill {number} enemies,Sử dụng {item_name} để tiêu diệt {number} kẻ thù,使用道具{item_name}击杀{number}名敌人,使用道具{item_name}擊殺{number}名敵人,Utiliser l'objet {item_name} pour tuer {number} ennemis,{item_name}の使用で敵を{number}体撃破
+use_spell_x_time,,Use Spell {number} times,Sử dụng phép {number} lần,使用法术{number}次,使用法術{number}次,Utiliser le sort {number} fois,魔法を{number}回使用
+watch_ads,,Watch this ads,Xem quảng cáo này,观看此广告,觀看此廣告,Regarder cette publicité,広告を視聴
+catch_fish,,Catch {number} {fish_type},Câu {number} con {fish_type},"捕获{number}条{fish_type}
+",捕獲{number}條{fish_type},Prise {number} {fish_type},{fish_type}を{number}匹釣る
+plant_crop,,Plant {number} {crop_type},Trồng {number} {crop_type},种植{number} {crop_type},種植{number} {crop_type},Plante {number} {crop_type},{crop_type}を{number}個植える
+grab_x_seed_bag,,Grab {number} {item_name} during Campaign,Gắp {number} {item_name} trong Chiến dịch,冒险期间抓取{number}个{item_name},活動期間取得 {number} {item_name},Obtenez {number} {item_name} pendant la campagne,キャンペーンで{item_name}を{number}個入手
+catch_x_snail,,Catch {number} snails,Bắt {number} ốc sên,捕捉{number}只蜗牛,捕捉{number}只蝸牛,Attrapez {number} escargots,{number}匹のカタツムリを捕まえる

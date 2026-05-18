@@ -1,0 +1,44 @@
+# Rust
+/target/
+**/target/
+
+# Tauri / Svelte build output
+/crates/lokate-desktop/dist/
+/crates/lokate-desktop/src-tauri/target/
+/crates/lokate-desktop/src-tauri/gen/
+
+# Node dependencies and tool caches
+node_modules/
+**/node_modules/
+/.npm/
+/.pnpm-store/
+
+# Lokate local workspace metadata and generated exchange folders
+.lokate/
+
+# Local environment
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# SQLite/local databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# OS and editor noise
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.code-workspace

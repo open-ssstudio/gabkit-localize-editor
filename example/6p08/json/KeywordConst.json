@@ -1,0 +1,478 @@
+{
+  "$namespace": "KeywordData",
+  "execute_damage": {
+    "Percent": 0.25
+  },
+  "water": {
+    "Turn": 3
+  },
+  "buff_201": {
+    "ATKScale": 0.05,
+    "StackRemove": 1
+  },
+  "buff_202": {
+    "HealthGainPercent": 0.25,
+    "StackRemove": 1
+  },
+  "buff_203": {
+    "ATKScale": 0.25,
+    "StackRemove": 1
+  },
+  "buff_204": {
+    "StackEnemyEvade": 4,
+    "StackBossEvade": 8
+  },
+  "buff_205": {
+    "MaxHPScale": 0.01,
+    "StackRemove": 2,
+    "PreventPassiveId": 313
+  },
+  "buff_206": {
+    "HAScale": 0.5,
+    "StackRemove": 1
+  },
+  "buff_207": {
+    "StackRemove": 1
+  },
+  "buff_208": {
+    "DEFScale": 0.4,
+    "StackRemove": 1
+  },
+  "buff_209": {
+    "StackPrevent": 1,
+    "StackRemove": 1
+  },
+  "buff_210": {
+    "StackPrevent": 1,
+    "StackRemove": 1
+  },
+  "buff_211": {
+    "PassiveConsume": {
+      "Id": 311,
+      "Stack": 5
+    },
+    "StackRemove": 1
+  },
+  "buff_212": {
+    "StackFreeze": 10
+  },
+  "buff_213": {
+    "RetainPercent": 0.25
+  },
+  "buff_214": {
+    "StackStrengthGain": 1
+  },
+  "buff_215": {
+    "ConfigId": 215,
+    "Type": "Buff",
+    "AdditionalDamagePercent": 0.75,
+    "StackRemove": 1
+  },
+  "buff_216": {
+    "StackRemove": 1
+  },
+  "buff_217": {
+    "StackRemove": 1
+  },
+  "buff_218": {
+    "StackInflict": 5
+  },
+  "buff_219": {
+    "Item": {
+      "Id": 1017,
+      "DropAmount": 3
+    }
+  },
+  "buff_220": {
+    "HAScale": 2.0,
+    "StackRemove": 1
+  },
+  "buff_221": {
+    "Turn": 2
+  },
+  "buff_223": {
+    "AmountEnemy": 3
+  },
+  "buff_224": {
+    "ATKGain": 0.5
+  },
+  "buff_225": {
+    "StackGain": 2,
+    "PercentHPLost": 0.1
+  },
+  "buff_226": {
+    "PercentHPLost": 0.13
+  },
+  "buff_227": {
+    "RockAmount": 1
+  },
+  "buff_228": {
+    "TurnRequire": 3,
+    "PerfectEvolution": {
+      "Item": {
+        "Id": 1127,
+        "DropAmount": 10
+      }
+    },
+    "FailedEvolution": {
+      "Item": {
+        "Id": 1128,
+        "DropAmount": 10
+      }
+    }
+  },
+  "buff_229": {
+    "EnemyId": 1054
+  },
+  "buff_230": {
+    "PercentReduce": 0.9
+  },
+  "buff_233": {
+    "PercentHP": 0.5,
+    "EnemyId": 1054
+  },
+  "buff_234": {
+    "ATKScale": 0.5,
+    "StackRemove": 1
+  },
+  "buff_235": {
+    "HPRemain": 0.50,
+    "StackGain": 1
+  },
+  "buff_236": {
+    "Type": "Buff",
+    "ConfigId": 236,
+    "Stat": {
+      "Type": "CriticalChance",
+      "Percent": 0.3
+    },
+    "StackRemove": 1
+  },
+  "buff_237": {
+    "Type": "Buff",
+    "ConfigId": 237,
+    "PassiveType": "Debuff",
+    "PassiveId": 301,
+    "PassiveStackInflict": 1,
+    "PercentHPLost": 0.1
+  },
+  "buff_238": {
+    "Type": "Buff",
+    "ConfigId": 238,
+    "PassiveIdAffect": 303,
+    "PassiveTypeAffect": "Debuff",
+    "PassiveId": 208,
+    "PassiveType": "Buff",
+    "PassiveStack": 1
+  },
+  "buff_239": {
+    "Type": "Buff",
+    "ConfigId": 239,
+    "PassiveType": "Debuff",
+    "PassiveId": 302,
+    "PassiveStackInflict": 1,
+    "PercentHPLost": 0.1
+  },
+  "buff_240": {
+    "Type": "Buff",
+    "ConfigId": 240,
+    "Item": {
+      "Id": 1009,
+      "DropAmount": 10
+    },
+    "PassiveId1": 201,
+    "PassiveType1": "Buff",
+    "PassiveStackInflict1": 2,
+    "PassiveId2": 306,
+    "PassiveType2": "Debuff",
+    "PassiveStackInflict2": 1
+  },
+  "buff_241": {
+    "Type": "Buff",
+    "ConfigId": 241,
+    "PassiveType": "Debuff",
+    "PassiveId": 311,
+    "PassiveStackInflict": 1,
+    "PercentHPLost": 0.1
+  },
+  "buff_242": {
+    "Type": "Buff",
+    "ConfigId": 242,
+    "PassiveType": "Debuff",
+    "PassiveId": 303,
+    "PassiveStackInflict": 1,
+    "PercentHPLost": 0.1
+  },
+  "buff_243": {
+    "Type": "Buff",
+    "ConfigId": 243,
+    "PercentHP": 0.4,
+    "PassiveType": "Buff",
+    "PassiveId": 244,
+    "TurnCount": 2
+  },
+  "buff_244": {
+    "Type": "Buff",
+    "ConfigId": 244,
+    "StackRemove": 1,
+    "HealthStack": 15,
+    "PassiveIdAffect": 303,
+    "PassiveTypeAffect": "Debuff",
+    "StackGain": 1,
+    "HPGain": 0.1
+  },
+  "buff_245": {
+    "Type": "Buff",
+    "ConfigId": 245,
+    "MaxHPScale": 0.15,
+    "StackRemove": 1,
+    "ItemAmount": 1
+  },
+  "buff_246": {
+    "Type": "Buff",
+    "ConfigId": 246,
+    "PassiveId1": 201,
+    "PassiveType1": "Buff",
+    "PassiveStackInflict1": 50,
+    "PassiveId2": 306,
+    "PassiveType2": "Debuff",
+    "PassiveStackInflict2": 10,
+    "PassiveId3": 214,
+    "PassiveType3": "Buff",
+    "PassiveStackInflict3": 5,
+    "PercentHPLost": 0.25
+  },
+  "buff_247": {
+    "Type": "Buff",
+    "ConfigId": 247,
+    "PassiveId1": 203,
+    "PassiveType1": "Buff",
+    "PassiveStackInflict1": 1,
+    "PassiveId2": 208,
+    "PassiveType2": "Buff",
+    "PassiveStackInflict2": 5,
+    "PassiveId3": 206,
+    "PassiveType3": "Buff",
+    "PassiveStackInflict3": 1,
+    "PassiveId4": 207,
+    "PassiveType4": "Buff",
+    "PassiveStackInflict4": 1
+  },
+    "buff_248": {
+    "StackInflict": 1,
+    "PassiveId": 301
+  },
+  "buff_250": {
+    "BaseATKScale": 0.3,
+    "StackATKScale": 0.1,
+    "StackRemove": 1,
+    "PassiveTarget":
+    {
+      "Id": 302,
+      "Stack": 5
+    }
+  },
+  "buff_251": {
+    "PercentHP": 1,
+    "PassiveCount": {
+      "Id": 302,
+      "Type": "Debuff",
+      "Stack": 5
+    },
+    "Passive1": {
+      "Id": 208,
+      "Type": "Buff",
+      "Stack": 2
+    },
+    "Passive2": {
+      "Id": 201,
+      "Type": "Buff",
+      "Stack": 2
+    },
+    "Passive3": {
+      "Id": 250,
+      "Type": "Buff",
+      "Stack": 2
+    },
+    "Passive4": {
+      "Id": 214,
+      "Type": "Buff",
+      "Stack": 1
+    },
+    "StackATKScale": 0.1,
+    "StackRemove": 1,
+    "PassiveTargetId": 302
+  },
+  "buff_252": {
+    "Type": "Buff",
+    "ConfigId": 252,
+    "AdditionalAetherCost": 1,
+    "TriggerTimes": 1,
+    "StackRemove": 1
+  },
+  "buff_253": {
+    "PassiveId": 255,
+    "Stack": 1
+  },
+  "buff_254": {
+    "PercentStackRemove": 0.3
+  },
+  "buff_256": {
+    "TriggerTimes": 1,
+    "StackRemove": 1
+  },
+  "buff_258": {
+    "Percent": 0.01
+  },
+  "debuff_301": {
+    "HPLost": 0.01,
+    "StackRemove": 2
+  },
+  "debuff_302": {
+    "HPToDamage": 0.01,
+    "StackRemovePercent": 0.5,
+    "StackRemove": 2
+  },
+  "debuff_303": {
+    "StackFreeze": 7
+  },
+  "debuff_304": {
+    "TurnCount": 15
+  },
+  "debuff_305": {
+    "ATKScale": 0.1,
+    "StackRemove": 2
+  },
+  "debuff_306": {
+    "PercentAdditional": 0.05
+  },
+  "debuff_307": {
+    "HPLost": 0.01
+  },
+  "debuff_308": {
+    "ATKScale": 8.0,
+    "Timer": 4
+  },
+  "debuff_309": {
+    "Timer": 4.0,
+    "StackRemove": 1,
+    "DamageShare": 0.1
+  },
+  "debuff_310": {
+    "MaxHPScale": 0.01,
+    "StackRemove": 2
+  },
+  "debuff_311": {
+    "HPToDamage": 0.03,
+    "StackRemove": 1
+  },
+  "debuff_312": {
+    "Type": "Debuff",
+    "ConfigId": 312,
+    "StackRemove": 1,
+    "PassiveCheckId": 302,
+    "PassiveCheckType": "Debuff",
+  "SufferAmount": 1
+  },
+  "debuff_313": {
+    "StackWork": 5
+  },
+  "debuff_314": {
+    "StackRemove": 4
+  },
+  "debuff_315": {
+    "StackRemove": 1
+  },
+  "debuff_316": {
+    "CoinGain": 50
+  },
+  "debuff_317": {
+    "PercentHP": 0.05,
+    "Item": {
+      "Id": 1126,
+      "DropAmount": 1
+    }
+  },
+  "debuff_318": {
+    "PercentHP": 0.01,
+    "StackRemove": 1
+  },
+  "debuff_319": {
+    "MissChance": 0.3,
+    "StackRemove": 1,
+    "Passive": {
+      "Id": 310,
+      "MissChance": 0.05
+    }
+  },
+  "debuff_320": {
+    "Turn": 2,
+    "PercentHP": 0.25
+  },
+  "debuff_321": {
+    "Stat": {
+      "Type": "Block",
+      "Percent": 0.1
+    },
+    "StackRemove": 1
+  },
+  "debuff_322": {
+    "Type": "Debuff",
+    "ConfigId": 322,
+    "PassiveId1": 245,
+    "PassiveType1": "Buff",
+    "PassiveStack1": 30,
+    "PassiveId2": 306,
+    "PassiveType2": "Debuff",
+    "PassiveStackInflict2": 10
+  },
+  "debuff_323": {
+    "PercentTakeDamage": 0.05,
+    "PassiveTriggerType": "Debuff",
+    "PassiveTriggerId": 303,
+    "StackRemove": 1
+  },
+  "debuff_325": {
+    "PassiveTriggerId": 303,
+    "BaseATK": 0.8,
+    "StackRemove": 1
+  },
+  "debuff_326": {
+    "HPToDamage": 0.01,
+    "StackRemove": 1
+  },
+  "item_effect_502": {
+    "StackInflict": 2,
+    "StackSuffer": 2,
+    "Turn": 1
+  },
+  "item_effect_503": {
+    "StackInflict": 2,
+    "StackInflictSelf": 2
+  },
+  "item_effect_504": {
+    "StackInflict": 2,
+    "StackInflictSelf": 2
+  },
+  "item_effect_505": {
+    "StackInflict": 2,
+    "StackInflictSelf": 2
+  },
+  "item_effect_507": {
+    "SizeScale": 0.2
+  },
+  "item_effect_508": {
+    "SizeScale": 0.2
+  },
+  "item_effect_512": {
+    "ATKScale": 0.7
+  },
+  "item_effect_518": {
+    "StackInflict": 2,
+    "StackInflictSelf": 1
+  },
+  "item_effect_515": {
+    "StackInflict": 2,
+    "StackInflictSelf": 1
+  }
+}

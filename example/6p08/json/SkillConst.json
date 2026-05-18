@@ -1,0 +1,273 @@
+{
+  "$namespace": "SkillData",
+  "equipment_skill_3001": {
+    "PercentStatGain": 0.1
+  },
+  "equipment_skill_3002": {
+    "PercentStatGain": 0.1
+  },
+  "equipment_skill_3003": {
+    "PercentStatGain": 0.1
+  },
+  "equipment_skill_3004": {
+    "PercentStatGain": 0.1
+  },
+  "equipment_skill_3005": {
+    "PercentStatGain1": 0.1,
+    "PercentStatGain2": 0.1
+  },
+  "equipment_skill_3006": {
+    "PercentStatGain1": 0.1,
+    "PercentStatGain2": 0.1
+  },
+  "equipment_skill_3007": {
+    "PercentStatGain1": 0.05,
+    "PercentStatGain2": 0.2
+  },
+  "equipment_skill_3008": {
+    "PercentIncrease": 0.2
+  },
+  "equipment_skill_3009": {
+    "PercentProfit": 0.1
+  },
+  "equipment_skill_3010": {
+    "PercentHPRemain": 0.2
+  },
+  "equipment_skill_3011": {
+    "RateIncrease": 0.15
+  },
+  "equipment_skill_3012": {
+    "HAScale": 0.2
+  },
+  "equipment_skill_3013": {
+    "PercentStatGain1": 0.1,
+    "PercentStatGain2": 0.1
+  },
+  "equipment_skill_3014": {
+    "GemGain": 1
+  },
+  "equipment_skill_3015": {
+    "PercentINcrease": 0.1
+  },
+  "equipment_skill_3016": {
+    "CoinAmount": 10,
+    "PercentStatGain": 0.02
+  },
+  "equipment_skill_3017": {
+    "GemGain": 4
+  },
+  "equipment_skill_3018": {
+    "CoinGain": 50
+  },
+  "equipment_skill_3019": {
+    "Upto": 3,
+    "AmountClaw": 1,
+    "UptoTime": 3
+  },
+  "equipment_skill_3020": {
+    "CoinGain": 25
+  },
+  "equipment_skill_3021": {
+    "CoinRefund": 0.6
+  },
+  "equipment_skill_3022": {
+    "PurchasePrice": 50,
+    "PercentReduce": 0.5
+  },
+  "equipment_skill_3023": {
+    "CoinGain": 10
+  },
+  "equipment_skill_3024": {
+    "CapacityIncrease": 10
+  },
+  "equipment_skill_3025": {
+    "RerollTimes": 1
+  },
+  "equipment_skill_3026": {
+    "PercentStatGain": 0.1
+  },
+  "equipment_skill_3027": {
+    "PercentStatGain": 0.5
+  },
+  "equipment_skill_3028": {
+    "PercentStatGain": 0.02
+  },
+  "equipment_skill_3029": {
+    "PercentStatGain": 0.1
+  },
+  "equipment_skill_3030": {
+    "GuaranteeTime": 4
+  },
+  "equipment_skill_3031": {
+    "CoinGain": 20
+  },
+  "equipment_skill_3032": {
+    "CoinGain": 30
+  },
+  "equipment_skill_3034": {
+    "PercentStatGain": 0.01
+  },
+  "equipment_skill_3035": {
+    "PercentStatGain": 0.05
+  },
+  "equipment_skill_3036": {
+    "PercentStatGain": 0.05
+  },
+  "equipment_skill_3037": {
+    "PercentStatGain": 0.05
+  },
+  "equipment_skill_3038": {
+    "PercentStatGain": 0.05
+  },
+  "equipment_skill_3039": {
+    "PercentStatGain": 0.03
+  },
+  "equipment_skill_3040": {
+    "CoinGain": 20,
+    "PercentStatGain": 0.01
+  },
+  "equipment_skill_3041": {
+    "TriggerTime": 1
+  },
+  "equipment_skill_3044": {
+    "SuccessRate": 0.2
+  },
+  "equipment_skill_3045": {
+    "CoinGain": 150,
+    "Day": 15
+  },
+  "equipment_skill_3046": {
+    "PercentReduce": 0.25
+  },
+  "equipment_skill_3047": {
+    "PercentReduce": 0.15
+  },
+  "equipment_skill_3048": {
+    "PercentIncrease": 0.15
+  },
+  "equipment_skill_3049": {
+    "CoinOwe": 50
+  },
+  "equipment_skill_3050": {
+    "AmountItem": 3,
+    "AmountClaw": 1,
+    "UptoTime": 2
+  },
+  "equipment_skill_3051": {
+    "RerollTime": 1
+  },
+  "equipment_skill_3052": {
+    "CoinGain": 10,
+    "CoinUpto": 50
+  },
+  "equipment_skill_3054": {
+    "PercentStatGain": 0.2
+  },
+  "equipment_skill_3055": {
+    "PercentStatGain": 0.2
+  },
+  "equipment_skill_3056": {
+    "PercentStatGain": 0.15
+  },
+  "equipment_skill_3057": {
+    "PercentStatGain": 0.02
+  },
+  "equipment_skill_3058": {
+    "PercentStatGain": 0.01
+  },
+  "equipment_skill_3059": {
+    "PercentStatGain": 0.01
+  },
+  "equipment_skill_3061": {
+    "GrabTime": 3,
+    "TriggerTime": 1,
+    "UptoTime": 3
+  },
+  "equipment_skill_3062": {
+    "CoinGain": 50
+  },
+  "equipment_skill_3063": {
+    "PercentStatGain": 0.02
+  },
+  "equipment_skill_3064": {
+    "CoinGain": 35
+  },
+  "equipment_skill_3065": {
+    "ItemRewardUpgradeRate": 0.5
+  },
+  "equipment_skill_3066": {
+    "PurchasePrice": 150,
+    "PercentReduce": 0.7,
+    "PerkReduce": 1
+  },
+  "equipment_skill_3068": {
+    "ItemBeginRunRewardAmount": 3,
+    "PerkBeginRunRewardAmount": 2
+  },
+  "equipment_skill_3069": {
+    "StageEventStatMultiplier": 1.0
+  },
+  "equipment_skill_3070": {
+    "UpgradeRate": 0.5,
+    "ItemAmount": 1
+  },
+  "equipment_skill_3071": {
+    "CoinLose": 20,
+    "PercentStatGain": 0.02
+  },
+  "equipment_skill_3072": {
+    "SuccessRate": 0.7
+  },
+  "equipment_skill_3073": {
+    "ItemAmount": 6,
+    "MaxTimes": 3,
+    "TriggerTimes": 1
+  },
+  "equipment_skill_3074": {
+    "StatIncrease": 0.4
+  },
+  "equipment_skill_3078": {
+    "ATKIncrease": 0.05
+  },
+  "equipment_skill_3080": {
+    "ATKIncrease": 0.05
+  },
+  "equipment_skill_3082": {
+    "PassiveGain":
+    {
+      "Id": 207,
+      "Stack": 1
+    }
+  },
+  "equipment_skill_3085": {
+    "StatGain": 0.1
+  },
+  "equipment_skill_3087": {
+    "StatGain": 0.1
+  },
+  "equipment_skill_3088": {
+    "StatGain": 0.1
+  },
+  "equipment_skill_3089": {
+    "CraftGem": 1
+  },
+  "equipment_skill_3090": {
+    "PerkGemAmount": 2
+  },
+  "equipment_skill_3091": {
+    "PerkGemAmount": 1,
+    "PercentStatGain": 0.15
+  },
+  "equipment_skill_3092": {
+    "PercentDamage": 0.25
+  },
+  "equipment_skill_3093": {
+    "StatGain": 0.1
+  },
+  "equipment_skill_3094": {
+    "StatGain": 0.02
+  },
+  "equipment_skill_3095": {
+    "RewardAmountMultiply": 1
+  }
+}

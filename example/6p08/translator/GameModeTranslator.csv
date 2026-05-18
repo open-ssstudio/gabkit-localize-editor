@@ -1,0 +1,83 @@
+﻿Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh-Hans),Chinese (Traditional)(zh-Hant),French(fr),Japanese(ja)
+already_claim_all,,You have already claimed all rewards!,Bạn đã nhận được tất cả phần thưởng!,你已领取全部奖励！,你已領取所有獎勵！,Vous avez déjà réclamé toutes les récompenses !,すべての報酬は既に受け取りました！
+back_curent,7.2537E+14,Back to current chapter,Trở về chương hiện tại,返回当前章节,返回當前章節,Retour au chapitre actuel,現在のチャプターへ戻ります
+challenge_not_unlocked,,Challenge is not unlocked yet!,Thử thách vẫn chưa được mở khóa!,挑战尚未解锁！,挑戰尚未解鎖！,Le défi n'est pas encore débloqué !,チャレンジはまだ解放されていません！
+challenge_reward,2.64571E+14,Challenge Rewards,Phần thưởng Thử thách,挑战奖励,挑戰獎勵,Récompenses pour les défis,チャレンジ報酬
+challenge_tittle,2.64571E+14,Challenge,Thử thách,挑战,挑戰,Défi,チャレンジ
+challenge_unlock_condition,2.64571E+14,Clear the chapter in Campaign to unlock,Hoàn thành chương trong Chiến dịch trước để mở khóa,在战役中通关该章节以解锁,在戰役中通關該章節以解鎖,Terminez le chapitre en Campagne pour débloquer,キャンペーンで該当チャプターをクリアすると、解放されます。
+challenge_unlock_reward,2.64571E+14,Complete higher difficulty will also unlock lower difficulity rewards.,Hoàn thành độ khó cao hơn cũng sẽ mở khóa phần thưởng độ khó thấp hơn.,完成更高难度也会解锁更低难度的奖励。,完成更高難度也會解鎖更低難度的獎勵。,L'achèvement d'une difficulté supérieure débloquera également des récompenses de difficulté inférieure.,高難易度をクリアすると、低難易度の報酬も解放されます。
+chapter_not_reward,,Chapter {0} is not rewarded!,Chương {0} chưa được thưởng!,第{0}章没有奖励！,第{0}章沒有獎勵！,Le chapitre {0} n'est pas Récompense !,チャプター{0}の報酬は未達成です！
+chapter_not_unlocked,,Chapter is not unlocked!,Chương này chưa được mở khóa!,章节尚未解锁！,章節尚未解鎖！,Le chapitre n'est pas déverrouillé !,チャプターは未解放です！
+block_cant_use,,Cannot be used in this block,Không thể sử dụng trong ô này,此格无法使用,此格無法使用,Ne peut être utilisé dans ce bloc,このブロックでは使用できません
+current-floor,7.76885E+12,Current Floor: <style.num_highlight_1>{0}</style>,Tầng hiện tại: <style.num_highlight_1>{0}</style>,当前层数：<style.num_highlight_1>{0}</style>,當前層數：<style.num_highlight_1>{0}</style>,Etage actuel : <style.num_highlight_1>{0}</style>,現在の階層：<style.num_highlight_1>{0}</style>
+found_shortcut,1.43437E+11,You have found a shortcut to the next floor!,Bạn đã tìm thấy đường tắt tới tầng tiếp theo,你找到了通往下一层的捷径！,你找到了通往下一層的捷徑！,Vous avez trouvé un raccourci vers l'étage suivant !,次の階層へのショートカットを発見しました！
+gold_mine_chest_reward,1.43596E+11,Well done! A well deserved reward for great effort!,Làm tốt lắm! Một phần thưởng xứng đáng cho nỗ lực tuyệt vời!,干得好！付出总有回报！,幹得好！努力終有回報！,Bravo ! Une récompense bien méritée pour un grand effort !,見事だ！その努力にふさわしい報酬だ！
+gold_mine_continue_stay,1.43575E+11,"Stay here? It's your choice, but remember—your gear will be worth much more on deeper floors, where the chests contain greater rewards!","Ở lại đây à? Đó là lựa chọn của bạn, nhưng hãy nhớ rằng—dụng cụ của bạn sẽ có giá trị hơn nhiều ở những tầng sâu hơn, nơi những chiếc rương chứa phần thưởng lớn hơn!",留在这里？随你，但记住——在更深的楼层，你的装备会更值钱，宝箱里有更丰厚的奖励！,留在這裡？隨你，但記住——在更深的樓層，你的裝備會更值錢，寶箱裡有更豐厚的獎勵！,"Vous restez ici ? C'est votre choix, mais n'oubliez pas que votre équipement aura beaucoup plus de valeur dans les étages plus profonds, où les coffres contiennent de plus grandes récompenses !",ここに留まるか？選ぶのは君だ――だが覚えておけ。より深い階層ほど装備の価値は高まり、宝箱の報酬も増える。
+gold_mine_detect_golden_chest,1.43642E+11,There's a <style.gold_mine_2>Golden Chest right next to you!</style> Don't miss it!,Có một <style.gold_mine_2>Rương Vàng ngay bên cạnh bạn!</style> Đừng bỏ lỡ nó!,旁边就有一个<style.gold_mine_2>黄金宝箱！</style>不要错过！,旁邊就有一個<style.gold_mine_2>黃金寶箱！</style>不要錯過！,Il y a un <style.gold_mine_2>Coffre d'or juste à côté de vous !</style> Ne le manquez pas !,すぐ隣に<style.gold_mine_2>黄金の宝箱</style>がある！見逃すな！
+gold_mine_free_tool,7.76886E+12,Free Tools Daily,Công cụ miễn phí hàng ngày,每日免费工具,每日免費工具,Outils gratuits quotidiens,デイリー無料ツール
+gold_mine_gold_chest,7.7689E+12,Golden Chest,Rương vàng,黄金宝箱,黃金寶箱,Coffre d'or,黄金の宝箱
+gold_mine_gold_reward,7.76891E+12,Golden Chest Rewards,Phần thưởng Rương Vàng,黄金宝箱奖励,黃金寶箱獎勵,Récompenses du Coffre d'or,黄金の宝箱報酬
+gold_mine_more_tool_daily,7.76887E+12,More Tools Daily,Công cụ thêm hàng ngày,每日更多工具,每日更多工具,Plus d'outils au quotidien,デイリーツールはこちら
+gold_mine_next_door,1.43588E+11,"Oh, I didn't expect that! You've reached the next floor already? Well done, my friend!","Ồ, tôi không ngờ đấy! Bạn đã lên đến tầng tiếp theo rồi sao? Làm tốt lắm, bạn của tôi!",哦，没想到！你已经到达下一层了？干得好，朋友！,哦，沒想到！你已經到達下一層了？幹得好，朋友！,"Oh, je ne m'attendais pas à ça ! Vous avez déjà atteint l'étage suivant ? Bravo, mon ami !",おや、もう次の階層に到達したのか？見事だ、友よ！
+gold_mine_out_stock_tool,1.43626E+11,Out of tools? Maybe wait until tomorrow or unlock the mining card to support the developers!,Hết công cụ rồi à? Bạn có thể đợi tới ngày mai hoặc mở khóa Thẻ Đào Hầm để hỗ trợ các nhà phát triển!,工具用完了？也许等到明天，或解锁采矿卡来支持开发者！,工具用完了？也許等到明天，或解鎖採礦卡來支持開發者！,Vous n'avez plus d'outils ? Attendez peut-être demain ou débloquez votre carte de minage pour soutenir les développeurs !,ツールが足りない？明日まで待つか、採掘カードを解放して開発者を支援してくれ！
+gold_mine_privilege_card,,Mining Card,Thẻ Đào Hầm,采矿卡,採礦卡,Carte minière,採掘カード
+gold_mine_purchase_mining,7.76888E+12,Mining Card Purchased,Đã mua Thẻ Đào Hầm,采矿卡已购买,採礦卡已購買,Carte minière achetée,採掘カード購入済み
+gold_mine_shortcut_reward,1.43613E+11,"A shortcut, huh? Be careful—you might miss the Gold Chest on this floor!","Một lối tắt, hả? Cẩn thận nhé—bạn có thể <style.gold_mine_2>bỏ lỡ Rương Vàng</style> trên tầng này!",捷径？小心——你可能会错过这层的黄金宝箱！,捷徑？小心——你可能會錯過這層的黃金寶箱！,"Un raccourci, hein ? Attention, vous pourriez manquer le Coffre d'or à cet étage !",ショートカットか…？気をつけろ。この階層の黄金の宝箱を逃すかもしれないぞ！
+gold_mine_silver_chest,7.76889E+12,Silver Chest,Rương bạc,银色宝箱,銀色寶箱,Coffre en argent,銀の宝箱
+gold_mine_silver_reward,7.76892E+12,Silver Chest Rewards,Phần thưởng Rương Bạc,银色宝箱奖励,銀色寶箱獎勵,Récompenses du Coffre d'argent,銀の宝箱報酬
+gold_mine_started,1.43558E+11,"Ah, it's you again! Ready to dig up some treasure? Don't waste any time—there's gold to be found!","À, lại là bạn! Sẵn sàng đào lên một số kho báu chưa? Đừng lãng phí thời gian—có vàng để tìm đấy!",啊，又是你！准备好挖宝了吗？别浪费时间——黄金就在等你！,啊，又是你！準備好挖寶了嗎？別浪費時間——黃金就在等你！,"Ah, c'est encore vous ! Prêt à déterrer un trésor ? Ne perdez pas de temps, il y a de l'or à trouver !",また会ったな！宝探しの準備はいいか？時間を無駄にするな――黄金が待っている！
+gold_mine_tool_des_bell,1.43546E+11,"<style.gold_mine_1>Lucky Bell</style>
+Alerts you if there is a Gold Chest in a rock next to you.","<style.gold_mine_1>Chuông May Mắn</style>
+Cảnh báo bạn nếu có Rương Vàng trong một tảng đá bên cạnh bạn","<style.gold_mine_1>幸运铃</style>
+若旁边的岩石中有黄金宝箱，会提醒你。","<style.gold_mine_1>幸運鈴</style>
+若旁邊的岩石中有黃金寶箱，會提醒你。","<style.gold_mine_1>Cloche de la chance</style>
+Vous avertit de la présence d'un Coffre d'or dans un rocher à côté de vous.","<style.gold_mine_1>ラッキーベル</style>
+隣接する岩にゴールドチェストがある場合、通知する。"
+gold_mine_tool_des_bomb,1.43521E+11,"<style.gold_mine_1>Rage Potion</style>
+Place the potion on one of the 8 empty spaces around you. It explodes, reducing the hardness of 4 surrounding rocks by 2.","<style.gold_mine_1>Bình Cuồng Nộ</style>
+Đặt bình lên một trong 8 ô trống xung quanh bạn. Nó phát nổ, giảm độ cứng của 4 tảng đá xung quanh xuống 2.","<style.gold_mine_1>怒焰瓶</style>
+将药水放置在你周围8个空格之一上，爆炸后将周围4块岩石的硬度各降低2。","<style.gold_mine_1>怒焰瓶</style>
+將藥水放置在你周圍8個空格之一上，爆炸後將周圍4塊岩石的硬度各降低2。","<style.gold_mine_1>Potion de rage</style>
+Placez la potion sur l'un des 8 espaces vides autour de vous. Elle explose, réduisant de 2 la dureté des 4 roches environnantes.","<style.gold_mine_1>レイジポーション</style>
+自分の周囲8マスのいずれかに設置可能。爆発し、周囲4マスの岩の硬度を2低下させる。"
+gold_mine_tool_des_diamondpickaxe,1.43512E+11,"<style.gold_mine_1>Diamond Pickaxe</style>
+Reduce the hardness of a chosen adjacent rock by 3","<style.gold_mine_1>Cuốc Kim Cương</style>
+Giảm độ cứng của 1 tảng đá liền kề mà bạn chọn xuống 3","<style.gold_mine_1>钻石镐</style>
+将相邻岩石的硬度降低3。","<style.gold_mine_1>鑽石鎬</style>
+將相鄰岩石的硬度降低3。","<style.gold_mine_1>Pioche diamant</style>
+Réduit de 3 % la dureté d'une roche adjacente choisie.","<style.gold_mine_1>ダイヤピッケル</style>
+選択した隣接する岩の硬度を3低下させる。"
+gold_mine_tool_des_missiles,1.43529E+11,"<style.gold_mine_1>Heavenly Spear</style>
+Destroy all rocks in the 3x3 area around the selected square","<style.gold_mine_1>Ngọn Giáo Thiên Đường</style>
+Phá hủy tất cả đá trong khu vực 3x3 xung quanh ô đã chọn","<style.gold_mine_1>天堂之矛</style>
+摧毁选定格周围3x3区域内的所有岩石。","<style.gold_mine_1>天堂之矛</style>
+摧毀選定格周圍3x3區域內的所有岩石。","<style.gold_mine_1>Lance céleste</style>
+Détruit tous les rochers dans la zone 3x3 autour de la case sélectionnée.","<style.gold_mine_1>ヘブンスピア</style>
+選択マスを中心とした3×3範囲の岩をすべて破壊する。"
+gold_mine_tool_des_pickaxe,1.43504E+11,"<style.gold_mine_1>Pick</style>
+Reduce the hardness of an adjacent rock of your choice by 1","<style.gold_mine_1>Cuốc</style>
+Giảm độ cứng của 1 tảng đá liền kề mà bạn chọn xuống 1","<style.gold_mine_1>十字鎬</style>
+将你选择的相邻岩石硬度降低1。","<style.gold_mine_1>十字鎬</style>
+將你選擇的相鄰岩石硬度降低1。","<style.gold_mine_1>Cueille</style>
+Réduit de 1 la dureté d'une roche adjacente de votre choix.","<style.gold_mine_1>ピック</style>
+選択した隣接する岩の硬度を1低下させる。"
+gold_mine_tool_des_scan,1.43537E+11,"<style.gold_mine_1>Astronomical Compass</style>
+Displays all cells in the 3x3 area around the selected cell","<style.gold_mine_1>La bàn Thiên văn</style>
+Hiển thị tất cả các ô trong khu vực 3x3 xung quanh ô đã chọn","<style.gold_mine_1>星盘指南针</style>
+显示选定格周围3x3区域内的所有格子。","<style.gold_mine_1>星盤指南針</style>
+顯示選定格周圍3x3區域內的所有格子。","<style.gold_mine_1>Boussole astronomique</style>
+Affiche toutes les cellules dans la zone 3x3 autour de la cellule sélectionnée.","<style.gold_mine_1>天測コンパス</style>
+選択マス周囲3×3のすべてのマスを表示する。"
+gold_mine_tool_reward,1.43605E+11,"Ah, a tool! It will be very useful—use it wisely, my friend!","À, một công cụ! Nó sẽ rất hữu ích—hãy sử dụng nó một cách khôn ngoan, bạn nhé!",啊，一件工具！非常有用——好好使用，朋友！,啊，一件工具！非常有用——好好善用，朋友！,"Ah, un outil ! Il sera très utile, utilisez-le à bon escient, mon ami !",おお、ツールだ！うまく使えば大きな助けになる。賢く使え、友よ！
+gold_mine_tutorial_step_1,1.43659E+11,Welcome to the Gold Mine! Start by selecting <style.gold_mine_2>Pickup</style> from the toolbar below.,Chào mừng đến với Mỏ Vàng! Hãy bắt đầu với việc chọn <style.gold_mine_2>Cuốc</style> từ thanh công cụ bên dưới.,欢迎来到金矿！从下方工具栏选择<style.gold_mine_2>拾取</style>开始。,歡迎來到金礦！從下方工具列選擇<style.gold_mine_2>拾取</style>開始。,Bienvenue dans la mine d'or ! Commencez par sélectionner <style.gold_mine_2>Pickup</style> dans la barre d'outils ci-dessous.,ゴールドマインへようこそ！まずは下のツールバーから<style.gold_mine_2>ピックアップ</style>を選択しましょう。
+gold_mine_tutorial_step_2,1.43667E+11,This is a great tool! It will warn you if there are Gold Chests in adjacent rocks. Try it!,Đây la công cụ tuyệt vời! Nó sẽ cảnh báo bạn nếu có Rương Vàng trong các tảng đá liền kề. Hãy thử nó đi!,这是个很棒的工具！若相邻岩石中有黄金宝箱，它会提醒你。来试试吧！,這是個很棒的工具！若相鄰岩石中有黃金寶箱，它會提醒你。來試試吧！,C'est un outil formidable ! Il vous avertit si des Coffres d'or se trouvent dans des rochers adjacents. Essayez-le !,優れたツールです！隣接する岩に黄金の宝箱があれば、警告してくれます。試してみましょう！
+gold_mine_use_blank,1.43655E+11,"Opps!, there are no rocks here!!!","Opps!, chỗ này không có tảng đá nào!!!",哎呀！这里没有岩石！！！,哎呀！這裡沒有岩石！！！,"Opps !, il n'y a pas de pierres ici !!!",おっと！ここには岩がないぞ！！！
+gold_mine_used_bell,1.43634E+11,"You used the Bell—don't worry, I'll let you know if there's a Gold Chest nearby!","Bạn đã sử dụng Chuông—đừng lo, tôi sẽ cho bạn biết nếu có Rương Vàng ở gần!",你使用了铃铛——别担心，若附近有黄金宝箱我会告诉你！,你使用了鈴鐺——別擔心，若附近有黃金寶箱我會告訴你！,"Vous avez utilisé la cloche - ne vous inquiétez pas, je vous ferai savoir s'il y a un Coffre d'or à proximité !",ベルを使ったな――安心しろ、近くにゴールドチェストがあれば知らせてやる！
+gold_mine_working,1.43571E+11,"Keep going, my friend! Every swing brings you closer to something shiny!","Tiếp tục đi, bạn ơi! Mỗi cú vung đưa bạn đến gần hơn với thứ gì đó lấp lánh!",继续加油，朋友！每一挥都让你离闪亮的宝藏更近！,繼續加油，朋友！每一揮都讓你離閃亮的寶藏更近！,"Continue, mon ami ! Chaque élan te rapproche de quelque chose de brillant !",その調子だ、友よ！一振りごとに輝きへ近づいているぞ！
+gold-mine,1.43466E+11,Gold Mine,Mỏ vàng,金矿,金礦,Mine d'or,金鉱山
+gold-mine-more-tool,1.43479E+11,More Tools,Thêm công cụ,更多工具,更多工具,Plus d'outils,他のツールはこちら
+gold-mine-privilege-increase-tool,1.43449E+11,Gain More Daily Tools In Gold Mine,Nhận thêm công cụ hàng ngày trong Mỏ Vàng,在金矿每日获取更多工具,在金礦每日獲取更多工具,Gagnez plus d'outils quotidiens dans Gold Mine,金鉱山でより多いデイリーツールを獲得できます。
+gold-mine-privilege-unlimited-bell,1.43458E+11,Bell of Fortune – Unlimited Forever,Chuông May Mắn - Không giới hạn lượt sử dụng,幸运铃——永久无限,幸運鈴——永久無限,Cloche de Fortune - Illimité pour toujours,フォーチュンベル ― 永続無制限
+gold-mine-warning,1.43487E+11,Unfounded treasure chest on this floor will be lost if you move to the next floor,Rương kho báu vô căn cứ ở tầng này sẽ bị mất nếu bạn di chuyển đến tầng tiếp theo,若你前往下一层，本层未找到的宝箱将会消失。,若你前往下一層，本層未找到的寶箱將會消失。,Le coffre au trésor non trouvé à cet étage sera perdu si vous passez à l'étage suivant.,この階層で未発見の宝箱は、次の階層へ進むと失われます
+next_floor,1.43424E+11,Next Floor,Tầng kế,下一层,下一層,Étage suivant,次の階層へ
+stay_text,1.43382E+11,Stay,Ở lại,留在此层,留在此層,Séjour,ここに留まります
