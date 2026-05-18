@@ -1,35 +1,68 @@
 <script>
-  import { onMount } from 'svelte'
-  import { invoke } from '@tauri-apps/api/core'
+  import { onMount, tick } from 'svelte'
+  import { convertFileSrc, invoke } from '@tauri-apps/api/core'
   import { open } from '@tauri-apps/plugin-dialog'
+
+  const JSON_EDITOR_LINE_HEIGHT = 19.8
+  const JSON_EDITOR_PADDING_TOP = 14
+  const JSON_EDITOR_OVERSCAN = 8
+  const themeOptions = [
+    { id: 'catppuccin', label: 'Catppuccin Mocha' },
+    { id: 'catppuccin-macchiato', label: 'Catppuccin Macchiato' },
+    { id: 'catppuccin-frappe', label: 'Catppuccin Frappe' },
+    { id: 'catppuccin-latte', label: 'Catppuccin Latte' },
+    { id: 'rose-pine', label: 'Rose Pine' },
+    { id: 'tokyo-night', label: 'Tokyo Night' },
+    { id: 'nord', label: 'Nord' },
+    { id: 'dark', label: 'Modern dark' },
+    { id: 'light', label: 'Modern light' }
+  ]
 
   const storedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('lokate-theme') : null
   let workspace = ''
-  let theme = storedTheme === 'dark' ? 'dark' : 'light'
+  let theme = themeOptions.some((item) => item.id === storedTheme) ? storedTheme : 'catppuccin'
   let role = 'developer'
   let tab = 'editor'
   let state = null
   let tables = []
   let selectedTable = ''
   let selectedLanguage = ''
+  let renderLanguage = ''
   let rows = []
   let selectedRow = null
   let draftKey = ''
   let draftId = ''
   let draftValue = ''
   let preview = null
-  let refs = null
   let rowRefs = null
+  let referenceKeyInput = ''
+  let referenceFocus = null
+  let referenceKeyOpen = false
+  let referenceKeyIndex = 0
   let status = 'Todo'
   let comment = ''
   let context = ''
   let query = ''
   let tableQuery = ''
+  let tableSearchInput = null
+  let rowSearchInput = null
+  let referenceSearchInput = null
+  let issueSearchInput = null
   let packagePath = ''
   let log = 'Open a workspace path to begin.'
   let busy = false
   let collapsedCategories = {}
+  let collapsedIssueGroups = {}
+  let selectedIssueIds = {}
+  let pendingQuickFixChanges = []
+  let quickFixModalOpen = false
+  let issueSearch = ''
+  let issueGroupBy = 'severity'
+  let issueSort = 'severity'
   let formatSampleValues = {}
+  let styleDirty = false
+  let selectedStyleTheme = ''
+  let selectedStyleName = ''
   let creatingKey = false
   let composerMode = 'create'
   let composerArg = ''
@@ -44,9 +77,38 @@
   let newSourceRows = []
   let loadedSourceTable = ''
   let newArgValues = {}
+  let argRenderedValues = {}
+  let useManualOverride = false
   let composerRenderedText = '-'
   let composerRenderToken = 0
+  let argRenderToken = 0
   let completionItems = []
+  let spriteEntries = []
+  let spriteCatalog = {}
+  let jsonFiles = []
+  let selectedJsonKey = ''
+  let jsonDraft = null
+  let jsonTextDraft = ''
+  let jsonSearch = ''
+  let jsonPathSearch = ''
+  let jsonFileSearchInput = null
+  let jsonTextSearchInput = null
+  let selectedJsonPath = []
+  let expandedJsonPaths = { '': true }
+  let jsonEditorScrollTop = 0
+  let jsonEditorScrollLeft = 0
+  let jsonEditorHeight = 520
+  let jsonActiveLine = 1
+  let jsonEditorTextarea = null
+  let jsonParseResult = { ok: true, value: null, error: '' }
+  let jsonValidationTimer = null
+  let jsonSearchMatches = []
+  let jsonSearchMatchIndex = -1
+  let jsonSearchTimer = null
+  let jsonNavigationHint = ''
+  let spriteSearch = ''
+  let spriteSearchInput = null
+  let selectedSpriteName = ''
   let sourceRefOpen = false
   let sourceRefIndex = 0
   let editorScrollTop = 0
@@ -54,6 +116,8 @@
   let contextMenu = null
   let leftWidth = 300
   let rightWidth = 430
+  let navigationHistory = []
+  let navigationHistoryIndex = -1
 
   $: rowSearchItems = rows.map((row) => ({
     item: row,
@@ -80,22 +144,54 @@
   $: editableValue = isFormatTable ? selectedRow?.format || '' : selectedRow?.values?.[selectedLanguage] || ''
   $: filteredRows = fuzzyFilter(rowSearchItems, query, 400)
   $: layoutStyle = `grid-template-columns: ${leftWidth}px 6px minmax(380px, 1fr) 6px ${rightWidth}px`
-  $: issueGroups = groupIssues(state?.validation?.diagnostics || [])
-  $: referenceStats = {
-    edges: refs?.edges?.length || 0,
-    broken: refs?.broken?.length || 0,
-    unused: refs?.unused?.length || 0,
-    cycles: refs?.cycles?.length || 0
-  }
+  $: rawVisibleIssues = filterIssues(state?.validation?.diagnostics || [], issueSearch)
+  $: visibleIssues = mergeLanguageIssues(rawVisibleIssues)
+  $: issueGroups = groupIssues(visibleIssues, issueGroupBy, issueSort)
+  $: issueSummary = summarizeIssues(mergeLanguageIssues(filterIssues(state?.validation?.diagnostics || [], '')))
+  $: quickFixableIssues = visibleIssues.filter((issue) => issueQuickFix(issue))
+  $: selectedIssues = visibleIssues.filter((issue) => selectedIssueIds[issueId(issue)])
+  $: selectedQuickFixableIssues = selectedIssues.filter((issue) => issueQuickFix(issue))
   $: formatTemplate = preview?.output_value || draftValue || ''
   $: formatArgNames = formatArgumentNames(formatTemplate)
   $: syncFormatSampleValues(formatArgNames)
   $: sampledFormatValue = applyFormatSamples(formatTemplate, formatSampleValues)
   $: sampledFormatParts = productionTextParts(sampledFormatValue)
+  $: renderLanguages = languages.length ? languages : state?.languages || []
+  $: activeRenderLanguage = renderLanguages.includes(renderLanguage)
+    ? renderLanguage
+    : renderLanguages.includes(selectedLanguage)
+    ? selectedLanguage
+    : sourceLanguage
   $: renderedParts = productionTextParts(preview?.output_value || '-')
   $: allStyles = flattenStyles(state?.styles)
+  $: spriteCatalog = buildSpriteCatalog(spriteEntries, workspace)
+  $: spritesWithUrls = Object.values(spriteCatalog)
+  $: selectedJsonFile = jsonFiles.find((file) => file.key === selectedJsonKey)
+  $: jsonDirty = selectedJsonFile ? jsonTextDraft !== prettyJson(selectedJsonFile.value) : false
+  $: jsonLines = jsonTextDraft ? jsonTextDraft.split('\n') : ['']
+  $: jsonLineCount = jsonLines.length
+  $: jsonVisibleStartIndex = Math.max(0, Math.floor(jsonEditorScrollTop / JSON_EDITOR_LINE_HEIGHT) - JSON_EDITOR_OVERSCAN)
+  $: jsonVisibleCapacity = Math.ceil((jsonEditorHeight || 520) / JSON_EDITOR_LINE_HEIGHT) + JSON_EDITOR_OVERSCAN * 2
+  $: jsonVisibleEndIndex = Math.min(jsonLineCount, jsonVisibleStartIndex + jsonVisibleCapacity)
+  $: jsonVisibleLines = jsonLines.slice(jsonVisibleStartIndex, jsonVisibleEndIndex)
+  $: jsonVisibleText = jsonVisibleLines.join('\n')
+  $: jsonVisibleLineNumbers = jsonVisibleLines.map((_, index) => jsonVisibleStartIndex + index + 1)
+  $: jsonVisibleTextTop = jsonVisibleStartIndex * JSON_EDITOR_LINE_HEIGHT - jsonEditorScrollTop
+  $: jsonVisibleGutterTop = JSON_EDITOR_PADDING_TOP + jsonVisibleStartIndex * JSON_EDITOR_LINE_HEIGHT - jsonEditorScrollTop
+  $: jsonActiveLineTop = JSON_EDITOR_PADDING_TOP + (jsonActiveLine - 1) * JSON_EDITOR_LINE_HEIGHT - jsonEditorScrollTop
+  $: filteredJsonFiles = jsonFiles.filter((file) => !jsonSearch.trim() || `${file.key} ${file.path}`.toLowerCase().includes(jsonSearch.trim().toLowerCase()))
+  $: filteredSprites = spritesWithUrls.filter((sprite) => !spriteSearch.trim() || `${sprite.name} ${sprite.sheet_path} ${sprite.image_path}`.toLowerCase().includes(spriteSearch.trim().toLowerCase()))
+  $: selectedSprite = spriteCatalog[selectedSpriteName]
+  $: canNavigateBack = navigationHistoryIndex > 0
+  $: canNavigateForward = navigationHistoryIndex > -1 && navigationHistoryIndex < navigationHistory.length - 1
   $: sourceTables = tables.filter((table) => table.is_translator)
   $: formatTables = tables.filter((table) => table.is_format)
+  $: referenceKeyOptions = fuzzyFilter(
+    completionSearchItems.filter((entry) => entry.item.kind === 'reference'),
+    referenceKeyInput,
+    120
+  )
+  $: clampReferenceKeyIndex(referenceKeyOptions.length)
   $: filteredSourceRefs = filterSourceRefs(completionItems, newSourceRef)
   $: sourceRefOptions = [
     { kind: 'source-string', label: 'Source string', value: 'Use the text area below' },
@@ -104,17 +200,39 @@
   $: clampSourceRefIndex(sourceRefOptions.length)
   $: selectedSourceRow = newSourceTable && newSourceKey ? newSourceRows.find((row) => row.key === newSourceKey.trim()) : null
   $: selectedSourceValue = newSourceValue || selectedSourceRow?.source || selectedSourceRow?.target || ''
-  $: newArgTemplate = selectedSourceValue || newValue
+  $: sourcePreviewValue = useManualOverride ? '' : selectedSourceValue || newValue || ''
+  $: sourcePreviewParts = productionTextParts(sourcePreviewValue || 'Choose table#key, json, or type a source string manually below.')
+  $: newArgTemplate = (useManualOverride ? newValue : selectedSourceValue) || newValue
   $: newArgNames = formatArgumentNames(newArgTemplate)
   $: syncNewArgValues(newArgNames)
-  $: newBuiltFormat = buildNewFormatValue()
-  $: composerPreviewValue = valueToCreate()
-  $: refreshComposerPreview(composerPreviewValue, selectedTable, selectedLanguage || sourceLanguage, workspace, creatingKey)
+  $: newBuiltFormat = (
+    isFormatTable,
+    newValue,
+    newSourceRef,
+    useManualOverride,
+    composerMode,
+    newArgNames,
+    newArgValues,
+    buildNewFormatValue()
+  )
+  $: composerPreviewValue = (
+    isFormatTable,
+    newValue,
+    newSourceRef,
+    useManualOverride,
+    composerMode,
+    newArgNames,
+    newArgValues,
+    valueToCreate()
+  )
+  $: refreshComposerPreview(composerPreviewValue, selectedTable, activeRenderLanguage, workspace, creatingKey)
+  $: refreshArgPreviews(newArgNames, newArgValues, selectedTable, activeRenderLanguage, workspace, creatingKey)
   $: newPreviewParts = productionTextParts(composerRenderedText || '-')
-  $: newIssueReport = buildNewIssueReport()
+  $: newIssueReport = (composerPreviewValue, newArgValues, buildNewIssueReport())
   $: rowStyleUsages = collectStyleUsages(
     [selectedRow?.values?.[sourceLanguage], draftValue, preview?.output_value].filter(Boolean).join('\n')
   )
+  $: sourceHasReferences = hasSourceReferences(draftValue)
   $: applyTheme(theme)
 
   onMount(() => {
@@ -130,7 +248,8 @@
   }
 
   function toggleTheme() {
-    theme = theme === 'dark' ? 'light' : 'dark'
+    const index = themeOptions.findIndex((item) => item.id === theme)
+    theme = themeOptions[(index + 1) % themeOptions.length].id
   }
 
   async function run(action) {
@@ -152,12 +271,16 @@
     await run(async () => {
       workspace = pathToOpen
       state = await invoke('open_workspace', { path: pathToOpen })
+      styleDirty = false
       tables = state.tables.filter((table) => !table.is_resource)
       const firstTable = selectableTablesForTab(tab).find(Boolean) || selectableTablesForTab('editor')[0] || tables[0]
       selectedTable = firstTable?.key || ''
       selectedLanguage = firstTable?.languages?.[1] || firstTable?.languages?.[0] || state.source_language || ''
+      renderLanguage = selectedLanguage || state.source_language || ''
       await loadRows()
       await loadCompletionItems()
+      await loadSpriteCatalog()
+      await loadJsonFiles()
       log = `Opened ${pathToOpen}`
     })
   }
@@ -188,7 +311,7 @@
     creatingKey = false
   }
 
-  async function chooseRow(row) {
+  async function chooseRow(row, options = {}) {
     selectedRow = await invoke('get_row', { path: workspace, table: selectedTable, key: row.key })
     draftKey = selectedRow.key
     draftId = selectedRow.id || ''
@@ -205,6 +328,14 @@
     context = workflow.context
     await refreshPreview()
     await refreshRowRefs()
+    if (options.record !== false) {
+      recordNavigationHistory({
+        tab: isFormatTable ? 'formats' : 'editor',
+        table: selectedTable,
+        key: selectedRow.key,
+        language: selectedLanguage
+      })
+    }
   }
 
   function tableVisibleInTab(table, nextTab = tab) {
@@ -217,24 +348,264 @@
     return tables.filter((table) => tableVisibleInTab(table, nextTab))
   }
 
-  async function switchTab(nextTab) {
+  async function switchTab(nextTab, options = {}) {
     tab = nextTab
-    if (nextTab !== 'editor' && nextTab !== 'formats') return
+    if (nextTab !== 'editor' && nextTab !== 'formats') {
+      if (options.record !== false) recordNavigationHistory({ tab: nextTab })
+      return
+    }
     const visible = selectableTablesForTab(nextTab)
     if (!visible.some((table) => table.key === selectedTable)) {
       const first = visible[0]
       selectedTable = first?.key || ''
       selectedLanguage = first?.languages?.[1] || first?.languages?.[0] || state?.source_language || ''
+      renderLanguage = first?.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
       selectedRow = null
       rows = []
       if (selectedTable) await loadRows()
     }
+    if (options.record !== false) recordNavigationHistory(currentNavigationLocation())
   }
 
-  async function chooseTable(table) {
+  async function chooseTable(table, options = {}) {
     selectedTable = table.key
     selectedLanguage = table.languages?.[1] || table.languages?.[0] || ''
+    renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
     await loadRows()
+    if (options.record !== false) recordNavigationHistory(currentNavigationLocation())
+  }
+
+  async function openReferenceInInspector(ref) {
+    if (!ref?.table || !ref?.key) return
+    await openNavigationLocation({ table: ref.table, key: ref.key }, true)
+  }
+
+  async function openJsonReference(ref, record = true) {
+    if (!ref?.file) return
+    tab = 'json'
+    selectJsonFileByKey(ref.file, ref.path || [])
+    await revealJsonPath(ref.path || [])
+    if (record) recordNavigationHistory({ tab: 'json', jsonKey: ref.file, jsonPath: (ref.path || []).join('.') })
+  }
+
+  async function openSpriteReference(name, record = true) {
+    if (!name) return
+    tab = 'sprites'
+    selectSprite(name)
+    if (record) recordNavigationHistory({ tab: 'sprites', sprite: name })
+  }
+
+  function openStyleReference(asset, record = true) {
+    if (!asset?.name) return
+    tab = 'settings'
+    selectedStyleTheme = asset.theme || 'default_hightlight1'
+    selectedStyleName = asset.name
+    if (record) recordNavigationHistory({ tab: 'settings' })
+    requestAnimationFrame(() => {
+      document.querySelector(`[data-style-theme="${selectedStyleTheme}"][data-style-name="${selectedStyleName}"]`)?.scrollIntoView({ block: 'center' })
+    })
+  }
+
+  function handleSpriteReferenceKeydown(event, name) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      openSpriteReference(name)
+    }
+  }
+
+  function handleArrowScopeKeydown(event) {
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return
+    const targetTag = event.target?.tagName?.toLowerCase()
+    if (['input', 'textarea', 'select'].includes(targetTag) || event.target?.isContentEditable) return
+    const scope = event.currentTarget
+    const items = [...scope.querySelectorAll('[data-arrow-item]')].filter((item) => !item.disabled && item.offsetParent !== null)
+    if (!items.length) return
+    const current = event.target?.closest?.('[data-arrow-item]')
+    if (!current) {
+      if (scope.tagName?.toLowerCase() === 'main' && event.target !== scope) return
+      event.preventDefault()
+      event.stopPropagation()
+      items[0].focus()
+      items[0].scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      return
+    }
+    const currentIndex = Math.max(0, items.indexOf(current))
+    const next = spatialArrowTarget(items, currentIndex, event.key)
+    if (!next) return
+    event.preventDefault()
+    event.stopPropagation()
+    next.focus()
+    next.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+
+  function spatialArrowTarget(items, currentIndex, key) {
+    const current = items[currentIndex] || items[0]
+    if (!current) return null
+    const currentRect = current.getBoundingClientRect()
+    const cx = currentRect.left + currentRect.width / 2
+    const cy = currentRect.top + currentRect.height / 2
+    let best = null
+    for (const item of items) {
+      if (item === current) continue
+      const rect = item.getBoundingClientRect()
+      const x = rect.left + rect.width / 2
+      const y = rect.top + rect.height / 2
+      let primary = 0
+      let secondary = 0
+      if (key === 'ArrowUp') {
+        if (y >= cy - 1) continue
+        primary = cy - y
+        secondary = Math.abs(cx - x)
+      } else if (key === 'ArrowDown') {
+        if (y <= cy + 1) continue
+        primary = y - cy
+        secondary = Math.abs(cx - x)
+      } else if (key === 'ArrowLeft') {
+        if (x >= cx - 1) continue
+        primary = cx - x
+        secondary = Math.abs(cy - y)
+      } else if (key === 'ArrowRight') {
+        if (x <= cx + 1) continue
+        primary = x - cx
+        secondary = Math.abs(cy - y)
+      }
+      const score = primary * 1000 + secondary
+      if (!best || score < best.score) best = { item, score }
+    }
+    if (best) return best.item
+    const fallback = key === 'ArrowUp' || key === 'ArrowLeft' ? currentIndex - 1 : currentIndex + 1
+    return items[Math.max(0, Math.min(items.length - 1, fallback))]
+  }
+
+  function selectJsonPathFromEvent(event, path) {
+    if (event.key && event.key !== 'Enter' && event.key !== ' ') return
+    if (event.key) event.preventDefault()
+    selectedJsonPath = path
+  }
+
+  function currentNavigationLocation() {
+    const location = { tab }
+    if (tab === 'editor' || tab === 'formats') {
+      location.table = selectedTable
+      location.key = selectedRow?.key || ''
+      location.language = selectedLanguage
+    } else if (tab === 'references' && referenceFocus) {
+      location.table = referenceFocus.table
+      location.key = referenceFocus.key
+      location.language = selectedLanguage
+    } else if (tab === 'json') {
+      location.jsonKey = selectedJsonKey
+      location.jsonPath = selectedJsonPath.join('.')
+    } else if (tab === 'sprites') {
+      location.sprite = selectedSpriteName
+    }
+    return location
+  }
+
+  function recordNavigationHistory(location) {
+    if (!location?.tab && !location?.table) return
+    const normalized = { ...location }
+    if (!normalized.tab && normalized.table) {
+      const table = tables.find((item) => item.key === normalized.table)
+      normalized.tab = table?.is_format ? 'formats' : 'editor'
+    }
+    const current = navigationHistory[navigationHistoryIndex]
+    if (sameNavigationLocation(current, normalized)) return
+    const next = navigationHistory.slice(0, navigationHistoryIndex + 1)
+    next.push(normalized)
+    navigationHistory = next.slice(-100)
+    navigationHistoryIndex = navigationHistory.length - 1
+  }
+
+  function sameNavigationLocation(a, b) {
+    return a && b
+      && a.tab === b.tab
+      && (a.table || '') === (b.table || '')
+      && (a.key || '') === (b.key || '')
+      && (a.language || '') === (b.language || '')
+      && (a.jsonKey || '') === (b.jsonKey || '')
+      && (a.jsonPath || '') === (b.jsonPath || '')
+      && (a.sprite || '') === (b.sprite || '')
+  }
+
+  async function openNavigationLocation(location, record) {
+    if (location?.tab === 'references') {
+      tab = 'references'
+      if (location.table && location.key) {
+        await loadReferenceDetails({ table: location.table, key: location.key }, false)
+      }
+      if (record) recordNavigationHistory(location)
+      return true
+    }
+    if (location?.tab === 'json') {
+      tab = 'json'
+      if (location.jsonKey) selectJsonFileByKey(location.jsonKey, pathStringToArray(location.jsonPath || ''))
+      if (record) recordNavigationHistory(location)
+      return true
+    }
+    if (location?.tab === 'sprites') {
+      tab = 'sprites'
+      if (location.sprite) selectSprite(location.sprite)
+      if (record) recordNavigationHistory(location)
+      return true
+    }
+    if (!location?.table) {
+      tab = location?.tab || tab
+      if (record) recordNavigationHistory(currentNavigationLocation())
+      return true
+    }
+    const ref = location
+    const table = tables.find((item) => item.key === ref.table)
+    if (!table) {
+      log = `Reference table not found: ${ref.table}`
+      return false
+    }
+    tab = table.is_format ? 'formats' : 'editor'
+    selectedTable = table.key
+    selectedLanguage = location.language && table.languages?.includes(location.language)
+      ? location.language
+      : table.languages?.includes(selectedLanguage)
+      ? selectedLanguage
+      : table.languages?.[1] || table.languages?.[0] || state?.source_language || ''
+    renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
+    rows = await invoke('list_rows', {
+      path: workspace,
+      table: selectedTable,
+      targetLanguage: selectedLanguage
+    })
+    if (!ref.key) {
+      selectedRow = null
+      draftKey = ''
+      draftId = ''
+      preview = null
+      rowRefs = null
+      if (record) recordNavigationHistory(currentNavigationLocation())
+      log = `Opened ${ref.table}`
+      return true
+    }
+    const row = rows.find((item) => item.key === ref.key)
+    if (!row) {
+      selectedRow = null
+      draftKey = ''
+      draftId = ''
+      preview = null
+      rowRefs = null
+      query = ref.key
+      log = `Reference key not found: ${ref.table}#${ref.key}`
+      return false
+    }
+    query = ref.key
+    await chooseRow(row, { record })
+    log = `Opened ${ref.table}#${ref.key}`
+    return true
+  }
+
+  async function goNavigationHistory(delta) {
+    const nextIndex = navigationHistoryIndex + delta
+    if (nextIndex < 0 || nextIndex >= navigationHistory.length) return
+    const location = navigationHistory[nextIndex]
+    const opened = await openNavigationLocation(location, false)
+    if (opened) navigationHistoryIndex = nextIndex
   }
 
   function openRowContextMenu(event, row) {
@@ -254,7 +625,30 @@
   }
 
   function handleContextMenuKeydown(event) {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') {
+      focusViewSearch(event)
+      return
+    }
     if (event.key === 'Escape') closeContextMenu()
+  }
+
+  async function focusViewSearch(event) {
+    event.preventDefault()
+    event.stopPropagation()
+    const target = searchInputForCurrentView()
+    if (!target) return
+    await tick()
+    target.focus()
+    target.select?.()
+  }
+
+  function searchInputForCurrentView() {
+    if (tab === 'editor' || tab === 'formats') return rowSearchInput || tableSearchInput
+    if (tab === 'references') return referenceSearchInput
+    if (tab === 'issues') return issueSearchInput
+    if (tab === 'json') return jsonTextSearchInput || jsonFileSearchInput
+    if (tab === 'sprites') return spriteSearchInput
+    return null
   }
 
   function uniqueDuplicateKey(baseKey) {
@@ -316,15 +710,29 @@
     await startEditRow()
   }
 
-  async function refreshPreview() {
+  async function refreshPreview(language = activeRenderLanguage) {
     if (!selectedRow) return
     preview = await invoke('preview_row', {
       path: workspace,
       table: selectedTable,
       key: selectedRow.key,
-      language: selectedLanguage || sourceLanguage,
+      language,
       draft: draftValue
     })
+  }
+
+  async function setRenderLanguage(language) {
+    renderLanguage = language
+    if (creatingKey) {
+      await refreshComposerPreview(composerPreviewValue, selectedTable, language, workspace, creatingKey)
+    }
+    await refreshPreview(language)
+  }
+
+  async function setSelectedLanguage(language) {
+    selectedLanguage = language
+    if (!renderLanguages.includes(renderLanguage)) renderLanguage = language
+    await loadRows()
   }
 
   async function refreshRowRefs() {
@@ -334,14 +742,33 @@
       table: selectedTable,
       key: selectedRow.key
     })
+    referenceFocus = { table: selectedTable, key: selectedRow.key }
   }
 
   async function analyzeRefs() {
     await run(async () => {
-      refs = await invoke('analyze_refs', { path: workspace })
+      if (selectedTable && selectedRow?.key) {
+        await loadReferenceDetails({ table: selectedTable, key: selectedRow.key }, false)
+      } else if (referenceFocus) {
+        await loadReferenceDetails(referenceFocus, false)
+      }
       tab = 'references'
-      log = `References ${refs.edges.length}, broken ${refs.broken.length}, unused ${refs.unused.length}`
+      recordNavigationHistory({ tab: 'references' })
+      log = rowRefs ? `References for ${rowRefs.key}` : 'Choose a key to inspect references'
     })
+  }
+
+  async function loadReferenceDetails(ref, record = true) {
+    if (!workspace || !ref?.table || !ref?.key) return
+    rowRefs = await invoke('key_refs', {
+      path: workspace,
+      table: ref.table,
+      key: ref.key
+    })
+    referenceFocus = { table: ref.table, key: ref.key }
+    referenceKeyInput = `${ref.table}#${ref.key}`
+    referenceKeyOpen = false
+    if (record) recordNavigationHistory({ tab: 'references', table: ref.table, key: ref.key, language: selectedLanguage })
   }
 
   async function validate() {
@@ -349,7 +776,8 @@
       const report = await invoke('validate_workspace', { path: workspace })
       state.validation = report
       tab = 'issues'
-      log = `Validation: ${report.diagnostics.length} issue(s)`
+      recordNavigationHistory({ tab: 'issues' })
+      log = `Validation: ${filterIssues(report.diagnostics, '').length} issue(s)`
     })
   }
 
@@ -468,6 +896,115 @@
     return value.match(/(\[:.*?:\]|\[j(?:son)?\.[^\]]+\]|\{[^}]+\}|<style(?:\.[^>]+)?>|<\/style>)/g) || []
   }
 
+  function handleInspectorSourceDblClick(event) {
+    const input = event.currentTarget
+    const position = Math.floor(((input.selectionStart ?? 0) + (input.selectionEnd ?? input.selectionStart ?? 0)) / 2)
+    const ref = referenceAtPosition(input.value, position)
+    if (ref) openReferenceInInspector(ref)
+  }
+
+  function referenceAtPosition(value, position) {
+    const text = value || ''
+    const asset = assetAtPosition(text, position)
+    if (asset?.type === 'json') {
+      openJsonReference(asset)
+      return
+    }
+    if (asset?.type === 'sprite') {
+      openSpriteReference(asset.name)
+      return
+    }
+    if (asset?.type === 'style') {
+      openStyleReference(asset)
+      return
+    }
+    const patterns = [
+      /\[:\[([A-Za-z0-9_.-]+)#([^\]\s]+)\]/g,
+      /\[([A-Za-z0-9_.-]+)#([^\]\s]+)\]/g,
+      /\{([A-Za-z0-9_.-]+)#([^}\s]+)\}/g
+    ]
+    for (const pattern of patterns) {
+      for (const match of text.matchAll(pattern)) {
+        const start = match.index ?? 0
+        const end = start + match[0].length
+        if (position >= start && position <= end) {
+          return { table: match[1], key: cleanReferenceKey(match[2]) }
+        }
+      }
+    }
+    const raw = rawReferenceAtPosition(text, position)
+    return raw ? parseSourceRef(raw) : null
+  }
+
+  function assetAtPosition(value, position) {
+    for (const match of (value || '').matchAll(/\[(?:json|j)\.([^\]\s]+)\]/g)) {
+      const start = match.index ?? 0
+      const end = start + match[0].length
+      if (position >= start && position <= end) return parseJsonReferenceBody(match[1])
+    }
+    for (const match of (value || '').matchAll(/<sprite\b[^>]*>/g)) {
+      const start = match.index ?? 0
+      const end = start + match[0].length
+      if (position >= start && position <= end) return { type: 'sprite', name: spriteNameFromAttrs(match[0]) }
+    }
+    for (const match of (value || '').matchAll(/<(?:(style|stype)(?:\s+[^>]*|[.=][^>]+)?|\/(?:style|stype))>/g)) {
+      const start = match.index ?? 0
+      const end = start + match[0].length
+      if (position >= start && position <= end) {
+        const name = styleNameFromTag(match[0])
+        if (name) return { type: 'style', theme: 'default_hightlight1', name }
+      }
+    }
+    return null
+  }
+
+  function styleNameFromTag(tag) {
+    if (!tag || tag.startsWith('</')) return ''
+    const dot = tag.match(/^<s?type\.([^>\s]+)>/) || tag.match(/^<style\.([^>\s]+)>/)
+    if (dot) return dot[1].trim()
+    const equals = tag.match(/^<s?type=([^>\s]+)>/) || tag.match(/^<style=([^>\s]+)>/)
+    if (equals) return equals[1].replace(/^["']|["']$/g, '').trim()
+    const attr = tag.match(/\b(?:name|style)\s*=\s*["']?([^"'\s>]+)["']?/)
+    if (attr) return attr[1].trim()
+    return activeTable?.style || ''
+  }
+
+  function parseJsonReferenceBody(value) {
+    const normalized = normalizeJsonReferencePath(value)
+    const parts = normalized.split('.').filter(Boolean)
+    return { type: 'json', file: parts[0] || '', path: parts.slice(1) }
+  }
+
+  function rawReferenceAtPosition(value, position) {
+    const left = value.slice(0, position).match(/[A-Za-z0-9_.-]+#[A-Za-z0-9_.-]+$/)?.[0] || ''
+    const right = value.slice(position).match(/^[A-Za-z0-9_.-]+/)?.[0] || ''
+    const token = `${left}${right}`
+    return token.includes('#') ? token : ''
+  }
+
+  function cleanReferenceKey(value) {
+    return (value || '').replace(/[:\]]+$/, '').trim()
+  }
+
+  function hasSourceReferences(value) {
+    return /(?:\[(?:json|j)\.|<sprite\b|<(?:style|stype)(?:[.=]|\s|>)|\[[A-Za-z0-9_.-]+#[^\]]+\]|\{[A-Za-z0-9_.-]+#[^}]+\})/.test(value || '')
+  }
+
+  function sourcePartTitle(part) {
+    if (part.ref) return `Open ${part.ref.table}#${part.ref.key}`
+    if (part.asset?.type === 'json') return `Open ${part.asset.file}.${part.asset.path.join('.')}`
+    if (part.asset?.type === 'sprite') return `Open sprite ${part.asset.name}`
+    if (part.asset?.type === 'style') return `Open style ${part.asset.name}`
+    return ''
+  }
+
+  function openSourcePart(part) {
+    if (part.ref) openReferenceInInspector(part.ref)
+    else if (part.asset?.type === 'json') openJsonReference(part.asset)
+    else if (part.asset?.type === 'sprite') openSpriteReference(part.asset.name)
+    else if (part.asset?.type === 'style') openStyleReference(part.asset)
+  }
+
   function syntaxParts(value) {
     if (!value) return [{ type: 'text', value: '-' }]
     return syntaxPartsInRange(value, 0, value.length, 0)
@@ -491,12 +1028,12 @@
         const token = value.slice(index, bracketEnd + 1)
         const body = token.slice(1, -1)
         if (body.startsWith('json.') || body.startsWith('j.')) {
-          parts.push({ type: syntaxClass('json', depth), value: token })
+          parts.push({ type: syntaxClass('json', depth), value: token, asset: parseJsonReferenceBody(body.replace(/^(json|j)\./, '')) })
           index = bracketEnd + 1
           continue
         }
         if (body.includes('#')) {
-          parts.push({ type: syntaxClass('ref', depth), value: token })
+          parts.push({ type: syntaxClass('ref', depth), value: token, ref: parseSourceRef(body) })
           index = bracketEnd + 1
           continue
         }
@@ -505,14 +1042,23 @@
       const braceEnd = value[index] === '{' ? value.indexOf('}', index + 1) : -1
       if (braceEnd > -1 && braceEnd < end) {
         const token = value.slice(index, braceEnd + 1)
-        parts.push({ type: syntaxClass(token.includes('#') ? 'ref' : 'placeholder', depth), value: token })
+        parts.push({ type: syntaxClass(token.includes('#') ? 'ref' : 'placeholder', depth), value: token, ref: token.includes('#') ? parseSourceRef(token.slice(1, -1)) : null })
         index = braceEnd + 1
         continue
       }
 
-      const tagMatch = value.slice(index, end).match(/^<\/?(?:stype|style|color|b|i|size)(?:[.=][^>]+)?>/)
+      const tagMatch = value.slice(index, end).match(/^<\/?(?:stype|style|color|b|i|size|sprite)(?:\s+[^>]+|[.=][^>]+)?>/)
       if (tagMatch) {
-        parts.push({ type: syntaxClass('style', depth), value: tagMatch[0] })
+        const tag = tagMatch[0]
+        parts.push({
+          type: syntaxClass(tag.startsWith('<sprite') ? 'sprite' : 'style', depth),
+          value: tag,
+          asset: tag.startsWith('<sprite')
+            ? { type: 'sprite', name: spriteNameFromAttrs(tag) }
+            : /^<(?:style|stype)/.test(tag)
+            ? { type: 'style', theme: 'default_hightlight1', name: styleNameFromTag(tag) }
+            : null
+        })
         index += tagMatch[0].length
         continue
       }
@@ -532,6 +1078,27 @@
 
   function syntaxClass(type, depth) {
     return `${type} syntax-depth-${Math.min(depth, 5)}`
+  }
+
+  function jsonSyntaxParts(value) {
+    const text = value || ''
+    const parts = []
+    const pattern = /"(?:\\.|[^"\\])*"(?=\s*:)|"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b|[{}\[\],:]/g
+    let index = 0
+    for (const match of text.matchAll(pattern)) {
+      const start = match.index ?? 0
+      if (start > index) parts.push({ type: 'plain', value: text.slice(index, start) })
+      const token = match[0]
+      let type = 'punctuation'
+      if (token.startsWith('"')) type = text.slice(start + token.length).match(/^\s*:/) ? 'key' : 'string'
+      else if (/^-?\d/.test(token)) type = 'number'
+      else if (token === 'true' || token === 'false') type = 'boolean'
+      else if (token === 'null') type = 'null'
+      parts.push({ type, value: token })
+      index = start + token.length
+    }
+    if (index < text.length) parts.push({ type: 'plain', value: text.slice(index) })
+    return parts.length ? parts : [{ type: 'plain', value: ' ' }]
   }
 
   function nextSyntaxIndex(value, start, end) {
@@ -597,6 +1164,8 @@
     newSourceRows = []
     loadedSourceTable = ''
     newArgValues = {}
+    argRenderedValues = {}
+    useManualOverride = false
     composerRenderedText = value || '-'
     const parsed = parseFormatCall(value)
     if (parsed) {
@@ -634,6 +1203,62 @@
     })
   }
 
+  async function loadSpriteCatalog() {
+    if (!workspace) return
+    spriteEntries = await invoke('sprite_catalog', { path: workspace })
+    if (!selectedSpriteName && spriteEntries.length) selectedSpriteName = spriteEntries[0].name
+  }
+
+  async function loadJsonFiles() {
+    if (!workspace) return
+    jsonFiles = await invoke('json_files', { path: workspace })
+    if (!selectedJsonKey && jsonFiles.length) selectJsonFile(jsonFiles[0])
+    else if (selectedJsonKey) selectJsonFileByKey(selectedJsonKey, selectedJsonPath)
+  }
+
+  function selectJsonFile(file, path = [], record = false) {
+    if (!file) return
+    selectedJsonKey = file.key
+    jsonDraft = deepClone(file.value)
+    jsonTextDraft = prettyJson(file.value)
+    jsonParseResult = { ok: true, value: deepClone(file.value), error: '' }
+    selectedJsonPath = path
+    jsonEditorScrollTop = 0
+    jsonEditorScrollLeft = 0
+    jsonActiveLine = 1
+    jsonSearchMatches = []
+    jsonSearchMatchIndex = -1
+    jsonNavigationHint = path.length ? `Opening ${path.join('.')}` : ''
+    expandedJsonPaths = { '': true, ...expandedAncestors(path) }
+    if (record) recordNavigationHistory({ tab: 'json', jsonKey: file.key, jsonPath: path.join('.') })
+  }
+
+  function selectJsonFileByKey(key, path = []) {
+    const file = jsonFiles.find((item) => item.key === key)
+    if (!file) {
+      selectedJsonKey = key
+      jsonTextDraft = ''
+      jsonParseResult = { ok: true, value: null, error: '' }
+      selectedJsonPath = path
+      jsonSearch = key
+      jsonPathSearch = path.join('.')
+      return
+    }
+    selectJsonFile(file, path)
+  }
+
+  function selectSprite(name, record = false) {
+    selectedSpriteName = name
+    if (!spriteEntries.some((sprite) => sprite.name === name)) {
+      spriteSearch = name
+    }
+    if (record) recordNavigationHistory({ tab: 'sprites', sprite: name })
+  }
+
+  function deepClone(value) {
+    return value == null ? value : JSON.parse(JSON.stringify(value))
+  }
+
   async function refreshComposerPreview(value, table, language, path, open) {
     const token = ++composerRenderToken
     if (!open) return
@@ -652,6 +1277,46 @@
     } catch (_error) {
       if (token === composerRenderToken) composerRenderedText = renderComposerText() || value || '-'
     }
+  }
+
+  async function refreshArgPreviews(names, values, table, language, path, open) {
+    const token = ++argRenderToken
+    if (!open || !names.length) {
+      argRenderedValues = {}
+      return
+    }
+    const fallback = {}
+    for (const name of names) {
+      fallback[name] = renderArgValue(values[name] || '')
+    }
+    if (!path || !table) {
+      argRenderedValues = fallback
+      return
+    }
+    const next = { ...fallback }
+    await Promise.all(names.map(async (name) => {
+      const value = values[name] || ''
+      if (!value) {
+        next[name] = ''
+        return
+      }
+      try {
+        const rendered = await invoke('resolve_preview', {
+          path,
+          table,
+          language,
+          value
+        })
+        next[name] = rendered || fallback[name] || value
+      } catch (_error) {
+        next[name] = fallback[name] || value
+      }
+    }))
+    if (token === argRenderToken) argRenderedValues = next
+  }
+
+  function argPreviewValue(name) {
+    return argRenderedValues[name] || renderArgValue(newArgValues[name] || '')
   }
 
   async function createKey() {
@@ -754,7 +1419,9 @@
       sourceValue: newSourceValue,
       sourceRows: newSourceRows,
       loadedTable: loadedSourceTable,
-      argValues: { ...newArgValues }
+      argValues: { ...newArgValues },
+      argRenderedValues: { ...argRenderedValues },
+      manualOverride: useManualOverride
     }
   }
 
@@ -771,6 +1438,8 @@
     newSourceRows = snapshot.sourceRows
     loadedSourceTable = snapshot.loadedTable
     newArgValues = snapshot.argValues
+    argRenderedValues = snapshot.argRenderedValues || {}
+    useManualOverride = snapshot.manualOverride
     closeFloatingPanels()
   }
 
@@ -822,20 +1491,87 @@
   function productionTextParts(value) {
     const parts = []
     const stack = []
-    const pattern = /<(\/)?(stype|style|color|b|i|size)(?:[.=]([^>]+))?>/g
+    const pattern = /<(\/)?(stype|style|color|b|i|size|sprite)([^>]*)>/g
     let last = 0
     for (const match of (value || '').matchAll(pattern)) {
       if (match.index > last) {
-        parts.push({ text: value.slice(last, match.index), classes: activeClasses(stack), style: activeStyle(stack) })
+        parts.push({ kind: 'text', text: value.slice(last, match.index), classes: activeClasses(stack), style: activeStyle(stack) })
       }
-      if (match[1]) stack.pop()
-      else stack.push(styleToken(match[2], match[3] || ''))
+      if (match[2] === 'sprite' && !match[1]) {
+        const name = spriteNameFromAttrs(match[3] || '')
+        parts.push({
+          kind: 'sprite',
+          name,
+          sprite: spriteCatalog[name],
+          text: '',
+          classes: activeClasses(stack),
+          style: `${activeStyle(stack)}; ${spriteStyle(spriteCatalog[name])}`.trim()
+        })
+      } else if (match[1]) {
+        stack.pop()
+      } else {
+        stack.push(styleToken(match[2], styleValueFromAttrs(match[3] || '')))
+      }
       last = match.index + match[0].length
     }
     if (last < (value || '').length) {
-      parts.push({ text: value.slice(last), classes: activeClasses(stack), style: activeStyle(stack) })
+      parts.push({ kind: 'text', text: value.slice(last), classes: activeClasses(stack), style: activeStyle(stack) })
     }
-    return parts.length ? parts : [{ text: '-', classes: '', style: '' }]
+    return parts.length ? parts : [{ kind: 'text', text: '-', classes: '', style: '' }]
+  }
+
+  function styleValueFromAttrs(attrs) {
+    const text = attrs.trim()
+    return text.match(/^[.=](.+)$/)?.[1]?.trim() || ''
+  }
+
+  function spriteNameFromAttrs(attrs) {
+    return attrs.match(/\bname\s*=\s*"([^"]+)"/)?.[1]
+      || attrs.match(/\bname\s*=\s*'([^']+)'/)?.[1]
+      || attrs.match(/\bname\s*=\s*([^\s>]+)/)?.[1]?.replace(/\/$/, '')
+      || ''
+  }
+
+  function buildSpriteCatalog(entries, path) {
+    const catalog = {}
+    for (const entry of entries || []) {
+      const filePath = `${path.replace(/[\\/]$/, '')}/${entry.image_path}`
+      let url = filePath
+      try {
+        url = convertFileSrc(filePath)
+      } catch (_error) {
+        url = filePath
+      }
+      catalog[entry.name] = { ...entry, url }
+    }
+    return catalog
+  }
+
+  function spriteStyle(sprite) {
+    if (!sprite) return ''
+    const target = 20
+    const scale = target / Math.max(sprite.width || target, sprite.height || target)
+    const y = Math.max(0, (sprite.sheet_height || sprite.height || 0) - (sprite.y || 0) - (sprite.height || 0))
+    return [
+      `width: ${Math.max(1, Math.round((sprite.width || target) * scale))}px`,
+      `height: ${Math.max(1, Math.round((sprite.height || target) * scale))}px`,
+      `background-image: url("${sprite.url}")`,
+      `background-size: ${Math.round((sprite.sheet_width || sprite.width) * scale)}px ${Math.round((sprite.sheet_height || sprite.height) * scale)}px`,
+      `background-position: -${Math.round((sprite.x || 0) * scale)}px -${Math.round(y * scale)}px`
+    ].join('; ')
+  }
+
+  function spritePreviewStyle(sprite, target = 96) {
+    if (!sprite) return ''
+    const scale = target / Math.max(sprite.width || target, sprite.height || target)
+    const y = Math.max(0, (sprite.sheet_height || sprite.height || 0) - (sprite.y || 0) - (sprite.height || 0))
+    return [
+      `width: ${Math.max(1, Math.round((sprite.width || target) * scale))}px`,
+      `height: ${Math.max(1, Math.round((sprite.height || target) * scale))}px`,
+      `background-image: url("${sprite.url}")`,
+      `background-size: ${Math.round((sprite.sheet_width || sprite.width) * scale)}px ${Math.round((sprite.sheet_height || sprite.height) * scale)}px`,
+      `background-position: -${Math.round((sprite.x || 0) * scale)}px -${Math.round(y * scale)}px`
+    ].join('; ')
   }
 
   function activeClasses(stack) {
@@ -949,9 +1685,83 @@
       .join(', ') || 'Empty style entry'
   }
 
+  function normalizedStyleEntry(config = {}) {
+    return {
+      color: config.color || '',
+      style: config.style || '',
+      size: config.size || '',
+      start: config.start || '',
+      end: config.end || ''
+    }
+  }
+
+  function updateStyleEntry(theme, name, patch) {
+    const nextStyles = deepClone(state?.styles || {})
+    nextStyles[theme] ||= {}
+    nextStyles[theme][name] = normalizedStyleEntry({ ...nextStyles[theme][name], ...patch })
+    state = { ...state, styles: nextStyles }
+    selectedStyleTheme = theme
+    selectedStyleName = name
+    styleDirty = true
+  }
+
+  function toggleStyleFlag(theme, name, flag) {
+    const entry = normalizedStyleEntry(state?.styles?.[theme]?.[name])
+    const parts = new Set(entry.style.split(',').map((item) => item.trim()).filter(Boolean))
+    if (parts.has(flag)) parts.delete(flag)
+    else parts.add(flag)
+    updateStyleEntry(theme, name, { style: [...parts].join(',') })
+  }
+
+  function styleHasFlag(config, flag) {
+    return (config?.style || '').split(',').map((item) => item.trim()).includes(flag)
+  }
+
+  function colorInputValue(value) {
+    return /^#[0-9a-f]{6}$/i.test(value || '') ? value : '#ffffff'
+  }
+
+  function createStyle() {
+    const theme = window.prompt('Theme', selectedStyleTheme || 'default_hightlight1')?.trim()
+    if (!theme) return
+    const name = window.prompt('Style name')?.trim()
+    if (!name) return
+    if (state?.styles?.[theme]?.[name]) {
+      window.alert(`Style "${theme}.${name}" already exists.`)
+      return
+    }
+    updateStyleEntry(theme, name, { color: '#9ce357' })
+  }
+
+  function deleteStyle(theme, name) {
+    if (!window.confirm(`Delete style ${theme}.${name}?`)) return
+    const nextStyles = deepClone(state?.styles || {})
+    delete nextStyles[theme]?.[name]
+    if (nextStyles[theme] && !Object.keys(nextStyles[theme]).length) delete nextStyles[theme]
+    state = { ...state, styles: nextStyles }
+    if (selectedStyleTheme === theme && selectedStyleName === name) {
+      selectedStyleTheme = ''
+      selectedStyleName = ''
+    }
+    styleDirty = true
+  }
+
+  async function saveStyles() {
+    if (!workspace || !styleDirty) return
+    await run(async () => {
+      const backup = await invoke('save_styles', { path: workspace, styles: state?.styles || {} })
+      const refreshed = await invoke('open_workspace', { path: workspace })
+      state = { ...state, styles: refreshed.styles, validation: refreshed.validation }
+      styleDirty = false
+      log = `Saved styles. Backup: ${backup}`
+    })
+  }
+
   function syncNewArgValues(names) {
     const next = { ...newArgValues }
+    const nextRendered = { ...argRenderedValues }
     let changed = false
+    let renderedChanged = false
     for (const name of names) {
       if (!(name in next)) {
         next[name] = defaultSampleValue(name)
@@ -964,11 +1774,19 @@
         changed = true
       }
     }
+    for (const key of Object.keys(nextRendered)) {
+      if (!names.includes(key)) {
+        delete nextRendered[key]
+        renderedChanged = true
+      }
+    }
     if (changed) newArgValues = next
+    if (renderedChanged) argRenderedValues = nextRendered
   }
 
   function updateNewArg(name, value) {
     newArgValues = { ...newArgValues, [name]: value }
+    argRenderedValues = { ...argRenderedValues, [name]: '' }
   }
 
   function closeFloatingPanels() {
@@ -985,16 +1803,67 @@
     }
   }
 
+  function clampReferenceKeyIndex(length) {
+    if (!length) {
+      referenceKeyIndex = 0
+    } else if (referenceKeyIndex >= length) {
+      referenceKeyIndex = length - 1
+    } else if (referenceKeyIndex < 0) {
+      referenceKeyIndex = 0
+    }
+  }
+
+  function chooseReferenceKeyOption(option) {
+    if (!option) return
+    const ref = parseSourceRef(option.label || option.value)
+    if (ref.table && ref.key) loadReferenceDetails(ref)
+  }
+
+  function handleReferenceKeyKeydown(event) {
+    if (!referenceKeyOpen && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
+      referenceKeyOpen = true
+    }
+    if (!referenceKeyOpen && event.key !== 'Enter') return
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      referenceKeyIndex = Math.min(referenceKeyIndex + 1, referenceKeyOptions.length - 1)
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      referenceKeyIndex = Math.max(referenceKeyIndex - 1, 0)
+    } else if (event.key === 'Enter') {
+      event.preventDefault()
+      if (referenceKeyOpen && referenceKeyOptions[referenceKeyIndex]) chooseReferenceKeyOption(referenceKeyOptions[referenceKeyIndex])
+      else loadReferenceDetails(parseSourceRef(referenceKeyInput))
+    } else if (event.key === 'Escape') {
+      event.preventDefault()
+      referenceKeyOpen = false
+    }
+  }
+
   function chooseSourceOption(option) {
     if (option?.kind === 'source-string') {
       updateSourceRef('')
+      useManualOverride = true
+      sourceRefOpen = false
+      return
+    }
+    if (option?.kind === 'json') {
+      updateSourceRef('')
+      newValue = option.value
+      useManualOverride = true
       sourceRefOpen = false
       return
     }
     chooseSourceRef(option)
   }
 
+  function setTextMode(enabled) {
+    useManualOverride = enabled
+    if (enabled) sourceRefOpen = false
+  }
+
   function handleSourceRefKeydown(event) {
+    if (useManualOverride) return
     if (!sourceRefOpen && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
       sourceRefOpen = true
     }
@@ -1021,9 +1890,9 @@
 
   function filterSourceRefs(items, queryText) {
     return fuzzyFilter(
-      completionSearchItems.filter((entry) => entry.item.kind === 'reference'),
+      completionSearchItems.filter((entry) => entry.item.kind === 'reference' || entry.item.kind === 'json'),
       normalizeSourceRef(queryText),
-      80
+      120
     )
   }
 
@@ -1105,6 +1974,14 @@
   }
 
   async function chooseSourceRef(item) {
+    if (item.kind === 'json') {
+      await updateSourceRef('')
+      newValue = item.value
+      useManualOverride = true
+      sourceRefOpen = false
+      return
+    }
+    useManualOverride = false
     await updateSourceRef(item.label || normalizeSourceRef(item.value))
     sourceRefOpen = false
   }
@@ -1184,10 +2061,10 @@
 
   function renderComposerText() {
     const source = parseSourceRef(newSourceRef)
-    if (source.table && source.key && selectedSourceValue) {
+    if (source.table && source.key && selectedSourceValue && !useManualOverride) {
       return applyFormatSamples(newArgTemplate, mapRenderedArgs(newArgNames, newArgValues))
     }
-    if (source.table && source.key) {
+    if (source.table && source.key && !useManualOverride) {
       return selectedSourceValue || newSourceRef || '-'
     }
     const directRef = parseSingleCsvReference(newValue)
@@ -1249,7 +2126,7 @@
   function buildNewFormatValue() {
     if (!isFormatTable) return newValue
     const source = parseSourceRef(newSourceRef)
-    if (source.table && source.key) {
+    if (source.table && source.key && !useManualOverride) {
       if (composerMode === 'arg' && !newArgNames.length) {
         return `[${source.table}#${source.key}]`
       }
@@ -1269,6 +2146,13 @@
     return text.length > 80 ? `${text.slice(0, 77)}...` : text
   }
 
+  function comboPreviewValue(item) {
+    if (!item) return ''
+    if (item.kind === 'source-string') return item.value
+    const rendered = item.preview || renderArgValue(item.value) || item.value
+    return compactArgValue(rendered)
+  }
+
   function buildNewIssueReport() {
     const issues = []
     const seen = new Set()
@@ -1281,6 +2165,7 @@
 
   function collectComposerReferenceIssues(value, issues, seen) {
     for (const ref of csvReferenceTokens(value)) {
+      if (!ref.table || !ref.key) continue
       const key = `csv:${ref.table}#${ref.key}`
       if (seen.has(key)) continue
       seen.add(key)
@@ -1298,11 +2183,26 @@
       }
     }
     for (const ref of jsonReferenceTokens(value)) {
-      const key = `json:${ref}`
+      if (!ref.path) continue
+      const key = `json:${ref.path}`
       if (seen.has(key)) continue
       seen.add(key)
-      if (!completionItems.some((item) => item.kind === 'json' && item.label === ref)) {
-        issues.push({ level: 'error', text: `JSON reference "${ref}" does not exist.` })
+      if (!completionItems.some((item) => item.kind === 'json' && item.label === ref.path)) {
+        issues.push({ level: 'error', text: `JSON reference "${ref.path}" does not exist.` })
+      }
+    }
+    for (const name of spriteReferenceNames(value)) {
+      const key = `sprite:${name}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      if (!spriteCatalog[name]) {
+        const suggestion = closestString(name, Object.keys(spriteCatalog))
+        issues.push({
+          level: 'error',
+          text: suggestion
+            ? `Sprite "${name}" does not exist. Did you mean "${suggestion}"?`
+            : `Sprite "${name}" does not exist.`
+        })
       }
     }
   }
@@ -1311,18 +2211,465 @@
     const refs = []
     const pattern = /\[([A-Za-z0-9_.-]+)#([^\]\s]+)\]/g
     for (const match of (value || '').matchAll(pattern)) {
-      refs.push({ table: match[1], key: match[2] })
+      const table = (match[1] || '').trim()
+      const key = cleanReferenceKey(match[2])
+      if (table && key) refs.push({ table, key })
     }
     return refs
   }
 
   function jsonReferenceTokens(value) {
     const refs = []
-    const pattern = /\[json\.([^\]\s]+)\]/g
+    const pattern = /\[(?:json|j)\.([^\]\s]+)\]/g
     for (const match of (value || '').matchAll(pattern)) {
-      refs.push(match[1])
+      refs.push({ raw: match[1], path: normalizeJsonReferencePath(match[1]) })
     }
     return refs
+  }
+
+  function normalizeJsonReferencePath(value) {
+    const parts = (value || '').trim().split('.').filter(Boolean)
+    if (parts.length < 2) return ''
+    const last = parts[parts.length - 1]
+    const formatIndex = last.lastIndexOf(':')
+    if (formatIndex > 0 && formatIndex < last.length - 1) {
+      parts[parts.length - 1] = last.slice(0, formatIndex)
+    }
+    return parts.join('.')
+  }
+
+  function spriteReferenceNames(value) {
+    const names = []
+    const pattern = /<sprite\b[^>]*\bname\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))[^>]*>/g
+    for (const match of (value || '').matchAll(pattern)) {
+      const name = (match[1] || match[2] || match[3] || '').replace(/\/$/, '')
+      if (name) names.push(name)
+    }
+    return names
+  }
+
+  function closestString(value, options) {
+    let best = null
+    for (const option of options || []) {
+      const score = levenshtein(value.toLowerCase(), option.toLowerCase())
+      if (score <= 3 && (!best || score < best.score)) best = { value: option, score }
+    }
+    return best?.value || ''
+  }
+
+  function levenshtein(a, b) {
+    const costs = Array.from({ length: b.length + 1 }, (_, index) => index)
+    for (let i = 0; i < a.length; i += 1) {
+      let last = i
+      costs[0] = i + 1
+      for (let j = 0; j < b.length; j += 1) {
+        const old = costs[j + 1]
+        costs[j + 1] = a[i] === b[j] ? last : 1 + Math.min(last, costs[j], costs[j + 1])
+        last = old
+      }
+    }
+    return costs[b.length]
+  }
+
+  function languageShortName(language) {
+    const matches = [...(language || '').matchAll(/\(([^()]+)\)/g)]
+    return (matches.at(-1)?.[1] || language || '').trim()
+  }
+
+  function pathKey(path) {
+    return (path || []).join('.')
+  }
+
+  function pathStringToArray(value) {
+    return (value || '').split('.').filter(Boolean)
+  }
+
+  function escapeRegExp(value) {
+    return (value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  }
+
+  function prettyJson(value) {
+    return JSON.stringify(value ?? null, null, 2)
+  }
+
+  function parseJsonText(value) {
+    try {
+      return { ok: true, value: JSON.parse(value || 'null'), error: '' }
+    } catch (error) {
+      return { ok: false, value: null, error: error?.message || 'Invalid JSON' }
+    }
+  }
+
+  function scheduleJsonValidation() {
+    if (jsonValidationTimer) clearTimeout(jsonValidationTimer)
+    jsonValidationTimer = setTimeout(() => {
+      jsonParseResult = parseJsonText(jsonTextDraft)
+      jsonValidationTimer = null
+    }, 120)
+  }
+
+  function lineAtOffset(text, offset) {
+    return (text.slice(0, Math.max(0, offset)).match(/\n/g)?.length || 0) + 1
+  }
+
+  function lineStartOffset(text, lineNumber) {
+    if (lineNumber <= 1) return 0
+    let line = 1
+    for (let index = 0; index < text.length; index += 1) {
+      if (text[index] === '\n') {
+        line += 1
+        if (line === lineNumber) return index + 1
+      }
+    }
+    return text.length
+  }
+
+  function findJsonSearchMatches(text, query, limit = 1200) {
+    const q = (query || '').trim()
+    if (!q) return []
+    const matches = []
+    const pattern = new RegExp(escapeRegExp(q), 'gi')
+    for (const match of text.matchAll(pattern)) {
+      matches.push({ offset: match.index ?? 0, length: match[0].length })
+      if (matches.length >= limit) break
+    }
+    return matches
+  }
+
+  function updateJsonSearchMatches(focusFirst = false) {
+    jsonSearchMatches = findJsonSearchMatches(jsonTextDraft, jsonPathSearch)
+    if (!jsonSearchMatches.length) {
+      jsonSearchMatchIndex = -1
+      return
+    }
+    jsonSearchMatchIndex = Math.min(Math.max(jsonSearchMatchIndex, 0), jsonSearchMatches.length - 1)
+    if (focusFirst) {
+      jsonSearchMatchIndex = 0
+      revealJsonOffset(jsonSearchMatches[0].offset, jsonSearchMatches[0].length, { focusEditor: false })
+    }
+  }
+
+  function scheduleJsonSearchRefresh() {
+    if (!jsonPathSearch.trim()) return
+    if (jsonSearchTimer) clearTimeout(jsonSearchTimer)
+    jsonSearchTimer = setTimeout(() => {
+      updateJsonSearchMatches(false)
+      jsonSearchTimer = null
+    }, 100)
+  }
+
+  function handleJsonSearchInput(event) {
+    jsonPathSearch = event.currentTarget.value
+    jsonNavigationHint = ''
+    updateJsonSearchMatches(true)
+  }
+
+  function goJsonSearch(direction) {
+    if (!jsonSearchMatches.length) updateJsonSearchMatches(false)
+    if (!jsonSearchMatches.length) return
+    jsonSearchMatchIndex = (jsonSearchMatchIndex + direction + jsonSearchMatches.length) % jsonSearchMatches.length
+    const match = jsonSearchMatches[jsonSearchMatchIndex]
+    revealJsonOffset(match.offset, match.length, { focusEditor: false })
+  }
+
+  function findJsonPathPosition(text, path) {
+    if (!path?.length) return { line: 1, column: 0, offset: 0 }
+    const lines = text.split('\n')
+    let startLine = 0
+    let foundLine = -1
+    let foundColumn = 0
+    for (let depth = 0; depth < path.length; depth += 1) {
+      const part = String(path[depth])
+      const indent = ' '.repeat((depth + 1) * 2)
+      foundLine = -1
+      if (/^\d+$/.test(part)) {
+        const targetIndex = Number(part)
+        let seen = -1
+        const childIndent = indent.length
+        for (let index = startLine; index < lines.length; index += 1) {
+          const line = lines[index]
+          const leading = line.match(/^\s*/)?.[0]?.length || 0
+          if (leading < childIndent && index > startLine) break
+          if (leading === childIndent && !/^\s*[\]}]/.test(line)) {
+            seen += 1
+            if (seen === targetIndex) {
+              foundLine = index
+              foundColumn = leading
+              break
+            }
+          }
+        }
+      } else {
+        const keyPattern = new RegExp(`^${escapeRegExp(indent)}"${escapeRegExp(part)}"\\s*:`)
+        for (let index = startLine; index < lines.length; index += 1) {
+          const line = lines[index]
+          const leading = line.match(/^\s*/)?.[0]?.length || 0
+          if (leading < indent.length && index > startLine) break
+          if (keyPattern.test(line)) {
+            foundLine = index
+            foundColumn = line.indexOf(`"${part}"`)
+            break
+          }
+        }
+      }
+      if (foundLine < 0) return null
+      startLine = foundLine + 1
+    }
+    const offset = lineStartOffset(text, foundLine + 1) + Math.max(0, foundColumn)
+    return { line: foundLine + 1, column: foundColumn, offset }
+  }
+
+  async function revealJsonOffset(offset, length = 0, options = {}) {
+    await tick()
+    if (!jsonEditorTextarea) return
+    const focusEditor = options.focusEditor !== false
+    const line = lineAtOffset(jsonTextDraft, offset)
+    jsonActiveLine = line
+    const nextScrollTop = Math.max(0, (line - 1) * JSON_EDITOR_LINE_HEIGHT - (jsonEditorHeight || 520) * 0.35)
+    jsonEditorTextarea.scrollTop = nextScrollTop
+    jsonEditorTextarea.scrollLeft = 0
+    jsonEditorScrollTop = nextScrollTop
+    jsonEditorScrollLeft = 0
+    if (focusEditor) {
+      jsonEditorTextarea.focus()
+      jsonEditorTextarea.setSelectionRange(offset, offset + length)
+    }
+  }
+
+  async function revealJsonPath(path) {
+    if (!path?.length) {
+      await revealJsonOffset(0, 0)
+      return
+    }
+    await tick()
+    const position = findJsonPathPosition(jsonTextDraft, path)
+    if (!position) {
+      jsonPathSearch = path[path.length - 1] || path.join('.')
+      updateJsonSearchMatches(true)
+      jsonNavigationHint = `JSON path not found: ${path.join('.')}`
+      return
+    }
+    selectedJsonPath = path
+    jsonNavigationHint = `Selected ${path.join('.')} at line ${position.line}`
+    await revealJsonOffset(position.offset, String(path[path.length - 1] || '').length + 2)
+  }
+
+  function insertJsonTab(event) {
+    if (event.key !== 'Tab') return
+    event.preventDefault()
+    const input = event.currentTarget
+    const start = input.selectionStart ?? 0
+    const end = input.selectionEnd ?? start
+    jsonTextDraft = `${jsonTextDraft.slice(0, start)}  ${jsonTextDraft.slice(end)}`
+    scheduleJsonValidation()
+    requestAnimationFrame(() => {
+      input.selectionStart = start + 2
+      input.selectionEnd = start + 2
+      updateJsonActiveLine({ currentTarget: input })
+    })
+  }
+
+  function syncJsonEditorScroll(event) {
+    jsonEditorScrollTop = event.currentTarget.scrollTop
+    jsonEditorScrollLeft = event.currentTarget.scrollLeft
+    jsonEditorHeight = event.currentTarget.clientHeight || jsonEditorHeight
+  }
+
+  function updateJsonActiveLine(event) {
+    const input = event.currentTarget
+    const position = input.selectionStart ?? 0
+    jsonActiveLine = (input.value.slice(0, position).match(/\n/g)?.length || 0) + 1
+  }
+
+  function handleJsonTextInput(event) {
+    jsonTextDraft = event.currentTarget.value
+    updateJsonActiveLine(event)
+    scheduleJsonValidation()
+    scheduleJsonSearchRefresh()
+  }
+
+  function expandedAncestors(path) {
+    const expanded = {}
+    for (let index = 0; index <= path.length; index += 1) {
+      expanded[pathKey(path.slice(0, index))] = true
+    }
+    return expanded
+  }
+
+  function jsonType(value) {
+    if (Array.isArray(value)) return 'array'
+    if (value === null) return 'null'
+    return typeof value === 'object' ? 'object' : typeof value
+  }
+
+  function flattenJsonTree(value, search, expanded) {
+    const rows = []
+    const queryText = (search || '').trim().toLowerCase()
+    function visit(current, path, key) {
+      const type = jsonType(current)
+      const keyText = key || (path.length ? path[path.length - 1] : selectedJsonKey || 'root')
+      const pathText = pathKey(path)
+      const valueText = scalarText(current)
+      const haystack = `${pathText} ${keyText} ${type} ${valueText}`.toLowerCase()
+      const matches = !queryText || haystack.includes(queryText)
+      const expandable = type === 'object' || type === 'array'
+      if (matches || !queryText) rows.push({ path, key: keyText, value: current, type, depth: path.length, expandable })
+      if (!expandable) return
+      const isOpen = queryText || expanded[pathText]
+      if (!isOpen) return
+      if (Array.isArray(current)) {
+        current.forEach((item, index) => visit(item, [...path, String(index)], String(index)))
+      } else {
+        Object.entries(current || {}).forEach(([childKey, item]) => visit(item, [...path, childKey], childKey))
+      }
+    }
+    visit(value, [], selectedJsonKey || 'root')
+    return rows
+  }
+
+  function scalarText(value) {
+    const type = jsonType(value)
+    if (type === 'string') return value
+    if (type === 'number' || type === 'boolean') return String(value)
+    if (type === 'null') return 'null'
+    if (type === 'array') return `${value.length} item${value.length === 1 ? '' : 's'}`
+    return `${Object.keys(value || {}).length} key${Object.keys(value || {}).length === 1 ? '' : 's'}`
+  }
+
+  function getJsonAtPath(path) {
+    let current = jsonDraft
+    for (const part of path || []) {
+      if (current == null) return undefined
+      current = current[Array.isArray(current) ? Number(part) : part]
+    }
+    return current
+  }
+
+  function setJsonAtPath(path, nextValue) {
+    if (!path.length) {
+      jsonDraft = nextValue
+      return
+    }
+    const next = deepClone(jsonDraft)
+    let parent = next
+    for (const part of path.slice(0, -1)) {
+      parent = parent[Array.isArray(parent) ? Number(part) : part]
+    }
+    const last = path[path.length - 1]
+    parent[Array.isArray(parent) ? Number(last) : last] = nextValue
+    jsonDraft = next
+  }
+
+  function deleteJsonAtPath(path) {
+    if (!path.length) return
+    const next = deepClone(jsonDraft)
+    let parent = next
+    for (const part of path.slice(0, -1)) {
+      parent = parent[Array.isArray(parent) ? Number(part) : part]
+    }
+    const last = path[path.length - 1]
+    if (Array.isArray(parent)) parent.splice(Number(last), 1)
+    else delete parent[last]
+    jsonDraft = next
+  }
+
+  function parseJsonScalarInput(type, value) {
+    if (type === 'string') return value
+    if (type === 'number') return Number(value)
+    if (type === 'boolean') return value === 'true'
+    if (type === 'null') return null
+    try {
+      return JSON.parse(value)
+    } catch (_error) {
+      return value
+    }
+  }
+
+  function changeJsonScalar(path, value) {
+    const current = getJsonAtPath(path)
+    const type = jsonType(current)
+    const next = parseJsonScalarInput(type, value)
+    if (type === 'number' && Number.isNaN(next)) return
+    setJsonAtPath(path, next)
+  }
+
+  function changeJsonType(path, type) {
+    const current = getJsonAtPath(path)
+    if (jsonType(current) === type) return
+    const defaults = { object: {}, array: [], string: '', number: 0, boolean: false, null: null }
+    setJsonAtPath(path, deepClone(defaults[type]))
+  }
+
+  function addJsonChild(path) {
+    const current = getJsonAtPath(path)
+    if (Array.isArray(current)) {
+      setJsonAtPath(path, [...current, ''])
+      expandedJsonPaths = { ...expandedJsonPaths, [pathKey(path)]: true }
+      return
+    }
+    if (!current || typeof current !== 'object') return
+    const key = window.prompt('New key')
+    if (!key?.trim()) return
+    if (Object.prototype.hasOwnProperty.call(current, key.trim())) {
+      window.alert(`Key "${key.trim()}" already exists.`)
+      return
+    }
+    setJsonAtPath(path, { ...current, [key.trim()]: '' })
+    expandedJsonPaths = { ...expandedJsonPaths, [pathKey(path)]: true }
+  }
+
+  function renameJsonKey(path) {
+    if (!path.length) return
+    const parentPath = path.slice(0, -1)
+    const currentKey = path[path.length - 1]
+    const parent = getJsonAtPath(parentPath)
+    if (Array.isArray(parent) || !parent || typeof parent !== 'object') return
+    const nextKey = window.prompt('Rename key', currentKey)
+    if (!nextKey?.trim() || nextKey.trim() === currentKey) return
+    if (Object.prototype.hasOwnProperty.call(parent, nextKey.trim())) {
+      window.alert(`Key "${nextKey.trim()}" already exists.`)
+      return
+    }
+    const nextParent = {}
+    for (const [key, value] of Object.entries(parent)) {
+      nextParent[key === currentKey ? nextKey.trim() : key] = value
+    }
+    setJsonAtPath(parentPath, nextParent)
+    selectedJsonPath = [...parentPath, nextKey.trim()]
+  }
+
+  function moveJsonArrayItem(path, direction) {
+    if (!path.length) return
+    const parentPath = path.slice(0, -1)
+    const index = Number(path[path.length - 1])
+    const parent = getJsonAtPath(parentPath)
+    if (!Array.isArray(parent)) return
+    const nextIndex = index + direction
+    if (nextIndex < 0 || nextIndex >= parent.length) return
+    const next = [...parent]
+    const [item] = next.splice(index, 1)
+    next.splice(nextIndex, 0, item)
+    setJsonAtPath(parentPath, next)
+    selectedJsonPath = [...parentPath, String(nextIndex)]
+  }
+
+  async function saveJsonDraft() {
+    if (!selectedJsonKey || !jsonDirty) return
+    const parsed = parseJsonText(jsonTextDraft)
+    if (!parsed.ok) {
+      log = `JSON is invalid: ${parsed.error}`
+      return
+    }
+    await run(async () => {
+      const backup = await invoke('save_json_file', { path: workspace, key: selectedJsonKey, value: parsed.value })
+      await loadJsonFiles()
+      await loadCompletionItems()
+      log = `Saved ${selectedJsonKey}. Backup: ${backup}`
+    })
+  }
+
+  function revertJsonDraft() {
+    if (selectedJsonFile) selectJsonFile(selectedJsonFile, selectedJsonPath)
   }
 
   function edgeLabel(edge) {
@@ -1333,6 +2680,174 @@
     if (edge.to?.type === 'format') return edge.to.format
     if (edge.to?.type === 'placeholder') return edge.to.name
     return edge.raw_text
+  }
+
+  function edgeFromLabel(edge) {
+    if (!edge?.from) return 'workspace'
+    return `${edge.from.table}#${edge.from.key}${edge.from.language ? ` · ${edge.from.language}` : ''}`
+  }
+
+  function edgeTargetRef(edge) {
+    if (edge?.to?.type !== 'csv') return null
+    return { table: edge.to.table, key: edge.to.key }
+  }
+
+  function edgeSourceRef(edge) {
+    if (!edge?.from?.table || !edge?.from?.key) return null
+    return { table: edge.from.table, key: edge.from.key }
+  }
+
+  async function inspectReferenceEdge(edge, direction) {
+    const ref = direction === 'incoming' ? edgeSourceRef(edge) : edgeTargetRef(edge)
+    if (ref) await loadReferenceDetails(ref)
+  }
+
+  async function navigateToIssue(issue) {
+    if (!issue?.table || !issue?.key) return
+    await openNavigationLocation({
+      table: issue.table,
+      key: issue.key,
+      language: issue.language || issue.languages?.[0] || selectedLanguage
+    }, true)
+  }
+
+  function issueQuickFix(issue) {
+    if (issue?.code !== 'missing_sprite' || !issue.table || !issue.key) return null
+    const match = (issue.message || '').match(/Sprite "([^"]+)" does not exist\. Did you mean "([^"]+)"/)
+    if (!match) return null
+    const from = match[1]
+    const to = match[2]
+    const type = from.toLowerCase() === to.toLowerCase() ? 'case_sensitive' : 'typo'
+    return { kind: 'replace_sprite', type, from, to }
+  }
+
+  async function previewIssueQuickFixSelection(issues = selectedQuickFixableIssues) {
+    const sourceIssues = issues.flatMap((issue) => issue.issues || [issue])
+    const fixes = sourceIssues
+      .map((issue) => ({ issue, fix: issueQuickFix(issue) }))
+      .filter((item) => item.fix)
+    if (!fixes.length) return
+    const changes = await previewIssueQuickFixes(fixes)
+    if (!changes.length) {
+      log = 'No quick-fix changes to apply.'
+      return
+    }
+    pendingQuickFixChanges = changes
+    quickFixModalOpen = true
+  }
+
+  async function applyPendingQuickFixes() {
+    const changes = pendingQuickFixChanges
+    if (!changes.length) return
+    quickFixModalOpen = false
+    await run(async () => {
+      let changed = 0
+      const currentKey = selectedRow?.key
+      for (const change of changes) {
+        const didFix = await applySpriteQuickFix(change)
+        if (didFix) changed += 1
+      }
+      const report = await invoke('validate_workspace', { path: workspace })
+      state.validation = report
+      if (selectedTable) await loadRows()
+      if (currentKey) await chooseRow({ key: currentKey }, { record: false })
+      log = `Applied ${changed} quick fix${changed === 1 ? '' : 'es'}.`
+    })
+    pendingQuickFixChanges = []
+    selectedIssueIds = {}
+  }
+
+  async function previewIssueQuickFixes(fixes) {
+    const changes = []
+    const seen = new Set()
+    for (const { issue, fix } of fixes) {
+      const change = await buildSpriteQuickFixChange(issue, fix)
+      if (!change || change.before === change.after) continue
+      const key = `${change.table}#${change.key}:${change.language}:${change.from}->${change.to}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      changes.push(change)
+    }
+    return changes
+  }
+
+  async function buildSpriteQuickFixChange(issue, fix) {
+    const table = tables.find((item) => item.key === issue.table)
+    if (!table) return null
+    const row = await invoke('get_row', { path: workspace, table: issue.table, key: issue.key })
+    if (table.is_format) {
+      const next = replaceSpriteName(row.format || '', fix.from, fix.to)
+      return {
+        table: issue.table,
+        key: issue.key,
+        language: '',
+        isFormat: true,
+        fixType: fix.type,
+        from: fix.from,
+        to: fix.to,
+        before: row.format || '',
+        after: next
+      }
+    }
+    const language = issue.language || sourceLanguage || selectedLanguage
+    const current = row.values?.[language] || ''
+    const next = replaceSpriteName(current, fix.from, fix.to)
+    return {
+      table: issue.table,
+      key: issue.key,
+      id: row.id || '',
+      language,
+      isFormat: false,
+      fixType: fix.type,
+      from: fix.from,
+      to: fix.to,
+      before: current,
+      after: next
+    }
+  }
+
+  function closeQuickFixModal() {
+    quickFixModalOpen = false
+    pendingQuickFixChanges = []
+  }
+
+  async function applySpriteQuickFix(change) {
+    const row = await invoke('get_row', { path: workspace, table: change.table, key: change.key })
+    if (change.isFormat) {
+      const current = row.format || ''
+      const next = replaceSpriteName(current, change.from, change.to)
+      if (next === current) return false
+      await invoke('update_format_row', {
+        path: workspace,
+        table: change.table,
+        key: change.key,
+        newKey: change.key,
+        value: next
+      })
+      return true
+    }
+    const current = row.values?.[change.language] || ''
+    const next = replaceSpriteName(current, change.from, change.to)
+    if (next === current) return false
+    await invoke('update_translator_cell', {
+      path: workspace,
+      table: change.table,
+      key: change.key,
+      newKey: change.key,
+      id: row.id || change.id || '',
+      language: change.language,
+      value: next
+    })
+    return true
+  }
+
+  function replaceSpriteName(value, from, to) {
+    return (value || '').replace(/<sprite\b[^>]*\bname\s*=\s*(["']?)([^"'\s>]+)\1[^>]*>/g, (tag, quote, name) => {
+      if (name !== from) return tag
+      const prefix = tag.slice(0, tag.indexOf(name))
+      const suffix = tag.slice(tag.indexOf(name) + name.length)
+      return `${prefix}${to}${suffix}`
+    })
   }
 
   function tableCategory(table) {
@@ -1443,18 +2958,199 @@
     window.addEventListener('pointerup', stop)
   }
 
-  function groupIssues(issues) {
-    const groups = [
-      { key: 'error', title: 'Errors', items: [] },
-      { key: 'warning', title: 'Warnings', items: [] },
-      { key: 'info', title: 'Info', items: [] }
-    ]
-    for (const issue of issues) {
-      const key = issue.severity || 'info'
-      const group = groups.find((item) => item.key === key) || groups[2]
-      group.items.push(issue)
+  function filterIssues(issues, searchText) {
+    const q = (searchText || '').trim().toLowerCase()
+    return (issues || []).filter((issue) => {
+      if (issue.code === 'unused_key') return false
+      if (!q) return true
+      return issueSearchText(issue).includes(q)
+    })
+  }
+
+  function issueId(issue) {
+    return [
+      issue.severity || '',
+      issue.code || '',
+      issue.message || '',
+      issue.table || '',
+      issue.key || '',
+      issue.file || '',
+      issue.languageLabel || issue.language || '',
+      issue.span?.join(':') || ''
+    ].join('|')
+  }
+
+  function toggleIssueSelection(issue, checked) {
+    const id = issueId(issue)
+    selectedIssueIds = { ...selectedIssueIds, [id]: checked }
+    if (!checked) {
+      delete selectedIssueIds[id]
+      selectedIssueIds = { ...selectedIssueIds }
     }
-    return groups
+  }
+
+  function setIssueSelection(issues, checked) {
+    const next = { ...selectedIssueIds }
+    for (const issue of issues) {
+      const id = issueId(issue)
+      if (checked) next[id] = true
+      else delete next[id]
+    }
+    selectedIssueIds = next
+  }
+
+  function groupQuickFixableIssues(group) {
+    return (group.items || []).filter((issue) => issueQuickFix(issue))
+  }
+
+  function groupIssuesByFixType(issues) {
+    const map = new Map()
+    for (const issue of issues || []) {
+      const fix = issueQuickFix(issue)
+      if (!fix) continue
+      if (!map.has(fix.type)) map.set(fix.type, { type: fix.type, items: [] })
+      map.get(fix.type).items.push(issue)
+    }
+    return [...map.values()].sort((a, b) => a.type.localeCompare(b.type))
+  }
+
+  function allIssuesSelected(issues) {
+    const fixable = groupQuickFixableIssues({ items: issues })
+    return !!fixable.length && fixable.every((issue) => selectedIssueIds[issueId(issue)])
+  }
+
+  function fixTypeLabel(type) {
+    return (type || 'quick_fix').replaceAll('_', ' ')
+  }
+
+  function mergeLanguageIssues(issues) {
+    const groups = new Map()
+    for (const issue of issues || []) {
+      const key = [
+        issue.severity || '',
+        issue.code || '',
+        issue.message || '',
+        issue.table || '',
+        issue.key || '',
+        issue.file || '',
+        issue.span?.join(':') || ''
+      ].join('\u0001')
+      if (!groups.has(key)) {
+        groups.set(key, {
+          ...issue,
+          languages: [],
+          issues: []
+        })
+      }
+      const group = groups.get(key)
+      group.issues.push(issue)
+      if (issue.language && !group.languages.includes(issue.language)) {
+        group.languages.push(issue.language)
+      }
+    }
+    return [...groups.values()].map((issue) => ({
+      ...issue,
+      language: issue.languages.length === 1 ? issue.languages[0] : '',
+      languageLabel: issue.languages.length ? issue.languages.join(', ') : ''
+    }))
+  }
+
+  function issueSearchText(issue) {
+    return [
+      issue.severity,
+      issue.code,
+      issue.message,
+      issue.table,
+      issue.key,
+      issue.language,
+      issue.languageLabel,
+      issue.file
+    ].filter(Boolean).join(' ').toLowerCase()
+  }
+
+  function summarizeIssues(issues) {
+    return {
+      all: issues.length,
+      error: issues.filter((issue) => issue.severity === 'error').length,
+      warning: issues.filter((issue) => issue.severity === 'warning').length,
+      info: issues.filter((issue) => issue.severity === 'info').length
+    }
+  }
+
+  function groupIssues(issues, groupBy, sortBy) {
+    const map = new Map()
+    for (const issue of sortIssues(issues, sortBy)) {
+      const key = issueGroupKey(issue, groupBy)
+      if (!map.has(key)) {
+        map.set(key, {
+          key,
+          title: issueGroupTitle(key, groupBy),
+          items: []
+        })
+      }
+      map.get(key).items.push(issue)
+    }
+    return [...map.values()].sort((a, b) => issueGroupOrder(a, b, groupBy)).map((group) => ({
+      ...group,
+      codeGroups: groupIssuesByCode(group.items)
+    }))
+  }
+
+  function groupIssuesByCode(issues) {
+    const map = new Map()
+    for (const issue of issues) {
+      const key = issue.code || 'unknown'
+      if (!map.has(key)) map.set(key, { key, title: key, items: [] })
+      map.get(key).items.push(issue)
+    }
+    return [...map.values()].sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' }))
+  }
+
+  function sortIssues(issues, sortBy) {
+    const severityRank = { error: 0, warning: 1, info: 2 }
+    return [...issues].sort((a, b) => {
+      if (sortBy === 'severity') {
+        return (severityRank[a.severity] ?? 9) - (severityRank[b.severity] ?? 9) || compareIssueField(a, b, 'table') || compareIssueField(a, b, 'key') || compareIssueField(a, b, 'code')
+      }
+      return compareIssueField(a, b, sortBy) || compareIssueField(a, b, 'severity') || compareIssueField(a, b, 'table') || compareIssueField(a, b, 'key')
+    })
+  }
+
+  function compareIssueField(a, b, field) {
+    return String(a[field] || '').localeCompare(String(b[field] || ''), undefined, { numeric: true, sensitivity: 'base' })
+  }
+
+  function issueGroupKey(issue, groupBy) {
+    if (groupBy === 'location') return issue.table || issue.file || 'workspace'
+    return issue[groupBy] || 'none'
+  }
+
+  function issueGroupTitle(key, groupBy) {
+    if (groupBy === 'severity') {
+      if (key === 'error') return 'Errors'
+      if (key === 'warning') return 'Warnings'
+      if (key === 'info') return 'Info'
+    }
+    if (groupBy === 'location') return key === 'workspace' ? 'Workspace' : key
+    if (groupBy === 'code') return key === 'none' ? 'No code' : key
+    if (groupBy === 'language') return key === 'none' ? 'No language' : key
+    return key
+  }
+
+  function issueGroupOrder(a, b, groupBy) {
+    if (groupBy === 'severity') {
+      const order = { error: 0, warning: 1, info: 2 }
+      return (order[a.key] ?? 9) - (order[b.key] ?? 9)
+    }
+    return a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' })
+  }
+
+  function toggleIssueGroup(key) {
+    collapsedIssueGroups = { ...collapsedIssueGroups, [key]: !collapsedIssueGroups[key] }
+  }
+
+  function setAllIssueGroups(collapsed) {
+    collapsedIssueGroups = Object.fromEntries(issueGroups.map((group) => [group.key, collapsed]))
   }
 </script>
 
@@ -1485,19 +3181,32 @@
       <button class="primary" on:click={exportLanguagePackage} disabled={!workspace || !activeTable?.is_translator}>Export my language</button>
     {/if}
     {#if busy}<span class="chip">working</span>{/if}
-    <button class="theme-toggle" on:click={toggleTheme} aria-label="Toggle theme">
-      {theme === 'dark' ? 'Light' : 'Dark'}
-    </button>
+    <select class="theme-picker" bind:value={theme} aria-label="Theme">
+      {#each themeOptions as option}
+        <option value={option.id}>{option.label}</option>
+      {/each}
+    </select>
   </header>
 
   <nav>
-    <button class:active={tab === 'editor'} on:click={() => switchTab('editor')}>Editor</button>
+    <div class="nav-history">
+      <button data-arrow-item aria-label="Back" title="Back" on:click={() => goNavigationHistory(-1)} disabled={!canNavigateBack}>‹</button>
+      <button data-arrow-item aria-label="Forward" title="Forward" on:click={() => goNavigationHistory(1)} disabled={!canNavigateForward}>›</button>
+    </div>
+    <button data-arrow-item class:active={tab === 'editor'} on:click={() => switchTab('editor')}>Editor</button>
     {#if role === 'developer'}
-      <button class:active={tab === 'formats'} on:click={() => switchTab('formats')}>Formats</button>
+      <button data-arrow-item class:active={tab === 'formats'} on:click={() => switchTab('formats')}>Formats</button>
     {/if}
-    <button class:active={tab === 'references'} on:click={analyzeRefs}>References</button>
-    <button class:active={tab === 'issues'} on:click={() => (tab = 'issues')}>Issues</button>
-    <button class:active={tab === 'settings'} on:click={() => (tab = 'settings')}>Settings</button>
+    <button data-arrow-item class:active={tab === 'references'} on:click={analyzeRefs}>References</button>
+    <button data-arrow-item class:active={tab === 'json'} on:click={() => switchTab('json')}>JSON</button>
+    <button data-arrow-item class:active={tab === 'sprites'} on:click={() => switchTab('sprites')}>Sprites</button>
+    <button data-arrow-item class:active={tab === 'issues'} class:has-badge={issueSummary.all} on:click={() => switchTab('issues')}>
+      <span>Issues</span>
+      {#if issueSummary.all}
+        <b class:error={issueSummary.error}>{issueSummary.all}</b>
+      {/if}
+    </button>
+    <button data-arrow-item class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Styles</button>
   </nav>
 
   {#if tab === 'editor' || tab === 'formats'}
@@ -1508,7 +3217,7 @@
           <em>{visibleTables.length}</em>
         </div>
         <div class="table-search">
-          <input placeholder={tab === 'formats' ? 'Search format files, generators, output' : 'Search tables, source, output'} bind:value={tableQuery} />
+          <input bind:this={tableSearchInput} placeholder={tab === 'formats' ? 'Search format files, generators, output' : 'Search tables, source, output'} bind:value={tableQuery} />
         </div>
         {#each tableCategories as group}
           <button class="category-title" on:click={() => toggleCategory(group.category)}>
@@ -1519,9 +3228,9 @@
             <em>{group.tables.length}</em>
           </button>
           {#if !collapsedCategories[group.category]}
-            <div class="category-items">
+            <div class="category-items" role="listbox" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
               {#each group.tables as table}
-                <button class="table" style={`--level: ${tableDepth(table)}`} class:active={table.key === selectedTable} on:click={() => chooseTable(table)} on:contextmenu={(event) => openTableContextMenu(event, table)}>
+                <button class="table" data-arrow-item style={`--level: ${tableDepth(table)}`} class:active={table.key === selectedTable} on:click={() => chooseTable(table)} on:contextmenu={(event) => openTableContextMenu(event, table)}>
                   <span class="tree-line"></span>
                   <span class="table-main">
                     <strong>{table.key}</strong>
@@ -1542,18 +3251,18 @@
 
       <section class="grid-pane">
         <div class="toolbar">
-          <input placeholder="Search rows" bind:value={query} />
-          <select bind:value={selectedLanguage} on:change={loadRows}>
+          <input bind:this={rowSearchInput} placeholder="Search rows" bind:value={query} />
+          <div class="language-pills language-picker" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
             {#each languages as language}
-              <option value={language}>{language}</option>
+              <button data-arrow-item class:active={selectedLanguage === language} title={language} on:click={() => setSelectedLanguage(language)}>{languageShortName(language)}</button>
             {/each}
-          </select>
+          </div>
           <span class="count">{filteredRows.length}/{rows.length}</span>
           <button on:click={startCreateKey} disabled={!workspace || !selectedTable}>New</button>
         </div>
-        <div class="grid">
+        <div class="grid" role="listbox" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
           {#each filteredRows as row}
-            <button class="row" class:active={selectedRow?.key === row.key} on:click={() => chooseRow(row)} on:dblclick={() => editRowFromGrid(row)} on:contextmenu={(event) => openRowContextMenu(event, row)}>
+            <button class="row" data-arrow-item class:active={selectedRow?.key === row.key} on:click={() => chooseRow(row)} on:dblclick={() => editRowFromGrid(row)} on:contextmenu={(event) => openRowContextMenu(event, row)}>
               <code>{row.key}</code>
               <span class="syntax-line">
                 {#each syntaxParts(row.target || row.source) as part}
@@ -1572,7 +3281,7 @@
           <span>Inspector</span>
           {#if selectedRow}
             <div class="row-actions">
-              <em>{isFormatTable ? 'format' : selectedLanguage}</em>
+              <em>{isFormatTable ? 'format' : languageShortName(selectedLanguage)}</em>
               <button on:click={startEditRow} disabled={!canEditText}>Edit</button>
               <button class="danger" on:click={deleteSelectedRow} disabled={!canEditStructure}>Delete</button>
             </div>
@@ -1600,16 +3309,34 @@
               <code>{activeTable.output}</code>
             {/if}
           </div>
-          <div class="field-label">Source</div>
-          <div class="source-editor">
-            <pre class="syntax-block editor-highlight" aria-hidden="true" style={`transform: translate(${-editorScrollLeft}px, ${-editorScrollTop}px)`}>{#each syntaxParts(draftValue) as part}<mark class="syntax-{part.type}">{part.value}</mark>{/each}</pre>
-            <textarea bind:value={draftValue} on:input={refreshPreview} on:scroll={syncEditorScroll} spellcheck="false" disabled={!canEditText}></textarea>
+          <div class="field-label label-row">
+            <span>Source</span>
+            {#if sourceHasReferences}
+              <button on:click={startEditRow} disabled={!canEditText}>Edit source</button>
+            {/if}
+          </div>
+          <div class="source-editor" class:readonly={sourceHasReferences}>
+            <pre class="syntax-block editor-highlight" style={sourceHasReferences ? '' : `transform: translate(${-editorScrollLeft}px, ${-editorScrollTop}px)`}>{#each syntaxParts(draftValue) as part}<mark class="syntax-{part.type}" class:clickable-ref={part.ref || part.asset} title={sourcePartTitle(part)} on:dblclick={(event) => { if (part.ref || part.asset) { event.stopPropagation(); openSourcePart(part) } }}>{part.value}</mark>{/each}</pre>
+            {#if !sourceHasReferences}
+              <textarea bind:value={draftValue} on:input={refreshPreview} on:scroll={syncEditorScroll} on:dblclick={handleInspectorSourceDblClick} spellcheck="false" disabled={!canEditText}></textarea>
+            {/if}
           </div>
 
-          <div class="field-label">Rendered</div>
+          <div class="field-label label-row">
+            <span>Rendered</span>
+            <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+              {#each renderLanguages as language}
+                <button data-arrow-item class:active={activeRenderLanguage === language} title={language} on:click={() => setRenderLanguage(language)}>{languageShortName(language)}</button>
+              {/each}
+            </div>
+          </div>
           <div class="rendered rich-text">
             {#each renderedParts as part}
-              <span class={part.classes} style={part.style}>{part.text}</span>
+              {#if part.kind === 'sprite'}
+                <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
+              {:else}
+                <span class={part.classes} style={part.style}>{part.text}</span>
+              {/if}
             {/each}
           </div>
 
@@ -1629,7 +3356,11 @@
                   <span>Sample result</span>
                   <div class="sample-result">
                     {#each sampledFormatParts as part}
-                      <span class={part.classes} style={part.style}>{part.text}</span>
+                      {#if part.kind === 'sprite'}
+                        <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
+                      {:else}
+                        <span class={part.classes} style={part.style}>{part.text}</span>
+                      {/if}
                     {/each}
                   </div>
                 </div>
@@ -1646,16 +3377,12 @@
 
           {#if rowStyleUsages.length}
             <div class="field-label">Styles used</div>
-            <div class="style-usage-list">
+            <div class="style-reference-list">
               {#each rowStyleUsages as item}
-                <div class="style-card compact">
-                  <div>
-                    <strong>{item.name}</strong>
-                    <span>{item.tag}</span>
-                  </div>
-                  <p style={item.css}>{item.sample}</p>
-                  <code>{styleConfigText(item.config)}</code>
-                </div>
+                <button class="style-reference-pill" on:click={() => openStyleReference({ type: 'style', theme: 'default_hightlight1', name: item.name })}>
+                  <span>{item.name}</span>
+                  <small>{item.tag}</small>
+                </button>
               {/each}
             </div>
           {/if}
@@ -1691,60 +3418,221 @@
         {/if}
       </aside>
     </section>
+  {:else if tab === 'json'}
+    <section class="panel asset-panel">
+      <div class="panel-header">
+        <div>
+          <h2>JSON</h2>
+          <p>Edit JSON reference files from `ref.json` with explicit save and backups.</p>
+        </div>
+        <div class="row-actions">
+          <button on:click={revertJsonDraft} disabled={!jsonDirty}>Revert</button>
+          <button class="primary" on:click={saveJsonDraft} disabled={!jsonDirty || !selectedJsonKey || !jsonParseResult.ok}>Save</button>
+        </div>
+      </div>
+      <div class="asset-layout">
+        <aside class="asset-sidebar">
+          <input bind:this={jsonFileSearchInput} placeholder="Search JSON files" bind:value={jsonSearch} />
+          <div class="asset-list" role="listbox" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+            {#each filteredJsonFiles as file}
+              <button data-arrow-item class:active={selectedJsonKey === file.key} on:click={() => selectJsonFile(file, [], true)}>
+                <strong>{file.key}</strong>
+                <small>{file.path}</small>
+              </button>
+            {:else}
+              <div class="empty-row">No JSON files.</div>
+            {/each}
+          </div>
+        </aside>
+        <section class="asset-main">
+          {#if selectedJsonFile}
+            <div class="asset-toolbar json-search-toolbar" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+              <input bind:this={jsonTextSearchInput} placeholder="Search in JSON" value={jsonPathSearch} on:input={handleJsonSearchInput} on:keydown={(event) => { if (event.key === 'Enter') { event.preventDefault(); goJsonSearch(event.shiftKey ? -1 : 1) } }} />
+              <button data-arrow-item on:click={() => goJsonSearch(-1)} disabled={!jsonSearchMatches.length}>Prev</button>
+              <button data-arrow-item on:click={() => goJsonSearch(1)} disabled={!jsonSearchMatches.length}>Next</button>
+              <span class:dirty={jsonDirty} class:error={!jsonParseResult.ok}>{jsonParseResult.ok ? (jsonDirty ? 'dirty' : 'saved') : 'invalid json'}</span>
+            </div>
+            <div class="json-document" aria-label="JSON document editor">
+              <div class="json-document-title">
+                <code>{selectedJsonFile.key}</code>
+                <span>{selectedJsonFile.path} · {jsonLineCount} line{jsonLineCount === 1 ? '' : 's'}</span>
+              </div>
+              <div class="json-code-editor">
+                <div class="json-line-numbers" aria-hidden="true">
+                  <div class="json-line-number-window" style={`transform: translateY(${jsonVisibleGutterTop}px)`}>
+                    {#each jsonVisibleLineNumbers as lineNumber}
+                      <span class:active={jsonActiveLine === lineNumber}>{lineNumber}</span>
+                    {/each}
+                  </div>
+                </div>
+                <div class="json-code-area" bind:clientHeight={jsonEditorHeight}>
+                  <div class="json-active-line" style={`top: ${jsonActiveLineTop}px`}></div>
+                  <pre class="json-highlight" style={`transform: translate(${-jsonEditorScrollLeft}px, ${jsonVisibleTextTop}px)`}>{#each jsonSyntaxParts(jsonVisibleText) as part}<mark class={`json-token-${part.type}`}>{part.value}</mark>{/each}</pre>
+                  <textarea bind:this={jsonEditorTextarea} class="json-text-editor" value={jsonTextDraft} spellcheck="false" on:input={handleJsonTextInput} on:scroll={syncJsonEditorScroll} on:keydown={insertJsonTab} on:keyup={updateJsonActiveLine} on:click={updateJsonActiveLine} on:select={updateJsonActiveLine}></textarea>
+                </div>
+              </div>
+            </div>
+            {#if !jsonParseResult.ok}
+              <div class="json-error">{jsonParseResult.error}</div>
+            {:else if jsonPathSearch}
+              <div class="json-hint">{jsonSearchMatches.length ? `Match ${jsonSearchMatchIndex + 1} of ${jsonSearchMatches.length}` : 'No matches'} for <code>{jsonPathSearch}</code></div>
+            {:else if jsonNavigationHint}
+              <div class="json-hint">{jsonNavigationHint}</div>
+            {/if}
+          {:else}
+            <div class="empty-state">
+              <strong>No JSON file selected</strong>
+              <p>Open a workspace with `ref.json` entries.</p>
+            </div>
+          {/if}
+        </section>
+      </div>
+    </section>
+  {:else if tab === 'sprites'}
+    <section class="panel asset-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Sprites</h2>
+          <p>Browse every rendered sprite with its name and size.</p>
+        </div>
+      </div>
+      <div class="sprite-browser">
+        <div class="asset-toolbar" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+          <input bind:this={spriteSearchInput} placeholder="Search sprites" bind:value={spriteSearch} />
+          <span>{filteredSprites.length} sprite{filteredSprites.length === 1 ? '' : 's'}</span>
+        </div>
+        <div class="sprite-layout">
+          <div class="sprite-grid" role="listbox" tabindex="-1" aria-label="Sprites grid" on:keydown={handleArrowScopeKeydown}>
+            {#each filteredSprites as sprite}
+              <button class="sprite-card" data-arrow-item class:active={selectedSpriteName === sprite.name} on:click={() => selectSprite(sprite.name, true)}>
+                <span class="sprite-card-preview" style={spritePreviewStyle(sprite, 54)}></span>
+                <strong>{sprite.name}</strong>
+                <small>{sprite.width} x {sprite.height}</small>
+              </button>
+            {:else}
+              <div class="empty-state">
+                <strong>No sprites found</strong>
+                <p>Try a different search term.</p>
+              </div>
+            {/each}
+          </div>
+          <aside class="sprite-inspector">
+          {#if selectedSprite}
+            <div class="sprite-detail">
+              <div class="sprite-large" style={spritePreviewStyle(selectedSprite, 180)}></div>
+              <div class="table-info">
+                <span>Name</span><code>{selectedSprite.name}</code>
+                <span>Sheet</span><code>{selectedSprite.sheet_path}</code>
+                <span>Image</span><code>{selectedSprite.image_path}</code>
+                <span>Rect</span><code>x {selectedSprite.x}, y {selectedSprite.y}, w {selectedSprite.width}, h {selectedSprite.height}</code>
+                <span>Sheet size</span><code>{selectedSprite.sheet_width} x {selectedSprite.sheet_height}</code>
+              </div>
+            </div>
+          {:else}
+            <div class="empty-state">
+              <strong>No sprite selected</strong>
+              <p>Select a sprite from the sheet list.</p>
+            </div>
+          {/if}
+          </aside>
+        </div>
+      </div>
+    </section>
   {:else if tab === 'references'}
     <section class="panel">
       <div class="panel-header">
         <div>
-          <h2>Reference Dashboard</h2>
-          <p>Workspace-level reference health, broken links, unused keys, and cycles.</p>
+          <h2>References</h2>
+          <p>Inspect one key at a time: direct links, reverse links, recursive links, and broken references.</p>
         </div>
-        <button class="primary" on:click={analyzeRefs} disabled={!workspace}>Refresh</button>
+        <div class="row-actions">
+          <button on:click={() => selectedRow && loadReferenceDetails({ table: selectedTable, key: selectedRow.key })} disabled={!selectedRow}>Use current key</button>
+          <button class="primary" on:click={analyzeRefs} disabled={!workspace}>Refresh</button>
+        </div>
       </div>
-      <div class="dashboard-cards">
-        <div><strong>{referenceStats.edges}</strong><span>Total references</span></div>
-        <div><strong>{referenceStats.broken}</strong><span>Broken</span></div>
-        <div><strong>{referenceStats.unused}</strong><span>Unused keys</span></div>
-        <div><strong>{referenceStats.cycles}</strong><span>Cycles</span></div>
+      <div class="reference-picker">
+        <div class="combo" role="presentation" on:keydown={handleReferenceKeyKeydown} on:click|stopPropagation>
+          <input bind:this={referenceSearchInput} bind:value={referenceKeyInput} on:focus={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} on:input={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} placeholder="table#key" />
+          {#if referenceKeyOpen}
+            <div class="combo-menu">
+              {#each referenceKeyOptions as item, index}
+                <button class:active={index === referenceKeyIndex} on:mouseenter={() => (referenceKeyIndex = index)} on:click={() => chooseReferenceKeyOption(item)}>
+                  <strong>{item.label}</strong>
+                  <span>{comboPreviewValue(item)}</span>
+                </button>
+              {:else}
+                <div class="combo-empty">No keys found</div>
+              {/each}
+            </div>
+          {/if}
+        </div>
+        <button on:click={() => loadReferenceDetails(parseSourceRef(referenceKeyInput))} disabled={!workspace || !referenceKeyInput.trim()}>Inspect</button>
       </div>
-      {#if refs}
-        <div class="dashboard-grid">
+      {#if rowRefs}
+        <div class="dashboard-cards">
+          <div><strong>{rowRefs.outgoing.length}</strong><span>References</span></div>
+          <div><strong>{rowRefs.incoming.length}</strong><span>Referenced by</span></div>
+          <div><strong>{rowRefs.transitive_outgoing.length}</strong><span>Recursive out</span></div>
+          <div><strong>{rowRefs.broken.length}</strong><span>Broken</span></div>
+        </div>
+        <div class="dashboard-grid reference-grid">
           <section>
-            <h3>Broken references</h3>
-            {#each refs.broken.slice(0, 80) as edge}
-              <div class="dashboard-row bad">
-                <code>{edge.from.table}#{edge.from.key}</code>
+            <h3>References</h3>
+            {#each rowRefs.outgoing as edge}
+              <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'outgoing')} disabled={!edgeTargetRef(edge)}>
+                <code>{edgeLabel(edge)}</code>
                 <span>{edge.raw_text}</span>
                 <em>{edge.status}</em>
-              </div>
+              </button>
             {:else}
-              <div class="empty-row">No broken references.</div>
+              <div class="empty-row">This key does not reference another CSV key.</div>
             {/each}
           </section>
           <section>
-            <h3>Unused keys</h3>
-            {#each refs.unused.slice(0, 120) as item}
-              <div class="dashboard-row">
-                <code>{item.table}#{item.key}</code>
-              </div>
+            <h3>Referenced by</h3>
+            {#each rowRefs.incoming as edge}
+              <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'incoming')}>
+                <code>{edgeFromLabel(edge)}</code>
+                <span>{edge.raw_text}</span>
+                <em>{edge.status}</em>
+              </button>
             {:else}
-              <div class="empty-row">No unused keys.</div>
+              <div class="empty-row">No keys reference this key.</div>
             {/each}
           </section>
-          <section class="wide">
-            <h3>Cycles</h3>
-            {#each refs.cycles.slice(0, 40) as cycle}
-              <div class="dashboard-row warn">
-                <code>{cycle.join(' -> ')}</code>
-              </div>
+          <section>
+            <h3>Recursive references</h3>
+            {#each rowRefs.transitive_outgoing as edge}
+              <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'outgoing')} disabled={!edgeTargetRef(edge)}>
+                <code>{edgeLabel(edge)}</code>
+                <span>{edgeFromLabel(edge)}</span>
+                <em>{edge.status}</em>
+              </button>
             {:else}
-              <div class="empty-row">No recursive cycles detected.</div>
+              <div class="empty-row">No recursive outgoing CSV references.</div>
             {/each}
           </section>
+          <section>
+            <h3>Recursive referenced by</h3>
+            {#each rowRefs.transitive_incoming as edge}
+              <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'incoming')}>
+                <code>{edgeFromLabel(edge)}</code>
+                <span>{edge.raw_text}</span>
+                <em>{edge.status}</em>
+              </button>
+            {:else}
+              <div class="empty-row">No recursive incoming CSV references.</div>
+            {/each}
+          </section>
+        </div>
+        <div class="field-label">Open in editor</div>
+        <div class="reference-open-actions">
+          <button on:click={() => openNavigationLocation(referenceFocus, true)} disabled={!referenceFocus}>Open selected key</button>
         </div>
       {:else}
         <div class="empty-state">
-          <strong>No reference report yet</strong>
-          <p>Run reference analysis to inspect workspace dependencies.</p>
+          <strong>No key selected</strong>
+          <p>Select a key above or use the current editor key.</p>
         </div>
       {/if}
     </section>
@@ -1753,34 +3641,103 @@
       <div class="panel-header">
         <div>
           <h2>Issues</h2>
-          <p>Validation issues grouped by severity with table, key, language, and file context.</p>
+          <p>Validation issues grouped by the context you care about. Unused keys are ignored.</p>
         </div>
-        <button class="primary" on:click={validate} disabled={!workspace}>Validate</button>
+        <div class="row-actions">
+          <button on:click={() => previewIssueQuickFixSelection()} disabled={!selectedQuickFixableIssues.length}>Quick fix selected {selectedQuickFixableIssues.length || ''}</button>
+          <button class="primary" on:click={validate} disabled={!workspace}>Validate</button>
+        </div>
       </div>
       <div class="dashboard-cards">
-        {#each issueGroups as group}
-          <div>
-            <strong>{group.items.length}</strong>
-            <span>{group.title}</span>
-          </div>
-        {/each}
+        <div>
+          <strong>{issueSummary.all}</strong>
+          <span>Issues</span>
+        </div>
+        <div>
+          <strong>{issueSummary.error}</strong>
+          <span>Errors</span>
+        </div>
+        <div>
+          <strong>{issueSummary.warning}</strong>
+          <span>Warnings</span>
+        </div>
+        <div>
+          <strong>{issueSummary.info}</strong>
+          <span>Info</span>
+        </div>
+      </div>
+      <div class="issue-toolbar">
+        <input bind:this={issueSearchInput} placeholder="Search code, message, table, key, language, file" bind:value={issueSearch} />
+        <select bind:value={issueGroupBy}>
+          <option value="severity">Group by severity</option>
+          <option value="code">Group by code</option>
+          <option value="location">Group by file/table</option>
+          <option value="language">Group by language</option>
+        </select>
+        <select bind:value={issueSort}>
+          <option value="severity">Sort severity</option>
+          <option value="code">Sort code</option>
+          <option value="table">Sort table</option>
+          <option value="key">Sort key</option>
+          <option value="language">Sort language</option>
+        </select>
+        <button on:click={() => setAllIssueGroups(false)}>Expand</button>
+        <button on:click={() => setAllIssueGroups(true)}>Shrink</button>
       </div>
       <div class="issue-sections">
         {#each issueGroups as group}
           <section>
-            <h3>{group.title}</h3>
-            {#each group.items.slice(0, 200) as issue}
-              <div class="issue-row {issue.severity}">
-                <div>
-                  <strong>{issue.code}</strong>
-                  <span>{issue.message}</span>
+            <button class="issue-group-title" on:click={() => toggleIssueGroup(group.key)}>
+              <span>
+                <b>{collapsedIssueGroups[group.key] ? '›' : '⌄'}</b>
+                {group.title}
+              </span>
+              <em>{group.items.length}</em>
+            </button>
+            {#if !collapsedIssueGroups[group.key]}
+              {#each group.codeGroups as codeGroup}
+                <div class="issue-code-group">
+                  <div class="issue-code-title">
+                    <strong>{codeGroup.title}</strong>
+                    <span>{codeGroup.items.length}</span>
+                    {#if groupQuickFixableIssues(codeGroup).length}
+                      <button on:click={() => setIssueSelection(groupQuickFixableIssues(codeGroup), !allIssuesSelected(codeGroup.items))}>{allIssuesSelected(codeGroup.items) ? 'Deselect group' : 'Select group'}</button>
+                      {#each groupIssuesByFixType(codeGroup.items) as fixGroup}
+                        <button on:click={() => previewIssueQuickFixSelection(fixGroup.items)}>Fix {fixTypeLabel(fixGroup.type)} ({fixGroup.items.length})</button>
+                      {/each}
+                    {/if}
+                  </div>
+                  {#each codeGroup.items as issue}
+                    <div class="issue-row {issue.severity}" class:navigable={issue.table && issue.key} class:disabled={!issue.table || !issue.key} role="button" tabindex={issue.table && issue.key ? 0 : -1} on:click={() => navigateToIssue(issue)} on:keydown={(event) => { if ((event.key === 'Enter' || event.key === ' ') && issue.table && issue.key) navigateToIssue(issue) }}>
+                      <div class="issue-select">
+                        <input type="checkbox" checked={!!selectedIssueIds[issueId(issue)]} disabled={!issueQuickFix(issue)} on:click|stopPropagation on:change={(event) => toggleIssueSelection(issue, event.currentTarget.checked)} />
+                      </div>
+                      <div>
+                        <span>{issue.message}</span>
+                        {#if issue.languageLabel}
+                          <small>{issue.languageLabel}</small>
+                        {/if}
+                        {#if issueQuickFix(issue)}
+                          <em>{fixTypeLabel(issueQuickFix(issue).type)}: {issueQuickFix(issue).from} -> {issueQuickFix(issue).to}</em>
+                        {/if}
+                      </div>
+                      <div class="issue-side">
+                        <code>{issue.table || issue.file || 'workspace'}{issue.key ? `#${issue.key}` : ''}</code>
+                        {#if issueQuickFix(issue)}
+                          <button on:click|stopPropagation={() => previewIssueQuickFixSelection([issue])}>Preview fix</button>
+                        {/if}
+                      </div>
+                    </div>
+                  {/each}
                 </div>
-                <code>{issue.table || issue.file || 'workspace'}{issue.key ? `#${issue.key}` : ''}{issue.language ? ` · ${issue.language}` : ''}</code>
-              </div>
-            {:else}
-              <div class="empty-row">No {group.title.toLowerCase()}.</div>
-            {/each}
+              {/each}
+            {/if}
           </section>
+        {:else}
+          <div class="empty-state">
+            <strong>No issues found</strong>
+            <p>{issueSearch ? 'Try another search.' : 'Run validation or keep shipping.'}</p>
+          </div>
         {/each}
       </div>
     </section>
@@ -1789,19 +3746,40 @@
       <div class="panel-header">
         <div>
           <h2>Styles</h2>
-          <p>Available style definitions from the opened workspace.</p>
+          <p>Edit style definitions from `style.json`.</p>
+        </div>
+        <div class="row-actions">
+          <button on:click={createStyle} disabled={!workspace}>New style</button>
+          <button class="primary" on:click={saveStyles} disabled={!styleDirty || !workspace}>Save styles</button>
         </div>
       </div>
       {#if allStyles.length}
         <div class="style-catalog">
           {#each allStyles as item}
-            <article class="style-card">
+            <article class="style-card" class:selected={selectedStyleTheme === item.theme && selectedStyleName === item.name} data-style-theme={item.theme} data-style-name={item.name}>
               <div>
                 <strong>{item.name}</strong>
                 <span>{item.theme}</span>
               </div>
-              <p style={item.css}>{item.text}</p>
-              <code>{styleConfigText(item.config)}</code>
+              <p class="style-sample"><span>plain text before</span><b style={item.css}>{item.name} styled text</b><span>plain text after</span></p>
+              <div class="style-controls">
+                <label>
+                  <span>Color</span>
+                  <input type="color" value={colorInputValue(item.config.color)} on:input={(event) => updateStyleEntry(item.theme, item.name, { color: event.currentTarget.value })} />
+                </label>
+                <label>
+                  <span>Size</span>
+                  <input type="number" min="40" max="400" value={item.config.size || ''} placeholder="100" on:input={(event) => updateStyleEntry(item.theme, item.name, { size: event.currentTarget.value })} />
+                </label>
+                <div class="style-toggle-row">
+                  <button class:active={styleHasFlag(item.config, 'bold')} on:click={() => toggleStyleFlag(item.theme, item.name, 'bold')}>B</button>
+                  <button class:active={styleHasFlag(item.config, 'italic')} on:click={() => toggleStyleFlag(item.theme, item.name, 'italic')}>I</button>
+                </div>
+              </div>
+              <div class="style-card-actions">
+                <code>{styleConfigText(item.config)}</code>
+                <button class="danger" on:click={() => deleteStyle(item.theme, item.name)}>Delete</button>
+              </div>
             </article>
           {/each}
         </div>
@@ -1812,6 +3790,42 @@
         </div>
       {/if}
     </section>
+  {/if}
+
+  {#if quickFixModalOpen}
+    <div class="modal-backdrop nested-backdrop" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
+      <section class="nested-modal quick-fix-modal" role="dialog" aria-modal="true" tabindex="-1" on:wheel|stopPropagation on:pointerdown|stopPropagation>
+        <div class="modal-header">
+          <div>
+            <h2>Apply Quick Fixes</h2>
+            <p>{pendingQuickFixChanges.length} change{pendingQuickFixChanges.length === 1 ? '' : 's'} will be applied. Backups are created normally.</p>
+          </div>
+          <button on:click={closeQuickFixModal}>Close</button>
+        </div>
+        <div class="create-panel">
+          <div class="quick-fix-list">
+            {#each pendingQuickFixChanges as change}
+              <article class="quick-fix-card">
+                <div>
+                  <strong>{change.table}#{change.key}</strong>
+                  <span>{change.language || 'format'}</span>
+                </div>
+                <span class="quick-fix-type">{fixTypeLabel(change.fixType)}</span>
+                <code>{change.from} -> {change.to}</code>
+                <div class="quick-fix-diff">
+                  <span>{change.before}</span>
+                  <span>{change.after}</span>
+                </div>
+              </article>
+            {/each}
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="primary" on:click={applyPendingQuickFixes}>Apply fixes</button>
+          <button on:click={closeQuickFixModal}>Cancel</button>
+        </div>
+      </section>
+    </div>
   {/if}
 
   {#if creatingKey}
@@ -1848,16 +3862,20 @@
           {/if}
 
           {#if isFormatTable}
+            <label class="check-row">
+              <input type="checkbox" checked={useManualOverride} on:change={(event) => setTextMode(event.currentTarget.checked)} />
+              <span>Text mode</span>
+            </label>
             <label>
               <span>Source</span>
-              <div class="combo" role="presentation" on:keydown={handleSourceRefKeydown} on:click|stopPropagation>
-                <input value={newSourceRef} on:focus={() => { sourceRefOpen = true; sourceRefIndex = 0 }} on:input={(event) => { sourceRefOpen = true; sourceRefIndex = 0; updateSourceRef(event.currentTarget.value) }} placeholder="table#key or leave empty for source string" />
-                {#if sourceRefOpen}
+              <div class:disabled={useManualOverride} class="combo" role="presentation" on:keydown={handleSourceRefKeydown} on:click|stopPropagation>
+                <input value={newSourceRef} disabled={useManualOverride} on:focus={() => { if (!useManualOverride) { sourceRefOpen = true; sourceRefIndex = 0 } }} on:input={(event) => { sourceRefOpen = true; sourceRefIndex = 0; updateSourceRef(event.currentTarget.value) }} placeholder="table#key or leave empty for text mode" />
+                {#if sourceRefOpen && !useManualOverride}
                   <div class="combo-menu">
                     {#each sourceRefOptions as item, index}
                       <button class:active={index === sourceRefIndex} on:mouseenter={() => (sourceRefIndex = index)} on:click={() => chooseSourceOption(item)}>
                         <strong>{item.label}</strong>
-                        <span>{item.value}</span>
+                        <span>{comboPreviewValue(item)}</span>
                       </button>
                     {:else}
                       <div class="combo-empty">No source refs</div>
@@ -1866,9 +3884,13 @@
                 {/if}
               </div>
             </label>
-            <div class="source syntax-block">
-              {#each syntaxParts(selectedSourceValue || 'Choose table#key or type a source string manually below.') as part}
-                <mark class="syntax-{part.type}">{part.value}</mark>
+            <div class:disabled={useManualOverride} class="source rich-text">
+              {#each sourcePreviewParts as part}
+                {#if part.kind === 'sprite'}
+                  <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
+                {:else}
+                  <span class={part.classes} style={part.style}>{part.text}</span>
+                {/if}
               {/each}
             </div>
             {#if newArgNames.length}
@@ -1878,7 +3900,7 @@
                   <div class="arg-row" class:nested={nestedArgNames(newArgValues[arg]).length}>
                     <span>{arg}</span>
                     <input value={newArgValues[arg] || ''} on:input={(event) => updateNewArg(arg, event.currentTarget.value)} placeholder="Sample or raw arg value" />
-                    <code>{compactArgValue(newArgValues[arg])}</code>
+                    <code>{compactArgValue(argPreviewValue(arg))}</code>
                     <div class="mini-actions">
                       <button on:click={() => startEditArg(arg)}>Edit</button>
                     </div>
@@ -1886,14 +3908,27 @@
                 {/each}
               </div>
             {/if}
-            <label>
-              <span>{newSourceRef ? 'Manual override' : 'Source string'}</span>
-              <textarea bind:value={newValue} placeholder="Type the raw source string here when not using table#key."></textarea>
-            </label>
-            <div class="field-label inline">Rendered</div>
+            {#if useManualOverride || !newSourceRef}
+              <label>
+                <span>Text</span>
+                <textarea bind:value={newValue} placeholder="Type the raw source string here."></textarea>
+              </label>
+            {/if}
+            <div class="field-label inline label-row">
+              <span>Rendered</span>
+              <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+                {#each renderLanguages as language}
+                  <button data-arrow-item class:active={activeRenderLanguage === language} title={language} on:click={() => setRenderLanguage(language)}>{languageShortName(language)}</button>
+                {/each}
+              </div>
+            </div>
             <div class="rendered rich-text">
               {#each newPreviewParts as part}
-                <span class={part.classes} style={part.style}>{part.text}</span>
+                {#if part.kind === 'sprite'}
+                  <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
+                {:else}
+                  <span class={part.classes} style={part.style}>{part.text}</span>
+                {/if}
               {/each}
             </div>
             <div class="field-label inline">Issue report</div>
@@ -1908,10 +3943,21 @@
             {/if}
           {:else}
             <textarea bind:value={newValue} placeholder="Type the source string for this key."></textarea>
-            <div class="field-label inline">Rendered</div>
+            <div class="field-label inline label-row">
+              <span>Rendered</span>
+              <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+                {#each renderLanguages as language}
+                  <button data-arrow-item class:active={activeRenderLanguage === language} title={language} on:click={() => setRenderLanguage(language)}>{languageShortName(language)}</button>
+                {/each}
+              </div>
+            </div>
             <div class="rendered rich-text">
               {#each newPreviewParts as part}
-                <span class={part.classes} style={part.style}>{part.text}</span>
+                {#if part.kind === 'sprite'}
+                  <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
+                {:else}
+                  <span class={part.classes} style={part.style}>{part.text}</span>
+                {/if}
               {/each}
             </div>
             <div class="field-label inline">Issue report</div>

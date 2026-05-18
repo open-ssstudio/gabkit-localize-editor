@@ -4,6 +4,7 @@ use crate::references::build_reference_report;
 use crate::workspace::Workspace;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
+use std::fs;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PreviewResult {
@@ -25,6 +26,7 @@ pub struct PlaceholderMapping {
 pub fn validate_workspace(workspace: &Workspace) -> DiagnosticReport {
     let mut report = workspace.load_report.clone();
     validate_syntax(workspace, &mut report);
+    validate_sprites(workspace, &mut report);
     validate_placeholders(workspace, &mut report);
     validate_references(workspace, &mut report);
     report
@@ -163,6 +165,164 @@ fn validate_placeholders(workspace: &Workspace, report: &mut DiagnosticReport) {
             }
         }
     }
+}
+
+fn validate_sprites(workspace: &Workspace, report: &mut DiagnosticReport) {
+    let sprites = sprite_names(workspace);
+    if sprites.is_empty() {
+        return;
+    }
+    for table in workspace.tables.values() {
+        for entry in table.entries.values() {
+            for (language, value) in &entry.values {
+                validate_value_sprites(
+                    report,
+                    &table.key,
+                    &entry.key,
+                    Some(language),
+                    value,
+                    &sprites,
+                );
+            }
+            if let Some(format) = &entry.format {
+                validate_value_sprites(report, &table.key, &entry.key, None, format, &sprites);
+            }
+        }
+    }
+}
+
+fn validate_value_sprites(
+    report: &mut DiagnosticReport,
+    table: &str,
+    key: &str,
+    language: Option<&str>,
+    value: &str,
+    sprites: &BTreeSet<String>,
+) {
+    for (name, span) in sprite_references(value) {
+        if sprites.contains(&name) {
+            continue;
+        }
+        let suggestion = closest_sprite_name(&name, sprites);
+        let message = suggestion
+            .as_deref()
+            .map(|item| format!("Sprite \"{name}\" does not exist. Did you mean \"{item}\"?"))
+            .unwrap_or_else(|| format!("Sprite \"{name}\" does not exist."));
+        report.push(
+            Diagnostic::error("missing_sprite", message)
+                .at_entry(table, key, language)
+                .at_span(span),
+        );
+    }
+}
+
+fn sprite_names(workspace: &Workspace) -> BTreeSet<String> {
+    let mut names = BTreeSet::new();
+    let sprites_dir = workspace.root.join("sprites");
+    let Ok(entries) = fs::read_dir(sprites_dir) else {
+        return names;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.extension().and_then(|ext| ext.to_str()) != Some("tpsheet") {
+            continue;
+        }
+        let Ok(text) = fs::read_to_string(path) else {
+            continue;
+        };
+        for line in text.lines().map(str::trim) {
+            if line.is_empty() || line.starts_with(':') || line.starts_with('#') {
+                continue;
+            }
+            if let Some(name) = line
+                .split(';')
+                .next()
+                .map(str::trim)
+                .filter(|name| !name.is_empty())
+            {
+                names.insert(name.to_string());
+            }
+        }
+    }
+    names
+}
+
+fn sprite_references(value: &str) -> Vec<(String, (usize, usize))> {
+    let mut refs = Vec::new();
+    let mut search_from = 0;
+    while let Some(offset) = value[search_from..].find("<sprite") {
+        let start = search_from + offset;
+        let Some(end_offset) = value[start..].find('>') else {
+            break;
+        };
+        let end = start + end_offset + 1;
+        let tag = &value[start..end];
+        if let Some(name) = sprite_name_from_tag(tag) {
+            refs.push((name, (start, end)));
+        }
+        search_from = end;
+    }
+    refs
+}
+
+fn sprite_name_from_tag(tag: &str) -> Option<String> {
+    let attrs = tag.strip_prefix("<sprite")?.trim_end_matches('>').trim();
+    let name_at = attrs.find("name")?;
+    let after_name = attrs[name_at + 4..].trim_start();
+    let value = after_name.strip_prefix('=')?.trim_start();
+    if let Some(rest) = value.strip_prefix('"') {
+        return rest
+            .split('"')
+            .next()
+            .filter(|name| !name.is_empty())
+            .map(str::to_string);
+    }
+    if let Some(rest) = value.strip_prefix('\'') {
+        return rest
+            .split('\'')
+            .next()
+            .filter(|name| !name.is_empty())
+            .map(str::to_string);
+    }
+    value
+        .split_whitespace()
+        .next()
+        .map(|name| name.trim_end_matches('/'))
+        .filter(|name| !name.is_empty())
+        .map(str::to_string)
+}
+
+fn closest_sprite_name(name: &str, sprites: &BTreeSet<String>) -> Option<String> {
+    let mut best = None::<(usize, String)>;
+    let lower = name.to_lowercase();
+    for sprite in sprites {
+        let score = levenshtein(&lower, &sprite.to_lowercase());
+        if score <= 3 || lower == sprite.to_lowercase() {
+            match &best {
+                Some((best_score, _)) if score >= *best_score => {}
+                _ => best = Some((score, sprite.clone())),
+            }
+        }
+    }
+    best.map(|(_, sprite)| sprite)
+}
+
+fn levenshtein(a: &str, b: &str) -> usize {
+    let mut costs = (0..=b.chars().count()).collect::<Vec<_>>();
+    for (i, ca) in a.chars().enumerate() {
+        let mut last = i;
+        costs[0] = i + 1;
+        for (j, cb) in b.chars().enumerate() {
+            let old = costs[j + 1];
+            costs[j + 1] = if ca == cb {
+                last
+            } else {
+                1 + last.min(costs[j]).min(costs[j + 1])
+            };
+            last = old;
+        }
+    }
+    costs[b.chars().count()]
 }
 
 fn validate_references(workspace: &Workspace, report: &mut DiagnosticReport) {

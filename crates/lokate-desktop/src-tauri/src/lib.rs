@@ -1,4 +1,5 @@
 use lokate_core::{
+    atomic_write,
     build_reference_report, create_format_row as core_create_format_row,
     create_translator_row as core_create_translator_row, delete_row as core_delete_row,
     duplicate_row as core_duplicate_row, export_package as core_export_package,
@@ -32,6 +33,27 @@ struct CompletionItem {
     kind: String,
     label: String,
     value: String,
+    preview: String,
+}
+
+#[derive(Debug, Serialize)]
+struct SpriteEntry {
+    name: String,
+    image_path: String,
+    sheet_path: String,
+    x: u32,
+    y: u32,
+    width: u32,
+    height: u32,
+    sheet_width: u32,
+    sheet_height: u32,
+}
+
+#[derive(Debug, Serialize)]
+struct JsonFileEntry {
+    key: String,
+    path: String,
+    value: Value,
 }
 
 #[tauri::command]
@@ -109,6 +131,52 @@ fn key_refs(path: String, table: String, key: String) -> Result<KeyReferenceRepo
 }
 
 #[tauri::command]
+fn json_files(path: String) -> Result<Vec<JsonFileEntry>, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    let mut files = Vec::new();
+    for reference in &ws.refs {
+        let value = ws
+            .json_sources
+            .get(&reference.key)
+            .cloned()
+            .unwrap_or(Value::Null);
+        files.push(JsonFileEntry {
+            key: reference.key.clone(),
+            path: reference.path.clone(),
+            value,
+        });
+    }
+    Ok(files)
+}
+
+#[tauri::command]
+fn save_json_file(path: String, key: String, value: Value) -> Result<String, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    let reference = ws
+        .refs
+        .iter()
+        .find(|reference| reference.key == key)
+        .ok_or_else(|| format!("json reference {key} not found"))?;
+    let full_path = PathBuf::from(&path).join(&reference.path);
+    let backup = backup_plain_file(&PathBuf::from(&path), &full_path)?;
+    let bytes = serde_json::to_vec_pretty(&value).map_err(|err| err.to_string())?;
+    atomic_write(&full_path, &bytes).map_err(|err| err.to_string())?;
+    Ok(backup)
+}
+
+#[tauri::command]
+fn save_styles(
+    path: String,
+    styles: BTreeMap<String, BTreeMap<String, StyleEntry>>,
+) -> Result<String, String> {
+    let full_path = PathBuf::from(&path).join("style.json");
+    let backup = backup_plain_file(&PathBuf::from(&path), &full_path)?;
+    let bytes = serde_json::to_vec_pretty(&styles).map_err(|err| err.to_string())?;
+    atomic_write(&full_path, &bytes).map_err(|err| err.to_string())?;
+    Ok(backup)
+}
+
+#[tauri::command]
 fn completion_items(path: String, query: Option<String>) -> Result<Vec<CompletionItem>, String> {
     let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
     let query = query.unwrap_or_default().to_lowercase();
@@ -122,6 +190,24 @@ fn completion_items(path: String, query: Option<String>) -> Result<Vec<Completio
                     kind: "reference".to_string(),
                     label: format!("{}#{}", table.key, key),
                     value,
+                    preview: table
+                        .entries
+                        .get(key)
+                        .and_then(|entry| {
+                            entry
+                                .values
+                                .get(&ws.source_language)
+                                .cloned()
+                                .or_else(|| entry.format.clone())
+                                .or_else(|| {
+                                    entry
+                                        .values
+                                        .values()
+                                        .find(|value| !value.is_empty())
+                                        .cloned()
+                                })
+                        })
+                        .unwrap_or_default(),
                 });
             }
         }
@@ -133,6 +219,26 @@ fn completion_items(path: String, query: Option<String>) -> Result<Vec<Completio
 
     items.sort_by(|a, b| a.label.cmp(&b.label));
     Ok(items)
+}
+
+#[tauri::command]
+fn sprite_catalog(path: String) -> Result<Vec<SpriteEntry>, String> {
+    let root = PathBuf::from(path);
+    let sprites_dir = root.join("sprites");
+    let mut sprites = Vec::new();
+    if !sprites_dir.exists() {
+        return Ok(sprites);
+    }
+    let entries = std::fs::read_dir(&sprites_dir).map_err(|err| err.to_string())?;
+    for entry in entries {
+        let sheet_path = entry.map_err(|err| err.to_string())?.path();
+        if sheet_path.extension().and_then(|ext| ext.to_str()) != Some("tpsheet") {
+            continue;
+        }
+        parse_tpsheet(&root, &sheet_path, &mut sprites)?;
+    }
+    sprites.sort_by(|a, b| a.name.cmp(&b.name));
+    Ok(sprites)
 }
 
 #[tauri::command]
@@ -329,7 +435,11 @@ pub fn run() {
             resolve_preview,
             analyze_refs,
             key_refs,
+            json_files,
+            save_json_file,
+            save_styles,
             completion_items,
+            sprite_catalog,
             generate_workspace,
             update_translator_cell,
             update_format_row,
@@ -393,14 +503,105 @@ fn flatten_json_paths(
             if path.is_empty() {
                 return;
             }
-            let value = format!("[json.{}.{}]", file, path.join("."));
-            if query.is_empty() || value.to_lowercase().contains(query) {
+            let token = format!("[json.{}.{}]", file, path.join("."));
+            if query.is_empty() || token.to_lowercase().contains(query) {
                 items.push(CompletionItem {
                     kind: "json".to_string(),
                     label: format!("{}.{}", file, path.join(".")),
-                    value,
+                    value: token,
+                    preview: json_preview_value(value),
                 });
             }
         }
     }
+}
+
+fn json_preview_value(value: &Value) -> String {
+    match value {
+        Value::Null => String::new(),
+        Value::Bool(value) => value.to_string(),
+        Value::Number(value) => value.to_string(),
+        Value::String(value) => value.clone(),
+        _ => value.to_string(),
+    }
+}
+
+fn backup_plain_file(root: &Path, path: &Path) -> Result<String, String> {
+    let dir = root.join(".lokate").join("snapshots");
+    std::fs::create_dir_all(&dir).map_err(|err| err.to_string())?;
+    let name = path
+        .file_name()
+        .and_then(|value| value.to_str())
+        .unwrap_or("json");
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(|err| err.to_string())?
+        .as_secs();
+    let backup = dir.join(format!("{stamp}-{name}.bak"));
+    if path.exists() {
+        std::fs::copy(path, &backup).map_err(|err| err.to_string())?;
+    }
+    Ok(backup.display().to_string())
+}
+
+fn parse_tpsheet(
+    root: &Path,
+    sheet_path: &Path,
+    sprites: &mut Vec<SpriteEntry>,
+) -> Result<(), String> {
+    let text = std::fs::read_to_string(sheet_path).map_err(|err| err.to_string())?;
+    let mut texture = None::<String>;
+    let mut sheet_width = 0u32;
+    let mut sheet_height = 0u32;
+    for line in text.lines().map(str::trim) {
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        if let Some(value) = line.strip_prefix(":texture=") {
+            texture = Some(value.trim().to_string());
+            continue;
+        }
+        if let Some(value) = line.strip_prefix(":size=") {
+            let mut parts = value.split('x');
+            sheet_width = parts.next().and_then(|item| item.parse().ok()).unwrap_or(0);
+            sheet_height = parts.next().and_then(|item| item.parse().ok()).unwrap_or(0);
+            continue;
+        }
+        if line.starts_with(':') {
+            continue;
+        }
+        let Some(texture) = texture.as_deref() else {
+            continue;
+        };
+        let fields = line.split(';').map(str::trim).collect::<Vec<_>>();
+        if fields.len() < 5 {
+            continue;
+        }
+        let Some(parent) = sheet_path.parent() else {
+            continue;
+        };
+        let image_path = parent.join(texture);
+        let image_path = image_path
+            .strip_prefix(root)
+            .unwrap_or(&image_path)
+            .to_string_lossy()
+            .replace('\\', "/");
+        let sheet_path = sheet_path
+            .strip_prefix(root)
+            .unwrap_or(sheet_path)
+            .to_string_lossy()
+            .replace('\\', "/");
+        sprites.push(SpriteEntry {
+            name: fields[0].to_string(),
+            image_path,
+            sheet_path,
+            x: fields[1].parse().unwrap_or(0),
+            y: fields[2].parse().unwrap_or(0),
+            width: fields[3].parse().unwrap_or(0),
+            height: fields[4].parse().unwrap_or(0),
+            sheet_width,
+            sheet_height,
+        });
+    }
+    Ok(())
 }

@@ -1,7 +1,7 @@
 {
   "$namespace": "SkillData",
   "equipment_skill_3001": {
-    "PercentStatGain": 0.1
+    "PercentStatGain": 0.123
   },
   "equipment_skill_3002": {
     "PercentStatGain": 0.1
@@ -60,8 +60,8 @@
     "CoinGain": 50
   },
   "equipment_skill_3019": {
-    "Upto": 3,
     "AmountClaw": 1,
+    "Upto": 3,
     "UptoTime": 3
   },
   "equipment_skill_3020": {
@@ -71,8 +71,8 @@
     "CoinRefund": 0.6
   },
   "equipment_skill_3022": {
-    "PurchasePrice": 50,
-    "PercentReduce": 0.5
+    "PercentReduce": 0.5,
+    "PurchasePrice": 50
   },
   "equipment_skill_3023": {
     "CoinGain": 10
@@ -149,8 +149,8 @@
     "CoinOwe": 50
   },
   "equipment_skill_3050": {
-    "AmountItem": 3,
     "AmountClaw": 1,
+    "AmountItem": 3,
     "UptoTime": 2
   },
   "equipment_skill_3051": {
@@ -196,20 +196,20 @@
     "ItemRewardUpgradeRate": 0.5
   },
   "equipment_skill_3066": {
-    "PurchasePrice": 150,
     "PercentReduce": 0.7,
-    "PerkReduce": 1
+    "PerkReduce": 1,
+    "PurchasePrice": 150
   },
   "equipment_skill_3068": {
     "ItemBeginRunRewardAmount": 3,
     "PerkBeginRunRewardAmount": 2
   },
   "equipment_skill_3069": {
-    "StageEventStatMultiplier": 1.0
+    "StageEventStatMultiplier": 1
   },
   "equipment_skill_3070": {
-    "UpgradeRate": 0.5,
-    "ItemAmount": 1
+    "ItemAmount": 1,
+    "UpgradeRate": 0.5
   },
   "equipment_skill_3071": {
     "CoinLose": 20,
@@ -233,8 +233,7 @@
     "ATKIncrease": 0.05
   },
   "equipment_skill_3082": {
-    "PassiveGain":
-    {
+    "PassiveGain": {
       "Id": 207,
       "Stack": 1
     }
@@ -255,8 +254,8 @@
     "PerkGemAmount": 2
   },
   "equipment_skill_3091": {
-    "PerkGemAmount": 1,
-    "PercentStatGain": 0.15
+    "PercentStatGain": 0.15,
+    "PerkGemAmount": 1
   },
   "equipment_skill_3092": {
     "PercentDamage": 0.25

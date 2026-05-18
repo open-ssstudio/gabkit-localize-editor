@@ -1,0 +1,64 @@
+#
+# Sprite sheet data for Unity.
+#
+# To import these sprites into your Unity project, download "TexturePackerImporter":
+# https://assetstore.unity.com/packages/tools/sprite-management/texturepacker-importer-16641
+#
+# created with Free texture packer v0.6.7
+# http://free-tex-packer.com
+#
+:format=40300
+:texture=icon_economy_spritesheet.png
+:size=392x392
+:pivotpoints=enabled
+:borders=disabled
+
+icon_ccy_RecipePiece_1193_56;0;336;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_7Dxp_56;56;336;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_CacheRandomEquip_56;0;280;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_CacheRandomMaterial_56;56;280;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_CacheRandom_56;112;336;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_CacheSelectEquipS_56;112;280;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_CacheSelectEquip_56;0;224;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_CacheSelectMaterial_56;56;224;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_CacheSelect_56;112;224;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_Fertilizer_01_56;168;336;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_FishingPermit_56;168;280;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_GemExtract_56;168;224;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_GiftTicket_01_56;0;168;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_GiftTicket_03_56;56;168;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_GiftTicket_04_56;112;168;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_NormalHook_56;168;168;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_PachinkoBall_01-01_56;224;336;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_PachinkoBall_01-02_56;224;280;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_RecipePiece_1078_56;224;224;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_RecipePiece_1121_56;224;168;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_RecipePiece_1122_56;0;112;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_RecipePiece_1124_56;56;112;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_RecipePiece_1125_56;112;112;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_RecipePiece_1134_56;168;112;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_CacheRandomEquipS_56;224;112;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_RecipePiece_1194_56;280;336;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_SeedPack_01_56;280;280;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_ShardAmulet_56;280;224;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_ShardArmor_56;280;168;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_ShardBoot_56;280;112;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_ShardHelmet_56;0;56;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_ShardRing_56;56;56;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_ShardWeapon_56;112;56;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_SuperHook_56;168;56;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_coin_56;224;56;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_craftgem_56;280;56;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_cxp_mage_56;336;336;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_cxp_rogue_56;336;280;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_cxp_warrior_56;336;224;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_diamond_56;336;168;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_energy_56;336;112;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_gold_56;336;56;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_hero-shard_56;0;0;56;56; 0.5;0.5; 0;0;0;0
+icon_ccy_perkgem_56;56;0;56;56; 0.5;0.5; 0;0;0;0
+icon_exp_account_56;112;0;56;56; 0.5;0.5; 0;0;0;0
+icon_gacha_K-golden_56;168;0;56;56; 0.5;0.5; 0;0;0;0
+icon_gacha_K-legendary_56;224;0;56;56; 0.5;0.5; 0;0;0;0
+icon_gacha_K-rotate_56;280;0;56;56; 0.5;0.5; 0;0;0;0
+icon_gacha_K-silver_56;336;0;56;56; 0.5;0.5; 0;0;0;0

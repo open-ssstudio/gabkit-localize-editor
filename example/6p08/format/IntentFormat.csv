@@ -2,7 +2,7 @@ Key,Format
 intent_101_des,[:[intent_format#deal_you]::[json.intent_const.intent_101.ATKPercent:P]:]
 intent_101_name,[intent_format#intent_strike]
 intent_102_des,[:[intent_format#deal_you]::[json.intent_const.intent_102.ATKPercent:P]:]
-intent_102_name,[intent_format#intent_strike]
+intent_102_name,[intent_format#intenasdt_strike]
 intent_103_des,[:[intent_format#deal_you]::[json.intent_const.intent_103.ATKPercent:P]:]
 intent_103_name,[intent_format#intent_strike]
 intent_104_des,[:[intent_format#deal_pierce_you]::[json.intent_const.intent_104.ATKPercent:P]::[keyword#103]:]

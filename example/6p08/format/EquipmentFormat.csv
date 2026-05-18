@@ -50,7 +50,7 @@ equipment_skill_3045_des,[:[passive_format#adv_gain_curr]::[json.skill_const.equ
 equipment_skill_3046_des,[:[passive_format#reduce_boss]::[json.skill_const.equipment_skill_3046.PercentReduce:P]:]
 equipment_skill_3047_des,[:[passive_format#reduce_non_boss]::[json.skill_const.equipment_skill_3047.PercentReduce:P]:]
 equipment_skill_3048_des,[:[passive_format#inc_damge_boss]::[json.skill_const.equipment_skill_3048.PercentIncrease:P]:]
-equipment_skill_3049_des,[:[passive_format#own_coin]::[json.skill_const.equipment_skill_3049.CoinOwe]::[icon#coin]:]
+equipment_skill_3049_des,[:[passive_format#own_coin]::[json.skill_const.equipment_skill_3049.CoinOwe]::[icon#coinasdsd]:]
 equipment_skill_3050_des,"[:[passive_format#grab_diff_mate]::[json.skill_const.equipment_skill_3050.AmountItem]::[json.skill_const.equipment_skill_3050.AmountClaw]::[item#1023]:]
 [:[passive_format#up_to_battle]::[json.skill_const.equipment_skill_3050.UptoTime]:]
 "
@@ -70,7 +70,7 @@ equipment_skill_3062_des,[:[passive_format#leav_event_gain_curr]::[json.skill_co
 equipment_skill_3063_des,[:[passive_format#adv_gain_atk_def_ha]::[json.skill_const.equipment_skill_3063.PercentStatGain:P]::[icon#maxhealth]:]
 equipment_skill_3064_des,[:[passive_format#skip_extra_coin]::[json.skill_const.equipment_skill_3064.CoinGain]::[icon#coin]:]
 equipment_skill_3065_des,[:[passive_format#Skill3065_des]::[json.skill_const.equipment_skill_3065.ItemRewardUpgradeRate:P]:]
-equipment_skill_3066_des,[:[passive_format#Skill3066_des]::[json.skill_const.equipment_skill_3066.PurchasePrice]::[icon#coin]::[json.skill_const.equipment_skill_3066.PercentReduce:P]::[json.skill_const.equipment_skill_3066.PerkReduce]::[icon#perkgem]:]
+equipment_skill_3066_des,[:[passive_format#Skill3066_des]::[json.skill_const.equipment_skill_3066.PurchasePrice]::[icon#coin]::[json.skill_const.equipment_skill_3066.PercentReduce:P]::[json.skill_const.equipment_skill_3066.PerkReduce]::[icon#perkgemasd]:]
 equipment_skill_3067_des,[:[passive_format#Skill3067_des]::[general#uncommon]:]
 equipment_skill_3068_des,[:[passive_format#Skill3068_des]::[json.skill_const.equipment_skill_3068.ItemBeginRunRewardAmount]::[json.skill_const.equipment_skill_3068.PerkBeginRunRewardAmount]:]
 equipment_skill_3069_des,[:[passive_format#Skill3069_des]::[json.skill_const.equipment_skill_3069.StageEventStatMultiplier:P]:]
@@ -102,3 +102,5 @@ equipment_skill_3093_des,[:[passive_format#Skill3093_des]::[json.skill_const.equ
 equipment_skill_3094_des,[:[passive_format#after_battle_stat_des]::[json.skill_const.equipment_skill_3094.StatGain:P]::[stageevent#key-text-crit]:]
 equipment_skill_3095_des,[passive_format#Skill3095_des]
 test_key,[:[item#add_random]::123::1034:]
+new_key,[:[item#add_random]::[accountsystemtranslator#account_already_linked]::10:]
+asddddd,[:[item#add_random]::[json.intent_const.intent_101.ATKPercent]::10:]
