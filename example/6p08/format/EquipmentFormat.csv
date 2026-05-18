@@ -1,4 +1,4 @@
-Key,English(en)
+Key,Format
 equipment_skill_3001_des,[:[passive_format#gain_atk]::[json.skill_const.equipment_skill_3001.PercentStatGain:P]:]
 equipment_skill_3002_des,[:[passive_format#gain_hp]::[json.skill_const.equipment_skill_3002.PercentStatGain:P]:]
 equipment_skill_3003_des,[:[passive_format#gain_def]::[json.skill_const.equipment_skill_3003.PercentStatGain:P]:]
@@ -101,3 +101,4 @@ equipment_skill_3092_des,[:[passive_format#Skill3092_des]::[json.skill_const.equ
 equipment_skill_3093_des,[:[passive_format#Skill3093_des]::[json.skill_const.equipment_skill_3093.StatGain:P]::[stageevent#key-text-crit]:]
 equipment_skill_3094_des,[:[passive_format#after_battle_stat_des]::[json.skill_const.equipment_skill_3094.StatGain:P]::[stageevent#key-text-crit]:]
 equipment_skill_3095_des,[passive_format#Skill3095_des]
+test_key,[:[item#add_random]::123::1034:]

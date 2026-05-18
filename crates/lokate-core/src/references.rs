@@ -193,29 +193,7 @@ pub fn analyze_value_references(
                     status: status.to_string(),
                 });
             }
-            Token::StyleOpen { style, raw, span } => {
-                let theme = "default_hightlight1".to_string();
-                let style = style.unwrap_or_else(|| theme.clone());
-                let status = if style == theme {
-                    "ok"
-                } else if workspace
-                    .styles
-                    .get(&theme)
-                    .is_some_and(|theme_styles| theme_styles.contains_key(&style))
-                {
-                    "ok"
-                } else {
-                    "missing_style"
-                };
-                edges.push(ReferenceEdge {
-                    from: from.clone(),
-                    to: ReferenceTarget::Style { theme, style },
-                    kind: "style".to_string(),
-                    raw_text: raw,
-                    span,
-                    status: status.to_string(),
-                });
-            }
+            Token::StyleOpen { .. } => {}
             Token::FormatExpression {
                 format, raw, span, ..
             } => {

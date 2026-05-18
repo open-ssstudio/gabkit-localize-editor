@@ -86,6 +86,8 @@ pub fn parse_text(input: &str) -> Vec<Token> {
             parse_format(input, i)
         } else if rest.starts_with("[json.") || rest.starts_with("[j.") {
             parse_json(input, i)
+        } else if rest.starts_with("[") {
+            parse_square_reference(input, i)
         } else if rest.starts_with("{") {
             parse_brace(input, i)
         } else if rest.starts_with("<style") || rest.starts_with("</style") {
@@ -158,6 +160,27 @@ fn parse_brace(input: &str, start: usize) -> Option<Token> {
     }
     Some(Token::Placeholder {
         name: content.to_string(),
+        raw: raw.to_string(),
+        span: (start, end),
+    })
+}
+
+fn parse_square_reference(input: &str, start: usize) -> Option<Token> {
+    let end_rel = input[start + 1..].find(']')?;
+    let end = start + 1 + end_rel + 1;
+    let raw = &input[start..end];
+    let content = &input[start + 1..end - 1];
+    let (table, key) = content.split_once('#')?;
+    if table.is_empty() || key.is_empty() {
+        return Some(Token::Malformed {
+            message: "invalid csv reference".to_string(),
+            raw: raw.to_string(),
+            span: (start, end),
+        });
+    }
+    Some(Token::CsvReference {
+        table: table.to_lowercase(),
+        key: key.to_string(),
         raw: raw.to_string(),
         span: (start, end),
     })
@@ -292,5 +315,13 @@ mod tests {
             |t| matches!(t, Token::StyleOpen { style, .. } if style.as_deref() == Some("info"))
         ));
         assert!(tokens.iter().any(|t| matches!(t, Token::StyleClose { .. })));
+    }
+
+    #[test]
+    fn parses_square_csv_reference() {
+        let tokens = parse_text("Use [spell_format#spell_des_11]");
+        assert!(tokens
+            .iter()
+            .any(|t| matches!(t, Token::CsvReference { table, key, .. } if table == "spell_format" && key == "spell_des_11")));
     }
 }

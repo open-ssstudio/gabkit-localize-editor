@@ -1,4 +1,4 @@
-Key,English(en)
+Key,Format
 intent_101_des,[:[intent_format#deal_you]::[json.intent_const.intent_101.ATKPercent:P]:]
 intent_101_name,[intent_format#intent_strike]
 intent_102_des,[:[intent_format#deal_you]::[json.intent_const.intent_102.ATKPercent:P]:]

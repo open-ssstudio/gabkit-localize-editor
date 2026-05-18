@@ -12,7 +12,7 @@ delete_account,81029758976,Delete Account,loại bỏ tài khoản,删除账号,
 dont_have_account,80799072256,Don't have an account? <color=#dd7724>Sign up</color>,Bạn chưa có tài khoản? <color=#dd7724>Đăng ký</color>,没有账号？<color=#dd7724>注册</color>,沒有帳號？<color=#dd7724>註冊</color>,Vous n'avez pas de compte ? <color=#dd7724>S'inscrire</color>,アカウントをお持ちでない場合は <color=#dd7724>新規登録</color>
 email_already_taken,92677978136576,"<color=#e55652>Email already taken, please use a different one</color>","<color=#e55652>Email đã được sử dụng, vui lòng sử dụng email khác</color>",<color=#e55652>邮箱已被使用，请换一个</color>,<color=#e55652>電子郵件已被使用，請換一個</color>,"<color=#e55652>Email déjà pris, veuillez en utiliser un autre</color>",<color=#e55652>このメールアドレスは既に使用されております。別のものをご利用ください</color>
 email_tile,80811655168,Please enter your Email,Vui lòng nhập Email của bạn,请输入邮箱,請輸入電子郵件,Veuillez saisir votre adresse électronique,メールアドレスをご入力ください
-enter_code,81088479232,Enter code,Nhập mã,输入验证码,輸入驗證碼,Saisir le code,認証コードをご入力ください
+enter_code,81088479232,Enter code,Nhập mã 123,输入验证码,輸入驗證碼,Saisir le code,認証コードをご入力ください
 enter_code_title,81080090624,Please enter the code that has been sent to the email of your Hexpion account,Vui lòng nhập mã đã được gửi đến email của tài khoản Hexpion của bạn,请输入已发送至您 Hexpion 账号邮箱的验证码,請輸入已傳送至您 Hexpion 帳號信箱的驗證碼,Veuillez saisir le code qui vous a été envoyé à l'adresse électronique de votre compte Hexpion.,Hexpionアカウントに登録されたメールアドレス宛に送信されたコードをご入力ください
 enter_email,80815849472,Enter email,Nhập email,输入邮箱,輸入電子郵件,Saisir l'adresse électronique,メールアドレスをご入力ください
 enter_password,80828432384,Enter password,Nhập mật khẩu,输入密码,輸入密碼,Saisir le mot de passe,パスワードをご入力ください
@@ -73,3 +73,4 @@ ask_to_save,,"It’s been a while that you not save the game, want to save right
 do_it_later,,I'll do it later,Tôi sẽ làm sau.,以后再说,稍後再說,Je le ferai plus tard,後で行います
 user_name,,User Name,Tên người dùng,用户名,使用者名稱,Nom d'utilisateur,ユーザー名
 copy_to_clipboard,,Copy to clipboard,Sao chép vào clipboard,复制到剪贴板,複製到剪貼簿,Copier dans le presse-papiers,クリップボードにコピー
+test,,,asd,,,,

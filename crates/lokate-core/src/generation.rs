@@ -90,6 +90,21 @@ pub fn resolve_value(
     value: &str,
     language: &str,
 ) -> String {
+    resolve_value_internal(workspace, current_table, current_table, value, language, 0)
+}
+
+fn resolve_value_internal(
+    workspace: &Workspace,
+    resolving_table: &str,
+    style_table: &str,
+    value: &str,
+    language: &str,
+    depth: usize,
+) -> String {
+    if depth > 32 {
+        return value.to_string();
+    }
+
     let mut output = String::new();
     let mut style_stack = Vec::new();
     for token in parse_text(value) {
@@ -108,11 +123,14 @@ pub fn resolve_value(
                         .cloned()
                         .or_else(|| entry.format.clone())
                         .unwrap_or_default();
-                    let nested = if table == current_table {
-                        replacement
-                    } else {
-                        resolve_value(workspace, &table, &replacement, language)
-                    };
+                    let nested = resolve_value_internal(
+                        workspace,
+                        &table,
+                        style_table,
+                        &replacement,
+                        language,
+                        depth + 1,
+                    );
                     output.push_str(&nested);
                 } else {
                     output.push_str(&format!("<missing {raw}>"));
@@ -135,17 +153,33 @@ pub fn resolve_value(
                 output.push_str(&replacement);
             }
             Token::FormatExpression { format, args, .. } => {
-                let format = resolve_value(workspace, current_table, &format, language);
-                let mut resolved = format;
-                for (index, arg) in args.iter().enumerate() {
-                    resolved = resolved.replace(&format!("{{{index}}}"), arg);
-                }
-                output.push_str(&resolved);
+                let template = resolve_value_internal(
+                    workspace,
+                    resolving_table,
+                    style_table,
+                    &format,
+                    language,
+                    depth + 1,
+                );
+                let resolved_args = args
+                    .iter()
+                    .map(|arg| {
+                        resolve_value_internal(
+                            workspace,
+                            resolving_table,
+                            style_table,
+                            arg,
+                            language,
+                            depth + 1,
+                        )
+                    })
+                    .collect::<Vec<_>>();
+                output.push_str(&apply_format_args(&template, &resolved_args));
             }
             Token::StyleOpen { style, raw, .. } => {
                 let style = style.or_else(|| {
                     workspace
-                        .table(current_table)
+                        .table(style_table)
                         .and_then(|table| table.style.clone())
                 });
                 let Some(style) = style else {
@@ -187,6 +221,29 @@ fn compile_placeholders(value: &str, map: &BTreeMap<String, String>) -> String {
     let mut output = value.to_string();
     for (raw, indexed) in map {
         output = output.replace(raw, indexed);
+    }
+    output
+}
+
+fn apply_format_args(template: &str, args: &[String]) -> String {
+    let mut output = template.to_string();
+    for (index, arg) in args.iter().enumerate() {
+        output = output.replace(&format!("{{{index}}}"), arg);
+    }
+
+    let mut ordered_names = Vec::new();
+    for token in parse_text(template) {
+        if let Token::Placeholder { name, .. } = token {
+            if !ordered_names.contains(&name) {
+                ordered_names.push(name);
+            }
+        }
+    }
+    for (index, name) in ordered_names.iter().enumerate() {
+        let Some(arg) = args.get(index) else {
+            break;
+        };
+        output = output.replace(&format!("{{{name}}}"), arg);
     }
     output
 }
@@ -318,5 +375,14 @@ mod tests {
         assert_eq!(apply_json_format("0.25", Some("P")), "25%");
         assert_eq!(apply_json_format("7", Some("D3")), "007");
         assert_eq!(apply_json_format("7", Some("O2")), "9");
+    }
+
+    #[test]
+    fn applies_named_format_args_by_placeholder_order() {
+        let args = vec!["3".to_string(), "Potion".to_string()];
+        assert_eq!(
+            apply_format_args("Drop {number} {item}", &args),
+            "Drop 3 Potion"
+        );
     }
 }

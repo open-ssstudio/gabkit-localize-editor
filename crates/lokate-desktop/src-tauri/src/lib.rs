@@ -1,16 +1,21 @@
 use lokate_core::{
-    build_reference_report, export_package as core_export_package,
+    build_reference_report, create_format_row as core_create_format_row,
+    create_translator_row as core_create_translator_row, delete_row as core_delete_row,
+    duplicate_row as core_duplicate_row, export_package as core_export_package,
     generate_workspace as core_generate_workspace, import_package as core_import_package,
     import_preview as core_import_preview, key_reference_report, preview_row as core_preview_row,
-    update_format_row as core_update_format_row,
+    resolve_value as core_resolve_value, update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
     validate_workspace as core_validate_workspace, DiagnosticReport, ExportResult, GenerateResult,
     ImportResult, KeyReferenceReport, PreviewResult, ReferenceReport, RowDetail, RowSummary,
-    TableSummary, Workspace,
+    StyleEntry, TableSummary, Workspace,
 };
 use lokate_db::{LokateDb, RowWorkflow};
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 
 #[derive(Debug, Serialize)]
 struct OpenWorkspaceResult {
@@ -18,7 +23,15 @@ struct OpenWorkspaceResult {
     languages: Vec<String>,
     source_language: String,
     tables: Vec<TableSummary>,
+    styles: BTreeMap<String, BTreeMap<String, StyleEntry>>,
     validation: DiagnosticReport,
+}
+
+#[derive(Debug, Serialize)]
+struct CompletionItem {
+    kind: String,
+    label: String,
+    value: String,
 }
 
 #[tauri::command]
@@ -32,6 +45,7 @@ fn open_workspace(path: String) -> Result<OpenWorkspaceResult, String> {
         languages: ws.languages.clone(),
         source_language: ws.source_language.clone(),
         tables: ws.list_tables(),
+        styles: ws.styles.clone(),
         validation,
     })
 }
@@ -72,6 +86,17 @@ fn preview_row(
 }
 
 #[tauri::command]
+fn resolve_preview(
+    path: String,
+    table: String,
+    language: String,
+    value: String,
+) -> Result<String, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    Ok(core_resolve_value(&ws, &table, &value, &language))
+}
+
+#[tauri::command]
 fn analyze_refs(path: String) -> Result<ReferenceReport, String> {
     let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
     Ok(build_reference_report(&ws))
@@ -81,6 +106,33 @@ fn analyze_refs(path: String) -> Result<ReferenceReport, String> {
 fn key_refs(path: String, table: String, key: String) -> Result<KeyReferenceReport, String> {
     let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
     Ok(key_reference_report(&ws, &table, &key))
+}
+
+#[tauri::command]
+fn completion_items(path: String, query: Option<String>) -> Result<Vec<CompletionItem>, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    let query = query.unwrap_or_default().to_lowercase();
+    let mut items = Vec::new();
+
+    for table in ws.tables.values() {
+        for key in &table.order {
+            let value = format!("[{}#{}]", table.key, key);
+            if query.is_empty() || value.to_lowercase().contains(&query) {
+                items.push(CompletionItem {
+                    kind: "reference".to_string(),
+                    label: format!("{}#{}", table.key, key),
+                    value,
+                });
+            }
+        }
+    }
+
+    for (file, json) in &ws.json_sources {
+        flatten_json_paths(file, json, Vec::new(), &query, &mut items);
+    }
+
+    items.sort_by(|a, b| a.label.cmp(&b.label));
+    Ok(items)
 }
 
 #[tauri::command]
@@ -114,6 +166,78 @@ fn update_format_row(
 ) -> Result<String, String> {
     let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
     core_update_format_row(&mut ws, &table, &key, &new_key, &value).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn create_translator_row(
+    path: String,
+    table: String,
+    key: String,
+    id: String,
+    language: String,
+    value: String,
+) -> Result<String, String> {
+    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_create_translator_row(&mut ws, &table, &key, &id, &language, &value)
+        .map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn create_format_row(
+    path: String,
+    table: String,
+    key: String,
+    value: String,
+) -> Result<String, String> {
+    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_create_format_row(&mut ws, &table, &key, &value).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn delete_row(path: String, table: String, key: String) -> Result<String, String> {
+    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_delete_row(&mut ws, &table, &key).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn duplicate_row(
+    path: String,
+    table: String,
+    key: String,
+    new_key: String,
+) -> Result<String, String> {
+    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_duplicate_row(&mut ws, &table, &key, &new_key).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn open_source_in_explorer(path: String, file_path: String) -> Result<(), String> {
+    let full_path = PathBuf::from(path).join(file_path);
+    #[cfg(target_os = "windows")]
+    {
+        Command::new("explorer")
+            .arg("/select,")
+            .arg(&full_path)
+            .spawn()
+            .map_err(|err| err.to_string())?;
+    }
+    #[cfg(target_os = "macos")]
+    {
+        Command::new("open")
+            .arg("-R")
+            .arg(&full_path)
+            .spawn()
+            .map_err(|err| err.to_string())?;
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        let target = full_path.parent().unwrap_or_else(|| Path::new("."));
+        Command::new("xdg-open")
+            .arg(target)
+            .spawn()
+            .map_err(|err| err.to_string())?;
+    }
+    Ok(())
 }
 
 #[tauri::command]
@@ -202,11 +326,18 @@ pub fn run() {
             list_rows,
             get_row,
             preview_row,
+            resolve_preview,
             analyze_refs,
             key_refs,
+            completion_items,
             generate_workspace,
             update_translator_cell,
             update_format_row,
+            create_translator_row,
+            create_format_row,
+            delete_row,
+            duplicate_row,
+            open_source_in_explorer,
             export_translator_package,
             import_translator_package,
             merge_translator_packages,
@@ -231,4 +362,45 @@ fn discover_package_dirs(root: &Path) -> std::io::Result<Vec<PathBuf>> {
     }
     dirs.sort();
     Ok(dirs)
+}
+
+fn flatten_json_paths(
+    file: &str,
+    value: &Value,
+    path: Vec<String>,
+    query: &str,
+    items: &mut Vec<CompletionItem>,
+) {
+    match value {
+        Value::Object(map) => {
+            for (key, child) in map {
+                if key == "$namespace" {
+                    continue;
+                }
+                let mut next = path.clone();
+                next.push(key.clone());
+                flatten_json_paths(file, child, next, query, items);
+            }
+        }
+        Value::Array(values) => {
+            for (index, child) in values.iter().enumerate() {
+                let mut next = path.clone();
+                next.push(index.to_string());
+                flatten_json_paths(file, child, next, query, items);
+            }
+        }
+        _ => {
+            if path.is_empty() {
+                return;
+            }
+            let value = format!("[json.{}.{}]", file, path.join("."));
+            if query.is_empty() || value.to_lowercase().contains(query) {
+                items.push(CompletionItem {
+                    kind: "json".to_string(),
+                    label: format!("{}.{}", file, path.join(".")),
+                    value,
+                });
+            }
+        }
+    }
 }

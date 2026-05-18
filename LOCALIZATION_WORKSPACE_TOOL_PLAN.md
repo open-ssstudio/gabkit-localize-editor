@@ -1,5 +1,54 @@
 # Lokate Localization Workspace Tool Plan
 
+## Current Implementation Snapshot
+
+This repository now contains a working Rust/Tauri implementation of the first
+local-workspace version of Lokate.
+
+Implemented pieces:
+
+- Cargo workspace with `lokate-core`, `lokate-cli`, `lokate-db`, and
+  `lokate-desktop`.
+- Compatibility loader for `language.json`, `loc.json`, `ref.json`,
+  `style.json`, configured CSV tables, `resource/*.csv`, and JSON references.
+- Inline syntax parser for placeholders, CSV references, JSON references,
+  format expressions, and style tags.
+- Validation for malformed syntax, missing translations, missing/extra
+  placeholders, broken references, unused keys, and cycles.
+- Reference reports for the whole workspace and for a single `table#key`,
+  including incoming, outgoing, and transitive reference edges.
+- Preview support that resolves references/styles/JSON values and reports
+  row-level syntax diagnostics.
+- Final CSV generation for translator tables with configured outputs.
+- Translator package export/import with `translate.csv`, `manifest.json`,
+  source hashes, target hashes, stale-source detection, and conflict detection.
+- SQLite metadata for row workflow state and package history.
+- Tauri/Svelte desktop app with workspace open, table and row browsing,
+  translation editing, format editing, validation/issues view, reference
+  dashboard, row reference inspector, package export/import, merge-all import,
+  workflow status/comment/context editing, and generate controls.
+
+Recent Windows build adjustments:
+
+- `crates/lokate-desktop/src-tauri/Cargo.toml` uses `crate-type = ["rlib"]`.
+  This avoids MinGW `export ordinal too large` linker failures from building an
+  unnecessary `cdylib`.
+- `crates/lokate-desktop/src-tauri/icons/icon.ico` is present for Tauri Windows
+  resource generation.
+
+Known gaps and rough edges:
+
+- Import currently stops on stale sources or target conflicts rather than
+  offering an interactive conflict resolver.
+- Package CSV uses `TargetLanguage` as the editable target column name.
+- SQLite stores workflow metadata only; canonical translation text remains in
+  CSV files.
+- The desktop chip editor highlights syntax but does not yet provide structured
+  token insertion/editing controls.
+- Reference unused-key reporting is broad and may need product-specific
+  filtering.
+- No benchmark suite or golden-output test harness has been added yet.
+
 ## Goal
 
 Build a high-performance Rust localization workspace manager for developers and translators.

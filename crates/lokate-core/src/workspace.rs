@@ -618,6 +618,194 @@ pub fn update_format_row(
     Ok(backup)
 }
 
+pub fn create_translator_row(
+    workspace: &mut Workspace,
+    table_key: &str,
+    row_key: &str,
+    id: &str,
+    language: &str,
+    value: &str,
+) -> Result<String> {
+    let root = workspace.root.clone();
+    let languages = workspace.languages.clone();
+    let table = workspace
+        .table_mut(table_key)
+        .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
+    if !table.is_translator {
+        return Err(WorkspaceError::Message(format!(
+            "table {} is not a translator table",
+            table.key
+        )));
+    }
+    if row_key.trim().is_empty() {
+        return Err(WorkspaceError::Message("key cannot be empty".to_string()));
+    }
+    if table.entries.contains_key(row_key) {
+        return Err(WorkspaceError::Message(format!(
+            "key {row_key} already exists"
+        )));
+    }
+
+    let mut values = BTreeMap::new();
+    for lang in &languages {
+        values.insert(lang.clone(), String::new());
+    }
+    values.insert(language.to_string(), value.to_string());
+    table.order.push(row_key.to_string());
+    table.entries.insert(
+        row_key.to_string(),
+        StringEntry {
+            key: row_key.to_string(),
+            id: id.to_string(),
+            values,
+            format: None,
+        },
+    );
+
+    let path = table
+        .path
+        .clone()
+        .ok_or_else(|| WorkspaceError::Message("table has no source path".to_string()))?;
+    let table_key = table.key.clone();
+    let full_path = root.join(path);
+    let backup = backup_file(&root, &full_path)?;
+    let table = workspace
+        .table(&table_key)
+        .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
+    write_language_table(&full_path, table, &languages)?;
+    Ok(backup)
+}
+
+pub fn create_format_row(
+    workspace: &mut Workspace,
+    table_key: &str,
+    row_key: &str,
+    value: &str,
+) -> Result<String> {
+    let root = workspace.root.clone();
+    let table = workspace
+        .table_mut(table_key)
+        .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
+    if table.is_translator {
+        return Err(WorkspaceError::Message(format!(
+            "table {} is not a format table",
+            table.key
+        )));
+    }
+    if row_key.trim().is_empty() {
+        return Err(WorkspaceError::Message("key cannot be empty".to_string()));
+    }
+    if table.entries.contains_key(row_key) {
+        return Err(WorkspaceError::Message(format!(
+            "key {row_key} already exists"
+        )));
+    }
+
+    table.order.push(row_key.to_string());
+    table.entries.insert(
+        row_key.to_string(),
+        StringEntry {
+            key: row_key.to_string(),
+            id: String::new(),
+            values: BTreeMap::new(),
+            format: Some(value.to_string()),
+        },
+    );
+
+    let path = table
+        .path
+        .clone()
+        .ok_or_else(|| WorkspaceError::Message("table has no source path".to_string()))?;
+    let table_key = table.key.clone();
+    let full_path = root.join(path);
+    let backup = backup_file(&root, &full_path)?;
+    let table = workspace
+        .table(&table_key)
+        .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
+    write_format_table(&full_path, table)?;
+    Ok(backup)
+}
+
+pub fn delete_row(workspace: &mut Workspace, table_key: &str, row_key: &str) -> Result<String> {
+    let root = workspace.root.clone();
+    let languages = workspace.languages.clone();
+    let table = workspace
+        .table_mut(table_key)
+        .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
+    if row_key.trim().is_empty() {
+        return Err(WorkspaceError::Message("key cannot be empty".to_string()));
+    }
+    if table.entries.remove(row_key).is_none() {
+        return Err(WorkspaceError::Message(format!("key {row_key} not found")));
+    }
+    table.order.retain(|key| key != row_key);
+
+    let path = table
+        .path
+        .clone()
+        .ok_or_else(|| WorkspaceError::Message("table has no source path".to_string()))?;
+    let is_translator = table.is_translator;
+    let table_key = table.key.clone();
+    let full_path = root.join(path);
+    let backup = backup_file(&root, &full_path)?;
+    let table = workspace
+        .table(&table_key)
+        .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
+    if is_translator {
+        write_language_table(&full_path, table, &languages)?;
+    } else {
+        write_format_table(&full_path, table)?;
+    }
+    Ok(backup)
+}
+
+pub fn duplicate_row(
+    workspace: &mut Workspace,
+    table_key: &str,
+    row_key: &str,
+    new_key: &str,
+) -> Result<String> {
+    let root = workspace.root.clone();
+    let languages = workspace.languages.clone();
+    let table = workspace
+        .table_mut(table_key)
+        .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
+    if new_key.trim().is_empty() {
+        return Err(WorkspaceError::Message("key cannot be empty".to_string()));
+    }
+    if table.entries.contains_key(new_key) {
+        return Err(WorkspaceError::Message(format!(
+            "key {new_key} already exists"
+        )));
+    }
+    let mut entry = table
+        .entries
+        .get(row_key)
+        .cloned()
+        .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
+    entry.key = new_key.to_string();
+    table.order.push(new_key.to_string());
+    table.entries.insert(new_key.to_string(), entry);
+
+    let path = table
+        .path
+        .clone()
+        .ok_or_else(|| WorkspaceError::Message("table has no source path".to_string()))?;
+    let is_translator = table.is_translator;
+    let table_key = table.key.clone();
+    let full_path = root.join(path);
+    let backup = backup_file(&root, &full_path)?;
+    let table = workspace
+        .table(&table_key)
+        .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
+    if is_translator {
+        write_language_table(&full_path, table, &languages)?;
+    } else {
+        write_format_table(&full_path, table)?;
+    }
+    Ok(backup)
+}
+
 fn header_index(headers: &StringRecord, name: &str) -> Option<usize> {
     headers.iter().position(|header| header == name)
 }
