@@ -1,3 +1,6 @@
+use crate::history::{
+    current_row_snapshot, record_cell_edit, record_row_created, record_row_deleted, CellEditRecord,
+};
 use crate::{Diagnostic, DiagnosticReport};
 use csv::{ReaderBuilder, StringRecord, WriterBuilder};
 use serde::{Deserialize, Serialize};
@@ -61,6 +64,8 @@ pub struct Workspace {
     pub styles: BTreeMap<String, BTreeMap<String, StyleEntry>>,
     pub json_sources: BTreeMap<String, Value>,
     pub tables: BTreeMap<String, StringTable>,
+    #[serde(default)]
+    pub aliases: BTreeMap<String, String>,
     pub load_report: DiagnosticReport,
 }
 
@@ -136,9 +141,22 @@ impl Workspace {
             read_json(root.join("style.json"))?;
 
         let mut tables = BTreeMap::new();
+        let mut aliases = BTreeMap::new();
+        let mut source_paths: BTreeMap<String, String> = BTreeMap::new();
         load_resource_tables(&root, &languages, &mut tables, &mut load_report)?;
         for loc in &locs {
+            let key = loc.key.to_lowercase();
+            let source_path_key = format!(
+                "{}:{}",
+                loc.is_translator,
+                normalize_metadata_path(&loc.path)
+            );
+            if let Some(canonical) = source_paths.get(&source_path_key) {
+                aliases.insert(key, canonical.clone());
+                continue;
+            }
             let table = load_configured_table(&root, &languages, loc, &mut load_report)?;
+            source_paths.insert(source_path_key, table.key.clone());
             tables.insert(table.key.clone(), table);
         }
 
@@ -168,23 +186,39 @@ impl Workspace {
             styles,
             json_sources,
             tables,
+            aliases,
             load_report,
         })
     }
 
     pub fn init_metadata_dirs(&self) -> std::io::Result<()> {
-        for dir in ["cache", "snapshots", "imports", "exports"] {
+        for dir in [
+            "cache",
+            "snapshots",
+            "imports",
+            "exports",
+            "history",
+            "releases",
+            "ai",
+            "ai/context",
+            "ai/drafts",
+        ] {
             fs::create_dir_all(self.root.join(".lokate").join(dir))?;
         }
         Ok(())
     }
 
     pub fn table(&self, table: &str) -> Option<&StringTable> {
-        self.tables.get(&table.to_lowercase())
+        let key = table.to_lowercase();
+        self.tables
+            .get(&key)
+            .or_else(|| self.aliases.get(&key).and_then(|canonical| self.tables.get(canonical)))
     }
 
     pub fn table_mut(&mut self, table: &str) -> Option<&mut StringTable> {
-        self.tables.get_mut(&table.to_lowercase())
+        let key = table.to_lowercase();
+        let canonical = self.aliases.get(&key).cloned().unwrap_or(key);
+        self.tables.get_mut(&canonical)
     }
 
     pub fn entry(&self, table: &str, key: &str) -> Option<&StringEntry> {
@@ -323,6 +357,10 @@ fn load_configured_table(
     }
 }
 
+fn normalize_metadata_path(path: &str) -> String {
+    path.replace('\\', "/").to_lowercase()
+}
+
 fn load_language_table(
     key: &str,
     path: &Path,
@@ -369,11 +407,6 @@ fn load_language_table(
                 .get(language)
                 .map(|idx| field(&record, *idx).to_string())
                 .unwrap_or_else(|| fallback.clone());
-            let value = if metadata.is_some_and(|m| m.stylize) {
-                format!("<style>{value}</style>")
-            } else {
-                value
-            };
             values.insert(language.clone(), value);
         }
         order.push(row_key.clone());
@@ -488,44 +521,21 @@ pub fn update_translator_cell(
     language: &str,
     value: &str,
 ) -> Result<String> {
-    let root = workspace.root.clone();
-    let languages = workspace.languages.clone();
-    let table = workspace
-        .table_mut(table_key)
-        .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
-    if !table.is_translator {
-        return Err(WorkspaceError::Message(format!(
-            "table {} is not a translator table",
-            table.key
-        )));
-    }
-    let entry = table
-        .entries
-        .get_mut(row_key)
-        .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
-    entry.values.insert(language.to_string(), value.to_string());
-    let path = table
-        .path
-        .clone()
-        .ok_or_else(|| WorkspaceError::Message("table has no source path".to_string()))?;
-    let table_key = table.key.clone();
-    let full_path = root.join(path);
-    let backup = backup_file(&root, &full_path)?;
-    let table = workspace
-        .table(&table_key)
-        .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
-    write_language_table(&full_path, table, &languages)?;
-    Ok(backup)
+    update_translator_cell_with_origin(
+        workspace, table_key, row_key, row_key, "", language, value, "manual", None,
+    )
 }
 
-pub fn update_translator_row(
+pub fn update_translator_cell_with_origin(
     workspace: &mut Workspace,
     table_key: &str,
     row_key: &str,
     new_key: &str,
-    new_id: &str,
+    id: &str,
     language: &str,
     value: &str,
+    origin: &str,
+    draft_id: Option<String>,
 ) -> Result<String> {
     let root = workspace.root.clone();
     let languages = workspace.languages.clone();
@@ -538,29 +548,62 @@ pub fn update_translator_row(
             table.key
         )));
     }
-    if new_key.trim().is_empty() {
-        return Err(WorkspaceError::Message("key cannot be empty".to_string()));
-    }
-    if row_key != new_key && table.entries.contains_key(new_key) {
-        return Err(WorkspaceError::Message(format!(
-            "key {new_key} already exists"
-        )));
-    }
-
-    let mut entry = table
+    let old_entry = table
         .entries
-        .remove(row_key)
+        .get(row_key)
         .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
-    entry.key = new_key.to_string();
-    entry.id = new_id.to_string();
-    entry.values.insert(language.to_string(), value.to_string());
-    for key in &mut table.order {
-        if key == row_key {
-            *key = new_key.to_string();
+    let old_key = old_entry.key.clone();
+    let old_id = old_entry.id.clone();
+    let old_value = old_entry.values.get(language).cloned().unwrap_or_default();
+    if row_key != new_key {
+        if new_key.trim().is_empty() {
+            return Err(WorkspaceError::Message("key cannot be empty".to_string()));
+        }
+        if table.entries.contains_key(new_key) {
+            return Err(WorkspaceError::Message(format!(
+                "key {new_key} already exists"
+            )));
         }
     }
-    table.entries.insert(new_key.to_string(), entry);
-
+    let new_id = if id.is_empty() {
+        old_id.clone()
+    } else {
+        id.to_string()
+    };
+    if row_key != new_key {
+        let mut moved = table
+            .entries
+            .remove(row_key)
+            .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
+        moved.key = new_key.to_string();
+        moved.id = new_id.clone();
+        moved.values.insert(language.to_string(), value.to_string());
+        for key in &mut table.order {
+            if key == row_key {
+                *key = new_key.to_string();
+            }
+        }
+        table.entries.insert(new_key.to_string(), moved);
+    } else {
+        let entry = table
+            .entries
+            .get_mut(row_key)
+            .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
+        entry.id = new_id.clone();
+        entry.values.insert(language.to_string(), value.to_string());
+    }
+    let record = CellEditRecord {
+        table: table.key.clone(),
+        old_key,
+        new_key: new_key.to_string(),
+        old_id,
+        new_id,
+        language: language.to_string(),
+        old_value,
+        new_value: value.to_string(),
+        origin: origin.to_string(),
+        draft_id,
+    };
     let path = table
         .path
         .clone()
@@ -572,7 +615,22 @@ pub fn update_translator_row(
         .table(&table_key)
         .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
     write_language_table(&full_path, table, &languages)?;
+    record_cell_edit(workspace, record)?;
     Ok(backup)
+}
+
+pub fn update_translator_row(
+    workspace: &mut Workspace,
+    table_key: &str,
+    row_key: &str,
+    new_key: &str,
+    new_id: &str,
+    language: &str,
+    value: &str,
+) -> Result<String> {
+    update_translator_cell_with_origin(
+        workspace, table_key, row_key, new_key, new_id, language, value, "manual", None,
+    )
 }
 
 pub fn update_format_row(
@@ -592,6 +650,20 @@ pub fn update_format_row(
             table.key
         )));
     }
+    if new_key.trim().is_empty() {
+        return Err(WorkspaceError::Message("key cannot be empty".to_string()));
+    }
+    if row_key != new_key && table.entries.contains_key(new_key) {
+        return Err(WorkspaceError::Message(format!(
+            "key {new_key} already exists"
+        )));
+    }
+    let old_entry = table
+        .entries
+        .get(row_key)
+        .cloned()
+        .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
+    let old_value = old_entry.format.clone().unwrap_or_default();
     let mut entry = table
         .entries
         .remove(row_key)
@@ -603,6 +675,18 @@ pub fn update_format_row(
             *key = new_key.to_string();
         }
     }
+    let record = CellEditRecord {
+        table: table.key.clone(),
+        old_key: old_entry.key,
+        new_key: new_key.to_string(),
+        old_id: old_entry.id,
+        new_id: String::new(),
+        language: "format".to_string(),
+        old_value,
+        new_value: value.to_string(),
+        origin: "manual".to_string(),
+        draft_id: None,
+    };
     table.entries.insert(new_key.to_string(), entry);
     let path = table
         .path
@@ -615,6 +699,7 @@ pub fn update_format_row(
         .table(&table_key)
         .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
     write_format_table(&full_path, table)?;
+    record_cell_edit(workspace, record)?;
     Ok(backup)
 }
 
@@ -673,6 +758,7 @@ pub fn create_translator_row(
         .table(&table_key)
         .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
     write_language_table(&full_path, table, &languages)?;
+    record_row_created(workspace, &table_key, row_key, "manual")?;
     Ok(backup)
 }
 
@@ -723,12 +809,23 @@ pub fn create_format_row(
         .table(&table_key)
         .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
     write_format_table(&full_path, table)?;
+    record_row_created(workspace, &table_key, row_key, "manual")?;
     Ok(backup)
 }
 
 pub fn delete_row(workspace: &mut Workspace, table_key: &str, row_key: &str) -> Result<String> {
     let root = workspace.root.clone();
     let languages = workspace.languages.clone();
+    let snapshot = {
+        let table = workspace
+            .table(table_key)
+            .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
+        let deleted = table
+            .entries
+            .get(row_key)
+            .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
+        current_row_snapshot(workspace, table, deleted)
+    };
     let table = workspace
         .table_mut(table_key)
         .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
@@ -756,6 +853,7 @@ pub fn delete_row(workspace: &mut Workspace, table_key: &str, row_key: &str) -> 
     } else {
         write_format_table(&full_path, table)?;
     }
+    record_row_deleted(&root, snapshot)?;
     Ok(backup)
 }
 
@@ -803,6 +901,7 @@ pub fn duplicate_row(
     } else {
         write_format_table(&full_path, table)?;
     }
+    record_row_created(workspace, &table_key, new_key, "duplicate")?;
     Ok(backup)
 }
 
@@ -857,4 +956,50 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
     tmp.persist(path)
         .map_err(|err| WorkspaceError::Io(err.error))?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn duplicate_translator_paths_become_aliases_without_stylize_rewrite() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(
+            dir.path().join("language.json"),
+            r#"["English(en)","French(fr)"]"#,
+        )
+        .unwrap();
+        fs::write(dir.path().join("ref.json"), "[]").unwrap();
+        fs::write(dir.path().join("style.json"), "{}").unwrap();
+        fs::create_dir_all(dir.path().join("translator")).unwrap();
+        fs::write(
+            dir.path().join("translator/ItemTranslator.csv"),
+            "Key,Id,English(en),French(fr)\npotion,1,Potion,Potion\n",
+        )
+        .unwrap();
+        fs::write(
+            dir.path().join("loc.json"),
+            r#"[
+                {"key":"item_format","path":"translator/ItemTranslator.csv","istranslator":true},
+                {"key":"item","path":"translator/ItemTranslator.csv","stylize":true,"istranslator":true}
+            ]"#,
+        )
+        .unwrap();
+
+        let workspace = Workspace::load(dir.path()).unwrap();
+        assert_eq!(workspace.tables.len(), 1);
+        assert_eq!(
+            workspace.aliases.get("item").map(String::as_str),
+            Some("item_format")
+        );
+        assert!(workspace.table("item").is_some());
+        assert_eq!(
+            workspace
+                .entry("item", "potion")
+                .and_then(|entry| entry.values.get("English(en)"))
+                .map(String::as_str),
+            Some("Potion")
+        );
+    }
 }

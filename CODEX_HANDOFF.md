@@ -1,80 +1,64 @@
 # Codex Handoff
 
-## Current Task
+## Current State
 
-Apply the selected theme colors consistently across the desktop app and add more theme presets. The immediate visual issues were hardcoded green primary buttons, active language pills, and reference/syntax highlight colors that did not follow the active theme.
+The current work is the AI-assisted localization workflow for Lokate. The latest checked commit is:
 
-## Files Changed
+```text
+580ab95 ongoing: ai intergration
+```
 
+The previous handoff about theme presets is stale. The app now has the main AI localization pieces in place, with the desktop app as the primary workflow and no active CLI requirement.
+
+## What Was Built
+
+- Added core history, release, staleness, glossary, and AI context support.
+- Added tracked `.lokate/history`, `.lokate/releases`, and `.lokate/ai` data while keeping local db/cache/import/export/snapshot/credential files ignored.
+- Added OpenAI-backed AI draft generation through `lokate-ai`.
+- Switched AI generation to compact batched requests with no automatic retry.
+- Kept AI payloads anonymous: workspace context plus request rows with source text and stale target cells only.
+- Added app settings for AI credentials, base URL, model dropdown, glossary, game context, appearance, and styles.
+- Added OpenAI API key helper UI.
+- Reworked Changes into a compact grid view with fixed language columns and a sticky key column.
+- Added stale/missing language previews for changed keys.
+- Added AI update for stale changed cells and review controls to keep selected cells, a whole key, or all generated drafts.
+- Added publish flow as a separate button that opens a modal.
+- Added duplicate CSV path alias handling for `loc.json` tables that share the same output file.
+- Adjusted `stylize` handling so it does not change the logical localization value.
+
+## Files And Areas To Inspect
+
+- `crates/lokate-core/src/history.rs`
+- `crates/lokate-core/src/release.rs`
+- `crates/lokate-core/src/staleness.rs`
+- `crates/lokate-core/src/glossary.rs`
+- `crates/lokate-core/src/ai_context.rs`
+- `crates/lokate-core/src/workspace.rs`
+- `crates/lokate-ai/src/lib.rs`
+- `crates/lokate-desktop/src-tauri/src/lib.rs`
 - `crates/lokate-desktop/src/App.svelte`
-  - Added theme picker entries for:
-    - `Rose Pine`
-    - `Tokyo Night`
-    - `Nord`
-  - Kept the default persisted theme behavior, with `catppuccin` as fallback.
-
 - `crates/lokate-desktop/src/style.css`
-  - Added a broader theme token set, including:
-    - `--accent-contrast`
-    - syntax depth colors
-    - JSON editor syntax colors
-    - warning colors
-    - reference/json/sprite/style token colors
-  - Added full theme blocks for:
-    - `catppuccin-macchiato`
-    - `catppuccin-frappe`
-    - `catppuccin-latte`
-    - `rose-pine`
-    - `tokyo-night`
-    - `nord`
-  - Replaced several hardcoded colors/gradients with theme variables for:
-    - primary and active buttons
-    - input/select/textarea focus rings
-    - brand mark
-    - nav issue badges
-    - active table/row states
-    - language pill active state
-    - splitter hover state
-    - syntax/reference token pills
-    - issue states
-    - JSON editor syntax/highlight states
-    - style reference pills
+- `README.md`
+- `todo.md`
+- `task/AI_LOCALIZATION_WORKFLOW.md`
 
-## Commands Run
+## Verification From The AI Work
 
-From `D:\WS\lotake\crates\lokate-desktop`:
+The implementation was verified during the session with:
 
 ```powershell
+cargo test -p lokate-core
+cargo test -p lokate-ai
+cargo check -p lokate-desktop
 npm.cmd run build
 ```
 
-From `D:\WS\lotake`:
+This handoff update is documentation-only, so no new build was run for it.
 
-```powershell
-cargo check -p lokate-desktop
-```
+## Open Follow-Ups
 
-Additional inspection commands used:
+1. Add an ignore-errors generation mode. Some validation issues should be warnings and should not block AI generation when the user explicitly chooses to generate anyway.
+2. Add recent workspace shortcuts to the Home page.
+3. Run visual QA for the Changes grid, especially sticky columns, wrapped text, and narrow viewport behavior.
+4. Test the compact batched AI payload with a real OpenAI key after quota/rate-limit concerns are clear.
 
-```powershell
-rg -n "themeOptions|data-theme='rose-pine'|button\.primary|language-pills button\.active|syntax-depth|token-json-bg" crates/lokate-desktop/src/App.svelte crates/lokate-desktop/src/style.css
-rg -n "rgba\(24, 183, 121|rgba\(72, 215, 160|rgba\(73, 222, 166|rgba\(26, 167, 211|rgba\(95, 211, 255|rgba\(239, 113, 181|linear-gradient\(180deg|linear-gradient\(90deg|linear-gradient\(135deg|#34d796|#128a5e|#0b6c49|#ff6969|#66d987|#65b8ff|#ffd15c" crates/lokate-desktop/src/style.css
-git -c safe.directory=D:/WS/lotake status --short
-```
-
-## Test Status
-
-- `npm.cmd run build`: passed.
-- `cargo check -p lokate-desktop`: passed.
-
-No browser screenshot pass was run after this theme update. The build checks confirm compilation, but visual QA is still recommended because this task is mostly styling.
-
-## Next Steps
-
-1. Open the desktop app and cycle through all theme presets.
-2. Visually check the areas from the user's screenshots:
-   - `Generate` and other primary buttons.
-   - active language pills like `EN`, `VI-VN`, `ZH-HANS`.
-   - highlighted source/reference tokens for normal refs, JSON refs, sprites, and style refs.
-3. Verify light themes have enough contrast on active buttons and token pills.
-4. Consider extracting repeated theme blocks into a smaller design-token structure later; the current implementation is straightforward CSS variables, but the theme section is now large.

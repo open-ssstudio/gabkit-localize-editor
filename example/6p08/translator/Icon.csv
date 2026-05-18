@@ -24,8 +24,8 @@ magic,,<sprite name=icon_magic>,<sprite name=icon_magic>,<sprite name=icon_magic
 101,,<sprite name=icon_currenthealth>,<sprite name=icon_currenthealth>,<sprite name=icon_currenthealth>,<sprite name=icon_currenthealth>,<sprite name=icon_currenthealth>,<sprite name=icon_currenthealth>
 102,,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>
 103,,<sprite name=icon_keyword_103>,<sprite name=icon_keyword_103>,<sprite name=icon_keyword_103>,<sprite name=icon_keyword_103>,<sprite name=icon_keyword_103>,<sprite name=icon_keyword_103>
-104,,<sprite name=icon_keyword_104>,<sprite name=icon_keyword_104>,<sprite name=icon_keyword_104>,<sprite name=icon_keyword_104>,<sprite name=icon_keyword_104>,<sprite name=icon_keyword_104>
-105,,<sprite name=icon_keyword_105>,<sprite name=icon_keyword_105>,<sprite name=icon_keyword_105>,<sprite name=icon_keyword_105>,<sprite name=icon_keyword_105>,<sprite name=icon_keyword_105>
+104,,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>
+105,,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>,<sprite name=icon_keyword_102>
 108,,<sprite name=icon_keyword_108>,<sprite name=icon_keyword_108>,<sprite name=icon_keyword_108>,<sprite name=icon_keyword_108>,<sprite name=icon_keyword_108>,<sprite name=icon_keyword_108>
 109,,<sprite name=icon_keyword_109>,<sprite name=icon_keyword_109>,<sprite name=icon_keyword_109>,<sprite name=icon_keyword_109>,<sprite name=icon_keyword_109>,<sprite name=icon_keyword_109>
 201,,<sprite name=icon_keyword_201>,<sprite name=icon_keyword_201>,<sprite name=icon_keyword_201>,<sprite name=icon_keyword_201>,<sprite name=icon_keyword_201>,<sprite name=icon_keyword_201>
@@ -49,7 +49,7 @@ magic,,<sprite name=icon_magic>,<sprite name=icon_magic>,<sprite name=icon_magic
 220,,<sprite name=icon_keyword_220>,<sprite name=icon_keyword_220>,<sprite name=icon_keyword_220>,<sprite name=icon_keyword_220>,<sprite name=icon_keyword_220>,<sprite name=icon_keyword_220>
 221,,<sprite name=icon_keyword_221>,<sprite name=icon_keyword_221>,<sprite name=icon_keyword_221>,<sprite name=icon_keyword_221>,<sprite name=icon_keyword_221>,<sprite name=icon_keyword_221>
 223,,<sprite name=icon_keyword_223>,<sprite name=icon_keyword_223>,<sprite name=icon_keyword_223>,<sprite name=icon_keyword_223>,<sprite name=icon_keyword_223>,<sprite name=icon_keyword_223>
-224,,<sprite name=icon_keyword_224>,<sprite name=icon_keyword_224>,<sprite name=icon_keyword_224>,<sprite name=icon_keyword_224>,<sprite name=icon_keyword_224>,<sprite name=icon_keyword_224>
+224,,<sprite name=icon_keyword_204>,<sprite name=icon_keyword_204>,<sprite name=icon_keyword_204>,<sprite name=icon_keyword_204>,<sprite name=icon_keyword_204>,<sprite name=icon_keyword_204>
 225,,<sprite name=icon_keyword_225>,<sprite name=icon_keyword_225>,<sprite name=icon_keyword_225>,<sprite name=icon_keyword_225>,<sprite name=icon_keyword_225>,<sprite name=icon_keyword_225>
 226,,<sprite name=icon_keyword_226>,<sprite name=icon_keyword_226>,<sprite name=icon_keyword_226>,<sprite name=icon_keyword_226>,<sprite name=icon_keyword_226>,<sprite name=icon_keyword_226>
 228,,<sprite name=icon_keyword_228>,<sprite name=icon_keyword_228>,<sprite name=icon_keyword_228>,<sprite name=icon_keyword_228>,<sprite name=icon_keyword_228>,<sprite name=icon_keyword_228>
@@ -98,8 +98,8 @@ magic,,<sprite name=icon_magic>,<sprite name=icon_magic>,<sprite name=icon_magic
 503,,<sprite name=icon_keyword_503>,<sprite name=icon_keyword_503>,<sprite name=icon_keyword_503>,<sprite name=icon_keyword_503>,<sprite name=icon_keyword_503>,<sprite name=icon_keyword_503>
 504,,<sprite name=icon_keyword_504>,<sprite name=icon_keyword_504>,<sprite name=icon_keyword_504>,<sprite name=icon_keyword_504>,<sprite name=icon_keyword_504>,<sprite name=icon_keyword_504>
 505,,<sprite name=icon_keyword_505>,<sprite name=icon_keyword_505>,<sprite name=icon_keyword_505>,<sprite name=icon_keyword_505>,<sprite name=icon_keyword_505>,<sprite name=icon_keyword_505>
-110,,<sprite name=icon_keyword_110>,<sprite name=icon_keyword_110>,<sprite name=icon_keyword_110>,<sprite name=icon_keyword_110>,<sprite name=icon_keyword_110>,<sprite name=icon_keyword_110>
-111,,<sprite name=icon_keyword_111>,<sprite name=icon_keyword_111>,<sprite name=icon_keyword_111>,<sprite name=icon_keyword_111>,<sprite name=icon_keyword_111>,<sprite name=icon_keyword_111>
+110,,<sprite name=icon_keyword_210>,<sprite name=icon_keyword_210>,<sprite name=icon_keyword_210>,<sprite name=icon_keyword_210>,<sprite name=icon_keyword_210>,<sprite name=icon_keyword_210>
+111,,<sprite name=icon_keyword_211>,<sprite name=icon_keyword_211>,<sprite name=icon_keyword_211>,<sprite name=icon_keyword_211>,<sprite name=icon_keyword_211>,<sprite name=icon_keyword_211>
 248,,<sprite name=icon_keyword_248>,<sprite name=icon_keyword_248>,<sprite name=icon_keyword_248>,<sprite name=icon_keyword_248>,<sprite name=icon_keyword_248>,<sprite name=icon_keyword_248>
 249,,<sprite name=icon_keyword_249>,<sprite name=icon_keyword_249>,<sprite name=icon_keyword_249>,<sprite name=icon_keyword_249>,<sprite name=icon_keyword_249>,<sprite name=icon_keyword_249>
 250,,<sprite name=icon_keyword_250>,<sprite name=icon_keyword_250>,<sprite name=icon_keyword_250>,<sprite name=icon_keyword_250>,<sprite name=icon_keyword_250>,<sprite name=icon_keyword_250>
@@ -111,7 +111,7 @@ magic,,<sprite name=icon_magic>,<sprite name=icon_magic>,<sprite name=icon_magic
 257,,<sprite name=icon_keyword_257>,<sprite name=icon_keyword_257>,<sprite name=icon_keyword_257>,<sprite name=icon_keyword_257>,<sprite name=icon_keyword_257>,<sprite name=icon_keyword_257>
 312,,<sprite name=icon_keyword_312>,<sprite name=icon_keyword_312>,<sprite name=icon_keyword_312>,<sprite name=icon_keyword_312>,<sprite name=icon_keyword_312>,<sprite name=icon_keyword_312>
 323,,<sprite name=icon_keyword_323>,<sprite name=icon_keyword_323>,<sprite name=icon_keyword_323>,<sprite name=icon_keyword_323>,<sprite name=icon_keyword_323>,<sprite name=icon_keyword_323>
-324,,<sprite name=icon_keyword_324>,<sprite name=icon_keyword_324>,<sprite name=icon_keyword_324>,<sprite name=icon_keyword_324>,<sprite name=icon_keyword_324>,<sprite name=icon_keyword_324>
+324,,<sprite name=icon_keyword_304>,<sprite name=icon_keyword_304>,<sprite name=icon_keyword_304>,<sprite name=icon_keyword_304>,<sprite name=icon_keyword_304>,<sprite name=icon_keyword_304>
 325,,<sprite name=icon_keyword_325>,<sprite name=icon_keyword_325>,<sprite name=icon_keyword_325>,<sprite name=icon_keyword_325>,<sprite name=icon_keyword_325>,<sprite name=icon_keyword_325>
 326,,<sprite name=icon_keyword_326>,<sprite name=icon_keyword_326>,<sprite name=icon_keyword_326>,<sprite name=icon_keyword_326>,<sprite name=icon_keyword_326>,<sprite name=icon_keyword_326>
 515,,<sprite name=icon_keyword_515>,<sprite name=icon_keyword_515>,<sprite name=icon_keyword_515>,<sprite name=icon_keyword_515>,<sprite name=icon_keyword_515>,<sprite name=icon_keyword_515>

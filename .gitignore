@@ -13,8 +13,24 @@ node_modules/
 /.npm/
 /.pnpm-store/
 
-# Lokate local workspace metadata and generated exchange folders
-.lokate/
+# Lokate local workspace metadata and generated exchange folders.
+# Keep history/release/AI context files trackable, but ignore machine-local state.
+**/.lokate/*
+!**/.lokate/
+!**/.lokate/history/
+!**/.lokate/history/**
+!**/.lokate/releases/
+!**/.lokate/releases/**
+!**/.lokate/ai/
+!**/.lokate/ai/**
+**/.lokate/lokate.db
+**/.lokate/lokate.db-*
+**/.lokate/cache/
+**/.lokate/snapshots/
+**/.lokate/imports/
+**/.lokate/exports/
+**/.lokate/ai/local_settings.json
+**/.lokate/ai/secrets.json
 
 # Local environment
 .env

@@ -1,0 +1,49 @@
+{
+  "draft_id": "2ae0af576519ba95f852b272",
+  "status": "accepted",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-05-18T17:28:23.264402200+00:00",
+  "updated_at": "2026-05-18T17:32:52.716345+00:00",
+  "table": "accountsystemtranslator",
+  "key": "ask_to_save",
+  "language": "Japanese(ja)",
+  "entry_uid": "accountsystemtranslator#key:ask_to_save",
+  "source_revision": "4997e3a828e4fb7261ab074387243011900abf8acac864503fc41f9636480a5e",
+  "current_target_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "context": {
+    "table": "accountsystemtranslator",
+    "key": "ask_to_save",
+    "id": "",
+    "entry_uid": "accountsystemtranslator#key:ask_to_save",
+    "source_language": "English(en)",
+    "target_language": "Japanese(ja)",
+    "source_text": "It’s been a while that you not save the game, want to save right now",
+    "current_target": "",
+    "source_revision": "4997e3a828e4fb7261ab074387243011900abf8acac864503fc41f9636480a5e",
+    "syntax_tokens": [
+      {
+        "kind": "literal",
+        "value": "It’s been a while that you not save the game, want to save right now",
+        "span": [
+          0,
+          70
+        ]
+      }
+    ],
+    "placeholders": [],
+    "glossary": [],
+    "game_context": "# Game Context\n\nDescribe the game, tone, setting, UI voice, and translation rules here.\n",
+    "context_files": [],
+    "references": []
+  },
+  "suggestion": {
+    "translated_text": "しばらくゲームをセーブしていません。今すぐセーブしますか？",
+    "notes": "",
+    "glossary_terms_used": [],
+    "warnings": [],
+    "confidence": 0.83,
+    "preserved_syntax": []
+  },
+  "diagnostics": []
+}

@@ -1,6 +1,9 @@
 use crate::diagnostics::{Diagnostic, DiagnosticReport, Severity};
+use crate::glossary::{glossary_diagnostics, load_glossary};
+use crate::history::{ai_dir, source_text};
 use crate::parser::{parse_text, placeholders, Token};
 use crate::references::build_reference_report;
+use crate::staleness::stale_report;
 use crate::workspace::Workspace;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
@@ -29,6 +32,8 @@ pub fn validate_workspace(workspace: &Workspace) -> DiagnosticReport {
     validate_sprites(workspace, &mut report);
     validate_placeholders(workspace, &mut report);
     validate_references(workspace, &mut report);
+    validate_stale_translations(workspace, &mut report);
+    validate_glossary_terms(workspace, &mut report);
     report
 }
 
@@ -354,6 +359,53 @@ fn validate_references(workspace: &Workspace, report: &mut DiagnosticReport) {
             )
             .at_entry(&unused.table, &unused.key, None),
         );
+    }
+}
+
+fn validate_stale_translations(workspace: &Workspace, report: &mut DiagnosticReport) {
+    let Ok(stale) = stale_report(workspace) else {
+        return;
+    };
+    if !stale.initialized {
+        return;
+    }
+    for cell in stale.stale {
+        report.push(
+            Diagnostic::warning(
+                "stale_translation",
+                "Translation was made against an older source revision",
+            )
+            .at_entry(&cell.table, &cell.key, Some(&cell.language)),
+        );
+    }
+}
+
+fn validate_glossary_terms(workspace: &Workspace, report: &mut DiagnosticReport) {
+    if !ai_dir(&workspace.root).join("glossary.json").exists() {
+        return;
+    }
+    let Ok(glossary) = load_glossary(workspace) else {
+        return;
+    };
+    for table in workspace
+        .tables
+        .values()
+        .filter(|table| table.is_translator)
+    {
+        for entry in table.entries.values() {
+            let source = source_text(workspace, entry);
+            for language in &workspace.languages {
+                if language == &workspace.source_language {
+                    continue;
+                }
+                let target = entry.values.get(language).cloned().unwrap_or_default();
+                for diagnostic in glossary_diagnostics(
+                    workspace, &glossary, &table.key, &entry.key, &source, language, &target,
+                ) {
+                    report.push(diagnostic);
+                }
+            }
+        }
     }
 }
 

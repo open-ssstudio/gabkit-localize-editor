@@ -1,10 +1,11 @@
 # Lokate
 
-Lokate is a Rust localization workspace manager for developer-owned source
+Lokate is a desktop localization workspace manager for developer-owned source
 strings and per-language translator workflows. It keeps the existing CSV
 Localizer workspace files as the source of truth, while adding validation,
 preview, reference analysis, generation, translator package exchange, workflow
-metadata, and a Tauri/Svelte desktop app.
+metadata, AI draft localization, release history, and a Tauri/Svelte desktop
+app.
 
 ## Workspace Layout
 
@@ -42,29 +43,15 @@ The first language in `language.json` is treated as the source language.
 - Imports translator packages with stale-source and target-conflict checks.
 - Stores per-row workflow metadata in SQLite: status, comment, context,
   screenshot path, and update timestamp.
+- Stores Git-friendly localization history, release snapshots, AI context,
+  glossary files, and AI draft metadata under tracked `.lokate/` folders.
+- Detects target-language cells that are stale against the current source text.
+- Creates OpenAI-backed translation drafts that must be reviewed before they
+  are accepted into the canonical CSV files.
 - Provides a desktop editor for opening workspaces, browsing tables and rows,
   editing translations, previewing rendered values, checking references,
-  validating issues, exporting/importing packages, merging packages, and
-  generating outputs.
-
-## CLI
-
-Run commands from the repository root.
-
-```sh
-cargo run -p lokate-cli -- init example/6p08
-cargo run -p lokate-cli -- validate example/6p08
-cargo run -p lokate-cli -- validate example/6p08 --format json
-cargo run -p lokate-cli -- refs example/6p08
-cargo run -p lokate-cli -- refs example/6p08 --key ui_translator#attack_desc
-cargo run -p lokate-cli -- preview example/6p08 --table ui_translator --key attack_desc --lang "Vietnamese (Vietnam)(vi-VN)"
-cargo run -p lokate-cli -- generate example/6p08
-cargo run -p lokate-cli -- export example/6p08 --table ui_translator --to "Vietnamese (Vietnam)(vi-VN)" --out exports/ui.vi-VN
-cargo run -p lokate-cli -- import-preview example/6p08 exports/ui.vi-VN
-cargo run -p lokate-cli -- import example/6p08 exports/ui.vi-VN
-cargo run -p lokate-cli -- stats example/6p08
-cargo run -p lokate-cli -- doctor example/6p08
-```
+  validating issues, exporting/importing packages, merging packages, reviewing
+  changes, generating AI drafts, and generating outputs.
 
 ## Desktop App
 
@@ -84,6 +71,11 @@ npm run dev -- --host 127.0.0.1
 ```
 
 Tauri uses `http://localhost:1420` as its dev URL.
+
+AI suggestions use the OpenAI Responses API. In the desktop app, open
+`Settings -> AI` to save a workspace-local API key, model, and base URL in the
+ignored `.lokate/ai/local_settings.json` file. The default model is
+`gpt-5.4-mini`.
 
 ## Windows Build Notes
 
@@ -106,14 +98,15 @@ resource generation.
 
 - `lokate-core`: workspace loading, parsing, validation, reference analysis,
   preview, generation, package export/import, and CSV writes.
-- `lokate-cli`: command-line workflows for automation and CI.
 - `lokate-db`: SQLite metadata for row workflow state and package history.
 - `lokate-desktop`: Tauri backend plus Svelte frontend.
 
 ## Current Limitations
 
-- Workspace files remain the canonical storage format; SQLite stores metadata
-  only.
+- Workspace files remain the canonical storage format; SQLite stores local
+  workflow metadata only. Git-friendly history, release, glossary, context, and
+  AI draft files live under `.lokate/history`, `.lokate/releases`, and
+  `.lokate/ai`.
 - Import refuses packages with stale source strings or target conflicts; use
   `import-preview` to inspect conflicts first.
 - Translator package CSV uses a generic `TargetLanguage` column rather than the

@@ -1,3 +1,4 @@
+use crate::history::source_revision_for_entry;
 use crate::workspace::{atomic_write, write_language_table, Workspace, WorkspaceError};
 use chrono::{DateTime, Utc};
 use csv::{ReaderBuilder, WriterBuilder};
@@ -26,6 +27,10 @@ pub struct PackageRowManifest {
     pub key: String,
     pub source_hash: String,
     pub original_target_hash: String,
+    #[serde(default)]
+    pub source_revision: String,
+    #[serde(default)]
+    pub translated_from_source_revision: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -168,6 +173,8 @@ pub fn export_package(
             key: entry.key.clone(),
             source_hash: hash(&source),
             original_target_hash: hash(&target),
+            source_revision: source_revision_for_entry(workspace, table, entry),
+            translated_from_source_revision: source_revision_for_entry(workspace, table, entry),
         });
     }
     writer.flush()?;

@@ -1,15 +1,25 @@
+pub mod ai_context;
 pub mod diagnostics;
 pub mod exchange;
 pub mod generation;
+pub mod glossary;
+pub mod history;
 pub mod parser;
 pub mod references;
+pub mod release;
+pub mod staleness;
 pub mod validation;
 pub mod workspace;
 
+pub use ai_context::*;
 pub use diagnostics::*;
 pub use exchange::*;
 pub use generation::*;
+pub use glossary::*;
+pub use history::*;
 pub use parser::*;
 pub use references::*;
+pub use release::*;
+pub use staleness::*;
 pub use validation::*;
 pub use workspace::*;

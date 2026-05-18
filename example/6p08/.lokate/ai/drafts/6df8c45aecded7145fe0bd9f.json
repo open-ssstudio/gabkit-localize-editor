@@ -1,0 +1,107 @@
+{
+  "draft_id": "6df8c45aecded7145fe0bd9f",
+  "status": "accepted",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-05-18T17:28:23.257926900+00:00",
+  "updated_at": "2026-05-18T17:32:53.732935900+00:00",
+  "table": "item_format",
+  "key": "add_effect_item",
+  "language": "Chinese (Traditional)(zh-Hant)",
+  "entry_uid": "item_format#key:add_effect_item",
+  "source_revision": "9e7033d57d85da2dbf2f138dc5ef9418b720de4019a805463a639224dc9c059b",
+  "current_target_hash": "e12ec87edf2021ca02d3c49f52209f8bee65bd7bd31d9a1605a4a5d7cf32e028",
+  "context": {
+    "table": "item_format",
+    "key": "add_effect_item",
+    "id": "",
+    "entry_uid": "item_format#key:add_effect_item",
+    "source_language": "English(en)",
+    "target_language": "Chinese (Traditional)(zh-Hant)",
+    "source_text": "Add {effect} to {number} items in the machine, deal 10 x {number} damage",
+    "current_target": "為機台中的{number}個道具添加{effect}",
+    "source_revision": "9e7033d57d85da2dbf2f138dc5ef9418b720de4019a805463a639224dc9c059b",
+    "syntax_tokens": [
+      {
+        "kind": "literal",
+        "value": "Add ",
+        "span": [
+          0,
+          4
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "effect",
+        "raw": "{effect}",
+        "span": [
+          4,
+          12
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": " to ",
+        "span": [
+          12,
+          16
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "number",
+        "raw": "{number}",
+        "span": [
+          16,
+          24
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": " items in the machine, deal 10 x ",
+        "span": [
+          24,
+          57
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "number",
+        "raw": "{number}",
+        "span": [
+          57,
+          65
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": " damage",
+        "span": [
+          65,
+          72
+        ]
+      }
+    ],
+    "placeholders": [
+      "effect",
+      "number",
+      "number"
+    ],
+    "glossary": [],
+    "game_context": "# Game Context\n\nDescribe the game, tone, setting, UI voice, and translation rules here.\n",
+    "context_files": [],
+    "references": []
+  },
+  "suggestion": {
+    "translated_text": "為機台中的{number}個道具添加{effect}，造成10 x {number}點傷害",
+    "notes": "",
+    "glossary_terms_used": [],
+    "warnings": [],
+    "confidence": 0.96,
+    "preserved_syntax": [
+      "{number}",
+      "{effect}"
+    ]
+  },
+  "diagnostics": []
+}

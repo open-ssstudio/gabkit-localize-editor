@@ -1,0 +1,107 @@
+{
+  "draft_id": "b670782f4356eed5d7c64a46",
+  "status": "accepted",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-05-18T17:28:23.254569700+00:00",
+  "updated_at": "2026-05-18T17:32:54.141156400+00:00",
+  "table": "item_format",
+  "key": "add_effect_item",
+  "language": "Vietnamese (Vietnam)(vi-VN)",
+  "entry_uid": "item_format#key:add_effect_item",
+  "source_revision": "9e7033d57d85da2dbf2f138dc5ef9418b720de4019a805463a639224dc9c059b",
+  "current_target_hash": "31e2bb414bffe6c027eb61d6d36bcd5f6fade7883be92ef0e4694578ba1dcec9",
+  "context": {
+    "table": "item_format",
+    "key": "add_effect_item",
+    "id": "",
+    "entry_uid": "item_format#key:add_effect_item",
+    "source_language": "English(en)",
+    "target_language": "Vietnamese (Vietnam)(vi-VN)",
+    "source_text": "Add {effect} to {number} items in the machine, deal 10 x {number} damage",
+    "current_target": "Thêm {effect} vào {number} mục trong máy",
+    "source_revision": "9e7033d57d85da2dbf2f138dc5ef9418b720de4019a805463a639224dc9c059b",
+    "syntax_tokens": [
+      {
+        "kind": "literal",
+        "value": "Add ",
+        "span": [
+          0,
+          4
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "effect",
+        "raw": "{effect}",
+        "span": [
+          4,
+          12
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": " to ",
+        "span": [
+          12,
+          16
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "number",
+        "raw": "{number}",
+        "span": [
+          16,
+          24
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": " items in the machine, deal 10 x ",
+        "span": [
+          24,
+          57
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "number",
+        "raw": "{number}",
+        "span": [
+          57,
+          65
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": " damage",
+        "span": [
+          65,
+          72
+        ]
+      }
+    ],
+    "placeholders": [
+      "effect",
+      "number",
+      "number"
+    ],
+    "glossary": [],
+    "game_context": "# Game Context\n\nDescribe the game, tone, setting, UI voice, and translation rules here.\n",
+    "context_files": [],
+    "references": []
+  },
+  "suggestion": {
+    "translated_text": "Thêm {effect} vào {number} mục trong máy, gây sát thương 10 x {number}",
+    "notes": "",
+    "glossary_terms_used": [],
+    "warnings": [],
+    "confidence": 0.95,
+    "preserved_syntax": [
+      "{effect}",
+      "{number}"
+    ]
+  },
+  "diagnostics": []
+}

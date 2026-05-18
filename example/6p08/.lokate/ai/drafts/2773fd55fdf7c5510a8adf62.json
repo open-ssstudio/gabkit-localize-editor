@@ -1,0 +1,51 @@
+{
+  "draft_id": "2773fd55fdf7c5510a8adf62",
+  "status": "pending",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-05-18T17:28:23.268104200+00:00",
+  "updated_at": "2026-05-18T17:28:23.268104200+00:00",
+  "table": "accountsystemtranslator",
+  "key": "test",
+  "language": "French(fr)",
+  "entry_uid": "accountsystemtranslator#key:test",
+  "source_revision": "eeca2953ee3c5fa23fa634cc87c7acae5fceeceb04a0e8ea1e816b1a99729a54",
+  "current_target_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "context": {
+    "table": "accountsystemtranslator",
+    "key": "test",
+    "id": "",
+    "entry_uid": "accountsystemtranslator#key:test",
+    "source_language": "English(en)",
+    "target_language": "French(fr)",
+    "source_text": "",
+    "current_target": "",
+    "source_revision": "eeca2953ee3c5fa23fa634cc87c7acae5fceeceb04a0e8ea1e816b1a99729a54",
+    "syntax_tokens": [],
+    "placeholders": [],
+    "glossary": [],
+    "game_context": "# Game Context\n\nDescribe the game, tone, setting, UI voice, and translation rules here.\n",
+    "context_files": [],
+    "references": []
+  },
+  "suggestion": {
+    "translated_text": "",
+    "notes": "Empty source text; leaving output blank.",
+    "glossary_terms_used": [],
+    "warnings": [],
+    "confidence": 1.0,
+    "preserved_syntax": []
+  },
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "ai_empty_translation",
+      "message": "AI draft is empty",
+      "file": null,
+      "table": "accountsystemtranslator",
+      "key": "test",
+      "language": "French(fr)",
+      "span": null
+    }
+  ]
+}

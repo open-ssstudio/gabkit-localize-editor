@@ -17,6 +17,13 @@
     { id: 'dark', label: 'Modern dark' },
     { id: 'light', label: 'Modern light' }
   ]
+  const aiModelOptions = [
+    { id: 'gpt-5.4-mini', label: 'GPT-5.4 Mini' },
+    { id: 'gpt-5.4', label: 'GPT-5.4' },
+    { id: 'gpt-5.3-codex', label: 'GPT-5.3 Codex' },
+    { id: 'gpt-5.2', label: 'GPT-5.2' }
+  ]
+  const openAiApiKeysUrl = 'https://platform.openai.com/api-keys'
 
   const storedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('lokate-theme') : null
   let workspace = ''
@@ -118,6 +125,34 @@
   let rightWidth = 430
   let navigationHistory = []
   let navigationHistoryIndex = -1
+  let staleState = null
+  let releases = []
+  let selectedRelease = ''
+  let releaseVersion = ''
+  let releaseNote = ''
+  let releaseDiffResult = null
+  let selectedDiffRow = null
+  let publishModalOpen = false
+  let keyHistoryState = null
+  let aiDrafts = []
+  let activeAiDraft = null
+  let aiContextPreview = ''
+  let aiModel = ''
+  let changeRowDetails = {}
+  let settingsCategory = 'ai'
+  let appSettings = {
+    openai_api_key: '',
+    openai_model: 'gpt-5.4-mini',
+    openai_base_url: 'https://api.openai.com/v1'
+  }
+  let appSettingsDirty = false
+  let showApiKey = false
+  let glossaryState = { terms: [] }
+  let glossaryDirty = false
+  let gameContextText = ''
+  let gameContextDirty = false
+  let selectedAiDraftIds = {}
+  let draftSelectionDrag = null
 
   $: rowSearchItems = rows.map((row) => ({
     item: row,
@@ -184,6 +219,19 @@
   $: selectedSprite = spriteCatalog[selectedSpriteName]
   $: canNavigateBack = navigationHistoryIndex > 0
   $: canNavigateForward = navigationHistoryIndex > -1 && navigationHistoryIndex < navigationHistory.length - 1
+  $: currentRowDrafts = aiDrafts.filter((draft) => draft.table === selectedTable && draft.key === selectedRow?.key && draft.language === selectedLanguage)
+  $: pendingCurrentDrafts = currentRowDrafts.filter((draft) => draft.status === 'pending')
+  $: pendingAiDrafts = aiDrafts.filter((draft) => draft.status === 'pending')
+  $: changeGridRows = buildChangeGridRows(releaseDiffResult, staleState, changeRowDetails, state?.languages || [])
+  $: activeDiffRow = selectedDiffRow || changeGridRows[0] || null
+  $: changedKeyIds = new Set((releaseDiffResult?.rows || []).map((row) => changeKeyId(row)))
+  $: changeGridKeyIds = new Set(changeGridRows.map((row) => changeKeyId(row)))
+  $: staleChangedCells = buildAiCandidateCells(staleState, changeGridKeyIds, sourceLanguage)
+  $: changeGridLanguages = changeGridLanguageColumns(changeGridRows, state?.languages || [])
+  $: pendingDraftByCell = buildDraftByCellMap(pendingAiDrafts)
+  $: staleCellByKey = buildStaleCellMap(staleState)
+  $: changedPendingAiDrafts = pendingAiDrafts.filter((draft) => changeGridKeyIds.has(changeKeyId(draft)))
+  $: selectedAiDrafts = changedPendingAiDrafts.filter((draft) => selectedAiDraftIds[draft.draft_id])
   $: sourceTables = tables.filter((table) => table.is_translator)
   $: formatTables = tables.filter((table) => table.is_format)
   $: referenceKeyOptions = fuzzyFilter(
@@ -281,6 +329,8 @@
       await loadCompletionItems()
       await loadSpriteCatalog()
       await loadJsonFiles()
+      await loadAppSettings()
+      await loadAiKnowledge()
       log = `Opened ${pathToOpen}`
     })
   }
@@ -328,6 +378,7 @@
     context = workflow.context
     await refreshPreview()
     await refreshRowRefs()
+    if (tab === 'changes') await refreshKeyHistory()
     if (options.record !== false) {
       recordNavigationHistory({
         tab: isFormatTable ? 'formats' : 'editor',
@@ -889,6 +940,529 @@
       await loadRows()
       log = `Merged ${result.imported.length} package(s). Skipped ${result.skipped.length}.`
     })
+  }
+
+  async function refreshChanges(options = {}) {
+    if (!workspace) return
+    tab = 'changes'
+    await run(async () => {
+      staleState = await invoke('stale_report', { path: workspace })
+      if (!staleState?.initialized) {
+        await invoke('history_init', { path: workspace })
+        staleState = await invoke('stale_report', { path: workspace })
+      }
+      releases = await invoke('list_releases', { path: workspace })
+      const drafts = await invoke('ai_drafts', { path: workspace })
+      aiDrafts = drafts.drafts || []
+      if (selectedRelease && !releases.some((release) => release.version === selectedRelease)) {
+        selectedRelease = releases[releases.length - 1]?.version || ''
+      }
+      if (!selectedRelease && releases.length) selectedRelease = releases[releases.length - 1].version
+      if (selectedRelease) {
+        releaseDiffResult = await invoke('release_diff', { path: workspace, version: selectedRelease })
+        selectedDiffRow = releaseDiffResult.rows?.[0] || null
+        changeRowDetails = {}
+      } else {
+        releaseDiffResult = null
+        selectedDiffRow = null
+        await loadChangeRowDetails([...(staleState?.stale || []), ...(staleState?.missing || [])])
+      }
+      if (selectedRow) await refreshKeyHistory()
+      if (options.record !== false) recordNavigationHistory({ tab: 'changes' })
+      log = `Changes: ${staleState.stale.length} stale, ${staleState.missing.length} missing`
+    })
+  }
+
+  async function initHistory() {
+    if (!workspace) return
+    await run(async () => {
+      const result = await invoke('history_init', { path: workspace })
+      await refreshChanges({ record: false })
+      log = `${result.existed ? 'Loaded' : 'Initialized'} history for ${result.entries} key(s).`
+    })
+  }
+
+  async function createReleaseFromUi() {
+    if (!workspace || !releaseVersion.trim()) return
+    await run(async () => {
+      const result = await invoke('create_release', {
+        path: workspace,
+        version: releaseVersion.trim(),
+        note: releaseNote
+      })
+      releaseVersion = result.suggested_next_patch
+      releaseNote = ''
+      selectedRelease = result.version
+      publishModalOpen = false
+      await refreshChanges({ record: false })
+      log = `Created release ${result.version}.`
+    })
+  }
+
+  function openPublishModal() {
+    if (!releaseVersion && releases.length) {
+      const latest = releases[releases.length - 1]?.version || '0.0.0'
+      const parts = latest.split('.').map((part) => Number.parseInt(part, 10) || 0)
+      releaseVersion = `${parts[0] || 0}.${parts[1] || 0}.${(parts[2] || 0) + 1}`
+    } else if (!releaseVersion) {
+      releaseVersion = '1.0.0'
+    }
+    publishModalOpen = true
+  }
+
+  async function selectRelease(version) {
+    selectedRelease = version
+    if (!workspace || !version) {
+      releaseDiffResult = null
+      selectedDiffRow = null
+      await loadChangeRowDetails([...(staleState?.stale || []), ...(staleState?.missing || [])])
+      return
+    }
+    await run(async () => {
+      releaseDiffResult = await invoke('release_diff', { path: workspace, version })
+      selectedDiffRow = releaseDiffResult.rows?.[0] || null
+      changeRowDetails = {}
+      log = `Diff ${version}: ${releaseDiffResult.rows_changed} row(s).`
+    })
+  }
+
+  async function loadChangeRowDetails(items) {
+    if (!workspace) return
+    const unique = []
+    const seen = new Set()
+    for (const item of items || []) {
+      const key = changeKeyId(item)
+      if (!item?.table || !item?.key || seen.has(key)) continue
+      seen.add(key)
+      unique.push({ table: item.table, key: item.key })
+    }
+    const next = {}
+    for (const item of unique.slice(0, 400)) {
+      try {
+        next[changeKeyId(item)] = await invoke('get_row', { path: workspace, table: item.table, key: item.key })
+      } catch {
+        next[changeKeyId(item)] = null
+      }
+    }
+    changeRowDetails = next
+  }
+
+  async function refreshKeyHistory() {
+    if (!workspace || !selectedRow) return
+    await refreshKeyHistoryFor(selectedTable, selectedRow.key)
+  }
+
+  async function refreshKeyHistoryFor(table, key) {
+    if (!workspace || !table || !key) return
+    keyHistoryState = await invoke('key_history', { path: workspace, table, key })
+  }
+
+  async function generateAiDraft() {
+    if (!workspace || !selectedRow || isFormatTable) return
+    await run(async () => {
+      const draft = await invoke('ai_suggest', {
+        path: workspace,
+        table: selectedTable,
+        key: selectedRow.key,
+        language: selectedLanguage,
+        model: aiModel || null
+      })
+      activeAiDraft = draft
+      await refreshChanges({ record: false })
+      log = `AI draft created for ${selectedRow.key}.`
+    })
+  }
+
+  async function generateAiForChangedStale() {
+    if (!workspace) return
+    const existing = new Set(pendingAiDrafts.map((draft) => `${draft.table}#${draft.key}#${draft.language}`))
+    const cells = staleChangedCells.filter((cell) => !existing.has(`${cell.table}#${cell.key}#${cell.language}`))
+    if (!cells.length) {
+      log = 'No grid cells need AI drafts.'
+      return
+    }
+    await run(async () => {
+      log = `Requesting ${cells.length} AI draft(s) in compact batches.`
+      const drafts = await invoke('ai_suggest_batch', {
+        path: workspace,
+        cells: cells.map((cell) => ({
+          table: cell.table,
+          key: cell.key,
+          language: cell.language
+        })),
+        model: aiModel || appSettings.openai_model || null
+      })
+      await refreshChanges({ record: false })
+      selectedAiDraftIds = Object.fromEntries((drafts || []).map((draft) => [draft.draft_id, true]))
+      log = `Created ${drafts.length} AI draft(s). Review the selected cells, then keep selected or keep everything.`
+    })
+  }
+
+  async function acceptAiDraft(draft = activeAiDraft || pendingCurrentDrafts[0]) {
+    if (!workspace || !draft) return
+    await run(async () => {
+      const result = await invoke('ai_accept', { path: workspace, draftId: draft.draft_id })
+      activeAiDraft = result.draft
+      await loadRows()
+      await chooseRow({ key: result.draft.key })
+      await refreshChanges({ record: false })
+      log = `Accepted AI draft for ${result.draft.key}. Backup: ${result.backup}`
+    })
+  }
+
+  async function keepAiDrafts(drafts) {
+    const pending = (drafts || []).filter((draft) => draft?.status === 'pending')
+    if (!pending.length) {
+      log = 'No pending AI drafts selected.'
+      return
+    }
+    await run(async () => {
+      const currentKey = selectedRow?.key
+      let accepted = 0
+      const failed = []
+      for (const draft of pending) {
+        try {
+          await invoke('ai_accept', { path: workspace, draftId: draft.draft_id })
+          accepted += 1
+          log = `Keeping AI drafts: ${accepted}/${pending.length}`
+        } catch (error) {
+          failed.push(`${draft.table}#${draft.key} ${draft.language}: ${String(error)}`)
+        }
+      }
+      selectedAiDraftIds = {}
+      if (selectedTable) await loadRows()
+      if (currentKey && rows.some((row) => row.key === currentKey)) await chooseRow({ key: currentKey }, { record: false })
+      await refreshChanges({ record: false })
+      log = failed.length
+        ? `Kept ${accepted} AI draft(s). ${failed.length} failed: ${failed.slice(0, 3).join(' | ')}`
+        : `Kept ${accepted} AI draft(s).`
+    })
+  }
+
+  function changeKeyId(item) {
+    return `${item?.table || ''}#${item?.key || ''}`
+  }
+
+  function cellKey(table, key, language) {
+    return `${table || ''}#${key || ''}#${language || ''}`
+  }
+
+  function buildAiCandidateCells(report, keyIds, source) {
+    const cells = [...(report?.stale || []), ...(report?.missing || [])]
+    return cells.filter((cell) => {
+      if (!cell?.table || !cell?.key || !cell.language || cell.language === source) return false
+      return !keyIds.size || keyIds.has(changeKeyId(cell))
+    })
+  }
+
+  function buildChangeGridRows(diff, report, details, languageOrder) {
+    if (diff) return diff.rows || []
+    const grouped = new Map()
+    for (const cell of [...(report?.stale || []), ...(report?.missing || [])]) {
+      const key = changeKeyId(cell)
+      if (!grouped.has(key)) {
+        grouped.set(key, {
+          table: cell.table,
+          key: cell.key,
+          entry_uid: cell.entry_uid,
+          status: 'stale',
+          cells: [],
+          staleLanguages: new Set()
+        })
+      }
+      grouped.get(key).staleLanguages.add(cell.language)
+    }
+    const rows = []
+    for (const row of grouped.values()) {
+      const detail = details[changeKeyId(row)]
+      const languages = new Set([...(languageOrder || []), ...(detail?.languages || [])])
+      if (!languages.size) {
+        for (const cell of [...(report?.stale || []), ...(report?.missing || [])]) {
+          if (cell.table === row.table && cell.key === row.key) languages.add(cell.language)
+        }
+      }
+      row.cells = [...languages].map((language) => {
+        const reported = [...(report?.stale || []), ...(report?.missing || [])].find(
+          (cell) => cell.table === row.table && cell.key === row.key && cell.language === language
+        )
+        const value = detail?.values?.[language] ?? reported?.current_value ?? ''
+        return {
+          language,
+          old_value: '',
+          new_value: value,
+          old_hash: '',
+          new_hash: '',
+          changed: row.staleLanguages.has(language),
+          diff: []
+        }
+      })
+      rows.push({ ...row, staleLanguages: undefined })
+    }
+    return rows.sort((a, b) => changeKeyId(a).localeCompare(changeKeyId(b), undefined, { numeric: true, sensitivity: 'base' }))
+  }
+
+  function changeGridLanguageColumns(gridRows, languageOrder) {
+    const seen = new Set()
+    const columns = []
+    for (const language of languageOrder || []) {
+      if (!seen.has(language)) {
+        seen.add(language)
+        columns.push(language)
+      }
+    }
+    for (const row of gridRows || []) {
+      for (const cell of row.cells || []) {
+        if (!seen.has(cell.language)) {
+          seen.add(cell.language)
+          columns.push(cell.language)
+        }
+      }
+    }
+    return columns
+  }
+
+  function buildDraftByCellMap(drafts) {
+    const map = {}
+    for (const draft of drafts || []) {
+      const key = cellKey(draft.table, draft.key, draft.language)
+      if (!map[key]) map[key] = draft
+    }
+    return map
+  }
+
+  function buildStaleCellMap(report) {
+    const map = {}
+    for (const cell of [...(report?.stale || []), ...(report?.missing || [])]) {
+      map[cellKey(cell.table, cell.key, cell.language)] = cell
+    }
+    return map
+  }
+
+  function changeGridCell(row, language) {
+    return (row?.cells || []).find((cell) => cell.language === language) || {
+      language,
+      old_value: '',
+      new_value: '',
+      old_hash: '',
+      new_hash: '',
+      changed: false,
+      diff: []
+    }
+  }
+
+  function changeGridDraft(row, language) {
+    return pendingDraftByCell[cellKey(row?.table, row?.key, language)]
+  }
+
+  function changeGridStaleCell(row, language) {
+    return staleCellByKey[cellKey(row?.table, row?.key, language)]
+  }
+
+  function changeGridCellText(cell, draft) {
+    return draft?.suggestion?.translated_text ?? cell?.new_value ?? ''
+  }
+
+  function draftsForRow(row) {
+    return changedPendingAiDrafts.filter((draft) => draft.table === row?.table && draft.key === row?.key)
+  }
+
+  function groupAiDrafts(drafts) {
+    const map = new Map()
+    for (const draft of drafts || []) {
+      const key = changeKeyId(draft)
+      if (!map.has(key)) map.set(key, { key, table: draft.table, rowKey: draft.key, drafts: [] })
+      map.get(key).drafts.push(draft)
+    }
+    return [...map.values()].sort((a, b) => a.key.localeCompare(b.key, undefined, { numeric: true, sensitivity: 'base' }))
+  }
+
+  function toggleAiDraftSelection(draft, checked) {
+    const next = { ...selectedAiDraftIds }
+    if (checked) next[draft.draft_id] = true
+    else delete next[draft.draft_id]
+    selectedAiDraftIds = next
+  }
+
+  function setAiDraftSelection(drafts, checked) {
+    const next = { ...selectedAiDraftIds }
+    for (const draft of drafts || []) {
+      if (checked) next[draft.draft_id] = true
+      else delete next[draft.draft_id]
+    }
+    selectedAiDraftIds = next
+  }
+
+  function selectChangeGridRow(row) {
+    if (!row) return
+    selectedDiffRow = row
+    refreshKeyHistoryFor(row.table, row.key)
+  }
+
+  function handleChangeGridCellClick(row, language, draft) {
+    selectChangeGridRow(row)
+  }
+
+  function handleChangeGridCellKeydown(event, row, language, draft) {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    selectChangeGridRow(row)
+    if (draft) toggleAiDraftSelection(draft, !selectedAiDraftIds[draft.draft_id])
+  }
+
+  function beginDraftCellSelection(event, row, draft) {
+    if (!draft || draft.status !== 'pending') return
+    event.preventDefault()
+    event.stopPropagation()
+    selectChangeGridRow(row)
+    draftSelectionDrag = {
+      selecting: !selectedAiDraftIds[draft.draft_id],
+      lastDraftId: ''
+    }
+    applyDraggedDraftSelection(draft.draft_id)
+    window.addEventListener('pointermove', handleDraftSelectionMove)
+    window.addEventListener('pointerup', endDraftCellSelection, { once: true })
+    window.addEventListener('pointercancel', endDraftCellSelection, { once: true })
+  }
+
+  function handleDraftSelectionMove(event) {
+    if (!draftSelectionDrag) return
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest?.('[data-draft-id]')
+    applyDraggedDraftSelection(target?.dataset?.draftId)
+  }
+
+  function applyDraggedDraftSelection(draftId) {
+    if (!draftSelectionDrag || !draftId || draftSelectionDrag.lastDraftId === draftId) return
+    const draft = changedPendingAiDrafts.find((item) => item.draft_id === draftId)
+    if (!draft) return
+    draftSelectionDrag.lastDraftId = draftId
+    toggleAiDraftSelection(draft, draftSelectionDrag.selecting)
+  }
+
+  function endDraftCellSelection() {
+    draftSelectionDrag = null
+    window.removeEventListener('pointermove', handleDraftSelectionMove)
+  }
+
+  async function rejectAiDraft(draft = activeAiDraft || pendingCurrentDrafts[0]) {
+    if (!workspace || !draft) return
+    await run(async () => {
+      activeAiDraft = await invoke('ai_reject', {
+        path: workspace,
+        draftId: draft.draft_id,
+        note: ''
+      })
+      await refreshChanges({ record: false })
+      log = `Rejected AI draft for ${draft.key}.`
+    })
+  }
+
+  async function showAiContext() {
+    if (!workspace || !selectedRow || isFormatTable) return
+    await run(async () => {
+      aiContextPreview = await invoke('ai_context_prompt', {
+        path: workspace,
+        table: selectedTable,
+        key: selectedRow.key,
+        language: selectedLanguage
+      })
+      log = `Loaded AI context for ${selectedRow.key}.`
+    })
+  }
+
+  async function loadAppSettings() {
+    if (!workspace) return
+    appSettings = await invoke('get_app_settings', { path: workspace })
+    aiModel = appSettings.openai_model || 'gpt-5.4-mini'
+    appSettingsDirty = false
+  }
+
+  async function loadAiKnowledge() {
+    if (!workspace) return
+    glossaryState = await invoke('get_glossary', { path: workspace })
+    gameContextText = await invoke('get_game_context', { path: workspace })
+    glossaryDirty = false
+    gameContextDirty = false
+  }
+
+  function updateAppSettings(patch) {
+    appSettings = { ...appSettings, ...patch }
+    if (patch.openai_model !== undefined) aiModel = patch.openai_model
+    appSettingsDirty = true
+  }
+
+  async function saveAppSettings() {
+    if (!workspace) return
+    await run(async () => {
+      await invoke('save_app_settings', { path: workspace, settings: appSettings })
+      await loadAppSettings()
+      log = 'Saved app settings.'
+    })
+  }
+
+  async function openOpenAiApiKeys() {
+    if (typeof window !== 'undefined' && !window.__TAURI_INTERNALS__) {
+      window.location.assign(openAiApiKeysUrl)
+      return
+    }
+    try {
+      await navigator.clipboard?.writeText(openAiApiKeysUrl)
+      log = 'OpenAI API keys URL copied. Paste it into your browser.'
+    } catch {
+      log = openAiApiKeysUrl
+    }
+  }
+
+  function addGlossaryTerm() {
+    glossaryState = {
+      terms: [
+        ...(glossaryState.terms || []),
+        { source: '', meaning: '', notes: '', locked: false, translations: {} }
+      ]
+    }
+    glossaryDirty = true
+  }
+
+  function updateGlossaryTerm(index, patch) {
+    const terms = [...(glossaryState.terms || [])]
+    terms[index] = { ...terms[index], ...patch }
+    glossaryState = { ...glossaryState, terms }
+    glossaryDirty = true
+  }
+
+  function updateGlossaryTranslation(index, language, value) {
+    const terms = [...(glossaryState.terms || [])]
+    const translations = { ...(terms[index]?.translations || {}), [language]: value }
+    terms[index] = { ...terms[index], translations }
+    glossaryState = { ...glossaryState, terms }
+    glossaryDirty = true
+  }
+
+  function deleteGlossaryTerm(index) {
+    glossaryState = { ...glossaryState, terms: (glossaryState.terms || []).filter((_, itemIndex) => itemIndex !== index) }
+    glossaryDirty = true
+  }
+
+  async function saveGlossary() {
+    if (!workspace) return
+    await run(async () => {
+      await invoke('save_glossary', { path: workspace, glossary: glossaryState })
+      await loadAiKnowledge()
+      log = 'Saved glossary.'
+    })
+  }
+
+  async function saveGameContext() {
+    if (!workspace) return
+    await run(async () => {
+      await invoke('save_game_context', { path: workspace, text: gameContextText })
+      gameContextDirty = false
+      log = 'Saved game context.'
+    })
+  }
+
+  function updateGameContext(value) {
+    gameContextText = value
+    gameContextDirty = true
   }
 
   function tokenChips(value) {
@@ -3176,6 +3750,7 @@
       <button on:click={analyzeRefs} disabled={!workspace}>Refs</button>
       <button on:click={importLanguagePackage} disabled={!workspace}>Import</button>
       <button on:click={mergeAllPackages} disabled={!workspace}>Merge all</button>
+      <button on:click={openPublishModal} disabled={!workspace}>Publish</button>
       <button class="primary" on:click={generate} disabled={!workspace}>Generate</button>
     {:else}
       <button class="primary" on:click={exportLanguagePackage} disabled={!workspace || !activeTable?.is_translator}>Export my language</button>
@@ -3206,7 +3781,13 @@
         <b class:error={issueSummary.error}>{issueSummary.all}</b>
       {/if}
     </button>
-    <button data-arrow-item class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Styles</button>
+    <button data-arrow-item class:active={tab === 'changes'} class:has-badge={staleState?.stale?.length} on:click={refreshChanges}>
+      <span>Changes</span>
+      {#if staleState?.stale?.length}
+        <b>{staleState.stale.length}</b>
+      {/if}
+    </button>
+    <button data-arrow-item class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Settings</button>
   </nav>
 
   {#if tab === 'editor' || tab === 'formats'}
@@ -3394,6 +3975,52 @@
             {/each}
           {/if}
 
+          {#if !isFormatTable}
+            <div class="field-label label-row">
+              <span>AI Draft</span>
+              <div class="row-actions">
+                <select class="compact-input" bind:value={aiModel} title="Optional model override">
+                  {#each aiModelOptions as option}
+                    <option value={option.id}>{option.label}</option>
+                  {/each}
+                </select>
+                <button on:click={showAiContext}>Context</button>
+                <button class="primary" on:click={generateAiDraft} disabled={!canEditText}>Generate draft</button>
+              </div>
+            </div>
+            {#if pendingCurrentDrafts.length}
+              <div class="ai-draft-list">
+                {#each pendingCurrentDrafts as draft}
+                  <div class="ai-draft">
+                    <div>
+                      <strong>{draft.model}</strong>
+                      <small>{draft.created_at}</small>
+                    </div>
+                    <pre>{draft.suggestion.translated_text}</pre>
+                    {#if draft.diagnostics?.length}
+                      {#each draft.diagnostics as issue}
+                        <div class="issue {issue.severity}">{issue.message}</div>
+                      {/each}
+                    {/if}
+                    {#if draft.suggestion.notes}<small>{draft.suggestion.notes}</small>{/if}
+                    <div class="row-actions">
+                      <button class="primary" on:click={() => acceptAiDraft(draft)} disabled={draft.diagnostics?.some((issue) => issue.severity === 'error')}>Accept</button>
+                      <button on:click={() => rejectAiDraft(draft)}>Reject</button>
+                    </div>
+                  </div>
+                {/each}
+              </div>
+            {:else}
+              <div class="disabled-section">No pending AI draft for this language.</div>
+            {/if}
+            {#if aiContextPreview}
+              <details class="ai-context-preview">
+                <summary>Context sent to AI</summary>
+                <pre>{aiContextPreview}</pre>
+              </details>
+            {/if}
+          {/if}
+
           <div class="field-label">Status</div>
           <select bind:value={status}>
             <option>Todo</option>
@@ -3417,6 +4044,147 @@
           </div>
         {/if}
       </aside>
+    </section>
+  {:else if tab === 'changes'}
+    <section class="page-panel changes-panel">
+      <div class="changes-toolbar">
+        <div class="changes-titleline">
+          <h1>Changes</h1>
+          <div class="metric-strip">
+            <span><b>{staleState?.initialized ? 'ready' : 'new'}</b> history</span>
+            <span><b>{releaseDiffResult?.rows_changed || changeGridRows.length}</b> keys</span>
+            <span><b>{releaseDiffResult?.cells_changed || staleChangedCells.length}</b> cells</span>
+            <span><b>{staleState?.stale?.length || 0}</b> stale</span>
+            <span><b>{staleState?.missing?.length || 0}</b> missing</span>
+            <span><b>{changedPendingAiDrafts.length}</b> drafts</span>
+          </div>
+        </div>
+        <div class="changes-actions">
+          <label class="release-picker">
+            <span>Release</span>
+            <select bind:value={selectedRelease} on:change={(event) => selectRelease(event.currentTarget.value)}>
+              <option value="">Stale workspace</option>
+              {#each releases as release}
+                <option value={release.version}>{release.version}</option>
+              {/each}
+            </select>
+          </label>
+          <button on:click={initHistory} disabled={!workspace}>Initialize</button>
+          <button on:click={generateAiForChangedStale} disabled={!workspace || busy || !staleChangedCells.length}>AI update {staleChangedCells.length || ''}</button>
+          <button class="primary" on:click={refreshChanges} disabled={!workspace}>Refresh</button>
+        </div>
+      </div>
+
+      <div class="changes-grid-shell">
+        <div class="changes-grid-bar">
+          <div>
+            <strong>{releaseDiffResult ? `Diff vs ${releaseDiffResult.version}` : 'Stale workspace'}</strong>
+            <span>{changeGridRows.length} key{changeGridRows.length === 1 ? '' : 's'} · {changeGridLanguages.length} language column{changeGridLanguages.length === 1 ? '' : 's'}</span>
+          </div>
+          <div class="row-actions">
+            <button on:click={() => selectedAiDraftIds = {}} disabled={!selectedAiDrafts.length}>Clear</button>
+            <button on:click={() => keepAiDrafts(selectedAiDrafts)} disabled={!selectedAiDrafts.length}>Keep selected {selectedAiDrafts.length || ''}</button>
+            <button class="primary" on:click={() => keepAiDrafts(changedPendingAiDrafts)} disabled={!changedPendingAiDrafts.length}>Keep everything</button>
+          </div>
+        </div>
+
+        {#if !releases.length && !releaseDiffResult}
+          <div class="compact-notice">No release snapshot yet. Publish creates the baseline; this grid is showing stale and missing cells for now.</div>
+        {/if}
+
+        <div
+          class="language-change-grid"
+          style={`--language-columns: repeat(${Math.max(changeGridLanguages.length, 1)}, var(--change-language-column-width));`}
+          role="table"
+          aria-label="Changed localization cells"
+        >
+          <div class="change-language-grid-row change-language-grid-head" role="row">
+            <div role="columnheader">Key</div>
+            {#each changeGridLanguages as language}
+              <div role="columnheader">{language}</div>
+            {/each}
+          </div>
+
+          {#each changeGridRows as row}
+            <div
+              class="change-language-grid-row"
+              class:active={activeDiffRow?.entry_uid === row.entry_uid}
+              role="row"
+              tabindex="0"
+              on:click={() => selectChangeGridRow(row)}
+              on:keydown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  selectChangeGridRow(row)
+                }
+              }}
+            >
+              <div class="change-key-cell" role="rowheader">
+                <strong>{row.table}#{row.key}</strong>
+                <span>{row.status} · {(row.cells || []).filter((cell) => cell.changed).length}/{changeGridLanguages.length} changed</span>
+                <div class="change-key-actions">
+                  <button on:click|stopPropagation={() => openNavigationLocation({ table: row.table, key: row.key, language: sourceLanguage }, true)}>Open</button>
+                  <button on:click|stopPropagation={() => keepAiDrafts(draftsForRow(row))} disabled={!draftsForRow(row).length}>Keep row</button>
+                </div>
+              </div>
+
+              {#each changeGridLanguages as language}
+                {@const cell = changeGridCell(row, language)}
+                {@const draft = changeGridDraft(row, language)}
+                {@const staleCell = changeGridStaleCell(row, language)}
+                <button
+                  class="change-lang-cell"
+                  class:changed={cell.changed}
+                  class:stale={!!staleCell}
+                  class:draft-cell={!!draft}
+                  class:selected={!!draft && !!selectedAiDraftIds[draft.draft_id]}
+                  data-draft-id={draft?.draft_id}
+                  role="cell"
+                  title={draft ? 'AI draft. Click or drag to select this result.' : 'Current value'}
+                  on:pointerdown={(event) => beginDraftCellSelection(event, row, draft)}
+                  on:click|stopPropagation={() => handleChangeGridCellClick(row, language, draft)}
+                  on:keydown={(event) => handleChangeGridCellKeydown(event, row, language, draft)}
+                >
+                  <span class="cell-flags">
+                    {#if language === sourceLanguage}<b>source</b>{/if}
+                    {#if staleCell}<b>{staleCell.reason === 'missing_translation' ? 'missing' : 'stale'}</b>{/if}
+                    {#if cell.changed}<b>changed</b>{/if}
+                    {#if draft}<b>AI</b>{/if}
+                    {#if draft && selectedAiDraftIds[draft.draft_id]}<b>keep</b>{/if}
+                  </span>
+                  <pre>{changeGridCellText(cell, draft) || '-'}</pre>
+                  {#if draft}
+                    <small>{draft.model} · {Math.round((draft.suggestion.confidence || 0) * 100)}%</small>
+                  {/if}
+                </button>
+              {/each}
+            </div>
+          {:else}
+            <div class="change-grid-empty">No changed or stale keys to show. Create a release baseline, then edit source text to build a diff.</div>
+          {/each}
+        </div>
+      </div>
+
+      <details class="changes-details">
+        <summary>Selected key history <span>{keyHistoryState?.events?.length || 0}</span></summary>
+        {#if activeDiffRow}
+          <div class="row-actions history-actions">
+            <button on:click={() => refreshKeyHistoryFor(activeDiffRow.table, activeDiffRow.key)}>Refresh {activeDiffRow.table}#{activeDiffRow.key}</button>
+          </div>
+        {/if}
+        <div class="asset-list compact-list">
+          {#each (keyHistoryState?.events || []).slice().reverse() as event}
+            <div class="history-event">
+              <strong>{event.event_type}</strong>
+              <span>{event.occurred_at}</span>
+              {#if event.language}<code>{event.language}</code>{/if}
+              {#if event.note}<p>{event.note}</p>{/if}
+            </div>
+          {:else}
+            <div class="empty-row">Select a grid row to inspect its history.</div>
+          {/each}
+        </div>
+      </details>
     </section>
   {:else if tab === 'json'}
     <section class="panel asset-panel">
@@ -3742,53 +4510,229 @@
       </div>
     </section>
   {:else}
-    <section class="panel">
+    <section class="panel settings-panel">
       <div class="panel-header">
         <div>
-          <h2>Styles</h2>
-          <p>Edit style definitions from `style.json`.</p>
+          <h2>Settings</h2>
+          <p>Configure workspace-local AI credentials, app preferences, and localization styles.</p>
         </div>
         <div class="row-actions">
-          <button on:click={createStyle} disabled={!workspace}>New style</button>
-          <button class="primary" on:click={saveStyles} disabled={!styleDirty || !workspace}>Save styles</button>
+          <button on:click={loadAppSettings} disabled={!workspace}>Reload</button>
+          <button class="primary" on:click={saveAppSettings} disabled={!workspace || !appSettingsDirty}>Save settings</button>
         </div>
       </div>
-      {#if allStyles.length}
-        <div class="style-catalog">
-          {#each allStyles as item}
-            <article class="style-card" class:selected={selectedStyleTheme === item.theme && selectedStyleName === item.name} data-style-theme={item.theme} data-style-name={item.name}>
+
+      <div class="settings-layout">
+        <aside class="settings-sidebar">
+          <button class:active={settingsCategory === 'ai'} on:click={() => settingsCategory = 'ai'}>
+            <strong>AI</strong>
+            <small>OpenAI key, model, endpoint</small>
+          </button>
+          <button class:active={settingsCategory === 'glossary'} on:click={() => settingsCategory = 'glossary'}>
+            <strong>Glossary</strong>
+            <small>Canonical terms per language</small>
+          </button>
+          <button class:active={settingsCategory === 'context'} on:click={() => settingsCategory = 'context'}>
+            <strong>Game Context</strong>
+            <small>Tone, lore, rules for AI</small>
+          </button>
+          <button class:active={settingsCategory === 'appearance'} on:click={() => settingsCategory = 'appearance'}>
+            <strong>Appearance</strong>
+            <small>Theme and local UI options</small>
+          </button>
+          <button class:active={settingsCategory === 'styles'} on:click={() => settingsCategory = 'styles'}>
+            <strong>Styles</strong>
+            <small>Game rich-text style definitions</small>
+          </button>
+        </aside>
+
+        <section class="settings-main">
+          {#if settingsCategory === 'ai'}
+            <div class="settings-section">
               <div>
-                <strong>{item.name}</strong>
-                <span>{item.theme}</span>
+                <h3>OpenAI</h3>
+                <p>Saved to <code>.lokate/ai/local_settings.json</code>. This file is ignored by Git.</p>
               </div>
-              <p class="style-sample"><span>plain text before</span><b style={item.css}>{item.name} styled text</b><span>plain text after</span></p>
-              <div class="style-controls">
-                <label>
-                  <span>Color</span>
-                  <input type="color" value={colorInputValue(item.config.color)} on:input={(event) => updateStyleEntry(item.theme, item.name, { color: event.currentTarget.value })} />
-                </label>
-                <label>
-                  <span>Size</span>
-                  <input type="number" min="40" max="400" value={item.config.size || ''} placeholder="100" on:input={(event) => updateStyleEntry(item.theme, item.name, { size: event.currentTarget.value })} />
-                </label>
-                <div class="style-toggle-row">
-                  <button class:active={styleHasFlag(item.config, 'bold')} on:click={() => toggleStyleFlag(item.theme, item.name, 'bold')}>B</button>
-                  <button class:active={styleHasFlag(item.config, 'italic')} on:click={() => toggleStyleFlag(item.theme, item.name, 'italic')}>I</button>
+              <label>
+                <span>API key</span>
+                <div class="secret-row">
+                  <input
+                    type={showApiKey ? 'text' : 'password'}
+                    value={appSettings.openai_api_key}
+                    placeholder="sk-..."
+                    autocomplete="off"
+                    on:input={(event) => updateAppSettings({ openai_api_key: event.currentTarget.value })}
+                  />
+                  <button on:click={() => showApiKey = !showApiKey}>{showApiKey ? 'Hide' : 'Show'}</button>
+                </div>
+              </label>
+              <label>
+                <span>Model</span>
+                <select value={appSettings.openai_model} on:change={(event) => updateAppSettings({ openai_model: event.currentTarget.value })}>
+                  {#each aiModelOptions as option}
+                    <option value={option.id}>{option.label}</option>
+                  {/each}
+                </select>
+              </label>
+              <label>
+                <span>Base URL</span>
+                <input
+                  value={appSettings.openai_base_url}
+                  placeholder="https://api.openai.com/v1"
+                  on:input={(event) => updateAppSettings({ openai_base_url: event.currentTarget.value })}
+                />
+              </label>
+              <div class="settings-note">
+                <strong>{appSettings.openai_api_key ? 'API key configured' : 'API key missing'}</strong>
+                <span>AI draft generation also falls back to `OPENAI_API_KEY` when this field is empty.</span>
+              </div>
+              <div class="settings-help-card">
+                <div>
+                  <strong>Need an OpenAI API key?</strong>
+                  <span>Create a project key, paste it here, then save settings. Keep it private; this local settings file is ignored by Git.</span>
+                  <code>{openAiApiKeysUrl}</code>
+                </div>
+                <button class="button-link primary" on:click={openOpenAiApiKeys}>Get API key</button>
+              </div>
+            </div>
+          {:else if settingsCategory === 'glossary'}
+            <div class="settings-section glossary-settings-section">
+              <div class="settings-section-head">
+                <div>
+                  <h3>Glossary</h3>
+                  <p>Saved to <code>.lokate/ai/glossary.json</code> and sent to AI for consistent terminology.</p>
+                </div>
+                <div class="row-actions">
+                  <button on:click={addGlossaryTerm} disabled={!workspace}>Add term</button>
+                  <button class="primary" on:click={saveGlossary} disabled={!workspace || !glossaryDirty}>Save glossary</button>
                 </div>
               </div>
-              <div class="style-card-actions">
-                <code>{styleConfigText(item.config)}</code>
-                <button class="danger" on:click={() => deleteStyle(item.theme, item.name)}>Delete</button>
+              <div class="glossary-list">
+                {#each glossaryState.terms || [] as term, index}
+                  <article class="glossary-card">
+                    <div class="glossary-main-fields">
+                      <label>
+                        <span>Source term</span>
+                        <input value={term.source} on:input={(event) => updateGlossaryTerm(index, { source: event.currentTarget.value })} />
+                      </label>
+                      <label>
+                        <span>Meaning</span>
+                        <input value={term.meaning} on:input={(event) => updateGlossaryTerm(index, { meaning: event.currentTarget.value })} />
+                      </label>
+                      <label class="check-row compact-check">
+                        <input type="checkbox" checked={term.locked} on:change={(event) => updateGlossaryTerm(index, { locked: event.currentTarget.checked })} />
+                        <span>Locked</span>
+                      </label>
+                    </div>
+                    <label>
+                      <span>Notes</span>
+                      <textarea value={term.notes} on:input={(event) => updateGlossaryTerm(index, { notes: event.currentTarget.value })}></textarea>
+                    </label>
+                    <div class="glossary-translations">
+                      {#each (state?.languages || []) as language}
+                        {#if language !== sourceLanguage}
+                          <label>
+                            <span>{languageShortName(language)}</span>
+                            <input value={term.translations?.[language] || ''} on:input={(event) => updateGlossaryTranslation(index, language, event.currentTarget.value)} />
+                          </label>
+                        {/if}
+                      {/each}
+                    </div>
+                    <div class="style-card-actions">
+                      <code>{term.locked ? 'locked: error when missing' : 'warning when missing'}</code>
+                      <button class="danger" on:click={() => deleteGlossaryTerm(index)}>Delete</button>
+                    </div>
+                  </article>
+                {:else}
+                  <div class="empty-state">
+                    <strong>No glossary terms</strong>
+                    <p>Add important nouns, verbs, UI terms, and game-specific names.</p>
+                  </div>
+                {/each}
               </div>
-            </article>
-          {/each}
-        </div>
-      {:else}
-        <div class="empty-state">
-          <strong>No styles loaded</strong>
-          <p>Open a workspace with `style.json` to inspect style samples.</p>
-        </div>
-      {/if}
+            </div>
+          {:else if settingsCategory === 'context'}
+            <div class="settings-section">
+              <div class="settings-section-head">
+                <div>
+                  <h3>Game Context</h3>
+                  <p>Saved to <code>.lokate/ai/game_context.md</code> and included in every AI translation request.</p>
+                </div>
+                <button class="primary" on:click={saveGameContext} disabled={!workspace || !gameContextDirty}>Save context</button>
+              </div>
+              <textarea class="game-context-editor" value={gameContextText} on:input={(event) => updateGameContext(event.currentTarget.value)} spellcheck="false"></textarea>
+            </div>
+          {:else if settingsCategory === 'appearance'}
+            <div class="settings-section">
+              <div>
+                <h3>Appearance</h3>
+                <p>Theme is stored in this browser profile for the desktop UI.</p>
+              </div>
+              <label>
+                <span>Theme</span>
+                <select bind:value={theme}>
+                  {#each themeOptions as option}
+                    <option value={option.id}>{option.label}</option>
+                  {/each}
+                </select>
+              </label>
+              <div class="settings-note">
+                <strong>{themeOptions.find((item) => item.id === theme)?.label || theme}</strong>
+                <span>Changing the theme applies immediately.</span>
+              </div>
+            </div>
+          {:else}
+            <div class="settings-section styles-settings-section">
+              <div class="settings-section-head">
+                <div>
+                  <h3>Styles</h3>
+                  <p>Edit style definitions from `style.json`.</p>
+                </div>
+                <div class="row-actions">
+                  <button on:click={createStyle} disabled={!workspace}>New style</button>
+                  <button class="primary" on:click={saveStyles} disabled={!styleDirty || !workspace}>Save styles</button>
+                </div>
+              </div>
+              {#if allStyles.length}
+                <div class="style-catalog">
+                  {#each allStyles as item}
+                    <article class="style-card" class:selected={selectedStyleTheme === item.theme && selectedStyleName === item.name} data-style-theme={item.theme} data-style-name={item.name}>
+                      <div>
+                        <strong>{item.name}</strong>
+                        <span>{item.theme}</span>
+                      </div>
+                      <p class="style-sample"><span>plain text before</span><b style={item.css}>{item.name} styled text</b><span>plain text after</span></p>
+                      <div class="style-controls">
+                        <label>
+                          <span>Color</span>
+                          <input type="color" value={colorInputValue(item.config.color)} on:input={(event) => updateStyleEntry(item.theme, item.name, { color: event.currentTarget.value })} />
+                        </label>
+                        <label>
+                          <span>Size</span>
+                          <input type="number" min="40" max="400" value={item.config.size || ''} placeholder="100" on:input={(event) => updateStyleEntry(item.theme, item.name, { size: event.currentTarget.value })} />
+                        </label>
+                        <div class="style-toggle-row">
+                          <button class:active={styleHasFlag(item.config, 'bold')} on:click={() => toggleStyleFlag(item.theme, item.name, 'bold')}>B</button>
+                          <button class:active={styleHasFlag(item.config, 'italic')} on:click={() => toggleStyleFlag(item.theme, item.name, 'italic')}>I</button>
+                        </div>
+                      </div>
+                      <div class="style-card-actions">
+                        <code>{styleConfigText(item.config)}</code>
+                        <button class="danger" on:click={() => deleteStyle(item.theme, item.name)}>Delete</button>
+                      </div>
+                    </article>
+                  {/each}
+                </div>
+              {:else}
+                <div class="empty-state">
+                  <strong>No styles loaded</strong>
+                  <p>Open a workspace with `style.json` to inspect style samples.</p>
+                </div>
+              {/if}
+            </div>
+          {/if}
+        </section>
+      </div>
     </section>
   {/if}
 
@@ -3823,6 +4767,39 @@
         <div class="modal-actions">
           <button class="primary" on:click={applyPendingQuickFixes}>Apply fixes</button>
           <button on:click={closeQuickFixModal}>Cancel</button>
+        </div>
+      </section>
+    </div>
+  {/if}
+
+  {#if publishModalOpen}
+    <div class="modal-backdrop nested-backdrop" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
+      <section class="nested-modal publish-modal" role="dialog" aria-modal="true" tabindex="-1" on:wheel|stopPropagation on:pointerdown|stopPropagation>
+        <div class="modal-header">
+          <div>
+            <h2>Publish Localization Version</h2>
+            <p>Create a semver release snapshot for translator-facing diffs.</p>
+          </div>
+          <button on:click={() => publishModalOpen = false}>Close</button>
+        </div>
+        <div class="create-panel publish-form">
+          <label>
+            <span>Version</span>
+            <input bind:value={releaseVersion} placeholder="1.0.0" />
+          </label>
+          <label>
+            <span>Release note</span>
+            <textarea bind:value={releaseNote} placeholder="What changed for translators?"></textarea>
+          </label>
+          <div class="change-summary compact-summary">
+            <div><strong>{staleState?.stale?.length || 0}</strong><span>Stale cells</span></div>
+            <div><strong>{staleState?.missing?.length || 0}</strong><span>Missing cells</span></div>
+            <div><strong>{releaseDiffResult?.cells_changed || 0}</strong><span>Changed cells vs selected</span></div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="primary" on:click={createReleaseFromUi} disabled={!releaseVersion.trim()}>Publish</button>
+          <button on:click={() => publishModalOpen = false}>Cancel</button>
         </div>
       </section>
     </div>

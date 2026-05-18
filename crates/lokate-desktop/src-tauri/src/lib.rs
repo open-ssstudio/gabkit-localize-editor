@@ -1,14 +1,22 @@
 use lokate_core::{
-    atomic_write,
-    build_reference_report, create_format_row as core_create_format_row,
+    accept_ai_draft as core_accept_ai_draft, ai_prompt_text, atomic_write,
+    build_ai_context as core_build_ai_context, build_reference_report,
+    create_format_row as core_create_format_row, create_release as core_create_release,
     create_translator_row as core_create_translator_row, delete_row as core_delete_row,
     duplicate_row as core_duplicate_row, export_package as core_export_package,
     generate_workspace as core_generate_workspace, import_package as core_import_package,
-    import_preview as core_import_preview, key_reference_report, preview_row as core_preview_row,
-    resolve_value as core_resolve_value, update_format_row as core_update_format_row,
+    import_preview as core_import_preview, init_history as core_init_history,
+    key_history as core_key_history, key_reference_report, list_ai_drafts as core_list_ai_drafts,
+    list_releases as core_list_releases, load_glossary as core_load_glossary,
+    preview_row as core_preview_row, reject_ai_draft as core_reject_ai_draft,
+    release_diff as core_release_diff, resolve_value as core_resolve_value,
+    save_glossary as core_save_glossary, stale_report as core_stale_report,
+    store_ai_draft as core_store_ai_draft, update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
-    validate_workspace as core_validate_workspace, DiagnosticReport, ExportResult, GenerateResult,
-    ImportResult, KeyReferenceReport, PreviewResult, ReferenceReport, RowDetail, RowSummary,
+    validate_workspace as core_validate_workspace, AiAcceptResult, AiContextPacket, AiDraft,
+    AiDraftList, DiagnosticReport, ExportResult, GenerateResult, Glossary, HistoryInitResult,
+    ImportResult, KeyHistory, KeyReferenceReport, PreviewResult, ReferenceReport,
+    ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary, StaleReport,
     StyleEntry, TableSummary, Workspace,
 };
 use lokate_db::{LokateDb, RowWorkflow};
@@ -17,6 +25,8 @@ use serde_json::Value;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+
+const AI_BATCH_CHUNK_SIZE: usize = 8;
 
 #[derive(Debug, Serialize)]
 struct OpenWorkspaceResult {
@@ -54,6 +64,33 @@ struct JsonFileEntry {
     key: String,
     path: String,
     value: Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct AppSettings {
+    #[serde(default)]
+    openai_api_key: String,
+    #[serde(default = "default_openai_model")]
+    openai_model: String,
+    #[serde(default = "default_openai_base_url")]
+    openai_base_url: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+struct AiSuggestBatchCell {
+    table: String,
+    key: String,
+    language: String,
+}
+
+impl Default for AppSettings {
+    fn default() -> Self {
+        Self {
+            openai_api_key: String::new(),
+            openai_model: default_openai_model(),
+            openai_base_url: default_openai_base_url(),
+        }
+    }
 }
 
 #[tauri::command]
@@ -423,6 +460,247 @@ fn set_workflow(path: String, workflow: RowWorkflow) -> Result<(), String> {
         .map_err(|err| err.to_string())
 }
 
+#[tauri::command]
+fn history_init(path: String) -> Result<HistoryInitResult, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_init_history(&ws).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn key_history(path: String, table: String, key: String) -> Result<KeyHistory, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_key_history(&ws, &table, &key).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn list_releases(path: String) -> Result<Vec<ReleaseListItem>, String> {
+    core_list_releases(Path::new(&path)).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn create_release(
+    path: String,
+    version: String,
+    note: Option<String>,
+) -> Result<ReleaseCreateResult, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_create_release(&ws, &version, note.as_deref()).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn release_diff(path: String, version: String) -> Result<ReleaseDiff, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_release_diff(&ws, &version).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn stale_report(path: String) -> Result<StaleReport, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_stale_report(&ws).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn ai_context(
+    path: String,
+    table: String,
+    key: String,
+    language: String,
+) -> Result<AiContextPacket, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_build_ai_context(&ws, &table, &key, &language).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn ai_context_prompt(
+    path: String,
+    table: String,
+    key: String,
+    language: String,
+) -> Result<String, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    let context =
+        core_build_ai_context(&ws, &table, &key, &language).map_err(|err| err.to_string())?;
+    Ok(ai_prompt_text(&context))
+}
+
+#[tauri::command]
+fn ai_suggest(
+    path: String,
+    table: String,
+    key: String,
+    language: String,
+    model: Option<String>,
+) -> Result<AiDraft, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    let context =
+        core_build_ai_context(&ws, &table, &key, &language).map_err(|err| err.to_string())?;
+    let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
+    let response =
+        lokate_ai::suggest_with_openai(config, &context).map_err(|err| err.to_string())?;
+    core_store_ai_draft(&ws, context, response.suggestion, "openai", &response.model)
+        .map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn ai_suggest_batch(
+    path: String,
+    cells: Vec<AiSuggestBatchCell>,
+    model: Option<String>,
+) -> Result<Vec<AiDraft>, String> {
+    if cells.is_empty() {
+        return Ok(Vec::new());
+    }
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    let mut request_keys = BTreeMap::new();
+    let mut next_request_key = 0usize;
+    let contexts = cells
+        .iter()
+        .map(|cell| {
+            let context = core_build_ai_context(&ws, &cell.table, &cell.key, &cell.language)
+                .map_err(|err| err.to_string())?;
+            let row_key = format!("{}#{}", context.table, context.key);
+            let request_key = request_keys.entry(row_key).or_insert_with(|| {
+                let value = next_request_key.to_string();
+                next_request_key += 1;
+                value
+            });
+            Ok((request_key.clone(), context))
+        })
+        .collect::<Result<Vec<_>, String>>()?;
+    let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
+    let mut suggestions = Vec::new();
+    let mut response_model = config.model.clone();
+    for chunk in contexts.chunks(AI_BATCH_CHUNK_SIZE) {
+        let response = lokate_ai::suggest_batch_with_openai(config.clone(), chunk)
+            .map_err(|err| err.to_string())?;
+        if response.suggestions.len() != chunk.len() {
+            return Err(format!(
+                "AI returned {} draft(s), expected {}",
+                response.suggestions.len(),
+                chunk.len()
+            ));
+        }
+        response_model = response.model;
+        suggestions.extend(response.suggestions);
+    }
+    let context_by_id = contexts
+        .into_iter()
+        .map(|(request_key, context)| {
+            (
+                format!("{}#{}", request_key, context.target_language),
+                context,
+            )
+        })
+        .collect::<BTreeMap<String, AiContextPacket>>();
+    if suggestions.len() != context_by_id.len() {
+        return Err(format!(
+            "AI returned {} draft(s), expected {}",
+            suggestions.len(),
+            context_by_id.len()
+        ));
+    }
+    let mut drafts = Vec::new();
+    for suggestion in suggestions {
+        let context = context_by_id
+            .get(&format!("{}#{}", suggestion.request_key, suggestion.target_language))
+            .cloned()
+            .ok_or_else(|| {
+                format!(
+                    "AI returned unknown request_key/language {} / {}",
+                    suggestion.request_key, suggestion.target_language
+                )
+            })?;
+        let draft =
+            core_store_ai_draft(&ws, context, suggestion.suggestion, "openai", &response_model)
+                .map_err(|err| err.to_string())?;
+        drafts.push(draft);
+    }
+    Ok(drafts)
+}
+
+#[tauri::command]
+fn ai_accept(path: String, draft_id: String) -> Result<AiAcceptResult, String> {
+    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_accept_ai_draft(&mut ws, &draft_id).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn ai_reject(path: String, draft_id: String, note: Option<String>) -> Result<AiDraft, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_reject_ai_draft(&ws, &draft_id, note.as_deref()).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn ai_drafts(path: String) -> Result<AiDraftList, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_list_ai_drafts(&ws).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn get_glossary(path: String) -> Result<Glossary, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_load_glossary(&ws).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn save_glossary(path: String, glossary: Glossary) -> Result<(), String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    core_save_glossary(&ws, &glossary).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn get_game_context(path: String) -> Result<String, String> {
+    let root = PathBuf::from(path);
+    let context_path = root.join(".lokate").join("ai").join("game_context.md");
+    if !context_path.exists() {
+        std::fs::create_dir_all(root.join(".lokate").join("ai")).map_err(|err| err.to_string())?;
+        atomic_write(
+            &context_path,
+            b"# Game Context\n\nDescribe the game, tone, setting, UI voice, and translation rules here.\n",
+        )
+        .map_err(|err| err.to_string())?;
+    }
+    std::fs::read_to_string(context_path).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn save_game_context(path: String, text: String) -> Result<(), String> {
+    let root = PathBuf::from(path);
+    std::fs::create_dir_all(root.join(".lokate").join("ai")).map_err(|err| err.to_string())?;
+    let context_path = root.join(".lokate").join("ai").join("game_context.md");
+    atomic_write(&context_path, text.as_bytes()).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn get_app_settings(path: String) -> Result<AppSettings, String> {
+    read_app_settings(Path::new(&path)).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn save_app_settings(path: String, settings: AppSettings) -> Result<(), String> {
+    let root = PathBuf::from(path);
+    std::fs::create_dir_all(root.join(".lokate").join("ai")).map_err(|err| err.to_string())?;
+    let normalized = AppSettings {
+        openai_model: if settings.openai_model.trim().is_empty() {
+            default_openai_model()
+        } else {
+            settings.openai_model.trim().to_string()
+        },
+        openai_base_url: if settings.openai_base_url.trim().is_empty() {
+            default_openai_base_url()
+        } else {
+            settings
+                .openai_base_url
+                .trim()
+                .trim_end_matches('/')
+                .to_string()
+        },
+        openai_api_key: settings.openai_api_key.trim().to_string(),
+    };
+    let bytes = serde_json::to_vec_pretty(&normalized).map_err(|err| err.to_string())?;
+    atomic_write(&app_settings_path(&root), &bytes).map_err(|err| err.to_string())
+}
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
@@ -452,10 +730,71 @@ pub fn run() {
             import_translator_package,
             merge_translator_packages,
             get_workflow,
-            set_workflow
+            set_workflow,
+            history_init,
+            key_history,
+            list_releases,
+            create_release,
+            release_diff,
+            stale_report,
+            ai_context,
+            ai_context_prompt,
+            ai_suggest,
+            ai_suggest_batch,
+            ai_accept,
+            ai_reject,
+            ai_drafts,
+            get_glossary,
+            save_glossary,
+            get_game_context,
+            save_game_context,
+            get_app_settings,
+            save_app_settings
         ])
         .run(tauri::generate_context!())
         .expect("error while running Lokate");
+}
+
+fn read_app_settings(root: &Path) -> std::io::Result<AppSettings> {
+    let path = app_settings_path(root);
+    if !path.exists() {
+        return Ok(AppSettings::default());
+    }
+    let data = std::fs::read(path)?;
+    let settings = serde_json::from_slice(&data).unwrap_or_default();
+    Ok(settings)
+}
+
+fn openai_config_for_workspace(
+    path: &str,
+    model_override: Option<String>,
+) -> Result<lokate_ai::OpenAiConfig, lokate_ai::AiError> {
+    let settings = read_app_settings(Path::new(path))
+        .map_err(|err| lokate_ai::AiError::Message(err.to_string()))?;
+    let api_key = if settings.openai_api_key.trim().is_empty() {
+        std::env::var("OPENAI_API_KEY").map_err(|_| lokate_ai::AiError::MissingApiKey)?
+    } else {
+        settings.openai_api_key
+    };
+    Ok(lokate_ai::OpenAiConfig {
+        api_key,
+        model: model_override
+            .filter(|value| !value.trim().is_empty())
+            .unwrap_or(settings.openai_model),
+        base_url: settings.openai_base_url,
+    })
+}
+
+fn app_settings_path(root: &Path) -> PathBuf {
+    root.join(".lokate").join("ai").join("local_settings.json")
+}
+
+fn default_openai_model() -> String {
+    "gpt-5.4-mini".to_string()
+}
+
+fn default_openai_base_url() -> String {
+    "https://api.openai.com/v1".to_string()
 }
 
 fn discover_package_dirs(root: &Path) -> std::io::Result<Vec<PathBuf>> {
