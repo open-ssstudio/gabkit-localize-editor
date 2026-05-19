@@ -14,10 +14,10 @@ use lokate_core::{
     store_ai_draft as core_store_ai_draft, update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
     validate_workspace as core_validate_workspace, AiAcceptResult, AiContextPacket, AiDraft,
-    AiDraftList, DiagnosticReport, ExportResult, GenerateResult, Glossary, HistoryInitResult,
-    ImportResult, KeyHistory, KeyReferenceReport, PreviewResult, ReferenceReport,
-    ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary, StaleReport,
-    StyleEntry, TableSummary, Workspace,
+    AiDraftList, DiagnosticReport, ExportResult, GenerateResult, Glossary, GlossaryTerm,
+    HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, PreviewResult,
+    ReferenceReport, ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary,
+    StaleReport, StyleEntry, TableSummary, Workspace,
 };
 use lokate_db::{LokateDb, RowWorkflow};
 use serde::{Deserialize, Serialize};
@@ -279,9 +279,9 @@ fn sprite_catalog(path: String) -> Result<Vec<SpriteEntry>, String> {
 }
 
 #[tauri::command]
-fn generate_workspace(path: String) -> Result<GenerateResult, String> {
+fn generate_workspace(path: String, ignore_errors: Option<bool>) -> Result<GenerateResult, String> {
     let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_generate_workspace(&ws).map_err(|err| err.to_string())
+    core_generate_workspace(&ws, ignore_errors.unwrap_or(false)).map_err(|err| err.to_string())
 }
 
 #[tauri::command]
@@ -602,7 +602,10 @@ fn ai_suggest_batch(
     let mut drafts = Vec::new();
     for suggestion in suggestions {
         let context = context_by_id
-            .get(&format!("{}#{}", suggestion.request_key, suggestion.target_language))
+            .get(&format!(
+                "{}#{}",
+                suggestion.request_key, suggestion.target_language
+            ))
             .cloned()
             .ok_or_else(|| {
                 format!(
@@ -610,9 +613,14 @@ fn ai_suggest_batch(
                     suggestion.request_key, suggestion.target_language
                 )
             })?;
-        let draft =
-            core_store_ai_draft(&ws, context, suggestion.suggestion, "openai", &response_model)
-                .map_err(|err| err.to_string())?;
+        let draft = core_store_ai_draft(
+            &ws,
+            context,
+            suggestion.suggestion,
+            "openai",
+            &response_model,
+        )
+        .map_err(|err| err.to_string())?;
         drafts.push(draft);
     }
     Ok(drafts)
@@ -672,6 +680,48 @@ fn save_game_context(path: String, text: String) -> Result<(), String> {
 }
 
 #[tauri::command]
+fn ai_generate_glossary(
+    path: String,
+    glossary: Glossary,
+    model: Option<String>,
+) -> Result<Glossary, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    let input = ai_knowledge_input(&ws, glossary);
+    let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
+    let generated =
+        lokate_ai::generate_glossary_with_openai(config, &input).map_err(|err| err.to_string())?;
+    Ok(merge_glossary_fill(input.existing_glossary, generated))
+}
+
+#[tauri::command]
+fn ai_translate_glossary(
+    path: String,
+    glossary: Glossary,
+    model: Option<String>,
+) -> Result<Glossary, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    let input = ai_knowledge_input(&ws, glossary);
+    let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
+    let generated =
+        lokate_ai::translate_glossary_with_openai(config, &input).map_err(|err| err.to_string())?;
+    Ok(merge_glossary_overlay(input.existing_glossary, generated))
+}
+
+#[tauri::command]
+fn ai_generate_game_context(
+    path: String,
+    glossary: Glossary,
+    current_context: String,
+    model: Option<String>,
+) -> Result<String, String> {
+    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+    let mut input = ai_knowledge_input(&ws, glossary);
+    input.existing_game_context = current_context;
+    let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
+    lokate_ai::generate_game_context_with_openai(config, &input).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
 fn get_app_settings(path: String) -> Result<AppSettings, String> {
     read_app_settings(Path::new(&path)).map_err(|err| err.to_string())
 }
@@ -699,6 +749,131 @@ fn save_app_settings(path: String, settings: AppSettings) -> Result<(), String> 
     };
     let bytes = serde_json::to_vec_pretty(&normalized).map_err(|err| err.to_string())?;
     atomic_write(&app_settings_path(&root), &bytes).map_err(|err| err.to_string())
+}
+
+fn ai_knowledge_input(workspace: &Workspace, glossary: Glossary) -> lokate_ai::AiKnowledgeInput {
+    let context_path = workspace
+        .root
+        .join(".lokate")
+        .join("ai")
+        .join("game_context.md");
+    let existing_game_context = std::fs::read_to_string(context_path).unwrap_or_default();
+    lokate_ai::AiKnowledgeInput {
+        source_language: workspace.source_language.clone(),
+        target_languages: workspace
+            .languages
+            .iter()
+            .filter(|language| *language != &workspace.source_language)
+            .cloned()
+            .collect(),
+        existing_game_context,
+        existing_glossary: glossary,
+        samples: source_samples(workspace, 180),
+    }
+}
+
+fn source_samples(workspace: &Workspace, limit: usize) -> Vec<lokate_ai::AiSourceSample> {
+    let mut samples = Vec::new();
+    for table in workspace
+        .tables
+        .values()
+        .filter(|table| table.is_translator && !table.is_resource)
+    {
+        for key in &table.order {
+            let Some(entry) = table.entries.get(key) else {
+                continue;
+            };
+            let Some(source) = entry.values.get(&workspace.source_language) else {
+                continue;
+            };
+            let source = source.trim();
+            if source.is_empty() {
+                continue;
+            }
+            samples.push(lokate_ai::AiSourceSample {
+                table: table.key.clone(),
+                key: entry.key.clone(),
+                source_text: truncate_chars(source, 500),
+            });
+            if samples.len() >= limit {
+                return samples;
+            }
+        }
+    }
+    samples
+}
+
+fn truncate_chars(value: &str, max_chars: usize) -> String {
+    if value.chars().count() <= max_chars {
+        return value.to_string();
+    }
+    value.chars().take(max_chars).collect::<String>() + "..."
+}
+
+fn merge_glossary_fill(existing: Glossary, generated: Glossary) -> Glossary {
+    let mut terms = existing.terms;
+    for generated_term in generated.terms {
+        if generated_term.source.trim().is_empty() {
+            continue;
+        }
+        if let Some(existing_term) = terms
+            .iter_mut()
+            .find(|term| term.source.eq_ignore_ascii_case(&generated_term.source))
+        {
+            fill_glossary_term(existing_term, generated_term);
+        } else {
+            terms.push(generated_term);
+        }
+    }
+    Glossary { terms }
+}
+
+fn merge_glossary_overlay(existing: Glossary, generated: Glossary) -> Glossary {
+    let mut terms = existing.terms;
+    for generated_term in generated.terms {
+        if generated_term.source.trim().is_empty() {
+            continue;
+        }
+        if let Some(existing_term) = terms
+            .iter_mut()
+            .find(|term| term.source.eq_ignore_ascii_case(&generated_term.source))
+        {
+            overlay_glossary_term(existing_term, generated_term);
+        } else {
+            terms.push(generated_term);
+        }
+    }
+    Glossary { terms }
+}
+
+fn fill_glossary_term(target: &mut GlossaryTerm, source: GlossaryTerm) {
+    if target.meaning.trim().is_empty() {
+        target.meaning = source.meaning;
+    }
+    if target.notes.trim().is_empty() {
+        target.notes = source.notes;
+    }
+    for (language, value) in source.translations {
+        if value.trim().is_empty() {
+            continue;
+        }
+        target.translations.entry(language).or_insert(value);
+    }
+}
+
+fn overlay_glossary_term(target: &mut GlossaryTerm, source: GlossaryTerm) {
+    if !source.meaning.trim().is_empty() {
+        target.meaning = source.meaning;
+    }
+    if !source.notes.trim().is_empty() {
+        target.notes = source.notes;
+    }
+    target.locked = source.locked;
+    for (language, value) in source.translations {
+        if !value.trim().is_empty() {
+            target.translations.insert(language, value);
+        }
+    }
 }
 
 pub fn run() {
@@ -748,6 +923,9 @@ pub fn run() {
             save_glossary,
             get_game_context,
             save_game_context,
+            ai_generate_glossary,
+            ai_translate_glossary,
+            ai_generate_game_context,
             get_app_settings,
             save_app_settings
         ])

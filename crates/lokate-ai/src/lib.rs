@@ -1,4 +1,4 @@
-use lokate_core::{ai_prompt_text, AiContextPacket, AiSuggestion};
+use lokate_core::{ai_prompt_text, AiContextPacket, AiSuggestion, Glossary, GlossaryTerm};
 use reqwest::blocking::Client;
 use reqwest::StatusCode;
 use serde::{Deserialize, Serialize};
@@ -57,6 +57,49 @@ struct OpenAiBatchPayload {
     drafts: Vec<OpenAiBatchSuggestion>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AiKnowledgeInput {
+    pub source_language: String,
+    pub target_languages: Vec<String>,
+    #[serde(default)]
+    pub existing_game_context: String,
+    #[serde(default)]
+    pub existing_glossary: Glossary,
+    pub samples: Vec<AiSourceSample>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AiSourceSample {
+    pub table: String,
+    pub key: String,
+    pub source_text: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct OpenAiGlossaryPayload {
+    terms: Vec<OpenAiGlossaryTerm>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct OpenAiGlossaryTerm {
+    source: String,
+    meaning: String,
+    notes: String,
+    locked: bool,
+    translations: Vec<OpenAiGlossaryTranslation>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct OpenAiGlossaryTranslation {
+    language: String,
+    value: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct OpenAiGameContextPayload {
+    game_context: String,
+}
+
 pub fn suggest_with_openai(
     config: OpenAiConfig,
     context: &AiContextPacket,
@@ -89,9 +132,13 @@ pub fn suggest_batch_with_openai(
     contexts: &[(String, AiContextPacket)],
 ) -> Result<OpenAiBatchDraftResponse> {
     if contexts.is_empty() {
-        return Err(AiError::Message("batch must include at least one cell".to_string()));
+        return Err(AiError::Message(
+            "batch must include at least one cell".to_string(),
+        ));
     }
-    let client = Client::builder().timeout(Duration::from_secs(180)).build()?;
+    let client = Client::builder()
+        .timeout(Duration::from_secs(180))
+        .build()?;
     let value = post_responses_json(
         &client,
         &config,
@@ -112,6 +159,87 @@ pub fn suggest_batch_with_openai(
         suggestions: payload.drafts,
         raw_response_id,
     })
+}
+
+pub fn generate_glossary_with_openai(
+    config: OpenAiConfig,
+    input: &AiKnowledgeInput,
+) -> Result<Glossary> {
+    let client = Client::builder()
+        .timeout(Duration::from_secs(180))
+        .build()?;
+    let value = post_responses_json(
+        &client,
+        &config,
+        glossary_request_body(&config.model, input, false),
+        Duration::from_secs(180),
+    )?;
+    let output_text = extract_output_text(&value).ok_or_else(|| {
+        AiError::Message("OpenAI response did not include output text".to_string())
+    })?;
+    let payload: OpenAiGlossaryPayload = serde_json::from_str(&output_text)?;
+    Ok(glossary_payload_to_glossary(payload))
+}
+
+pub fn translate_glossary_with_openai(
+    config: OpenAiConfig,
+    input: &AiKnowledgeInput,
+) -> Result<Glossary> {
+    let client = Client::builder()
+        .timeout(Duration::from_secs(180))
+        .build()?;
+    let value = post_responses_json(
+        &client,
+        &config,
+        glossary_request_body(&config.model, input, true),
+        Duration::from_secs(180),
+    )?;
+    let output_text = extract_output_text(&value).ok_or_else(|| {
+        AiError::Message("OpenAI response did not include output text".to_string())
+    })?;
+    let payload: OpenAiGlossaryPayload = serde_json::from_str(&output_text)?;
+    Ok(glossary_payload_to_glossary(payload))
+}
+
+fn glossary_payload_to_glossary(payload: OpenAiGlossaryPayload) -> Glossary {
+    Glossary {
+        terms: payload
+            .terms
+            .into_iter()
+            .map(|term| GlossaryTerm {
+                source: term.source,
+                meaning: term.meaning,
+                notes: term.notes,
+                locked: term.locked,
+                translations: term
+                    .translations
+                    .into_iter()
+                    .filter(|translation| !translation.language.trim().is_empty())
+                    .map(|translation| (translation.language, translation.value))
+                    .collect(),
+            })
+            .collect(),
+    }
+}
+
+pub fn generate_game_context_with_openai(
+    config: OpenAiConfig,
+    input: &AiKnowledgeInput,
+) -> Result<String> {
+    let client = Client::builder()
+        .timeout(Duration::from_secs(120))
+        .build()?;
+    let value = post_responses_json(
+        &client,
+        &config,
+        game_context_request_body(&config.model, input),
+        Duration::from_secs(120),
+    )?;
+    let output_text = extract_output_text(&value).ok_or_else(|| {
+        AiError::Message("OpenAI response did not include output text".to_string())
+    })?;
+    let payload: OpenAiGameContextPayload = serde_json::from_str(&output_text)?;
+    Ok(payload.game_context)
 }
 
 fn post_responses_json(
@@ -274,6 +402,120 @@ fn batch_request_body(model: &str, contexts: &[(String, AiContextPacket)]) -> Va
     })
 }
 
+fn glossary_request_body(model: &str, input: &AiKnowledgeInput, translate_only: bool) -> Value {
+    let rules = if translate_only {
+        "You are a professional game localization terminology assistant. Fill missing glossary translations for the target languages. Preserve existing source terms, meanings, notes, locked flags, and existing non-empty translations unless clearly invalid. Return only JSON."
+    } else {
+        "You are a professional game localization terminology assistant. Build a concise glossary from source strings. Prefer recurring game nouns, character names, stats, resources, UI/gameplay terms, abilities, status names, and terms that must stay consistent. Return only JSON."
+    };
+    let prompt = json!({
+        "source_language": input.source_language,
+        "target_languages": input.target_languages,
+        "existing_game_context": input.existing_game_context,
+        "existing_glossary": input.existing_glossary,
+        "source_samples": input.samples,
+        "mode": if translate_only { "translate_existing_glossary" } else { "create_or_expand_glossary" }
+    });
+    json!({
+        "model": model,
+        "input": [
+            {
+                "role": "system",
+                "content": [{ "type": "input_text", "text": rules }]
+            },
+            {
+                "role": "user",
+                "content": [{ "type": "input_text", "text": prompt.to_string() }]
+            }
+        ],
+        "text": {
+            "format": {
+                "type": "json_schema",
+                "name": "lokate_glossary_terms",
+                "strict": true,
+                "schema": glossary_schema()
+            },
+            "verbosity": "low"
+        }
+    })
+}
+
+fn game_context_request_body(model: &str, input: &AiKnowledgeInput) -> Value {
+    let rules = "You are a professional game localization producer. Infer concise localization guidance from source strings and existing context. Return a markdown game context that helps translators and AI preserve tone, setting, UI voice, mechanics, terminology, and formatting rules. Do not invent proper nouns that are not supported by samples.";
+    let prompt = json!({
+        "source_language": input.source_language,
+        "target_languages": input.target_languages,
+        "existing_game_context": input.existing_game_context,
+        "existing_glossary": input.existing_glossary,
+        "source_samples": input.samples
+    });
+    json!({
+        "model": model,
+        "input": [
+            {
+                "role": "system",
+                "content": [{ "type": "input_text", "text": rules }]
+            },
+            {
+                "role": "user",
+                "content": [{ "type": "input_text", "text": prompt.to_string() }]
+            }
+        ],
+        "text": {
+            "format": {
+                "type": "json_schema",
+                "name": "lokate_game_context",
+                "strict": true,
+                "schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "game_context": { "type": "string" }
+                    },
+                    "required": ["game_context"]
+                }
+            },
+            "verbosity": "low"
+        }
+    })
+}
+
+fn glossary_schema() -> Value {
+    json!({
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+            "terms": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "source": { "type": "string" },
+                        "meaning": { "type": "string" },
+                        "notes": { "type": "string" },
+                        "locked": { "type": "boolean" },
+                        "translations": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "language": { "type": "string" },
+                                    "value": { "type": "string" }
+                                },
+                                "required": ["language", "value"]
+                            }
+                        }
+                    },
+                    "required": ["source", "meaning", "notes", "locked", "translations"]
+                }
+            }
+        },
+        "required": ["terms"]
+    })
+}
+
 fn request_body(model: &str, context: &AiContextPacket) -> Value {
     let stable_rules = "You are a professional game localization assistant. Preserve gameplay meaning, tone, placeholders, references, style tags, sprite tags, and format expressions. Return only the requested JSON object.";
     json!({
@@ -403,6 +645,49 @@ mod tests {
     }
 
     #[test]
+    fn glossary_schema_uses_strict_translation_entries() {
+        let schema = glossary_schema();
+        let translations = &schema["properties"]["terms"]["items"]["properties"]["translations"];
+        assert_eq!(translations["type"].as_str(), Some("array"));
+        assert_eq!(
+            translations["items"]["additionalProperties"].as_bool(),
+            Some(false)
+        );
+        assert_eq!(
+            translations["items"]["required"].as_array().unwrap(),
+            &vec![json!("language"), json!("value")]
+        );
+    }
+
+    #[test]
+    fn glossary_payload_converts_translation_entries_to_map() {
+        let glossary = glossary_payload_to_glossary(OpenAiGlossaryPayload {
+            terms: vec![OpenAiGlossaryTerm {
+                source: "HP".to_string(),
+                meaning: "Health points".to_string(),
+                notes: "Keep short".to_string(),
+                locked: true,
+                translations: vec![
+                    OpenAiGlossaryTranslation {
+                        language: "Vietnamese(vi)".to_string(),
+                        value: "Mau".to_string(),
+                    },
+                    OpenAiGlossaryTranslation {
+                        language: String::new(),
+                        value: "ignored".to_string(),
+                    },
+                ],
+            }],
+        });
+        assert_eq!(glossary.terms.len(), 1);
+        assert_eq!(
+            glossary.terms[0].translations.get("Vietnamese(vi)"),
+            Some(&"Mau".to_string())
+        );
+        assert!(!glossary.terms[0].translations.contains_key(""));
+    }
+
+    #[test]
     fn batch_request_uses_compact_items_and_schema() {
         let context = AiContextPacket {
             table: "ui".to_string(),
@@ -422,7 +707,10 @@ mod tests {
             references: vec![],
         };
         let body = batch_request_body("gpt-5.4-mini", &[("0".to_string(), context)]);
-        assert_eq!(body["text"]["format"]["name"].as_str(), Some("lokate_translation_draft_batch"));
+        assert_eq!(
+            body["text"]["format"]["name"].as_str(),
+            Some("lokate_translation_draft_batch")
+        );
         let text = body["input"][1]["content"][0]["text"].as_str().unwrap();
         assert!(text.contains("request_key"));
         assert!(text.contains("out_date_loc"));

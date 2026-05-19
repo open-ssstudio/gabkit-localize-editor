@@ -21,20 +21,40 @@ pub struct GenerateResult {
     pub warnings: Vec<String>,
 }
 
-pub fn generate_workspace(workspace: &Workspace) -> crate::workspace::Result<GenerateResult> {
+pub fn generate_workspace(
+    workspace: &Workspace,
+    ignore_errors: bool,
+) -> crate::workspace::Result<GenerateResult> {
     let report = validate_workspace(workspace);
     if report
         .diagnostics
         .iter()
         .any(|diagnostic| diagnostic.severity == Severity::Error)
     {
-        return Err(WorkspaceError::Message(format!(
-            "generation blocked by {} validation error(s)",
-            report.error_count()
-        )));
+        if !ignore_errors {
+            return Err(WorkspaceError::Message(format!(
+                "generation blocked by {} validation error(s)",
+                report.error_count()
+            )));
+        }
     }
 
     let mut result = GenerateResult::default();
+    if ignore_errors {
+        result
+            .warnings
+            .extend(report.diagnostics.iter().map(|diagnostic| {
+                let location = match (&diagnostic.table, &diagnostic.key, &diagnostic.language) {
+                    (Some(table), Some(key), Some(language)) => {
+                        format!(" ({table}#{key} {language})")
+                    }
+                    (Some(table), Some(key), None) => format!(" ({table}#{key})"),
+                    (Some(table), None, _) => format!(" ({table})"),
+                    _ => String::new(),
+                };
+                format!("{}: {}{}", diagnostic.code, diagnostic.message, location)
+            }));
+    }
     for table in workspace.tables.values().filter(|table| !table.is_resource) {
         let Some(output) = table.output_path() else {
             continue;
@@ -369,6 +389,9 @@ fn snapshot_file(workspace: &Workspace, path: &std::path::Path) -> crate::worksp
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::diagnostics::DiagnosticReport;
+    use crate::workspace::{FileMetadata, StringEntry, StringTable};
+    use std::collections::BTreeMap;
 
     #[test]
     fn applies_json_format() {
@@ -384,5 +407,57 @@ mod tests {
             apply_format_args("Drop {number} {item}", &args),
             "Drop 3 Potion"
         );
+    }
+
+    #[test]
+    fn can_generate_with_validation_errors_when_explicitly_ignored() {
+        let root = tempfile::tempdir().unwrap();
+        let mut values = BTreeMap::new();
+        values.insert("English(en)".to_string(), "Hello {name}".to_string());
+        values.insert("French(fr)".to_string(), "Bonjour".to_string());
+        let entry = StringEntry {
+            key: "hello".to_string(),
+            id: "1".to_string(),
+            values,
+            format: None,
+        };
+        let mut entries = BTreeMap::new();
+        entries.insert(entry.key.clone(), entry);
+        let table = StringTable {
+            key: "ui".to_string(),
+            path: None,
+            output: Some("generated.csv".to_string()),
+            keyword: None,
+            is_translator: true,
+            is_resource: false,
+            stylize: false,
+            style: None,
+            languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
+            entries,
+            order: vec!["hello".to_string()],
+        };
+        let mut tables = BTreeMap::new();
+        tables.insert(table.key.clone(), table);
+        let workspace = Workspace {
+            root: root.path().to_path_buf(),
+            languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
+            source_language: "English(en)".to_string(),
+            locs: Vec::<FileMetadata>::new(),
+            refs: Vec::<FileMetadata>::new(),
+            styles: BTreeMap::new(),
+            json_sources: BTreeMap::new(),
+            tables,
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        };
+
+        assert!(generate_workspace(&workspace, false).is_err());
+        let result = generate_workspace(&workspace, true).unwrap();
+        assert_eq!(result.generated_files.len(), 1);
+        assert!(result
+            .warnings
+            .iter()
+            .any(|warning| warning.contains("missing_placeholder")));
+        assert!(root.path().join("generated.csv").exists());
     }
 }
