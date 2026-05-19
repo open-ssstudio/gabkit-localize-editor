@@ -6,10 +6,11 @@ under `.agent/tasks/`.
 | ID | Status | Owner | Branch | Task File | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 000 | Done | scaffold | none | `.agent/tasks/task-000-example.md` | See `.agent/handoffs/2026-05-19-task-000-agent-scaffold.md`. |
+| 001 | Done | Codex | `codex/command-palette-shortcuts` | `.agent/tasks/task-001-command-palette-shortcuts.md` | See `.agent/handoffs/2026-05-19-task-001-command-palette-shortcuts.md`. |
 
 ## Next Task Number
 
-Use `001` for the next real task.
+Use `002` for the next real task.
 
 ## Update Rules
 

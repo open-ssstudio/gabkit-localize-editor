@@ -126,6 +126,13 @@ npm run tauri -- dev
   snapshots, and databases ignored.
 - For frontend changes, match the existing Svelte style and verify with the app
   or a browser preview when layout behavior matters.
+- For keyboard-navigated scrollable lists or modal result panes, keep the active
+  item clipped inside its scroll container with `scrollIntoView({ block:
+  'nearest' })`, and do not let passive mouse hover move the active selection
+  after keyboard navigation.
+- Treat `Ctrl/Cmd+F` as focus-search for the active view or modal. If a modal
+  has its own search field, focus that before falling back to the background
+  view search.
 - For AI changes, preserve the anonymous request design: do not send internal
   table names, keys, file paths, or IDs unless the product decision changes.
 

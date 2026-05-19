@@ -6,6 +6,8 @@
   const JSON_EDITOR_LINE_HEIGHT = 19.8
   const JSON_EDITOR_PADDING_TOP = 14
   const JSON_EDITOR_OVERSCAN = 8
+  const COMMAND_PALETTE_ITEM_HEIGHT = 60
+  const COMMAND_PALETTE_OVERSCAN = 6
   const themeOptions = [
     { id: 'catppuccin', label: 'Catppuccin Mocha' },
     { id: 'catppuccin-macchiato', label: 'Catppuccin Macchiato' },
@@ -25,10 +27,29 @@
   ]
   const openAiApiKeysUrl = 'https://platform.openai.com/api-keys'
   const recentWorkspacesKey = 'lokate-recent-workspaces'
+  const recentCommandPaletteKey = 'lokate-recent-command-palette'
   const maxRecentWorkspaces = 6
+  const maxRecentCommands = 20
+  const settingsCommandSections = [
+    { id: 'ai', label: 'AI', keywords: 'openai key model endpoint api' },
+    { id: 'glossary', label: 'Glossary', keywords: 'terms terminology translations' },
+    { id: 'context', label: 'Game Context', keywords: 'tone lore rules ai context' },
+    { id: 'appearance', label: 'Appearance', keywords: 'theme color mode' },
+    { id: 'styles', label: 'Styles', keywords: 'style json color bold italic size' }
+  ]
+  const commandPaletteCategoryOptions = [
+    { id: 'all', label: 'All' },
+    { id: 'actions', label: 'Actions' },
+    { id: 'keys', label: 'Keys' },
+    { id: 'json', label: 'JSON' },
+    { id: 'sprites', label: 'Sprites' },
+    { id: 'styles', label: 'Styles' },
+    { id: 'issues', label: 'Issues' }
+  ]
 
   const storedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('lokate-theme') : null
   const storedRecentWorkspaces = readRecentWorkspaces()
+  const storedRecentCommands = readRecentCommands()
   let workspace = ''
   let theme = themeOptions.some((item) => item.id === storedTheme) ? storedTheme : 'catppuccin'
   let role = 'developer'
@@ -129,6 +150,19 @@
   let editorScrollTop = 0
   let editorScrollLeft = 0
   let contextMenu = null
+  let commandPaletteOpen = false
+  let commandPaletteQuery = ''
+  let commandPaletteCategory = 'all'
+  let commandPaletteIndex = 0
+  let commandPaletteInput = null
+  let commandPaletteResults = null
+  let commandPaletteScrollTop = 0
+  let commandPaletteResultsHeight = 420
+  let commandPaletteFocusToken = 0
+  let commandPaletteCompletionItems = []
+  let commandPaletteCompletionQuery = ''
+  let commandPaletteCompletionTimer = null
+  let commandPaletteCompletionToken = 0
   let leftWidth = 300
   let rightWidth = 430
   let navigationHistory = []
@@ -164,6 +198,7 @@
   let selectedAiCellIds = {}
   let draftSelectionDrag = null
   let recentWorkspaces = Array.isArray(storedRecentWorkspaces) ? storedRecentWorkspaces.filter((item) => typeof item === 'string') : []
+  let recentCommandIds = Array.isArray(storedRecentCommands) ? storedRecentCommands.filter((item) => typeof item === 'string') : []
 
   $: rowSearchItems = rows.map((row) => ({
     item: row,
@@ -255,6 +290,52 @@
   }
   $: sourceTables = tables.filter((table) => table.is_translator)
   $: formatTables = tables.filter((table) => table.is_format)
+  $: commandPaletteItems = (
+    workspace,
+    role,
+    tab,
+    settingsCategory,
+    appSettingsDirty,
+    glossaryDirty,
+    gameContextDirty,
+    styleDirty,
+    creatingKey,
+    selectedRow,
+    selectedTable,
+    selectedLanguage,
+    activeTable,
+    canEditText,
+    visibleTables,
+    filteredRows,
+    completionItems,
+    commandPaletteCompletionItems,
+    jsonFiles,
+    spritesWithUrls,
+    allStyles,
+    state?.validation,
+    issueSummary,
+    staleState,
+    canNavigateBack,
+    canNavigateForward,
+    selectedJsonKey,
+    jsonDirty,
+    jsonParseResult,
+    recentWorkspaces,
+    recentCommandIds,
+    commandPaletteCategory,
+    buildCommandPaletteItems()
+  )
+  $: filteredCommandPaletteItems = fuzzyCommandPaletteItems(commandPaletteItems, commandPaletteQuery, 120, commandPaletteCategory)
+  $: commandPaletteCategories = buildCommandPaletteCategories(commandPaletteItems)
+  $: if (commandPaletteIndex >= filteredCommandPaletteItems.length) {
+    commandPaletteIndex = Math.max(0, filteredCommandPaletteItems.length - 1)
+  }
+  $: commandPaletteVisibleStartIndex = Math.max(0, Math.floor(commandPaletteScrollTop / COMMAND_PALETTE_ITEM_HEIGHT) - COMMAND_PALETTE_OVERSCAN)
+  $: commandPaletteVisibleCapacity = Math.ceil((commandPaletteResultsHeight || 420) / COMMAND_PALETTE_ITEM_HEIGHT) + COMMAND_PALETTE_OVERSCAN * 2
+  $: commandPaletteVisibleEndIndex = Math.min(filteredCommandPaletteItems.length, commandPaletteVisibleStartIndex + commandPaletteVisibleCapacity)
+  $: commandPaletteVisibleItems = filteredCommandPaletteItems.slice(commandPaletteVisibleStartIndex, commandPaletteVisibleEndIndex)
+  $: commandPaletteVirtualHeight = filteredCommandPaletteItems.length * COMMAND_PALETTE_ITEM_HEIGHT
+  $: commandPaletteVisibleOffset = commandPaletteVisibleStartIndex * COMMAND_PALETTE_ITEM_HEIGHT
   $: referenceKeyOptions = fuzzyFilter(
     completionSearchItems.filter((entry) => entry.item.kind === 'reference'),
     referenceKeyInput,
@@ -325,6 +406,16 @@
     if (typeof localStorage === 'undefined') return []
     try {
       const value = JSON.parse(localStorage.getItem(recentWorkspacesKey) || '[]')
+      return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : []
+    } catch {
+      return []
+    }
+  }
+
+  function readRecentCommands() {
+    if (typeof localStorage === 'undefined') return []
+    try {
+      const value = JSON.parse(localStorage.getItem(recentCommandPaletteKey) || '[]')
       return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : []
     } catch {
       return []
@@ -764,10 +855,62 @@
 
   function handleContextMenuKeydown(event) {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') {
-      focusViewSearch(event)
+      focusActiveSearch(event)
       return
     }
     if (event.key === 'Escape') closeContextMenu()
+  }
+
+  function handleGlobalKeydown(event) {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault()
+      event.stopPropagation()
+      openCommandPalette()
+      return
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') {
+      focusActiveSearch(event)
+      return
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+      event.preventDefault()
+      event.stopPropagation()
+      saveCurrentContext()
+      return
+    }
+    if (commandPaletteOpen) {
+      handleCommandPaletteKeydown(event)
+      return
+    }
+    if (event.key === 'Escape') {
+      closeFloatingPanels()
+      closeContextMenu()
+      return
+    }
+    if (eventTargetAcceptsText(event)) return
+    if (event.altKey && event.key === 'ArrowLeft') {
+      event.preventDefault()
+      event.stopPropagation()
+      goNavigationHistory(-1)
+      return
+    }
+    if (event.altKey && event.key === 'ArrowRight') {
+      event.preventDefault()
+      event.stopPropagation()
+      goNavigationHistory(1)
+      return
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'n') {
+      event.preventDefault()
+      event.stopPropagation()
+      if (canStartNewKey()) startCreateKey()
+      return
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+      event.preventDefault()
+      event.stopPropagation()
+      if (role === 'developer' && workspace) generate(false)
+    }
   }
 
   async function focusViewSearch(event) {
@@ -780,6 +923,18 @@
     target.select?.()
   }
 
+  async function focusActiveSearch(event) {
+    event.preventDefault()
+    event.stopPropagation()
+    if (commandPaletteOpen) {
+      await tick()
+      commandPaletteInput?.focus()
+      commandPaletteInput?.select?.()
+      return
+    }
+    await focusViewSearch(event)
+  }
+
   function searchInputForCurrentView() {
     if (tab === 'editor' || tab === 'formats') return rowSearchInput || tableSearchInput
     if (tab === 'references') return referenceSearchInput
@@ -787,6 +942,650 @@
     if (tab === 'json') return jsonTextSearchInput || jsonFileSearchInput
     if (tab === 'sprites') return spriteSearchInput
     return null
+  }
+
+  function eventTargetAcceptsText(event) {
+    const tag = event.target?.tagName?.toLowerCase()
+    return ['input', 'textarea', 'select'].includes(tag) || event.target?.isContentEditable
+  }
+
+  function canStartNewKey() {
+    return !!workspace && canEditStructure && !!createTargetTables().length
+  }
+
+  function canSaveCurrentContext() {
+    if (creatingKey || !workspace) return false
+    if ((tab === 'editor' || tab === 'formats') && selectedRow && canEditText) return true
+    if (tab === 'json') return !!selectedJsonKey && jsonDirty && jsonParseResult.ok
+    if (tab !== 'settings') return false
+    if (settingsCategory === 'ai') return appSettingsDirty
+    if (settingsCategory === 'glossary') return glossaryDirty
+    if (settingsCategory === 'context') return gameContextDirty
+    if (settingsCategory === 'styles') return styleDirty
+    return false
+  }
+
+  async function saveCurrentContext() {
+    if (!canSaveCurrentContext()) {
+      log = 'Nothing to save.'
+      return
+    }
+    if (tab === 'editor' || tab === 'formats') {
+      await saveTranslation()
+    } else if (tab === 'json') {
+      await saveJsonDraft()
+    } else if (settingsCategory === 'ai') {
+      await saveAppSettings()
+    } else if (settingsCategory === 'glossary') {
+      await saveGlossary()
+    } else if (settingsCategory === 'context') {
+      await saveGameContext()
+    } else if (settingsCategory === 'styles') {
+      await saveStyles()
+    }
+  }
+
+  function openCommandPalette() {
+    commandPaletteOpen = true
+    commandPaletteQuery = ''
+    commandPaletteCategory = 'all'
+    commandPaletteIndex = 0
+    commandPaletteCompletionItems = []
+    commandPaletteCompletionQuery = ''
+    commandPaletteScrollTop = 0
+    commandPaletteFocusToken += 1
+    focusCommandPalette(commandPaletteFocusToken)
+    ensureCommandPaletteIndexes()
+    closeFloatingPanels()
+    closeContextMenu()
+  }
+
+  function closeCommandPalette() {
+    commandPaletteOpen = false
+    commandPaletteQuery = ''
+    commandPaletteCategory = 'all'
+    commandPaletteIndex = 0
+    commandPaletteCompletionItems = []
+    commandPaletteCompletionQuery = ''
+    commandPaletteScrollTop = 0
+  }
+
+  async function focusCommandPalette(token) {
+    await tick()
+    if (!commandPaletteOpen || token !== commandPaletteFocusToken) return
+    commandPaletteInput?.focus()
+    commandPaletteInput?.select?.()
+  }
+
+  function moveCommandPaletteSelection(delta) {
+    if (!filteredCommandPaletteItems.length) return
+    commandPaletteIndex = (commandPaletteIndex + delta + filteredCommandPaletteItems.length) % filteredCommandPaletteItems.length
+    scrollCommandPaletteSelectionIntoView()
+  }
+
+  async function scrollCommandPaletteSelectionIntoView() {
+    await tick()
+    const top = commandPaletteIndex * COMMAND_PALETTE_ITEM_HEIGHT
+    const bottom = top + COMMAND_PALETTE_ITEM_HEIGHT
+    const viewTop = commandPaletteResults?.scrollTop || 0
+    const viewBottom = viewTop + (commandPaletteResults?.clientHeight || commandPaletteResultsHeight)
+    if (top < viewTop) {
+      commandPaletteResults.scrollTop = top
+    } else if (bottom > viewBottom) {
+      commandPaletteResults.scrollTop = bottom - (commandPaletteResults?.clientHeight || commandPaletteResultsHeight)
+    }
+  }
+
+  function handleCommandPaletteResultsScroll(event) {
+    commandPaletteScrollTop = event.currentTarget.scrollTop
+  }
+
+  function handleCommandPaletteKeydown(event) {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      event.stopPropagation()
+      moveCommandPaletteSelection(1)
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      event.stopPropagation()
+      moveCommandPaletteSelection(-1)
+    } else if (event.key === 'Enter') {
+      event.preventDefault()
+      event.stopPropagation()
+      runCommandPaletteItem(filteredCommandPaletteItems[commandPaletteIndex])
+    } else if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      closeCommandPalette()
+    }
+  }
+
+  function rememberCommand(command) {
+    const id = command?.baseId || command?.id
+    if (!id) return
+    recentCommandIds = [
+      id,
+      ...recentCommandIds.filter((item) => item !== id)
+    ].slice(0, maxRecentCommands)
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(recentCommandPaletteKey, JSON.stringify(recentCommandIds))
+    }
+  }
+
+  function handleCommandPaletteInput(event) {
+    commandPaletteQuery = event.currentTarget.value
+    commandPaletteIndex = 0
+    commandPaletteScrollTop = 0
+    if (commandPaletteResults) commandPaletteResults.scrollTop = 0
+    scheduleCommandPaletteCompletionSearch(commandPaletteQuery)
+  }
+
+  function scheduleCommandPaletteCompletionSearch(queryText) {
+    if (commandPaletteCompletionTimer) clearTimeout(commandPaletteCompletionTimer)
+    const backendQuery = commandPaletteBackendQuery(queryText)
+    if (!backendQuery || backendQuery.length < 2 || !workspace) {
+      commandPaletteCompletionItems = []
+      commandPaletteCompletionQuery = ''
+      return
+    }
+    commandPaletteCompletionTimer = setTimeout(() => {
+      loadCommandPaletteCompletionItems(backendQuery)
+    }, 120)
+  }
+
+  function commandPaletteBackendQuery(queryText) {
+    const terms = searchTerms(queryText)
+    if (!terms.length) return ''
+    return terms.sort((left, right) => right.length - left.length)[0]
+  }
+
+  async function loadCommandPaletteCompletionItems(queryText) {
+    const token = ++commandPaletteCompletionToken
+    try {
+      const items = await invoke('completion_items', {
+        path: workspace,
+        query: queryText
+      })
+      if (token !== commandPaletteCompletionToken || !commandPaletteOpen) return
+      commandPaletteCompletionQuery = queryText
+      commandPaletteCompletionItems = items || []
+    } catch (error) {
+      if (token === commandPaletteCompletionToken) log = String(error)
+    }
+  }
+
+  async function runCommandPaletteItem(command) {
+    if (!command || command.disabled) return
+    closeCommandPalette()
+    try {
+      rememberCommand(command)
+      await command.run()
+    } catch (error) {
+      log = String(error)
+    }
+  }
+
+  function fuzzyCommandPaletteItems(commands, queryText, limit, category = 'all') {
+    const categoryCommands = commands.filter((command) => commandPaletteMatchesCategory(command, category))
+    const q = normalizeSearchText(queryText)
+    if (!q) return rankCommandPaletteItems(categoryCommands).slice(0, limit)
+    const queryTerms = expandCommandQueryTerms(q)
+    const scored = []
+    for (const command of categoryCommands) {
+      const score = commandPaletteScore(command, q, queryTerms)
+      if (score >= 0) scored.push({ item: command, score })
+    }
+    scored.sort((a, b) => a.score - b.score)
+    const enabled = scored.filter((entry) => !entry.item.disabled)
+    const disabled = scored.filter((entry) => entry.item.disabled)
+    const ordered = enabled.length ? [...enabled, ...disabled] : disabled
+    return ordered.slice(0, limit).map((entry) => entry.item)
+  }
+
+  function rankCommandPaletteItems(commands) {
+    return [...commands].sort((left, right) =>
+      commandPaletteRank(left) - commandPaletteRank(right)
+      || String(left.label || '').localeCompare(String(right.label || ''), undefined, { numeric: true, sensitivity: 'base' })
+    )
+  }
+
+  function commandPaletteRank(command) {
+    const recentIndex = recentCommandIds.indexOf(command.baseId || command.id)
+    if (recentIndex >= 0) return recentIndex - 1000
+    if (command.disabled) return 1000
+    if (commandPaletteCategoryFor(command) === 'actions') return 0
+    if (commandPaletteWorkspaceSection(command.section)) return 100
+    return 200
+  }
+
+  function commandPaletteScore(command, queryText, queryTerms) {
+    const search = commandSearchText(command)
+    const score = fuzzyScore(search, queryText, queryTerms)
+    if (score < 0) return -1
+    const workspaceBoost = commandPaletteWorkspaceSection(command.section) ? -35 : 0
+    const recentIndex = recentCommandIds.indexOf(command.baseId || command.id)
+    const recentBoost = recentIndex >= 0 ? -80 + recentIndex : 0
+    const firstTerm = queryTerms[0] || queryText
+    const labelBoost = firstTerm && normalizeSearchText(command.label).includes(firstTerm) ? -15 : 0
+    const disabledPenalty = command.disabled ? 40 : 0
+    return score + workspaceBoost + recentBoost + labelBoost + disabledPenalty
+  }
+
+  function buildCommandPaletteCategories(commands) {
+    return commandPaletteCategoryOptions.map((option) => ({
+      ...option,
+      count: option.id === 'all'
+        ? commands.length
+        : commands.filter((command) => commandPaletteMatchesCategory(command, option.id)).length
+    }))
+  }
+
+  function commandPaletteMatchesCategory(command, category) {
+    if (category === 'all') return true
+    if (command.id === 'key:new' && category === 'keys') return true
+    return commandPaletteCategoryFor(command) === category
+  }
+
+  function commandPaletteCategoryFor(command) {
+    if (['Workspace', 'Actions', 'Navigation', 'Settings', 'Recent Workspaces'].includes(command.section)) return 'actions'
+    if (['Keys', 'Rows', 'References', 'Key Suggestions', 'Tables'].includes(command.section)) return 'keys'
+    if (['JSON References', 'JSON Files', 'JSON Suggestions'].includes(command.section)) return 'json'
+    if (command.section === 'Sprites') return 'sprites'
+    if (command.section === 'Styles') return 'styles'
+    if (command.section === 'Issues') return 'issues'
+    return 'all'
+  }
+
+  function commandPaletteWorkspaceSection(section) {
+    return [
+      'Key Suggestions',
+      'JSON Suggestions',
+      'Keys',
+      'References',
+      'JSON References',
+      'JSON Files',
+      'Sprites',
+      'Styles',
+      'Issues',
+      'Tables',
+      'Rows'
+    ].includes(section)
+  }
+
+  function expandCommandQueryTerms(queryText) {
+    const aliases = {
+      ref: ['ref', 'reference'],
+      refs: ['ref', 'reference'],
+      reference: ['ref', 'reference'],
+      references: ['ref', 'reference'],
+      jsonref: ['json', 'ref', 'reference'],
+      jsonrefs: ['json', 'ref', 'reference'],
+      sprite: ['sprite'],
+      sprites: ['sprite'],
+      key: ['key'],
+      keys: ['key'],
+      row: ['row', 'key'],
+      rows: ['row', 'key'],
+      issue: ['issue', 'validation'],
+      issues: ['issue', 'validation']
+    }
+    return searchTerms(queryText).flatMap((term) => aliases[term] || [term])
+  }
+
+  function commandSearchText(command) {
+    return `${command.id || ''} ${command.section || ''} ${command.label || ''} ${command.description || ''} ${command.keywords || ''} ${command.shortcut || ''}`.toLowerCase()
+  }
+
+  function commandPreviewParts(command) {
+    const value = command?.preview || command?.description || ''
+    return value ? productionTextParts(value) : []
+  }
+
+  function commandItem(id, section, label, options = {}) {
+    return {
+      id,
+      baseId: options.baseId || id,
+      section,
+      label,
+      description: options.description || '',
+      preview: options.preview || options.description || '',
+      keywords: options.keywords || '',
+      shortcut: options.shortcut || '',
+      disabled: !!options.disabled,
+      run: options.run || (() => {})
+    }
+  }
+
+  function buildCommandPaletteItems() {
+    return uniqueCommandPaletteItems([
+      ...commandPaletteSuggestionItems(),
+      ...appCommandItems(),
+      ...navigationCommandItems(),
+      ...settingsCommandItems(),
+      ...recentWorkspaceCommandItems(),
+      ...tableCommandItems(),
+      ...rowCommandItems(),
+      ...keyCommandItems(),
+      ...completionCommandItems(),
+      ...jsonFileCommandItems(),
+      ...spriteCommandItems(),
+      ...styleCommandItems(),
+      ...issueCommandItems()
+    ])
+  }
+
+  function uniqueCommandPaletteItems(commands) {
+    const seen = new Map()
+    return commands.map((command) => {
+      const count = seen.get(command.id) || 0
+      seen.set(command.id, count + 1)
+      return count === 0 ? command : { ...command, id: `${command.id}:duplicate-${count + 1}` }
+    })
+  }
+
+  function appCommandItems() {
+    return [
+      commandItem('workspace:browse', 'Workspace', 'Browse for workspace', {
+        keywords: 'open choose folder',
+        run: chooseWorkspace
+      }),
+      commandItem('workspace:open', 'Workspace', 'Open current workspace path', {
+        description: workspace || 'No workspace path entered',
+        keywords: 'load reload',
+        disabled: !workspace,
+        run: () => openWorkspace()
+      }),
+      commandItem('save:current', 'Actions', 'Save current view', {
+        shortcut: 'Ctrl/Cmd+S',
+        keywords: 'write persist translation json settings glossary context styles',
+        disabled: !canSaveCurrentContext(),
+        run: saveCurrentContext
+      }),
+      commandItem('key:new', 'Actions', 'New key', {
+        shortcut: 'Ctrl/Cmd+N',
+        keywords: 'create row string',
+        disabled: !canStartNewKey(),
+        run: startCreateKey
+      }),
+      commandItem('workspace:validate', 'Actions', 'Validate workspace', {
+        keywords: 'issues diagnostics check',
+        disabled: !workspace,
+        run: validate
+      }),
+      commandItem('workspace:references', 'Actions', 'Inspect references', {
+        keywords: 'refs usages dependencies',
+        disabled: !workspace,
+        run: analyzeRefs
+      }),
+      commandItem('package:import', 'Actions', 'Import translator package', {
+        keywords: 'translator package',
+        disabled: !workspace || role !== 'developer',
+        run: importLanguagePackage
+      }),
+      commandItem('package:merge', 'Actions', 'Merge all packages', {
+        keywords: 'translator packages import',
+        disabled: !workspace || role !== 'developer',
+        run: mergeAllPackages
+      }),
+      commandItem('release:publish', 'Actions', 'Publish localization version', {
+        keywords: 'release snapshot version',
+        disabled: !workspace || role !== 'developer',
+        run: openPublishModal
+      }),
+      commandItem('workspace:generate', 'Actions', 'Generate outputs', {
+        shortcut: 'Ctrl/Cmd+Enter',
+        keywords: 'build final csv export',
+        disabled: !workspace || role !== 'developer',
+        run: () => generate(false)
+      }),
+      commandItem('package:export-language', 'Actions', 'Export my language', {
+        keywords: 'translator package language',
+        disabled: !workspace || !activeTable?.is_translator,
+        run: exportLanguagePackage
+      })
+    ]
+  }
+
+  function commandPaletteSuggestionItems() {
+    const seen = new Set()
+    return commandPaletteCompletionItems
+      .filter((item) => item.kind === 'reference' || item.kind === 'json')
+      .filter((item) => {
+        const key = `${item.kind}:${item.label}`
+        if (seen.has(key)) return false
+        seen.add(key)
+        return true
+      })
+      .map((item) => commandItem(`suggestion:${item.kind}:${item.label}`, item.kind === 'json' ? 'JSON Suggestions' : 'Key Suggestions', item.label, {
+        description: item.preview || item.value || (commandPaletteCompletionQuery ? `Matched ${commandPaletteCompletionQuery}` : ''),
+        preview: item.preview || '',
+        keywords: `workspace suggestion recommend ${item.kind} ref reference json key ${item.value || ''} ${item.preview || ''}`,
+        disabled: !workspace,
+        run: () => openCompletionCommand(item)
+      }))
+  }
+
+  function navigationCommandItems() {
+    const commands = [
+      commandItem('nav:back', 'Navigation', 'Go back', {
+        shortcut: 'Alt+Left',
+        disabled: !canNavigateBack,
+        run: () => goNavigationHistory(-1)
+      }),
+      commandItem('nav:forward', 'Navigation', 'Go forward', {
+        shortcut: 'Alt+Right',
+        disabled: !canNavigateForward,
+        run: () => goNavigationHistory(1)
+      }),
+      commandItem('nav:home', 'Navigation', 'Home', { run: () => switchTab('home') }),
+      commandItem('nav:editor', 'Navigation', 'Editor', { disabled: !workspace, run: () => switchTab('editor') }),
+      commandItem('nav:references', 'Navigation', 'References', { disabled: !workspace, run: analyzeRefs }),
+      commandItem('nav:json', 'Navigation', 'JSON', { disabled: !workspace, run: () => switchTab('json') }),
+      commandItem('nav:sprites', 'Navigation', 'Sprites', { disabled: !workspace, run: () => switchTab('sprites') }),
+      commandItem('nav:issues', 'Navigation', 'Issues', {
+        description: issueSummary.all ? `${issueSummary.all} issue(s)` : '',
+        disabled: !workspace,
+        run: () => switchTab('issues')
+      }),
+      commandItem('nav:changes', 'Navigation', 'Changes', {
+        description: staleState?.stale?.length ? `${staleState.stale.length} stale cell(s)` : '',
+        disabled: !workspace,
+        run: refreshChanges
+      }),
+      commandItem('nav:settings', 'Navigation', 'Settings', { run: () => switchTab('settings') })
+    ]
+    if (role === 'developer') {
+      commands.splice(4, 0, commandItem('nav:formats', 'Navigation', 'Formats', {
+        disabled: !workspace,
+        run: () => switchTab('formats')
+      }))
+    }
+    return commands
+  }
+
+  function settingsCommandItems() {
+    return settingsCommandSections.map((section) => commandItem(`settings:${section.id}`, 'Settings', section.label, {
+      keywords: section.keywords,
+      run: () => openSettingsCategory(section.id)
+    }))
+  }
+
+  function recentWorkspaceCommandItems() {
+    return recentWorkspaces.map((recent) => commandItem(`recent:${recent}`, 'Recent Workspaces', recentWorkspaceName(recent), {
+      description: recent,
+      keywords: 'open workspace recent',
+      run: () => openWorkspace(recent)
+    }))
+  }
+
+  function tableCommandItems() {
+    return visibleTables
+      .map((table) => commandItem(`table:${table.key}`, 'Tables', table.key, {
+        description: table.path || table.output || '',
+        keywords: `${table.output || ''} ${table.is_format ? 'format' : 'translator'}`,
+        disabled: !workspace,
+        run: () => openNavigationLocation({ table: table.key, language: preferredTableLanguage(table) }, true)
+      }))
+  }
+
+  function rowCommandItems() {
+    return filteredRows.map((row) => commandItem(`row:${selectedTable}:${row.key}`, 'Rows', row.key, {
+      description: selectedTable ? `${selectedTable}#${row.key}` : row.key,
+      preview: commandRowPreview(row),
+      keywords: `${row.id || ''} ${row.source || ''} ${row.target || ''}`,
+      disabled: !workspace || !selectedTable,
+      run: () => openNavigationLocation({ table: selectedTable, key: row.key, language: selectedLanguage }, true)
+    }))
+  }
+
+  function commandRowPreview(row) {
+    const value = row?.target || row?.source || row?.format || ''
+    if (!value) return ''
+    const parsed = parseFormatCall(value)
+    if (parsed) {
+      const tableRows = parsed.table === selectedTable ? rows : []
+      const templateRow = tableRows.find((item) => item.key === parsed.key)
+      const template = templateRow?.target || templateRow?.source || templateRow?.format || commandReferencePreview(parsed) || ''
+      if (template) {
+        const names = formatArgumentNames(template)
+        const values = {}
+        parsed.args.forEach((argValue, index) => {
+          values[names[index] || String(index)] = argValue
+        })
+        return applyFormatSamples(template, values)
+      }
+    }
+    const ref = parseSingleCsvReference(value)
+    if (ref?.table === selectedTable) {
+      const referencedRow = rows.find((item) => item.key === ref.key)
+      return referencedRow?.target || referencedRow?.source || referencedRow?.format || value
+    }
+    return ref ? commandReferencePreview(ref) || value : value
+  }
+
+  function commandReferencePreview(ref) {
+    if (!ref?.table || !ref?.key) return ''
+    const label = `${ref.table}#${ref.key}`
+    const item = completionItems.find((candidate) => candidate.kind === 'reference' && candidate.label === label)
+    return item?.preview || item?.value || ''
+  }
+
+  function keyCommandItems() {
+    return completionItems
+      .filter((item) => item.kind === 'reference')
+      .map((item) => {
+        const ref = parseSourceRef(item.label || item.value)
+        return commandItem(`key:${ref.table}:${ref.key}`, 'Keys', ref.key || item.label, {
+          description: ref.table ? `${ref.table}#${ref.key}` : item.label,
+          preview: item.preview || '',
+          keywords: `workspace object key row string reference ref ${item.label || ''} ${item.value || ''} ${item.preview || ''}`,
+          disabled: !workspace || !ref.table || !ref.key,
+          run: () => openNavigationLocation({ table: ref.table, key: ref.key, language: selectedLanguage }, true)
+        })
+      })
+  }
+
+  function completionCommandItems() {
+    return completionItems
+      .filter((item) => item.kind === 'reference' || item.kind === 'json')
+      .map((item) => commandItem(`completion:${item.kind}:${item.label}`, item.kind === 'json' ? 'JSON References' : 'References', item.label, {
+        description: item.preview || item.value,
+        preview: item.preview || '',
+        keywords: `workspace object ${item.kind} ref reference json key path ${item.value || ''}`,
+        disabled: !workspace,
+        run: () => openCompletionCommand(item)
+      }))
+  }
+
+  function jsonFileCommandItems() {
+    return jsonFiles.map((file) => commandItem(`json-file:${file.key}`, 'JSON Files', file.key, {
+      description: file.path || '',
+      keywords: 'workspace object json reference file ref',
+      disabled: !workspace,
+      run: () => openJsonFileCommand(file)
+    }))
+  }
+
+  function spriteCommandItems() {
+    return spritesWithUrls.map((sprite) => commandItem(`sprite:${sprite.name}`, 'Sprites', sprite.name, {
+      description: `${sprite.sheet_path || sprite.image_path || ''} ${sprite.width || 0}x${sprite.height || 0}`.trim(),
+      keywords: 'workspace object sprite icon image atlas',
+      disabled: !workspace,
+      run: () => openSpriteReference(sprite.name)
+    }))
+  }
+
+  function styleCommandItems() {
+    return allStyles.map((item) => commandItem(`style:${item.theme}:${item.name}`, 'Styles', item.name, {
+      description: item.theme || '',
+      keywords: `workspace object style color text ${styleConfigText(item.config)}`,
+      disabled: !workspace,
+      run: () => openStyleReference({ type: 'style', theme: item.theme, name: item.name })
+    }))
+  }
+
+  function issueCommandItems() {
+    return mergeLanguageIssues(filterIssues(state?.validation?.diagnostics || [], '')).map((issue) => commandItem(`issue:${issueId(issue)}`, 'Issues', issue.message || issue.code || 'Issue', {
+      description: `${issue.severity || ''} ${issue.table || issue.file || 'workspace'}${issue.key ? `#${issue.key}` : ''}`.trim(),
+      keywords: `workspace object issue validation diagnostic ${issue.code || ''} ${issue.language || ''} ${(issue.languages || []).join(' ')}`,
+      disabled: !workspace,
+      run: () => openIssueCommand(issue)
+    }))
+  }
+
+  async function ensureCommandPaletteIndexes() {
+    if (!workspace) return
+    try {
+      if (!completionItems.length) await loadCompletionItems()
+      if (!jsonFiles.length) await loadJsonFiles()
+      if (!spriteEntries.length) await loadSpriteCatalog()
+    } catch (error) {
+      log = String(error)
+    }
+  }
+
+  function recentWorkspaceName(path) {
+    return path.split(/[\\/]/).filter(Boolean).pop() || path
+  }
+
+  async function openSettingsCategory(category) {
+    await switchTab('settings')
+    settingsCategory = category
+    recordNavigationHistory({ tab: 'settings' })
+  }
+
+  async function openCompletionCommand(item) {
+    if (item.kind === 'reference') {
+      const ref = parseSourceRef(item.label || item.value)
+      await openNavigationLocation({ table: ref.table, key: ref.key, language: selectedLanguage }, true)
+      return
+    }
+    const parsed = parseJsonCompletionItem(item)
+    await openJsonReference(parsed)
+  }
+
+  function parseJsonCompletionItem(item) {
+    const raw = (item.value || item.label || '').trim()
+    const body = raw
+      .replace(/^\[(?:json|j)\./, '')
+      .replace(/\]$/, '')
+    const normalized = normalizeJsonReferencePath(body || item.label || '')
+    const parts = normalized.split('.').filter(Boolean)
+    return { type: 'json', file: parts[0] || '', path: parts.slice(1) }
+  }
+
+  async function openJsonFileCommand(file) {
+    tab = 'json'
+    selectJsonFile(file, [], true)
+  }
+
+  async function openIssueCommand(issue) {
+    if (issue?.table && issue?.key) {
+      await navigateToIssue(issue)
+      return
+    }
+    issueSearch = issue?.message || issue?.code || issue?.file || ''
+    await switchTab('issues')
   }
 
   function uniqueDuplicateKey(baseKey) {
@@ -2053,7 +2852,12 @@
     return formatArgumentNames(value).map((name) => `{${name}}`)
   }
 
-  function startCreateKey() {
+  async function startCreateKey() {
+    await ensureCreateTargetTable()
+    if (!selectedTable) {
+      log = 'Open a workspace with at least one editable table first.'
+      return
+    }
     creatingKey = true
     composerMode = 'create'
     composerArg = ''
@@ -2061,6 +2865,39 @@
     preview = null
     rowRefs = null
     resetComposer('', '', '')
+  }
+
+  function createTargetTables() {
+    return tables.filter((table) => canEditStructure || table.is_translator)
+  }
+
+  async function ensureCreateTargetTable() {
+    if (!workspace) return
+    const targets = createTargetTables()
+    if (!targets.length) return
+    if (targets.some((table) => table.key === selectedTable)) return
+    const preferred = selectableTablesForTab(tab).find((table) => targets.some((target) => target.key === table.key)) || targets[0]
+    await setCreateTargetTable(preferred.key)
+  }
+
+  async function setCreateTargetTable(tableKey) {
+    const table = createTargetTables().find((item) => item.key === tableKey)
+    if (!workspace || !table) return
+    selectedTable = table.key
+    selectedLanguage = preferredTableLanguage(table)
+    preferredLanguage = selectedLanguage
+    renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
+    selectedRow = null
+    draftKey = ''
+    draftId = ''
+    draftValue = ''
+    preview = null
+    rowRefs = null
+    rows = await invoke('list_rows', {
+      path: workspace,
+      table: selectedTable,
+      targetLanguage: selectedLanguage
+    })
   }
 
   async function startEditArg(arg) {
@@ -2823,20 +3660,45 @@
   }
 
   function fuzzyFilter(entries, queryText, limit) {
-    const q = (queryText || '').trim().toLowerCase()
+    const q = normalizeSearchText(queryText)
     if (!q) return entries.slice(0, limit).map((entry) => entry.item)
+    const queryTerms = searchTerms(q)
     const scored = []
     for (const entry of entries) {
-      const score = fuzzyScore(entry.search, q)
+      const score = fuzzyScore(normalizeSearchText(entry.search), q, queryTerms)
       if (score >= 0) scored.push({ item: entry.item, score })
     }
     scored.sort((a, b) => a.score - b.score)
     return scored.slice(0, limit).map((entry) => entry.item)
   }
 
-  function fuzzyScore(text, queryText) {
+  function normalizeSearchText(value) {
+    return (value || '')
+      .toString()
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim()
+  }
+
+  function searchTerms(value) {
+    return normalizeSearchText(value)
+      .split(/[\s#._:/\\\-[\](){}]+/)
+      .filter(Boolean)
+  }
+
+  function fuzzyScore(text, queryText, queryTerms = searchTerms(queryText)) {
     const exact = text.indexOf(queryText)
     if (exact >= 0) return exact
+    if (queryTerms.length > 1) {
+      let total = 0
+      for (const term of queryTerms) {
+        const score = fuzzyScore(text, term, [term])
+        if (score < 0) return -1
+        total += score
+      }
+      return total + text.length * 0.005
+    }
     let position = 0
     let score = 0
     let streak = 0
@@ -4080,7 +4942,7 @@
   }
 </script>
 
-<svelte:window on:click={closeContextMenu} on:keydown={handleContextMenuKeydown} />
+<svelte:window on:click={closeContextMenu} on:keydown={handleGlobalKeydown} />
 
 <div class="notification-stack" aria-live="polite">
   {#each notifications as item (item.id)}
@@ -4092,6 +4954,85 @@
 </div>
 
 <main class:translator={role === 'translator'}>
+  {#if commandPaletteOpen}
+    <div class="modal-backdrop command-palette-backdrop" role="presentation" on:pointerdown={closeCommandPalette}>
+      <div
+        class="command-palette"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        tabindex="-1"
+        on:pointerdown|stopPropagation
+      >
+        <div class="command-palette-search">
+          <input
+            bind:this={commandPaletteInput}
+            value={commandPaletteQuery}
+            placeholder="Search commands, refs, JSON, sprites, tables, rows"
+            aria-label="Search commands"
+            on:input={handleCommandPaletteInput}
+            on:keydown={handleCommandPaletteKeydown}
+          />
+          <kbd>Ctrl/Cmd K</kbd>
+        </div>
+        <div class="command-palette-tabs" role="tablist" aria-label="Command categories">
+          {#each commandPaletteCategories as category}
+            <button
+              class:active={commandPaletteCategory === category.id}
+              role="tab"
+              aria-selected={commandPaletteCategory === category.id}
+              on:click={() => { commandPaletteCategory = category.id; commandPaletteIndex = 0 }}
+              disabled={!category.count}
+            >
+              <span>{category.label}</span>
+              <b>{category.count}</b>
+            </button>
+          {/each}
+        </div>
+        <div class="command-palette-results" bind:this={commandPaletteResults} bind:clientHeight={commandPaletteResultsHeight} role="listbox" aria-label="Commands" on:scroll={handleCommandPaletteResultsScroll}>
+          {#if filteredCommandPaletteItems.length}
+            <div class="command-palette-virtual" style={`height: ${commandPaletteVirtualHeight}px`}>
+              <div class="command-palette-window" style={`transform: translateY(${commandPaletteVisibleOffset}px)`}>
+                {#each commandPaletteVisibleItems as command, visibleIndex (command.id)}
+                  {@const index = commandPaletteVisibleStartIndex + visibleIndex}
+                  {@const previewParts = commandPreviewParts(command)}
+                  <button
+                    class="command-palette-item"
+                    class:active={index === commandPaletteIndex}
+                    class:disabled={command.disabled}
+                    disabled={command.disabled}
+                    role="option"
+                    aria-selected={index === commandPaletteIndex}
+                    on:click={() => runCommandPaletteItem(command)}
+                  >
+                    <span class="command-palette-label">
+                      <strong>{command.label}</strong>
+                    </span>
+                    <span class="command-palette-preview" aria-hidden={!previewParts.length}>
+                      {#each previewParts as part}
+                        {#if part.kind === 'sprite'}
+                          <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name}>{part.sprite ? '' : `:${part.name}:`}</span>
+                        {:else}
+                          <span class={part.classes} style={part.style}>{part.text}</span>
+                        {/if}
+                      {/each}
+                    </span>
+                    {#if command.shortcut}<kbd>{command.shortcut}</kbd>{/if}
+                  </button>
+                {/each}
+              </div>
+            </div>
+          {:else}
+            <div class="command-palette-empty">
+              <strong>No commands found</strong>
+              <span>Try an action, tab, reference, JSON path, sprite, table, row, or recent workspace.</span>
+            </div>
+          {/if}
+        </div>
+      </div>
+    </div>
+  {/if}
+
   <header>
     <div class="brand">
       <span class="brand-mark">L</span>
@@ -5289,6 +6230,14 @@
         <div class="create-panel">
           {#if composerMode === 'create'}
             <div class="row-fields">
+              <label>
+                <span>Table</span>
+                <select value={selectedTable} on:change={(event) => setCreateTargetTable(event.currentTarget.value)}>
+                  {#each createTargetTables() as table}
+                    <option value={table.key}>{table.key}{table.is_format ? ' (format)' : ''}</option>
+                  {/each}
+                </select>
+              </label>
               <label>
                 <span>Key</span>
                 <input bind:value={newKey} placeholder="new_key" />
