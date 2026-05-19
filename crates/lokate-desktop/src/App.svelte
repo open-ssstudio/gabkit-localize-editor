@@ -61,6 +61,10 @@
   let issueSearchInput = null
   let packagePath = ''
   let log = 'Open a workspace path to begin.'
+  let lastNotifiedLog = ''
+  let notifications = []
+  let nextNotificationId = 1
+  let tokenUsageLog = []
   let busy = false
   let collapsedCategories = {}
   let collapsedIssueGroups = {}
@@ -245,6 +249,10 @@
   $: changedPendingAiDrafts = pendingAiDrafts.filter((draft) => changeGridKeyIds.has(changeKeyId(draft)))
   $: selectedAiDrafts = changedPendingAiDrafts.filter((draft) => selectedAiDraftIds[draft.draft_id])
   $: selectedAiCells = staleChangedCells.filter((cell) => selectedAiCellIds[cellKey(cell.table, cell.key, cell.language)])
+  $: if (log && log !== lastNotifiedLog) {
+    lastNotifiedLog = log
+    pushNotification(log, notificationKindForMessage(log))
+  }
   $: sourceTables = tables.filter((table) => table.is_translator)
   $: formatTables = tables.filter((table) => table.is_format)
   $: referenceKeyOptions = fuzzyFilter(
@@ -341,12 +349,34 @@
     }
   }
 
+  function notificationKindForMessage(message) {
+    const value = String(message || '').toLowerCase()
+    if (/error|failed|invalid|cannot|missing|not found|empty|blocked/.test(value)) return 'error'
+    if (/warning|stale|issue|skipped/.test(value)) return 'warning'
+    return 'info'
+  }
+
+  function pushNotification(message, kind = 'info') {
+    const text = String(message || '').trim()
+    if (!text) return
+    const id = nextNotificationId
+    nextNotificationId += 1
+    notifications = [{ id, kind, message: text }, ...notifications].slice(0, 5)
+    window.setTimeout(() => removeNotification(id), kind === 'error' ? 9000 : 5200)
+  }
+
+  function removeNotification(id) {
+    notifications = notifications.filter((item) => item.id !== id)
+  }
+
   async function run(action) {
     busy = true
     try {
       await action()
     } catch (error) {
       log = String(error)
+      lastNotifiedLog = log
+      pushNotification(log, 'error')
     } finally {
       busy = false
     }
@@ -1132,6 +1162,7 @@
         model: effectiveAiModel()
       })
       activeAiDraft = draft
+      recordTokenUsage(`AI draft ${selectedRow.key}`, draft.model, draft.token_usage)
       await refreshChanges({ record: false })
       log = `AI draft created for ${selectedRow.key}.`
     })
@@ -1155,7 +1186,7 @@
     }
     await run(async () => {
       log = `Requesting ${cells.length} ${label} AI draft(s) with ${effectiveAiModel()}.`
-      const drafts = await invoke('ai_suggest_batch', {
+      const result = await invoke('ai_suggest_batch', {
         path: workspace,
         cells: cells.map((cell) => ({
           table: cell.table,
@@ -1164,6 +1195,8 @@
         })),
         model: effectiveAiModel()
       })
+      const drafts = result?.drafts || []
+      recordTokenUsages(`${label} AI drafts (${drafts.length})`, effectiveAiModel(), result?.token_usages || [])
       await refreshChanges({ record: false })
       selectedAiCellIds = {}
       selectedAiDraftIds = Object.fromEntries((drafts || []).map((draft) => [draft.draft_id, true]))
@@ -1173,6 +1206,70 @@
 
   function effectiveAiModel() {
     return aiModel || appSettings.openai_model || 'gpt-5.4-mini'
+  }
+
+  function formatTokenCount(value) {
+    const count = Number(value || 0)
+    if (!Number.isFinite(count) || count <= 0) return '0'
+    if (count >= 1000000) return `${(count / 1000000).toFixed(2)}m`
+    if (count >= 1000) return `${(count / 1000).toFixed(1)}k`
+    return `${count}`
+  }
+
+  function draftConfidenceLabel(draft) {
+    const confidence = Number(draft?.suggestion?.confidence)
+    if (!Number.isFinite(confidence) || confidence <= 0) return 'confidence -'
+    return `confidence ${Math.round(confidence * 100)}%`
+  }
+
+  function tokenUsageSummary(usage) {
+    if (!usage) return 'tokens -'
+    const shared = Number(usage.request_items || 1)
+    const parts = [
+      `${formatTokenCount(usage.total_tokens)} total`,
+      `${formatTokenCount(usage.input_tokens)} in`,
+      `${formatTokenCount(usage.output_tokens)} out`
+    ]
+    if (usage.cached_tokens) parts.push(`${formatTokenCount(usage.cached_tokens)} cached`)
+    if (usage.reasoning_tokens) parts.push(`${formatTokenCount(usage.reasoning_tokens)} reasoning`)
+    if (shared > 1) parts.push(`shared by ${shared}`)
+    return parts.join(' / ')
+  }
+
+  function draftTokenLabel(draft) {
+    const usage = draft?.token_usage
+    return usage ? `tokens ${tokenUsageSummary(usage)}` : 'tokens -'
+  }
+
+  function recordTokenUsage(label, model, usage) {
+    if (!usage) return
+    const entry = {
+      id: `${Date.now()}-${Math.random()}`,
+      at: new Date().toLocaleTimeString(),
+      label,
+      model: model || effectiveAiModel(),
+      usage
+    }
+    tokenUsageLog = [entry, ...tokenUsageLog].slice(0, 30)
+    pushNotification(`${label}: ${tokenUsageSummary(usage)}`, 'info')
+  }
+
+  function recordTokenUsages(label, model, usages) {
+    const list = (usages || []).filter(Boolean)
+    if (!list.length) return
+    if (list.length === 1) {
+      recordTokenUsage(label, model, list[0])
+      return
+    }
+    const total = list.reduce((acc, usage) => ({
+      input_tokens: acc.input_tokens + Number(usage.input_tokens || 0),
+      output_tokens: acc.output_tokens + Number(usage.output_tokens || 0),
+      total_tokens: acc.total_tokens + Number(usage.total_tokens || 0),
+      cached_tokens: acc.cached_tokens + Number(usage.cached_tokens || 0),
+      reasoning_tokens: acc.reasoning_tokens + Number(usage.reasoning_tokens || 0),
+      request_items: acc.request_items + Number(usage.request_items || 1)
+    }), { input_tokens: 0, output_tokens: 0, total_tokens: 0, cached_tokens: 0, reasoning_tokens: 0, request_items: 0 })
+    recordTokenUsage(`${label} (${list.length} API requests)`, model, total)
   }
 
   async function acceptAiDraft(draft = activeAiDraft || pendingCurrentDrafts[0]) {
@@ -1652,11 +1749,13 @@
     if (!workspace) return
     await run(async () => {
       log = `Asking AI to build glossary with ${effectiveAiModel()}.`
-      glossaryState = await invoke('ai_generate_glossary', {
+      const result = await invoke('ai_generate_glossary', {
         path: workspace,
         glossary: glossaryState,
         model: effectiveAiModel()
       })
+      glossaryState = result?.glossary || { terms: [] }
+      recordTokenUsage('AI glossary create', effectiveAiModel(), result?.token_usage)
       selectedGlossaryTermIds = {}
       glossaryDirty = true
       log = `AI glossary draft has ${(glossaryState.terms || []).length} term(s). Review, then save glossary.`
@@ -1673,12 +1772,14 @@
     await run(async () => {
       const scopeLabel = selectedSet ? `${requestGlossary.terms.length} selected term(s)` : 'all glossary terms'
       log = `Asking AI to translate ${scopeLabel} with ${effectiveAiModel()}.`
-      const translatedGlossary = await invoke('ai_translate_glossary', {
+      const result = await invoke('ai_translate_glossary', {
         path: workspace,
         glossary: requestGlossary,
         model: effectiveAiModel()
       })
+      const translatedGlossary = result?.glossary || { terms: [] }
       glossaryState = selectedSet ? mergeGlossaryTerms(glossaryState, translatedGlossary) : translatedGlossary
+      recordTokenUsage(`AI glossary translate ${scopeLabel}`, effectiveAiModel(), result?.token_usage)
       selectedGlossaryTermIds = {}
       glossaryDirty = true
       log = `AI filled translations for ${scopeLabel}. Review, then save glossary.`
@@ -1698,12 +1799,14 @@
     if (!workspace) return
     await run(async () => {
       log = `Asking AI to draft game context with ${effectiveAiModel()}.`
-      gameContextText = await invoke('ai_generate_game_context', {
+      const result = await invoke('ai_generate_game_context', {
         path: workspace,
         glossary: glossaryState,
         currentContext: gameContextText,
         model: effectiveAiModel()
       })
+      gameContextText = result?.text || ''
+      recordTokenUsage('AI game context', effectiveAiModel(), result?.token_usage)
       gameContextDirty = true
       log = 'AI drafted game context. Review, then save context.'
     })
@@ -3979,6 +4082,15 @@
 
 <svelte:window on:click={closeContextMenu} on:keydown={handleContextMenuKeydown} />
 
+<div class="notification-stack" aria-live="polite">
+  {#each notifications as item (item.id)}
+    <button class="toast {item.kind}" on:click={() => removeNotification(item.id)}>
+      <span>{item.kind}</span>
+      <strong>{item.message}</strong>
+    </button>
+  {/each}
+</div>
+
 <main class:translator={role === 'translator'}>
   <header>
     <div class="brand">
@@ -4308,6 +4420,10 @@
                         <div class="issue {issue.severity}">{issue.message}</div>
                       {/each}
                     {/if}
+                    <div class="ai-draft-meta">
+                      <span>{draftConfidenceLabel(draft)}</span>
+                      <span>{draftTokenLabel(draft)}</span>
+                    </div>
                     {#if draft.suggestion.notes}<small>{draft.suggestion.notes}</small>{/if}
                     <div class="row-actions">
                       <button class="primary" on:click={() => acceptAiDraft(draft)} disabled={draft.diagnostics?.some((issue) => issue.severity === 'error')}>Accept</button>
@@ -4480,7 +4596,7 @@
                     <pre>{changeGridCellText(cell, draft) || '-'}</pre>
                   {/if}
                   {#if draft}
-                    <small>{draft.model} · {Math.round((draft.suggestion.confidence || 0) * 100)}%</small>
+                    <small>{draft.model} · {draftConfidenceLabel(draft)} · {draftTokenLabel(draft)}</small>
                   {/if}
                 </button>
               {/each}
@@ -4919,6 +5035,24 @@
                   <code>{openAiApiKeysUrl}</code>
                 </div>
                 <button class="button-link primary" on:click={openOpenAiApiKeys}>Get API key</button>
+              </div>
+              <div class="settings-note">
+                <strong>Token usage log</strong>
+                <span>Recent OpenAI API usage from this session. Batch rows show total request tokens, not per-cell guesses.</span>
+              </div>
+              <div class="token-usage-log">
+                {#each tokenUsageLog as entry}
+                  <div>
+                    <strong>{entry.label}</strong>
+                    <span>{entry.model} · {entry.at}</span>
+                    <code>{tokenUsageSummary(entry.usage)}</code>
+                  </div>
+                {:else}
+                  <div class="empty-state compact">
+                    <strong>No AI token usage yet</strong>
+                    <p>Generate a draft, glossary, or game context to see request cost.</p>
+                  </div>
+                {/each}
               </div>
             </div>
           {:else if settingsCategory === 'glossary'}

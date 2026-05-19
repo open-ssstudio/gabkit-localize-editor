@@ -1,0 +1,141 @@
+# Agent Guide For Lokate
+
+This repository is a Rust workspace with a Tauri/Svelte desktop app for
+localization workflows. Agents should treat it as a product codebase with a
+small amount of coordination metadata under `.agent/`.
+
+## First Read
+
+Before changing code, read:
+
+- `README.md` for product scope, crate layout, and common commands.
+- `CODEX_HANDOFF.md` for the latest implementation state.
+- `.agent/TASKS.md` for active agent work.
+- The task file assigned to you under `.agent/tasks/`.
+
+If your task touches AI localization behavior, also read:
+
+- `task/AI_LOCALIZATION_WORKFLOW.md`
+
+## Repository Shape
+
+- `crates/lokate-core`: workspace loading, parsing, validation, references,
+  preview, generation, history, releases, glossary, staleness, and AI context.
+- `crates/lokate-ai`: OpenAI-backed draft generation client code.
+- `crates/lokate-db`: SQLite metadata for local workflow state.
+- `crates/lokate-desktop`: Tauri backend plus Svelte frontend.
+- `example/`: sample localization workspaces.
+- `task/`: project/product planning notes.
+- `.agent/`: multi-agent coordination files.
+
+## Coordination Rules
+
+- Use one Git branch and one Git worktree per agent task when possible.
+- Keep your main task notes in one file under `.agent/tasks/`.
+- Do not edit another agent's task file unless they explicitly ask for help.
+- Update `.agent/TASKS.md` only when claiming, finishing, or handing off a task.
+- Write final handoffs to `.agent/handoffs/` with a unique filename.
+- Prefer small commits or clearly grouped changes so other agents can review or
+  cherry-pick your work.
+- Never revert unrelated user or agent changes. If you find unexpected changes,
+  work around them or ask before touching them.
+
+## Worktree Workflow
+
+The main checkout should stay usable as the coordination and integration point.
+Create sibling worktrees for parallel tasks:
+
+```powershell
+git fetch
+git worktree add ..\lotake-worktrees\codex-my-task -b codex/my-task main
+cd ..\lotake-worktrees\codex-my-task
+```
+
+If your base branch is not `main`, replace `main` with the agreed branch. If Git
+reports dubious ownership on Windows, use a per-command safe directory flag or
+configure the safe directory for your machine:
+
+```powershell
+git -c safe.directory=D:/WS/lotake status
+git config --global --add safe.directory D:/WS/lotake
+```
+
+Before merging or handing off:
+
+```powershell
+git status --short
+git diff --stat
+```
+
+When a worktree is done and merged, remove it from the main checkout:
+
+```powershell
+git worktree remove ..\lotake-worktrees\codex-my-task
+git branch -d codex/my-task
+```
+
+## Build And Test Commands
+
+Use the narrowest command that proves your change, then broaden if the touched
+surface is shared.
+
+Core Rust crates:
+
+```powershell
+cargo test -p lokate-core
+cargo test -p lokate-ai
+cargo test -p lokate-db
+```
+
+Desktop backend:
+
+```powershell
+cargo check -p lokate-desktop
+```
+
+Frontend:
+
+```powershell
+cd crates/lokate-desktop
+npm run build
+```
+
+Browser-only frontend preview:
+
+```powershell
+cd crates/lokate-desktop
+npm run dev -- --host 127.0.0.1
+```
+
+Full Tauri dev app:
+
+```powershell
+cd crates/lokate-desktop
+npm run tauri -- dev
+```
+
+## Code Guidelines
+
+- Follow the existing crate boundaries. Put pure localization logic in
+  `lokate-core`, API client behavior in `lokate-ai`, local database metadata in
+  `lokate-db`, and app orchestration/UI in `lokate-desktop`.
+- Keep workspace CSV files as the canonical localization source. SQLite is for
+  local workflow metadata.
+- Keep tracked Lokate metadata under `.lokate/history`, `.lokate/releases`, and
+  `.lokate/ai`, while keeping local credentials, caches, imports, exports,
+  snapshots, and databases ignored.
+- For frontend changes, match the existing Svelte style and verify with the app
+  or a browser preview when layout behavior matters.
+- For AI changes, preserve the anonymous request design: do not send internal
+  table names, keys, file paths, or IDs unless the product decision changes.
+
+## Handoff Expectations
+
+A useful handoff includes:
+
+- Branch/worktree name.
+- What changed.
+- Files or areas touched.
+- Commands run and whether they passed.
+- Known risks, skipped checks, or follow-up tasks.
+- Any user or agent changes you intentionally avoided.

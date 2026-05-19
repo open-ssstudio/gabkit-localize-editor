@@ -1,0 +1,86 @@
+{
+  "draft_id": "4fddd811f851c0ee870aef10",
+  "status": "rejected",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-05-19T06:34:22.215698+00:00",
+  "updated_at": "2026-05-19T06:49:48.812283500+00:00",
+  "table": "passive_format",
+  "key": "adv_gain_atk_def_ha",
+  "language": "Vietnamese (Vietnam)(vi-VN)",
+  "entry_uid": "passive_format#key:adv_gain_atk_def_ha",
+  "source_revision": "1d969bae3f2448dcef3278eafcbd4771b6b7f5a11139988ebbab6a666a527030",
+  "current_target_hash": "5a0a91a77c62b2d520dac46ab41353a8998cc9cdb84a55a21063ecdb663ddeb7",
+  "context": {
+    "table": "passive_format",
+    "key": "adv_gain_atk_def_ha",
+    "id": "",
+    "entry_uid": "passive_format#key:adv_gain_atk_def_ha",
+    "source_language": "English(en)",
+    "target_language": "Vietnamese (Vietnam)(vi-VN)",
+    "source_text": "In the adventure, increase ATK, DEF, HA equal to {percent} of {icon_maxhp}.  create insane damage",
+    "current_target": "Trong chuyến hành trình, tăng ATK, DEF, HA bằng {percent} của {icon_maxhp}.",
+    "source_revision": "1d969bae3f2448dcef3278eafcbd4771b6b7f5a11139988ebbab6a666a527030",
+    "syntax_tokens": [
+      {
+        "kind": "literal",
+        "value": "In the adventure, increase ATK, DEF, HA equal to ",
+        "span": [
+          0,
+          49
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "percent",
+        "raw": "{percent}",
+        "span": [
+          49,
+          58
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": " of ",
+        "span": [
+          58,
+          62
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "icon_maxhp",
+        "raw": "{icon_maxhp}",
+        "span": [
+          62,
+          74
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": ".  create insane damage",
+        "span": [
+          74,
+          97
+        ]
+      }
+    ],
+    "placeholders": [
+      "percent",
+      "icon_maxhp"
+    ],
+    "glossary": [],
+    "game_context": "# Game Context\r\n\r\nDescribe the game, tone, setting, UI voice, and translation rules here.\r\n",
+    "context_files": [],
+    "references": []
+  },
+  "suggestion": {
+    "translated_text": "Trong chuyến hành trình, tăng ATK, DEF, HA bằng {percent} của {icon_maxhp}. tạo sát thương điên rồ",
+    "notes": "",
+    "glossary_terms_used": [],
+    "warnings": [],
+    "confidence": 0.0,
+    "preserved_syntax": []
+  },
+  "diagnostics": []
+}

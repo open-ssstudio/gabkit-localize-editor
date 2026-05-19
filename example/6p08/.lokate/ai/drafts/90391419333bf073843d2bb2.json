@@ -1,0 +1,86 @@
+{
+  "draft_id": "90391419333bf073843d2bb2",
+  "status": "rejected",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-05-19T06:30:26.418332100+00:00",
+  "updated_at": "2026-05-19T06:32:24.669934100+00:00",
+  "table": "passive_format",
+  "key": "adv_gain_atk_def_ha",
+  "language": "Japanese(ja)",
+  "entry_uid": "passive_format#key:adv_gain_atk_def_ha",
+  "source_revision": "1d969bae3f2448dcef3278eafcbd4771b6b7f5a11139988ebbab6a666a527030",
+  "current_target_hash": "43ac5649b77e3dad2ba4a235331298599ba4bf10600d64ea8bdf01cae89fc337",
+  "context": {
+    "table": "passive_format",
+    "key": "adv_gain_atk_def_ha",
+    "id": "",
+    "entry_uid": "passive_format#key:adv_gain_atk_def_ha",
+    "source_language": "English(en)",
+    "target_language": "Japanese(ja)",
+    "source_text": "In the adventure, increase ATK, DEF, HA equal to {percent} of {icon_maxhp}.  create insane damage",
+    "current_target": "冒険中、攻撃力・防御力・行動力は{icon_maxhp}の{percent}分上昇する。",
+    "source_revision": "1d969bae3f2448dcef3278eafcbd4771b6b7f5a11139988ebbab6a666a527030",
+    "syntax_tokens": [
+      {
+        "kind": "literal",
+        "value": "In the adventure, increase ATK, DEF, HA equal to ",
+        "span": [
+          0,
+          49
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "percent",
+        "raw": "{percent}",
+        "span": [
+          49,
+          58
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": " of ",
+        "span": [
+          58,
+          62
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "icon_maxhp",
+        "raw": "{icon_maxhp}",
+        "span": [
+          62,
+          74
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": ".  create insane damage",
+        "span": [
+          74,
+          97
+        ]
+      }
+    ],
+    "placeholders": [
+      "percent",
+      "icon_maxhp"
+    ],
+    "glossary": [],
+    "game_context": "# Game Context\r\n\r\nDescribe the game, tone, setting, UI voice, and translation rules here.\r\n",
+    "context_files": [],
+    "references": []
+  },
+  "suggestion": {
+    "translated_text": "冒険中、攻撃力・防御力・行動力が{icon_maxhp}の{percent}分上昇する。",
+    "notes": "冒険中、攻撃力・防御力・行動力が{icon_maxhp}の{percent}分上昇する。",
+    "glossary_terms_used": [],
+    "warnings": [],
+    "confidence": 0.0,
+    "preserved_syntax": []
+  },
+  "diagnostics": []
+}

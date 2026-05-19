@@ -1,0 +1,100 @@
+{
+  "draft_id": "f6eff38b8608b162e73b5b82",
+  "status": "accepted",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-05-19T07:01:57.081070700+00:00",
+  "updated_at": "2026-05-19T07:02:36.247000400+00:00",
+  "table": "passive_format",
+  "key": "adv_gain_atk_def_ha",
+  "language": "French(fr)",
+  "entry_uid": "passive_format#key:adv_gain_atk_def_ha",
+  "source_revision": "1d969bae3f2448dcef3278eafcbd4771b6b7f5a11139988ebbab6a666a527030",
+  "current_target_hash": "4a8ee2d4da7be5a75e8f2c9a653adca9c14ee13db077e3f03c5dd3f0cd311e9b",
+  "context": {
+    "table": "passive_format",
+    "key": "adv_gain_atk_def_ha",
+    "id": "",
+    "entry_uid": "passive_format#key:adv_gain_atk_def_ha",
+    "source_language": "English(en)",
+    "target_language": "French(fr)",
+    "source_text": "In the adventure, increase ATK, DEF, HA equal to {percent} of {icon_maxhp}.  create insane damage",
+    "current_target": "Dans l'aventure, augmente l'ATK, la DEF, l'HA d'un montant égal à {percent} de {icon_maxhp}.",
+    "source_revision": "1d969bae3f2448dcef3278eafcbd4771b6b7f5a11139988ebbab6a666a527030",
+    "syntax_tokens": [
+      {
+        "kind": "literal",
+        "value": "In the adventure, increase ATK, DEF, HA equal to ",
+        "span": [
+          0,
+          49
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "percent",
+        "raw": "{percent}",
+        "span": [
+          49,
+          58
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": " of ",
+        "span": [
+          58,
+          62
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "icon_maxhp",
+        "raw": "{icon_maxhp}",
+        "span": [
+          62,
+          74
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": ".  create insane damage",
+        "span": [
+          74,
+          97
+        ]
+      }
+    ],
+    "placeholders": [
+      "percent",
+      "icon_maxhp"
+    ],
+    "glossary": [],
+    "game_context": "# Game Context\n\n- Genre: idle/adventure RPG with campaign, challenges, dungeon/floor-based Gold Mine mode, gacha/chest rewards, classes, equipment, perks, crafting, and events.\n- Tone/UI voice: friendly, casual, encouraging, slightly playful; Gold Mine text uses a warm companion-style voice (“my friend”, “well done”, “ah, it’s you again”). Main UI is clear and functional.\n- Setting/naming: fantasy-ish but light; proper nouns include **Hexpion**, class names (**Mage**, **Rogue**, **Warrior**), and mode/item names like **Gold Mine**, **Plinko Pass**, **Pony Quest**, **Bell of Fortune**. Do not invent or replace these names.\n- Translation rules:\n  - Preserve placeholders exactly: `{0}`, `{1}`, `{number}`, `{percent}`, `{resource_name}`, `{icon_chest_key}`, `{currency_icon}`.\n  - Preserve markup/tags exactly: `<style...>...</style>`, `<i>...</i>`, line breaks, punctuation intent, and any embedded labels.\n  - Keep UI strings short and natural; match button/action wording consistently (Login/Sign In/Sign Up/Next/Previous/Save/Delete/Explore/Start/Continue).\n  - Keep terminology consistent across account system, currency, chest, key, mastery, and Gold Mine tool descriptions.\n  - Some source text has minor grammar issues; translate the intended meaning, not the literal error.\n  - Preserve capitalization/style of branded terms like **Hexpion ID**, **Account Center**, **Gold Chest**, **Silver Chest**, **Legendary Chest**, **Limited Chest**.\n- Combat/stat terms visible in glossary/samples: Class Mastery, Mage/Rogue/Warrior Point, Account XP, currencies (Coin, Gold, Diamond, Craft Gem, Perk Gem), chest keys, rarity pity/open counts, upgrade materials (Amulet Shard, Armor, etc.).\n- Gold Mine mechanics vocabulary: floor, shortcut, rock/tile hardness, adjacent/3x3 area, scan, destroy, reduce hardness, chest nearby, tools/items, daily tools, mining card, unlock higher/deeper floors.",
+    "context_files": [],
+    "references": []
+  },
+  "suggestion": {
+    "translated_text": "Dans l'aventure, augmente l'ATK, la DEF et l'HA d'un montant égal à {percent} de {icon_maxhp}. Crée des dégâts démentiels.",
+    "notes": "Ajout du sens de la fin de phrase.",
+    "glossary_terms_used": [
+      "{percent}",
+      "{icon_maxhp}"
+    ],
+    "warnings": [],
+    "confidence": 0.9,
+    "preserved_syntax": [
+      "{percent}",
+      "{icon_maxhp}"
+    ]
+  },
+  "diagnostics": [],
+  "token_usage": {
+    "input_tokens": 1402,
+    "output_tokens": 915,
+    "total_tokens": 2317,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0,
+    "request_items": 10
+  }
+}

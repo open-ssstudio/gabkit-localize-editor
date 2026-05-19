@@ -69,6 +69,26 @@ pub struct AiSuggestion {
     pub preserved_syntax: Vec<String>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct AiTokenUsage {
+    #[serde(default)]
+    pub input_tokens: u64,
+    #[serde(default)]
+    pub output_tokens: u64,
+    #[serde(default)]
+    pub total_tokens: u64,
+    #[serde(default)]
+    pub cached_tokens: u64,
+    #[serde(default)]
+    pub reasoning_tokens: u64,
+    #[serde(default = "default_request_items")]
+    pub request_items: usize,
+}
+
+fn default_request_items() -> usize {
+    1
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AiDraft {
     pub draft_id: String,
@@ -86,6 +106,8 @@ pub struct AiDraft {
     pub context: AiContextPacket,
     pub suggestion: AiSuggestion,
     pub diagnostics: Vec<Diagnostic>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub token_usage: Option<AiTokenUsage>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -204,6 +226,7 @@ pub fn store_ai_draft(
     suggestion: AiSuggestion,
     provider: &str,
     model: &str,
+    token_usage: Option<AiTokenUsage>,
 ) -> Result<AiDraft> {
     ensure_ai_seed_files(&workspace.root)?;
     let diagnostics = validate_ai_suggestion(workspace, &context, &suggestion)?;
@@ -225,6 +248,7 @@ pub fn store_ai_draft(
         context,
         suggestion,
         diagnostics,
+        token_usage,
     };
     write_ai_draft(workspace, &draft)?;
     append_history_event(

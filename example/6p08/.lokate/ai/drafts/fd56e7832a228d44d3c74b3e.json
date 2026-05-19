@@ -1,0 +1,100 @@
+{
+  "draft_id": "fd56e7832a228d44d3c74b3e",
+  "status": "rejected",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-05-19T07:01:57.061935600+00:00",
+  "updated_at": "2026-05-19T07:02:41.238696100+00:00",
+  "table": "item_format",
+  "key": "add_effect_item",
+  "language": "French(fr)",
+  "entry_uid": "item_format#key:add_effect_item",
+  "source_revision": "990c568be1b206767d7489db4c3d79b3bb96172ff560e8650be626d995c9469a",
+  "current_target_hash": "5c07cfe1767bcb2c5927c024812b5c3485c56f2da373f274f323a595f734b899",
+  "context": {
+    "table": "item_format",
+    "key": "add_effect_item",
+    "id": "",
+    "entry_uid": "item_format#key:add_effect_item",
+    "source_language": "English(en)",
+    "target_language": "French(fr)",
+    "source_text": "Add {effect} to {number} items in the machine",
+    "current_target": "Ajouter {effect} aux {number} objets de La Machine, infligez 10 x {number} dégâts",
+    "source_revision": "990c568be1b206767d7489db4c3d79b3bb96172ff560e8650be626d995c9469a",
+    "syntax_tokens": [
+      {
+        "kind": "literal",
+        "value": "Add ",
+        "span": [
+          0,
+          4
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "effect",
+        "raw": "{effect}",
+        "span": [
+          4,
+          12
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": " to ",
+        "span": [
+          12,
+          16
+        ]
+      },
+      {
+        "kind": "placeholder",
+        "name": "number",
+        "raw": "{number}",
+        "span": [
+          16,
+          24
+        ]
+      },
+      {
+        "kind": "literal",
+        "value": " items in the machine",
+        "span": [
+          24,
+          45
+        ]
+      }
+    ],
+    "placeholders": [
+      "effect",
+      "number"
+    ],
+    "glossary": [],
+    "game_context": "# Game Context\n\n- Genre: idle/adventure RPG with campaign, challenges, dungeon/floor-based Gold Mine mode, gacha/chest rewards, classes, equipment, perks, crafting, and events.\n- Tone/UI voice: friendly, casual, encouraging, slightly playful; Gold Mine text uses a warm companion-style voice (“my friend”, “well done”, “ah, it’s you again”). Main UI is clear and functional.\n- Setting/naming: fantasy-ish but light; proper nouns include **Hexpion**, class names (**Mage**, **Rogue**, **Warrior**), and mode/item names like **Gold Mine**, **Plinko Pass**, **Pony Quest**, **Bell of Fortune**. Do not invent or replace these names.\n- Translation rules:\n  - Preserve placeholders exactly: `{0}`, `{1}`, `{number}`, `{percent}`, `{resource_name}`, `{icon_chest_key}`, `{currency_icon}`.\n  - Preserve markup/tags exactly: `<style...>...</style>`, `<i>...</i>`, line breaks, punctuation intent, and any embedded labels.\n  - Keep UI strings short and natural; match button/action wording consistently (Login/Sign In/Sign Up/Next/Previous/Save/Delete/Explore/Start/Continue).\n  - Keep terminology consistent across account system, currency, chest, key, mastery, and Gold Mine tool descriptions.\n  - Some source text has minor grammar issues; translate the intended meaning, not the literal error.\n  - Preserve capitalization/style of branded terms like **Hexpion ID**, **Account Center**, **Gold Chest**, **Silver Chest**, **Legendary Chest**, **Limited Chest**.\n- Combat/stat terms visible in glossary/samples: Class Mastery, Mage/Rogue/Warrior Point, Account XP, currencies (Coin, Gold, Diamond, Craft Gem, Perk Gem), chest keys, rarity pity/open counts, upgrade materials (Amulet Shard, Armor, etc.).\n- Gold Mine mechanics vocabulary: floor, shortcut, rock/tile hardness, adjacent/3x3 area, scan, destroy, reduce hardness, chest nearby, tools/items, daily tools, mining card, unlock higher/deeper floors.",
+    "context_files": [],
+    "references": []
+  },
+  "suggestion": {
+    "translated_text": "Ajoute {effect} à {number} objets dans la machine, inflige 10 x {number} dégâts",
+    "notes": "Lissé et naturel.",
+    "glossary_terms_used": [
+      "{effect}",
+      "{number}"
+    ],
+    "warnings": [],
+    "confidence": 0.9,
+    "preserved_syntax": [
+      "{effect}",
+      "{number}"
+    ]
+  },
+  "diagnostics": [],
+  "token_usage": {
+    "input_tokens": 1402,
+    "output_tokens": 915,
+    "total_tokens": 2317,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0,
+    "request_items": 10
+  }
+}

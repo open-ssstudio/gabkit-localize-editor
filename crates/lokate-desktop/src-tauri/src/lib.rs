@@ -14,19 +14,19 @@ use lokate_core::{
     store_ai_draft as core_store_ai_draft, update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
     validate_workspace as core_validate_workspace, AiAcceptResult, AiContextPacket, AiDraft,
-    AiDraftList, DiagnosticReport, ExportResult, GenerateResult, Glossary, GlossaryTerm,
-    HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, PreviewResult,
+    AiDraftList, AiTokenUsage, DiagnosticReport, ExportResult, GenerateResult, Glossary,
+    GlossaryTerm, HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, PreviewResult,
     ReferenceReport, ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary,
     StaleReport, StyleEntry, TableSummary, Workspace,
 };
 use lokate_db::{LokateDb, RowWorkflow};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-const AI_BATCH_CHUNK_SIZE: usize = 8;
+const AI_BATCH_CHUNK_SIZE: usize = 40;
 
 #[derive(Debug, Serialize)]
 struct OpenWorkspaceResult {
@@ -74,6 +74,24 @@ struct AppSettings {
     openai_model: String,
     #[serde(default = "default_openai_base_url")]
     openai_base_url: String,
+}
+
+#[derive(Debug, Serialize)]
+struct AiGlossaryCommandResult {
+    glossary: Glossary,
+    token_usage: Option<AiTokenUsage>,
+}
+
+#[derive(Debug, Serialize)]
+struct AiTextCommandResult {
+    text: String,
+    token_usage: Option<AiTokenUsage>,
+}
+
+#[derive(Debug, Serialize)]
+struct AiDraftBatchCommandResult {
+    drafts: Vec<AiDraft>,
+    token_usages: Vec<AiTokenUsage>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -534,11 +552,24 @@ fn ai_suggest(
     let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
     let context =
         core_build_ai_context(&ws, &table, &key, &language).map_err(|err| err.to_string())?;
+    if context.source_text.trim().is_empty() {
+        return Err(format!(
+            "Cannot request AI for {}#{} because the source text for {} is empty.",
+            context.table, context.key, context.source_language
+        ));
+    }
     let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
     let response =
         lokate_ai::suggest_with_openai(config, &context).map_err(|err| err.to_string())?;
-    core_store_ai_draft(&ws, context, response.suggestion, "openai", &response.model)
-        .map_err(|err| err.to_string())
+    core_store_ai_draft(
+        &ws,
+        context,
+        response.suggestion,
+        "openai",
+        &response.model,
+        response.token_usage,
+    )
+    .map_err(|err| err.to_string())
 }
 
 #[tauri::command]
@@ -546,29 +577,34 @@ fn ai_suggest_batch(
     path: String,
     cells: Vec<AiSuggestBatchCell>,
     model: Option<String>,
-) -> Result<Vec<AiDraft>, String> {
+) -> Result<AiDraftBatchCommandResult, String> {
     if cells.is_empty() {
-        return Ok(Vec::new());
+        return Ok(AiDraftBatchCommandResult {
+            drafts: Vec::new(),
+            token_usages: Vec::new(),
+        });
     }
     let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    let mut request_keys = BTreeMap::new();
     let mut next_request_key = 0usize;
     let contexts = cells
         .iter()
         .map(|cell| {
             let context = core_build_ai_context(&ws, &cell.table, &cell.key, &cell.language)
                 .map_err(|err| err.to_string())?;
-            let row_key = format!("{}#{}", context.table, context.key);
-            let request_key = request_keys.entry(row_key).or_insert_with(|| {
-                let value = next_request_key.to_string();
-                next_request_key += 1;
-                value
-            });
+            if context.source_text.trim().is_empty() {
+                return Err(format!(
+                    "Cannot request AI for {}#{} -> {} because the source text for {} is empty.",
+                    context.table, context.key, context.target_language, context.source_language
+                ));
+            }
+            let request_key = next_request_key.to_string();
+            next_request_key += 1;
             Ok((request_key.clone(), context))
         })
         .collect::<Result<Vec<_>, String>>()?;
     let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
     let mut suggestions = Vec::new();
+    let mut token_usages = Vec::new();
     let mut response_model = config.model.clone();
     for chunk in contexts.chunks(AI_BATCH_CHUNK_SIZE) {
         let response = lokate_ai::suggest_batch_with_openai(config.clone(), chunk)
@@ -581,7 +617,16 @@ fn ai_suggest_batch(
             ));
         }
         response_model = response.model;
-        suggestions.extend(response.suggestions);
+        let token_usage = response.token_usage;
+        if let Some(usage) = token_usage.clone() {
+            token_usages.push(usage);
+        }
+        suggestions.extend(
+            response
+                .suggestions
+                .into_iter()
+                .map(|suggestion| (suggestion, token_usage.clone())),
+        );
     }
     let context_by_id = contexts
         .into_iter()
@@ -600,7 +645,7 @@ fn ai_suggest_batch(
         ));
     }
     let mut drafts = Vec::new();
-    for suggestion in suggestions {
+    for (suggestion, token_usage) in suggestions {
         let context = context_by_id
             .get(&format!(
                 "{}#{}",
@@ -619,11 +664,15 @@ fn ai_suggest_batch(
             suggestion.suggestion,
             "openai",
             &response_model,
+            token_usage,
         )
         .map_err(|err| err.to_string())?;
         drafts.push(draft);
     }
-    Ok(drafts)
+    Ok(AiDraftBatchCommandResult {
+        drafts,
+        token_usages,
+    })
 }
 
 #[tauri::command]
@@ -684,13 +733,16 @@ fn ai_generate_glossary(
     path: String,
     glossary: Glossary,
     model: Option<String>,
-) -> Result<Glossary, String> {
+) -> Result<AiGlossaryCommandResult, String> {
     let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
     let input = ai_knowledge_input(&ws, glossary);
     let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
-    let generated =
+    let response =
         lokate_ai::generate_glossary_with_openai(config, &input).map_err(|err| err.to_string())?;
-    Ok(merge_glossary_fill(input.existing_glossary, generated))
+    Ok(AiGlossaryCommandResult {
+        glossary: merge_glossary_fill(input.existing_glossary, response.glossary),
+        token_usage: response.token_usage,
+    })
 }
 
 #[tauri::command]
@@ -698,13 +750,16 @@ fn ai_translate_glossary(
     path: String,
     glossary: Glossary,
     model: Option<String>,
-) -> Result<Glossary, String> {
+) -> Result<AiGlossaryCommandResult, String> {
     let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
     let input = ai_knowledge_input(&ws, glossary);
     let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
-    let generated =
+    let response =
         lokate_ai::translate_glossary_with_openai(config, &input).map_err(|err| err.to_string())?;
-    Ok(merge_glossary_overlay(input.existing_glossary, generated))
+    Ok(AiGlossaryCommandResult {
+        glossary: merge_glossary_overlay(input.existing_glossary, response.glossary),
+        token_usage: response.token_usage,
+    })
 }
 
 #[tauri::command]
@@ -713,12 +768,17 @@ fn ai_generate_game_context(
     glossary: Glossary,
     current_context: String,
     model: Option<String>,
-) -> Result<String, String> {
+) -> Result<AiTextCommandResult, String> {
     let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
     let mut input = ai_knowledge_input(&ws, glossary);
     input.existing_game_context = current_context;
     let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
-    lokate_ai::generate_game_context_with_openai(config, &input).map_err(|err| err.to_string())
+    let response = lokate_ai::generate_game_context_with_openai(config, &input)
+        .map_err(|err| err.to_string())?;
+    Ok(AiTextCommandResult {
+        text: response.text,
+        token_usage: response.token_usage,
+    })
 }
 
 #[tauri::command]
@@ -768,12 +828,13 @@ fn ai_knowledge_input(workspace: &Workspace, glossary: Glossary) -> lokate_ai::A
             .collect(),
         existing_game_context,
         existing_glossary: glossary,
-        samples: source_samples(workspace, 180),
+        samples: source_samples(workspace, 220),
     }
 }
 
 fn source_samples(workspace: &Workspace, limit: usize) -> Vec<lokate_ai::AiSourceSample> {
     let mut samples = Vec::new();
+    let mut seen_text = BTreeSet::new();
     for table in workspace
         .tables
         .values()
@@ -790,10 +851,13 @@ fn source_samples(workspace: &Workspace, limit: usize) -> Vec<lokate_ai::AiSourc
             if source.is_empty() {
                 continue;
             }
+            if !seen_text.insert(source.to_lowercase()) {
+                continue;
+            }
             samples.push(lokate_ai::AiSourceSample {
                 table: table.key.clone(),
                 key: entry.key.clone(),
-                source_text: truncate_chars(source, 500),
+                source_text: truncate_chars(source, 180),
             });
             if samples.len() >= limit {
                 return samples;

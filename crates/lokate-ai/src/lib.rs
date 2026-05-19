@@ -1,11 +1,18 @@
-use lokate_core::{ai_prompt_text, AiContextPacket, AiSuggestion, Glossary, GlossaryTerm};
+use lokate_core::{AiContextPacket, AiSuggestion, AiTokenUsage, Glossary, GlossaryTerm};
 use reqwest::blocking::Client;
 use reqwest::StatusCode;
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 use std::time::Duration;
 use thiserror::Error;
+
+const MAX_CONTEXT_CHARS: usize = 3500;
+const MAX_REFERENCE_COUNT: usize = 12;
+const MAX_REFERENCE_TEXT_CHARS: usize = 240;
+const MAX_GLOSSARY_NOTES_CHARS: usize = 180;
+const MAX_KNOWLEDGE_SAMPLE_COUNT: usize = 220;
+const MAX_KNOWLEDGE_SAMPLE_CHARS: usize = 180;
 
 #[derive(Debug, Error)]
 pub enum AiError {
@@ -35,6 +42,7 @@ pub struct OpenAiDraftResponse {
     pub model: String,
     pub suggestion: AiSuggestion,
     pub raw_response_id: String,
+    pub token_usage: Option<AiTokenUsage>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -42,6 +50,19 @@ pub struct OpenAiBatchDraftResponse {
     pub model: String,
     pub suggestions: Vec<OpenAiBatchSuggestion>,
     pub raw_response_id: String,
+    pub token_usage: Option<AiTokenUsage>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OpenAiGlossaryResponse {
+    pub glossary: Glossary,
+    pub token_usage: Option<AiTokenUsage>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OpenAiTextResponse {
+    pub text: String,
+    pub token_usage: Option<AiTokenUsage>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -54,7 +75,30 @@ pub struct OpenAiBatchSuggestion {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct OpenAiBatchPayload {
-    drafts: Vec<OpenAiBatchSuggestion>,
+    d: Vec<OpenAiBatchSuggestionPayload>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct OpenAiSuggestionPayload {
+    t: String,
+    #[serde(default)]
+    n: String,
+    #[serde(default)]
+    g: Vec<String>,
+    #[serde(default)]
+    w: Vec<String>,
+    #[serde(default)]
+    c: f64,
+    #[serde(default)]
+    p: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct OpenAiBatchSuggestionPayload {
+    k: String,
+    l: String,
+    #[serde(flatten)]
+    suggestion: OpenAiSuggestionPayload,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -100,6 +144,29 @@ struct OpenAiGameContextPayload {
     game_context: String,
 }
 
+impl From<OpenAiSuggestionPayload> for AiSuggestion {
+    fn from(payload: OpenAiSuggestionPayload) -> Self {
+        Self {
+            translated_text: payload.t,
+            notes: payload.n,
+            glossary_terms_used: payload.g,
+            warnings: payload.w,
+            confidence: payload.c,
+            preserved_syntax: payload.p,
+        }
+    }
+}
+
+impl From<OpenAiBatchSuggestionPayload> for OpenAiBatchSuggestion {
+    fn from(payload: OpenAiBatchSuggestionPayload) -> Self {
+        Self {
+            request_key: payload.k,
+            target_language: payload.l,
+            suggestion: payload.suggestion.into(),
+        }
+    }
+}
+
 pub fn suggest_with_openai(
     config: OpenAiConfig,
     context: &AiContextPacket,
@@ -119,11 +186,12 @@ pub fn suggest_with_openai(
     let output_text = extract_output_text(&value).ok_or_else(|| {
         AiError::Message("OpenAI response did not include output text".to_string())
     })?;
-    let suggestion: AiSuggestion = serde_json::from_str(&output_text)?;
+    let suggestion: OpenAiSuggestionPayload = serde_json::from_str(&output_text)?;
     Ok(OpenAiDraftResponse {
         model: config.model,
-        suggestion,
+        suggestion: suggestion.into(),
         raw_response_id,
+        token_usage: extract_token_usage(&value, 1),
     })
 }
 
@@ -156,15 +224,16 @@ pub fn suggest_batch_with_openai(
     let payload: OpenAiBatchPayload = serde_json::from_str(&output_text)?;
     Ok(OpenAiBatchDraftResponse {
         model: config.model,
-        suggestions: payload.drafts,
+        suggestions: payload.d.into_iter().map(Into::into).collect(),
         raw_response_id,
+        token_usage: extract_token_usage(&value, contexts.len()),
     })
 }
 
 pub fn generate_glossary_with_openai(
     config: OpenAiConfig,
     input: &AiKnowledgeInput,
-) -> Result<Glossary> {
+) -> Result<OpenAiGlossaryResponse> {
     let client = Client::builder()
         .timeout(Duration::from_secs(180))
         .build()?;
@@ -178,13 +247,16 @@ pub fn generate_glossary_with_openai(
         AiError::Message("OpenAI response did not include output text".to_string())
     })?;
     let payload: OpenAiGlossaryPayload = serde_json::from_str(&output_text)?;
-    Ok(glossary_payload_to_glossary(payload))
+    Ok(OpenAiGlossaryResponse {
+        glossary: glossary_payload_to_glossary(payload),
+        token_usage: extract_token_usage(&value, 1),
+    })
 }
 
 pub fn translate_glossary_with_openai(
     config: OpenAiConfig,
     input: &AiKnowledgeInput,
-) -> Result<Glossary> {
+) -> Result<OpenAiGlossaryResponse> {
     let client = Client::builder()
         .timeout(Duration::from_secs(180))
         .build()?;
@@ -198,7 +270,10 @@ pub fn translate_glossary_with_openai(
         AiError::Message("OpenAI response did not include output text".to_string())
     })?;
     let payload: OpenAiGlossaryPayload = serde_json::from_str(&output_text)?;
-    Ok(glossary_payload_to_glossary(payload))
+    Ok(OpenAiGlossaryResponse {
+        glossary: glossary_payload_to_glossary(payload),
+        token_usage: extract_token_usage(&value, 1),
+    })
 }
 
 fn glossary_payload_to_glossary(payload: OpenAiGlossaryPayload) -> Glossary {
@@ -225,7 +300,7 @@ fn glossary_payload_to_glossary(payload: OpenAiGlossaryPayload) -> Glossary {
 pub fn generate_game_context_with_openai(
     config: OpenAiConfig,
     input: &AiKnowledgeInput,
-) -> Result<String> {
+) -> Result<OpenAiTextResponse> {
     let client = Client::builder()
         .timeout(Duration::from_secs(120))
         .build()?;
@@ -239,7 +314,10 @@ pub fn generate_game_context_with_openai(
         AiError::Message("OpenAI response did not include output text".to_string())
     })?;
     let payload: OpenAiGameContextPayload = serde_json::from_str(&output_text)?;
-    Ok(payload.game_context)
+    Ok(OpenAiTextResponse {
+        text: payload.game_context,
+        token_usage: extract_token_usage(&value, 1),
+    })
 }
 
 fn post_responses_json(
@@ -281,6 +359,42 @@ fn compact_error_body(body: &str) -> String {
     }
 }
 
+fn extract_token_usage(value: &Value, request_items: usize) -> Option<AiTokenUsage> {
+    let usage = value.get("usage")?;
+    let input_tokens = usage
+        .get("input_tokens")
+        .or_else(|| usage.get("prompt_tokens"))
+        .and_then(Value::as_u64)
+        .unwrap_or_default();
+    let output_tokens = usage
+        .get("output_tokens")
+        .or_else(|| usage.get("completion_tokens"))
+        .and_then(Value::as_u64)
+        .unwrap_or_default();
+    let total_tokens = usage
+        .get("total_tokens")
+        .and_then(Value::as_u64)
+        .unwrap_or(input_tokens + output_tokens);
+    let cached_tokens = usage
+        .get("input_tokens_details")
+        .and_then(|details| details.get("cached_tokens"))
+        .and_then(Value::as_u64)
+        .unwrap_or_default();
+    let reasoning_tokens = usage
+        .get("output_tokens_details")
+        .and_then(|details| details.get("reasoning_tokens"))
+        .and_then(Value::as_u64)
+        .unwrap_or_default();
+    Some(AiTokenUsage {
+        input_tokens,
+        output_tokens,
+        total_tokens,
+        cached_tokens,
+        reasoning_tokens,
+        request_items: request_items.max(1),
+    })
+}
+
 pub fn config_from_env(model: Option<String>) -> Result<OpenAiConfig> {
     let api_key = std::env::var("OPENAI_API_KEY").map_err(|_| AiError::MissingApiKey)?;
     Ok(OpenAiConfig {
@@ -290,48 +404,214 @@ pub fn config_from_env(model: Option<String>) -> Result<OpenAiConfig> {
     })
 }
 
+fn truncate_chars(value: &str, max_chars: usize) -> String {
+    let mut iter = value.chars();
+    let truncated = iter.by_ref().take(max_chars).collect::<String>();
+    if iter.next().is_some() {
+        truncated + "..."
+    } else {
+        truncated
+    }
+}
+
+fn insert_string_if_present(
+    map: &mut Map<String, Value>,
+    key: &str,
+    value: &str,
+    max_chars: usize,
+) {
+    let value = value.trim();
+    if !value.is_empty() {
+        map.insert(key.to_string(), json!(truncate_chars(value, max_chars)));
+    }
+}
+
+fn compact_glossary_rows<'a>(
+    terms: impl IntoIterator<Item = &'a lokate_core::AiGlossaryContext>,
+) -> Vec<Value> {
+    terms
+        .into_iter()
+        .map(|term| {
+            let mut row = vec![
+                json!(term.source),
+                json!(term.target),
+                json!(if term.locked { 1 } else { 0 }),
+            ];
+            let notes = term.notes.trim();
+            if !notes.is_empty() {
+                row.push(json!(truncate_chars(notes, MAX_GLOSSARY_NOTES_CHARS)));
+            }
+            row.into()
+        })
+        .collect()
+}
+
+fn compact_translation_prompt(context: &AiContextPacket) -> Value {
+    let mut prompt = Map::new();
+    prompt.insert("sl".to_string(), json!(context.source_language));
+    prompt.insert("tl".to_string(), json!(context.target_language));
+    prompt.insert("src".to_string(), json!(context.source_text));
+    insert_string_if_present(
+        &mut prompt,
+        "cur",
+        &context.current_target,
+        MAX_REFERENCE_TEXT_CHARS,
+    );
+    if !context.placeholders.is_empty() {
+        prompt.insert("ph".to_string(), json!(context.placeholders));
+    }
+    if !context.glossary.is_empty() {
+        prompt.insert(
+            "g".to_string(),
+            json!(compact_glossary_rows(context.glossary.iter())),
+        );
+    }
+    let refs = context
+        .references
+        .iter()
+        .take(MAX_REFERENCE_COUNT)
+        .map(|reference| {
+            json!([
+                format!("{}#{}", reference.table, reference.key),
+                truncate_chars(&reference.source_text, MAX_REFERENCE_TEXT_CHARS),
+                truncate_chars(&reference.target_text, MAX_REFERENCE_TEXT_CHARS)
+            ])
+        })
+        .collect::<Vec<_>>();
+    if !refs.is_empty() {
+        prompt.insert("r".to_string(), json!(refs));
+    }
+    insert_string_if_present(&mut prompt, "ctx", &context.game_context, MAX_CONTEXT_CHARS);
+    Value::Object(prompt)
+}
+
+fn compact_batch_glossary(contexts: &[(String, AiContextPacket)]) -> Vec<Value> {
+    let mut rows = BTreeMap::new();
+    for (_, context) in contexts {
+        for row in compact_glossary_rows(context.glossary.iter()) {
+            let key = row.to_string();
+            rows.entry(key).or_insert(row);
+        }
+    }
+    rows.into_values().collect()
+}
+
+fn compact_knowledge_glossary(glossary: &Glossary) -> Vec<Value> {
+    glossary
+        .terms
+        .iter()
+        .filter(|term| !term.source.trim().is_empty())
+        .map(|term| {
+            let mut row = vec![json!(term.source)];
+            let translations = term
+                .translations
+                .iter()
+                .filter(|(_, value)| !value.trim().is_empty())
+                .map(|(language, value)| json!([language_short_code(language), value]))
+                .collect::<Vec<_>>();
+            row.push(json!(translations));
+            let meaning = term.meaning.trim();
+            if !meaning.is_empty() {
+                row.push(json!(truncate_chars(meaning, MAX_GLOSSARY_NOTES_CHARS)));
+            } else {
+                row.push(Value::Null);
+            }
+            let notes = term.notes.trim();
+            if !notes.is_empty() {
+                row.push(json!(truncate_chars(notes, MAX_GLOSSARY_NOTES_CHARS)));
+            } else {
+                row.push(Value::Null);
+            }
+            if term.locked {
+                row.push(json!(1));
+            } else {
+                while matches!(row.last(), Some(Value::Null)) {
+                    row.pop();
+                }
+            }
+            row.into()
+        })
+        .collect()
+}
+
+fn language_short_code(language: &str) -> String {
+    let Some(close) = language.rfind(')') else {
+        return language.to_string();
+    };
+    let Some(open) = language[..close].rfind('(') else {
+        return language.to_string();
+    };
+    language[open + 1..close].trim().to_string()
+}
+
+fn compact_source_samples(samples: &[AiSourceSample], include_samples: bool) -> Vec<Value> {
+    if !include_samples {
+        return Vec::new();
+    }
+    samples
+        .iter()
+        .take(MAX_KNOWLEDGE_SAMPLE_COUNT)
+        .filter(|sample| !sample.source_text.trim().is_empty())
+        .map(|sample| {
+            json!([
+                sample.table,
+                sample.key,
+                truncate_chars(&sample.source_text, MAX_KNOWLEDGE_SAMPLE_CHARS)
+            ])
+        })
+        .collect()
+}
+
+fn compact_suggestion_schema() -> Value {
+    json!({
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+            "t": { "type": "string" },
+            "n": { "type": "string" },
+            "g": { "type": "array", "items": { "type": "string" } },
+            "w": { "type": "array", "items": { "type": "string" } },
+            "c": { "type": "number", "minimum": 0, "maximum": 1 },
+            "p": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["t", "n", "g", "w", "c", "p"]
+    })
+}
+
 fn batch_request_body(model: &str, contexts: &[(String, AiContextPacket)]) -> Value {
-    let stable_rules = "You are a professional game localization assistant. Return only the requested JSON object. Use the workspace context for tone and terminology. Each draft must keep the same request_key and target_language it was given.";
+    let stable_rules = "You are a senior game translator, not a literal MT engine. Localize each req naturally for l while preserving exact mechanics, numbers, placeholders, bracket refs, JSON refs, style/sprite tags, and format expressions. Use c only as previous/current translation context; rewrite it if s changed. Input: sl source language, ctx project guidance, g glossary rows [source,target,locked,notes?], req rows {k request id,l target language,s source,c current target?}. Return exactly one d item per req item; keep k/l unchanged. Output compact schema: t translation, n brief note, g terms used, w warnings, p preserved syntax, c confidence. Confidence c must be 0.60-0.99 for usable drafts, lower only when source/context is ambiguous or impossible.";
     let shared_context = contexts
         .first()
-        .map(|(_, context)| context.game_context.clone())
+        .map(|(_, context)| truncate_chars(&context.game_context, MAX_CONTEXT_CHARS))
         .unwrap_or_default();
     let source_language = contexts
         .first()
         .map(|(_, context)| context.source_language.clone())
         .unwrap_or_default();
-    let glossary = contexts
-        .first()
-        .map(|(_, context)| context.glossary.clone())
-        .unwrap_or_default();
-    let mut grouped: BTreeMap<String, (String, Vec<Value>)> = BTreeMap::new();
-    for (request_key, context) in contexts {
-        let entry = grouped
-            .entry(request_key.clone())
-            .or_insert_with(|| (context.source_text.clone(), Vec::new()));
-        entry.1.push(json!({
-            "target_language": context.target_language,
-            "current_value": context.current_target
-        }));
-    }
-    let request_keys = grouped
-        .into_iter()
-        .map(|(request_key, (source_text, out_date_loc))| {
-            json!({
-                "request_key": request_key,
-                "source_text": source_text,
-                "out_date_loc": out_date_loc
-            })
+    let req = contexts
+        .iter()
+        .map(|(request_key, context)| {
+            let mut row = Map::new();
+            row.insert("k".to_string(), json!(request_key));
+            row.insert("l".to_string(), json!(context.target_language));
+            row.insert("s".to_string(), json!(context.source_text));
+            insert_string_if_present(
+                &mut row,
+                "c",
+                &context.current_target,
+                MAX_REFERENCE_TEXT_CHARS,
+            );
+            Value::Object(row)
         })
         .collect::<Vec<_>>();
-    let prompt = json!({
-        "workspace_context": {
-            "source_language": source_language,
-            "game_context": shared_context,
-            "glossary": glossary
-        },
-        "request_keys": request_keys
-    });
+    let mut prompt = Map::new();
+    prompt.insert("sl".to_string(), json!(source_language));
+    insert_string_if_present(&mut prompt, "ctx", &shared_context, MAX_CONTEXT_CHARS);
+    let glossary = compact_batch_glossary(contexts);
+    if !glossary.is_empty() {
+        prompt.insert("g".to_string(), json!(glossary));
+    }
+    prompt.insert("req".to_string(), json!(req));
     json!({
         "model": model,
         "input": [
@@ -341,7 +621,7 @@ fn batch_request_body(model: &str, contexts: &[(String, AiContextPacket)]) -> Va
             },
             {
                 "role": "user",
-                "content": [{ "type": "input_text", "text": prompt.to_string() }]
+                "content": [{ "type": "input_text", "text": Value::Object(prompt).to_string() }]
             }
         ],
         "text": {
@@ -353,48 +633,26 @@ fn batch_request_body(model: &str, contexts: &[(String, AiContextPacket)]) -> Va
                     "type": "object",
                     "additionalProperties": false,
                     "properties": {
-                        "drafts": {
+                        "d": {
                             "type": "array",
                             "items": {
                                 "type": "object",
                                 "additionalProperties": false,
                                 "properties": {
-                                    "request_key": { "type": "string" },
-                                    "target_language": { "type": "string" },
-                                    "translated_text": { "type": "string" },
-                                    "notes": { "type": "string" },
-                                    "glossary_terms_used": {
-                                        "type": "array",
-                                        "items": { "type": "string" }
-                                    },
-                                    "warnings": {
-                                        "type": "array",
-                                        "items": { "type": "string" }
-                                    },
-                                    "confidence": {
-                                        "type": "number",
-                                        "minimum": 0,
-                                        "maximum": 1
-                                    },
-                                    "preserved_syntax": {
-                                        "type": "array",
-                                        "items": { "type": "string" }
-                                    }
+                                    "k": { "type": "string" },
+                                    "l": { "type": "string" },
+                                    "t": { "type": "string" },
+                                    "n": { "type": "string" },
+                                    "g": { "type": "array", "items": { "type": "string" } },
+                                    "w": { "type": "array", "items": { "type": "string" } },
+                                    "c": { "type": "number", "minimum": 0, "maximum": 1 },
+                                    "p": { "type": "array", "items": { "type": "string" } }
                                 },
-                                "required": [
-                                    "request_key",
-                                    "target_language",
-                                    "translated_text",
-                                    "notes",
-                                    "glossary_terms_used",
-                                    "warnings",
-                                    "confidence",
-                                    "preserved_syntax"
-                                ]
+                                "required": ["k", "l", "t", "n", "g", "w", "c", "p"]
                             }
                         }
                     },
-                    "required": ["drafts"]
+                    "required": ["d"]
                 }
             },
             "verbosity": "low"
@@ -404,18 +662,35 @@ fn batch_request_body(model: &str, contexts: &[(String, AiContextPacket)]) -> Va
 
 fn glossary_request_body(model: &str, input: &AiKnowledgeInput, translate_only: bool) -> Value {
     let rules = if translate_only {
-        "You are a professional game localization terminology assistant. Fill missing glossary translations for the target languages. Preserve existing source terms, meanings, notes, locked flags, and existing non-empty translations unless clearly invalid. Return only JSON."
+        "Fill missing glossary translations. Input keys: sl source language, tls target languages, ctx context, gl rows [source,translations,meaning?,notes?,locked?]. Translation pairs use short language codes. Preserve source/meaning/notes/locked and non-empty translations unless invalid. Return schema JSON only with full target language names."
     } else {
-        "You are a professional game localization terminology assistant. Build a concise glossary from source strings. Prefer recurring game nouns, character names, stats, resources, UI/gameplay terms, abilities, status names, and terms that must stay consistent. Return only JSON."
+        "Build a concise game localization glossary. Input keys: sl source language, tls target languages, ctx context, gl existing rows [source,translations,meaning?,notes?,locked?], s samples [table,key,text]. Prefer recurring nouns, names, stats, resources, UI/gameplay terms, abilities, statuses. Return schema JSON only with full target language names."
     };
-    let prompt = json!({
-        "source_language": input.source_language,
-        "target_languages": input.target_languages,
-        "existing_game_context": input.existing_game_context,
-        "existing_glossary": input.existing_glossary,
-        "source_samples": input.samples,
-        "mode": if translate_only { "translate_existing_glossary" } else { "create_or_expand_glossary" }
-    });
+    let mut prompt = Map::new();
+    prompt.insert("sl".to_string(), json!(input.source_language));
+    prompt.insert("tls".to_string(), json!(input.target_languages));
+    insert_string_if_present(
+        &mut prompt,
+        "ctx",
+        &input.existing_game_context,
+        MAX_CONTEXT_CHARS,
+    );
+    let glossary = compact_knowledge_glossary(&input.existing_glossary);
+    if !glossary.is_empty() {
+        prompt.insert("gl".to_string(), json!(glossary));
+    }
+    let samples = compact_source_samples(&input.samples, !translate_only);
+    if !samples.is_empty() {
+        prompt.insert("s".to_string(), json!(samples));
+    }
+    prompt.insert(
+        "m".to_string(),
+        json!(if translate_only {
+            "translate"
+        } else {
+            "create"
+        }),
+    );
     json!({
         "model": model,
         "input": [
@@ -425,7 +700,7 @@ fn glossary_request_body(model: &str, input: &AiKnowledgeInput, translate_only: 
             },
             {
                 "role": "user",
-                "content": [{ "type": "input_text", "text": prompt.to_string() }]
+                "content": [{ "type": "input_text", "text": Value::Object(prompt).to_string() }]
             }
         ],
         "text": {
@@ -441,14 +716,24 @@ fn glossary_request_body(model: &str, input: &AiKnowledgeInput, translate_only: 
 }
 
 fn game_context_request_body(model: &str, input: &AiKnowledgeInput) -> Value {
-    let rules = "You are a professional game localization producer. Infer concise localization guidance from source strings and existing context. Return a markdown game context that helps translators and AI preserve tone, setting, UI voice, mechanics, terminology, and formatting rules. Do not invent proper nouns that are not supported by samples.";
-    let prompt = json!({
-        "source_language": input.source_language,
-        "target_languages": input.target_languages,
-        "existing_game_context": input.existing_game_context,
-        "existing_glossary": input.existing_glossary,
-        "source_samples": input.samples
-    });
+    let rules = "Infer concise game localization guidance from compact data. Input keys: sl source language, tls target languages, ctx existing context, gl glossary rows [source,translations,meaning?,notes?,locked?], s source samples [table,key,text]. Extract genre hints, combat/stat terms, UI voice, syntax preservation rules, tone, and naming conventions. Return markdown only in game_context. Do not invent unsupported proper nouns.";
+    let mut prompt = Map::new();
+    prompt.insert("sl".to_string(), json!(input.source_language));
+    prompt.insert("tls".to_string(), json!(input.target_languages));
+    insert_string_if_present(
+        &mut prompt,
+        "ctx",
+        &input.existing_game_context,
+        MAX_CONTEXT_CHARS,
+    );
+    let glossary = compact_knowledge_glossary(&input.existing_glossary);
+    if !glossary.is_empty() {
+        prompt.insert("gl".to_string(), json!(glossary));
+    }
+    let samples = compact_source_samples(&input.samples, true);
+    if !samples.is_empty() {
+        prompt.insert("s".to_string(), json!(samples));
+    }
     json!({
         "model": model,
         "input": [
@@ -458,7 +743,7 @@ fn game_context_request_body(model: &str, input: &AiKnowledgeInput) -> Value {
             },
             {
                 "role": "user",
-                "content": [{ "type": "input_text", "text": prompt.to_string() }]
+                "content": [{ "type": "input_text", "text": Value::Object(prompt).to_string() }]
             }
         ],
         "text": {
@@ -517,7 +802,7 @@ fn glossary_schema() -> Value {
 }
 
 fn request_body(model: &str, context: &AiContextPacket) -> Value {
-    let stable_rules = "You are a professional game localization assistant. Preserve gameplay meaning, tone, placeholders, references, style tags, sprite tags, and format expressions. Return only the requested JSON object.";
+    let stable_rules = "You are a senior game translator, not a literal MT engine. Localize src naturally for tl while preserving exact mechanics, numbers, placeholders, bracket refs, JSON refs, style/sprite tags, and format expressions. Use cur as previous/current translation context; rewrite it if src changed. Input keys: sl source language, tl target language, src source, cur current target, ph placeholders, g glossary rows [source,target,locked,notes?], r refs [id,source,target], ctx context. Output compact schema: t translation, n brief note, g terms used, w warnings, p preserved syntax, c confidence. Confidence c must be 0.60-0.99 for usable drafts, lower only when source/context is ambiguous or impossible.";
     json!({
         "model": model,
         "input": [
@@ -527,7 +812,7 @@ fn request_body(model: &str, context: &AiContextPacket) -> Value {
             },
             {
                 "role": "user",
-                "content": [{ "type": "input_text", "text": ai_prompt_text(context) }]
+                "content": [{ "type": "input_text", "text": compact_translation_prompt(context).to_string() }]
             }
         ],
         "text": {
@@ -535,39 +820,7 @@ fn request_body(model: &str, context: &AiContextPacket) -> Value {
                 "type": "json_schema",
                 "name": "lokate_translation_draft",
                 "strict": true,
-                "schema": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                        "translated_text": { "type": "string" },
-                        "notes": { "type": "string" },
-                        "glossary_terms_used": {
-                            "type": "array",
-                            "items": { "type": "string" }
-                        },
-                        "warnings": {
-                            "type": "array",
-                            "items": { "type": "string" }
-                        },
-                        "confidence": {
-                            "type": "number",
-                            "minimum": 0,
-                            "maximum": 1
-                        },
-                        "preserved_syntax": {
-                            "type": "array",
-                            "items": { "type": "string" }
-                        }
-                    },
-                    "required": [
-                        "translated_text",
-                        "notes",
-                        "glossary_terms_used",
-                        "warnings",
-                        "confidence",
-                        "preserved_syntax"
-                    ]
-                }
+                "schema": compact_suggestion_schema()
             },
             "verbosity": "low"
         }
@@ -642,6 +895,14 @@ mod tests {
         };
         let body = request_body("gpt-5.4-mini", &context);
         assert_eq!(body["text"]["format"]["type"].as_str(), Some("json_schema"));
+        assert_eq!(
+            body["text"]["format"]["schema"]["required"][0].as_str(),
+            Some("t")
+        );
+        let text = body["input"][1]["content"][0]["text"].as_str().unwrap();
+        assert!(text.contains("\"src\""));
+        assert!(!text.contains("Source language"));
+        assert!(!text.contains("translated_text"));
     }
 
     #[test]
@@ -711,9 +972,18 @@ mod tests {
             body["text"]["format"]["name"].as_str(),
             Some("lokate_translation_draft_batch")
         );
+        assert_eq!(
+            body["text"]["format"]["schema"]["required"][0].as_str(),
+            Some("d")
+        );
         let text = body["input"][1]["content"][0]["text"].as_str().unwrap();
-        assert!(text.contains("request_key"));
-        assert!(text.contains("out_date_loc"));
+        assert!(text.contains("\"req\""));
+        assert!(text.contains("\"k\""));
+        assert!(text.contains("\"l\""));
+        assert!(text.contains("\"s\""));
+        assert!(!text.contains("\"o\""));
+        assert!(!text.contains("request_key"));
+        assert!(!text.contains("out_date_loc"));
         assert!(!text.contains("\"table\""));
         assert!(!text.contains("\"key\""));
         assert!(!text.contains("\"id\""));
