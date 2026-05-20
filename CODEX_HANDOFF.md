@@ -12,6 +12,12 @@ The previous handoff about theme presets is stale. The app now has the main AI l
 
 ## What Was Built
 
+- Added task `001`: command palette and fixed shortcut support for the Tauri/Svelte desktop app.
+- The command palette is frontend-only, opens with `Ctrl/Cmd+K`, and includes app actions, navigation, settings sections, recent workspaces, visible tables/rows, keys, CSV references, JSON references/files, sprites, and styles.
+- Palette search uses `nucleo-matcher-wasm` for fuzzy matching, with Vite WASM support via `vite-plugin-wasm` and `build.target = 'esnext'`.
+- Added fixed shortcuts for current-view search, navigation history, contextual save, new key, generate, and Escape close behavior.
+- Create-key is available from any view; when the user is actively viewing Editor/Formats it auto-fills the current table, and the table field is filterable for large workspaces.
+- Added top-layer input gating so covered views, modals, and popups cannot read keyboard, wheel, or pointer input while a higher popup is open.
 - Added core history, release, staleness, glossary, and AI context support.
 - Added tracked `.lokate/history`, `.lokate/releases`, and `.lokate/ai` data while keeping local db/cache/import/export/snapshot/credential files ignored.
 - Added OpenAI-backed AI draft generation through `lokate-ai`.

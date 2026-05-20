@@ -2037,11 +2037,11 @@ mark {
 .command-palette-item {
   display: grid;
   grid-template-columns: minmax(120px, 0.75fr) minmax(0, 1.25fr) auto;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
   width: 100%;
-  height: 60px;
-  padding: 7px 10px;
+  height: 54px;
+  padding: 8px 12px;
   border-radius: 5px;
   box-shadow: none;
   text-align: left;
@@ -2080,11 +2080,10 @@ mark {
 .command-palette-preview {
   display: block;
   min-width: 0;
-  max-height: 34px;
+  height: 20px;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: normal;
-  line-height: 1.3;
+  white-space: nowrap;
+  line-height: 1.45;
 }
 
 .command-palette-preview:empty::before {
@@ -2095,7 +2094,7 @@ mark {
   width: 14px;
   height: 14px;
   margin-right: 2px;
-  vertical-align: -2px;
+  vertical-align: -1px;
 }
 
 .command-palette-empty {
@@ -2276,6 +2275,17 @@ mark {
   box-shadow: 3px 4px 0 var(--edge), 6px 8px 0 var(--edge-soft);
   padding: 4px;
   transform: translate(-2px, -2px);
+}
+
+.context-menu-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
 }
 
 .context-menu button {

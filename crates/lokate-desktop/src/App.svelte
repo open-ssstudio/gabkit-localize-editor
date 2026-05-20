@@ -2,11 +2,12 @@
   import { onMount, tick } from 'svelte'
   import { convertFileSrc, invoke } from '@tauri-apps/api/core'
   import { open } from '@tauri-apps/plugin-dialog'
+  import { NucleoMatcher } from 'nucleo-matcher-wasm'
 
   const JSON_EDITOR_LINE_HEIGHT = 19.8
   const JSON_EDITOR_PADDING_TOP = 14
   const JSON_EDITOR_OVERSCAN = 8
-  const COMMAND_PALETTE_ITEM_HEIGHT = 60
+  const COMMAND_PALETTE_ITEM_HEIGHT = 54
   const COMMAND_PALETTE_OVERSCAN = 6
   const themeOptions = [
     { id: 'catppuccin', label: 'Catppuccin Mocha' },
@@ -43,8 +44,7 @@
     { id: 'keys', label: 'Keys' },
     { id: 'json', label: 'JSON' },
     { id: 'sprites', label: 'Sprites' },
-    { id: 'styles', label: 'Styles' },
-    { id: 'issues', label: 'Issues' }
+    { id: 'styles', label: 'Styles' }
   ]
 
   const storedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('lokate-theme') : null
@@ -103,6 +103,9 @@
   let composerMode = 'create'
   let composerArg = ''
   let composerParent = null
+  let createTableQuery = ''
+  let createTablePickerOpen = false
+  let createTableIndex = 0
   let newKey = ''
   let newId = ''
   let newValue = ''
@@ -379,6 +382,25 @@
   $: refreshArgPreviews(newArgNames, newArgValues, selectedTable, activeRenderLanguage, workspace, creatingKey)
   $: newPreviewParts = productionTextParts(composerRenderedText || '-')
   $: newIssueReport = (composerPreviewValue, newArgValues, buildNewIssueReport())
+  $: createTableOptions = (tables, canEditStructure, createTableQuery, filteredCreateTargetTables(createTableQuery))
+  $: clampCreateTableIndex(createTableOptions.length)
+  $: activeInputLayer = contextMenu
+    ? 'contextMenu'
+    : commandPaletteOpen
+      ? 'commandPalette'
+      : quickFixModalOpen
+        ? 'quickFix'
+          : publishModalOpen
+            ? 'publish'
+            : createTablePickerOpen
+              ? 'createTablePicker'
+              : sourceRefOpen
+                ? 'sourceRef'
+                : referenceKeyOpen
+                  ? 'referenceKey'
+                  : creatingKey
+                    ? 'composer'
+                    : 'app'
   $: rowStyleUsages = collectStyleUsages(
     [selectedRow?.values?.[sourceLanguage], draftValue, preview?.output_value].filter(Boolean).join('\n')
   )
@@ -854,6 +876,7 @@
   }
 
   function handleContextMenuKeydown(event) {
+    if (activeInputLayer !== 'contextMenu') return
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') {
       focusActiveSearch(event)
       return
@@ -861,11 +884,60 @@
     if (event.key === 'Escape') closeContextMenu()
   }
 
+  function handleInputLayerEventCapture(event) {
+    const layer = activeInputLayer
+    if (layer === 'app') return
+    if (eventTargetInInputLayer(event, layer)) return
+
+    event.preventDefault()
+    event.stopPropagation()
+    event.stopImmediatePropagation?.()
+
+    if (event.type === 'keydown' && event.key === 'Escape') {
+      closeTopInputLayer(layer)
+    } else if (event.type !== 'keydown') {
+      closeFloatingInputLayer(layer)
+    }
+  }
+
+  function eventTargetInInputLayer(event, layer) {
+    return !!event.target?.closest?.(`[data-input-layer="${layer}"]`)
+  }
+
+  function closeFloatingInputLayer(layer = activeInputLayer) {
+    if (layer === 'contextMenu') closeContextMenu()
+    else if (layer === 'createTablePicker') createTablePickerOpen = false
+    else if (layer === 'sourceRef') sourceRefOpen = false
+    else if (layer === 'referenceKey') referenceKeyOpen = false
+  }
+
+  function closeTopInputLayer(layer = activeInputLayer) {
+    if (layer === 'contextMenu') closeContextMenu()
+    else if (layer === 'commandPalette') closeCommandPalette()
+    else if (layer === 'quickFix') closeQuickFixModal()
+    else if (layer === 'publish') publishModalOpen = false
+    else if (layer === 'createTablePicker') createTablePickerOpen = false
+    else if (layer === 'sourceRef') sourceRefOpen = false
+    else if (layer === 'referenceKey') referenceKeyOpen = false
+    else if (layer === 'composer') closeComposer()
+  }
+
   function handleGlobalKeydown(event) {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault()
       event.stopPropagation()
       openCommandPalette()
+      return
+    }
+    if (activeInputLayer !== 'app' && activeInputLayer !== 'commandPalette') {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        event.stopPropagation()
+        closeTopInputLayer()
+      } else if (event.ctrlKey || event.metaKey || event.altKey) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
       return
     }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') {
@@ -1130,11 +1202,14 @@
     const q = normalizeSearchText(queryText)
     if (!q) return rankCommandPaletteItems(categoryCommands).slice(0, limit)
     const queryTerms = expandCommandQueryTerms(q)
-    const scored = []
-    for (const command of categoryCommands) {
-      const score = commandPaletteScore(command, q, queryTerms)
-      if (score >= 0) scored.push({ item: command, score })
-    }
+    const scored = nucleoScoreEntries(
+      categoryCommands.map((command) => ({ item: command, search: commandSearchText(command) })),
+      commandPaletteQueryPatterns(q, queryTerms),
+      limit * 4
+    ).map((entry) => ({
+      item: entry.item,
+      score: commandPaletteScore(entry.item, entry.score, q, queryTerms)
+    }))
     scored.sort((a, b) => a.score - b.score)
     const enabled = scored.filter((entry) => !entry.item.disabled)
     const disabled = scored.filter((entry) => entry.item.disabled)
@@ -1158,17 +1233,21 @@
     return 200
   }
 
-  function commandPaletteScore(command, queryText, queryTerms) {
-    const search = commandSearchText(command)
-    const score = fuzzyScore(search, queryText, queryTerms)
-    if (score < 0) return -1
+  function commandPaletteQueryPatterns(queryText, queryTerms = expandCommandQueryTerms(queryText)) {
+    return [...new Set([
+      queryText,
+      queryTerms.join(' ')
+    ].filter(Boolean))]
+  }
+
+  function commandPaletteScore(command, nucleoScore, queryText, queryTerms) {
     const workspaceBoost = commandPaletteWorkspaceSection(command.section) ? -35 : 0
     const recentIndex = recentCommandIds.indexOf(command.baseId || command.id)
     const recentBoost = recentIndex >= 0 ? -80 + recentIndex : 0
     const firstTerm = queryTerms[0] || queryText
     const labelBoost = firstTerm && normalizeSearchText(command.label).includes(firstTerm) ? -15 : 0
     const disabledPenalty = command.disabled ? 40 : 0
-    return score + workspaceBoost + recentBoost + labelBoost + disabledPenalty
+    return -nucleoScore + workspaceBoost + recentBoost + labelBoost + disabledPenalty
   }
 
   function buildCommandPaletteCategories(commands) {
@@ -1192,7 +1271,6 @@
     if (['JSON References', 'JSON Files', 'JSON Suggestions'].includes(command.section)) return 'json'
     if (command.section === 'Sprites') return 'sprites'
     if (command.section === 'Styles') return 'styles'
-    if (command.section === 'Issues') return 'issues'
     return 'all'
   }
 
@@ -1206,7 +1284,6 @@
       'JSON Files',
       'Sprites',
       'Styles',
-      'Issues',
       'Tables',
       'Rows'
     ].includes(section)
@@ -1226,8 +1303,7 @@
       keys: ['key'],
       row: ['row', 'key'],
       rows: ['row', 'key'],
-      issue: ['issue', 'validation'],
-      issues: ['issue', 'validation']
+      validation: ['validation']
     }
     return searchTerms(queryText).flatMap((term) => aliases[term] || [term])
   }
@@ -1238,7 +1314,8 @@
 
   function commandPreviewParts(command) {
     const value = command?.preview || command?.description || ''
-    return value ? productionTextParts(value) : []
+    const rendered = commandRenderedPreview(value)
+    return rendered ? productionTextParts(rendered) : []
   }
 
   function commandItem(id, section, label, options = {}) {
@@ -1269,8 +1346,7 @@
       ...completionCommandItems(),
       ...jsonFileCommandItems(),
       ...spriteCommandItems(),
-      ...styleCommandItems(),
-      ...issueCommandItems()
+      ...styleCommandItems()
     ])
   }
 
@@ -1308,7 +1384,7 @@
         run: startCreateKey
       }),
       commandItem('workspace:validate', 'Actions', 'Validate workspace', {
-        keywords: 'issues diagnostics check',
+        keywords: 'validation diagnostics check',
         disabled: !workspace,
         run: validate
       }),
@@ -1382,11 +1458,6 @@
       commandItem('nav:references', 'Navigation', 'References', { disabled: !workspace, run: analyzeRefs }),
       commandItem('nav:json', 'Navigation', 'JSON', { disabled: !workspace, run: () => switchTab('json') }),
       commandItem('nav:sprites', 'Navigation', 'Sprites', { disabled: !workspace, run: () => switchTab('sprites') }),
-      commandItem('nav:issues', 'Navigation', 'Issues', {
-        description: issueSummary.all ? `${issueSummary.all} issue(s)` : '',
-        disabled: !workspace,
-        run: () => switchTab('issues')
-      }),
       commandItem('nav:changes', 'Navigation', 'Changes', {
         description: staleState?.stale?.length ? `${staleState.stale.length} stale cell(s)` : '',
         disabled: !workspace,
@@ -1440,34 +1511,81 @@
 
   function commandRowPreview(row) {
     const value = row?.target || row?.source || row?.format || ''
+    return commandRenderedPreview(value)
+  }
+
+  function commandRenderedPreview(value, depth = 0, seen = new Set()) {
     if (!value) return ''
-    const parsed = parseFormatCall(value)
+    const text = String(value)
+    if (depth > 6) return text
+    const parsed = parseFormatCall(text)
     if (parsed) {
-      const tableRows = parsed.table === selectedTable ? rows : []
-      const templateRow = tableRows.find((item) => item.key === parsed.key)
-      const template = templateRow?.target || templateRow?.source || templateRow?.format || commandReferencePreview(parsed) || ''
+      const refKey = `${parsed.table}#${parsed.key}`
+      if (seen.has(refKey)) return text
+      const template = commandReferenceRawPreview(parsed)
       if (template) {
+        const nextSeen = new Set(seen)
+        nextSeen.add(refKey)
         const names = formatArgumentNames(template)
         const values = {}
         parsed.args.forEach((argValue, index) => {
-          values[names[index] || String(index)] = argValue
+          values[names[index] || String(index)] = commandRenderedPreview(argValue, depth + 1, nextSeen)
         })
-        return applyFormatSamples(template, values)
+        return commandRenderedPreview(applyFormatSamples(template, values), depth + 1, nextSeen)
       }
     }
-    const ref = parseSingleCsvReference(value)
-    if (ref?.table === selectedTable) {
-      const referencedRow = rows.find((item) => item.key === ref.key)
-      return referencedRow?.target || referencedRow?.source || referencedRow?.format || value
+    const ref = parseSingleCsvReference(text)
+    if (ref?.table && ref?.key) {
+      const refKey = `${ref.table}#${ref.key}`
+      if (seen.has(refKey)) return text
+      const raw = commandReferenceRawPreview(ref)
+      if (raw) {
+        const nextSeen = new Set(seen)
+        nextSeen.add(refKey)
+        return commandRenderedPreview(raw, depth + 1, nextSeen)
+      }
     }
-    return ref ? commandReferencePreview(ref) || value : value
+    const jsonRef = parseSingleJsonReference(text)
+    if (jsonRef) {
+      const jsonValue = commandJsonReferenceValue(jsonRef)
+      return jsonValue == null ? text : commandPreviewScalar(jsonValue)
+    }
+    return text
   }
 
-  function commandReferencePreview(ref) {
+  function commandReferenceRawPreview(ref) {
     if (!ref?.table || !ref?.key) return ''
+    if (ref.table === selectedTable) {
+      const row = rows.find((item) => item.key === ref.key)
+      if (row) return row.target || row.source || row.format || ''
+    }
     const label = `${ref.table}#${ref.key}`
     const item = completionItems.find((candidate) => candidate.kind === 'reference' && candidate.label === label)
     return item?.preview || item?.value || ''
+  }
+
+  function parseSingleJsonReference(value) {
+    const match = (value || '').trim().match(/^\[(?:json|j)\.([^\]]+)\]$/)
+    return match ? parseJsonReferenceBody(match[1]) : null
+  }
+
+  function commandJsonReferenceValue(ref) {
+    if (!ref?.file) return null
+    const file = jsonFiles.find((item) => item.key === ref.file)
+    if (!file) return null
+    let current = file.value
+    for (const segment of ref.path || []) {
+      if (current == null || typeof current !== 'object' || !(segment in current)) return null
+      current = current[segment]
+    }
+    return current
+  }
+
+  function commandPreviewScalar(value) {
+    if (value == null) return ''
+    if (typeof value === 'string') return value
+    if (typeof value === 'number' || typeof value === 'boolean') return String(value)
+    return JSON.stringify(value)
   }
 
   function keyCommandItems() {
@@ -1524,15 +1642,6 @@
     }))
   }
 
-  function issueCommandItems() {
-    return mergeLanguageIssues(filterIssues(state?.validation?.diagnostics || [], '')).map((issue) => commandItem(`issue:${issueId(issue)}`, 'Issues', issue.message || issue.code || 'Issue', {
-      description: `${issue.severity || ''} ${issue.table || issue.file || 'workspace'}${issue.key ? `#${issue.key}` : ''}`.trim(),
-      keywords: `workspace object issue validation diagnostic ${issue.code || ''} ${issue.language || ''} ${(issue.languages || []).join(' ')}`,
-      disabled: !workspace,
-      run: () => openIssueCommand(issue)
-    }))
-  }
-
   async function ensureCommandPaletteIndexes() {
     if (!workspace) return
     try {
@@ -1577,15 +1686,6 @@
   async function openJsonFileCommand(file) {
     tab = 'json'
     selectJsonFile(file, [], true)
-  }
-
-  async function openIssueCommand(issue) {
-    if (issue?.table && issue?.key) {
-      await navigateToIssue(issue)
-      return
-    }
-    issueSearch = issue?.message || issue?.code || issue?.file || ''
-    await switchTab('issues')
   }
 
   function uniqueDuplicateKey(baseKey) {
@@ -2864,6 +2964,9 @@
     selectedRow = null
     preview = null
     rowRefs = null
+    createTableQuery = selectedTable
+    createTablePickerOpen = false
+    createTableIndex = 0
     resetComposer('', '', '')
   }
 
@@ -2871,12 +2974,23 @@
     return tables.filter((table) => canEditStructure || table.is_translator)
   }
 
+  function viewedCreateTargetTable() {
+    if (!['editor', 'formats'].includes(tab)) return null
+    const visible = selectableTablesForTab(tab)
+    return visible.find((table) => table.key === selectedTable && createTargetTables().some((target) => target.key === table.key)) || null
+  }
+
   async function ensureCreateTargetTable() {
     if (!workspace) return
     const targets = createTargetTables()
     if (!targets.length) return
-    if (targets.some((table) => table.key === selectedTable)) return
-    const preferred = selectableTablesForTab(tab).find((table) => targets.some((target) => target.key === table.key)) || targets[0]
+    const viewed = viewedCreateTargetTable()
+    if (viewed) {
+      if (selectedTable !== viewed.key) await setCreateTargetTable(viewed.key)
+      return
+    }
+    if (targets.some((table) => table.key === selectedTable) && ['editor', 'formats'].includes(tab)) return
+    const preferred = targets[0]
     await setCreateTargetTable(preferred.key)
   }
 
@@ -2884,6 +2998,9 @@
     const table = createTargetTables().find((item) => item.key === tableKey)
     if (!workspace || !table) return
     selectedTable = table.key
+    createTableQuery = table.key
+    createTablePickerOpen = false
+    createTableIndex = 0
     selectedLanguage = preferredTableLanguage(table)
     preferredLanguage = selectedLanguage
     renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
@@ -2898,6 +3015,54 @@
       table: selectedTable,
       targetLanguage: selectedLanguage
     })
+  }
+
+  function filteredCreateTargetTables(queryText = createTableQuery) {
+    const targets = createTargetTables()
+    const q = normalizeSearchText(queryText)
+    if (!q) return targets
+    return fuzzyFilter(
+      targets.map((table) => ({
+        item: table,
+        search: `${table.key} ${table.path || ''} ${table.output || ''} ${table.is_format ? 'format' : 'translator'}`
+      })),
+      q,
+      80
+    )
+  }
+
+  function handleCreateTableInput(event) {
+    createTableQuery = event.currentTarget.value
+    createTablePickerOpen = true
+    createTableIndex = 0
+  }
+
+  function handleCreateTableKeydown(event) {
+    if (!createTablePickerOpen && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
+      createTablePickerOpen = true
+    }
+    if (!createTablePickerOpen && event.key !== 'Enter') return
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      createTableIndex = Math.min(createTableIndex + 1, createTableOptions.length - 1)
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      createTableIndex = Math.max(createTableIndex - 1, 0)
+    } else if (event.key === 'Enter') {
+      event.preventDefault()
+      const table = createTableOptions[createTableIndex]
+      if (table) setCreateTargetTable(table.key)
+    } else if (event.key === 'Escape') {
+      event.preventDefault()
+      createTablePickerOpen = false
+      createTableQuery = selectedTable
+    }
+  }
+
+  function clampCreateTableIndex(length) {
+    if (!length) createTableIndex = 0
+    else if (createTableIndex >= length) createTableIndex = length - 1
+    else if (createTableIndex < 0) createTableIndex = 0
   }
 
   async function startEditArg(arg) {
@@ -3553,7 +3718,9 @@
   }
 
   function closeFloatingPanels() {
+    createTablePickerOpen = false
     sourceRefOpen = false
+    referenceKeyOpen = false
   }
 
   function clampSourceRefIndex(length) {
@@ -3662,14 +3829,55 @@
   function fuzzyFilter(entries, queryText, limit) {
     const q = normalizeSearchText(queryText)
     if (!q) return entries.slice(0, limit).map((entry) => entry.item)
-    const queryTerms = searchTerms(q)
-    const scored = []
-    for (const entry of entries) {
-      const score = fuzzyScore(normalizeSearchText(entry.search), q, queryTerms)
-      if (score >= 0) scored.push({ item: entry.item, score })
+    return nucleoScoreEntries(entries, [q], limit).map((entry) => entry.item)
+  }
+
+  function nucleoScoreEntries(entries, patterns, limit) {
+    if (!entries.length) return []
+    const haystacks = entries.map((entry) => normalizeSearchText(entry.search))
+    const matcher = new NucleoMatcher(haystacks, {
+      matchPaths: true,
+      preferPrefix: true,
+      caseMatching: 'ignore',
+      normalization: 'smart'
+    })
+    const best = new Map()
+    try {
+      for (const pattern of patterns) {
+        const query = normalizeSearchText(pattern)
+        if (!query) continue
+        let result = null
+        try {
+          result = matcher.matchPatternIndexed(query, {
+            maxResults: limit,
+            caseMatching: 'ignore',
+            normalization: 'smart'
+          })
+        } catch {
+          result = matcher.matchLiteralIndexed(query, 'fuzzy', {
+            maxResults: limit,
+            caseMatching: 'ignore',
+            normalization: 'smart'
+          })
+        }
+        const indices = result?.indices || []
+        const scores = result?.scores || []
+        for (let position = 0; position < indices.length; position += 1) {
+          const index = indices[position]
+          const score = Number(scores[position] || 0)
+          const current = best.get(index)
+          if (!current || score > current.score) {
+            best.set(index, { item: entries[index].item, score, index })
+          }
+        }
+      }
+    } finally {
+      matcher.free?.()
     }
-    scored.sort((a, b) => a.score - b.score)
-    return scored.slice(0, limit).map((entry) => entry.item)
+    return [...best.values()].sort((left, right) =>
+      right.score - left.score
+      || left.index - right.index
+    ).slice(0, limit)
   }
 
   function normalizeSearchText(value) {
@@ -3685,31 +3893,6 @@
     return normalizeSearchText(value)
       .split(/[\s#._:/\\\-[\](){}]+/)
       .filter(Boolean)
-  }
-
-  function fuzzyScore(text, queryText, queryTerms = searchTerms(queryText)) {
-    const exact = text.indexOf(queryText)
-    if (exact >= 0) return exact
-    if (queryTerms.length > 1) {
-      let total = 0
-      for (const term of queryTerms) {
-        const score = fuzzyScore(text, term, [term])
-        if (score < 0) return -1
-        total += score
-      }
-      return total + text.length * 0.005
-    }
-    let position = 0
-    let score = 0
-    let streak = 0
-    for (let index = 0; index < queryText.length; index += 1) {
-      const found = text.indexOf(queryText[index], position)
-      if (found < 0) return -1
-      streak = found === position ? streak + 1 : 0
-      score += found + (found - position) * 6 - streak * 4
-      position = found + 1
-    }
-    return score + text.length * 0.01
   }
 
   async function updateSourceRef(value) {
@@ -4942,7 +5125,13 @@
   }
 </script>
 
-<svelte:window on:click={closeContextMenu} on:keydown={handleGlobalKeydown} />
+<svelte:window
+  on:keydown|capture={handleInputLayerEventCapture}
+  on:pointerdown|capture={handleInputLayerEventCapture}
+  on:wheel|capture={handleInputLayerEventCapture}
+  on:click={closeContextMenu}
+  on:keydown={handleGlobalKeydown}
+/>
 
 <div class="notification-stack" aria-live="polite">
   {#each notifications as item (item.id)}
@@ -4953,9 +5142,9 @@
   {/each}
 </div>
 
-<main class:translator={role === 'translator'}>
+<main class:translator={role === 'translator'} data-input-layer="app">
   {#if commandPaletteOpen}
-    <div class="modal-backdrop command-palette-backdrop" role="presentation" on:pointerdown={closeCommandPalette}>
+    <div class="modal-backdrop command-palette-backdrop" data-input-layer="commandPalette" role="presentation" on:pointerdown={closeCommandPalette}>
       <div
         class="command-palette"
         role="dialog"
@@ -5702,7 +5891,7 @@
         </div>
       </div>
       <div class="reference-picker">
-        <div class="combo" role="presentation" on:keydown={handleReferenceKeyKeydown} on:click|stopPropagation>
+        <div class="combo" data-input-layer={referenceKeyOpen ? 'referenceKey' : 'app'} role="presentation" on:keydown={handleReferenceKeyKeydown} on:click|stopPropagation>
           <input bind:this={referenceSearchInput} bind:value={referenceKeyInput} on:focus={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} on:input={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} placeholder="table#key" />
           {#if referenceKeyOpen}
             <div class="combo-menu">
@@ -6149,7 +6338,7 @@
   {/if}
 
   {#if quickFixModalOpen}
-    <div class="modal-backdrop nested-backdrop" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
+    <div class="modal-backdrop nested-backdrop" data-input-layer="quickFix" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
       <section class="nested-modal quick-fix-modal" role="dialog" aria-modal="true" tabindex="-1" on:wheel|stopPropagation on:pointerdown|stopPropagation>
         <div class="modal-header">
           <div>
@@ -6185,7 +6374,7 @@
   {/if}
 
   {#if publishModalOpen}
-    <div class="modal-backdrop nested-backdrop" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
+    <div class="modal-backdrop nested-backdrop" data-input-layer="publish" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
       <section class="nested-modal publish-modal" role="dialog" aria-modal="true" tabindex="-1" on:wheel|stopPropagation on:pointerdown|stopPropagation>
         <div class="modal-header">
           <div>
@@ -6218,7 +6407,7 @@
   {/if}
 
   {#if creatingKey}
-    <div class="modal-backdrop" role="presentation" on:keydown={() => {}} on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation={() => closeFloatingPanels()} on:click|stopPropagation>
+    <div class="modal-backdrop" data-input-layer="composer" role="presentation" on:keydown={() => {}} on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation={() => closeFloatingPanels()} on:click|stopPropagation>
       <section class="create-modal" role="dialog" aria-modal="true" tabindex="-1" on:keydown={() => {}} on:wheel|stopPropagation on:pointerdown|stopPropagation on:click={() => closeFloatingPanels()}>
         <div class="modal-header">
           <div>
@@ -6232,11 +6421,26 @@
             <div class="row-fields">
               <label>
                 <span>Table</span>
-                <select value={selectedTable} on:change={(event) => setCreateTargetTable(event.currentTarget.value)}>
-                  {#each createTargetTables() as table}
-                    <option value={table.key}>{table.key}{table.is_format ? ' (format)' : ''}</option>
-                  {/each}
-                </select>
+                <div class="combo create-table-picker" data-input-layer={createTablePickerOpen ? 'createTablePicker' : 'composer'} role="presentation" on:keydown={handleCreateTableKeydown} on:click|stopPropagation>
+                  <input
+                    value={createTableQuery}
+                    placeholder="Filter tables"
+                    on:focus={() => { createTablePickerOpen = true; createTableIndex = 0 }}
+                    on:input={handleCreateTableInput}
+                  />
+                  {#if createTablePickerOpen}
+                    <div class="combo-menu" role="listbox" aria-label="Create key table">
+                      {#each createTableOptions as table, index (table.key)}
+                        <button class:active={index === createTableIndex} type="button" on:click={() => setCreateTargetTable(table.key)}>
+                          <strong>{table.key}</strong>
+                          <span>{table.is_format ? 'Format table' : 'Translator table'}{table.path ? ` · ${table.path}` : ''}</span>
+                        </button>
+                      {:else}
+                        <div class="combo-empty">No matching tables.</div>
+                      {/each}
+                    </div>
+                  {/if}
+                </div>
               </label>
               <label>
                 <span>Key</span>
@@ -6265,7 +6469,7 @@
             </label>
             <label>
               <span>Source</span>
-              <div class:disabled={useManualOverride} class="combo" role="presentation" on:keydown={handleSourceRefKeydown} on:click|stopPropagation>
+              <div class:disabled={useManualOverride} class="combo" data-input-layer={sourceRefOpen ? 'sourceRef' : 'composer'} role="presentation" on:keydown={handleSourceRefKeydown} on:click|stopPropagation>
                 <input value={newSourceRef} disabled={useManualOverride} on:focus={() => { if (!useManualOverride) { sourceRefOpen = true; sourceRefIndex = 0 } }} on:input={(event) => { sourceRefOpen = true; sourceRefIndex = 0; updateSourceRef(event.currentTarget.value) }} placeholder="table#key or leave empty for text mode" />
                 {#if sourceRefOpen && !useManualOverride}
                   <div class="combo-menu">
@@ -6378,8 +6582,10 @@
   {/if}
 
   {#if contextMenu}
+    <button class="context-menu-shield" aria-label="Close context menu" data-input-layer="contextMenu" on:pointerdown|preventDefault|stopPropagation={closeContextMenu}></button>
     <div
       class="context-menu"
+      data-input-layer="contextMenu"
       style={`left: ${contextMenu.x}px; top: ${contextMenu.y}px`}
       role="menu"
       tabindex="-1"
