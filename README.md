@@ -94,6 +94,10 @@ error because the generated DLL export table becomes too large.
 Tauri also requires `crates/lokate-desktop/src-tauri/icons/icon.ico` for Windows
 resource generation.
 
+In CI, use the GNU Rust host toolchain, not only the GNU target on an MSVC host.
+Tauri's build script emits the Windows resource file from the host toolchain; an
+MSVC host can produce `resource.lib`, which the MinGW linker rejects.
+
 ## CI/CD
 
 The GitHub Actions workflow in `.github/workflows/release-build.yml` runs on
