@@ -841,6 +841,57 @@
   --panel-page-bg: #3b4252;
 }
 
+/* Shared visual system: each theme keeps its palette but flows through the same
+   high-contrast strokes, surfaces, focus rings, and fake-3D depth. */
+:root {
+  --radius-tight: 4px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --control-border-width: 2px;
+  --panel-border-width: 1px;
+  --density-gap: 6px;
+  --density-gap-tight: 4px;
+  --density-pad-y: 6px;
+  --density-pad-x: 9px;
+  --density-panel-pad: 14px;
+  --density-control-height: 28px;
+  --density-row-height: 34px;
+  --density-table-height: 54px;
+  --weight-control: 580;
+  --weight-label: 540;
+  --weight-strong: 610;
+  --weight-heading: 650;
+  --weight-badge: 600;
+  --stroke-muted: color-mix(in srgb, var(--line) 70%, var(--text) 30%);
+  --stroke: color-mix(in srgb, var(--line-strong) 64%, var(--text) 36%);
+  --stroke-strong: color-mix(in srgb, var(--line-strong) 42%, var(--text) 58%);
+  --stroke-heavy: color-mix(in srgb, var(--edge) 78%, var(--text) 22%);
+  --border: var(--stroke-muted);
+  --input-bg: var(--field-bg);
+  --panel-bg: var(--panel);
+  --success-soft: var(--ok-soft);
+  --shadow-strong: var(--edge-strong);
+  --focus: color-mix(in srgb, var(--accent) 74%, var(--text) 26%);
+  --focus-ring: 0 0 0 2px var(--body-bg), 0 0 0 5px var(--focus);
+  --action-border: var(--stroke);
+  --action-border-hover: var(--stroke-strong);
+  --action-border-active: var(--accent);
+  --action-bg: color-mix(in srgb, var(--button-bg) 92%, var(--panel) 8%);
+  --action-hover-bg: color-mix(in srgb, var(--button-hover-bg) 80%, var(--accent-soft) 20%);
+  --action-selected-bg: color-mix(in srgb, var(--nav-active-bg) 68%, var(--panel) 32%);
+  --danger-action-bg: color-mix(in srgb, var(--danger-soft) 86%, var(--panel) 14%);
+  --warning-action-bg: color-mix(in srgb, var(--warning-soft) 84%, var(--panel) 16%);
+  --ok-action-bg: color-mix(in srgb, var(--ok-soft) 84%, var(--panel) 16%);
+  --lift-hover: translate(2px, -2px);
+  --press-active: translate(0, 2px);
+  --raised-shadow: 0 2px 0 var(--edge), 0 5px 0 var(--edge-soft), 0 0 0 1px var(--stroke-heavy);
+  --raised-shadow-hover: 0 4px 0 var(--edge), 0 8px 0 var(--edge-soft), 0 0 0 1px var(--stroke-strong);
+  --raised-shadow-active: 0 1px 0 var(--edge), 0 0 0 1px var(--stroke-heavy);
+  --selected-shadow: inset 3px 0 0 var(--accent), 0 2px 0 var(--edge), 0 5px 0 var(--accent-soft);
+  --cell-selected-shadow: inset 0 0 0 2px var(--accent), 0 2px 0 var(--edge), 0 5px 0 var(--accent-soft);
+  --cell-warning-shadow: inset 0 0 0 2px var(--warning), 0 2px 0 var(--edge), 0 5px 0 var(--warning-soft);
+}
+
 * { box-sizing: border-box; }
 
 * {
@@ -849,8 +900,8 @@
 }
 
 *::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 8px;
+  height: 8px;
 }
 
 *::-webkit-scrollbar-track {
@@ -858,8 +909,10 @@
 }
 
 *::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: var(--line-strong);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--stroke);
+  background-clip: padding-box;
 }
 
 *::-webkit-scrollbar-thumb:hover {
@@ -892,32 +945,35 @@ textarea {
 
 button {
   min-height: 30px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: var(--button-bg);
+  border: var(--control-border-width) solid var(--action-border);
+  border-radius: var(--radius-control);
+  background: var(--action-bg);
   color: var(--button-text);
   padding: 5px 10px;
   cursor: pointer;
   box-shadow: var(--raised-shadow);
+  font-weight: var(--weight-control);
   transition: border-color 120ms ease, background 120ms ease, color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
 }
 
-button:hover {
-  border-color: var(--line-strong);
-  background: var(--button-hover-bg);
+button:hover:not(:disabled) {
+  border-color: var(--action-border-hover);
+  background: var(--action-hover-bg);
   color: var(--button-hover-text);
   box-shadow: var(--raised-shadow-hover);
-  transform: translate(1px, -2px);
+  transform: var(--lift-hover);
 }
 
 button:active {
   box-shadow: var(--raised-shadow-active);
-  transform: translate(0, 2px);
+  transform: var(--press-active);
 }
 
 button:disabled {
   cursor: default;
-  opacity: 0.45;
+  opacity: 0.52;
+  filter: saturate(0.7);
+  transform: none;
 }
 
 button.active,
@@ -925,7 +981,7 @@ button.primary {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-contrast);
-  box-shadow: 0 2px 0 var(--edge), 0 5px 0 var(--accent-soft);
+  box-shadow: var(--selected-shadow);
 }
 
 button.danger {
@@ -937,8 +993,8 @@ button.danger {
 input,
 select,
 textarea {
-  border: 1px solid var(--line);
-  border-radius: 5px;
+  border: var(--control-border-width) solid var(--stroke-muted);
+  border-radius: var(--radius-control);
   background: var(--field-bg);
   color: var(--text);
   padding: 7px 9px;
@@ -960,17 +1016,17 @@ select {
 }
 
 select:hover {
-  border-color: var(--line-strong);
-  background-color: var(--button-hover-bg);
+  border-color: var(--action-border-hover);
+  background-color: var(--action-hover-bg);
   box-shadow: var(--raised-shadow-hover);
-  transform: translate(1px, -1px);
+  transform: var(--lift-hover);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 2px 0 var(--accent), 0 4px 0 var(--accent-soft);
+  border-color: var(--focus);
+  box-shadow: var(--focus-ring);
 }
 
 textarea {
@@ -4755,6 +4811,786 @@ mark {
   font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   line-height: 1.5;
   resize: vertical;
+}
+
+/* High-contrast interaction normalization. Keep this late in the file so
+   component-specific rules inherit one consistent stroke/depth model. */
+button:not(.context-menu-shield):not(.splitter),
+select,
+.button-link,
+.table,
+.row,
+.category-title,
+.command-palette-item,
+.combo-menu button,
+.context-menu button,
+.issue-group-title,
+.reference-row,
+.issue-row.navigable,
+.asset-list button,
+.sprite-card,
+.change-lang-cell,
+.changes-details summary,
+.table-info[role='button'],
+.rich-sprite[role='button'],
+.source-editor.readonly .clickable-ref,
+.style-reference-pill,
+.token {
+  border-width: var(--control-border-width);
+  border-style: solid;
+  border-color: var(--action-border);
+  border-radius: var(--radius-control);
+  background-color: var(--action-bg);
+  box-shadow: var(--raised-shadow);
+  transform: translate(0, 0);
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+button:not(.context-menu-shield):not(.splitter):not(:disabled):hover,
+select:hover,
+.button-link:hover,
+.table:hover,
+.row:hover,
+.category-title:hover,
+.command-palette-item:hover,
+.combo-menu button:hover,
+.context-menu button:hover,
+.issue-group-title:hover,
+.reference-row:hover,
+.issue-row.navigable:hover,
+.asset-list button:hover,
+.sprite-card:hover,
+.change-lang-cell:hover,
+.changes-details summary:hover,
+.table-info[role='button']:hover,
+.rich-sprite[role='button']:hover,
+.source-editor.readonly .clickable-ref:hover,
+.style-reference-pill:hover,
+.token:hover {
+  border-color: var(--action-border-hover);
+  background-color: var(--action-hover-bg);
+  color: var(--button-hover-text);
+  box-shadow: var(--raised-shadow-hover);
+  transform: var(--lift-hover);
+}
+
+button:not(.context-menu-shield):not(.splitter):not(:disabled):active,
+select:active,
+.button-link:active,
+.table:active,
+.row:active,
+.category-title:active,
+.command-palette-item:active,
+.combo-menu button:active,
+.context-menu button:active,
+.issue-group-title:active,
+.reference-row:active,
+.issue-row.navigable:active,
+.asset-list button:active,
+.sprite-card:active,
+.change-lang-cell:active,
+.changes-details summary:active,
+.table-info[role='button']:active,
+.rich-sprite[role='button']:active,
+.source-editor.readonly .clickable-ref:active,
+.style-reference-pill:active,
+.token:active {
+  box-shadow: var(--raised-shadow-active);
+  transform: var(--press-active);
+}
+
+button:not(.context-menu-shield):not(.splitter):focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.button-link:focus-visible,
+.table:focus-visible,
+.row:focus-visible,
+.category-title:focus-visible,
+.command-palette-item:focus-visible,
+.combo-menu button:focus-visible,
+.context-menu button:focus-visible,
+.issue-group-title:focus-visible,
+.reference-row:focus-visible,
+.issue-row.navigable:focus-visible,
+.sprite-card:focus-visible,
+.change-lang-cell:focus-visible,
+.changes-details summary:focus-visible,
+[role='button']:focus-visible {
+  outline: 0;
+  border-color: var(--focus);
+  box-shadow: var(--focus-ring), var(--raised-shadow-hover);
+}
+
+button:not(.context-menu-shield):not(.splitter):disabled,
+button:not(.context-menu-shield):not(.splitter):disabled:hover,
+select:disabled,
+select:disabled:hover {
+  border-color: var(--stroke-muted);
+  background: color-mix(in srgb, var(--button-bg) 72%, var(--body-bg) 28%);
+  color: var(--faint);
+  box-shadow: 0 1px 0 var(--edge-soft), 0 0 0 1px var(--stroke-muted);
+  cursor: not-allowed;
+  filter: saturate(0.65);
+  opacity: 0.58;
+  transform: none;
+}
+
+button.active:not(:disabled),
+nav button.active,
+.seg button.active,
+.mode button.active,
+.language-pills button.active,
+.style-toggle-row button.active,
+.table.active,
+.row.active,
+.command-palette-item.active,
+.combo-menu button.active,
+.sprite-card.active,
+.settings-sidebar button.active {
+  border-color: var(--accent);
+  background: var(--action-selected-bg);
+  color: var(--text);
+  box-shadow: var(--selected-shadow);
+}
+
+button.active:not(:disabled):hover,
+nav button.active:hover,
+.seg button.active:hover,
+.mode button.active:hover,
+.language-pills button.active:hover,
+.style-toggle-row button.active:hover,
+.table.active:hover,
+.row.active:hover,
+.command-palette-item.active:hover,
+.combo-menu button.active:hover,
+.sprite-card.active:hover,
+.settings-sidebar button.active:hover {
+  border-color: var(--accent);
+  background: var(--action-selected-bg);
+  color: var(--text);
+  box-shadow: var(--raised-shadow-hover), inset 3px 0 0 var(--accent);
+}
+
+button.primary:not(:disabled),
+.button-link.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 0 2px 0 var(--edge), 0 5px 0 var(--accent-soft), 0 0 0 1px var(--stroke-heavy);
+}
+
+button.primary:not(:disabled):hover,
+.button-link.primary:hover {
+  border-color: var(--focus);
+  background: color-mix(in srgb, var(--accent) 88%, var(--text) 12%);
+  color: var(--accent-contrast);
+  box-shadow: 0 4px 0 var(--edge), 0 8px 0 var(--accent-soft), 0 0 0 1px var(--stroke-strong);
+}
+
+button.danger:not(:disabled),
+.context-menu .danger-action:not(:disabled) {
+  border-color: var(--danger);
+  background: var(--danger-action-bg);
+  color: var(--danger);
+}
+
+button.danger:not(:disabled):hover,
+.context-menu .danger-action:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--danger) 72%, var(--text) 28%);
+  background: color-mix(in srgb, var(--danger-soft) 76%, var(--danger) 24%);
+  color: var(--button-hover-text);
+}
+
+.dashboard-row.bad,
+.reference-row.bad,
+.issue-row.error,
+.toast.error,
+.new-issue-report div.error {
+  border-color: var(--danger);
+  background: var(--danger-action-bg);
+}
+
+.dashboard-row.warn,
+.reference-row.warn,
+.issue-row.warning,
+.compact-notice,
+.toast.warning,
+.new-issue-report div.warning {
+  border-color: var(--warning);
+  background: var(--warning-action-bg);
+}
+
+.issue.ok {
+  border-color: var(--ok);
+  background: var(--ok-action-bg);
+  color: var(--ok);
+}
+
+.table.active,
+.row.active,
+.command-palette-item.active,
+.combo-menu button.active {
+  transform: var(--lift-hover);
+}
+
+.change-lang-cell.changed {
+  border-color: var(--accent-2);
+  box-shadow: inset 0 3px 0 var(--accent-2), var(--raised-shadow);
+}
+
+.change-lang-cell.stale {
+  border-color: var(--warning);
+  background: color-mix(in srgb, var(--warning-soft) 42%, var(--field-bg));
+}
+
+.change-lang-cell.draft-cell {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 48%, var(--field-bg));
+  cursor: copy;
+}
+
+.change-lang-cell.ai-candidate {
+  border-color: var(--warning);
+  box-shadow: var(--cell-warning-shadow);
+}
+
+.change-lang-cell.ai-selected {
+  border-color: var(--warning);
+  background: color-mix(in srgb, var(--warning-soft) 68%, var(--field-bg));
+  box-shadow: var(--cell-warning-shadow);
+}
+
+.change-lang-cell.selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 72%, var(--field-bg));
+  box-shadow: var(--cell-selected-shadow);
+}
+
+.rich-sprite[role='button'] {
+  cursor: pointer;
+  outline-offset: 2px;
+}
+
+.source-editor.readonly .clickable-ref {
+  cursor: pointer;
+}
+
+header,
+nav,
+footer,
+.layout,
+aside,
+.inspector,
+.pane-title,
+.toolbar,
+.table-search,
+.panel,
+.source,
+.rendered,
+.chip-editor,
+.source-editor,
+.format-panel,
+.arg-builder,
+.dashboard-cards > div,
+.dashboard-cards article,
+.dashboard-grid section,
+.issue-sections section,
+.asset-sidebar,
+.asset-main,
+.json-document,
+.sprite-grid,
+.sprite-inspector,
+.changes-grid-shell,
+.changes-details,
+.diff-table,
+.home-hero,
+.home-grid > section,
+.settings-note,
+.settings-help-card,
+.glossary-card,
+.style-card,
+.quick-fix-card,
+.draft-review-group,
+.draft-review-row,
+.ai-draft,
+.recursive-column,
+.recursive-edge,
+.ref-cards span,
+.ref-list div,
+.sample-result,
+.rich-text,
+.write-preview,
+.new-issue-report div,
+.token-usage-log > div:not(.empty-state) {
+  border-color: var(--stroke-muted);
+}
+
+.chip,
+.count,
+.metric-strip span,
+.table-meta b,
+.table em,
+.quick-fix-type,
+.asset-toolbar span,
+.ai-draft-meta span,
+.cell-flags b {
+  border-color: var(--stroke-muted);
+  box-shadow: 0 1px 0 var(--edge-soft);
+}
+
+.splitter,
+.splitter:hover,
+.splitter:active,
+.context-menu-shield,
+.context-menu-shield:hover,
+.context-menu-shield:active {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.splitter {
+  background: var(--splitter-bg);
+}
+
+.splitter:hover,
+.splitter:active {
+  background: var(--splitter-bg);
+}
+
+/* Density pass: lists get visible gutters between items, while rows and panels
+   shed a little padding so the app feels tighter without becoming cramped. */
+main {
+  grid-template-rows: 48px 36px minmax(0, 1fr) 28px;
+  padding: 8px;
+}
+
+header {
+  gap: 8px;
+  padding: 0 8px;
+}
+
+nav {
+  gap: 5px;
+  padding: 3px 8px;
+}
+
+footer {
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+button {
+  min-height: var(--density-control-height);
+  padding: 4px 8px;
+}
+
+input,
+select,
+textarea {
+  padding: 6px 8px;
+}
+
+select {
+  min-height: var(--density-control-height);
+}
+
+.pane-title,
+.toolbar,
+.table-search,
+.command-palette-search,
+.modal-header,
+.modal-actions,
+.changes-grid-bar {
+  padding: 8px 10px;
+}
+
+.panel,
+.page-panel {
+  padding: var(--density-panel-pad);
+}
+
+.panel-header {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.inspector,
+.asset-sidebar,
+.asset-main,
+.sprite-inspector,
+.home-grid > section,
+.settings-note,
+.settings-help-card,
+.glossary-card,
+.style-card,
+.quick-fix-card,
+.draft-review-group,
+.ai-draft {
+  padding: 10px;
+}
+
+.dashboard-cards,
+.dashboard-grid,
+.issue-sections,
+.home-grid,
+.change-grid,
+.settings-layout,
+.style-catalog,
+.glossary-list,
+.draft-review-list,
+.ai-draft-list,
+.quick-fix-list,
+.style-usage-list,
+.ref-list,
+.token-usage-log,
+.recursive-graph,
+.recursive-column,
+.asset-list,
+.recent-workspace-list {
+  gap: var(--density-gap);
+}
+
+.category-items,
+.asset-list,
+.recent-workspace-list,
+.compact-list,
+.draft-review-list,
+.ai-draft-list,
+.glossary-list,
+.style-usage-list,
+.ref-list,
+.token-usage-log {
+  padding: var(--density-gap);
+}
+
+.category-items {
+  display: grid;
+  gap: var(--density-gap);
+}
+
+.category-items::before {
+  left: 38px;
+}
+
+.table,
+.row,
+.dashboard-row,
+.reference-row,
+.issue-row,
+.history-event,
+.asset-list button,
+.recent-workspace-row > button:first-child,
+.combo-menu button,
+.context-menu button,
+.settings-sidebar button {
+  padding: var(--density-pad-y) var(--density-pad-x);
+}
+
+.table {
+  min-height: var(--density-table-height);
+  padding-left: calc(22px + (var(--level, 0) * 14px));
+}
+
+.table,
+.row,
+.dashboard-row,
+.reference-row,
+.issue-row.navigable,
+.history-event {
+  margin-bottom: var(--density-gap);
+}
+
+.table:last-child,
+.row:last-child,
+.dashboard-row:last-child,
+.reference-row:last-child,
+.issue-row:last-child,
+.history-event:last-child {
+  margin-bottom: 0;
+}
+
+.row {
+  grid-template-columns: minmax(160px, 260px) 1fr;
+  min-height: var(--density-row-height);
+}
+
+.table-main,
+.command-palette-label {
+  gap: 2px;
+}
+
+.table-main strong {
+  font-size: 12px;
+}
+
+.table-main small,
+.row span,
+.dashboard-row span,
+.issue-row span,
+.history-event span,
+.history-event p,
+.asset-list small,
+.settings-sidebar small {
+  font-size: 10.5px;
+}
+
+.table-meta {
+  gap: 3px;
+}
+
+.table-meta b,
+.table em,
+.chip,
+.count,
+.metric-strip span,
+.asset-toolbar span,
+.ai-draft-meta span,
+.cell-flags b {
+  min-height: 20px;
+  padding: 2px 6px;
+}
+
+.command-palette-tabs {
+  gap: var(--density-gap-tight);
+  padding: 6px 8px;
+}
+
+.command-palette-tabs button {
+  min-height: 26px;
+  padding: 3px 7px;
+}
+
+.command-palette-results {
+  padding: var(--density-gap);
+}
+
+.command-palette-item {
+  height: 50px;
+  gap: 8px;
+  padding: 6px 10px;
+}
+
+.command-palette-preview {
+  height: 18px;
+}
+
+.combo-menu,
+.context-menu {
+  gap: var(--density-gap-tight);
+  padding: var(--density-gap-tight);
+}
+
+.combo-menu button,
+.context-menu button {
+  min-height: 28px;
+}
+
+.dashboard-cards {
+  margin-bottom: 12px;
+}
+
+.dashboard-cards > div,
+.dashboard-cards article {
+  gap: 4px;
+  padding: 10px;
+}
+
+.dashboard-cards strong {
+  font-size: 21px;
+}
+
+.issue-group-title {
+  min-height: 34px;
+  padding: 8px 10px;
+}
+
+.issue-code-title {
+  padding: 7px 9px;
+}
+
+.issue-side {
+  gap: var(--density-gap-tight);
+}
+
+.compact-list {
+  display: grid;
+  align-content: start;
+}
+
+.history-event {
+  gap: 3px;
+}
+
+.draft-review-row {
+  gap: var(--density-gap);
+  padding: 7px;
+}
+
+.changes-panel {
+  gap: var(--density-gap);
+  padding: 8px;
+}
+
+.changes-grid-shell {
+  --change-key-column-width: 260px;
+  --change-language-column-width: 220px;
+}
+
+.change-key-cell,
+.change-lang-cell {
+  min-height: 98px;
+  padding: 6px;
+}
+
+.change-lang-cell {
+  gap: 4px;
+}
+
+.change-lang-cell pre {
+  max-height: 64px;
+  font-size: 10.5px;
+}
+
+.draft-cell-values,
+.ai-draft-compare {
+  gap: var(--density-gap-tight);
+}
+
+.draft-cell-values pre {
+  max-height: 38px;
+}
+
+.cell-flags {
+  gap: 2px;
+  min-height: 14px;
+}
+
+.cell-flags b {
+  font-size: 8.5px;
+}
+
+.settings-sidebar {
+  gap: var(--density-gap);
+}
+
+.settings-section {
+  gap: 12px;
+}
+
+.button-link {
+  min-height: var(--density-control-height);
+  padding: 5px 9px;
+}
+
+/* Typography weight pass: keep emphasis useful, but avoid a uniformly bold UI. */
+button,
+.button-link,
+nav button,
+.seg button,
+.mode button,
+.language-pills button,
+.command-palette-item,
+.combo-menu button,
+.context-menu button,
+.table,
+.row,
+.reference-row,
+.issue-row,
+.asset-list button,
+.sprite-card,
+.change-lang-cell,
+.settings-sidebar button,
+.changes-details summary {
+  font-weight: var(--weight-control);
+}
+
+strong,
+b,
+kbd,
+.brand strong,
+.table-main strong,
+.command-palette-item strong,
+.recent-workspace-row strong,
+.style-card strong,
+.sprite-card strong,
+.history-event strong,
+.ai-draft strong,
+.settings-note strong,
+.settings-help-card strong,
+.token-usage-log strong,
+.quick-fix-card strong,
+.issue-code-title strong,
+.draft-review-head strong,
+.change-key-cell strong {
+  font-weight: var(--weight-strong);
+}
+
+h1,
+h2,
+h3,
+.home-hero h1,
+.home-grid h2,
+.panel h2,
+.settings-section h3,
+.section-head h1,
+.changes-titleline h1,
+.modal-header h2,
+.dashboard-cards strong,
+.change-summary strong,
+.empty-state strong {
+  font-weight: var(--weight-heading);
+}
+
+.field-label,
+.create-panel label > span,
+.arg-builder > div > span,
+.settings-section label > span,
+.publish-form label > span,
+.dashboard-cards span,
+.issue-group-title span,
+.asset-toolbar span,
+.release-picker,
+.metric-strip,
+.draft-cell-values span,
+.ai-draft-compare span,
+.toast span {
+  font-weight: var(--weight-label);
+}
+
+nav button b,
+.table-meta b,
+.table em,
+.chip,
+.count,
+.metric-strip b,
+.issue-group-title em,
+.issue-code-title span,
+.quick-fix-type,
+.cell-flags b,
+.ai-draft-meta span,
+.depth {
+  font-weight: var(--weight-badge);
+}
+
+button.primary,
+button.danger,
+button.active,
+nav button.active,
+.seg button.active,
+.mode button.active,
+.language-pills button.active,
+.style-toggle-row button.active,
+.table.active,
+.row.active,
+.command-palette-item.active,
+.combo-menu button.active,
+.sprite-card.active,
+.settings-sidebar button.active {
+  font-weight: var(--weight-strong);
 }
 
 @media (max-width: 1100px) {
