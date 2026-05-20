@@ -1,0 +1,154 @@
+name: Main Release Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: main-release-build
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+
+jobs:
+  build-windows:
+    name: Build Windows release
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build changelog
+        id: changelog
+        run: |
+          $before = "${{ github.event.before }}"
+          $sha = "${{ github.sha }}"
+          if ([string]::IsNullOrWhiteSpace($before) -or $before -match '^0+$') {
+            $range = "-n 20"
+            $items = git log --pretty=format:"- %s (%h)" -n 20
+          } else {
+            $range = "$before..$sha"
+            $items = git log --pretty=format:"- %s (%h)" $range
+          }
+
+          if ([string]::IsNullOrWhiteSpace($items)) {
+            $items = "- No commits found in $range"
+          }
+
+          $maxLength = 3500
+          if ($items.Length -gt $maxLength) {
+            $items = $items.Substring(0, $maxLength) + "`n- ...truncated"
+          }
+
+          "CHANGELOG<<EOF" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $items | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "EOF" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: crates/lokate-desktop/package-lock.json
+
+      - name: Setup MSYS2 MinGW
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-pkg-config
+
+      - name: Add MinGW to PATH
+        run: echo "C:\msys64\mingw64\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: Setup Rust GNU toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+
+      - name: Install frontend dependencies
+        working-directory: crates/lokate-desktop
+        run: npm ci
+
+      - name: Run Rust tests
+        run: |
+          cargo test -p lokate-core --target x86_64-pc-windows-gnu
+          cargo test -p lokate-ai --target x86_64-pc-windows-gnu
+          cargo test -p lokate-db --target x86_64-pc-windows-gnu
+
+      - name: Build Tauri release
+        working-directory: crates/lokate-desktop
+        run: npm run tauri -- build --target x86_64-pc-windows-gnu
+
+      - name: Package release artifact
+        run: |
+          $artifactDir = Join-Path $env:RUNNER_TEMP "lokate-release"
+          New-Item -ItemType Directory -Force -Path $artifactDir | Out-Null
+          Copy-Item -LiteralPath "target\x86_64-pc-windows-gnu\release\lokate-desktop.exe" -Destination (Join-Path $artifactDir "lokate-desktop.exe")
+          Compress-Archive -LiteralPath (Join-Path $artifactDir "lokate-desktop.exe") -DestinationPath "target\lokate-desktop-windows-${{ github.sha }}.zip" -Force
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lokate-desktop-windows-${{ github.sha }}
+          path: target/lokate-desktop-windows-${{ github.sha }}.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Notify Discord
+        if: always()
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:DISCORD_WEBHOOK)) {
+            Write-Host "DISCORD_WEBHOOK is empty; skipping Discord notification."
+            exit 0
+          }
+
+          $status = "${{ job.status }}"
+          $isSuccess = $status -eq "success"
+          $title = if ($isSuccess) { "Lokate release build passed" } else { "Lokate release build failed" }
+          $color = if ($isSuccess) { 5763719 } else { 15548997 }
+          $artifactNote = if ($isSuccess) { "Artifact uploaded: lokate-desktop-windows-${{ github.sha }}" } else { "No release artifact was produced." }
+          $runUrl = "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          $commitUrl = "${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}"
+          $description = @($artifactNote, "", "Changelog:", $env:CHANGELOG) -join "`n"
+
+          $payload = @{
+            username = "Lokate CI"
+            embeds = @(
+              @{
+                title = $title
+                url = $runUrl
+                color = $color
+                description = $description
+                fields = @(
+                  @{ name = "Branch"; value = "${{ github.ref_name }}"; inline = $true },
+                  @{ name = "Commit"; value = "[${{ github.sha }}]($commitUrl)"; inline = $true },
+                  @{ name = "Run"; value = "[Open workflow run]($runUrl)"; inline = $false }
+                )
+              }
+            )
+          } | ConvertTo-Json -Depth 10
+
+          Invoke-RestMethod -Method Post -Uri $env:DISCORD_WEBHOOK -ContentType "application/json" -Body $payload

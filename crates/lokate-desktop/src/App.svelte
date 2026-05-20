@@ -5131,7 +5131,7 @@
         <section>
           <h2>Open Workspace</h2>
           <div class="home-open-row">
-            <input class="workspace" placeholder="D:\WS\lotake\example\6p08" bind:value={workspace} />
+            <input class="workspace" placeholder="D:\WS\lokate\example\6p08" bind:value={workspace} />
             <button class="primary" on:click={() => openWorkspace()} disabled={!workspace}>Open</button>
           </div>
         </section>
