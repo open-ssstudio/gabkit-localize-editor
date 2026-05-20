@@ -2,13 +2,17 @@
 
 ## Current State
 
-The current work is the AI-assisted localization workflow for Lokate. The latest checked commit is:
+The current work has moved from AI workflow polish into the cache/session
+stability refactor. The latest checked commit at the start of this refactor was:
 
 ```text
 580ab95 ongoing: ai intergration
 ```
 
-The previous handoff about theme presets is stale. The app now has the main AI localization pieces in place, with the desktop app as the primary workflow and no active CLI requirement.
+The previous handoff about theme presets is stale. The app now has the main AI
+localization pieces in place, with the desktop app as the primary workflow and
+no active CLI requirement. Agents should also read `system_design.md` before
+changing architecture.
 
 ## What Was Built
 
@@ -31,6 +35,20 @@ The previous handoff about theme presets is stale. The app now has the main AI l
 - Added publish flow as a separate button that opens a modal.
 - Added duplicate CSV path alias handling for `loc.json` tables that share the same output file.
 - Adjusted `stylize` handling so it does not change the logical localization value.
+- Added `system_design.md` and `.agent/tasks/task-002-cache-refactor.md`.
+- Added `lokate-core::cache` for content-addressed JSON derived caches.
+- Added a Tauri-managed `WorkspaceSessionStore` so read-heavy commands reuse a
+  loaded workspace instead of repeatedly calling `Workspace::load`.
+- Removed persistent `workspace_load`; session cold load reads canonical files
+  directly, and only derived indexes stay persistent.
+- Replaced per-command content hashing with a lightweight session freshness
+  snapshot based on relative path, existence, file length, and modified time.
+- Added session-only `TextTokenCache`, deduplicated by raw text hash, and wired
+  it through validation, reference analysis, preview/resolve, generation, and
+  AI context creation.
+- Persistent derived caches currently cover `completion_index`,
+  `reference_graph`, `json_path_index`, `sprite_catalog`, `history_index`, and
+  `stale_report`.
 
 ## Files And Areas To Inspect
 
@@ -39,6 +57,11 @@ The previous handoff about theme presets is stale. The app now has the main AI l
 - `crates/lokate-core/src/staleness.rs`
 - `crates/lokate-core/src/glossary.rs`
 - `crates/lokate-core/src/ai_context.rs`
+- `crates/lokate-core/src/cache.rs`
+- `crates/lokate-core/src/token_cache.rs`
+- `crates/lokate-core/src/generation.rs`
+- `crates/lokate-core/src/references.rs`
+- `crates/lokate-core/src/validation.rs`
 - `crates/lokate-core/src/workspace.rs`
 - `crates/lokate-ai/src/lib.rs`
 - `crates/lokate-desktop/src-tauri/src/lib.rs`
@@ -55,16 +78,24 @@ The implementation was verified during the session with:
 ```powershell
 cargo test -p lokate-core
 cargo test -p lokate-ai
+cargo test -p lokate-db
 cargo check -p lokate-desktop
 npm.cmd run build
+npm.cmd run tauri -- build
 ```
 
-This handoff update is documentation-only, so no new build was run for it.
+The final Tauri build passed after approval for `target\release` writes; the
+first sandboxed attempt failed with Windows access denied on
+`target\release\.cargo-lock`.
 
 ## Open Follow-Ups
 
-1. Add an ignore-errors generation mode. Some validation issues should be warnings and should not block AI generation when the user explicitly chooses to generate anyway.
-2. Add recent workspace shortcuts to the Home page.
-3. Run visual QA for the Changes grid, especially sticky columns, wrapped text, and narrow viewport behavior.
+1. Run a real interactive desktop smoke test with `LOKATE_PERF_LOG=1` and
+   verify repeated validation, references, preview, resolve, and AI context
+   paths show token hits and no `workspace_load` cache read/write.
+2. Continue the frontend component/store extraction described in
+   `system_design.md`.
+3. Consider narrower refresh scopes after mutation once performance logs show
+   the session reload path is a bottleneck.
 4. Test the compact batched AI payload with a real OpenAI key after quota/rate-limit concerns are clear.
 

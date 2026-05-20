@@ -1,8 +1,12 @@
 <script>
   import { onMount, tick } from 'svelte'
-  import { convertFileSrc, invoke } from '@tauri-apps/api/core'
+  import { convertFileSrc } from '@tauri-apps/api/core'
   import { open } from '@tauri-apps/plugin-dialog'
-  import { NucleoMatcher } from 'nucleo-matcher-wasm'
+  import NotificationStack from './lib/components/NotificationStack.svelte'
+  import { invokeCommand as invoke } from './lib/api/tauriClient.js'
+  import { fuzzyFilter, normalizeSearchText, nucleoScoreEntries, searchTerms } from './lib/utils/fuzzy.js'
+  import { findJsonPathPosition, findJsonSearchMatches, jsonSyntaxParts, lineAtOffset, parseJsonText, prettyJson } from './lib/utils/jsonEditor.js'
+  import { virtualWindow } from './lib/utils/virtualList.js'
 
   const JSON_EDITOR_LINE_HEIGHT = 19.8
   const JSON_EDITOR_PADDING_TOP = 14
@@ -259,14 +263,21 @@
   $: jsonDirty = selectedJsonFile ? jsonTextDraft !== prettyJson(selectedJsonFile.value) : false
   $: jsonLines = jsonTextDraft ? jsonTextDraft.split('\n') : ['']
   $: jsonLineCount = jsonLines.length
-  $: jsonVisibleStartIndex = Math.max(0, Math.floor(jsonEditorScrollTop / JSON_EDITOR_LINE_HEIGHT) - JSON_EDITOR_OVERSCAN)
-  $: jsonVisibleCapacity = Math.ceil((jsonEditorHeight || 520) / JSON_EDITOR_LINE_HEIGHT) + JSON_EDITOR_OVERSCAN * 2
-  $: jsonVisibleEndIndex = Math.min(jsonLineCount, jsonVisibleStartIndex + jsonVisibleCapacity)
+  $: jsonVirtualWindow = virtualWindow({
+    total: jsonLineCount,
+    itemHeight: JSON_EDITOR_LINE_HEIGHT,
+    viewportHeight: jsonEditorHeight,
+    scrollTop: jsonEditorScrollTop,
+    overscan: JSON_EDITOR_OVERSCAN,
+    fallbackHeight: 520
+  })
+  $: jsonVisibleStartIndex = jsonVirtualWindow.start
+  $: jsonVisibleEndIndex = jsonVirtualWindow.end
   $: jsonVisibleLines = jsonLines.slice(jsonVisibleStartIndex, jsonVisibleEndIndex)
   $: jsonVisibleText = jsonVisibleLines.join('\n')
   $: jsonVisibleLineNumbers = jsonVisibleLines.map((_, index) => jsonVisibleStartIndex + index + 1)
-  $: jsonVisibleTextTop = jsonVisibleStartIndex * JSON_EDITOR_LINE_HEIGHT - jsonEditorScrollTop
-  $: jsonVisibleGutterTop = JSON_EDITOR_PADDING_TOP + jsonVisibleStartIndex * JSON_EDITOR_LINE_HEIGHT - jsonEditorScrollTop
+  $: jsonVisibleTextTop = jsonVirtualWindow.offset - jsonEditorScrollTop
+  $: jsonVisibleGutterTop = JSON_EDITOR_PADDING_TOP + jsonVirtualWindow.offset - jsonEditorScrollTop
   $: jsonActiveLineTop = JSON_EDITOR_PADDING_TOP + (jsonActiveLine - 1) * JSON_EDITOR_LINE_HEIGHT - jsonEditorScrollTop
   $: filteredJsonFiles = jsonFiles.filter((file) => !jsonSearch.trim() || `${file.key} ${file.path}`.toLowerCase().includes(jsonSearch.trim().toLowerCase()))
   $: filteredSprites = spritesWithUrls.filter((sprite) => !spriteSearch.trim() || `${sprite.name} ${sprite.sheet_path} ${sprite.image_path}`.toLowerCase().includes(spriteSearch.trim().toLowerCase()))
@@ -333,12 +344,19 @@
   $: if (commandPaletteIndex >= filteredCommandPaletteItems.length) {
     commandPaletteIndex = Math.max(0, filteredCommandPaletteItems.length - 1)
   }
-  $: commandPaletteVisibleStartIndex = Math.max(0, Math.floor(commandPaletteScrollTop / COMMAND_PALETTE_ITEM_HEIGHT) - COMMAND_PALETTE_OVERSCAN)
-  $: commandPaletteVisibleCapacity = Math.ceil((commandPaletteResultsHeight || 420) / COMMAND_PALETTE_ITEM_HEIGHT) + COMMAND_PALETTE_OVERSCAN * 2
-  $: commandPaletteVisibleEndIndex = Math.min(filteredCommandPaletteItems.length, commandPaletteVisibleStartIndex + commandPaletteVisibleCapacity)
+  $: commandPaletteVirtualWindow = virtualWindow({
+    total: filteredCommandPaletteItems.length,
+    itemHeight: COMMAND_PALETTE_ITEM_HEIGHT,
+    viewportHeight: commandPaletteResultsHeight,
+    scrollTop: commandPaletteScrollTop,
+    overscan: COMMAND_PALETTE_OVERSCAN,
+    fallbackHeight: 420
+  })
+  $: commandPaletteVisibleStartIndex = commandPaletteVirtualWindow.start
+  $: commandPaletteVisibleEndIndex = commandPaletteVirtualWindow.end
   $: commandPaletteVisibleItems = filteredCommandPaletteItems.slice(commandPaletteVisibleStartIndex, commandPaletteVisibleEndIndex)
-  $: commandPaletteVirtualHeight = filteredCommandPaletteItems.length * COMMAND_PALETTE_ITEM_HEIGHT
-  $: commandPaletteVisibleOffset = commandPaletteVisibleStartIndex * COMMAND_PALETTE_ITEM_HEIGHT
+  $: commandPaletteVirtualHeight = commandPaletteVirtualWindow.totalHeight
+  $: commandPaletteVisibleOffset = commandPaletteVirtualWindow.offset
   $: referenceKeyOptions = fuzzyFilter(
     completionSearchItems.filter((entry) => entry.item.kind === 'reference'),
     referenceKeyInput,
@@ -2905,27 +2923,6 @@
     return `${type} syntax-depth-${Math.min(depth, 5)}`
   }
 
-  function jsonSyntaxParts(value) {
-    const text = value || ''
-    const parts = []
-    const pattern = /"(?:\\.|[^"\\])*"(?=\s*:)|"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b|[{}\[\],:]/g
-    let index = 0
-    for (const match of text.matchAll(pattern)) {
-      const start = match.index ?? 0
-      if (start > index) parts.push({ type: 'plain', value: text.slice(index, start) })
-      const token = match[0]
-      let type = 'punctuation'
-      if (token.startsWith('"')) type = text.slice(start + token.length).match(/^\s*:/) ? 'key' : 'string'
-      else if (/^-?\d/.test(token)) type = 'number'
-      else if (token === 'true' || token === 'false') type = 'boolean'
-      else if (token === 'null') type = 'null'
-      parts.push({ type, value: token })
-      index = start + token.length
-    }
-    if (index < text.length) parts.push({ type: 'plain', value: text.slice(index) })
-    return parts.length ? parts : [{ type: 'plain', value: ' ' }]
-  }
-
   function nextSyntaxIndex(value, start, end) {
     const indexes = ['[:', '[', '{', '<', '::']
       .map((token) => value.indexOf(token, start))
@@ -3826,75 +3823,6 @@
     )
   }
 
-  function fuzzyFilter(entries, queryText, limit) {
-    const q = normalizeSearchText(queryText)
-    if (!q) return entries.slice(0, limit).map((entry) => entry.item)
-    return nucleoScoreEntries(entries, [q], limit).map((entry) => entry.item)
-  }
-
-  function nucleoScoreEntries(entries, patterns, limit) {
-    if (!entries.length) return []
-    const haystacks = entries.map((entry) => normalizeSearchText(entry.search))
-    const matcher = new NucleoMatcher(haystacks, {
-      matchPaths: true,
-      preferPrefix: true,
-      caseMatching: 'ignore',
-      normalization: 'smart'
-    })
-    const best = new Map()
-    try {
-      for (const pattern of patterns) {
-        const query = normalizeSearchText(pattern)
-        if (!query) continue
-        let result = null
-        try {
-          result = matcher.matchPatternIndexed(query, {
-            maxResults: limit,
-            caseMatching: 'ignore',
-            normalization: 'smart'
-          })
-        } catch {
-          result = matcher.matchLiteralIndexed(query, 'fuzzy', {
-            maxResults: limit,
-            caseMatching: 'ignore',
-            normalization: 'smart'
-          })
-        }
-        const indices = result?.indices || []
-        const scores = result?.scores || []
-        for (let position = 0; position < indices.length; position += 1) {
-          const index = indices[position]
-          const score = Number(scores[position] || 0)
-          const current = best.get(index)
-          if (!current || score > current.score) {
-            best.set(index, { item: entries[index].item, score, index })
-          }
-        }
-      }
-    } finally {
-      matcher.free?.()
-    }
-    return [...best.values()].sort((left, right) =>
-      right.score - left.score
-      || left.index - right.index
-    ).slice(0, limit)
-  }
-
-  function normalizeSearchText(value) {
-    return (value || '')
-      .toString()
-      .normalize('NFKD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .trim()
-  }
-
-  function searchTerms(value) {
-    return normalizeSearchText(value)
-      .split(/[\s#._:/\\\-[\](){}]+/)
-      .filter(Boolean)
-  }
-
   async function updateSourceRef(value) {
     newSourceRef = value
     const parsed = parseSourceRef(value)
@@ -4255,56 +4183,12 @@
     return (value || '').split('.').filter(Boolean)
   }
 
-  function escapeRegExp(value) {
-    return (value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  }
-
-  function prettyJson(value) {
-    return JSON.stringify(value ?? null, null, 2)
-  }
-
-  function parseJsonText(value) {
-    try {
-      return { ok: true, value: JSON.parse(value || 'null'), error: '' }
-    } catch (error) {
-      return { ok: false, value: null, error: error?.message || 'Invalid JSON' }
-    }
-  }
-
   function scheduleJsonValidation() {
     if (jsonValidationTimer) clearTimeout(jsonValidationTimer)
     jsonValidationTimer = setTimeout(() => {
       jsonParseResult = parseJsonText(jsonTextDraft)
       jsonValidationTimer = null
     }, 120)
-  }
-
-  function lineAtOffset(text, offset) {
-    return (text.slice(0, Math.max(0, offset)).match(/\n/g)?.length || 0) + 1
-  }
-
-  function lineStartOffset(text, lineNumber) {
-    if (lineNumber <= 1) return 0
-    let line = 1
-    for (let index = 0; index < text.length; index += 1) {
-      if (text[index] === '\n') {
-        line += 1
-        if (line === lineNumber) return index + 1
-      }
-    }
-    return text.length
-  }
-
-  function findJsonSearchMatches(text, query, limit = 1200) {
-    const q = (query || '').trim()
-    if (!q) return []
-    const matches = []
-    const pattern = new RegExp(escapeRegExp(q), 'gi')
-    for (const match of text.matchAll(pattern)) {
-      matches.push({ offset: match.index ?? 0, length: match[0].length })
-      if (matches.length >= limit) break
-    }
-    return matches
   }
 
   function updateJsonSearchMatches(focusFirst = false) {
@@ -4343,53 +4227,6 @@
     revealJsonOffset(match.offset, match.length, { focusEditor: false })
   }
 
-  function findJsonPathPosition(text, path) {
-    if (!path?.length) return { line: 1, column: 0, offset: 0 }
-    const lines = text.split('\n')
-    let startLine = 0
-    let foundLine = -1
-    let foundColumn = 0
-    for (let depth = 0; depth < path.length; depth += 1) {
-      const part = String(path[depth])
-      const indent = ' '.repeat((depth + 1) * 2)
-      foundLine = -1
-      if (/^\d+$/.test(part)) {
-        const targetIndex = Number(part)
-        let seen = -1
-        const childIndent = indent.length
-        for (let index = startLine; index < lines.length; index += 1) {
-          const line = lines[index]
-          const leading = line.match(/^\s*/)?.[0]?.length || 0
-          if (leading < childIndent && index > startLine) break
-          if (leading === childIndent && !/^\s*[\]}]/.test(line)) {
-            seen += 1
-            if (seen === targetIndex) {
-              foundLine = index
-              foundColumn = leading
-              break
-            }
-          }
-        }
-      } else {
-        const keyPattern = new RegExp(`^${escapeRegExp(indent)}"${escapeRegExp(part)}"\\s*:`)
-        for (let index = startLine; index < lines.length; index += 1) {
-          const line = lines[index]
-          const leading = line.match(/^\s*/)?.[0]?.length || 0
-          if (leading < indent.length && index > startLine) break
-          if (keyPattern.test(line)) {
-            foundLine = index
-            foundColumn = line.indexOf(`"${part}"`)
-            break
-          }
-        }
-      }
-      if (foundLine < 0) return null
-      startLine = foundLine + 1
-    }
-    const offset = lineStartOffset(text, foundLine + 1) + Math.max(0, foundColumn)
-    return { line: foundLine + 1, column: foundColumn, offset }
-  }
-
   async function revealJsonOffset(offset, length = 0, options = {}) {
     await tick()
     if (!jsonEditorTextarea) return
@@ -4413,7 +4250,7 @@
       return
     }
     await tick()
-    const position = findJsonPathPosition(jsonTextDraft, path)
+    const position = findJsonPathPosition(jsonTextDraft, path, selectedJsonFile?.paths || [])
     if (!position) {
       jsonPathSearch = path[path.length - 1] || path.join('.')
       updateJsonSearchMatches(true)
@@ -5133,14 +4970,7 @@
   on:keydown={handleGlobalKeydown}
 />
 
-<div class="notification-stack" aria-live="polite">
-  {#each notifications as item (item.id)}
-    <button class="toast {item.kind}" on:click={() => removeNotification(item.id)}>
-      <span>{item.kind}</span>
-      <strong>{item.message}</strong>
-    </button>
-  {/each}
-</div>
+<NotificationStack {notifications} on:remove={(event) => removeNotification(event.detail)} />
 
 <main class:translator={role === 'translator'} data-input-layer="app">
   {#if commandPaletteOpen}

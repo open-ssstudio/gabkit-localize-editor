@@ -5,7 +5,8 @@ use crate::history::{
     source_revision_for_entry, source_text, HistoryEvent,
 };
 use crate::parser::{parse_text, placeholders, Token};
-use crate::references::{analyze_value_references, ReferenceTarget};
+use crate::references::{analyze_value_references_from_analysis, ReferenceTarget};
+use crate::token_cache::{TextTokenCache, TokenAnalysis, TokenLocation};
 use crate::workspace::{update_translator_cell_with_origin, Result, Workspace, WorkspaceError};
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
@@ -127,6 +128,23 @@ pub fn build_ai_context(
     row_key: &str,
     target_language: &str,
 ) -> Result<AiContextPacket> {
+    let mut token_cache = TextTokenCache::from_workspace(workspace);
+    build_ai_context_with_tokens(
+        workspace,
+        &mut token_cache,
+        table_key,
+        row_key,
+        target_language,
+    )
+}
+
+pub fn build_ai_context_with_tokens(
+    workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
+    table_key: &str,
+    row_key: &str,
+    target_language: &str,
+) -> Result<AiContextPacket> {
     ensure_ai_seed_files(&workspace.root)?;
     let table = workspace
         .table(table_key)
@@ -142,6 +160,17 @@ pub fn build_ai_context(
         .get(row_key)
         .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
     let source = source_text(workspace, entry);
+    let source_analysis = if entry.values.contains_key(&workspace.source_language) {
+        token_cache.analysis_for_location_or_text(
+            &TokenLocation::language(&table.key, &entry.key, &workspace.source_language),
+            &source,
+        )
+    } else if entry.format.is_some() {
+        token_cache
+            .analysis_for_location_or_text(&TokenLocation::format(&table.key, &entry.key), &source)
+    } else {
+        token_cache.analysis_for_text(&source)
+    };
     let glossary = load_glossary(workspace)?;
     let glossary = relevant_glossary_terms(&glossary, &source, target_language)
         .into_iter()
@@ -170,11 +199,17 @@ pub fn build_ai_context(
             .get(target_language)
             .cloned()
             .unwrap_or_default(),
-        syntax_tokens: parse_text(&source),
-        placeholders: placeholders(&source),
+        syntax_tokens: source_analysis.tokens.clone(),
+        placeholders: source_analysis.placeholders.clone(),
         game_context: read_game_context(workspace)?,
         context_files: read_context_files(workspace)?,
-        references: reference_context(workspace, &table.key, &entry.key, target_language, &source),
+        references: reference_context_with_tokens(
+            workspace,
+            &table.key,
+            &entry.key,
+            target_language,
+            &source_analysis,
+        ),
         source_text: source,
         glossary,
     })
@@ -477,33 +512,47 @@ fn read_context_files(workspace: &Workspace) -> Result<Vec<AiContextFile>> {
     Ok(files)
 }
 
-fn reference_context(
+fn reference_context_with_tokens(
     workspace: &Workspace,
     table: &str,
     key: &str,
     language: &str,
-    source: &str,
+    source_analysis: &TokenAnalysis,
 ) -> Vec<AiReferenceContext> {
-    analyze_value_references(workspace, table, key, &workspace.source_language, source)
-        .into_iter()
-        .filter_map(|edge| match edge.to {
-            ReferenceTarget::Csv { table, key } if edge.status == "ok" => {
-                let entry = workspace.entry(&table, &key)?;
-                Some(AiReferenceContext {
-                    table,
-                    key,
-                    source_text: entry
-                        .values
-                        .get(&workspace.source_language)
-                        .cloned()
-                        .or_else(|| entry.format.clone())
-                        .unwrap_or_default(),
-                    target_text: entry.values.get(language).cloned().unwrap_or_default(),
-                })
-            }
-            _ => None,
-        })
-        .collect()
+    analyze_value_references_from_analysis(
+        workspace,
+        table,
+        key,
+        &workspace.source_language,
+        source_analysis,
+    )
+    .into_iter()
+    .filter_map(|edge| reference_context_edge(workspace, language, edge))
+    .collect()
+}
+
+fn reference_context_edge(
+    workspace: &Workspace,
+    language: &str,
+    edge: crate::references::ReferenceEdge,
+) -> Option<AiReferenceContext> {
+    match edge.to {
+        ReferenceTarget::Csv { table, key } if edge.status == "ok" => {
+            let entry = workspace.entry(&table, &key)?;
+            Some(AiReferenceContext {
+                table,
+                key,
+                source_text: entry
+                    .values
+                    .get(&workspace.source_language)
+                    .cloned()
+                    .or_else(|| entry.format.clone())
+                    .unwrap_or_default(),
+                target_text: entry.values.get(language).cloned().unwrap_or_default(),
+            })
+        }
+        _ => None,
+    }
 }
 
 #[cfg(test)]
