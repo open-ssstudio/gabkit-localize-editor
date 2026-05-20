@@ -7,10 +7,11 @@ under `.agent/tasks/`.
 | --- | --- | --- | --- | --- | --- |
 | 000 | Done | scaffold | none | `.agent/tasks/task-000-example.md` | See `.agent/handoffs/2026-05-19-task-000-agent-scaffold.md`. |
 | 001 | Done | Codex | `codex/command-palette-shortcuts` | `.agent/tasks/task-001-command-palette-shortcuts.md` | See `.agent/handoffs/2026-05-19-task-001-command-palette-shortcuts.md`. |
+| 003 | Done | Codex | `codex/visual-refactor-high-contrast` | `.agent/tasks/task-003-visual-system-refactor.md` | See `.agent/handoffs/2026-05-20-task-003-visual-system-refactor.md`. |
 
 ## Next Task Number
 
-Use `002` for the next real task.
+Use `004` for the next real task.
 
 ## Update Rules
 

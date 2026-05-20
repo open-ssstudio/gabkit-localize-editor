@@ -7,7 +7,7 @@
   const JSON_EDITOR_LINE_HEIGHT = 19.8
   const JSON_EDITOR_PADDING_TOP = 14
   const JSON_EDITOR_OVERSCAN = 8
-  const COMMAND_PALETTE_ITEM_HEIGHT = 54
+  const COMMAND_PALETTE_ITEM_HEIGHT = 50
   const COMMAND_PALETTE_OVERSCAN = 6
   const themeOptions = [
     { id: 'catppuccin', label: 'Catppuccin Mocha' },
