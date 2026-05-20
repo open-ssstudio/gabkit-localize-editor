@@ -1,0 +1,133 @@
+# Lokate System Design
+
+This document is the source of truth for agents changing Lokate architecture.
+Keep it current when refactoring crate boundaries, cache behavior, command
+contracts, or syntax rules.
+
+## Product Invariants
+
+- Workspace CSV/JSON files are the canonical localization data.
+- `.lokate/history`, `.lokate/releases`, and `.lokate/ai` are tracked project
+  metadata.
+- `.lokate/cache`, `.lokate/snapshots`, `.lokate/imports`, `.lokate/exports`,
+  local databases, and local settings are machine-local state and are ignored by
+  Git.
+- Cache files are disposable. Missing, stale, corrupt, or old-schema cache data
+  must rebuild silently and must never block the app.
+- Lokate syntax is currently `Lokate Syntax v1`. Do not change syntax without a
+  documented migration path and compatibility note.
+
+## Crate Boundaries
+
+- `lokate-core`: pure workspace logic: loading, parsing, generation,
+  validation, references, releases, history, cache keys, and reusable indexes.
+- `lokate-ai`: OpenAI request and response shaping only. It should not own
+  workspace mutation or UI policy.
+- `lokate-db`: local SQLite workflow metadata only. It is not canonical
+  translation storage.
+- `lokate-desktop/src-tauri`: Tauri command surface, workspace session cache,
+  local app settings, filesystem orchestration, and command response shaping.
+- `lokate-desktop/src`: UI shell, feature views, state stores, command palette,
+  notifications, and API wrapper.
+
+## Cache Policy
+
+- Persistent cache root: `.lokate/cache/v1/`.
+- Cache key inputs:
+  - cache schema version
+  - cache kind
+  - dependency fingerprint
+  - command options that affect output
+- Fingerprints must hash relative file paths and file contents. Do not trust
+  timestamps alone for correctness.
+- Cache format is JSON first for debuggability. Binary formats require a
+  separate design update.
+- Cache writes must be atomic: write a temporary file in the target directory,
+  then rename it into place.
+- Old cache files are never migrated. Bump the cache schema version when parser,
+  model, or index semantics change.
+- Cache pruning is for disk usage only. Correctness must come from cache keys.
+- Do not persist the entire loaded `Workspace`. Cold session load reads
+  canonical files directly; persistent caches are only for derived indexes whose
+  rebuild cost is worth the extra fingerprint/read/deserialize work.
+- Parsed Lokate syntax tokens are session memory only. Build the token index
+  once after `Workspace::load`, deduplicate by raw text hash, and reuse it from
+  validation, reference analysis, preview/generation, and AI context commands.
+
+## Backend Session Model
+
+The desktop backend should use a Tauri-managed workspace session cache instead
+of loading the workspace from disk for every command.
+
+- One `WorkspaceSessionStore` owns sessions keyed by workspace root.
+- Each `WorkspaceSession` contains the loaded `Workspace`, a lightweight
+  dependency snapshot, an optional content fingerprint for derived cache keys,
+  a memory token index, derived indexes, diagnostics, open time, and last-use
+  time.
+- Read-only commands use cached sessions.
+- Mutating commands write canonical files first, then refresh the affected
+  session scope.
+- External edits are detected with file existence, length, and modified-time
+  snapshots on session access. Full content fingerprints are recomputed only
+  when reading or writing persistent derived caches.
+
+Refresh scopes:
+
+- `All`
+- `Tables`
+- `Json`
+- `Styles`
+- `Sprites`
+- `History`
+- `AiMetadata`
+
+## Persistent Derived Indexes
+
+The following data may be cached under `.lokate/cache/v1/`:
+
+- `completion_index`: CSV reference items, JSON reference items, labels, and
+  previews.
+- `reference_graph`: outgoing/incoming edges, broken refs, and recursive refs.
+- `json_path_index`: JSON file key, path, scalar preview, and optional line hint.
+- `sprite_catalog`: sprite name, sheet path, image path, x/y/w/h.
+- `history_index`: compact entry UID/source/language revision map derived from
+  `.lokate/history/state.json`.
+
+## Frontend Architecture Rules
+
+- `App.svelte` should be a thin shell. Feature logic belongs in stores,
+  utilities, and feature components.
+- No async work in reactive `$:` blocks.
+- Large lists must be virtualized: rows, command palette results, JSON editor
+  lines, sprite grids, and changes grid rows.
+- Expensive derived data should be memoized by explicit version counters.
+- Preview/render calls must debounce and ignore stale responses.
+- Notifications are non-blocking. Token usage logs are UI-session state, not
+  persistent workspace cache.
+
+## Performance Observability
+
+Set `LOKATE_PERF_LOG=1` to print backend timing logs for expensive operations.
+Use stable labels:
+
+- `workspace.load.cold`
+- `cache.read`
+- `cache.write`
+- `tokens.index`
+- `tokens.hit`
+- `tokens.miss`
+- `completion.index`
+- `references.graph`
+- `validation.full`
+- `stale.report`
+- `ai.context`
+
+## Agent Checklist
+
+Before changing architecture:
+
+1. Read this file, `AGENTS.md`, and `CODEX_HANDOFF.md`.
+2. Keep canonical data and cache data separate.
+3. Add or update tests for cache invalidation and stale response behavior.
+4. Run the narrowest relevant checks, then the full checks before handoff.
+5. Do not revert unrelated user or agent changes.

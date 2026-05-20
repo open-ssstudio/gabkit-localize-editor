@@ -1,7 +1,8 @@
 use crate::diagnostics::Severity;
-use crate::parser::{parse_text, Token};
+use crate::parser::Token;
 use crate::references::json_path;
-use crate::validation::validate_workspace;
+use crate::token_cache::TextTokenCache;
+use crate::validation::validate_workspace_with_tokens;
 use crate::workspace::{atomic_write, Workspace, WorkspaceError};
 use csv::WriterBuilder;
 use serde::{Deserialize, Serialize};
@@ -25,7 +26,16 @@ pub fn generate_workspace(
     workspace: &Workspace,
     ignore_errors: bool,
 ) -> crate::workspace::Result<GenerateResult> {
-    let report = validate_workspace(workspace);
+    let mut token_cache = TextTokenCache::from_workspace(workspace);
+    generate_workspace_with_tokens(workspace, ignore_errors, &mut token_cache)
+}
+
+pub fn generate_workspace_with_tokens(
+    workspace: &Workspace,
+    ignore_errors: bool,
+    token_cache: &mut TextTokenCache,
+) -> crate::workspace::Result<GenerateResult> {
+    let report = validate_workspace_with_tokens(workspace, token_cache);
     if report
         .diagnostics
         .iter()
@@ -72,18 +82,20 @@ pub fn generate_workspace(
             let Some(entry) = table.entries.get(key) else {
                 continue;
             };
-            let placeholder_map = source_placeholder_map(
+            let placeholder_map = source_placeholder_map_with_tokens(
                 entry
                     .values
                     .get(&workspace.source_language)
                     .map(String::as_str)
                     .unwrap_or_default(),
+                token_cache,
             );
             let mut record = vec![entry.key.clone(), entry.id.clone()];
             for language in &workspace.languages {
                 let value = entry.values.get(language).cloned().unwrap_or_default();
                 let value = compile_placeholders(&value, &placeholder_map);
-                let value = resolve_value(workspace, &table.key, &value, language);
+                let value =
+                    resolve_value_with_tokens(workspace, token_cache, &table.key, &value, language);
                 record.push(value);
             }
             writer.write_record(record)?;
@@ -110,11 +122,31 @@ pub fn resolve_value(
     value: &str,
     language: &str,
 ) -> String {
-    resolve_value_internal(workspace, current_table, current_table, value, language, 0)
+    let mut token_cache = TextTokenCache::from_workspace(workspace);
+    resolve_value_with_tokens(workspace, &mut token_cache, current_table, value, language)
+}
+
+pub fn resolve_value_with_tokens(
+    workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
+    current_table: &str,
+    value: &str,
+    language: &str,
+) -> String {
+    resolve_value_internal(
+        workspace,
+        token_cache,
+        current_table,
+        current_table,
+        value,
+        language,
+        0,
+    )
 }
 
 fn resolve_value_internal(
     workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
     resolving_table: &str,
     style_table: &str,
     value: &str,
@@ -127,7 +159,7 @@ fn resolve_value_internal(
 
     let mut output = String::new();
     let mut style_stack = Vec::new();
-    for token in parse_text(value) {
+    for token in token_cache.analysis_for_text(value).tokens {
         match token {
             Token::Literal { value, .. } | Token::Placeholder { raw: value, .. } => {
                 output.push_str(&value)
@@ -145,6 +177,7 @@ fn resolve_value_internal(
                         .unwrap_or_default();
                     let nested = resolve_value_internal(
                         workspace,
+                        token_cache,
                         &table,
                         style_table,
                         &replacement,
@@ -175,6 +208,7 @@ fn resolve_value_internal(
             Token::FormatExpression { format, args, .. } => {
                 let template = resolve_value_internal(
                     workspace,
+                    token_cache,
                     resolving_table,
                     style_table,
                     &format,
@@ -186,6 +220,7 @@ fn resolve_value_internal(
                     .map(|arg| {
                         resolve_value_internal(
                             workspace,
+                            token_cache,
                             resolving_table,
                             style_table,
                             arg,
@@ -194,7 +229,11 @@ fn resolve_value_internal(
                         )
                     })
                     .collect::<Vec<_>>();
-                output.push_str(&apply_format_args(&template, &resolved_args));
+                output.push_str(&apply_format_args_with_tokens(
+                    &template,
+                    &resolved_args,
+                    token_cache,
+                ));
             }
             Token::StyleOpen { style, raw, .. } => {
                 let style = style.or_else(|| {
@@ -222,10 +261,13 @@ fn resolve_value_internal(
     output
 }
 
-fn source_placeholder_map(source: &str) -> BTreeMap<String, String> {
+fn source_placeholder_map_with_tokens(
+    source: &str,
+    token_cache: &mut TextTokenCache,
+) -> BTreeMap<String, String> {
     let mut map = BTreeMap::new();
     let mut next = 0usize;
-    for token in parse_text(source) {
+    for token in token_cache.analysis_for_text(source).tokens {
         if let Token::Placeholder { raw, .. } = token {
             map.entry(raw).or_insert_with(|| {
                 let value = format!("{{{next}}}");
@@ -245,14 +287,24 @@ fn compile_placeholders(value: &str, map: &BTreeMap<String, String>) -> String {
     output
 }
 
+#[cfg(test)]
 fn apply_format_args(template: &str, args: &[String]) -> String {
+    let mut token_cache = TextTokenCache::new();
+    apply_format_args_with_tokens(template, args, &mut token_cache)
+}
+
+fn apply_format_args_with_tokens(
+    template: &str,
+    args: &[String],
+    token_cache: &mut TextTokenCache,
+) -> String {
     let mut output = template.to_string();
     for (index, arg) in args.iter().enumerate() {
         output = output.replace(&format!("{{{index}}}"), arg);
     }
 
     let mut ordered_names = Vec::new();
-    for token in parse_text(template) {
+    for token in token_cache.analysis_for_text(template).tokens {
         if let Token::Placeholder { name, .. } = token {
             if !ordered_names.contains(&name) {
                 ordered_names.push(name);

@@ -94,6 +94,16 @@ error because the generated DLL export table becomes too large.
 Tauri also requires `crates/lokate-desktop/src-tauri/icons/icon.ico` for Windows
 resource generation.
 
+## CI/CD
+
+The GitHub Actions workflow in `.github/workflows/release-build.yml` runs on
+pushes to `main` and manual dispatch. It builds the Windows release executable,
+uploads a zipped artifact, generates a changelog from the pushed commit range,
+and posts the build result to Discord.
+
+Set the repository secret `DISCORD_WEBHOOK` to the Discord channel webhook URL
+before relying on notifications.
+
 ## Crates
 
 - `lokate-core`: workspace loading, parsing, validation, reference analysis,

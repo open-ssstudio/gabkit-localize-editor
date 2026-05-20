@@ -210,9 +210,11 @@ impl Workspace {
 
     pub fn table(&self, table: &str) -> Option<&StringTable> {
         let key = table.to_lowercase();
-        self.tables
-            .get(&key)
-            .or_else(|| self.aliases.get(&key).and_then(|canonical| self.tables.get(canonical)))
+        self.tables.get(&key).or_else(|| {
+            self.aliases
+                .get(&key)
+                .and_then(|canonical| self.tables.get(canonical))
+        })
     }
 
     pub fn table_mut(&mut self, table: &str) -> Option<&mut StringTable> {

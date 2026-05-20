@@ -1,9 +1,11 @@
 use crate::diagnostics::{Diagnostic, DiagnosticReport, Severity};
 use crate::glossary::{glossary_diagnostics, load_glossary};
 use crate::history::{ai_dir, source_text};
-use crate::parser::{parse_text, placeholders, Token};
-use crate::references::build_reference_report;
+use crate::references::build_reference_report_with_tokens;
 use crate::staleness::stale_report;
+use crate::token_cache::{
+    placeholder_set_from_analysis, TextTokenCache, TokenAnalysis, TokenLocation,
+};
 use crate::workspace::Workspace;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
@@ -27,11 +29,19 @@ pub struct PlaceholderMapping {
 }
 
 pub fn validate_workspace(workspace: &Workspace) -> DiagnosticReport {
+    let mut token_cache = TextTokenCache::from_workspace(workspace);
+    validate_workspace_with_tokens(workspace, &mut token_cache)
+}
+
+pub fn validate_workspace_with_tokens(
+    workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
+) -> DiagnosticReport {
     let mut report = workspace.load_report.clone();
-    validate_syntax(workspace, &mut report);
+    validate_syntax(workspace, &mut report, token_cache);
     validate_sprites(workspace, &mut report);
-    validate_placeholders(workspace, &mut report);
-    validate_references(workspace, &mut report);
+    validate_placeholders(workspace, &mut report, token_cache);
+    validate_references(workspace, &mut report, token_cache);
     validate_stale_translations(workspace, &mut report);
     validate_glossary_terms(workspace, &mut report);
     report
@@ -39,6 +49,25 @@ pub fn validate_workspace(workspace: &Workspace) -> DiagnosticReport {
 
 pub fn preview_row(
     workspace: &Workspace,
+    table_key: &str,
+    row_key: &str,
+    language: &str,
+    draft_value: Option<&str>,
+) -> crate::workspace::Result<PreviewResult> {
+    let mut token_cache = TextTokenCache::from_workspace(workspace);
+    preview_row_with_tokens(
+        workspace,
+        &mut token_cache,
+        table_key,
+        row_key,
+        language,
+        draft_value,
+    )
+}
+
+pub fn preview_row_with_tokens(
+    workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
     table_key: &str,
     row_key: &str,
     language: &str,
@@ -63,21 +92,51 @@ pub fn preview_row(
         .unwrap_or_default();
 
     let mut diagnostics = Vec::new();
-    for token in parse_text(&editable) {
-        if let Token::Malformed {
-            message, span, raw, ..
-        } = token
-        {
-            diagnostics.push(
-                Diagnostic::error("malformed_syntax", format!("{message}: {raw}"))
-                    .at_entry(&table.key, row_key, Some(language))
-                    .at_span(span),
-            );
-        }
+    let editable_analysis = if draft_value.is_some() {
+        token_cache.analysis_for_text(&editable)
+    } else if entry.values.contains_key(language) {
+        token_cache.analysis_for_location_or_text(
+            &TokenLocation::language(&table.key, row_key, language),
+            &editable,
+        )
+    } else if entry.format.is_some() {
+        token_cache
+            .analysis_for_location_or_text(&TokenLocation::format(&table.key, row_key), &editable)
+    } else {
+        token_cache.analysis_for_text(&editable)
+    };
+    for malformed in editable_analysis.malformed {
+        diagnostics.push(
+            Diagnostic::error(
+                "malformed_syntax",
+                format!("{}: {}", malformed.message, malformed.raw),
+            )
+            .at_entry(&table.key, row_key, Some(language))
+            .at_span(malformed.span),
+        );
     }
 
-    let output_value = crate::generation::resolve_value(workspace, &table.key, &editable, language);
-    let mappings = placeholder_mappings(&source_value);
+    let output_value = crate::generation::resolve_value_with_tokens(
+        workspace,
+        token_cache,
+        &table.key,
+        &editable,
+        language,
+    );
+    let source_analysis = if entry.values.contains_key(&workspace.source_language) {
+        token_cache.analysis_for_location_or_text(
+            &TokenLocation::language(&table.key, row_key, &workspace.source_language),
+            &source_value,
+        )
+    } else if entry.format.is_some() {
+        token_cache.analysis_for_location_or_text(
+            &TokenLocation::format(&table.key, row_key),
+            &source_value,
+        )
+    } else {
+        token_cache.analysis_for_text(&source_value)
+    };
+    let mappings = placeholder_mappings(&source_analysis);
     Ok(PreviewResult {
         table: table.key.clone(),
         key: row_key.to_string(),
@@ -89,14 +148,26 @@ pub fn preview_row(
     })
 }
 
-fn validate_syntax(workspace: &Workspace, report: &mut DiagnosticReport) {
+fn validate_syntax(
+    workspace: &Workspace,
+    report: &mut DiagnosticReport,
+    token_cache: &mut TextTokenCache,
+) {
     for table in workspace.tables.values() {
         for entry in table.entries.values() {
             for (language, value) in &entry.values {
-                validate_value_syntax(report, &table.key, &entry.key, Some(language), value);
+                let analysis = token_cache.analysis_for_location_or_text(
+                    &TokenLocation::language(&table.key, &entry.key, language),
+                    value,
+                );
+                validate_value_syntax(report, &table.key, &entry.key, Some(language), &analysis);
             }
             if let Some(format) = &entry.format {
-                validate_value_syntax(report, &table.key, &entry.key, None, format);
+                let analysis = token_cache.analysis_for_location_or_text(
+                    &TokenLocation::format(&table.key, &entry.key),
+                    format,
+                );
+                validate_value_syntax(report, &table.key, &entry.key, None, &analysis);
             }
         }
     }
@@ -107,23 +178,25 @@ fn validate_value_syntax(
     table: &str,
     key: &str,
     language: Option<&str>,
-    value: &str,
+    analysis: &TokenAnalysis,
 ) {
-    for token in parse_text(value) {
-        if let Token::Malformed {
-            message, raw, span, ..
-        } = token
-        {
-            report.push(
-                Diagnostic::error("malformed_syntax", format!("{message}: {raw}"))
-                    .at_entry(table, key, language)
-                    .at_span(span),
-            );
-        }
+    for malformed in &analysis.malformed {
+        report.push(
+            Diagnostic::error(
+                "malformed_syntax",
+                format!("{}: {}", malformed.message, malformed.raw),
+            )
+            .at_entry(table, key, language)
+            .at_span(malformed.span),
+        );
     }
 }
 
-fn validate_placeholders(workspace: &Workspace, report: &mut DiagnosticReport) {
+fn validate_placeholders(
+    workspace: &Workspace,
+    report: &mut DiagnosticReport,
+    token_cache: &mut TextTokenCache,
+) {
     for table in workspace
         .tables
         .values()
@@ -133,7 +206,11 @@ fn validate_placeholders(workspace: &Workspace, report: &mut DiagnosticReport) {
             let Some(source) = entry.values.get(&workspace.source_language) else {
                 continue;
             };
-            let source_set = placeholder_set(source);
+            let source_analysis = token_cache.analysis_for_location_or_text(
+                &TokenLocation::language(&table.key, &entry.key, &workspace.source_language),
+                source,
+            );
+            let source_set = placeholder_set_from_analysis(&source_analysis);
             for language in &workspace.languages {
                 if language == &workspace.source_language {
                     continue;
@@ -148,7 +225,11 @@ fn validate_placeholders(workspace: &Workspace, report: &mut DiagnosticReport) {
                     );
                     continue;
                 }
-                let target_set = placeholder_set(target);
+                let target_analysis = token_cache.analysis_for_location_or_text(
+                    &TokenLocation::language(&table.key, &entry.key, language),
+                    target,
+                );
+                let target_set = placeholder_set_from_analysis(&target_analysis);
                 for missing in source_set.difference(&target_set) {
                     report.push(
                         Diagnostic::error(
@@ -330,8 +411,12 @@ fn levenshtein(a: &str, b: &str) -> usize {
     costs[b.chars().count()]
 }
 
-fn validate_references(workspace: &Workspace, report: &mut DiagnosticReport) {
-    let refs = build_reference_report(workspace);
+fn validate_references(
+    workspace: &Workspace,
+    report: &mut DiagnosticReport,
+    token_cache: &mut TextTokenCache,
+) {
+    let refs = build_reference_report_with_tokens(workspace, token_cache);
     for edge in refs.broken {
         let severity = match edge.status.as_str() {
             "malformed" => Severity::Error,
@@ -409,13 +494,10 @@ fn validate_glossary_terms(workspace: &Workspace, report: &mut DiagnosticReport)
     }
 }
 
-fn placeholder_set(value: &str) -> BTreeSet<String> {
-    placeholders(value).into_iter().collect()
-}
-
-fn placeholder_mappings(source: &str) -> Vec<PlaceholderMapping> {
-    placeholders(source)
-        .into_iter()
+fn placeholder_mappings(source: &TokenAnalysis) -> Vec<PlaceholderMapping> {
+    source
+        .placeholders
+        .iter()
         .enumerate()
         .map(|(index, placeholder)| PlaceholderMapping {
             placeholder: format!("{{{index}}}"),

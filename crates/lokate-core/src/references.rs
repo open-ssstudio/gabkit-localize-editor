@@ -1,4 +1,5 @@
 use crate::parser::{parse_text, Token};
+use crate::token_cache::{TextTokenCache, TokenAnalysis, TokenLocation};
 use crate::workspace::Workspace;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -56,15 +57,27 @@ pub struct KeyReferenceReport {
 }
 
 pub fn build_reference_report(workspace: &Workspace) -> ReferenceReport {
+    let mut token_cache = TextTokenCache::from_workspace(workspace);
+    build_reference_report_with_tokens(workspace, &mut token_cache)
+}
+
+pub fn build_reference_report_with_tokens(
+    workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
+) -> ReferenceReport {
     let mut report = ReferenceReport::default();
     let mut incoming_csv = BTreeSet::new();
 
     for table in workspace.tables.values() {
         for entry in table.entries.values() {
             for (language, value) in &entry.values {
-                for edge in
-                    analyze_value_references(workspace, &table.key, &entry.key, language, value)
-                {
+                let analysis = token_cache.analysis_for_location_or_text(
+                    &TokenLocation::language(&table.key, &entry.key, language),
+                    value,
+                );
+                for edge in analyze_value_references_from_analysis(
+                    workspace, &table.key, &entry.key, language, &analysis,
+                ) {
                     if matches!(edge.to, ReferenceTarget::Csv { .. }) && edge.status == "ok" {
                         if let ReferenceTarget::Csv { table, key } = &edge.to {
                             incoming_csv.insert(format!("{table}#{key}"));
@@ -77,8 +90,13 @@ pub fn build_reference_report(workspace: &Workspace) -> ReferenceReport {
                 }
             }
             if let Some(format) = &entry.format {
-                for edge in analyze_value_references(workspace, &table.key, &entry.key, "", format)
-                {
+                let analysis = token_cache.analysis_for_location_or_text(
+                    &TokenLocation::format(&table.key, &entry.key),
+                    format,
+                );
+                for edge in analyze_value_references_from_analysis(
+                    workspace, &table.key, &entry.key, "", &analysis,
+                ) {
                     if edge.status != "ok" {
                         report.broken.push(edge.clone());
                     }
@@ -105,8 +123,18 @@ pub fn build_reference_report(workspace: &Workspace) -> ReferenceReport {
 }
 
 pub fn key_reference_report(workspace: &Workspace, table: &str, key: &str) -> KeyReferenceReport {
+    let mut token_cache = TextTokenCache::from_workspace(workspace);
+    key_reference_report_with_tokens(workspace, table, key, &mut token_cache)
+}
+
+pub fn key_reference_report_with_tokens(
+    workspace: &Workspace,
+    table: &str,
+    key: &str,
+    token_cache: &mut TextTokenCache,
+) -> KeyReferenceReport {
     let key_id = format!("{}#{}", table.to_lowercase(), key);
-    let report = build_reference_report(workspace);
+    let report = build_reference_report_with_tokens(workspace, token_cache);
     let outgoing = report
         .edges
         .iter()
@@ -144,13 +172,27 @@ pub fn analyze_value_references(
     language: &str,
     value: &str,
 ) -> Vec<ReferenceEdge> {
+    let analysis = TokenAnalysis {
+        tokens: parse_text(value),
+        ..TokenAnalysis::default()
+    };
+    analyze_value_references_from_analysis(workspace, table, key, language, &analysis)
+}
+
+pub fn analyze_value_references_from_analysis(
+    workspace: &Workspace,
+    table: &str,
+    key: &str,
+    language: &str,
+    analysis: &TokenAnalysis,
+) -> Vec<ReferenceEdge> {
     let from = EntryId {
         table: table.to_string(),
         key: key.to_string(),
         language: language.to_string(),
     };
     let mut edges = Vec::new();
-    for token in parse_text(value) {
+    for token in &analysis.tokens {
         match token {
             Token::CsvReference {
                 table,
@@ -160,15 +202,20 @@ pub fn analyze_value_references(
             } => {
                 let status = match workspace.table(&table) {
                     None => "missing_table",
-                    Some(target_table) if !target_table.entries.contains_key(&key) => "missing_key",
+                    Some(target_table) if !target_table.entries.contains_key(key.as_str()) => {
+                        "missing_key"
+                    }
                     Some(_) => "ok",
                 };
                 edges.push(ReferenceEdge {
                     from: from.clone(),
-                    to: ReferenceTarget::Csv { table, key },
+                    to: ReferenceTarget::Csv {
+                        table: table.clone(),
+                        key: key.clone(),
+                    },
                     kind: "csv".to_string(),
-                    raw_text: raw,
-                    span,
+                    raw_text: raw.clone(),
+                    span: *span,
                     status: status.to_string(),
                 });
             }
@@ -179,17 +226,20 @@ pub fn analyze_value_references(
                 span,
                 ..
             } => {
-                let status = match workspace.json_sources.get(&file) {
+                let status = match workspace.json_sources.get(file.as_str()) {
                     None => "missing_json_file",
                     Some(value) if json_path(value, &path).is_none() => "missing_json_path",
                     Some(_) => "ok",
                 };
                 edges.push(ReferenceEdge {
                     from: from.clone(),
-                    to: ReferenceTarget::Json { file, path },
+                    to: ReferenceTarget::Json {
+                        file: file.clone(),
+                        path: path.clone(),
+                    },
                     kind: "json".to_string(),
-                    raw_text: raw,
-                    span,
+                    raw_text: raw.clone(),
+                    span: *span,
                     status: status.to_string(),
                 });
             }
@@ -199,20 +249,22 @@ pub fn analyze_value_references(
             } => {
                 edges.push(ReferenceEdge {
                     from: from.clone(),
-                    to: ReferenceTarget::Format { format },
+                    to: ReferenceTarget::Format {
+                        format: format.clone(),
+                    },
                     kind: "format".to_string(),
-                    raw_text: raw,
-                    span,
+                    raw_text: raw.clone(),
+                    span: *span,
                     status: "ok".to_string(),
                 });
             }
             Token::Placeholder { name, raw, span } => {
                 edges.push(ReferenceEdge {
                     from: from.clone(),
-                    to: ReferenceTarget::Placeholder { name },
+                    to: ReferenceTarget::Placeholder { name: name.clone() },
                     kind: "placeholder".to_string(),
-                    raw_text: raw,
-                    span,
+                    raw_text: raw.clone(),
+                    span: *span,
                     status: "ok".to_string(),
                 });
             }
@@ -222,8 +274,8 @@ pub fn analyze_value_references(
                     format: raw.clone(),
                 },
                 kind: "malformed".to_string(),
-                raw_text: raw,
-                span,
+                raw_text: raw.clone(),
+                span: *span,
                 status: "malformed".to_string(),
             }),
             _ => {}

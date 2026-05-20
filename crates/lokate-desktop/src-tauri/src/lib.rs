@@ -1,23 +1,28 @@
 use lokate_core::{
     accept_ai_draft as core_accept_ai_draft, ai_prompt_text, atomic_write,
-    build_ai_context as core_build_ai_context, build_reference_report,
-    create_format_row as core_create_format_row, create_release as core_create_release,
-    create_translator_row as core_create_translator_row, delete_row as core_delete_row,
-    duplicate_row as core_duplicate_row, export_package as core_export_package,
-    generate_workspace as core_generate_workspace, import_package as core_import_package,
-    import_preview as core_import_preview, init_history as core_init_history,
-    key_history as core_key_history, key_reference_report, list_ai_drafts as core_list_ai_drafts,
+    build_ai_context_with_tokens as core_build_ai_context_with_tokens,
+    build_reference_report_with_tokens, create_format_row as core_create_format_row,
+    create_release as core_create_release, create_translator_row as core_create_translator_row,
+    delete_row as core_delete_row, duplicate_row as core_duplicate_row, entry_uid_for_table,
+    export_package as core_export_package, fingerprint_files,
+    generate_workspace_with_tokens as core_generate_workspace_with_tokens,
+    import_package as core_import_package, import_preview as core_import_preview,
+    init_history as core_init_history, key_history as core_key_history,
+    key_reference_report_with_tokens, list_ai_drafts as core_list_ai_drafts,
     list_releases as core_list_releases, load_glossary as core_load_glossary,
-    preview_row as core_preview_row, reject_ai_draft as core_reject_ai_draft,
-    release_diff as core_release_diff, resolve_value as core_resolve_value,
-    save_glossary as core_save_glossary, stale_report as core_stale_report,
+    preview_row_with_tokens as core_preview_row_with_tokens, read_history_state,
+    reject_ai_draft as core_reject_ai_draft, release_diff as core_release_diff,
+    resolve_value_with_tokens as core_resolve_value_with_tokens,
+    save_glossary as core_save_glossary, source_revision_for_entry,
     store_ai_draft as core_store_ai_draft, update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
-    validate_workspace as core_validate_workspace, AiAcceptResult, AiContextPacket, AiDraft,
-    AiDraftList, AiTokenUsage, DiagnosticReport, ExportResult, GenerateResult, Glossary,
-    GlossaryTerm, HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, PreviewResult,
+    validate_workspace_with_tokens as core_validate_workspace_with_tokens, AiAcceptResult,
+    AiContextPacket, AiDraft, AiDraftList, AiTokenUsage, CacheDependency, CacheKey, CacheStore,
+    DiagnosticReport, ExportResult, FileMetadata, GenerateResult, Glossary, GlossaryTerm,
+    HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, PreviewResult,
     ReferenceReport, ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary,
-    StaleReport, StyleEntry, TableSummary, Workspace,
+    StaleCell, StaleReport, StyleEntry, TableSummary, TextTokenCache, Workspace,
+    WorkspaceFingerprint,
 };
 use lokate_db::{LokateDb, RowWorkflow};
 use serde::{Deserialize, Serialize};
@@ -25,6 +30,9 @@ use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::Mutex;
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
+use tauri::State;
 
 const AI_BATCH_CHUNK_SIZE: usize = 40;
 
@@ -38,7 +46,7 @@ struct OpenWorkspaceResult {
     validation: DiagnosticReport,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 struct CompletionItem {
     kind: String,
     label: String,
@@ -46,7 +54,7 @@ struct CompletionItem {
     preview: String,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 struct SpriteEntry {
     name: String,
     image_path: String,
@@ -64,6 +72,84 @@ struct JsonFileEntry {
     key: String,
     path: String,
     value: Value,
+    paths: Vec<JsonPathEntry>,
+}
+
+#[derive(Default)]
+struct WorkspaceSessionStore {
+    sessions: Mutex<BTreeMap<PathBuf, WorkspaceSession>>,
+}
+
+struct WorkspaceSession {
+    root: PathBuf,
+    dependency_snapshot: WorkspaceDependencySnapshot,
+    content_fingerprint: Option<WorkspaceFingerprint>,
+    workspace: Workspace,
+    token_cache: TextTokenCache,
+    completion_index: Option<Vec<CompletionItem>>,
+    json_path_index: Option<JsonPathIndex>,
+    reference_report: Option<ReferenceReport>,
+    history_index: Option<HistoryIndex>,
+    history_fingerprint: Option<WorkspaceFingerprint>,
+    validation: Option<DiagnosticReport>,
+    opened_at: String,
+    last_used_at: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct WorkspaceDependencySnapshot {
+    files: BTreeMap<String, WorkspaceFileSnapshot>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct WorkspaceFileSnapshot {
+    exists: bool,
+    len: u64,
+    modified_millis: Option<u128>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct JsonPathEntry {
+    path: Vec<String>,
+    path_text: String,
+    value_type: String,
+    scalar_preview: String,
+    line: Option<usize>,
+    column: Option<usize>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+struct JsonPathIndex {
+    files: BTreeMap<String, Vec<JsonPathEntry>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct HistoryIndexEntry {
+    table: String,
+    key: String,
+    id: String,
+    entry_uid: String,
+    source_revision: String,
+    translated_from_source_revisions: BTreeMap<String, String>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+struct HistoryIndex {
+    initialized: bool,
+    entries_by_uid: BTreeMap<String, HistoryIndexEntry>,
+    entries_by_table_key: BTreeMap<String, String>,
+}
+
+#[derive(Debug, Clone, Copy)]
+#[allow(dead_code)]
+enum RefreshScope {
+    All,
+    Tables,
+    Json,
+    Styles,
+    Sprites,
+    History,
+    AiMetadata,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -111,174 +197,744 @@ impl Default for AppSettings {
     }
 }
 
-#[tauri::command]
-fn open_workspace(path: String) -> Result<OpenWorkspaceResult, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    ws.init_metadata_dirs().map_err(|err| err.to_string())?;
-    LokateDb::open(&path).map_err(|err| err.to_string())?;
-    let validation = core_validate_workspace(&ws);
-    Ok(OpenWorkspaceResult {
-        path,
-        languages: ws.languages.clone(),
-        source_language: ws.source_language.clone(),
-        tables: ws.list_tables(),
-        styles: ws.styles.clone(),
-        validation,
-    })
+impl WorkspaceSession {
+    fn new(
+        root: PathBuf,
+        dependency_snapshot: WorkspaceDependencySnapshot,
+        workspace: Workspace,
+        token_cache: TextTokenCache,
+    ) -> Self {
+        let stamp = now_stamp();
+        Self {
+            root,
+            dependency_snapshot,
+            content_fingerprint: None,
+            workspace,
+            token_cache,
+            completion_index: None,
+            json_path_index: None,
+            reference_report: None,
+            history_index: None,
+            history_fingerprint: None,
+            validation: None,
+            opened_at: stamp.clone(),
+            last_used_at: stamp,
+        }
+    }
+
+    fn touch(&mut self) {
+        self.last_used_at = now_stamp();
+        if self.opened_at.is_empty() {
+            self.opened_at = self.last_used_at.clone();
+        }
+    }
 }
 
-#[tauri::command]
-fn validate_workspace(path: String) -> Result<DiagnosticReport, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    Ok(core_validate_workspace(&ws))
+fn with_workspace<R>(
+    store: &State<'_, WorkspaceSessionStore>,
+    path: &str,
+    f: impl FnOnce(&mut WorkspaceSession) -> Result<R, String>,
+) -> Result<R, String> {
+    let root = normalize_workspace_root(path);
+    let dependency_snapshot = workspace_dependency_snapshot(&root)?;
+    let mut sessions = store.sessions.lock().map_err(|err| err.to_string())?;
+    let needs_refresh = sessions
+        .get(&root)
+        .map(|session| session.dependency_snapshot != dependency_snapshot)
+        .unwrap_or(true);
+    if needs_refresh {
+        let session = load_workspace_session(root.clone(), dependency_snapshot)?;
+        sessions.insert(root.clone(), session);
+    }
+    let session = sessions
+        .get_mut(&root)
+        .ok_or_else(|| format!("workspace session {} was not initialized", root.display()))?;
+    session.touch();
+    f(session)
 }
 
-#[tauri::command]
-fn list_rows(
-    path: String,
-    table: String,
-    target_language: Option<String>,
-) -> Result<Vec<RowSummary>, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    ws.list_rows(&table, target_language.as_deref())
-        .map_err(|err| err.to_string())
+fn workspace_for_mutation(
+    store: &State<'_, WorkspaceSessionStore>,
+    path: &str,
+) -> Result<Workspace, String> {
+    with_workspace(store, path, |session| Ok(session.workspace.clone()))
 }
 
-#[tauri::command]
-fn get_row(path: String, table: String, key: String) -> Result<RowDetail, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    ws.get_row(&table, &key).map_err(|err| err.to_string())
+fn refresh_session(store: &State<'_, WorkspaceSessionStore>, path: &str, scope: RefreshScope) {
+    match scope {
+        RefreshScope::All | RefreshScope::Tables | RefreshScope::Json | RefreshScope::Styles => {
+            invalidate_workspace(store, path);
+        }
+        RefreshScope::History => {
+            let root = normalize_workspace_root(path);
+            if let Ok(mut sessions) = store.sessions.lock() {
+                if let Some(session) = sessions.get_mut(&root) {
+                    session.history_index = None;
+                    session.history_fingerprint = None;
+                    session.validation = None;
+                }
+            }
+        }
+        RefreshScope::Sprites | RefreshScope::AiMetadata => {
+            let root = normalize_workspace_root(path);
+            if let Ok(mut sessions) = store.sessions.lock() {
+                if let Some(session) = sessions.get_mut(&root) {
+                    session.validation = None;
+                }
+            }
+        }
+    }
 }
 
-#[tauri::command]
-fn preview_row(
-    path: String,
-    table: String,
-    key: String,
-    language: String,
-    draft: Option<String>,
-) -> Result<PreviewResult, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_preview_row(&ws, &table, &key, &language, draft.as_deref()).map_err(|err| err.to_string())
+fn invalidate_workspace(store: &State<'_, WorkspaceSessionStore>, path: &str) {
+    let root = normalize_workspace_root(path);
+    if let Ok(mut sessions) = store.sessions.lock() {
+        sessions.remove(&root);
+    }
 }
 
-#[tauri::command]
-fn resolve_preview(
-    path: String,
-    table: String,
-    language: String,
-    value: String,
-) -> Result<String, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    Ok(core_resolve_value(&ws, &table, &value, &language))
+fn load_workspace_session(
+    root: PathBuf,
+    dependency_snapshot: WorkspaceDependencySnapshot,
+) -> Result<WorkspaceSession, String> {
+    let start = Instant::now();
+    let workspace = Workspace::load(&root).map_err(|err| err.to_string())?;
+    perf_log("workspace.load.cold", start);
+    let token_start = Instant::now();
+    let token_cache = TextTokenCache::from_workspace(&workspace);
+    perf_log("tokens.index", token_start);
+    perf_log_token_stats(&token_cache);
+    Ok(WorkspaceSession::new(
+        root,
+        dependency_snapshot,
+        workspace,
+        token_cache,
+    ))
 }
 
-#[tauri::command]
-fn analyze_refs(path: String) -> Result<ReferenceReport, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    Ok(build_reference_report(&ws))
+fn workspace_fingerprint(root: &Path) -> Result<WorkspaceFingerprint, String> {
+    fingerprint_files(root, workspace_cache_dependencies(root)).map_err(|err| err.to_string())
 }
 
-#[tauri::command]
-fn key_refs(path: String, table: String, key: String) -> Result<KeyReferenceReport, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    Ok(key_reference_report(&ws, &table, &key))
+fn workspace_content_fingerprint(
+    session: &mut WorkspaceSession,
+) -> Result<WorkspaceFingerprint, String> {
+    if let Some(fingerprint) = &session.content_fingerprint {
+        return Ok(fingerprint.clone());
+    }
+    let fingerprint = workspace_fingerprint(&session.root)?;
+    session.content_fingerprint = Some(fingerprint.clone());
+    Ok(fingerprint)
 }
 
-#[tauri::command]
-fn json_files(path: String) -> Result<Vec<JsonFileEntry>, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    let mut files = Vec::new();
-    for reference in &ws.refs {
-        let value = ws
-            .json_sources
-            .get(&reference.key)
-            .cloned()
-            .unwrap_or(Value::Null);
-        files.push(JsonFileEntry {
-            key: reference.key.clone(),
-            path: reference.path.clone(),
-            value,
+fn workspace_dependency_snapshot(root: &Path) -> Result<WorkspaceDependencySnapshot, String> {
+    let mut files = BTreeMap::new();
+    for dep in workspace_cache_dependencies(root) {
+        let relative_path = dep.relative_path.to_string_lossy().replace('\\', "/");
+        let path = root.join(&dep.relative_path);
+        match std::fs::metadata(&path) {
+            Ok(metadata) => {
+                let modified_millis = metadata
+                    .modified()
+                    .ok()
+                    .and_then(|time| time.duration_since(UNIX_EPOCH).ok())
+                    .map(|duration| duration.as_millis());
+                files.insert(
+                    relative_path,
+                    WorkspaceFileSnapshot {
+                        exists: true,
+                        len: metadata.len(),
+                        modified_millis,
+                    },
+                );
+            }
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+                files.insert(
+                    relative_path,
+                    WorkspaceFileSnapshot {
+                        exists: false,
+                        len: 0,
+                        modified_millis: None,
+                    },
+                );
+            }
+            Err(err) => return Err(err.to_string()),
+        }
+    }
+    Ok(WorkspaceDependencySnapshot { files })
+}
+
+fn workspace_cache_dependencies(root: &Path) -> Vec<CacheDependency> {
+    let mut deps = BTreeMap::<String, CacheDependency>::new();
+    add_required_dep(&mut deps, "language.json");
+    add_required_dep(&mut deps, "loc.json");
+    add_required_dep(&mut deps, "ref.json");
+    add_required_dep(&mut deps, "style.json");
+    add_metadata_deps(root, "loc.json", &mut deps);
+    add_metadata_deps(root, "ref.json", &mut deps);
+    add_resource_deps(root, &mut deps);
+    deps.into_values().collect()
+}
+
+fn add_required_dep(deps: &mut BTreeMap<String, CacheDependency>, path: impl AsRef<str>) {
+    let path = path.as_ref().replace('\\', "/");
+    deps.insert(path.clone(), CacheDependency::required(path));
+}
+
+fn add_optional_dep(deps: &mut BTreeMap<String, CacheDependency>, path: impl AsRef<str>) {
+    let path = path.as_ref().replace('\\', "/");
+    if Path::new(&path).is_relative() {
+        deps.entry(path.clone())
+            .or_insert_with(|| CacheDependency::optional(path));
+    }
+}
+
+fn add_metadata_deps(
+    root: &Path,
+    metadata_path: &str,
+    deps: &mut BTreeMap<String, CacheDependency>,
+) {
+    let Ok(bytes) = std::fs::read(root.join(metadata_path)) else {
+        return;
+    };
+    let Ok(items) = serde_json::from_slice::<Vec<FileMetadata>>(&bytes) else {
+        return;
+    };
+    for item in items {
+        if !item.path.trim().is_empty() {
+            add_optional_dep(deps, item.path);
+        }
+    }
+}
+
+fn add_resource_deps(root: &Path, deps: &mut BTreeMap<String, CacheDependency>) {
+    let resource_dir = root.join("resource");
+    let Ok(entries) = std::fs::read_dir(resource_dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.extension().and_then(|ext| ext.to_str()) != Some("csv") {
+            continue;
+        }
+        let Some(file_name) = path.file_name().and_then(|file_name| file_name.to_str()) else {
+            continue;
+        };
+        add_optional_dep(deps, format!("resource/{file_name}"));
+    }
+}
+
+fn session_validation(session: &mut WorkspaceSession) -> DiagnosticReport {
+    if let Some(report) = &session.validation {
+        return report.clone();
+    }
+    let start = Instant::now();
+    let report = core_validate_workspace_with_tokens(&session.workspace, &mut session.token_cache);
+    perf_log("validation.full", start);
+    perf_log_token_stats(&session.token_cache);
+    session.validation = Some(report.clone());
+    report
+}
+
+fn session_completion_index(session: &mut WorkspaceSession) -> Vec<CompletionItem> {
+    if let Some(items) = &session.completion_index {
+        return items.clone();
+    }
+    let fingerprint = match workspace_content_fingerprint(session) {
+        Ok(fingerprint) => fingerprint,
+        Err(err) => {
+            eprintln!("lokate cache fingerprint error: {err}");
+            return build_completion_index(&session.workspace);
+        }
+    };
+    let cache = CacheStore::new(session.root.clone());
+    let key = CacheKey::new("completion_index", &fingerprint);
+    let read_start = Instant::now();
+    if let Some(items) = cache.read::<Vec<CompletionItem>>(&key).unwrap_or(None) {
+        perf_log("cache.read", read_start);
+        session.completion_index = Some(items.clone());
+        return items;
+    }
+    perf_log("cache.read", read_start);
+
+    let start = Instant::now();
+    let items = build_completion_index(&session.workspace);
+    perf_log("completion.index", start);
+    let write_start = Instant::now();
+    let _ = cache.write(&key, &items);
+    perf_log("cache.write", write_start);
+    session.completion_index = Some(items.clone());
+    items
+}
+
+fn session_json_path_index(session: &mut WorkspaceSession) -> JsonPathIndex {
+    if let Some(index) = &session.json_path_index {
+        return index.clone();
+    }
+    let fingerprint = match workspace_content_fingerprint(session) {
+        Ok(fingerprint) => fingerprint,
+        Err(err) => {
+            eprintln!("lokate cache fingerprint error: {err}");
+            return build_json_path_index(&session.workspace);
+        }
+    };
+    let cache = CacheStore::new(session.root.clone());
+    let key = CacheKey::new("json_path_index", &fingerprint);
+    let read_start = Instant::now();
+    if let Some(index) = cache.read::<JsonPathIndex>(&key).unwrap_or(None) {
+        perf_log("cache.read", read_start);
+        session.json_path_index = Some(index.clone());
+        return index;
+    }
+    perf_log("cache.read", read_start);
+
+    let index = build_json_path_index(&session.workspace);
+    let write_start = Instant::now();
+    let _ = cache.write(&key, &index);
+    perf_log("cache.write", write_start);
+    session.json_path_index = Some(index.clone());
+    index
+}
+
+fn session_reference_report(session: &mut WorkspaceSession) -> ReferenceReport {
+    if let Some(report) = &session.reference_report {
+        return report.clone();
+    }
+    let fingerprint = match workspace_content_fingerprint(session) {
+        Ok(fingerprint) => fingerprint,
+        Err(err) => {
+            eprintln!("lokate cache fingerprint error: {err}");
+            return build_reference_report_with_tokens(
+                &session.workspace,
+                &mut session.token_cache,
+            );
+        }
+    };
+    let cache = CacheStore::new(session.root.clone());
+    let key = CacheKey::new("reference_graph", &fingerprint);
+    let read_start = Instant::now();
+    if let Some(report) = cache.read::<ReferenceReport>(&key).unwrap_or(None) {
+        perf_log("cache.read", read_start);
+        session.reference_report = Some(report.clone());
+        return report;
+    }
+    perf_log("cache.read", read_start);
+
+    let start = Instant::now();
+    let report = build_reference_report_with_tokens(&session.workspace, &mut session.token_cache);
+    perf_log("references.graph", start);
+    perf_log_token_stats(&session.token_cache);
+    let write_start = Instant::now();
+    let _ = cache.write(&key, &report);
+    perf_log("cache.write", write_start);
+    session.reference_report = Some(report.clone());
+    report
+}
+
+fn session_history_index(session: &mut WorkspaceSession) -> Result<HistoryIndex, String> {
+    let fingerprint = history_fingerprint(&session.root)?;
+    if let (Some(index), Some(existing_fingerprint)) =
+        (&session.history_index, &session.history_fingerprint)
+    {
+        if existing_fingerprint == &fingerprint {
+            return Ok(index.clone());
+        }
+    }
+    if let Some(index) = &session.history_index {
+        if session.history_fingerprint.as_ref() == Some(&fingerprint) {
+            return Ok(index.clone());
+        }
+    }
+    let cache = CacheStore::new(session.root.clone());
+    let key = CacheKey::new("history_index", &fingerprint);
+    let read_start = Instant::now();
+    if let Some(index) = cache.read::<HistoryIndex>(&key).unwrap_or(None) {
+        perf_log("cache.read", read_start);
+        session.history_fingerprint = Some(fingerprint);
+        session.history_index = Some(index.clone());
+        return Ok(index.clone());
+    }
+    perf_log("cache.read", read_start);
+
+    let index = build_history_index(&session.root)?;
+    let write_start = Instant::now();
+    let _ = cache.write(&key, &index);
+    perf_log("cache.write", write_start);
+    session.history_fingerprint = Some(fingerprint);
+    session.history_index = Some(index.clone());
+    Ok(index)
+}
+
+fn build_json_path_index(ws: &Workspace) -> JsonPathIndex {
+    let mut index = JsonPathIndex::default();
+    for (file, value) in &ws.json_sources {
+        let text = serde_json::to_string_pretty(value).unwrap_or_default();
+        let mut entries = Vec::new();
+        collect_json_path_entries(value, Vec::new(), &text, &mut entries);
+        index.files.insert(file.clone(), entries);
+    }
+    index
+}
+
+fn collect_json_path_entries(
+    value: &Value,
+    path: Vec<String>,
+    text: &str,
+    entries: &mut Vec<JsonPathEntry>,
+) {
+    if !path.is_empty() {
+        let (line, column) = find_pretty_json_path_position(text, &path)
+            .map(|position| (Some(position.0), Some(position.1)))
+            .unwrap_or((None, None));
+        entries.push(JsonPathEntry {
+            path: path.clone(),
+            path_text: path.join("."),
+            value_type: json_value_type(value).to_string(),
+            scalar_preview: json_path_preview_value(value),
+            line,
+            column,
         });
     }
-    Ok(files)
+
+    match value {
+        Value::Object(map) => {
+            for (key, child) in map {
+                if key == "$namespace" {
+                    continue;
+                }
+                let mut next = path.clone();
+                next.push(key.clone());
+                collect_json_path_entries(child, next, text, entries);
+            }
+        }
+        Value::Array(values) => {
+            for (index, child) in values.iter().enumerate() {
+                let mut next = path.clone();
+                next.push(index.to_string());
+                collect_json_path_entries(child, next, text, entries);
+            }
+        }
+        _ => {}
+    }
 }
 
-#[tauri::command]
-fn save_json_file(path: String, key: String, value: Value) -> Result<String, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    let reference = ws
-        .refs
-        .iter()
-        .find(|reference| reference.key == key)
-        .ok_or_else(|| format!("json reference {key} not found"))?;
-    let full_path = PathBuf::from(&path).join(&reference.path);
-    let backup = backup_plain_file(&PathBuf::from(&path), &full_path)?;
-    let bytes = serde_json::to_vec_pretty(&value).map_err(|err| err.to_string())?;
-    atomic_write(&full_path, &bytes).map_err(|err| err.to_string())?;
-    Ok(backup)
+fn find_pretty_json_path_position(text: &str, path: &[String]) -> Option<(usize, usize)> {
+    if path.is_empty() {
+        return Some((1, 0));
+    }
+    let lines = text.lines().collect::<Vec<_>>();
+    let mut start_line = 0usize;
+    let mut found = None::<(usize, usize)>;
+
+    for (depth, part) in path.iter().enumerate() {
+        let indent_len = (depth + 1) * 2;
+        found = None;
+        if let Ok(target_index) = part.parse::<usize>() {
+            let mut seen = 0usize;
+            for (line_index, line) in lines.iter().enumerate().skip(start_line) {
+                let leading = leading_spaces(line);
+                if leading < indent_len && line_index > start_line {
+                    break;
+                }
+                let trimmed = line.trim_start();
+                if leading == indent_len && !trimmed.starts_with(']') && !trimmed.starts_with('}') {
+                    if seen == target_index {
+                        found = Some((line_index, leading));
+                        break;
+                    }
+                    seen += 1;
+                }
+            }
+        } else {
+            let quoted = serde_json::to_string(part).ok()?;
+            let key_prefix = format!("{quoted}:");
+            for (line_index, line) in lines.iter().enumerate().skip(start_line) {
+                let leading = leading_spaces(line);
+                if leading < indent_len && line_index > start_line {
+                    break;
+                }
+                if leading == indent_len && line[leading..].starts_with(&key_prefix) {
+                    found = Some((line_index, leading));
+                    break;
+                }
+            }
+        }
+        let (line_index, column) = found?;
+        start_line = line_index + 1;
+        found = Some((line_index, column));
+    }
+
+    found.map(|(line, column)| (line + 1, column))
 }
 
-#[tauri::command]
-fn save_styles(
-    path: String,
-    styles: BTreeMap<String, BTreeMap<String, StyleEntry>>,
-) -> Result<String, String> {
-    let full_path = PathBuf::from(&path).join("style.json");
-    let backup = backup_plain_file(&PathBuf::from(&path), &full_path)?;
-    let bytes = serde_json::to_vec_pretty(&styles).map_err(|err| err.to_string())?;
-    atomic_write(&full_path, &bytes).map_err(|err| err.to_string())?;
-    Ok(backup)
+fn leading_spaces(value: &str) -> usize {
+    value.bytes().take_while(|byte| *byte == b' ').count()
 }
 
-#[tauri::command]
-fn completion_items(path: String, query: Option<String>) -> Result<Vec<CompletionItem>, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    let query = query.unwrap_or_default().to_lowercase();
+fn json_value_type(value: &Value) -> &'static str {
+    match value {
+        Value::Null => "null",
+        Value::Bool(_) => "bool",
+        Value::Number(_) => "number",
+        Value::String(_) => "string",
+        Value::Array(_) => "array",
+        Value::Object(_) => "object",
+    }
+}
+
+fn json_path_preview_value(value: &Value) -> String {
+    match value {
+        Value::Array(values) => format!("{} item(s)", values.len()),
+        Value::Object(map) => format!("{} field(s)", map.len()),
+        _ => json_preview_value(value),
+    }
+}
+
+fn history_cache_dependencies() -> Vec<CacheDependency> {
+    vec![CacheDependency::optional(".lokate/history/state.json")]
+}
+
+fn history_fingerprint(root: &Path) -> Result<WorkspaceFingerprint, String> {
+    fingerprint_files(root, history_cache_dependencies()).map_err(|err| err.to_string())
+}
+
+fn build_history_index(root: &Path) -> Result<HistoryIndex, String> {
+    if !root
+        .join(".lokate")
+        .join("history")
+        .join("state.json")
+        .exists()
+    {
+        return Ok(HistoryIndex::default());
+    }
+    let state = read_history_state(root).map_err(|err| err.to_string())?;
+    let mut index = HistoryIndex {
+        initialized: true,
+        ..HistoryIndex::default()
+    };
+    for entry in state.entries {
+        let revisions = entry
+            .language_revisions
+            .into_iter()
+            .map(|(language, revision)| (language, revision.translated_from_source_revision))
+            .collect::<BTreeMap<_, _>>();
+        let indexed = HistoryIndexEntry {
+            table: entry.table.clone(),
+            key: entry.key.clone(),
+            id: entry.id,
+            entry_uid: entry.entry_uid.clone(),
+            source_revision: entry.source_revision,
+            translated_from_source_revisions: revisions,
+        };
+        index.entries_by_table_key.insert(
+            format!("{}#{}", entry.table, entry.key),
+            indexed.entry_uid.clone(),
+        );
+        index
+            .entries_by_uid
+            .insert(indexed.entry_uid.clone(), indexed);
+    }
+    Ok(index)
+}
+
+fn stale_report_from_history_index(session: &mut WorkspaceSession) -> Result<StaleReport, String> {
+    let index = session_history_index(session)?;
+    if !index.initialized {
+        return Ok(StaleReport {
+            initialized: false,
+            ..StaleReport::default()
+        });
+    }
+
+    let mut report = StaleReport {
+        initialized: true,
+        ..StaleReport::default()
+    };
+    for table in session
+        .workspace
+        .tables
+        .values()
+        .filter(|table| table.is_translator)
+    {
+        for key in &table.order {
+            let Some(entry) = table.entries.get(key) else {
+                continue;
+            };
+            let uid = entry_uid_for_table(table, entry);
+            let table_key = format!("{}#{}", table.key, entry.key);
+            let tracked = index.entries_by_uid.get(&uid).or_else(|| {
+                index
+                    .entries_by_table_key
+                    .get(&table_key)
+                    .and_then(|tracked_uid| index.entries_by_uid.get(tracked_uid))
+            });
+            let current_source_revision =
+                source_revision_for_entry(&session.workspace, table, entry);
+            for language in &session.workspace.languages {
+                if language == &session.workspace.source_language {
+                    continue;
+                }
+                let current_value = entry.values.get(language).cloned().unwrap_or_default();
+                let translated_from_source_revision = tracked
+                    .and_then(|entry| entry.translated_from_source_revisions.get(language))
+                    .cloned()
+                    .unwrap_or_default();
+                if current_value.trim().is_empty() {
+                    report.missing.push(StaleCell {
+                        table: table.key.clone(),
+                        key: entry.key.clone(),
+                        language: language.clone(),
+                        entry_uid: uid.clone(),
+                        current_source_revision: current_source_revision.clone(),
+                        translated_from_source_revision,
+                        current_value,
+                        reason: "missing_translation".to_string(),
+                    });
+                } else if translated_from_source_revision != current_source_revision {
+                    report.stale.push(StaleCell {
+                        table: table.key.clone(),
+                        key: entry.key.clone(),
+                        language: language.clone(),
+                        entry_uid: uid.clone(),
+                        current_source_revision: current_source_revision.clone(),
+                        translated_from_source_revision,
+                        current_value,
+                        reason: "source_changed".to_string(),
+                    });
+                } else {
+                    report.up_to_date += 1;
+                }
+            }
+        }
+    }
+    Ok(report)
+}
+
+fn session_stale_report(session: &mut WorkspaceSession) -> Result<StaleReport, String> {
+    let history_fingerprint = history_fingerprint(&session.root)?;
+    let workspace_fingerprint = workspace_content_fingerprint(session)?;
+    let cache = CacheStore::new(session.root.clone());
+    let key = CacheKey::with_options(
+        "stale_report",
+        &workspace_fingerprint,
+        &history_fingerprint.hash,
+    );
+    let read_start = Instant::now();
+    if let Some(report) = cache.read::<StaleReport>(&key).unwrap_or(None) {
+        perf_log("cache.read", read_start);
+        return Ok(report);
+    }
+    perf_log("cache.read", read_start);
+
+    let report = stale_report_from_history_index(session)?;
+    let write_start = Instant::now();
+    let _ = cache.write(&key, &report);
+    perf_log("cache.write", write_start);
+    Ok(report)
+}
+
+fn build_completion_index(ws: &Workspace) -> Vec<CompletionItem> {
     let mut items = Vec::new();
-
     for table in ws.tables.values() {
         for key in &table.order {
             let value = format!("[{}#{}]", table.key, key);
-            if query.is_empty() || value.to_lowercase().contains(&query) {
-                items.push(CompletionItem {
-                    kind: "reference".to_string(),
-                    label: format!("{}#{}", table.key, key),
-                    value,
-                    preview: table
-                        .entries
-                        .get(key)
-                        .and_then(|entry| {
-                            entry
-                                .values
-                                .get(&ws.source_language)
-                                .cloned()
-                                .or_else(|| entry.format.clone())
-                                .or_else(|| {
-                                    entry
-                                        .values
-                                        .values()
-                                        .find(|value| !value.is_empty())
-                                        .cloned()
-                                })
-                        })
-                        .unwrap_or_default(),
-                });
-            }
+            items.push(CompletionItem {
+                kind: "reference".to_string(),
+                label: format!("{}#{}", table.key, key),
+                value,
+                preview: table
+                    .entries
+                    .get(key)
+                    .and_then(|entry| {
+                        entry
+                            .values
+                            .get(&ws.source_language)
+                            .cloned()
+                            .or_else(|| entry.format.clone())
+                            .or_else(|| {
+                                entry
+                                    .values
+                                    .values()
+                                    .find(|value| !value.is_empty())
+                                    .cloned()
+                            })
+                    })
+                    .unwrap_or_default(),
+            });
         }
     }
 
     for (file, json) in &ws.json_sources {
-        flatten_json_paths(file, json, Vec::new(), &query, &mut items);
+        flatten_json_paths(file, json, Vec::new(), "", &mut items);
     }
 
     items.sort_by(|a, b| a.label.cmp(&b.label));
-    Ok(items)
+    items
 }
 
-#[tauri::command]
-fn sprite_catalog(path: String) -> Result<Vec<SpriteEntry>, String> {
-    let root = PathBuf::from(path);
+fn filter_completion_items(
+    items: Vec<CompletionItem>,
+    query: Option<String>,
+) -> Vec<CompletionItem> {
+    let query = query.unwrap_or_default().to_lowercase();
+    if query.is_empty() {
+        return items;
+    }
+    items
+        .into_iter()
+        .filter(|item| {
+            item.value.to_lowercase().contains(&query)
+                || item.label.to_lowercase().contains(&query)
+                || item.preview.to_lowercase().contains(&query)
+        })
+        .collect()
+}
+
+fn cached_sprite_catalog(root: &Path) -> Result<Vec<SpriteEntry>, String> {
+    let deps = sprite_cache_dependencies(root);
+    if deps.is_empty() && !root.join("sprites").exists() {
+        return Ok(Vec::new());
+    }
+    let fingerprint = fingerprint_files(root, deps).map_err(|err| err.to_string())?;
+    let cache = CacheStore::new(root.to_path_buf());
+    let key = CacheKey::new("sprite_catalog", &fingerprint);
+    let read_start = Instant::now();
+    if let Some(sprites) = cache.read::<Vec<SpriteEntry>>(&key).unwrap_or(None) {
+        perf_log("cache.read", read_start);
+        return Ok(sprites);
+    }
+    perf_log("cache.read", read_start);
+
+    let sprites = build_sprite_catalog(root)?;
+    let write_start = Instant::now();
+    let _ = cache.write(&key, &sprites);
+    perf_log("cache.write", write_start);
+    Ok(sprites)
+}
+
+fn sprite_cache_dependencies(root: &Path) -> Vec<CacheDependency> {
+    let mut deps = BTreeMap::<String, CacheDependency>::new();
+    let sprites_dir = root.join("sprites");
+    let Ok(entries) = std::fs::read_dir(sprites_dir) else {
+        return Vec::new();
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let Some(extension) = path.extension().and_then(|ext| ext.to_str()) else {
+            continue;
+        };
+        if extension != "tpsheet" && extension != "png" {
+            continue;
+        }
+        let Some(file_name) = path.file_name().and_then(|file_name| file_name.to_str()) else {
+            continue;
+        };
+        add_optional_dep(&mut deps, format!("sprites/{file_name}"));
+    }
+    deps.into_values().collect()
+}
+
+fn build_sprite_catalog(root: &Path) -> Result<Vec<SpriteEntry>, String> {
     let sprites_dir = root.join("sprites");
     let mut sprites = Vec::new();
     if !sprites_dir.exists() {
@@ -290,20 +946,283 @@ fn sprite_catalog(path: String) -> Result<Vec<SpriteEntry>, String> {
         if sheet_path.extension().and_then(|ext| ext.to_str()) != Some("tpsheet") {
             continue;
         }
-        parse_tpsheet(&root, &sheet_path, &mut sprites)?;
+        parse_tpsheet(root, &sheet_path, &mut sprites)?;
     }
     sprites.sort_by(|a, b| a.name.cmp(&b.name));
     Ok(sprites)
 }
 
+fn normalize_workspace_root(path: &str) -> PathBuf {
+    std::fs::canonicalize(path).unwrap_or_else(|_| PathBuf::from(path))
+}
+
+fn now_stamp() -> String {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs()
+        .to_string()
+}
+
+fn perf_log(label: &str, start: Instant) {
+    if std::env::var("LOKATE_PERF_LOG").ok().as_deref() == Some("1") {
+        eprintln!("lokate_perf {label} {}ms", start.elapsed().as_millis());
+    }
+}
+
+fn perf_log_token_stats(token_cache: &TextTokenCache) {
+    if std::env::var("LOKATE_PERF_LOG").ok().as_deref() == Some("1") {
+        let stats = token_cache.stats();
+        eprintln!("lokate_perf tokens.hit {}", stats.hits);
+        eprintln!("lokate_perf tokens.miss {}", stats.misses);
+        eprintln!("lokate_perf tokens.unique {}", stats.unique_texts);
+        eprintln!("lokate_perf tokens.locations {}", stats.locations);
+    }
+}
+
 #[tauri::command]
-fn generate_workspace(path: String, ignore_errors: Option<bool>) -> Result<GenerateResult, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_generate_workspace(&ws, ignore_errors.unwrap_or(false)).map_err(|err| err.to_string())
+fn open_workspace(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<OpenWorkspaceResult, String> {
+    with_workspace(&state, &path, |session| {
+        session
+            .workspace
+            .init_metadata_dirs()
+            .map_err(|err| err.to_string())?;
+        LokateDb::open(&session.root).map_err(|err| err.to_string())?;
+        let validation = session_validation(session);
+        Ok(OpenWorkspaceResult {
+            path: session.root.display().to_string(),
+            languages: session.workspace.languages.clone(),
+            source_language: session.workspace.source_language.clone(),
+            tables: session.workspace.list_tables(),
+            styles: session.workspace.styles.clone(),
+            validation,
+        })
+    })
+}
+
+#[tauri::command]
+fn validate_workspace(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<DiagnosticReport, String> {
+    with_workspace(&state, &path, |session| Ok(session_validation(session)))
+}
+
+#[tauri::command]
+fn list_rows(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+    target_language: Option<String>,
+) -> Result<Vec<RowSummary>, String> {
+    with_workspace(&state, &path, |session| {
+        session
+            .workspace
+            .list_rows(&table, target_language.as_deref())
+            .map_err(|err| err.to_string())
+    })
+}
+
+#[tauri::command]
+fn get_row(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+    key: String,
+) -> Result<RowDetail, String> {
+    with_workspace(&state, &path, |session| {
+        session
+            .workspace
+            .get_row(&table, &key)
+            .map_err(|err| err.to_string())
+    })
+}
+
+#[tauri::command]
+fn preview_row(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+    key: String,
+    language: String,
+    draft: Option<String>,
+) -> Result<PreviewResult, String> {
+    with_workspace(&state, &path, |session| {
+        let result = core_preview_row_with_tokens(
+            &session.workspace,
+            &mut session.token_cache,
+            &table,
+            &key,
+            &language,
+            draft.as_deref(),
+        )
+        .map_err(|err| err.to_string());
+        perf_log_token_stats(&session.token_cache);
+        result
+    })
+}
+
+#[tauri::command]
+fn resolve_preview(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+    language: String,
+    value: String,
+) -> Result<String, String> {
+    with_workspace(&state, &path, |session| {
+        let value = core_resolve_value_with_tokens(
+            &session.workspace,
+            &mut session.token_cache,
+            &table,
+            &value,
+            &language,
+        );
+        perf_log_token_stats(&session.token_cache);
+        Ok(value)
+    })
+}
+
+#[tauri::command]
+fn analyze_refs(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<ReferenceReport, String> {
+    with_workspace(&state, &path, |session| {
+        Ok(session_reference_report(session))
+    })
+}
+
+#[tauri::command]
+fn key_refs(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+    key: String,
+) -> Result<KeyReferenceReport, String> {
+    with_workspace(&state, &path, |session| {
+        let report = key_reference_report_with_tokens(
+            &session.workspace,
+            &table,
+            &key,
+            &mut session.token_cache,
+        );
+        perf_log_token_stats(&session.token_cache);
+        Ok(report)
+    })
+}
+
+#[tauri::command]
+fn json_files(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<Vec<JsonFileEntry>, String> {
+    with_workspace(&state, &path, |session| {
+        let path_index = session_json_path_index(session);
+        let mut files = Vec::new();
+        for reference in &session.workspace.refs {
+            let value = session
+                .workspace
+                .json_sources
+                .get(&reference.key)
+                .cloned()
+                .unwrap_or(Value::Null);
+            files.push(JsonFileEntry {
+                key: reference.key.clone(),
+                path: reference.path.clone(),
+                value,
+                paths: path_index
+                    .files
+                    .get(&reference.key)
+                    .cloned()
+                    .unwrap_or_default(),
+            });
+        }
+        Ok(files)
+    })
+}
+
+#[tauri::command]
+fn save_json_file(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    key: String,
+    value: Value,
+) -> Result<String, String> {
+    let (root, relative_path) = with_workspace(&state, &path, |session| {
+        let reference = session
+            .workspace
+            .refs
+            .iter()
+            .find(|reference| reference.key == key)
+            .ok_or_else(|| format!("json reference {key} not found"))?;
+        Ok((session.root.clone(), reference.path.clone()))
+    })?;
+    let full_path = root.join(relative_path);
+    let backup = backup_plain_file(&root, &full_path)?;
+    let bytes = serde_json::to_vec_pretty(&value).map_err(|err| err.to_string())?;
+    atomic_write(&full_path, &bytes).map_err(|err| err.to_string())?;
+    refresh_session(&state, &path, RefreshScope::Json);
+    Ok(backup)
+}
+
+#[tauri::command]
+fn save_styles(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    styles: BTreeMap<String, BTreeMap<String, StyleEntry>>,
+) -> Result<String, String> {
+    let full_path = PathBuf::from(&path).join("style.json");
+    let backup = backup_plain_file(&PathBuf::from(&path), &full_path)?;
+    let bytes = serde_json::to_vec_pretty(&styles).map_err(|err| err.to_string())?;
+    atomic_write(&full_path, &bytes).map_err(|err| err.to_string())?;
+    refresh_session(&state, &path, RefreshScope::Styles);
+    Ok(backup)
+}
+
+#[tauri::command]
+fn completion_items(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    query: Option<String>,
+) -> Result<Vec<CompletionItem>, String> {
+    with_workspace(&state, &path, |session| {
+        Ok(filter_completion_items(
+            session_completion_index(session),
+            query,
+        ))
+    })
+}
+
+#[tauri::command]
+fn sprite_catalog(path: String) -> Result<Vec<SpriteEntry>, String> {
+    cached_sprite_catalog(&normalize_workspace_root(&path))
+}
+
+#[tauri::command]
+fn generate_workspace(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    ignore_errors: Option<bool>,
+) -> Result<GenerateResult, String> {
+    with_workspace(&state, &path, |session| {
+        let result = core_generate_workspace_with_tokens(
+            &session.workspace,
+            ignore_errors.unwrap_or(false),
+            &mut session.token_cache,
+        )
+        .map_err(|err| err.to_string());
+        perf_log_token_stats(&session.token_cache);
+        result
+    })
 }
 
 #[tauri::command]
 fn update_translator_cell(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     table: String,
     key: String,
@@ -312,25 +1231,33 @@ fn update_translator_cell(
     language: String,
     value: String,
 ) -> Result<String, String> {
-    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_update_translator_row(&mut ws, &table, &key, &new_key, &id, &language, &value)
-        .map_err(|err| err.to_string())
+    let mut ws = workspace_for_mutation(&state, &path)?;
+    let result =
+        core_update_translator_row(&mut ws, &table, &key, &new_key, &id, &language, &value)
+            .map_err(|err| err.to_string())?;
+    refresh_session(&state, &path, RefreshScope::Tables);
+    Ok(result)
 }
 
 #[tauri::command]
 fn update_format_row(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     table: String,
     key: String,
     new_key: String,
     value: String,
 ) -> Result<String, String> {
-    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_update_format_row(&mut ws, &table, &key, &new_key, &value).map_err(|err| err.to_string())
+    let mut ws = workspace_for_mutation(&state, &path)?;
+    let result = core_update_format_row(&mut ws, &table, &key, &new_key, &value)
+        .map_err(|err| err.to_string())?;
+    refresh_session(&state, &path, RefreshScope::Tables);
+    Ok(result)
 }
 
 #[tauri::command]
 fn create_translator_row(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     table: String,
     key: String,
@@ -338,37 +1265,54 @@ fn create_translator_row(
     language: String,
     value: String,
 ) -> Result<String, String> {
-    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_create_translator_row(&mut ws, &table, &key, &id, &language, &value)
-        .map_err(|err| err.to_string())
+    let mut ws = workspace_for_mutation(&state, &path)?;
+    let result = core_create_translator_row(&mut ws, &table, &key, &id, &language, &value)
+        .map_err(|err| err.to_string())?;
+    refresh_session(&state, &path, RefreshScope::Tables);
+    Ok(result)
 }
 
 #[tauri::command]
 fn create_format_row(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     table: String,
     key: String,
     value: String,
 ) -> Result<String, String> {
-    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_create_format_row(&mut ws, &table, &key, &value).map_err(|err| err.to_string())
+    let mut ws = workspace_for_mutation(&state, &path)?;
+    let result =
+        core_create_format_row(&mut ws, &table, &key, &value).map_err(|err| err.to_string())?;
+    refresh_session(&state, &path, RefreshScope::Tables);
+    Ok(result)
 }
 
 #[tauri::command]
-fn delete_row(path: String, table: String, key: String) -> Result<String, String> {
-    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_delete_row(&mut ws, &table, &key).map_err(|err| err.to_string())
+fn delete_row(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+    key: String,
+) -> Result<String, String> {
+    let mut ws = workspace_for_mutation(&state, &path)?;
+    let result = core_delete_row(&mut ws, &table, &key).map_err(|err| err.to_string())?;
+    refresh_session(&state, &path, RefreshScope::Tables);
+    Ok(result)
 }
 
 #[tauri::command]
 fn duplicate_row(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     table: String,
     key: String,
     new_key: String,
 ) -> Result<String, String> {
-    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_duplicate_row(&mut ws, &table, &key, &new_key).map_err(|err| err.to_string())
+    let mut ws = workspace_for_mutation(&state, &path)?;
+    let result =
+        core_duplicate_row(&mut ws, &table, &key, &new_key).map_err(|err| err.to_string())?;
+    refresh_session(&state, &path, RefreshScope::Tables);
+    Ok(result)
 }
 
 #[tauri::command]
@@ -403,19 +1347,28 @@ fn open_source_in_explorer(path: String, file_path: String) -> Result<(), String
 
 #[tauri::command]
 fn export_translator_package(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     table: String,
     language: String,
     out_dir: String,
 ) -> Result<ExportResult, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_export_package(&ws, &table, &language, out_dir).map_err(|err| err.to_string())
+    with_workspace(&state, &path, |session| {
+        core_export_package(&session.workspace, &table, &language, out_dir)
+            .map_err(|err| err.to_string())
+    })
 }
 
 #[tauri::command]
-fn import_translator_package(path: String, package_dir: String) -> Result<ImportResult, String> {
-    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_import_package(&mut ws, package_dir).map_err(|err| err.to_string())
+fn import_translator_package(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    package_dir: String,
+) -> Result<ImportResult, String> {
+    let mut ws = workspace_for_mutation(&state, &path)?;
+    let result = core_import_package(&mut ws, package_dir).map_err(|err| err.to_string())?;
+    refresh_session(&state, &path, RefreshScope::Tables);
+    Ok(result)
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -426,6 +1379,7 @@ struct MergePackagesResult {
 
 #[tauri::command]
 fn merge_translator_packages(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     packages_dir: String,
 ) -> Result<MergePackagesResult, String> {
@@ -434,7 +1388,7 @@ fn merge_translator_packages(
     let mut imported = Vec::new();
     let mut skipped = Vec::new();
     for package_dir in package_dirs {
-        let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
+        let mut ws = workspace_for_mutation(&state, &path)?;
         match core_import_preview(&ws, &package_dir) {
             Ok(preview)
                 if preview.stale_sources.is_empty()
@@ -442,7 +1396,10 @@ fn merge_translator_packages(
                     && preview.unknown_keys.is_empty() =>
             {
                 match core_import_package(&mut ws, &package_dir) {
-                    Ok(result) => imported.push(result),
+                    Ok(result) => {
+                        refresh_session(&state, &path, RefreshScope::Tables);
+                        imported.push(result);
+                    }
                     Err(err) => skipped.push(format!("{}: {err}", package_dir.display())),
                 }
             }
@@ -479,15 +1436,27 @@ fn set_workflow(path: String, workflow: RowWorkflow) -> Result<(), String> {
 }
 
 #[tauri::command]
-fn history_init(path: String) -> Result<HistoryInitResult, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_init_history(&ws).map_err(|err| err.to_string())
+fn history_init(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<HistoryInitResult, String> {
+    let result = with_workspace(&state, &path, |session| {
+        core_init_history(&session.workspace).map_err(|err| err.to_string())
+    })?;
+    refresh_session(&state, &path, RefreshScope::History);
+    Ok(result)
 }
 
 #[tauri::command]
-fn key_history(path: String, table: String, key: String) -> Result<KeyHistory, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_key_history(&ws, &table, &key).map_err(|err| err.to_string())
+fn key_history(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+    key: String,
+) -> Result<KeyHistory, String> {
+    with_workspace(&state, &path, |session| {
+        core_key_history(&session.workspace, &table, &key).map_err(|err| err.to_string())
+    })
 }
 
 #[tauri::command]
@@ -497,61 +1466,112 @@ fn list_releases(path: String) -> Result<Vec<ReleaseListItem>, String> {
 
 #[tauri::command]
 fn create_release(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     version: String,
     note: Option<String>,
 ) -> Result<ReleaseCreateResult, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_create_release(&ws, &version, note.as_deref()).map_err(|err| err.to_string())
+    with_workspace(&state, &path, |session| {
+        core_create_release(&session.workspace, &version, note.as_deref())
+            .map_err(|err| err.to_string())
+    })
 }
 
 #[tauri::command]
-fn release_diff(path: String, version: String) -> Result<ReleaseDiff, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_release_diff(&ws, &version).map_err(|err| err.to_string())
+fn release_diff(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    version: String,
+) -> Result<ReleaseDiff, String> {
+    with_workspace(&state, &path, |session| {
+        core_release_diff(&session.workspace, &version).map_err(|err| err.to_string())
+    })
 }
 
 #[tauri::command]
-fn stale_report(path: String) -> Result<StaleReport, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_stale_report(&ws).map_err(|err| err.to_string())
+fn stale_report(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<StaleReport, String> {
+    with_workspace(&state, &path, |session| {
+        let start = Instant::now();
+        let report = session_stale_report(session)?;
+        perf_log("stale.report", start);
+        Ok(report)
+    })
 }
 
 #[tauri::command]
 fn ai_context(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     table: String,
     key: String,
     language: String,
 ) -> Result<AiContextPacket, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_build_ai_context(&ws, &table, &key, &language).map_err(|err| err.to_string())
+    with_workspace(&state, &path, |session| {
+        let start = Instant::now();
+        let context = core_build_ai_context_with_tokens(
+            &session.workspace,
+            &mut session.token_cache,
+            &table,
+            &key,
+            &language,
+        )
+        .map_err(|err| err.to_string())?;
+        perf_log("ai.context", start);
+        perf_log_token_stats(&session.token_cache);
+        Ok(context)
+    })
 }
 
 #[tauri::command]
 fn ai_context_prompt(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     table: String,
     key: String,
     language: String,
 ) -> Result<String, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    let context =
-        core_build_ai_context(&ws, &table, &key, &language).map_err(|err| err.to_string())?;
-    Ok(ai_prompt_text(&context))
+    with_workspace(&state, &path, |session| {
+        let start = Instant::now();
+        let context = core_build_ai_context_with_tokens(
+            &session.workspace,
+            &mut session.token_cache,
+            &table,
+            &key,
+            &language,
+        )
+        .map_err(|err| err.to_string())?;
+        perf_log("ai.context", start);
+        perf_log_token_stats(&session.token_cache);
+        Ok(ai_prompt_text(&context))
+    })
 }
 
 #[tauri::command]
 fn ai_suggest(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     table: String,
     key: String,
     language: String,
     model: Option<String>,
 ) -> Result<AiDraft, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    let context =
-        core_build_ai_context(&ws, &table, &key, &language).map_err(|err| err.to_string())?;
+    let (workspace, context) = with_workspace(&state, &path, |session| {
+        let start = Instant::now();
+        let context = core_build_ai_context_with_tokens(
+            &session.workspace,
+            &mut session.token_cache,
+            &table,
+            &key,
+            &language,
+        )
+        .map_err(|err| err.to_string())?;
+        perf_log("ai.context", start);
+        perf_log_token_stats(&session.token_cache);
+        Ok((session.workspace.clone(), context))
+    })?;
     if context.source_text.trim().is_empty() {
         return Err(format!(
             "Cannot request AI for {}#{} because the source text for {} is empty.",
@@ -562,7 +1582,7 @@ fn ai_suggest(
     let response =
         lokate_ai::suggest_with_openai(config, &context).map_err(|err| err.to_string())?;
     core_store_ai_draft(
-        &ws,
+        &workspace,
         context,
         response.suggestion,
         "openai",
@@ -574,6 +1594,7 @@ fn ai_suggest(
 
 #[tauri::command]
 fn ai_suggest_batch(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     cells: Vec<AiSuggestBatchCell>,
     model: Option<String>,
@@ -584,24 +1605,35 @@ fn ai_suggest_batch(
             token_usages: Vec::new(),
         });
     }
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    let mut next_request_key = 0usize;
-    let contexts = cells
-        .iter()
-        .map(|cell| {
-            let context = core_build_ai_context(&ws, &cell.table, &cell.key, &cell.language)
+    let (workspace, contexts) = with_workspace(&state, &path, |session| {
+        let start = Instant::now();
+        let mut next_request_key = 0usize;
+        let contexts = cells
+            .iter()
+            .map(|cell| {
+                let context = core_build_ai_context_with_tokens(
+                    &session.workspace,
+                    &mut session.token_cache,
+                    &cell.table,
+                    &cell.key,
+                    &cell.language,
+                )
                 .map_err(|err| err.to_string())?;
-            if context.source_text.trim().is_empty() {
-                return Err(format!(
-                    "Cannot request AI for {}#{} -> {} because the source text for {} is empty.",
-                    context.table, context.key, context.target_language, context.source_language
-                ));
-            }
-            let request_key = next_request_key.to_string();
-            next_request_key += 1;
-            Ok((request_key.clone(), context))
-        })
-        .collect::<Result<Vec<_>, String>>()?;
+                if context.source_text.trim().is_empty() {
+                    return Err(format!(
+                        "Cannot request AI for {}#{} -> {} because the source text for {} is empty.",
+                        context.table, context.key, context.target_language, context.source_language
+                    ));
+                }
+                let request_key = next_request_key.to_string();
+                next_request_key += 1;
+                Ok((request_key.clone(), context))
+            })
+            .collect::<Result<Vec<_>, String>>()?;
+        perf_log("ai.context", start);
+        perf_log_token_stats(&session.token_cache);
+        Ok((session.workspace.clone(), contexts))
+    })?;
     let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
     let mut suggestions = Vec::new();
     let mut token_usages = Vec::new();
@@ -659,7 +1691,7 @@ fn ai_suggest_batch(
                 )
             })?;
         let draft = core_store_ai_draft(
-            &ws,
+            &workspace,
             context,
             suggestion.suggestion,
             "openai",
@@ -676,33 +1708,57 @@ fn ai_suggest_batch(
 }
 
 #[tauri::command]
-fn ai_accept(path: String, draft_id: String) -> Result<AiAcceptResult, String> {
-    let mut ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_accept_ai_draft(&mut ws, &draft_id).map_err(|err| err.to_string())
+fn ai_accept(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    draft_id: String,
+) -> Result<AiAcceptResult, String> {
+    let mut ws = workspace_for_mutation(&state, &path)?;
+    let result = core_accept_ai_draft(&mut ws, &draft_id).map_err(|err| err.to_string())?;
+    refresh_session(&state, &path, RefreshScope::Tables);
+    Ok(result)
 }
 
 #[tauri::command]
-fn ai_reject(path: String, draft_id: String, note: Option<String>) -> Result<AiDraft, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_reject_ai_draft(&ws, &draft_id, note.as_deref()).map_err(|err| err.to_string())
+fn ai_reject(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    draft_id: String,
+    note: Option<String>,
+) -> Result<AiDraft, String> {
+    with_workspace(&state, &path, |session| {
+        core_reject_ai_draft(&session.workspace, &draft_id, note.as_deref())
+            .map_err(|err| err.to_string())
+    })
 }
 
 #[tauri::command]
-fn ai_drafts(path: String) -> Result<AiDraftList, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_list_ai_drafts(&ws).map_err(|err| err.to_string())
+fn ai_drafts(state: State<'_, WorkspaceSessionStore>, path: String) -> Result<AiDraftList, String> {
+    with_workspace(&state, &path, |session| {
+        core_list_ai_drafts(&session.workspace).map_err(|err| err.to_string())
+    })
 }
 
 #[tauri::command]
-fn get_glossary(path: String) -> Result<Glossary, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_load_glossary(&ws).map_err(|err| err.to_string())
+fn get_glossary(state: State<'_, WorkspaceSessionStore>, path: String) -> Result<Glossary, String> {
+    with_workspace(&state, &path, |session| {
+        core_load_glossary(&session.workspace).map_err(|err| err.to_string())
+    })
 }
 
 #[tauri::command]
-fn save_glossary(path: String, glossary: Glossary) -> Result<(), String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    core_save_glossary(&ws, &glossary).map_err(|err| err.to_string())
+fn save_glossary(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    glossary: Glossary,
+) -> Result<(), String> {
+    let result = with_workspace(&state, &path, |session| {
+        core_save_glossary(&session.workspace, &glossary).map_err(|err| err.to_string())
+    });
+    if result.is_ok() {
+        refresh_session(&state, &path, RefreshScope::AiMetadata);
+    }
+    result
 }
 
 #[tauri::command]
@@ -730,12 +1786,14 @@ fn save_game_context(path: String, text: String) -> Result<(), String> {
 
 #[tauri::command]
 fn ai_generate_glossary(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     glossary: Glossary,
     model: Option<String>,
 ) -> Result<AiGlossaryCommandResult, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    let input = ai_knowledge_input(&ws, glossary);
+    let input = with_workspace(&state, &path, |session| {
+        Ok(ai_knowledge_input(&session.workspace, glossary))
+    })?;
     let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
     let response =
         lokate_ai::generate_glossary_with_openai(config, &input).map_err(|err| err.to_string())?;
@@ -747,12 +1805,14 @@ fn ai_generate_glossary(
 
 #[tauri::command]
 fn ai_translate_glossary(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     glossary: Glossary,
     model: Option<String>,
 ) -> Result<AiGlossaryCommandResult, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    let input = ai_knowledge_input(&ws, glossary);
+    let input = with_workspace(&state, &path, |session| {
+        Ok(ai_knowledge_input(&session.workspace, glossary))
+    })?;
     let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
     let response =
         lokate_ai::translate_glossary_with_openai(config, &input).map_err(|err| err.to_string())?;
@@ -764,13 +1824,15 @@ fn ai_translate_glossary(
 
 #[tauri::command]
 fn ai_generate_game_context(
+    state: State<'_, WorkspaceSessionStore>,
     path: String,
     glossary: Glossary,
     current_context: String,
     model: Option<String>,
 ) -> Result<AiTextCommandResult, String> {
-    let ws = Workspace::load(&path).map_err(|err| err.to_string())?;
-    let mut input = ai_knowledge_input(&ws, glossary);
+    let mut input = with_workspace(&state, &path, |session| {
+        Ok(ai_knowledge_input(&session.workspace, glossary))
+    })?;
     input.existing_game_context = current_context;
     let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
     let response = lokate_ai::generate_game_context_with_openai(config, &input)
@@ -943,6 +2005,7 @@ fn overlay_glossary_term(target: &mut GlossaryTerm, source: GlossaryTerm) {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .manage(WorkspaceSessionStore::default())
         .invoke_handler(tauri::generate_handler![
             open_workspace,
             validate_workspace,
