@@ -69,9 +69,6 @@ pub fn generate_workspace_with_tokens(
         let Some(output) = table.output_path() else {
             continue;
         };
-        if !table.is_translator {
-            continue;
-        }
 
         let mut writer = WriterBuilder::new().from_writer(Vec::new());
         let mut header = vec!["Key".to_string(), "Id".to_string()];
@@ -82,17 +79,25 @@ pub fn generate_workspace_with_tokens(
             let Some(entry) = table.entries.get(key) else {
                 continue;
             };
-            let placeholder_map = source_placeholder_map_with_tokens(
-                entry
-                    .values
-                    .get(&workspace.source_language)
-                    .map(String::as_str)
-                    .unwrap_or_default(),
-                token_cache,
-            );
+            let source = entry
+                .values
+                .get(&workspace.source_language)
+                .map(String::as_str)
+                .or(entry.format.as_deref())
+                .unwrap_or_default();
+            let placeholder_map = if table.is_translator {
+                source_placeholder_map_with_tokens(source, token_cache)
+            } else {
+                BTreeMap::new()
+            };
             let mut record = vec![entry.key.clone(), entry.id.clone()];
             for language in &workspace.languages {
-                let value = entry.values.get(language).cloned().unwrap_or_default();
+                let value = entry
+                    .values
+                    .get(language)
+                    .cloned()
+                    .or_else(|| entry.format.clone())
+                    .unwrap_or_default();
                 let value = compile_placeholders(&value, &placeholder_map);
                 let value =
                     resolve_value_with_tokens(workspace, token_cache, &table.key, &value, language);
@@ -511,5 +516,86 @@ mod tests {
             .iter()
             .any(|warning| warning.contains("missing_placeholder")));
         assert!(root.path().join("generated.csv").exists());
+    }
+
+    #[test]
+    fn generates_format_tables_with_output_path() {
+        let root = tempfile::tempdir().unwrap();
+        let mut format_values = BTreeMap::new();
+        format_values.insert(
+            "English(en)".to_string(),
+            "Deal {damage} damage".to_string(),
+        );
+        format_values.insert(
+            "French(fr)".to_string(),
+            "Inflige {damage} degats".to_string(),
+        );
+        let format_entry = StringEntry {
+            key: "hit".to_string(),
+            id: String::new(),
+            values: format_values,
+            format: None,
+        };
+        let final_entry = StringEntry {
+            key: "item_hit".to_string(),
+            id: String::new(),
+            values: BTreeMap::new(),
+            format: Some("[:[item_format#hit]::10:]".to_string()),
+        };
+        let mut format_entries = BTreeMap::new();
+        format_entries.insert(format_entry.key.clone(), format_entry);
+        let mut final_entries = BTreeMap::new();
+        final_entries.insert(final_entry.key.clone(), final_entry);
+
+        let mut tables = BTreeMap::new();
+        tables.insert(
+            "item_format".to_string(),
+            StringTable {
+                key: "item_format".to_string(),
+                path: None,
+                output: None,
+                keyword: None,
+                is_translator: true,
+                is_resource: false,
+                stylize: false,
+                style: None,
+                languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
+                entries: format_entries,
+                order: vec!["hit".to_string()],
+            },
+        );
+        tables.insert(
+            "itemlocalize".to_string(),
+            StringTable {
+                key: "itemlocalize".to_string(),
+                path: None,
+                output: Some("final/ItemLocalize.csv".to_string()),
+                keyword: None,
+                is_translator: false,
+                is_resource: false,
+                stylize: false,
+                style: None,
+                languages: Vec::new(),
+                entries: final_entries,
+                order: vec!["item_hit".to_string()],
+            },
+        );
+        let workspace = Workspace {
+            root: root.path().to_path_buf(),
+            languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
+            source_language: "English(en)".to_string(),
+            locs: Vec::<FileMetadata>::new(),
+            refs: Vec::<FileMetadata>::new(),
+            styles: BTreeMap::new(),
+            json_sources: BTreeMap::new(),
+            tables,
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        };
+
+        let result = generate_workspace(&workspace, false).unwrap();
+        assert_eq!(result.generated_files.len(), 1);
+        let output = fs::read_to_string(root.path().join("final/ItemLocalize.csv")).unwrap();
+        assert!(output.contains("item_hit,,Deal 10 damage,Inflige 10 degats"));
     }
 }
