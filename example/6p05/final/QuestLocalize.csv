@@ -1,0 +1,49 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh),Chinese (Traditional)(zh-TW)
+summon_x,,Summon {number} units,Triệu hồi {number} đơn vị,召唤{number} 个单位,召喚{number}個單位
+win_x_battle,,Win {number} Battles,Thắng {number} lượt đấu,赢得{number}场战斗,赢得{number}場戰鬥
+buy_x_units,,Buy {number} units,Mua {number} đơn vị,购买{number}个单位,購買{number}個單位
+kill_x_enemy_unit,,Slay  enemies,Kết liễu  kẻ địch,击杀个敌方单位,擊殺個敵方單位
+upgrade_tavern_x_times,,Upgrade your   times,Nâng cấp   lần,升级你的次,升級你的次
+use_tavern_spell_x_times,,Play  ,Dùng  ,打出张,打出張
+trigger_demise_x_times,,Trigger   times ,Kích hoạt   lần ,触发次 ,觸發次 
+trigger_deploy_x_times,,Trigger   times ,Kích hoạt   lần ,触发次 ,觸發次 
+enhance_unit_to_x_highest_stat,,Enhance a unit to at least {number} Attack or Health,Nâng cấp 1 đơn vị lên đến ít nhất {number} Sát Thương hoặc Máu,将一个单位强化至至少{number}点攻击或生命值,將一個單位強化至至少{number}點攻擊或生命值
+refresh_sanctum,, the   times,   lần,次,次
+permanent_income_reach_x,,Increase your permanent  to +,Tăng vĩnh viễn  lên +,将你的永久提升至+,將你的永久提升至+
+play_x_normal_or_ranked_games,,Play {number} Normal or Ranked games,Chơi {number} trận Đấu Thường hoặc Đấu Hạng,进行{number}场普通或排位游戏,進行{number}場普通或排位遊戲
+rank_up_x_units,,Rank up {number} units to Rank {number2},Nâng {number} đơn vị lên Cấp {number2},将{number}个单位晋阶至{number2}品,將{number}個單位進階至{number2}品
+use_sanctum_spell_x_times,,Play {number} Spells,Dùng {number} Phép,打出{number}张法术,打出{number}張法術
+give_x_stat_to_allies,,Give {number} stats to allies,Cho đồng minh {number} chỉ số,赋予友方单位共{number}点属性,賦予友方單位共{number}點屬性
+deal_x_damage,,Deal {number} damage,Gây {number} sát thương,造成{number}点伤害,造成{number}點傷害
+win_x_battle,,Win {number} Battles,Thắng {number} lượt đấu,赢得{number}场战斗,赢得{number}場戰鬥
+deal_damage_without_attack_x_times,,Deal  damage not from attacking or counter attacking,Gây ra  sát thương mà không từ tấn công hay phản công,通过非攻击或反击方式造成点伤害,通过非攻擊或反擊方式造成點傷害
+add_safeguard_x_times,,Give  to  allies,Cho  đồng minh ,赋予个友方单位,賦予個友方單位
+reborn_x_times,,Have  units ,Có  đơn vị được ,使个单位触发,使個單位觸發
+trigger_slay_x_times,,Trigger   times,Kích hoạt   lần,触发  次,觸發  次
+add_medicine_x_times,,Get  ,Nhận  ,获得个,獲得個
+cast_medicine_x_times,,Cast  ,Cho  ,施放个,施放個
+get_unit_not_from_buy_quest_x_times,,Get {number} units not from buying,Nhận được {number} đơn vị mà không cần mua,通过非购买方式获得{number}个单位,通过非購買方式獲得{number}個單位
+add_conceal_x_times,,Give   to allies,Cho  đồng minh ,赋予友方单位次,賦予友方單位次
+enhance_medicine_to_x_stat,,Increase your  pills to give +/+,Nâng  lên +/+,将你的强化至赋予+/+,將你的強化至賦予+/+
+deploy_x_units_in_single_turn,,Deploy  units in a single turn,Triển khai  đơn vị trong 1 lượt duy nhất,在单回合内部署个单位,在單回合内部署個單位
+trigger_end_turn_x_times,,Trigger your  effects  times,Kích hoạt hiệu ứng   lần,触发你的效果次,觸發你的效果次
+trigger_lethal_x_times,,Slay  enemies with ,Kết liễu  kẻ địch bằng ,用击杀个敌方单位,用擊殺個敵方單位
+win_battle_with_3_realms_x_times,,Win {number} Battle Phase with units from 3 different Realms,Thắng {number} ván đấu với 3 Tộc khác nhau,用来自3个不同神域的单位赢得{number}次战斗阶段,用來自3個不同神域的單位赢得{number}次戰鬥階段
+summon_by_id,,Summon {number} {sumId},Triệu hồi {number} {sumId},召唤{number} {sumId},召喚{number} {sumId}
+yggdrasil_self_damage,,Deal {number} damage to Yggdrasil allies,Gây {number} sát thương lên đồng minh Yggdrasil,对世界树友方单位造成{number}点伤害,对世界樹友方單位造成{number}點傷害
+trigger_unit_passive,,Trigger {name}'s effect {number} times,Kích hoạt nội tại của {name} {number} lần,触发{name}的效果{number}次,觸發{name}的效果{number}次
+transform_wukong,,Transform {number} Small Monkeys into Sun Wukong,Biến {number} Khỉ Nhỏ thành Tôn Ngộ Không,将{number}只小猴子变形为孙悟空,將{number}隻小猴子變形為孫悟空
+survival_x_game,,Survive {number} games,Sống sót {number} trận,在{number}场游戏中存活至最后,在{number}場遊戲中存活至最後
+battle_win_streak,,Win {number} battles in a row,Thắng {number} lượt đấu liên tiếp,连续赢得{number}场战斗,連續赢得{number}場戰鬥
+promotion_reward_used,,Use {spell} {number} times,Dùng lá {spell} {number} lần,使用{spell}{number}次,使用{spell}{number}次
+deploy_babylon_unit,,Deploy {number} Babylon units,Triển khai {number} đơn vị Babylon,部署{number}个巴比伦单位,部署{number}個巴比倫單位
+hachiman_strike,,Have Hachiman deal damage {number} times in a single attack,Hachiman gây sát thương {number} lần trong một lần đánh,使八幡神在单次攻击中造成{number}次伤害,使八幡神在單次攻擊中造成{number}次傷害
+victory_x_game,,Get {number} Victories,Đạt được {number} Chiến Thắng,获得{number}次胜利,獲得{number}次勝利
+loki_transformation,,Use all other <color=#D46C17>God's Power</color> as Loki,Sử dụng tất cả <color=#D46C17>Quyền Năng</color> của các Thần Bảo Hộ khác khi chơi Loki,以洛基的身份使用所有其他<color=#D46C17>神明之力</color>,以洛基的身份使用所有其他<color=#D46C17>神明之力</color>
+summon_hand_unit_with_at_least_x_stat,,Summon a {number}/{number} unit from your hand in battle,Triệu hồi một đơn vị {number}/{number} từ tay trong chiến đấu,在战斗中从手牌召唤一个{number}/{number}的单位,在戰鬥中從手牌召喚一個{number}/{number}的單位
+enhance_tavern_unit_to_x_highest_stat,,Enhance a unit on the  to at least /,Cường hóa một đơn vị trong  lên ít nhất /,将中一个单位强化至至少/,將中一個單位強化至至少/
+spread_sonnimne_passive,,Give {name}'s effect to {number} units,Cho hiệu ứng của {name} cho {number} đơn vị,将{name}的效果赋予{number}个单位,將{name}的效果賦予{number}個單位
+trigger_demise_by_id,,Trigger 's   times,Kích hoạt  của   lần,触发的效果次,觸發的效果次
+consume_x_unit_from_tavern,,Consume  units from the ,Hấp Thụ  đơn vị từ ,从中消耗个单位,從中消耗個單位
+summon_from_hand_x_times,,Summon {number} units from your hand in battle,Triệu hồi {number} đơn vị từ tay trong chiến đấu,在战斗中从手牌召唤{number}个单位,在戰鬥中從手牌召喚{number}個單位
+add_x_card,,Add {number} cards to your hand,Thêm {number} lá bài vào tay,将{number}张牌加入手牌,將{number}張牌加入手牌

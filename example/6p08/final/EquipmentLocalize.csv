@@ -1,0 +1,169 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh-Hans),Chinese (Traditional)(zh-Hant),French(fr),Japanese(ja)
+equipment_skill_3001_des,,ATK +12.3%,ATK +12.3%,攻击+12.3%,攻擊+12.3%,ATK +12.3%,攻撃力 +12.3%。
+equipment_skill_3002_des,,HP +10%,HP +10%,HP+10%,生命值+10%,HP +10%,体力 +10%。
+equipment_skill_3003_des,,DEF +10%,DEF +10%,防御+10%,防禦+10%,DEF +10%,防御力 +10%。
+equipment_skill_3004_des,,HA +10%,Khả năng hồi máu +10%,HA+10%,HA+10%,HA +10%,行動力 +10%。
+equipment_skill_3005_des,,"ATK +10%
+HA +10%","ATK +10%
+Khả năng hồi máu +10%","攻击+10%
+HA+10%","攻擊+10%
+HA+10%","ATK +10%
+HA +10%","攻撃力 +10%。
+行動力 +10%。"
+equipment_skill_3006_des,,"HP +10%
+DEF +10%","HP +10%
+DEF +10%","HP+10%
+防御+10%","生命值+10%
+防禦+10%","HP +10%
+DEF +10%","体力 +10%。
+防御力 +10%。"
+equipment_skill_3007_des,,"CRIT +5%
+CRIT DMG +20%","CRIT +5%
+CRIT DMG +20%","暴击+5%
+暴击伤害+20%","暴擊+5%
+暴擊傷害+20%","CRIT +5%
+CRIT DMG +20%","会心 +5%。
+会心ダメージ +20%。"
+equipment_skill_3008_des,,Increase your Normal Claw size by 20%.,Tăng kích thước Cần gắp thường của bạn thêm 20%.,增加你的普通爪子尺寸20%。,增加你的普通爪子尺寸20%。,Augmentez la taille de votre La Pince normale de 20%.,通常の爪のサイズが20%増加する。
+equipment_skill_3009_des,,"After each battle, gain 10% of your current <sprite name=eco_coin>.","Sau mỗi trận chiến, nhận 10% số <sprite name=eco_coin> hiện tại của bạn.",每场战斗结束后，获得当前<sprite name=eco_coin>的10%。,每場戰鬥結束後，獲得當前<sprite name=eco_coin>的10%。,"Après chaque bataille, gagnez 10% de votre <sprite name=eco_coin> actuelle.",各戦闘後、現在の<sprite name=eco_coin>を10%分獲得する。
+equipment_skill_3010_des,,"For the first non-Boss battle loss, instead of losing, skip the battle with 20% <sprite name=icon_currenthealth> HP remaining.","Khi thua lần đầu tiên mà không phải đấu với Trùm, thay vì thua, bỏ qua trận đấu và hồi lại 20% <sprite name=icon_currenthealth> HP.",第一次在非Boss战斗中失败时，不会失败，而是以剩余20%<sprite name=icon_currenthealth> 生命值跳过该战斗。,第一次在非Boss戰鬥中失敗時，不會失敗，而是以剩餘20%<sprite name=icon_currenthealth> 生命值跳過該戰鬥。,"Pour la première perte de bataille non-Boss, au lieu de perdre, passez la bataille avec 20% <sprite name=icon_currenthealth> HP restant.",ボス以外の戦闘で初めて敗北した場合、敗北の代わりに戦闘をスキップし、20% <sprite name=icon_currenthealth> HPを残す。
+equipment_skill_3011_des,,Increase the success rate of upgrading an item by 15%.,Tăng tỷ lệ thành công khi nâng cấp vật phẩm lên 15%.,提升道具升级成功率15%。,提升道具升級成功率15%。,Augmente le taux de réussite de l'amélioration d'un objet de 15%.,アイテム強化の成功率が15%上昇する。
+equipment_skill_3012_des,,"At the start of each day, heal [20% HA] <sprite name=icon_currenthealth> HP.","Vào đầu mỗi ngày, hồi [20% HA] <sprite name=icon_currenthealth> HP.",每天开始时，治疗[20%HA]<sprite name=icon_currenthealth> 生命值。,每天開始時，治療[20%HA]<sprite name=icon_currenthealth> 生命值。,"Au début de chaque journée, soigne [20% HA] <sprite name=icon_currenthealth> HP.",毎日開始時、[20% 行動力]分の<sprite name=icon_currenthealth> HPを回復する。
+equipment_skill_3013_des,,"CRIT +10%
+CRIT DMG +10%","CRIT +10%
+CRIT DMG +10%","暴击+10%
+暴击伤害+10%","暴擊+10%
+暴擊傷害+10%","CRIT +10%
+CRIT DMG +10%","会心 +10%。
+会心ダメージ +10%。"
+equipment_skill_3014_des,,"At the start of the adventure, gain 1 <sprite name=eco_perkgem>.","Khi bắt đầu chuyến hành trình, nhận 1 <sprite name=eco_perkgem>.",冒险开始时，获得1<sprite name=eco_perkgem>。,冒險開始時，獲得1<sprite name=eco_perkgem>。,"Au début de l'aventure, gagnez 1 <sprite name=eco_perkgem>.",冒険開始時、1 <sprite name=eco_perkgem>を獲得する。
+equipment_skill_3015_des,,<sprite name=eco_coin> reward from non-Boss battles increase by 10%.,Phần thưởng <sprite name=eco_coin> từ các trận chiến không phải với Boss tăng 10%.,非Boss战斗的<sprite name=eco_coin>奖励增加10%。,非Boss戰鬥的<sprite name=eco_coin>獎勵增加10%。,Les récompenses <sprite name=eco_coin> des batailles non-boss augmentent de 10%.,ボス以外の戦闘での<sprite name=eco_coin>報酬が10%増加する。
+equipment_skill_3016_des,,"For every 10 <sprite name=eco_coin> owned, ATK +2%.",ATK +2% với mỗi 10 <sprite name=eco_coin> sở hữu.,每拥有10<sprite name=eco_coin>，攻击+2%。,每擁有10<sprite name=eco_coin>，攻擊+2%。,"Pour chaque 10 <sprite name=eco_coin> possédé, ATK +2%.",所持している 10 <sprite name=eco_coin> ごとに、攻撃力は +2%。
+equipment_skill_3017_des,,"At the start of the adventure, gain 4 <sprite name=eco_craftgem>.","Khi bắt đầu chuyến hành trình, nhận 4 <sprite name=eco_craftgem>.",冒险开始时，获得4<sprite name=eco_craftgem>。,冒險開始時，獲得4<sprite name=eco_craftgem>。,"Au début de l'aventure, gagnez 4 <sprite name=eco_craftgem>.",冒険開始時、4 <sprite name=eco_craftgem>を獲得する。
+equipment_skill_3018_des,,"At the start of the adventure, gain 50 <sprite name=eco_coin>.","Khi bắt đầu chuyến hành trình, nhận 50 <sprite name=eco_coin>.",冒险开始时，获得50<sprite name=eco_coin>。,冒險開始時，獲得50<sprite name=eco_coin>。,"Au début de l'aventure, gagnez 50 <sprite name=eco_coin>.",冒険開始時、50 <sprite name=eco_coin>を獲得する。
+equipment_skill_3019_des,,"If you complete a grab with less than or equal 1 item used, gain 1 Normal Claw.
+(Up to 3 times per battle)","Nếu bạn gắp được ít hơn hoặc 1 vật phẩm, bạn sẽ nhận được 1 Cần gắp thường.
+(Tối đa 3 lần mỗi trận chiến)","若你一次抓取使用的道具不超过1件，获得1普通爪子。
+（每场战斗最多3次）","若你一次抓取使用的道具不超過1件，獲得1普通爪子。
+（每場戰鬥最多3次）","Si vous terminez un grab avec un nombre d'objets utilisés inférieur ou égal à 1, vous gagnez 1. La Pince normale.
+(Jusqu'à 3 fois par bataille)","使用アイテムが1個以下でグラブを完了した時、1 通常の爪を獲得する。
+（1戦闘につき、最大3回まで）"
+equipment_skill_3020_des,,"Whenever you skip a item reward, gain an extra 25 <sprite name=eco_coin>.","Mỗi khi bạn bỏ qua phần thưởng vật phẩm, bạn sẽ nhận được thêm 25 <sprite name=eco_coin>.",每次跳过道具奖励时，额外获得25<sprite name=eco_coin>。,每次跳過道具獎勵時，額外獲得25<sprite name=eco_coin>。,"Chaque fois que vous passez une Récompense objet, gagnez un 25 <sprite name=eco_coin> supplémentaire.",アイテム報酬をスキップするたびに、追加で25 <sprite name=eco_coin>を獲得する。
+equipment_skill_3021_des,,"If an upgrade fails, refund 60% <sprite name=eco_coin> spent.","Nếu nâng cấp không thành công, bạn sẽ được hoàn lại 60% <sprite name=eco_coin> đã chi.",若升级失败，退还所花费<sprite name=eco_coin>的60%。,若升級失敗，退還所花費<sprite name=eco_coin>的60%。,"En cas d'échec d'une amélioration, rembourser 60% <sprite name=eco_coin> dépensé.",強化に失敗した場合、消費した<sprite name=eco_coin>を60%返還する。
+equipment_skill_3022_des,,"Merchant now offers a Gold Membership for 50 <sprite name=eco_coin>: 
+Reduces all Merchant item prices and services by 50%.",Thương gia hiện cung cấp thành viên Vàng với giá 50 <sprite name=eco_coin> (thành viên Vàng: Giảm giá tất cả các mặt hàng và dịch vụ của thương gia xuống 50%).,"商人现在提供50<sprite name=eco_coin>的黄金会员资格：
+商人所有道具及服务价格降低50%。","商人現在提供50<sprite name=eco_coin>的黃金會員資格：
+商人所有道具及服務價格降低50%。","Le Marchand propose désormais une Membre Or pour 50 <sprite name=eco_coin> :
+Réduit tous les prix des objets et services du Marchand de 50%.",商人は50 <sprite name=eco_coin>でゴールド会員権を取り扱うようになる（ゴールド会員：商人の全ての価格とサービスが50%減少する）。
+equipment_skill_3023_des,,"Whenever you successfully upgrade an item, gain 10 <sprite name=eco_coin>.","Mỗi khi bạn nâng cấp thành công một vật phẩm, bạn sẽ nhận được 10 <sprite name=eco_coin>.",每当你成功升级道具时，获得10<sprite name=eco_coin>。,每當你成功升級道具時，獲得10<sprite name=eco_coin>。,"Chaque fois que vous réussissez à améliorer un objet, vous gagnez 10 <sprite name=eco_coin>.",アイテムの強化に成功するたびに、10 <sprite name=eco_coin>を獲得する。
+equipment_skill_3024_des,,Increase item capacity of the machine by 10.,Tăng sức chứa vật phẩm của máy thêm 10.,机器道具容量增加10件。,機台道具容量增加10件。,Augmenter la capacité d'objet de La Machine de 10.,マシンのアイテム容量が10増加する。
+equipment_skill_3025_des,,"Whenever selecting item reward, you can reroll 1 extra time.","Mỗi khi chọn phần thưởng vật phẩm, bạn có thể thay đổi phần thường lại 1 lần.",每次选择道具奖励时，可额外重抽1次。,每次選擇道具獎勵時，可額外重抽1次。,"Lors de la sélection d'une récompense d'objet, vous pouvez relancer 1 une fois de plus.",アイテム報酬選択時、追加で1回リロール可能。
+equipment_skill_3026_des,,"In the adventure, increase ATK equal to 10% of DEF.","Trong chuyến hành trình, tăng ATK bằng 10% của DEF.",冒险中，攻击提升等于防御10%的数值。,冒險中，攻擊提升等於防禦10%的數值。,"Dans l'aventure, augmente l'ATK d'un montant égal à 10% de DEF.",冒険中、攻撃力は防御力の10%分上昇する。
+equipment_skill_3027_des,,"In the adventure, increase <sprite name=icon_maxhealth> max HP equal to 50% of HA.","Trong chuyến hành trình, tăng lượng <sprite name=icon_maxhealth> HP tối da bằng 50% của HA.",冒险中，<sprite name=icon_maxhealth>提升等于HA50%的数值。,冒險中，<sprite name=icon_maxhealth>提升等於HA50%的數值。,"Dans l'aventure, augmentez <sprite name=icon_maxhealth> Max HP égal à 50% de HA.",冒険中、<sprite name=icon_maxhealth>は行動力の50%分上昇する。
+equipment_skill_3028_des,,"In the adventure, increase DEF equal to 2% of <sprite name=icon_maxhealth> max HP.","Trong chuyến hành trình, tăng DEF bằng 2% của <sprite name=icon_maxhealth> HP tối da.",冒险中，防御提升等于<sprite name=icon_maxhealth>2%的数值。,冒險中，防禦提升等於<sprite name=icon_maxhealth>2%的數值。,"Dans l'aventure, l'augmentation de DEF est égale à 2% de <sprite name=icon_maxhealth> Max HP.",冒険中、防御力は<sprite name=icon_maxhealth>の2%分上昇する。
+equipment_skill_3029_des,,"In the adventure, increase HA equal to 10% of ATK.","Trong chuyến hành trình, tăng HA bằng 10% của ATK.",冒险中，HA提升等于攻击10%的数值。,冒險中，HA提升等於攻擊10%的數值。,"Dans l'aventure, augmente les HA d'un montant égal à 10% de l'ATK.",冒険中、行動力は攻撃力の10%分上昇する。
+equipment_skill_3030_des,,Every 4th upgrade at the Blacksmith is guaranteed to succeed.,Mỗi lần nâng cấp thứ 4 tại Thợ rèn đều đảm bảo thành công.,铁匠处每第4次升级必定成功。,鐵匠處每第4次升級必定成功。,Toutes les 4 améliorations apportées au Forgeron sont garanties de succès.,鍛冶屋での4回目ごとの強化は必ず成功する。
+equipment_skill_3031_des,,"Whenever encounter luck or bad day, gain 20 <sprite name=eco_coin>.","Mỗi khi gặp ngày may mắn hoặc xui xẻo, nhận được 20 <sprite name=eco_coin>.",每遇到幸运日或倒霉日，获得20<sprite name=eco_coin>。,每遇到幸運日或倒霉日，獲得20<sprite name=eco_coin>。,"En cas de chance ou de mauvaise journée, gagnez 20 <sprite name=eco_coin>.",幸運または不運の日に遭遇した時、20 <sprite name=eco_coin>を獲得する。
+equipment_skill_3032_des,,"Whenever encounter bad day, gain 30 <sprite name=eco_coin>.","Mỗi khi gặp ngày xui xẻo, nhận 30 <sprite name=eco_coin>.",每次遭遇倒霉日，获得30<sprite name=eco_coin>。,每次遭遇倒霉日，獲得30<sprite name=eco_coin>。,"En cas de mauvaise journée, gagnez 30 <sprite name=eco_coin>.",不運の日に遭遇するたびに、30 <sprite name=eco_coin>を獲得する。
+equipment_skill_3033_des,,You can use gold material as a substitute for other materials (except for rarity) when crafting items.,Bạn có thể sử dụng vật liệu vàng thay thế cho các vật liệu khác (trừ vật liệu hiếm) khi chế tạo vật phẩm.,合成道具时，可用黄金材质代替其他材质（稀有度除外）。,合成道具時，可用黃金材質代替其他材質（稀有度除外）。,Vous pouvez utiliser du matériel en or en remplacement d'autres matériels (à l'exception de la rareté) lors de la fabrication d'objets.,アイテム錬成時、金素材は他の素材の代用として使用可能（レア度の高いものを除く）。
+equipment_skill_3034_des,,"In the adventure, increase ATK, DEF, HA equal to 1% of <sprite name=icon_maxhealth> max HP.  create insane damage","Trong chuyến phiêu lưu, tăng ATK, DEF, HA bằng 1% của <sprite name=icon_maxhealth> HP tối da. Tạo sát thương cực lớn.",冒险中，攻击、防御、HA提升等于<sprite name=icon_maxhealth>1%的数值。 造成超强伤害,冒險中，攻擊、防禦、HA提升等於<sprite name=icon_maxhealth>1%的數值。 造成超強傷害,"Dans l'aventure, augmente l'ATK, la DEF et l'HA d'un montant égal à 1% de <sprite name=icon_maxhealth> Max HP. Crée des dégâts démentiels.",冒険中、攻撃力・防御力・行動力は<sprite name=icon_maxhealth>の1%分上昇する。 すさまじいダメージを与える。
+equipment_skill_3035_des,,ATK +5%,ATK +5%,攻击+5%,攻擊+5%,ATK +5%,攻撃力 +5%。
+equipment_skill_3036_des,,HP +5%,HP +5%,HP+5%,生命值+5%,HP +5%,体力 +5%。
+equipment_skill_3037_des,,DEF +5%,DEF +5%,防御+5%,防禦+5%,DEF +5%,防御力 +5%。
+equipment_skill_3038_des,,HA +5%,Khả năng hồi máu +5%,HA+5%,HA+5%,HA +5%,行動力 +5%。
+equipment_skill_3039_des,,CRIT +3%,CRIT +3%,暴击+3%,暴擊+3%,CRIT +3%,会心 +3%。
+equipment_skill_3040_des,,"For every 20 <sprite name=eco_coin> gain in the adventure, ATK +1%.","Với mỗi 20 <sprite name=eco_coin> tăng trong chuyến hành trình,  ATK +1% .",冒险中每获得20<sprite name=eco_coin>，攻击+1%。,冒險中每獲得20<sprite name=eco_coin>，攻擊+1%。,"Pour chaque gain 20 <sprite name=eco_coin> dans l'aventure, ATK +1%.",冒険中、20 <sprite name=eco_coin> の獲得ごとに、攻撃力は +1%。
+equipment_skill_3041_des,,The 4th and 5th items used in turn trigger 1 extra time.,Vật phẩm thứ 4 và thứ 5 được sử dụng lần lượt sẽ kích hoạt thêm 1 lần.,回合中第4、5件使用的道具额外触发1次。,回合中第4、5件使用的道具額外觸發1次。,Les 4ème et 5ème objets utilisés à tour de rôle déclenchent 1 de temps supplémentaire.,ターン中に4個目と5個目に使用したアイテムは追加で1回発動する。
+equipment_skill_3042_des,,Double effect gain from campfire.,Hiệu ứng tăng gấp đôi từ lửa trại.,篝火获得的效果翻倍。,篝火獲得的效果翻倍。,Double gain d'effet du feu de camp.,キャンプファイアから獲得する効果が2倍になる。
+equipment_skill_3043_des,,Tripple effect gain from campfire.,Hiệu ứng từ lửa trại tăng gấp ba.,篝火获得的效果增至三倍。,篝火獲得的效果增至三倍。,Triplement du gain d'effet du feu de camp.,キャンプファイアで獲得する効果が3倍になる。
+equipment_skill_3044_des,,Success rate of all chance-related events is increased by 20%.,Tỷ lệ thành công của tất cả các sự kiện liên quan đến cơ hội đều tăng 20%.,所有随机事件的成功率提升20%。,所有隨機事件的成功率提升20%。,Le taux de réussite de tous les événements liés au hasard est augmenté de 20%.,確率系イベントの成功率が20%上昇する。
+equipment_skill_3045_des,,"On day 15 of the adventure, gain 150 <sprite name=eco_coin>.","Vào ngày 15 của chuyến hành trình, nhận được 150 <sprite name=eco_coin>.",冒险第15天，获得150<sprite name=eco_coin>。,冒險第15天，獲得150<sprite name=eco_coin>。,"Au jour 15 de l'aventure, gagnez 150 <sprite name=eco_coin>.",冒険の15日目に、<sprite name=eco_coin>を150獲得する。
+equipment_skill_3046_des,,Reduces damage taken from boss enemy by 25%.,Giảm sát thương phải chịu từ trùm đi 25%.,承受来自Boss的伤害减少25%。,承受來自Boss的傷害減少25%。,Réduit les dégâts subis par l'ennemi de 25%.,ボスから受けるダメージを25%軽減する。
+equipment_skill_3047_des,,Reduces damage taken from non-boss enemy by 15%.,Giảm sát thương phải chịu từ kẻ thù không phải trùm đi 15%.,承受来自非Boss敌人的伤害减少15%。,承受來自非Boss敵人的傷害減少15%。,Réduit les dégâts subis par les ennemis qui ne sont pas des boss de 15%.,非ボス敵から受けるダメージを15%軽減する。
+equipment_skill_3048_des,,Increase damage against boss by 15%.,Sát thương lên trùm tăng thêm 15%.,对Boss造成的伤害增加15%。,對Boss造成的傷害增加15%。,Augmente les dégâts contre le boss de 15%.,ボスへのダメージが15%増加する。
+equipment_skill_3049_des,,You can owe up to 50 <missing [icon#coinasdsd]>.,Bạn có thể nợ tới 50 <missing [icon#coinasdsd]>.,你可以欠50<missing [icon#coinasdsd]>。,你可以欠50<missing [icon#coinasdsd]>。,Vous pouvez devoir jusqu'à 50 <missing [icon#coinasdsd]>.,最大50 <missing [icon#coinasdsd]>まで借金が可能。
+equipment_skill_3050_des,,"If you complete a grab using 3 items made from different materials, gain 1 Normal Claw.
+(Up to 2 times per battle)
+","Nếu bạn hoàn thành một lần gắp bằng cách sử dụng 3 vật phẩm được làm từ các vật liệu khác nhau, bạn sẽ nhận được 1 Cần gắp thường.
+(Tối đa 2 lần mỗi trận chiến)
+","若你一次抓取使用了3件不同材质的道具，获得1普通爪子。
+（每场战斗最多2次）
+","若你一次抓取使用了3件不同材質的道具，獲得1普通爪子。
+（每場戰鬥最多2次）
+","Si vous terminez une prise en utilisant 3 objets fabriqués à partir de matériels différents, vous gagnez 1 La Pince normale.
+(Jusqu'à 2 fois par bataille)
+","異なる素材で作られた3個のアイテムでグラブを完了した時、1 通常の爪を獲得する。
+（1戦闘につき、最大2回まで）
+"
+equipment_skill_3051_des,,"Whenever encounter the merchant, you can reroll 1 extra time.","Mỗi khi gặp thương gia, bạn có thể thay đổi của hàng 1 lần.",每次遇到商人时，可额外重抽1次。,每次遇到商人時，可額外重抽1次。,"Chaque fois que vous rencontrez le Marchand, vous pouvez relancer 1 supplémentaire.",商人に遭遇するたびに、追加で1回リロール可能。
+equipment_skill_3052_des,,"Whenever you grab an enemy’s item or an item affected by an enemy, gain 10 <sprite name=eco_coin> (up to 50 <sprite name=eco_coin> per battle).","Mỗi khi bạn lấy được vật phẩm của kẻ thù hoặc vật phẩm bị kẻ thù ảnh hưởng, bạn sẽ nhận được 10 <sprite name=eco_coin> (tối đa 50 <sprite name=eco_coin> mỗi trận chiến).",每当你抓取敌人的道具或被敌人影响的道具时，获得10<sprite name=eco_coin>（每场战斗最多50<sprite name=eco_coin>）。,每當你抓取敵人的道具或被敵人影響的道具時，獲得10<sprite name=eco_coin>（每場戰鬥最多50<sprite name=eco_coin>）。,"Chaque fois que vous prenez un objet d'un ennemi ou un objet affecté par un ennemi, gagnez 10 <sprite name=eco_coin> (jusqu'à 50 <sprite name=eco_coin> par bataille).",敵のアイテムまたは敵の影響を受けたアイテムを取得するたびに、10 <sprite name=eco_coin>を獲得する（1戦闘につき、最大50 <sprite name=eco_coin>まで）。
+equipment_skill_3053_des,,"At the start of your turn, Fluffy turn into <sprite name=eco_coin>.","Khi bắt đầu lượt chơi của bạn, Bông gòn biến thành <sprite name=eco_coin>.",在你的回合开始时，毛茸茸变成<sprite name=eco_coin>。,在你的回合開始時，毛茸茸變成<sprite name=eco_coin>。,"Au début de votre tour, Pelucheux se transforme en <sprite name=eco_coin>.",ターン開始時、フラッフィーは<sprite name=eco_coin>に変換される。
+equipment_skill_3054_des,,ATK +20%,ATK +20%,攻击+20%,攻擊+20%,ATK +20%,攻撃力 +20%。
+equipment_skill_3055_des,,HP +20%,HP +20%,HP+20%,生命值+20%,HP +20%,体力 +20%。
+equipment_skill_3056_des,,CRIT +15%,CRIT +15%,暴击+15%,暴擊+15%,CRIT +15%,会心 +15%。
+equipment_skill_3057_des,,"For each item in the machine (including fluffy), ATK +2%.","Đối với mỗi vật phẩm trong máy (bao gồm cả bông gòn), ATK +2%.",机器中每有一件道具（包括毛茸茸），攻击+2%。,機台中每有一件道具（包括毛茸茸），攻擊+2%。,"Pour chaque objet de la Machine (y compris les peluches), ATK +2%.",マシン内のアイテム1個ごとに、攻撃力は +2%。
+equipment_skill_3058_des,,"After each day in adventure, ATK +1%.","Sau mỗi ngày trong hành trình, ATK +1%.",冒险每过一天，攻击+1%。,冒險每過一天，攻擊+1%。,"Après chaque jour d'aventure, ATK +1%.",冒険の一日が終わるたびに、攻撃力+1%になる。
+equipment_skill_3059_des,,"After each day in adventure, HA +1%.","Sau mỗi ngày trong hành trình, HA +1%.",冒险每过一天，HA+1%。,冒險每過一天，HA+1%。,"Après chaque jour d'aventure, HA +1%.",冒険の一日が終わるたびに、行動力+1%になる。
+equipment_skill_3060_des,,"In the adventure, increase CRIT DMG equal to double amount of CRIT rate.","Trong chuyến hành trình, tăng sát thương chí mạng bằng gấp đôi tỉ lệ chí mạng.",冒险中，暴击伤害提升等于暴击率两倍的数值。,冒險中，暴擊傷害提升等於暴擊率兩倍的數值。,"Dans l'aventure, l'augmentation du CRIT DMG est égale au double du taux de CRIT.",冒険中、会心ダメージは会心率の2倍に増加する。
+equipment_skill_3061_des,,"On the 3rd grab in the same turn, all items will trigger 1 extra time.
+(Up to 3 times per battle)","Ở lần lấy thứ 3 trong cùng một lượt, tất cả các vật phẩm sẽ kích hoạt thêm 1 lần.
+(Tối đa 3 lần mỗi trận chiến)","同一回合内第3次抓取时，所有道具额外触发1次。
+（每场战斗最多3次）","同一回合內第3次抓取時，所有道具額外觸發1次。
+（每場戰鬥最多3次）","Au troisième coup dans le même tour, tous les objets seront déclenchés 1 temps supplémentaire.
+(Jusqu'à 3 fois par bataille)","同一ターンの3回目のグラブ時、全てのアイテムが追加で1回発動する。
+（1戦闘につき、最大3回まで）"
+equipment_skill_3062_des,,"Each time you leave the Blacksmith, Merchant, or Collector without doing anything, gain 50 <sprite name=eco_coin>.","Mỗi lần bạn rời khỏi Thợ rèn, Thương gia hoặc Nhà Sưu Tập mà không làm gì, bạn sẽ nhận được 50 <sprite name=eco_coin>.",每次离开铁匠、商人或收藏家而未进行任何操作时，获得50<sprite name=eco_coin>。,每次離開鐵匠、商人或收藏家而未進行任何操作時，獲得50<sprite name=eco_coin>。,"Chaque fois que vous quittez le Forgeron, le Marchand ou le Collectionneur sans rien faire, vous gagnez 50 <sprite name=eco_coin>.",鍛冶屋・商人・コレクターで何もせず離れるたびに、50 <sprite name=eco_coin>を獲得する。
+equipment_skill_3063_des,,"In the adventure, increase ATK, DEF, HA equal to 2% of <sprite name=icon_maxhealth> max HP.  create insane damage","Trong chuyến phiêu lưu, tăng ATK, DEF, HA bằng 2% của <sprite name=icon_maxhealth> HP tối da. Tạo sát thương cực lớn.",冒险中，攻击、防御、HA提升等于<sprite name=icon_maxhealth>2%的数值。 造成超强伤害,冒險中，攻擊、防禦、HA提升等於<sprite name=icon_maxhealth>2%的數值。 造成超強傷害,"Dans l'aventure, augmente l'ATK, la DEF et l'HA d'un montant égal à 2% de <sprite name=icon_maxhealth> Max HP. Crée des dégâts démentiels.",冒険中、攻撃力・防御力・行動力は<sprite name=icon_maxhealth>の2%分上昇する。 すさまじいダメージを与える。
+equipment_skill_3064_des,,"Whenever you skip a item reward, gain an extra 35 <sprite name=eco_coin>.","Mỗi khi bạn bỏ qua phần thưởng vật phẩm, bạn sẽ nhận được thêm 35 <sprite name=eco_coin>.",每次跳过道具奖励时，额外获得35<sprite name=eco_coin>。,每次跳過道具獎勵時，額外獲得35<sprite name=eco_coin>。,"Chaque fois que vous passez une Récompense objet, gagnez un 35 <sprite name=eco_coin> supplémentaire.",アイテム報酬をスキップするたびに、追加で35 <sprite name=eco_coin>を獲得する。
+equipment_skill_3065_des,,"Whenever you receive a new item from an item reward, there is a 50% chance that the item is upgraded.","Mỗi khi bạn chọn một phần thưởng vật phẩm, mỗi vật phẩm sẽ có 50% cơ hội được nâng cấp.",每当从道具奖励中获得新道具时，有50%概率该道具会被升级。,每當從道具獎勵中獲得新道具時，有50%機率該道具已升級。,"Chaque fois que vous recevez un nouvel objet provenant d'une Récompense d'objet, il y a 50% de chances que l'objet soit amélioré.",アイテム報酬から新アイテムを受取するたびに、50%の確率で強化される。
+equipment_skill_3066_des,,"Merchant now offers a Diamond Membership for 150 <sprite name=eco_coin>:
+Reduces all item prices and services by 70%
+Reduces all perks prices by 1 <missing [icon#perkgemasd]>","Thương gia sẽ cung cấp gói thành viên Kim cương với giá 150 <sprite name=eco_coin>:
+Giảm giá tất cả các mặt hàng và dịch vụ xuống 70%
+Giảm giá tất cả các ưu đãi xuống 1 <missing [icon#perkgemasd]>","商人现提供钻石会员，价格为150<sprite name=eco_coin>：
+所有道具价格与服务费用降低70%
+所有天赋价格降低1<missing [icon#perkgemasd]>",商店現在提供價值150<sprite name=eco_coin>的鑽石會員：所有道具與服務價格降低70%。所有商人天賦價格降低1<missing [icon#perkgemasd]>。,"Marchand offre maintenant une Membre Diamant pour 150 <sprite name=eco_coin> :
+Réduit tous les prix des objets et services de 70%
+Réduit tous les prix des atouts de 1. <missing [icon#perkgemasd]>","商人が150 <sprite name=eco_coin>でダイヤモンド会員を提供する：
+すべてのアイテムとサービスの価格を70%割引する
+すべての特性の価格が1 <missing [icon#perkgemasd]>減少する"
+equipment_skill_3067_des,,All items of Uncommon rarity or lower trigger one extra time.,Tất cả các vật phẩm có độ hiếm Hiếm hoặc thấp hơn sẽ kích hoạt thêm một lần nữa.,所有非普通或更低品质的道具额外触发1次。,所有非普通或以下品質的道具額外觸發一次。,Tous les objets de rareté Peu commun ou inférieure se déclenchent une fois de plus.,非凡級以下のすべてのアイテムは、追加で1回発動する。
+equipment_skill_3068_des,,"At the start of the adventure, you can select 3 items and 2 perks.","Khi bắt đầu hành trình, bạn có thể chọn 3 vật phẩm và 2 phước lành.",冒险开始时，你可以选择3个道具和2个天赋。,冒險開始時，你可以選擇3件道具與2個天賦。,"Au Commencer l'aventure, vous pouvez sélectionner 3 objets et 2 atouts.",冒険開始時、3個のアイテムと2 特性を選択できる。
+equipment_skill_3069_des,,Stat gains from events increase by 100%.,Chỉ số nhận từ sự kiện tăng 100%.,随机事件获得的属性提升增加100%。,事件獲得的屬性提升100%。,Les gains de stat des événements augmentent de 100%.,イベントによって獲得する属性が100%増加する。
+equipment_skill_3070_des,,"When you successfully upgrade an item at the Blacksmith, there is a 50% chance that a random item of the same rarity or lower will also be upgraded.","Khi bạn nâng cấp thành công một vật phẩm tại Thợ rèn, có 50% khả năng một vật phẩm ngẫu nhiên có cùng độ hiếm hoặc thấp hơn cũng sẽ được nâng cấp.",在铁匠铺成功升级道具时，有50%概率随机一个相同或更低品质的道具也会被升级。,在鐵匠處成功升級道具時，有50%機率隨機一件相同或更低品質的道具也會獲得升級。,"Lorsque vous réussissez à améliorer un objet au Forgeron, il y a 50% de chances qu'un objet aléatoire de même rareté ou inférieur soit également amélioré.",鍛冶屋でアイテムの強化に成功した際、50%の確率でレア度が相当または以下のランダムなアイテムも強化される。
+equipment_skill_3071_des,,"For every 20 <sprite name=eco_coin> lost in the adventure, +2% ATK.","Với mỗi 20 <sprite name=eco_coin> bị mất trong hành trình, +2% ATK.",冒险中每失去20<sprite name=eco_coin>，攻击+2%。,冒險中每損失20<sprite name=eco_coin>，攻擊+2%。,"Pour chaque 20 <sprite name=eco_coin> perdu dans l'aventure, +2% ATK.",冒険中に20 <sprite name=eco_coin>を失うごとに、攻撃力 +2%。
+equipment_skill_3072_des,,"When you craft an upgradeable item in the Alchemist, there is a 70% chance it will be upgraded.","Khi bạn chế tạo một vật phẩm có thể nâng cấp bằng thuật Giả kim, có 70% khả năng vật phẩm đó sẽ được nâng cấp.",在炼金术士处合成可升级道具时，有70%概率该道具会被升级。,在鍊金術士處製作可升級的道具時，有70%機率獲得升級。,"Lorsque vous fabriquez un objet améliorable dans l'Alchimiste, il y a 70% de chances qu'il soit amélioré.",錬金術師の場所で強化可能なアイテムを錬成した際、70%の確率で強化される。
+equipment_skill_3073_des,,"After you use 6 items in one turn, each item used after in that turn will trigger 1 extra time.
+(Up to 3 turns per battle)","Sau khi bạn sử dụng 6 vật phẩm trong một lượt, mỗi vật phẩm bổ sung được sử dụng trong lượt đó sẽ kích hoạt thêm 1 thời gian.
+(Tối đa 3 lượt mỗi trận chiến)","在一回合内使用6个道具后，该回合随后使用的每个道具将额外触发1次。
+（每场战斗最多持续3回合）","當你在一回合內使用過6件道具後，該回合隨後使用的每件道具都會額外觸發1次。
+每場戰鬥最多3回合）","Après avoir utilisé 6 objets au cours d'un tour, chaque objet utilisé ensuite au cours de ce tour permet de Déclencher 1 temps supplémentaire.
+(Jusqu'à 3 tours par bataille)","1ターン中にアイテムを6個使用した後、そのターン中に、次に使用するアイテムは追加で1回発動する。
+（1戦闘中に最大3ターンまで）"
+equipment_skill_3074_des,,"When you are in debt, +40% ATK, DEF,  HA, and <sprite name=icon_maxhealth> max HP.","Khi bạn đang mắc nợ, +40% ATK, DEF, HA và <sprite name=icon_maxhealth> HP tối da.",当你处于负债状态时，攻击、防御、HA及<sprite name=icon_maxhealth>+40%。,當你處於負債狀態時，攻擊、防禦、HA與<sprite name=icon_maxhealth>+40%。,"Lorsque vous êtes endetté, +40% ATK, DEF, HA et <sprite name=icon_maxhealth> Max HP.",借金状態の間、攻撃力、防御力、行動力および<sprite name=icon_maxhealth>が40%増加する。
+equipment_skill_3075_des,,Your Mythic items can be upgraded.,Bạn có thể nâng cấp các vật phẩm Thần thoại của mình.,你的神话道具可以被升级。,你的神話級道具可以被升級。,Vos objets Mythiques peuvent être améliorés.,神話級のアイテムが強化可能。
+equipment_skill_3076_des,,All items in your starting deck are upgraded.,Tất cả các vật phẩm trong bộ bài khởi đầu của bạn đều được nâng cấp.,初始牌组中的所有道具均已升级。,初始牌組中的所有道具均已升級。,Tous les objets de votre Commencer sont améliorés.,初期デッキ内のすべてのアイテムが強化状態になる。
+equipment_skill_3077_des,,Healing from events that exceed your <sprite name=icon_maxhealth> max HP is converted into <sprite name=icon_maxhealth> max HP.,Hồi phục từ các sự kiện nếu vượt quá <sprite name=icon_maxhealth> HP tối da của bạn sẽ được chuyển đổi thành <sprite name=icon_maxhealth> HP tối da.,事件中超过<sprite name=icon_maxhealth>的治疗量将转化为<sprite name=icon_maxhealth>。,事件中超過<sprite name=icon_maxhealth>的治療量將轉化為<sprite name=icon_maxhealth>。,La guérison des événements qui dépassent votre <sprite name=icon_maxhealth> Max HP est convertie en <sprite name=icon_maxhealth> Max HP.,イベントによる回復体力が<sprite name=icon_maxhealth>を超えた場合、<sprite name=icon_maxhealth>へ変換される。
+equipment_skill_3078_des,,"For each item of the material you have the most of in your inventory, +5% ATK.","Với mỗi vật phẩm thuộc loại nguyên liệu bạn có nhiều nhất trong kho đồ, cộng thêm +5% ATK.",道具栏中数量最多的某种材料道具，每拥有一个，攻击+5%。,背包中每有一件你擁有數量最多的材質道具，攻擊+5%。,"Pour chaque objet du matériel que vous avez le plus dans votre inventaire, +5% ATK.",所持数が最も多い素材のアイテム1つごとに、攻撃力 +5%。
+equipment_skill_3079_des,,All items that do not belong to your class trigger 1 extra time when used.,Tất cả các vật phẩm không thuộc chức nghiệp của bạn sẽ được kích hoạt hai lần khi sử dụng.,使用所有不属于自身职业的道具时，额外触发1次。,所有不屬於你職業的道具在使用時額外觸發1次。,Tous les objets qui n'appartiennent pas à votre classe déclenchent 1 fois de plus lorsqu'ils sont utilisés.,自クラスに属しないすべてのアイテムは、使用時に1回追加発動する。
+equipment_skill_3080_des,,"For each <sprite name=eco_perkgem> or <sprite name=eco_craftgem> gained, +5% ATK.","Với mỗi <sprite name=eco_perkgem> hoặc <sprite name=eco_craftgem> nhận được, +5% ATK.",每获得一个<sprite name=eco_perkgem>或<sprite name=eco_craftgem>，攻击+5%。,每獲得一次<sprite name=eco_perkgem>或<sprite name=eco_craftgem>，攻擊+5%。,"Pour chaque <sprite name=eco_perkgem> ou <sprite name=eco_craftgem> gagné, +5% ATK.",<sprite name=eco_perkgem>または<sprite name=eco_craftgem>を獲得するたびに、攻撃力 +5%。
+equipment_skill_3081_des,,"At the start of your turn, gain 1 Grabber of your class.","Khi bắt đầu lượt của bạn, nhận được 1 đồ gắp thuộc chức nghiệp của bạn.",你的回合开始时，获得1个自身职业的抓取器。,在你的回合開始時，獲得1個你職業的抓取器。,"Au début de votre tour, gagnez 1 attrapeur de votre classe.",ターン開始時、自クラスのグラバーを1つ獲得する。
+equipment_skill_3082_des,,"The first time you run out of <sprite name=icon_currenthealth> HP in battle, remain at 1 HP and gain <sprite name=icon_keyword_207> Invincible.","Lần đầu tiên bạn hết <sprite name=icon_currenthealth> HP trong trận chiến, giữ lại 1 HP và nhận <sprite name=icon_keyword_207> Bất khả chiến bại.",战斗中首次<sprite name=icon_currenthealth> 生命值归零时，保留1点HP并获得<sprite name=icon_keyword_207> 无敌。,"在戰鬥中第一次<sprite name=icon_currenthealth> 生命值耗盡時，保留1點HP並獲得<sprite name=icon_keyword_207> 無敵。
+","La première fois que vous n'avez plus de <sprite name=icon_currenthealth> HP en bataille, restez à 1 HP et gagnez <sprite name=icon_keyword_207> Invincible.",戦闘中に初めて<sprite name=icon_currenthealth> HPが0になった際、体力値の1ポイントで耐え、<sprite name=icon_keyword_207> 無敵を獲得する。
+equipment_skill_3083_des,,"Whenever you meet an NPC, they will have another option to increase a random stat.","Mỗi khi bạn gặp một NPC, họ sẽ có thêm một lựa để tăng một chỉ số ngẫu nhiên.",每当遇到NPC时，他们会多出一个提升随机属性的选项。,"每當你遇到NPC時，他們會多出一個提升隨機屬性的選項。
+","Chaque fois que vous rencontrerez un PNJ, il aura la possibilité d'augmenter une statistique aléatoire.",NPCと出会うたびに、ランダムな属性を増加させる追加選択肢が出現する。
+equipment_skill_3084_des,,"Whenever you complete a grab without using any items, items in your next grab trigger 1 extra time.","Mỗi khi bạn hoàn thành một lần gắp mà không sử dụng bất kỳ vật phẩm nào, các vật phẩm trong lần gắp tiếp theo sẽ được kích hoạt thêm 1 lần.",每当你在不使用任何道具的情况下完成抓取，下次抓取的道具额外触发1次。,每當你在不使用任何道具的情況下完成抓取，下一次抓取的道具額外觸發1次。,"Chaque fois que vous terminez une saisie sans utiliser d'objet, les objets de votre prochaine saisie se déclenchent 1 fois de plus.",アイテムを使用せずにグラブに成功するたびに、次回のグラブでのアイテムが1回追加発動する。
+equipment_skill_3085_des,,"After each battle, +10% ATK.","Sau mỗi trận chiến, +10% ATK.",每场战斗结束后，攻击+10%。,每場戰鬥後，攻擊+10%。,"Après chaque bataille, +10% ATK.",各戦闘後、+10% 攻撃する。
+equipment_skill_3086_des,,Fluffy will drop back into the machine every turn.,Fluffy sẽ rơi trở lại vào máy mỗi lượt.,弗拉菲毛茸茸每回合都会重新掉落进机器中。,Fluffy（小絨球）每回合都會掉回機器中。,Pelucheux retombera dans la Machine à chaque tour.,フラッフィーは毎ターン、マシンに再投入される。
+equipment_skill_3087_des,,"After each battle, +10% DEF.","Sau mỗi trận chiến, +10% DEF.",每场战斗结束后，防御+10%。,每場戰鬥後，防禦+10%。,"Après chaque bataille, +10% DEF.",各戦闘後、+10% 防御力。
+equipment_skill_3088_des,,"After each battle, +10% Max HP.","Sau mỗi trận chiến, +10% HP tối đa.",每场战斗结束后，最大生命值+10%。,每場戰鬥後，最大生命值+10%。,"Après chaque bataille, +10% Max HP.",各戦闘後、+10% 最大体力。
+equipment_skill_3089_des,,The Alchemist can now change item materials.,"Giờ đây, nhà giả kim có thể thay đổi nguyên liệu của vật phẩm.",炼金术士现在可以更换道具材料。,鍊金術士現在可以改變道具材質。,L'Alchimiste peut désormais modifier les matériaux des objets.,錬金術師は、アイテムの素材が変更可能になる。
+equipment_skill_3090_des,,"Whenever you skip a perk reward, gain 2 extra <sprite name=eco_perkgem>.","Mỗi khi bạn bỏ qua phần thưởng phước lành, bạn sẽ nhận được thêm 2 <sprite name=eco_perkgem>.",每当跳过天赋奖励时，额外获得2<sprite name=eco_perkgem>。,每當你跳過天賦獎勵時，獲得額外2<sprite name=eco_perkgem>。,"Chaque fois que vous passez une Récompense d'atout, gagnez 2 supplémentaire de <sprite name=eco_perkgem>.",特性報酬をスキップするたびに、追加で2 <sprite name=eco_perkgem>を獲得する。
+equipment_skill_3091_des,,"For every 1 <sprite name=eco_perkgem> owned, +15% ATK.","Với mỗi 1 <sprite name=eco_perkgem> đơn vị tiền tệ sở hữu, +15% ATK.",每拥有1<sprite name=eco_perkgem>，攻击+15%。,每擁有1<sprite name=eco_perkgem>，攻擊+15%。,"Pour chaque 1 <sprite name=eco_perkgem> possédé, +15% ATK.",1 <sprite name=eco_perkgem>を所持するごとに、攻撃力 +15%%。
+equipment_skill_3092_des,,Reduce damage taken from non-direct enemy sources by 25%.,Giảm sát thương nhận từ các nguồn không phải trực tiếp từ kẻ thù xuống 25%.,来自敌方非直接来源的伤害降低25%。,降低來自敌人非直接來源的傷害25%。,Réduit les dégâts subis par les ennemis non directs de 25%.,直接攻撃以外の敵からのダメージを25%軽減する。
+equipment_skill_3093_des,,"After each turn, +10% Crit for this battle.","Sau mỗi lượt, cộng thêm +10% CRIT cho trận chiến này.",每回合结束后，本次战斗的暴击率+10%。,每回合結束後，本次戰鬥的暴擊率+10%。,"Après chaque tour, +10% CRIT pour cette bataille.",各ターン終了後、この戦闘中の会心率 +10%。
+equipment_skill_3094_des,,"After each battle, +2% CRIT.","Sau mỗi trận chiến, +2% CRIT.",每场战斗结束后，暴击+2%。,每場戰鬥後，暴擊+2%。,"Après chaque bataille, +2% CRIT.",各戦闘後、+2% クリティカル。
+equipment_skill_3095_des,,"When you succeed in chance-related events, double the amount of reward you gain from them","Khi bạn thành công trong các sự kiện may rủi, phần thưởng bạn nhận được sẽ được nhân đôi.",当你在概率事件中成功时，获得的奖励数量翻倍。,當你在機率事件中成功時，獲得的獎勵翻倍。,"Lorsque vous réussissez des événements liés à la chance, vous doublez le montant de la récompense que vous en tirez",確率系イベント成功時、獲得報酬量が2倍になる。
+test_key,,Drop 123 random 1034 items into the machine.,Thả 123 vật phẩm 1034 ngẫu nhiên vào máy.,向机器中投入 123 个随机 1034 道具。,向機台中投入 123 個隨機 1034 道具。,Déposez 123 objets aléatoires 1034 dans la Machine.,ランダムな1034アイテムを123個、マシン内に投入する。
+new_key,,Drop This account is linked to other save data. Load game to continue. random 10 items into the machine.,Thả Tài khoản này được liên kết với dữ liệu lưu game khác. Hãy tải dữ liệu game để tiếp tục. vật phẩm 10 ngẫu nhiên vào máy.,向机器中投入 此账号已关联其他存档。加载游戏以继续。 个随机 10 道具。,向機台中投入 此帳號已關聯其他存檔。請載入遊戲以繼續。 個隨機 10 道具。,Déposez Ce compte est lié à d'autres données de sauvegarde. Charger le jeu pour continuer. objets aléatoires 10 dans la Machine.,ランダムな10アイテムをこのアカウントは他のセーブデータと連携されております。続行するにはロードしてください。個、マシン内に投入する。
+asddddd,,Drop 0.4 random 10 items into the machine.,Thả 0.4 vật phẩm 10 ngẫu nhiên vào máy.,向机器中投入 0.4 个随机 10 道具。,向機台中投入 0.4 個隨機 10 道具。,Déposez 0.4 objets aléatoires 10 dans la Machine.,ランダムな10アイテムを0.4個、マシン内に投入する。

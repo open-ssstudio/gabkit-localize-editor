@@ -1,0 +1,1010 @@
+{
+  "$namespace": "MinionData",
+  "_comment": "This is a comment",
+  "M01001": {
+    "SummonID": 1002,
+    "Amount#Get": [
+      1,
+      2,
+      3
+    ]
+  },
+  "M01003": {
+    "SpellID": 1,
+    "Amount#Get": [
+      1,
+      2,
+      3
+    ]
+  },
+  "M01006": {
+    "unitId": 1006,
+    "AtkToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M01007": {
+    "RepeatTime#Get": [
+      1,
+      2,
+      3
+    ]
+  },
+  "M01008": {
+    "AtkToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M01009": {
+    "StatsToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M01012": {
+    "SummonID1": 1005,
+    "SummonID2": 1004,
+    "StatsToAdd#Get": [
+      0,
+      2,
+      4
+    ]
+  },
+  "M01014": {
+    "StatsToAdd#Get": [
+      4,
+      8,
+      16
+    ]
+  },
+  "M01016": {
+    "StatsToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M01017": {
+    "StatsToAdd#Get": [
+      0,
+      2,
+      4
+    ]
+  },
+  "M01018": {
+    "Amount#Get": [
+      1,
+      2,
+      3
+    ],
+    "ID": 1018
+  },
+  "M01019": {
+    "SummonID": 1001,
+    "Amount#Get": [
+      1,
+      2,
+      3
+    ]
+  },
+  "M01020": {
+    "StatsToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M01021": {
+    "SummonID": 1021,
+    "StatsToAdd#Get": [
+      0,
+      4,
+      8
+    ]
+  },
+  "M01022": {
+    "MaxTriggerTime#Get": [
+      1,
+      2,
+      3
+    ]
+  },
+  "M01023": {
+    "StatsToAdd#Get": [
+      1,
+      1,
+      1
+    ],
+    "Amount#Get": [
+      3,
+      3,
+      3
+    ],
+    "UpgradeAmount#Get": [1,2,4]
+  },
+  "M01024": {
+    "ID": 1024,
+    "MaxTriggerTime#Get": [2,4,6]
+  },
+  "M01025": {
+    "AtkToAdd#Get": [
+      2,
+      4,
+      8
+    ]
+  },
+  "M01026": {
+    "StatsToAdd#Get": [
+      3,
+      6,
+      12
+    ]
+  },
+  "M01027": {
+    "Multiplier#Get": [
+      1,
+      2,
+      3
+    ]
+  },
+  "M02001": {
+    "StatsToAdd#Get": [
+      2,
+      4,
+      8
+    ]
+  },
+  "M02002": {
+    "StatsToAdd#Get": [
+      0,
+      2,
+      4
+    ]
+  },
+  "M02003": {
+    "AtkToAdd#Get": [
+      2,
+      4,
+      8
+    ],
+    "HpToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M02004": {
+    "AtkToAdd#Get": [
+      4,
+      8,
+      16
+    ],
+    "AtkUpgrade#Get": [1,2,4]
+  },
+  "M02005": {
+    "Amount#Get": [1, 2, 3]
+  },
+  "M02006": {
+    "BonusAmount#Get": [1,2,3]
+  },
+  "M02007": {
+    "AtkToAdd#Get": [
+      2,
+      4,
+      8
+    ],
+    "HpToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M02008": {
+    "Discount#Get": [
+      1,
+      1,
+      2
+    ],
+    "Amount#Get": [
+      1,
+      2,
+      3
+    ]
+
+  },
+  "M02009": {
+    "AtkToAdd#Get": [
+      4,
+      8,
+      16
+    ],
+    "MaxTriggerTime#Get": [
+      1,1,1
+    ]
+  },
+  "M02010": {
+    "Amount#Get": [
+      2,
+      4,
+      8
+    ]
+  },
+  "M02011": {
+    "Tier#Get": [
+      1,
+      2,
+      2
+    ],
+    "Amount#Get": [
+      1,
+      1,
+      2
+    ]
+  },
+  "M02012": {
+    "BurnCharge#Get": [
+      3,
+      6,
+      9
+    ]
+  },
+  "M02013": {
+    "Amount#Get": [
+      1,
+      2,
+      2
+    ],
+    "StatsToAdd#Get": [
+      5, 5, 10
+    ]
+  },
+  "M02014": {
+    "Amount#Get": [
+      1,
+      1,
+      2
+    ]
+  },
+  "M02015": {
+    "MaxTriggerTime#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M02016": {
+    "BurnCharge#Get": [
+      3,
+      6,
+      9
+    ]
+  },
+  "M02017": {
+    "Amount#Get": [
+      6,
+      12,
+      12
+    ]
+  },
+  "M02018": {
+    "Amount#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M02019": {
+    "Amount#Get": [
+      1,
+      1,
+      2
+    ],
+    "Multiplier#Get": [
+      1,
+      2,
+      2
+    ]
+  },
+  "M02020": {
+    "HpToAdd#Get": [
+      4,
+      8,
+      16
+    ],
+    "MaxTriggerTime#Get": [
+      1,
+      2,
+      3
+    ]
+  },
+  "M02021": {
+    "Amount#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M02022": {
+    "MaxTriggerTime#Get": [1,3,999],
+    "Amount#Get": [
+      1,
+      2,
+      6
+    ],
+    "BurnCharge": 6
+  },
+  "M02023": {
+    "StatsToAdd#Get": [
+      2,
+      4,
+      8
+    ],
+    "MaxTriggerTime#Get": [
+      2,
+      3,
+      99
+    ]
+  },
+  "M03001": {
+    "AtkToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M03002": {
+    "MaxTriggerTime#Get": [
+      2,
+      4,
+      4
+    ],
+    "HpToAdd#Get": [
+      4,
+      8,
+      16
+    ]
+  },
+  "M03003": {
+    "StatsToAdd#Get": [
+      3,
+      6,
+      9
+    ],
+    "Multiplier#Get": [
+      1,
+      2,
+      3
+    ]
+  },
+  "M03004": {
+    "SummonID": 10003,
+    "Amount#Get": [
+      1,
+      2,
+      3
+    ]
+  },
+  "M03006": {
+    "IDToAdd": 3006,
+    "AtkToAdd#Get": [2,4,8],
+    "HpToAdd#Get": [1,2,4]
+  },
+  "M03007": {
+    "MaxTriggerTime#Get": [3,3,3],
+    "HpToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M03008": {
+    "AtkToAdd#Get": [
+      4,
+      8,
+      16
+    ]
+  },
+  "M03009": {
+    "Amount#Get": [
+      1,
+      2,
+      3
+    ]
+  },
+  "M03010": {
+    "StatsToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M03011": {
+    "MaxTriggerTime#Get": [
+      2,4,4
+    ],
+    "Amount#Get":
+    [
+      3,6,6
+    ],
+    "RepeatTime#Get":
+    [
+      1,1,2
+    ]
+  },
+  "M03012": {
+    "RepeatTime#Get": [1,2,3]
+  },
+  "M03013": {
+    "StatsToAdd#Get": [
+      1, 2, 4
+    ],
+    "Amount#Get": [
+      3, 3, 6
+    ]
+  },
+  "M03014": {
+    "AtkToAdd#Get": [
+      3, 6, 12
+    ]
+  },
+  "M03016": {
+    "StatsToAdd#Get": [
+      2, 4, 8
+    ]
+  },
+  "M03017": {
+    "Amount#Get": [
+      1, 2, 5
+    ],
+    "AtkToAdd#Get": [
+      8,
+      16,
+      24
+    ]
+  },
+  "M03018": {
+    "StatsToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M03019": {
+    "Amount#Get": [
+      1, 1, 2
+    ]
+  },
+  "M03020": {
+    "Amount#Get": [
+      1, 1, 2
+    ]
+  },
+  "M03021": {
+    "Amount#Get": [
+      1,2,3
+    ],
+    "HpToAdd#Get":[
+      4,8,16
+    ]
+  },
+  "M03022": {
+    "StatsToAdd#Get": [
+      1,2,4
+    ]
+  },
+  "M10003": {
+    "AtkToAdd#Get": [
+      2,4,8
+    ],
+    "HpToAdd#Get": [
+      1,2,4
+    ]
+  },
+  "M10004": {
+    "Tier#Get": [
+      0,2,5
+    ],
+    "UpgradeAmount#Get": [1,1,1]
+  },
+  "M10005": {
+    "HpToAdd#Get": [
+      2,4,8
+    ],
+    "Amount": 2
+  },
+  "M10006": {
+    "Tier#Get": [
+      1,2,5
+    ]
+  },
+  "M10007": {
+    "StatsToAdd#Get": [
+      2,4,8
+    ]
+  },
+  "M10008": {
+    "Modify#Get": [
+      1,2,3
+    ]
+  },
+  "M10009": {
+    "Modify#Get": [
+      1,2,3
+    ]
+  },
+  "M10010": {
+    "StatsToAdd#Get": [
+      2,3,6
+    ]
+  },
+  "M10011": {
+    "RepeatTime#Get": [1,2,3]
+  },
+  "M10012": {
+    "HpToAdd#Get": [
+      2,4,8
+    ]
+  },
+  "M10013": {
+    "Modify#Get": [
+      1,2,3
+    ]
+  },
+  "M10014": {
+    "Amount#Get": [
+      0,1,2
+    ],
+    "Damage#Get": [0,20,20]
+  },
+  "M10015": {
+    "StatsToAdd#Get": [
+      3,6,12
+    ]
+  },
+  "M10016": {
+    "StatsToAdd#Get": [
+      1,2,4
+    ]
+  },
+  "M10018": {
+    "Amount#Get": [
+      1,2,4
+    ]
+  },
+  "M10021": {
+    "StatsToAdd#Get": [
+      2,4,8
+    ]
+  },
+  "M10022": {
+    "SpellID1": 2,
+    "SpellID2": 3,
+    "SpellID3": 28,
+    "SpellID4": 55,
+    "Amount#Get": [
+      1,1,1
+    ]
+  },
+  "M04001": {
+    "Amount#Get": [
+      2,2,4
+    ],
+    "Tier#Get": [
+      0,1,1
+    ]
+  },
+  "M4004": {
+    "StatsToAdd#Get": [
+      1,2,4
+    ]
+  },
+  "M04005": {
+    "StatsToAdd#Get": [
+      1,2,4
+    ],
+    "MedRequiredToTransform": 24,
+    "unitId": 4022
+  },
+  "M04006": {
+    "UpgradeAmount#Get": [1,2,4],
+    "Amount#Get": [1,1,1]
+  },
+  "M04007": {
+    "Tier#Get": [0,1,1],
+    "MaxTriggerTime#Get": [3,3,6]
+  },
+  "M04008": {
+    "Amount#Get": [1,2,3]
+  },
+  "M04009": {
+    "Tier#Get": [0,1,1],
+    "Amount#Get": [1,1,2],
+    "RepeatTime#Get": [1,1,2]
+  },
+  "M04010": {
+    "HpToAdd#Get": [1,2,4]
+  },
+  "M04011": {
+    "AtkToAdd#Get": [1,2,4]
+  },
+  "M04012": {
+    "MaxTriggerTime#Get": [3,6,9]
+  },
+  "M04014": {
+    "Amount#Get": [1,2,4]
+  },
+  "M04015": {
+    "ID": 4015,
+    "Amount#Get": [1,2,3]
+  },
+  "M04016": {
+    "Amount#Get": [1,2,3]
+  },
+  "M04017": {
+    "PillID": 4003,
+    "Amount#Get":
+    [
+      1,2,3
+    ]
+  },
+  "M04019": {
+    "MedicineBaseStats": 5
+  },
+  "M04020": {
+    "RepeatTime#Get":
+    [
+      1,2,4
+    ]
+  },
+  "M04021": {
+    "MaxTriggerTime#Get": [2,4,99],
+    "Amount#Get":
+    [
+      2,4,8
+    ]
+  },
+  "M04022": {
+    "unitId": 4022,
+    "BaseStatsToGive": 6
+  },
+  "M04023": {
+    "StatsToAdd#Get":
+    [
+      1,2,4
+    ]
+  },
+  "M04024": {
+    "Tier#Get": [3,3,3],
+    "RepeatTime#Get": [1,2,4],
+    "ChampId" : 16
+  },
+  "M05001": {
+    "Amount#Get": [1,2,4]
+  },
+  "M05002": {
+    "HpToAdd#Get": [1,2,4]
+  },
+  "M05003": {
+    "StatsToAdd#Get": [1,2,4]
+  },
+  "M05004": {
+    "AtkToAdd#Get": [1,2,4]
+  },
+  "M05005": {
+    "AtkToAdd#Get": [1,2,4]
+  },
+  "M05006": {
+    "Amount#Get": [1,2,3]
+  },
+  "M05007": {
+    "StatsToAdd#Get": [2,4,8]
+  },
+  "M05008": {
+    "Multiplier#Get": [1,1,2]
+  },
+  "M05009": {
+    "MaxTriggerTime#Get": [1,2,4]
+  },
+  "M05010": {
+    "Amount#Get": [2,4,6]
+  },
+  "M05011": {
+    "Amount#Get": [1,2,3]
+  },
+  "M05012": {
+    "SpellID": 56,
+    "Amount#Get": [1,2,3]
+  },
+  "M05013": {
+    "StatsToAdd#Get": [1,2,4]
+  },
+  "M05014": {
+    "AtkToAdd#Get":
+    [
+      2,4,8
+    ],
+    "HpToAdd#Get":
+    [
+      1,2,4
+    ]
+  },
+  "M05015": {
+    "Amount#Get":
+    [
+      1,2,3
+    ]
+  },
+  "M05016": {
+    "Amount#Get":
+    [
+      2,3,3
+    ],
+    "Multiplier#Get":
+    [
+      1,1,2
+    ]
+  },
+  "M05017": {
+    "Amount#Get":
+    [
+      1,2,3
+    ]
+  },
+  "M05018": {
+    "HpToAdd#Get":
+    [
+      2,4,8
+    ],
+    "AtkToAdd#Get":
+    [
+      2,4,8
+    ]
+  },
+  "M05019": {
+    "StatsToAdd#Get":
+    [
+      1,2,4
+    ]
+  },
+  "M05020": {
+    "StatsToAdd#Get":
+    [
+      3,3,3
+    ],
+    "UpgradeAmount#Get":
+    [
+      2,4,8
+    ]
+  },
+  "M05021": {
+    "MaxTriggerTime#Get": [2,4,999]
+  },
+  "M05022": {
+    "Amount#Get":
+    [
+      1,2,4
+    ]
+  },
+  "M05023": {
+    "StatsToAdd#Get": [1,1,1],
+    "UpgradeAmount#Get":
+    [
+      1,2,4
+    ]
+  },
+  "M06001": {
+    "AtkToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M06002": {
+    "Amount#Get": [
+      2,
+      4,
+      8
+    ]
+  },
+  "M06003": {
+    "AtkToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M06004": {
+    "AtkToAdd#Get": [
+      1,
+      2,
+      3
+    ]
+  },
+  "M06005": {
+    "Amount#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M06006": {
+    "AtkToAdd#Get": [
+      2,
+      4,
+      8
+    ],
+    "HpToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M06007": {
+    "AtkToAdd#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M06008": {
+    "Amount#Get": [4,8,16],
+    "RepeatTime#Get": [
+      1,
+      2,
+      4
+    ]
+  },
+  "M06009": {
+    "RepeatTime#Get": [1,2,3],
+    "Amount#Get": [4,4,4]
+  },
+  "M06010": {
+    "MaxTriggerTime#Get": [2,4,99],
+    "Amount#Get": [1,1,1]
+  },
+  "M06011": {
+    "Amount#Get": [1,2,3]
+  },
+  "M06012": {
+    "Damage#Get": [
+      2,
+      4,
+      8
+    ]
+  },
+  "M06013": {
+    "Amount#Get": [1,1,1],
+    "StatsToAdd#Get": [
+      2,
+      4,
+      8
+    ]
+  },
+  "M06014": {
+    "Amount#Get": [2,2,4],
+    "RepeatTime#Get": [1,2,3]
+  },
+  "M06015": {
+    "Amount#Get": [
+      4,
+      8,
+      16
+    ]
+  },
+  "M06016": {
+    "StatsToAdd#Get": [2,4,8]
+  },
+  "M06017": {
+    "AtkToAdd#Get": [2,4,8],
+    "HpToAdd#Get": [1,2,4]
+  },
+  "M06018": {
+    "AlternateStats#Get": [2,4,8],
+    "AtkToAdd#Get": [1,2,4]
+  },
+  "M06019": {
+    "MaxTriggerTime#Get": [2,4,99]
+  },
+  "M06020": {
+    "StatsToAdd#Get": [5,5,5]
+  },
+  "M06021": {
+    "AtkToAdd#Get": [2,4,8],
+    "HpToAdd#Get": [1,2,4]
+  },
+  "M06022": {
+    "Amount#Get": [6,12,24],
+    "RepeatTime#Get": [2,2,2]
+  },
+  "M06023": {
+    "StatsToAdd#Get": [2,4,8]
+  },
+  "M06024": {
+    "Amount#Get": [1,2,3]
+  },
+  "M07001": {
+    "Amount#Get": [1,2,3]
+  },
+  "M07002": {
+    "AtkMultiplier#Get": [0,1,1],
+    "HpMultiplier#Get": [0,0,1]
+  },
+  "M07003": {
+    "unitId": 7005,
+    "Multiplier#Get": [1,2,3]
+  },
+  "M07004": {
+    "Amount#Get": [1,2,3]
+  },
+  "M07005": {
+    "StatsToAdd#Get": [1,1,1]
+  },
+  "M07006": {
+    "StatsToAdd#Get": [1,2,4]
+  },
+  "M07007": {
+    "StatsToAdd#Get": [1,2,4]
+  },
+  "M07008": {
+    "StatsToAdd#Get": [1,2,4]
+  },
+  "M07009": {
+    "Amount#Get": [1,2,3]
+  },
+  "M07010": {
+    "Amount#Get": [1,2,3],
+    "Tier#Get": [2,2,2]
+  },
+  "M07011": {
+    "StatsToAdd#Get": [5,10,15]
+  },
+  "M07012": {
+    "Amount#Get": [1,2,3]
+  },
+  "M07013": {
+    "Amount#Get": [1,1,1],
+    "MaxTriggerTime#Get": [3,6,9]
+  },
+  "M07014": {
+    "StatsToAdd#Get": [2,4,8]
+  },
+  "M07015": {
+    "Amount#Get": [1,2,3]
+  },
+  "M07016": {
+    "StatsToAdd#Get": [3,6,12]
+  },
+  "M07017": {
+    "Amount#Get": [1,2,4],
+    "Tier#Get": [3,3,3]
+  },
+  "M07018": {
+    "StatsToAdd#Get": [1,2,4],
+    "Amount#Get": [1,1,1]
+  },
+  "M07019": {
+    "AtkMultiplier#Get": [1,2,2],
+    "HpMultiplier#Get": [1,1,2]
+  },
+  "M07020": {
+    "AtkMultiplier#Get": [1,2,2],
+    "HpMultiplier#Get": [1,1,2]
+  },
+  "M07021": {
+    "Multiplier#Get": [1,1,2],
+    "Amount#Get": [1,2,2],
+    "unitId": 7024
+  },
+  "M07022": {
+    "RepeatTime#Get": [1,2,3]
+  },
+  "M07023": {
+    "AtkToAdd#Get": [4,8,16],
+    "Amount#Get": [1,2,8]
+  }
+}

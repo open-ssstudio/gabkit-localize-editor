@@ -64,9 +64,9 @@
   },
    {
     "key": "othername",
-    "path": "translator/OtherNameTranslator.csv"
+    "path": "translator/OtherNameTranslator.csv",
+    "istranslator": true
   },
-  
   {
     "key": "ItemLocalize",
     "path": "format/ItemFormat.csv",

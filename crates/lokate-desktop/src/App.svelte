@@ -132,8 +132,10 @@
   let composerRenderToken = 0
   let argRenderToken = 0
   let completionItems = []
+  let localCompletionItems = []
   let completionItemsLoaded = false
   let completionItemsLoading = null
+  let completionItemsVersion = 0
   let spriteEntries = []
   let spriteEntriesLoaded = false
   let spriteEntriesLoading = null
@@ -227,13 +229,14 @@
     item: row,
     search: `${row.key} ${row.id || ''} ${row.source || ''} ${row.target || ''}`.toLowerCase()
   }))
-  $: completionSearchItems = completionItems.map((item) => ({
+  $: mergedCompletionItems = mergeCompletionItems(completionItems, localCompletionItems)
+  $: completionSearchItems = mergedCompletionItems.map((item) => ({
     item,
     search: `${item.kind} ${item.label} ${item.value}`.toLowerCase()
   }))
   $: referenceCompletionSearchItems = completionSearchItems.filter((entry) => entry.item.kind === 'reference')
   $: sourceCompletionSearchItems = completionSearchItems.filter((entry) => entry.item.kind === 'reference' || entry.item.kind === 'json')
-  $: completionItemLookup = buildCompletionItemLookup(completionItems)
+  $: completionItemLookup = buildCompletionItemLookup(mergedCompletionItems)
   $: tableSearchItems = tables
     .filter((table) => tableVisibleInTab(table, tab))
     .map((table) => ({
@@ -553,7 +556,9 @@
   }
 
   function resetWorkspaceLazyData() {
+    completionItemsVersion += 1
     completionItems = []
+    localCompletionItems = []
     completionItemsLoaded = false
     completionItemsLoading = null
     spriteEntries = []
@@ -571,6 +576,7 @@
   }
 
   function invalidateCompletionItems() {
+    completionItemsVersion += 1
     completionItems = []
     completionItemsLoaded = false
     completionItemsLoading = null
@@ -1066,21 +1072,23 @@
   }
 
   function handleGlobalKeydown(event) {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault()
-      event.stopPropagation()
-      openCommandPalette()
-      return
-    }
     if (activeInputLayer !== 'app' && activeInputLayer !== 'commandPalette') {
       if (event.key === 'Escape') {
         event.preventDefault()
         event.stopPropagation()
         closeTopInputLayer()
+      } else if (eventTargetAcceptsText(event) && (event.ctrlKey || event.metaKey || event.altKey)) {
+        return
       } else if (event.ctrlKey || event.metaKey || event.altKey) {
         event.preventDefault()
         event.stopPropagation()
       }
+      return
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault()
+      event.stopPropagation()
+      openCommandPalette()
       return
     }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') {
@@ -1720,6 +1728,40 @@
     return map
   }
 
+  function mergeCompletionItems(items, localItems) {
+    const merged = new Map()
+    for (const item of localItems || []) {
+      merged.set(`${item.kind}:${item.label}`, item)
+    }
+    for (const item of items || []) {
+      const key = `${item.kind}:${item.label}`
+      if (!merged.has(key)) merged.set(key, item)
+    }
+    return [...merged.values()]
+  }
+
+  function rememberReferenceCompletion(table, key, preview = '') {
+    if (!table || !key) return
+    const label = `${table}#${key}`
+    const item = {
+      kind: 'reference',
+      label,
+      value: `[${label}]`,
+      preview: preview || ''
+    }
+    const itemKey = `reference:${label}`
+    localCompletionItems = [
+      item,
+      ...localCompletionItems.filter((existing) => `${existing.kind}:${existing.label}` !== itemKey)
+    ].slice(0, 200)
+  }
+
+  function forgetReferenceCompletion(table, key) {
+    if (!table || !key) return
+    const itemKey = `reference:${table}#${key}`
+    localCompletionItems = localCompletionItems.filter((item) => `${item.kind}:${item.label}` !== itemKey)
+  }
+
   function parseSingleJsonReference(value) {
     const match = (value || '').trim().match(/^\[(?:json|j)\.([^\]]+)\]$/)
     return match ? parseJsonReferenceBody(match[1]) : null
@@ -1745,7 +1787,7 @@
   }
 
   function keyCommandItems() {
-    return completionItems
+    return mergedCompletionItems
       .filter((item) => item.kind === 'reference')
       .map((item) => {
         const ref = parseSourceRef(item.label || item.value)
@@ -1760,7 +1802,7 @@
   }
 
   function completionCommandItems() {
-    return completionItems
+    return mergedCompletionItems
       .filter((item) => item.kind === 'reference' || item.kind === 'json')
       .map((item) => commandItem(`completion:${item.kind}:${item.label}`, item.kind === 'json' ? 'JSON References' : 'References', item.label, {
         description: item.preview || item.value,
@@ -1867,6 +1909,7 @@
         key: row.key,
         newKey: newKey.trim()
       })
+      rememberReferenceCompletion(selectedTable, newKey.trim(), row.target || row.source || row.format || '')
       invalidateCompletionItems()
       await loadRows()
       await chooseRow({ key: newKey.trim() })
@@ -2050,6 +2093,8 @@
             language: selectedLanguage,
             value: draftValue
           })
+      if (rowKey !== draftKey) forgetReferenceCompletion(selectedTable, rowKey)
+      rememberReferenceCompletion(selectedTable, draftKey, draftValue)
       invalidateCompletionItems()
       await loadRows()
       await chooseRow({ key: draftKey })
@@ -3302,12 +3347,14 @@
   async function loadCompletionItems() {
     if (!workspace) return
     const requestedPath = workspace
+    const requestedVersion = completionItemsVersion
     const items = await invoke('completion_items', {
       path: requestedPath,
       query: '',
       limit: null
     })
     if (workspace !== requestedPath) return
+    if (completionItemsVersion !== requestedVersion) return
     completionItems = items
     completionItemsLoaded = true
   }
@@ -3513,6 +3560,7 @@
             language: selectedLanguage || sourceLanguage,
             value
           })
+      rememberReferenceCompletion(selectedTable, newKey, value)
       invalidateCompletionItems()
       creatingKey = false
       await loadRows()
@@ -3532,6 +3580,7 @@
         table: selectedTable,
         key: rowKey
       })
+      forgetReferenceCompletion(selectedTable, rowKey)
       invalidateCompletionItems()
       selectedRow = null
       draftKey = ''

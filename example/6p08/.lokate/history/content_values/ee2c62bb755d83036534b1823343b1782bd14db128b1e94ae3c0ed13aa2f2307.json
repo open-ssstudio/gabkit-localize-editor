@@ -1,0 +1,1044 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "accountsystemtranslator",
+  "table_hash": "ee2c62bb755d83036534b1823343b1782bd14db128b1e94ae3c0ed13aa2f2307",
+  "rows": {
+    "accountsystemtranslator#id:1891609550848": {
+      "table": "accountsystemtranslator",
+      "key": "next",
+      "id": "1891609550848",
+      "entry_uid": "accountsystemtranslator#id:1891609550848",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "下一步",
+        "Chinese (Traditional)(zh-Hant)": "下一步",
+        "English(en)": "Next",
+        "French(fr)": "Suivant",
+        "Japanese(ja)": "次へ",
+        "Vietnamese (Vietnam)(vi-VN)": "Kế tiếp"
+      }
+    },
+    "accountsystemtranslator#id:2541922500943872": {
+      "table": "accountsystemtranslator",
+      "key": "username_update_too_soon",
+      "id": "2541922500943872",
+      "entry_uid": "accountsystemtranslator#id:2541922500943872",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.account_center_2>Hexpion ID 每{0}天可修改一次，下次可修改时间为{1}</style>",
+        "Chinese (Traditional)(zh-Hant)": "<style.account_center_2>Hexpion ID 每{0}天可修改一次，下次可修改時間為{1}</style>",
+        "English(en)": "<style.account_center_2>Hexpion ID can be changed every {0} days You will be able to change it again on {1}</style>",
+        "French(fr)": "<style.account_center_2>L'identifiant de l'expulsion peut être modifié tous les {0} jours Vous pourrez le modifier à nouveau le {1}</style>.",
+        "Japanese(ja)": "<style.account_center_2>Hexpion IDは{0}日ごとに変更可能です。次回は{1}以降に変更いただけます</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.account_center_2>Hexpion ID có thể được thay đổi sau mỗi {0} ngày. Bạn sẽ có thể thay đổi lại vào {1}</style>"
+      }
+    },
+    "accountsystemtranslator#id:2541922500943873": {
+      "table": "accountsystemtranslator",
+      "key": "username_unchanged",
+      "id": "2541922500943873",
+      "entry_uid": "accountsystemtranslator#id:2541922500943873",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.account_center_2>新 Hexpion ID 与当前 Hexpion ID 相同</style>",
+        "Chinese (Traditional)(zh-Hant)": "<style.account_center_2>新 Hexpion ID 與目前 Hexpion ID 相同</style>",
+        "English(en)": "<style.account_center_2>Your new Hexpion ID is the same as your current Hexpion ID</style>",
+        "French(fr)": "<style.account_center_2>Votre nouvel identifiant Hexpion est le même que votre identifiant Hexpion actuel</style>",
+        "Japanese(ja)": "<style.account_center_2>新しいHexpion IDが現在のIDと同一です</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.account_center_2>Hexpion ID mới của bạn giống với Hexpion ID hiện tại của bạn</style>"
+      }
+    },
+    "accountsystemtranslator#id:2541922500943874": {
+      "table": "accountsystemtranslator",
+      "key": "iap_existing_purchase_pending",
+      "id": "2541922500943874",
+      "entry_uid": "accountsystemtranslator#id:2541922500943874",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "另一笔购买正在处理中",
+        "Chinese (Traditional)(zh-Hant)": "另一筆購買正在處理中",
+        "English(en)": "Another purchase is already in progress",
+        "French(fr)": "Un autre achat est déjà en cours",
+        "Japanese(ja)": "他の購入処理がすでに進行中です",
+        "Vietnamese (Vietnam)(vi-VN)": "Một giao dịch mua khác đang được tiến hành"
+      }
+    },
+    "accountsystemtranslator#id:2541922500943875": {
+      "table": "accountsystemtranslator",
+      "key": "iap_product_unavailable",
+      "id": "2541922500943875",
+      "entry_uid": "accountsystemtranslator#id:2541922500943875",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "该商品无法购买",
+        "Chinese (Traditional)(zh-Hant)": "此商品無法購買",
+        "English(en)": "The product is not available for purchase",
+        "French(fr)": "Le produit n'est pas disponible à l'achat",
+        "Japanese(ja)": "本商品はご購入いただけません",
+        "Vietnamese (Vietnam)(vi-VN)": "Sản phẩm không có sẵn để mua"
+      }
+    },
+    "accountsystemtranslator#id:2541922500943876": {
+      "table": "accountsystemtranslator",
+      "key": "iap_duplicate_transaction",
+      "id": "2541922500943876",
+      "entry_uid": "accountsystemtranslator#id:2541922500943876",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "交易已成功完成",
+        "Chinese (Traditional)(zh-Hant)": "交易已成功完成",
+        "English(en)": "The transaction has already been completed successfully",
+        "French(fr)": "La transaction a déjà été effectuée avec succès",
+        "Japanese(ja)": "取引は正常に完了しております",
+        "Vietnamese (Vietnam)(vi-VN)": "Giao dịch đã được hoàn tất thành công"
+      }
+    },
+    "accountsystemtranslator#id:2541922500943877": {
+      "table": "accountsystemtranslator",
+      "key": "iap_validation_failure",
+      "id": "2541922500943877",
+      "entry_uid": "accountsystemtranslator#id:2541922500943877",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "交易验证失败",
+        "Chinese (Traditional)(zh-Hant)": "交易驗證失敗",
+        "English(en)": "Transaction failed verification performed by the TX Verifier service",
+        "French(fr)": "Échec de la vérification de la transaction effectuée par le service TX Verifier",
+        "Japanese(ja)": "TX Verifierサービスによる検証に失敗しました",
+        "Vietnamese (Vietnam)(vi-VN)": "Giao dịch không thành công do dịch vụ TX Verifier thực hiện"
+      }
+    },
+    "accountsystemtranslator#id:2541922500943878": {
+      "table": "accountsystemtranslator",
+      "key": "iap_store_not_connected",
+      "id": "2541922500943878",
+      "entry_uid": "accountsystemtranslator#id:2541922500943878",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "无法连接到商店",
+        "Chinese (Traditional)(zh-Hant)": "無法連線至商店",
+        "English(en)": "Cannot connect to the store",
+        "French(fr)": "Impossible de se connecter au magasin",
+        "Japanese(ja)": "ストアに接続できませんでした",
+        "Vietnamese (Vietnam)(vi-VN)": "Không thể kết nối với cửa hàng"
+      }
+    },
+    "accountsystemtranslator#id:2541922500943879": {
+      "table": "accountsystemtranslator",
+      "key": "iap_error",
+      "id": "2541922500943879",
+      "entry_uid": "accountsystemtranslator#id:2541922500943879",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "出现问题",
+        "Chinese (Traditional)(zh-Hant)": "發生問題",
+        "English(en)": "Something went wrong",
+        "French(fr)": "Quelque chose n'a pas fonctionné",
+        "Japanese(ja)": "エラーが発生しました",
+        "Vietnamese (Vietnam)(vi-VN)": "Có gì đó không đúng"
+      }
+    },
+    "accountsystemtranslator#id:2541922500943880": {
+      "table": "accountsystemtranslator",
+      "key": "iap_try_again_later",
+      "id": "2541922500943880",
+      "entry_uid": "accountsystemtranslator#id:2541922500943880",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "出现问题！请稍后重试。",
+        "Chinese (Traditional)(zh-Hant)": "發生問題！請稍後再試。",
+        "English(en)": "Something went wrong! Please try again later.",
+        "French(fr)": "Quelque chose n'a pas fonctionné ! Veuillez réessayer plus tard.",
+        "Japanese(ja)": "エラーが発生しました。しばらくしてから再度お試しください",
+        "Vietnamese (Vietnam)(vi-VN)": "Có lỗi xảy ra! Vui lòng thử lại sau."
+      }
+    },
+    "accountsystemtranslator#id:2580309702287360": {
+      "table": "accountsystemtranslator",
+      "key": "enter_username",
+      "id": "2580309702287360",
+      "entry_uid": "accountsystemtranslator#id:2580309702287360",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "输入 Hexpion ID",
+        "Chinese (Traditional)(zh-Hant)": "輸入 Hexpion ID",
+        "English(en)": "Enter your Hexpion ID",
+        "French(fr)": "Saisissez votre identifiant Hexpion",
+        "Japanese(ja)": "Hexpion IDをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhập Hexpion ID của bạn"
+      }
+    },
+    "accountsystemtranslator#id:3017997509140480": {
+      "table": "accountsystemtranslator",
+      "key": "invalid_username",
+      "id": "3017997509140480",
+      "entry_uid": "accountsystemtranslator#id:3017997509140480",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "Hexpion ID 须为3-32个字符，以字母开头，且只能包含字母和数字。",
+        "Chinese (Traditional)(zh-Hant)": "Hexpion ID 須為3至32個字元，以字母開頭，且只能包含字母和數字。",
+        "English(en)": "Hexpion ID must be 3-32 characters long, start with a letter, and contain only letters and numbers.",
+        "French(fr)": "L'identifiant Hexpion doit comporter de 3 à 32 caractères, commencer par une lettre et ne contenir que des lettres et des chiffres.",
+        "Japanese(ja)": "Hexpion IDは3～32文字で、英字で始まり、英数字のみご使用いただけます",
+        "Vietnamese (Vietnam)(vi-VN)": "ID Hexpion phải dài từ 3-32 ký tự, bắt đầu bằng chữ cái và chỉ chứa chữ cái và số."
+      }
+    },
+    "accountsystemtranslator#id:3103209758720": {
+      "table": "accountsystemtranslator",
+      "key": "account_center",
+      "id": "3103209758720",
+      "entry_uid": "accountsystemtranslator#id:3103209758720",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "Hexpion 账号中心",
+        "Chinese (Traditional)(zh-Hant)": "Hexpion 帳號中心",
+        "English(en)": "Hexpion Account Center",
+        "French(fr)": "Centre de comptes Hexpion",
+        "Japanese(ja)": "Hexpionアカウントセンター",
+        "Vietnamese (Vietnam)(vi-VN)": "Trung tâm tài khoản Hexpion"
+      }
+    },
+    "accountsystemtranslator#id:3734464101818368": {
+      "table": "accountsystemtranslator",
+      "key": "iap_deferred_purchase",
+      "id": "3734464101818368",
+      "entry_uid": "accountsystemtranslator#id:3734464101818368",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "您的购买正在处理中，最长需要5天。交易完成后将发放奖励。",
+        "Chinese (Traditional)(zh-Hant)": "您的購買正在處理中，最長需要5天。交易完成後將發放獎勵。",
+        "English(en)": "Your purchase is pending and will take up to 5 days to process. Rewards will be delivered when the transaction is complete.",
+        "French(fr)": "Votre achat est en attente et son traitement peut prendre jusqu'à 5 jours. Les Récompenses seront délivrées lorsque la transaction sera terminée.",
+        "Japanese(ja)": "ご購入は現在処理中です。完了まで最大5日ほどかかる場合がございます。取引完了後に報酬が配布されます。",
+        "Vietnamese (Vietnam)(vi-VN)": "Giao dịch mua hàng của bạn đang chờ xử lý và sẽ mất tối đa 5 ngày để xử lý. Phần thưởng sẽ được gửi khi giao dịch hoàn tất."
+      }
+    },
+    "accountsystemtranslator#id:3734464252813312": {
+      "table": "accountsystemtranslator",
+      "key": "thank_you",
+      "id": "3734464252813312",
+      "entry_uid": "accountsystemtranslator#id:3734464252813312",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "谢谢！",
+        "Chinese (Traditional)(zh-Hant)": "謝謝！",
+        "English(en)": "Thank you!",
+        "French(fr)": "Merci de votre attention !",
+        "Japanese(ja)": "ご利用ありがとうございます！",
+        "Vietnamese (Vietnam)(vi-VN)": "Cảm ơn nhen!"
+      }
+    },
+    "accountsystemtranslator#id:5912748261113856": {
+      "table": "accountsystemtranslator",
+      "key": "change_user_name",
+      "id": "5912748261113856",
+      "entry_uid": "accountsystemtranslator#id:5912748261113856",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "更改 Hexpion ID",
+        "Chinese (Traditional)(zh-Hant)": "變更 Hexpion ID",
+        "English(en)": "Change Hexpion ID",
+        "French(fr)": "Modifier l'identifiant Hexpion",
+        "Japanese(ja)": "Hexpion IDを変更",
+        "Vietnamese (Vietnam)(vi-VN)": "Thay đổi Hexpion ID"
+      }
+    },
+    "accountsystemtranslator#id:5912748290473984": {
+      "table": "accountsystemtranslator",
+      "key": "username_title",
+      "id": "5912748290473984",
+      "entry_uid": "accountsystemtranslator#id:5912748290473984",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "请输入 Hexpion ID",
+        "Chinese (Traditional)(zh-Hant)": "請輸入 Hexpion ID",
+        "English(en)": "Please enter your Hexpion ID",
+        "French(fr)": "Veuillez saisir votre identifiant Hexpion",
+        "Japanese(ja)": "Hexpion IDをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Vui lòng nhập Hexpion ID của bạn"
+      }
+    },
+    "accountsystemtranslator#id:5912748303056896": {
+      "table": "accountsystemtranslator",
+      "key": "name_change_once",
+      "id": "5912748303056896",
+      "entry_uid": "accountsystemtranslator#id:5912748303056896",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "Hexpion ID 每{0}天只能修改一次",
+        "Chinese (Traditional)(zh-Hant)": "Hexpion ID 每{0}天只能修改一次",
+        "English(en)": "Hexpion ID can only be changed onced in {0} days",
+        "French(fr)": "L'identifiant Hexpion ne peut être modifié qu'une seule fois en {0} jours.",
+        "Japanese(ja)": "Hexpion IDは{0}日ごとに1回のみ変更可能です",
+        "Vietnamese (Vietnam)(vi-VN)": "Hexpion ID chỉ có thể được thay đổi trong {0} ngày"
+      }
+    },
+    "accountsystemtranslator#id:5912748311445504": {
+      "table": "accountsystemtranslator",
+      "key": "save_button",
+      "id": "5912748311445504",
+      "entry_uid": "accountsystemtranslator#id:5912748311445504",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "保存",
+        "Chinese (Traditional)(zh-Hant)": "儲存",
+        "English(en)": "Save",
+        "French(fr)": "Économiser",
+        "Japanese(ja)": "保存",
+        "Vietnamese (Vietnam)(vi-VN)": "Lưu"
+      }
+    },
+    "accountsystemtranslator#id:5912748324028416": {
+      "table": "accountsystemtranslator",
+      "key": "saved_name",
+      "id": "5912748324028416",
+      "entry_uid": "accountsystemtranslator#id:5912748324028416",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.account_center_3>{0}</style> 已保存",
+        "Chinese (Traditional)(zh-Hant)": "<style.account_center_3>{0}</style> 已儲存",
+        "English(en)": "<style.account_center_3>{0}</style> saved",
+        "French(fr)": "<style.account_center_3>{0}</style> sauvegardé",
+        "Japanese(ja)": "<style.account_center_3>{0}</style>を保存しました",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.account_center_3>{0}</style> đã lưu"
+      }
+    },
+    "accountsystemtranslator#id:5912748332417024": {
+      "table": "accountsystemtranslator",
+      "key": "cannot_empty",
+      "id": "5912748332417024",
+      "entry_uid": "accountsystemtranslator#id:5912748332417024",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此栏位不能为空",
+        "Chinese (Traditional)(zh-Hant)": "此欄位不能為空",
+        "English(en)": "This field cannot empty",
+        "French(fr)": "Ce champ ne peut pas être vide",
+        "Japanese(ja)": "この項目は入力必須です",
+        "Vietnamese (Vietnam)(vi-VN)": "Phần này không được để trống"
+      }
+    },
+    "accountsystemtranslator#id:5912748340805632": {
+      "table": "accountsystemtranslator",
+      "key": "send_code_veri",
+      "id": "5912748340805632",
+      "entry_uid": "accountsystemtranslator#id:5912748340805632",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "验证码已发送至 <style.account_center_3>{0}</style>，请输入验证码以继续",
+        "Chinese (Traditional)(zh-Hant)": "驗證碼已傳送至 <style.account_center_3>{0}</style>，請輸入驗證碼以繼續",
+        "English(en)": "The verification code has been sent to <style.account_center_3>{0}</style> Please enter the code to proceed",
+        "French(fr)": "Le code de vérification a été envoyé à <style.account_center_3>{0}</style> Veuillez saisir le code pour continuer.",
+        "Japanese(ja)": "認証コードを<style.account_center_3>{0}</style>宛に送信しました。コードをご入力のうえ続行してください",
+        "Vietnamese (Vietnam)(vi-VN)": "Mã xác minh đã được gửi đến <style.account_center_3>{0}</style> Vui lòng nhập mã để tiếp tục"
+      }
+    },
+    "accountsystemtranslator#id:5912748349194240": {
+      "table": "accountsystemtranslator",
+      "key": "tap_in_blank",
+      "id": "5912748349194240",
+      "entry_uid": "accountsystemtranslator#id:5912748349194240",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "点击空白处退出",
+        "Chinese (Traditional)(zh-Hant)": "點擊空白處離開",
+        "English(en)": "Tap in blank space to leave",
+        "French(fr)": "Tapez dans l'espace vide pour quitter",
+        "Japanese(ja)": "空白部分をタップすると閉じます",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhấn vào khoảng trống để thoát"
+      }
+    },
+    "accountsystemtranslator#id:5912748361777152": {
+      "table": "accountsystemtranslator",
+      "key": "name_welcome",
+      "id": "5912748361777152",
+      "entry_uid": "accountsystemtranslator#id:5912748361777152",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.account_center_3>{0}，</style>欢迎！",
+        "Chinese (Traditional)(zh-Hant)": "<style.account_center_3>{0}，</style>歡迎！",
+        "English(en)": "<style.account_center_3>{0},</style> welcome!",
+        "French(fr)": "<style.account_center_3>{0},</style> bienvenue !",
+        "Japanese(ja)": "<style.account_center_3>{0}様、</style>ようこそ",
+        "Vietnamese (Vietnam)(vi-VN)": "Chào mừng <style.account_center_3>{0}</style>!"
+      }
+    },
+    "accountsystemtranslator#id:6873970896797696": {
+      "table": "accountsystemtranslator",
+      "key": "set_username",
+      "id": "6873970896797696",
+      "entry_uid": "accountsystemtranslator#id:6873970896797696",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "设置 Hexpion ID",
+        "Chinese (Traditional)(zh-Hant)": "設定 Hexpion ID",
+        "English(en)": "Set Hexpion ID",
+        "French(fr)": "Définir l'identifiant Hexpion",
+        "Japanese(ja)": "Hexpion IDを設定",
+        "Vietnamese (Vietnam)(vi-VN)": "Đặt Hexpion ID"
+      }
+    },
+    "accountsystemtranslator#id:6873970926157824": {
+      "table": "accountsystemtranslator",
+      "key": "set_password",
+      "id": "6873970926157824",
+      "entry_uid": "accountsystemtranslator#id:6873970926157824",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "设置密码",
+        "Chinese (Traditional)(zh-Hant)": "設定密碼",
+        "English(en)": "Set Password",
+        "French(fr)": "Définir le mot de passe",
+        "Japanese(ja)": "パスワードを設定",
+        "Vietnamese (Vietnam)(vi-VN)": "Đặt mật khẩu"
+      }
+    },
+    "accountsystemtranslator#id:6881601942192128": {
+      "table": "accountsystemtranslator",
+      "key": "cannot_less_than",
+      "id": "6881601942192128",
+      "entry_uid": "accountsystemtranslator#id:6881601942192128",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "不能少于{0}个字符",
+        "Chinese (Traditional)(zh-Hant)": "不能少於{0}個字元",
+        "English(en)": "Cannot less than {0} characters",
+        "French(fr)": "Ne peut être inférieur à {0} caractères",
+        "Japanese(ja)": "{0}文字以上でご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Không được ít hơn {0} ký tự"
+      }
+    },
+    "accountsystemtranslator#id:6881601971552256": {
+      "table": "accountsystemtranslator",
+      "key": "must_contain",
+      "id": "6881601971552256",
+      "entry_uid": "accountsystemtranslator#id:6881601971552256",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "必须包含数字和字母",
+        "Chinese (Traditional)(zh-Hant)": "必須包含數字和字母",
+        "English(en)": "Must contains number and character",
+        "French(fr)": "Doit contenir un nombre et un caractère",
+        "Japanese(ja)": "英字と数字の両方を含めてください",
+        "Vietnamese (Vietnam)(vi-VN)": "Phải chứa số và ký tự"
+      }
+    },
+    "accountsystemtranslator#id:6881601979940864": {
+      "table": "accountsystemtranslator",
+      "key": "mail_invalid",
+      "id": "6881601979940864",
+      "entry_uid": "accountsystemtranslator#id:6881601979940864",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "邮箱格式不正确",
+        "Chinese (Traditional)(zh-Hant)": "電子郵件格式不正確",
+        "English(en)": "Mail is invalid",
+        "French(fr)": "Le courrier n'est pas valide",
+        "Japanese(ja)": "メールアドレスの形式が正しくありません",
+        "Vietnamese (Vietnam)(vi-VN)": "Mail không hợp lệ"
+      }
+    },
+    "accountsystemtranslator#id:6881601988329472": {
+      "table": "accountsystemtranslator",
+      "key": "pass_saved",
+      "id": "6881601988329472",
+      "entry_uid": "accountsystemtranslator#id:6881601988329472",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.account_center_2>密码已保存</style>",
+        "Chinese (Traditional)(zh-Hant)": "<style.account_center_2>密碼已儲存</style>",
+        "English(en)": "<style.account_center_2>Password saved</style>",
+        "French(fr)": "<style.account_center_2>Mot de passe enregistré</style>",
+        "Japanese(ja)": "<style.account_center_2>パスワードが保存されました</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.account_center_3>Mật khẩu đã được lưu</style>"
+      }
+    },
+    "accountsystemtranslator#id:6881602000912384": {
+      "table": "accountsystemtranslator",
+      "key": "linked_success",
+      "id": "6881602000912384",
+      "entry_uid": "accountsystemtranslator#id:6881602000912384",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.account_center_3>您的账号已成功关联。</style>",
+        "Chinese (Traditional)(zh-Hant)": "<style.account_center_3>您的帳號已成功連結。</style>",
+        "English(en)": "<style.account_center_3>Your account has been linked successfully.</style>",
+        "French(fr)": "<style.account_center_3>Votre compte a été lié avec succès.</style>",
+        "Japanese(ja)": "<style.account_center_3>アカウントの連携が正常に完了しました</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.account_center_3>Tài khoản của bạn đã được liên kết thành công.</style>"
+      }
+    },
+    "accountsystemtranslator#id:6881602009300992": {
+      "table": "accountsystemtranslator",
+      "key": "login_method",
+      "id": "6881602009300992",
+      "entry_uid": "accountsystemtranslator#id:6881602009300992",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "登录方式",
+        "Chinese (Traditional)(zh-Hant)": "登入方式",
+        "English(en)": "Login methods",
+        "French(fr)": "Méthodes de connexion",
+        "Japanese(ja)": "ログイン方法",
+        "Vietnamese (Vietnam)(vi-VN)": "Phương pháp đăng nhập"
+      }
+    },
+    "accountsystemtranslator#id:6881602021883904": {
+      "table": "accountsystemtranslator",
+      "key": "hexpion_welcome",
+      "id": "6881602021883904",
+      "entry_uid": "accountsystemtranslator#id:6881602021883904",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "欢迎来到 Hexpion",
+        "Chinese (Traditional)(zh-Hant)": "歡迎來到 Hexpion",
+        "English(en)": "Welcome to Hexpion",
+        "French(fr)": "Bienvenue à Hexpion",
+        "Japanese(ja)": "Hexpionへようこそ",
+        "Vietnamese (Vietnam)(vi-VN)": "Chào mừng đến với Hexpion"
+      }
+    },
+    "accountsystemtranslator#id:6940971006689280": {
+      "table": "accountsystemtranslator",
+      "key": "error",
+      "id": "6940971006689280",
+      "entry_uid": "accountsystemtranslator#id:6940971006689280",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "错误",
+        "Chinese (Traditional)(zh-Hant)": "錯誤",
+        "English(en)": "Error",
+        "French(fr)": "Erreur",
+        "Japanese(ja)": "エラーが発生しました",
+        "Vietnamese (Vietnam)(vi-VN)": "Lỗi"
+      }
+    },
+    "accountsystemtranslator#id:70443221852160": {
+      "table": "accountsystemtranslator",
+      "key": "previous",
+      "id": "70443221852160",
+      "entry_uid": "accountsystemtranslator#id:70443221852160",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "上一步",
+        "Chinese (Traditional)(zh-Hant)": "上一步",
+        "English(en)": "Previous",
+        "French(fr)": "Précédent",
+        "Japanese(ja)": "前へ",
+        "Vietnamese (Vietnam)(vi-VN)": "Trước"
+      }
+    },
+    "accountsystemtranslator#id:80769712128": {
+      "table": "accountsystemtranslator",
+      "key": "change_password",
+      "id": "80769712128",
+      "entry_uid": "accountsystemtranslator#id:80769712128",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "更改密码",
+        "Chinese (Traditional)(zh-Hant)": "變更密碼",
+        "English(en)": "Change password",
+        "French(fr)": "Modifier le mot de passe",
+        "Japanese(ja)": "パスワードを変更",
+        "Vietnamese (Vietnam)(vi-VN)": "Thay đổi mật khẩu"
+      }
+    },
+    "accountsystemtranslator#id:80799072256": {
+      "table": "accountsystemtranslator",
+      "key": "dont_have_account",
+      "id": "80799072256",
+      "entry_uid": "accountsystemtranslator#id:80799072256",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "没有账号？<style.account_center_1>注册</style>",
+        "Chinese (Traditional)(zh-Hant)": "沒有帳號？<style.account_center_1>註冊</style>",
+        "English(en)": "Don't have an account? <style.account_center_1>Sign up</style>",
+        "French(fr)": "Vous n'avez pas de compte ? <style.account_center_1>S'inscrire</style>",
+        "Japanese(ja)": "アカウントをお持ちでない場合は <style.account_center_1>新規登録</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn chưa có tài khoản? <style.account_center_1>Đăng ký</style>"
+      }
+    },
+    "accountsystemtranslator#id:80811655168": {
+      "table": "accountsystemtranslator",
+      "key": "email_tile",
+      "id": "80811655168",
+      "entry_uid": "accountsystemtranslator#id:80811655168",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "请输入邮箱",
+        "Chinese (Traditional)(zh-Hant)": "請輸入電子郵件",
+        "English(en)": "Please enter your Email",
+        "French(fr)": "Veuillez saisir votre adresse électronique",
+        "Japanese(ja)": "メールアドレスをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Vui lòng nhập Email của bạn"
+      }
+    },
+    "accountsystemtranslator#id:80815849472": {
+      "table": "accountsystemtranslator",
+      "key": "enter_email",
+      "id": "80815849472",
+      "entry_uid": "accountsystemtranslator#id:80815849472",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "输入邮箱",
+        "Chinese (Traditional)(zh-Hant)": "輸入電子郵件",
+        "English(en)": "Enter email",
+        "French(fr)": "Saisir l'adresse électronique",
+        "Japanese(ja)": "メールアドレスをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhập email"
+      }
+    },
+    "accountsystemtranslator#id:80828432384": {
+      "table": "accountsystemtranslator",
+      "key": "enter_password",
+      "id": "80828432384",
+      "entry_uid": "accountsystemtranslator#id:80828432384",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "输入密码",
+        "Chinese (Traditional)(zh-Hant)": "輸入密碼",
+        "English(en)": "Enter password",
+        "French(fr)": "Saisir le mot de passe",
+        "Japanese(ja)": "パスワードをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhập mật khẩu"
+      }
+    },
+    "accountsystemtranslator#id:80841015296": {
+      "table": "accountsystemtranslator",
+      "key": "enter_username_mail",
+      "id": "80841015296",
+      "entry_uid": "accountsystemtranslator#id:80841015296",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "输入 Hexpion ID/邮箱",
+        "Chinese (Traditional)(zh-Hant)": "輸入 Hexpion ID/電子郵件",
+        "English(en)": "Enter Hexpion ID/Email",
+        "French(fr)": "Entrer l'ID/Email Hexpion",
+        "Japanese(ja)": "Hexpion ID／メールアドレスをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhập Hexpion ID/Email"
+      }
+    },
+    "accountsystemtranslator#id:80849403904": {
+      "table": "accountsystemtranslator",
+      "key": "forgot_password",
+      "id": "80849403904",
+      "entry_uid": "accountsystemtranslator#id:80849403904",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "忘记密码",
+        "Chinese (Traditional)(zh-Hant)": "忘記密碼",
+        "English(en)": "Forgot password",
+        "French(fr)": "Mot de passe oublié",
+        "Japanese(ja)": "パスワードをお忘れの場合",
+        "Vietnamese (Vietnam)(vi-VN)": "Quên mật khẩu"
+      }
+    },
+    "accountsystemtranslator#id:80857792512": {
+      "table": "accountsystemtranslator",
+      "key": "incorrect_password",
+      "id": "80857792512",
+      "entry_uid": "accountsystemtranslator#id:80857792512",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.account_center_2>密码错误</style>",
+        "Chinese (Traditional)(zh-Hant)": "<style.account_center_2>密碼錯誤</style>",
+        "English(en)": "<style.account_center_2>Incorrect Password</style>",
+        "French(fr)": "<style.account_center_2>Mot de passe incorrect</style>",
+        "Japanese(ja)": "<style.account_center_2>パスワードが正しくありません</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.account_center_2>Mật khẩu không đúng</style>"
+      }
+    },
+    "accountsystemtranslator#id:80870375424": {
+      "table": "accountsystemtranslator",
+      "key": "login_button",
+      "id": "80870375424",
+      "entry_uid": "accountsystemtranslator#id:80870375424",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "登录",
+        "Chinese (Traditional)(zh-Hant)": "登入",
+        "English(en)": "Login",
+        "French(fr)": "Connexion",
+        "Japanese(ja)": "ログイン",
+        "Vietnamese (Vietnam)(vi-VN)": "Đăng nhập"
+      }
+    },
+    "accountsystemtranslator#id:80882958336": {
+      "table": "accountsystemtranslator",
+      "key": "password_not_match",
+      "id": "80882958336",
+      "entry_uid": "accountsystemtranslator#id:80882958336",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "两次输入的密码不一致",
+        "Chinese (Traditional)(zh-Hant)": "兩次輸入的密碼不一致",
+        "English(en)": "Re-enter password not matched",
+        "French(fr)": "Le mot de passe saisi à nouveau ne correspond pas",
+        "Japanese(ja)": "再入力されたパスワードが一致しておりません",
+        "Vietnamese (Vietnam)(vi-VN)": "Mật khẩu không khớp"
+      }
+    },
+    "accountsystemtranslator#id:80895541248": {
+      "table": "accountsystemtranslator",
+      "key": "password_title",
+      "id": "80895541248",
+      "entry_uid": "accountsystemtranslator#id:80895541248",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "请输入密码",
+        "Chinese (Traditional)(zh-Hant)": "請輸入密碼",
+        "English(en)": "Please enter your Password",
+        "French(fr)": "Veuillez saisir votre mot de passe",
+        "Japanese(ja)": "パスワードをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Vui lòng nhập mật khẩu của bạn"
+      }
+    },
+    "accountsystemtranslator#id:80903929856": {
+      "table": "accountsystemtranslator",
+      "key": "re_enter_password",
+      "id": "80903929856",
+      "entry_uid": "accountsystemtranslator#id:80903929856",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "再次输入密码",
+        "Chinese (Traditional)(zh-Hant)": "再次輸入密碼",
+        "English(en)": "Re-enter password",
+        "French(fr)": "Réintroduire le mot de passe",
+        "Japanese(ja)": "パスワード（再入力）",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhập lại mật khẩu"
+      }
+    },
+    "accountsystemtranslator#id:80920707072": {
+      "table": "accountsystemtranslator",
+      "key": "re_enter_password_title",
+      "id": "80920707072",
+      "entry_uid": "accountsystemtranslator#id:80920707072",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "请再次输入密码",
+        "Chinese (Traditional)(zh-Hant)": "請再次輸入密碼",
+        "English(en)": "Please re-enter your Password",
+        "French(fr)": "Veuillez saisir à nouveau votre mot de passe",
+        "Japanese(ja)": "パスワードを再度ご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Vui lòng nhập lại mật khẩu của bạn"
+      }
+    },
+    "accountsystemtranslator#id:80929095680": {
+      "table": "accountsystemtranslator",
+      "key": "recovery_password",
+      "id": "80929095680",
+      "entry_uid": "accountsystemtranslator#id:80929095680",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "恢复密码",
+        "Chinese (Traditional)(zh-Hant)": "恢復密碼",
+        "English(en)": "Recovery password",
+        "French(fr)": "Récupération du mot de passe",
+        "Japanese(ja)": "パスワード再設定",
+        "Vietnamese (Vietnam)(vi-VN)": "Mật khẩu khôi phục"
+      }
+    },
+    "accountsystemtranslator#id:80937484288": {
+      "table": "accountsystemtranslator",
+      "key": "sign_in_button",
+      "id": "80937484288",
+      "entry_uid": "accountsystemtranslator#id:80937484288",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "登录",
+        "Chinese (Traditional)(zh-Hant)": "登入",
+        "English(en)": "Sign In",
+        "French(fr)": "Se connecter",
+        "Japanese(ja)": "サインイン",
+        "Vietnamese (Vietnam)(vi-VN)": "Đăng nhập"
+      }
+    },
+    "accountsystemtranslator#id:80950067200": {
+      "table": "accountsystemtranslator",
+      "key": "sign_up_button",
+      "id": "80950067200",
+      "entry_uid": "accountsystemtranslator#id:80950067200",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "注册",
+        "Chinese (Traditional)(zh-Hant)": "註冊",
+        "English(en)": "Sign Up",
+        "French(fr)": "S'inscrire",
+        "Japanese(ja)": "新規登録",
+        "Vietnamese (Vietnam)(vi-VN)": "Đăng ký"
+      }
+    },
+    "accountsystemtranslator#id:80958455808": {
+      "table": "accountsystemtranslator",
+      "key": "use_this_email",
+      "id": "80958455808",
+      "entry_uid": "accountsystemtranslator#id:80958455808",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此邮箱可以使用",
+        "Chinese (Traditional)(zh-Hant)": "此電子郵件可以使用",
+        "English(en)": "You can use this email",
+        "French(fr)": "Vous pouvez utiliser cet e-mail",
+        "Japanese(ja)": "このメールアドレスはご利用いただけます",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn có thể sử dụng email này"
+      }
+    },
+    "accountsystemtranslator#id:80962650112": {
+      "table": "accountsystemtranslator",
+      "key": "username_email_tile",
+      "id": "80962650112",
+      "entry_uid": "accountsystemtranslator#id:80962650112",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "请输入 Hexpion ID/邮箱",
+        "Chinese (Traditional)(zh-Hant)": "請輸入 Hexpion ID/電子郵件",
+        "English(en)": "Please enter your Hexpion ID/Email",
+        "French(fr)": "Veuillez saisir votre ID/Email Hexpion",
+        "Japanese(ja)": "Hexpion ID／メールアドレスをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Vui lòng nhập Hexpion ID/Email của bạn"
+      }
+    },
+    "accountsystemtranslator#id:80979427328": {
+      "table": "accountsystemtranslator",
+      "key": "hexpion_account_link",
+      "id": "80979427328",
+      "entry_uid": "accountsystemtranslator#id:80979427328",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "Hexpion 账号关联",
+        "Chinese (Traditional)(zh-Hant)": "Hexpion 帳號連結",
+        "English(en)": "Hexpion Account Link",
+        "French(fr)": "Lien du compte Hexpion",
+        "Japanese(ja)": "Hexpionアカウント連携",
+        "Vietnamese (Vietnam)(vi-VN)": "Liên kết tài khoản Hexpion"
+      }
+    },
+    "accountsystemtranslator#id:80992010240": {
+      "table": "accountsystemtranslator",
+      "key": "hexpion_sign_in",
+      "id": "80992010240",
+      "entry_uid": "accountsystemtranslator#id:80992010240",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使用 Hexpion 登录",
+        "Chinese (Traditional)(zh-Hant)": "使用 Hexpion 登入",
+        "English(en)": "Sign in with Hexpion",
+        "French(fr)": "S'identifier avec Hexpion",
+        "Japanese(ja)": "Hexpionでサインイン",
+        "Vietnamese (Vietnam)(vi-VN)": "Đăng nhập bằng Hexpion"
+      }
+    },
+    "accountsystemtranslator#id:81000398848": {
+      "table": "accountsystemtranslator",
+      "key": "social_links",
+      "id": "81000398848",
+      "entry_uid": "accountsystemtranslator#id:81000398848",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "社交媒体账号关联",
+        "Chinese (Traditional)(zh-Hant)": "社群媒體帳號連結",
+        "English(en)": "Social Media Account Links",
+        "French(fr)": "Liens vers les comptes de médias sociaux",
+        "Japanese(ja)": "SNSアカウント連携",
+        "Vietnamese (Vietnam)(vi-VN)": "Liên kết tài khoản mạng xã hội"
+      }
+    },
+    "accountsystemtranslator#id:81012981760": {
+      "table": "accountsystemtranslator",
+      "key": "gg_link",
+      "id": "81012981760",
+      "entry_uid": "accountsystemtranslator#id:81012981760",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使用 Google 登录",
+        "Chinese (Traditional)(zh-Hant)": "使用 Google 登入",
+        "English(en)": "Sign in with Google",
+        "French(fr)": "Se connecter avec Google",
+        "Japanese(ja)": "Googleアカウントでサインイン",
+        "Vietnamese (Vietnam)(vi-VN)": "Đăng nhập bằng Google"
+      }
+    },
+    "accountsystemtranslator#id:81021370368": {
+      "table": "accountsystemtranslator",
+      "key": "apple_link",
+      "id": "81021370368",
+      "entry_uid": "accountsystemtranslator#id:81021370368",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使用 Apple 登录",
+        "Chinese (Traditional)(zh-Hant)": "使用 Apple 登入",
+        "English(en)": "Sign in with Apple",
+        "French(fr)": "S'identifier avec Apple",
+        "Japanese(ja)": "Appleアカウントでサインイン",
+        "Vietnamese (Vietnam)(vi-VN)": "Đăng nhập bằng Apple"
+      }
+    },
+    "accountsystemtranslator#id:81029758976": {
+      "table": "accountsystemtranslator",
+      "key": "delete_account",
+      "id": "81029758976",
+      "entry_uid": "accountsystemtranslator#id:81029758976",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "删除账号",
+        "Chinese (Traditional)(zh-Hant)": "刪除帳號",
+        "English(en)": "Delete Account",
+        "French(fr)": "Supprimer le compte",
+        "Japanese(ja)": "アカウントを削除",
+        "Vietnamese (Vietnam)(vi-VN)": "loại bỏ tài khoản"
+      }
+    },
+    "accountsystemtranslator#id:81042341888": {
+      "table": "accountsystemtranslator",
+      "key": "guest_sign_in",
+      "id": "81042341888",
+      "entry_uid": "accountsystemtranslator#id:81042341888",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "以访客身份登录",
+        "Chinese (Traditional)(zh-Hant)": "以訪客身分登入",
+        "English(en)": "Sign in as guest",
+        "French(fr)": "Se connecter en tant qu'invité",
+        "Japanese(ja)": "ゲストとしてプレイ",
+        "Vietnamese (Vietnam)(vi-VN)": "Đăng nhập với tư cách khách"
+      }
+    },
+    "accountsystemtranslator#id:81054924800": {
+      "table": "accountsystemtranslator",
+      "key": "already_account",
+      "id": "81054924800",
+      "entry_uid": "accountsystemtranslator#id:81054924800",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "已有账号？<style.account_center_1>登录",
+        "Chinese (Traditional)(zh-Hant)": "已有帳號？<style.account_center_1>登入",
+        "English(en)": "Already have an account? <style.account_center_1>Log in",
+        "French(fr)": "Vous avez déjà un compte ? <style.account_center_1>Connecter",
+        "Japanese(ja)": "すでにアカウントをお持ちですか？ <style.account_center_1>ログイン",
+        "Vietnamese (Vietnam)(vi-VN)": "Đã có tài khoản? <style.account_center_1>Đăng nhập"
+      }
+    },
+    "accountsystemtranslator#id:81063313408": {
+      "table": "accountsystemtranslator",
+      "key": "current_password_title",
+      "id": "81063313408",
+      "entry_uid": "accountsystemtranslator#id:81063313408",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "请输入当前密码",
+        "Chinese (Traditional)(zh-Hant)": "請輸入目前密碼",
+        "English(en)": "Please enter your current password",
+        "French(fr)": "Veuillez saisir votre mot de passe actuel",
+        "Japanese(ja)": "現在のパスワードをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Vui lòng nhập mật khẩu hiện tại của bạn"
+      }
+    },
+    "accountsystemtranslator#id:81071702016": {
+      "table": "accountsystemtranslator",
+      "key": "new_password_title",
+      "id": "81071702016",
+      "entry_uid": "accountsystemtranslator#id:81071702016",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "请输入新密码",
+        "Chinese (Traditional)(zh-Hant)": "請輸入新密碼",
+        "English(en)": "Please enter your new password",
+        "French(fr)": "Veuillez saisir votre nouveau mot de passe",
+        "Japanese(ja)": "新しいパスワードをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Vui lòng nhập mật khẩu mới của bạn"
+      }
+    },
+    "accountsystemtranslator#id:81080090624": {
+      "table": "accountsystemtranslator",
+      "key": "enter_code_title",
+      "id": "81080090624",
+      "entry_uid": "accountsystemtranslator#id:81080090624",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "请输入已发送至您 Hexpion 账号邮箱的验证码",
+        "Chinese (Traditional)(zh-Hant)": "請輸入已傳送至您 Hexpion 帳號信箱的驗證碼",
+        "English(en)": "Please enter the code that has been sent to the email of your Hexpion account",
+        "French(fr)": "Veuillez saisir le code qui vous a été envoyé à l'adresse électronique de votre compte Hexpion.",
+        "Japanese(ja)": "Hexpionアカウントに登録されたメールアドレス宛に送信されたコードをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Vui lòng nhập mã đã được gửi đến email của tài khoản Hexpion của bạn"
+      }
+    },
+    "accountsystemtranslator#id:81088479232": {
+      "table": "accountsystemtranslator",
+      "key": "enter_code",
+      "id": "81088479232",
+      "entry_uid": "accountsystemtranslator#id:81088479232",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "输入验证码",
+        "Chinese (Traditional)(zh-Hant)": "輸入驗證碼",
+        "English(en)": "Enter code",
+        "French(fr)": "Saisir le code",
+        "Japanese(ja)": "認証コードをご入力ください",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhập mã 123"
+      }
+    },
+    "accountsystemtranslator#id:818052228128768": {
+      "table": "accountsystemtranslator",
+      "key": "username_not_set",
+      "id": "818052228128768",
+      "entry_uid": "accountsystemtranslator#id:818052228128768",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "Hexpion ID 未设置",
+        "Chinese (Traditional)(zh-Hant)": "Hexpion ID 尚未設定",
+        "English(en)": "Hexpion ID not set",
+        "French(fr)": "L'identifiant Hexpion n'est pas défini",
+        "Japanese(ja)": "Hexpion IDが設定されておりません",
+        "Vietnamese (Vietnam)(vi-VN)": "Hexpion ID chưa được thiết lập"
+      }
+    },
+    "accountsystemtranslator#id:92677969747968": {
+      "table": "accountsystemtranslator",
+      "key": "register_error",
+      "id": "92677969747968",
+      "entry_uid": "accountsystemtranslator#id:92677969747968",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.account_center_2>注册错误</style>",
+        "Chinese (Traditional)(zh-Hant)": "<style.account_center_2>註冊錯誤</style>",
+        "English(en)": "<style.account_center_2>Registration Error</style>",
+        "French(fr)": "<style.account_center_2>Erreur d'enregistrement</style>",
+        "Japanese(ja)": "<style.account_center_2>登録エラーが発生しました</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.account_center_2>Lỗi đăng ký</style>"
+      }
+    },
+    "accountsystemtranslator#id:92677973942272": {
+      "table": "accountsystemtranslator",
+      "key": "username_already_taken",
+      "id": "92677973942272",
+      "entry_uid": "accountsystemtranslator#id:92677973942272",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.account_center_2>Hexpion ID 已被使用，请换一个</style>",
+        "Chinese (Traditional)(zh-Hant)": "<style.account_center_2>Hexpion ID 已被使用，請換一個</style>",
+        "English(en)": "<style.account_center_2>Hexpion ID already taken, please use a different one</style>",
+        "French(fr)": "<style.account_center_2>Hexpion ID déjà pris, veuillez en utiliser un autre</style>",
+        "Japanese(ja)": "<style.account_center_2>このHexpion IDは既に使用されています。別のIDをご利用ください</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.account_center_2>Hexpion ID đã được sử dụng, vui lòng sử dụng tên khác</style>"
+      }
+    },
+    "accountsystemtranslator#id:92677978136576": {
+      "table": "accountsystemtranslator",
+      "key": "email_already_taken",
+      "id": "92677978136576",
+      "entry_uid": "accountsystemtranslator#id:92677978136576",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.account_center_2>邮箱已被使用，请换一个</style>",
+        "Chinese (Traditional)(zh-Hant)": "<style.account_center_2>電子郵件已被使用，請換一個</style>",
+        "English(en)": "<style.account_center_2>Email already taken, please use a different one</style>",
+        "French(fr)": "<style.account_center_2>Email déjà pris, veuillez en utiliser un autre</style>",
+        "Japanese(ja)": "<style.account_center_2>このメールアドレスは既に使用されております。別のものをご利用ください</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.account_center_2>Email đã được sử dụng, vui lòng sử dụng email khác</style>"
+      }
+    },
+    "accountsystemtranslator#key:account_already_linked": {
+      "table": "accountsystemtranslator",
+      "key": "account_already_linked",
+      "id": "",
+      "entry_uid": "accountsystemtranslator#key:account_already_linked",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此账号已关联其他存档。加载游戏以继续。",
+        "Chinese (Traditional)(zh-Hant)": "此帳號已關聯其他存檔。請載入遊戲以繼續。",
+        "English(en)": "This account is linked to other save data. Load game to continue.",
+        "French(fr)": "Ce compte est lié à d'autres données de sauvegarde. Charger le jeu pour continuer.",
+        "Japanese(ja)": "このアカウントは他のセーブデータと連携されております。続行するにはロードしてください。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tài khoản này được liên kết với dữ liệu lưu game khác. Hãy tải dữ liệu game để tiếp tục."
+      }
+    },
+    "accountsystemtranslator#key:ask_to_save": {
+      "table": "accountsystemtranslator",
+      "key": "ask_to_save",
+      "id": "",
+      "entry_uid": "accountsystemtranslator#key:ask_to_save",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "距离上次保存已有一段时间，现在要保存吗？",
+        "Chinese (Traditional)(zh-Hant)": "你已經一段時間沒有儲存遊戲了，要現在儲存嗎？",
+        "English(en)": "It’s been a while that you not save the game, want to save right now",
+        "French(fr)": "Cela fait un moment que vous n’avez pas sauvegardé la partie, voulez-vous sauvegarder maintenant ?",
+        "Japanese(ja)": "しばらくゲームをセーブしていません。今すぐセーブしますか？",
+        "Vietnamese (Vietnam)(vi-VN)": "Đã lâu rồi bạn chưa lưu game, muốn lưu ngay bây giờ không?"
+      }
+    },
+    "accountsystemtranslator#key:copy_to_clipboard": {
+      "table": "accountsystemtranslator",
+      "key": "copy_to_clipboard",
+      "id": "",
+      "entry_uid": "accountsystemtranslator#key:copy_to_clipboard",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "复制到剪贴板",
+        "Chinese (Traditional)(zh-Hant)": "複製到剪貼簿",
+        "English(en)": "Copy to clipboard",
+        "French(fr)": "Copier dans le presse-papiers",
+        "Japanese(ja)": "クリップボードにコピー",
+        "Vietnamese (Vietnam)(vi-VN)": "Sao chép vào clipboard"
+      }
+    },
+    "accountsystemtranslator#key:do_it_later": {
+      "table": "accountsystemtranslator",
+      "key": "do_it_later",
+      "id": "",
+      "entry_uid": "accountsystemtranslator#key:do_it_later",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "以后再说",
+        "Chinese (Traditional)(zh-Hant)": "稍後再說",
+        "English(en)": "I'll do it later",
+        "French(fr)": "Je le ferai plus tard",
+        "Japanese(ja)": "後で行います",
+        "Vietnamese (Vietnam)(vi-VN)": "Tôi sẽ làm sau."
+      }
+    },
+    "accountsystemtranslator#key:user_name": {
+      "table": "accountsystemtranslator",
+      "key": "user_name",
+      "id": "",
+      "entry_uid": "accountsystemtranslator#key:user_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "用户名",
+        "Chinese (Traditional)(zh-Hant)": "使用者名稱",
+        "English(en)": "User Name",
+        "French(fr)": "Nom d'utilisateur",
+        "Japanese(ja)": "ユーザー名",
+        "Vietnamese (Vietnam)(vi-VN)": "Tên người dùng"
+      }
+    }
+  }
+}

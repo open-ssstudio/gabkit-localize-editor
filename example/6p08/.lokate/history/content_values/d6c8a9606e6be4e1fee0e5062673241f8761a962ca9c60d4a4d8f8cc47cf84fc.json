@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "gamemodetranslator",
+  "table_hash": "d6c8a9606e6be4e1fee0e5062673241f8761a962ca9c60d4a4d8f8cc47cf84fc",
+  "rows": {
+    "gamemodetranslator#id:1.43382E+11": {
+      "table": "gamemodetranslator",
+      "key": "stay_text",
+      "id": "1.43382E+11",
+      "entry_uid": "gamemodetranslator#id:1.43382E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "留在此层",
+        "Chinese (Traditional)(zh-Hant)": "留在此層",
+        "English(en)": "Stay",
+        "French(fr)": "Séjour",
+        "Japanese(ja)": "ここに留まります",
+        "Vietnamese (Vietnam)(vi-VN)": "Ở lại"
+      }
+    },
+    "gamemodetranslator#id:1.43424E+11": {
+      "table": "gamemodetranslator",
+      "key": "next_floor",
+      "id": "1.43424E+11",
+      "entry_uid": "gamemodetranslator#id:1.43424E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "下一层",
+        "Chinese (Traditional)(zh-Hant)": "下一層",
+        "English(en)": "Next Floor",
+        "French(fr)": "Étage suivant",
+        "Japanese(ja)": "次の階層へ",
+        "Vietnamese (Vietnam)(vi-VN)": "Tầng kế"
+      }
+    },
+    "gamemodetranslator#id:1.43437E+11": {
+      "table": "gamemodetranslator",
+      "key": "found_shortcut",
+      "id": "1.43437E+11",
+      "entry_uid": "gamemodetranslator#id:1.43437E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你找到了通往下一层的捷径！",
+        "Chinese (Traditional)(zh-Hant)": "你找到了通往下一層的捷徑！",
+        "English(en)": "You have found a shortcut to the next floor!",
+        "French(fr)": "Vous avez trouvé un raccourci vers l'étage suivant !",
+        "Japanese(ja)": "次の階層へのショートカットを発見しました！",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn đã tìm thấy đường tắt tới tầng tiếp theo"
+      }
+    },
+    "gamemodetranslator#id:1.43449E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold-mine-privilege-increase-tool",
+      "id": "1.43449E+11",
+      "entry_uid": "gamemodetranslator#id:1.43449E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在金矿每日获取更多工具",
+        "Chinese (Traditional)(zh-Hant)": "在金礦每日獲取更多工具",
+        "English(en)": "Gain More Daily Tools In Gold Mine",
+        "French(fr)": "Gagnez plus d'outils quotidiens dans Gold Mine",
+        "Japanese(ja)": "金鉱山でより多いデイリーツールを獲得できます。",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận thêm công cụ hàng ngày trong Mỏ Vàng"
+      }
+    },
+    "gamemodetranslator#id:1.43458E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold-mine-privilege-unlimited-bell",
+      "id": "1.43458E+11",
+      "entry_uid": "gamemodetranslator#id:1.43458E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "幸运铃——永久无限",
+        "Chinese (Traditional)(zh-Hant)": "幸運鈴——永久無限",
+        "English(en)": "Bell of Fortune – Unlimited Forever",
+        "French(fr)": "Cloche de Fortune - Illimité pour toujours",
+        "Japanese(ja)": "フォーチュンベル ― 永続無制限",
+        "Vietnamese (Vietnam)(vi-VN)": "Chuông May Mắn - Không giới hạn lượt sử dụng"
+      }
+    },
+    "gamemodetranslator#id:1.43466E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold-mine",
+      "id": "1.43466E+11",
+      "entry_uid": "gamemodetranslator#id:1.43466E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "金矿",
+        "Chinese (Traditional)(zh-Hant)": "金礦",
+        "English(en)": "Gold Mine",
+        "French(fr)": "Mine d'or",
+        "Japanese(ja)": "金鉱山",
+        "Vietnamese (Vietnam)(vi-VN)": "Mỏ vàng"
+      }
+    },
+    "gamemodetranslator#id:1.43479E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold-mine-more-tool",
+      "id": "1.43479E+11",
+      "entry_uid": "gamemodetranslator#id:1.43479E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "更多工具",
+        "Chinese (Traditional)(zh-Hant)": "更多工具",
+        "English(en)": "More Tools",
+        "French(fr)": "Plus d'outils",
+        "Japanese(ja)": "他のツールはこちら",
+        "Vietnamese (Vietnam)(vi-VN)": "Thêm công cụ"
+      }
+    },
+    "gamemodetranslator#id:1.43487E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold-mine-warning",
+      "id": "1.43487E+11",
+      "entry_uid": "gamemodetranslator#id:1.43487E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "若你前往下一层，本层未找到的宝箱将会消失。",
+        "Chinese (Traditional)(zh-Hant)": "若你前往下一層，本層未找到的寶箱將會消失。",
+        "English(en)": "Unfounded treasure chest on this floor will be lost if you move to the next floor",
+        "French(fr)": "Le coffre au trésor non trouvé à cet étage sera perdu si vous passez à l'étage suivant.",
+        "Japanese(ja)": "この階層で未発見の宝箱は、次の階層へ進むと失われます",
+        "Vietnamese (Vietnam)(vi-VN)": "Rương kho báu vô căn cứ ở tầng này sẽ bị mất nếu bạn di chuyển đến tầng tiếp theo"
+      }
+    },
+    "gamemodetranslator#id:1.43504E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_tool_des_pickaxe",
+      "id": "1.43504E+11",
+      "entry_uid": "gamemodetranslator#id:1.43504E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.gold_mine_1>十字鎬</style>\r\n将你选择的相邻岩石硬度降低1。",
+        "Chinese (Traditional)(zh-Hant)": "<style.gold_mine_1>十字鎬</style>\r\n將你選擇的相鄰岩石硬度降低1。",
+        "English(en)": "<style.gold_mine_1>Pick</style>\r\nReduce the hardness of an adjacent rock of your choice by 1",
+        "French(fr)": "<style.gold_mine_1>Cueille</style>\r\nRéduit de 1 la dureté d'une roche adjacente de votre choix.",
+        "Japanese(ja)": "<style.gold_mine_1>ピック</style>\r\n選択した隣接する岩の硬度を1低下させる。",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.gold_mine_1>Cuốc</style>\r\nGiảm độ cứng của 1 tảng đá liền kề mà bạn chọn xuống 1"
+      }
+    },
+    "gamemodetranslator#id:1.43512E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_tool_des_diamondpickaxe",
+      "id": "1.43512E+11",
+      "entry_uid": "gamemodetranslator#id:1.43512E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.gold_mine_1>钻石镐</style>\r\n将相邻岩石的硬度降低3。",
+        "Chinese (Traditional)(zh-Hant)": "<style.gold_mine_1>鑽石鎬</style>\r\n將相鄰岩石的硬度降低3。",
+        "English(en)": "<style.gold_mine_1>Diamond Pickaxe</style>\r\nReduce the hardness of a chosen adjacent rock by 3",
+        "French(fr)": "<style.gold_mine_1>Pioche diamant</style>\r\nRéduit de 3 % la dureté d'une roche adjacente choisie.",
+        "Japanese(ja)": "<style.gold_mine_1>ダイヤピッケル</style>\r\n選択した隣接する岩の硬度を3低下させる。",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.gold_mine_1>Cuốc Kim Cương</style>\r\nGiảm độ cứng của 1 tảng đá liền kề mà bạn chọn xuống 3"
+      }
+    },
+    "gamemodetranslator#id:1.43521E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_tool_des_bomb",
+      "id": "1.43521E+11",
+      "entry_uid": "gamemodetranslator#id:1.43521E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.gold_mine_1>怒焰瓶</style>\r\n将药水放置在你周围8个空格之一上，爆炸后将周围4块岩石的硬度各降低2。",
+        "Chinese (Traditional)(zh-Hant)": "<style.gold_mine_1>怒焰瓶</style>\r\n將藥水放置在你周圍8個空格之一上，爆炸後將周圍4塊岩石的硬度各降低2。",
+        "English(en)": "<style.gold_mine_1>Rage Potion</style>\r\nPlace the potion on one of the 8 empty spaces around you. It explodes, reducing the hardness of 4 surrounding rocks by 2.",
+        "French(fr)": "<style.gold_mine_1>Potion de rage</style>\r\nPlacez la potion sur l'un des 8 espaces vides autour de vous. Elle explose, réduisant de 2 la dureté des 4 roches environnantes.",
+        "Japanese(ja)": "<style.gold_mine_1>レイジポーション</style>\r\n自分の周囲8マスのいずれかに設置可能。爆発し、周囲4マスの岩の硬度を2低下させる。",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.gold_mine_1>Bình Cuồng Nộ</style>\r\nĐặt bình lên một trong 8 ô trống xung quanh bạn. Nó phát nổ, giảm độ cứng của 4 tảng đá xung quanh xuống 2."
+      }
+    },
+    "gamemodetranslator#id:1.43529E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_tool_des_missiles",
+      "id": "1.43529E+11",
+      "entry_uid": "gamemodetranslator#id:1.43529E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.gold_mine_1>天堂之矛</style>\r\n摧毁选定格周围3x3区域内的所有岩石。",
+        "Chinese (Traditional)(zh-Hant)": "<style.gold_mine_1>天堂之矛</style>\r\n摧毀選定格周圍3x3區域內的所有岩石。",
+        "English(en)": "<style.gold_mine_1>Heavenly Spear</style>\r\nDestroy all rocks in the 3x3 area around the selected square",
+        "French(fr)": "<style.gold_mine_1>Lance céleste</style>\r\nDétruit tous les rochers dans la zone 3x3 autour de la case sélectionnée.",
+        "Japanese(ja)": "<style.gold_mine_1>ヘブンスピア</style>\r\n選択マスを中心とした3×3範囲の岩をすべて破壊する。",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.gold_mine_1>Ngọn Giáo Thiên Đường</style>\r\nPhá hủy tất cả đá trong khu vực 3x3 xung quanh ô đã chọn"
+      }
+    },
+    "gamemodetranslator#id:1.43537E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_tool_des_scan",
+      "id": "1.43537E+11",
+      "entry_uid": "gamemodetranslator#id:1.43537E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.gold_mine_1>星盘指南针</style>\r\n显示选定格周围3x3区域内的所有格子。",
+        "Chinese (Traditional)(zh-Hant)": "<style.gold_mine_1>星盤指南針</style>\r\n顯示選定格周圍3x3區域內的所有格子。",
+        "English(en)": "<style.gold_mine_1>Astronomical Compass</style>\r\nDisplays all cells in the 3x3 area around the selected cell",
+        "French(fr)": "<style.gold_mine_1>Boussole astronomique</style>\r\nAffiche toutes les cellules dans la zone 3x3 autour de la cellule sélectionnée.",
+        "Japanese(ja)": "<style.gold_mine_1>天測コンパス</style>\r\n選択マス周囲3×3のすべてのマスを表示する。",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.gold_mine_1>La bàn Thiên văn</style>\r\nHiển thị tất cả các ô trong khu vực 3x3 xung quanh ô đã chọn"
+      }
+    },
+    "gamemodetranslator#id:1.43546E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_tool_des_bell",
+      "id": "1.43546E+11",
+      "entry_uid": "gamemodetranslator#id:1.43546E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.gold_mine_1>幸运铃</style>\r\n若旁边的岩石中有黄金宝箱，会提醒你。",
+        "Chinese (Traditional)(zh-Hant)": "<style.gold_mine_1>幸運鈴</style>\r\n若旁邊的岩石中有黃金寶箱，會提醒你。",
+        "English(en)": "<style.gold_mine_1>Lucky Bell</style>\r\nAlerts you if there is a Gold Chest in a rock next to you.",
+        "French(fr)": "<style.gold_mine_1>Cloche de la chance</style>\r\nVous avertit de la présence d'un Coffre d'or dans un rocher à côté de vous.",
+        "Japanese(ja)": "<style.gold_mine_1>ラッキーベル</style>\r\n隣接する岩にゴールドチェストがある場合、通知する。",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.gold_mine_1>Chuông May Mắn</style>\r\nCảnh báo bạn nếu có Rương Vàng trong một tảng đá bên cạnh bạn"
+      }
+    },
+    "gamemodetranslator#id:1.43558E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_started",
+      "id": "1.43558E+11",
+      "entry_uid": "gamemodetranslator#id:1.43558E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "啊，又是你！准备好挖宝了吗？别浪费时间——黄金就在等你！",
+        "Chinese (Traditional)(zh-Hant)": "啊，又是你！準備好挖寶了嗎？別浪費時間——黃金就在等你！",
+        "English(en)": "Ah, it's you again! Ready to dig up some treasure? Don't waste any time—there's gold to be found!",
+        "French(fr)": "Ah, c'est encore vous ! Prêt à déterrer un trésor ? Ne perdez pas de temps, il y a de l'or à trouver !",
+        "Japanese(ja)": "また会ったな！宝探しの準備はいいか？時間を無駄にするな――黄金が待っている！",
+        "Vietnamese (Vietnam)(vi-VN)": "À, lại là bạn! Sẵn sàng đào lên một số kho báu chưa? Đừng lãng phí thời gian—có vàng để tìm đấy!"
+      }
+    },
+    "gamemodetranslator#id:1.43571E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_working",
+      "id": "1.43571E+11",
+      "entry_uid": "gamemodetranslator#id:1.43571E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "继续加油，朋友！每一挥都让你离闪亮的宝藏更近！",
+        "Chinese (Traditional)(zh-Hant)": "繼續加油，朋友！每一揮都讓你離閃亮的寶藏更近！",
+        "English(en)": "Keep going, my friend! Every swing brings you closer to something shiny!",
+        "French(fr)": "Continue, mon ami ! Chaque élan te rapproche de quelque chose de brillant !",
+        "Japanese(ja)": "その調子だ、友よ！一振りごとに輝きへ近づいているぞ！",
+        "Vietnamese (Vietnam)(vi-VN)": "Tiếp tục đi, bạn ơi! Mỗi cú vung đưa bạn đến gần hơn với thứ gì đó lấp lánh!"
+      }
+    },
+    "gamemodetranslator#id:1.43575E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_continue_stay",
+      "id": "1.43575E+11",
+      "entry_uid": "gamemodetranslator#id:1.43575E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "留在这里？随你，但记住——在更深的楼层，你的装备会更值钱，宝箱里有更丰厚的奖励！",
+        "Chinese (Traditional)(zh-Hant)": "留在這裡？隨你，但記住——在更深的樓層，你的裝備會更值錢，寶箱裡有更豐厚的獎勵！",
+        "English(en)": "Stay here? It's your choice, but remember—your gear will be worth much more on deeper floors, where the chests contain greater rewards!",
+        "French(fr)": "Vous restez ici ? C'est votre choix, mais n'oubliez pas que votre équipement aura beaucoup plus de valeur dans les étages plus profonds, où les coffres contiennent de plus grandes récompenses !",
+        "Japanese(ja)": "ここに留まるか？選ぶのは君だ――だが覚えておけ。より深い階層ほど装備の価値は高まり、宝箱の報酬も増える。",
+        "Vietnamese (Vietnam)(vi-VN)": "Ở lại đây à? Đó là lựa chọn của bạn, nhưng hãy nhớ rằng—dụng cụ của bạn sẽ có giá trị hơn nhiều ở những tầng sâu hơn, nơi những chiếc rương chứa phần thưởng lớn hơn!"
+      }
+    },
+    "gamemodetranslator#id:1.43588E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_next_door",
+      "id": "1.43588E+11",
+      "entry_uid": "gamemodetranslator#id:1.43588E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哦，没想到！你已经到达下一层了？干得好，朋友！",
+        "Chinese (Traditional)(zh-Hant)": "哦，沒想到！你已經到達下一層了？幹得好，朋友！",
+        "English(en)": "Oh, I didn't expect that! You've reached the next floor already? Well done, my friend!",
+        "French(fr)": "Oh, je ne m'attendais pas à ça ! Vous avez déjà atteint l'étage suivant ? Bravo, mon ami !",
+        "Japanese(ja)": "おや、もう次の階層に到達したのか？見事だ、友よ！",
+        "Vietnamese (Vietnam)(vi-VN)": "Ồ, tôi không ngờ đấy! Bạn đã lên đến tầng tiếp theo rồi sao? Làm tốt lắm, bạn của tôi!"
+      }
+    },
+    "gamemodetranslator#id:1.43596E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_chest_reward",
+      "id": "1.43596E+11",
+      "entry_uid": "gamemodetranslator#id:1.43596E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "干得好！付出总有回报！",
+        "Chinese (Traditional)(zh-Hant)": "幹得好！努力終有回報！",
+        "English(en)": "Well done! A well deserved reward for great effort!",
+        "French(fr)": "Bravo ! Une récompense bien méritée pour un grand effort !",
+        "Japanese(ja)": "見事だ！その努力にふさわしい報酬だ！",
+        "Vietnamese (Vietnam)(vi-VN)": "Làm tốt lắm! Một phần thưởng xứng đáng cho nỗ lực tuyệt vời!"
+      }
+    },
+    "gamemodetranslator#id:1.43605E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_tool_reward",
+      "id": "1.43605E+11",
+      "entry_uid": "gamemodetranslator#id:1.43605E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "啊，一件工具！非常有用——好好使用，朋友！",
+        "Chinese (Traditional)(zh-Hant)": "啊，一件工具！非常有用——好好善用，朋友！",
+        "English(en)": "Ah, a tool! It will be very useful—use it wisely, my friend!",
+        "French(fr)": "Ah, un outil ! Il sera très utile, utilisez-le à bon escient, mon ami !",
+        "Japanese(ja)": "おお、ツールだ！うまく使えば大きな助けになる。賢く使え、友よ！",
+        "Vietnamese (Vietnam)(vi-VN)": "À, một công cụ! Nó sẽ rất hữu ích—hãy sử dụng nó một cách khôn ngoan, bạn nhé!"
+      }
+    },
+    "gamemodetranslator#id:1.43613E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_shortcut_reward",
+      "id": "1.43613E+11",
+      "entry_uid": "gamemodetranslator#id:1.43613E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "捷径？小心——你可能会错过这层的黄金宝箱！",
+        "Chinese (Traditional)(zh-Hant)": "捷徑？小心——你可能會錯過這層的黃金寶箱！",
+        "English(en)": "A shortcut, huh? Be careful—you might miss the Gold Chest on this floor!",
+        "French(fr)": "Un raccourci, hein ? Attention, vous pourriez manquer le Coffre d'or à cet étage !",
+        "Japanese(ja)": "ショートカットか…？気をつけろ。この階層の黄金の宝箱を逃すかもしれないぞ！",
+        "Vietnamese (Vietnam)(vi-VN)": "Một lối tắt, hả? Cẩn thận nhé—bạn có thể <style.gold_mine_2>bỏ lỡ Rương Vàng</style> trên tầng này!"
+      }
+    },
+    "gamemodetranslator#id:1.43626E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_out_stock_tool",
+      "id": "1.43626E+11",
+      "entry_uid": "gamemodetranslator#id:1.43626E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "工具用完了？也许等到明天，或解锁采矿卡来支持开发者！",
+        "Chinese (Traditional)(zh-Hant)": "工具用完了？也許等到明天，或解鎖採礦卡來支持開發者！",
+        "English(en)": "Out of tools? Maybe wait until tomorrow or unlock the mining card to support the developers!",
+        "French(fr)": "Vous n'avez plus d'outils ? Attendez peut-être demain ou débloquez votre carte de minage pour soutenir les développeurs !",
+        "Japanese(ja)": "ツールが足りない？明日まで待つか、採掘カードを解放して開発者を支援してくれ！",
+        "Vietnamese (Vietnam)(vi-VN)": "Hết công cụ rồi à? Bạn có thể đợi tới ngày mai hoặc mở khóa Thẻ Đào Hầm để hỗ trợ các nhà phát triển!"
+      }
+    },
+    "gamemodetranslator#id:1.43634E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_used_bell",
+      "id": "1.43634E+11",
+      "entry_uid": "gamemodetranslator#id:1.43634E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你使用了铃铛——别担心，若附近有黄金宝箱我会告诉你！",
+        "Chinese (Traditional)(zh-Hant)": "你使用了鈴鐺——別擔心，若附近有黃金寶箱我會告訴你！",
+        "English(en)": "You used the Bell—don't worry, I'll let you know if there's a Gold Chest nearby!",
+        "French(fr)": "Vous avez utilisé la cloche - ne vous inquiétez pas, je vous ferai savoir s'il y a un Coffre d'or à proximité !",
+        "Japanese(ja)": "ベルを使ったな――安心しろ、近くにゴールドチェストがあれば知らせてやる！",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn đã sử dụng Chuông—đừng lo, tôi sẽ cho bạn biết nếu có Rương Vàng ở gần!"
+      }
+    },
+    "gamemodetranslator#id:1.43642E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_detect_golden_chest",
+      "id": "1.43642E+11",
+      "entry_uid": "gamemodetranslator#id:1.43642E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "旁边就有一个<style.gold_mine_2>黄金宝箱！</style>不要错过！",
+        "Chinese (Traditional)(zh-Hant)": "旁邊就有一個<style.gold_mine_2>黃金寶箱！</style>不要錯過！",
+        "English(en)": "There's a <style.gold_mine_2>Golden Chest right next to you!</style> Don't miss it!",
+        "French(fr)": "Il y a un <style.gold_mine_2>Coffre d'or juste à côté de vous !</style> Ne le manquez pas !",
+        "Japanese(ja)": "すぐ隣に<style.gold_mine_2>黄金の宝箱</style>がある！見逃すな！",
+        "Vietnamese (Vietnam)(vi-VN)": "Có một <style.gold_mine_2>Rương Vàng ngay bên cạnh bạn!</style> Đừng bỏ lỡ nó!"
+      }
+    },
+    "gamemodetranslator#id:1.43655E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_use_blank",
+      "id": "1.43655E+11",
+      "entry_uid": "gamemodetranslator#id:1.43655E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哎呀！这里没有岩石！！！",
+        "Chinese (Traditional)(zh-Hant)": "哎呀！這裡沒有岩石！！！",
+        "English(en)": "Opps!, there are no rocks here!!!",
+        "French(fr)": "Opps !, il n'y a pas de pierres ici !!!",
+        "Japanese(ja)": "おっと！ここには岩がないぞ！！！",
+        "Vietnamese (Vietnam)(vi-VN)": "Opps!, chỗ này không có tảng đá nào!!!"
+      }
+    },
+    "gamemodetranslator#id:1.43659E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_tutorial_step_1",
+      "id": "1.43659E+11",
+      "entry_uid": "gamemodetranslator#id:1.43659E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "欢迎来到金矿！从下方工具栏选择<style.gold_mine_2>拾取</style>开始。",
+        "Chinese (Traditional)(zh-Hant)": "歡迎來到金礦！從下方工具列選擇<style.gold_mine_2>拾取</style>開始。",
+        "English(en)": "Welcome to the Gold Mine! Start by selecting <style.gold_mine_2>Pickup</style> from the toolbar below.",
+        "French(fr)": "Bienvenue dans la mine d'or ! Commencez par sélectionner <style.gold_mine_2>Pickup</style> dans la barre d'outils ci-dessous.",
+        "Japanese(ja)": "ゴールドマインへようこそ！まずは下のツールバーから<style.gold_mine_2>ピックアップ</style>を選択しましょう。",
+        "Vietnamese (Vietnam)(vi-VN)": "Chào mừng đến với Mỏ Vàng! Hãy bắt đầu với việc chọn <style.gold_mine_2>Cuốc</style> từ thanh công cụ bên dưới."
+      }
+    },
+    "gamemodetranslator#id:1.43667E+11": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_tutorial_step_2",
+      "id": "1.43667E+11",
+      "entry_uid": "gamemodetranslator#id:1.43667E+11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "这是个很棒的工具！若相邻岩石中有黄金宝箱，它会提醒你。来试试吧！",
+        "Chinese (Traditional)(zh-Hant)": "這是個很棒的工具！若相鄰岩石中有黃金寶箱，它會提醒你。來試試吧！",
+        "English(en)": "This is a great tool! It will warn you if there are Gold Chests in adjacent rocks. Try it!",
+        "French(fr)": "C'est un outil formidable ! Il vous avertit si des Coffres d'or se trouvent dans des rochers adjacents. Essayez-le !",
+        "Japanese(ja)": "優れたツールです！隣接する岩に黄金の宝箱があれば、警告してくれます。試してみましょう！",
+        "Vietnamese (Vietnam)(vi-VN)": "Đây la công cụ tuyệt vời! Nó sẽ cảnh báo bạn nếu có Rương Vàng trong các tảng đá liền kề. Hãy thử nó đi!"
+      }
+    },
+    "gamemodetranslator#id:7.2537E+14": {
+      "table": "gamemodetranslator",
+      "key": "back_curent",
+      "id": "7.2537E+14",
+      "entry_uid": "gamemodetranslator#id:7.2537E+14",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "返回当前章节",
+        "Chinese (Traditional)(zh-Hant)": "返回當前章節",
+        "English(en)": "Back to current chapter",
+        "French(fr)": "Retour au chapitre actuel",
+        "Japanese(ja)": "現在のチャプターへ戻ります",
+        "Vietnamese (Vietnam)(vi-VN)": "Trở về chương hiện tại"
+      }
+    },
+    "gamemodetranslator#id:7.76885E+12": {
+      "table": "gamemodetranslator",
+      "key": "current-floor",
+      "id": "7.76885E+12",
+      "entry_uid": "gamemodetranslator#id:7.76885E+12",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "当前层数：<style.num_highlight_1>{0}</style>",
+        "Chinese (Traditional)(zh-Hant)": "當前層數：<style.num_highlight_1>{0}</style>",
+        "English(en)": "Current Floor: <style.num_highlight_1>{0}</style>",
+        "French(fr)": "Etage actuel : <style.num_highlight_1>{0}</style>",
+        "Japanese(ja)": "現在の階層：<style.num_highlight_1>{0}</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "Tầng hiện tại: <style.num_highlight_1>{0}</style>"
+      }
+    },
+    "gamemodetranslator#id:7.76886E+12": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_free_tool",
+      "id": "7.76886E+12",
+      "entry_uid": "gamemodetranslator#id:7.76886E+12",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每日免费工具",
+        "Chinese (Traditional)(zh-Hant)": "每日免費工具",
+        "English(en)": "Free Tools Daily",
+        "French(fr)": "Outils gratuits quotidiens",
+        "Japanese(ja)": "デイリー無料ツール",
+        "Vietnamese (Vietnam)(vi-VN)": "Công cụ miễn phí hàng ngày"
+      }
+    },
+    "gamemodetranslator#id:7.76887E+12": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_more_tool_daily",
+      "id": "7.76887E+12",
+      "entry_uid": "gamemodetranslator#id:7.76887E+12",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每日更多工具",
+        "Chinese (Traditional)(zh-Hant)": "每日更多工具",
+        "English(en)": "More Tools Daily",
+        "French(fr)": "Plus d'outils au quotidien",
+        "Japanese(ja)": "デイリーツールはこちら",
+        "Vietnamese (Vietnam)(vi-VN)": "Công cụ thêm hàng ngày"
+      }
+    },
+    "gamemodetranslator#id:7.76888E+12": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_purchase_mining",
+      "id": "7.76888E+12",
+      "entry_uid": "gamemodetranslator#id:7.76888E+12",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "采矿卡已购买",
+        "Chinese (Traditional)(zh-Hant)": "採礦卡已購買",
+        "English(en)": "Mining Card Purchased",
+        "French(fr)": "Carte minière achetée",
+        "Japanese(ja)": "採掘カード購入済み",
+        "Vietnamese (Vietnam)(vi-VN)": "Đã mua Thẻ Đào Hầm"
+      }
+    },
+    "gamemodetranslator#id:7.76889E+12": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_silver_chest",
+      "id": "7.76889E+12",
+      "entry_uid": "gamemodetranslator#id:7.76889E+12",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "银色宝箱",
+        "Chinese (Traditional)(zh-Hant)": "銀色寶箱",
+        "English(en)": "Silver Chest",
+        "French(fr)": "Coffre en argent",
+        "Japanese(ja)": "銀の宝箱",
+        "Vietnamese (Vietnam)(vi-VN)": "Rương bạc"
+      }
+    },
+    "gamemodetranslator#id:7.76891E+12": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_gold_reward",
+      "id": "7.76891E+12",
+      "entry_uid": "gamemodetranslator#id:7.76891E+12",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "黄金宝箱奖励",
+        "Chinese (Traditional)(zh-Hant)": "黃金寶箱獎勵",
+        "English(en)": "Golden Chest Rewards",
+        "French(fr)": "Récompenses du Coffre d'or",
+        "Japanese(ja)": "黄金の宝箱報酬",
+        "Vietnamese (Vietnam)(vi-VN)": "Phần thưởng Rương Vàng"
+      }
+    },
+    "gamemodetranslator#id:7.76892E+12": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_silver_reward",
+      "id": "7.76892E+12",
+      "entry_uid": "gamemodetranslator#id:7.76892E+12",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "银色宝箱奖励",
+        "Chinese (Traditional)(zh-Hant)": "銀色寶箱獎勵",
+        "English(en)": "Silver Chest Rewards",
+        "French(fr)": "Récompenses du Coffre d'argent",
+        "Japanese(ja)": "銀の宝箱報酬",
+        "Vietnamese (Vietnam)(vi-VN)": "Phần thưởng Rương Bạc"
+      }
+    },
+    "gamemodetranslator#id:7.7689E+12": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_gold_chest",
+      "id": "7.7689E+12",
+      "entry_uid": "gamemodetranslator#id:7.7689E+12",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "黄金宝箱",
+        "Chinese (Traditional)(zh-Hant)": "黃金寶箱",
+        "English(en)": "Golden Chest",
+        "French(fr)": "Coffre d'or",
+        "Japanese(ja)": "黄金の宝箱",
+        "Vietnamese (Vietnam)(vi-VN)": "Rương vàng"
+      }
+    },
+    "gamemodetranslator#key:already_claim_all": {
+      "table": "gamemodetranslator",
+      "key": "already_claim_all",
+      "id": "",
+      "entry_uid": "gamemodetranslator#key:already_claim_all",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你已领取全部奖励！",
+        "Chinese (Traditional)(zh-Hant)": "你已領取所有獎勵！",
+        "English(en)": "You have already claimed all rewards!",
+        "French(fr)": "Vous avez déjà réclamé toutes les récompenses !",
+        "Japanese(ja)": "すべての報酬は既に受け取りました！",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn đã nhận được tất cả phần thưởng!"
+      }
+    },
+    "gamemodetranslator#key:block_cant_use": {
+      "table": "gamemodetranslator",
+      "key": "block_cant_use",
+      "id": "",
+      "entry_uid": "gamemodetranslator#key:block_cant_use",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此格无法使用",
+        "Chinese (Traditional)(zh-Hant)": "此格無法使用",
+        "English(en)": "Cannot be used in this block",
+        "French(fr)": "Ne peut être utilisé dans ce bloc",
+        "Japanese(ja)": "このブロックでは使用できません",
+        "Vietnamese (Vietnam)(vi-VN)": "Không thể sử dụng trong ô này"
+      }
+    },
+    "gamemodetranslator#key:challenge_not_unlocked": {
+      "table": "gamemodetranslator",
+      "key": "challenge_not_unlocked",
+      "id": "",
+      "entry_uid": "gamemodetranslator#key:challenge_not_unlocked",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "挑战尚未解锁！",
+        "Chinese (Traditional)(zh-Hant)": "挑戰尚未解鎖！",
+        "English(en)": "Challenge is not unlocked yet!",
+        "French(fr)": "Le défi n'est pas encore débloqué !",
+        "Japanese(ja)": "チャレンジはまだ解放されていません！",
+        "Vietnamese (Vietnam)(vi-VN)": "Thử thách vẫn chưa được mở khóa!"
+      }
+    },
+    "gamemodetranslator#key:challenge_reward": {
+      "table": "gamemodetranslator",
+      "key": "challenge_reward",
+      "id": "2.64571E+14",
+      "entry_uid": "gamemodetranslator#key:challenge_reward",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "挑战奖励",
+        "Chinese (Traditional)(zh-Hant)": "挑戰獎勵",
+        "English(en)": "Challenge Rewards",
+        "French(fr)": "Récompenses pour les défis",
+        "Japanese(ja)": "チャレンジ報酬",
+        "Vietnamese (Vietnam)(vi-VN)": "Phần thưởng Thử thách"
+      }
+    },
+    "gamemodetranslator#key:challenge_tittle": {
+      "table": "gamemodetranslator",
+      "key": "challenge_tittle",
+      "id": "2.64571E+14",
+      "entry_uid": "gamemodetranslator#key:challenge_tittle",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "挑战",
+        "Chinese (Traditional)(zh-Hant)": "挑戰",
+        "English(en)": "Challenge",
+        "French(fr)": "Défi",
+        "Japanese(ja)": "チャレンジ",
+        "Vietnamese (Vietnam)(vi-VN)": "Thử thách"
+      }
+    },
+    "gamemodetranslator#key:challenge_unlock_condition": {
+      "table": "gamemodetranslator",
+      "key": "challenge_unlock_condition",
+      "id": "2.64571E+14",
+      "entry_uid": "gamemodetranslator#key:challenge_unlock_condition",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在战役中通关该章节以解锁",
+        "Chinese (Traditional)(zh-Hant)": "在戰役中通關該章節以解鎖",
+        "English(en)": "Clear the chapter in Campaign to unlock",
+        "French(fr)": "Terminez le chapitre en Campagne pour débloquer",
+        "Japanese(ja)": "キャンペーンで該当チャプターをクリアすると、解放されます。",
+        "Vietnamese (Vietnam)(vi-VN)": "Hoàn thành chương trong Chiến dịch trước để mở khóa"
+      }
+    },
+    "gamemodetranslator#key:challenge_unlock_reward": {
+      "table": "gamemodetranslator",
+      "key": "challenge_unlock_reward",
+      "id": "2.64571E+14",
+      "entry_uid": "gamemodetranslator#key:challenge_unlock_reward",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "完成更高难度也会解锁更低难度的奖励。",
+        "Chinese (Traditional)(zh-Hant)": "完成更高難度也會解鎖更低難度的獎勵。",
+        "English(en)": "Complete higher difficulty will also unlock lower difficulity rewards.",
+        "French(fr)": "L'achèvement d'une difficulté supérieure débloquera également des récompenses de difficulté inférieure.",
+        "Japanese(ja)": "高難易度をクリアすると、低難易度の報酬も解放されます。",
+        "Vietnamese (Vietnam)(vi-VN)": "Hoàn thành độ khó cao hơn cũng sẽ mở khóa phần thưởng độ khó thấp hơn."
+      }
+    },
+    "gamemodetranslator#key:chapter_not_reward": {
+      "table": "gamemodetranslator",
+      "key": "chapter_not_reward",
+      "id": "",
+      "entry_uid": "gamemodetranslator#key:chapter_not_reward",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "第{0}章没有奖励！",
+        "Chinese (Traditional)(zh-Hant)": "第{0}章沒有獎勵！",
+        "English(en)": "Chapter {0} is not rewarded!",
+        "French(fr)": "Le chapitre {0} n'est pas Récompense !",
+        "Japanese(ja)": "チャプター{0}の報酬は未達成です！",
+        "Vietnamese (Vietnam)(vi-VN)": "Chương {0} chưa được thưởng!"
+      }
+    },
+    "gamemodetranslator#key:chapter_not_unlocked": {
+      "table": "gamemodetranslator",
+      "key": "chapter_not_unlocked",
+      "id": "",
+      "entry_uid": "gamemodetranslator#key:chapter_not_unlocked",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "章节尚未解锁！",
+        "Chinese (Traditional)(zh-Hant)": "章節尚未解鎖！",
+        "English(en)": "Chapter is not unlocked!",
+        "French(fr)": "Le chapitre n'est pas déverrouillé !",
+        "Japanese(ja)": "チャプターは未解放です！",
+        "Vietnamese (Vietnam)(vi-VN)": "Chương này chưa được mở khóa!"
+      }
+    },
+    "gamemodetranslator#key:gold_mine_privilege_card": {
+      "table": "gamemodetranslator",
+      "key": "gold_mine_privilege_card",
+      "id": "",
+      "entry_uid": "gamemodetranslator#key:gold_mine_privilege_card",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "采矿卡",
+        "Chinese (Traditional)(zh-Hant)": "採礦卡",
+        "English(en)": "Mining Card",
+        "French(fr)": "Carte minière",
+        "Japanese(ja)": "採掘カード",
+        "Vietnamese (Vietnam)(vi-VN)": "Thẻ Đào Hầm"
+      }
+    }
+  }
+}

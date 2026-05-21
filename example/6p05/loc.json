@@ -1,0 +1,92 @@
+﻿[
+  {
+    "key": "minion_translator",
+    "path": "translator/MinionTranslator.csv",
+    "istranslator": true
+  },    
+  {
+    "key": "MinionLocalize",
+    "path": "format/MinionFormat.csv",
+    "output": "final/MinionLocalize.csv"
+  },
+  {
+    "key": "champion_translator",
+    "path": "translator/ChampionTranslator.csv",
+    "istranslator": true
+  },    
+  {
+    "key": "ChampionTranslator",
+    "path": "format/ChampionFormat.csv",
+    "output": "final/ChampionLocalize.csv"
+  },
+  {
+    "key": "keyword_translator",
+    "path": "translator/KeywordTranslator.csv",
+    "istranslator": true
+  },
+  {
+    "key": "KeywordLocalize",
+    "path": "format/KeywordFormat.csv",
+    "output": "final/KeywordLocalize.csv"
+  },
+  {
+    "key": "keyword_custom",
+    "path": "resource/KeywordCustom.csv",
+    "istranslator": true
+  },
+  {
+    "key": "realm",
+    "path": "resource/Realm.csv",
+    "istranslator": true
+  },
+  {
+    "key": "realm_translator",
+    "path": "translator/RealmTranslator.csv",
+    "istranslator": true
+  },
+  {
+    "key": "RealmLocalize",
+    "path": "format/RealmFormat.csv",
+    "output": "final/RealmLocalize.csv"
+  },
+  {
+    "key": "icon",
+    "path": "resource/Icon.csv",
+    "istranslator": true
+  },
+  {
+    "key": "spell_translator",
+    "path": "translator/SpellTranslator.csv",
+    "istranslator": true
+  },
+  {
+    "key": "SpellLocalize",
+    "path": "format/SpellFormat.csv",
+    "output": "final/SpellLocalize.csv"
+  },
+  {
+    "key": "enhancement_translator",
+    "path": "translator/EnhancementTranslator.csv",
+    "istranslator": true
+  },
+  {
+    "key": "EnhancementLocalize",
+    "path": "format/EnhancementFormat.csv",
+    "output": "final/EnhancementLocalize.csv"
+  },
+  {
+    "key": "quest_translator",
+    "path": "translator/QuestTranslator.csv",
+    "istranslator": true
+  },
+  {
+    "key": "QuestLocalize",
+    "path": "format/QuestFormat.csv",
+    "output": "final/QuestLocalize.csv"
+  },
+  {
+    "key": "UILocalize",
+    "path": "translator/UITranslator.csv",
+    "output": "final/UILocalize.csv"
+  }
+]

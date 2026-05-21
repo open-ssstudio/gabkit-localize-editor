@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "questtranslator",
+  "table_hash": "65255a3631cffbbb98658c5d753af5dd0a68499b42c2c4b5b6e7710f9f9d15d3",
+  "rows": {
+    "questtranslator#key:activate_mega_drop_x": {
+      "table": "questtranslator",
+      "key": "activate_mega_drop_x",
+      "id": "",
+      "entry_uid": "questtranslator#key:activate_mega_drop_x",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "激活超级掉落{number}次",
+        "Chinese (Traditional)(zh-Hant)": "啟動超級掉落{number}次",
+        "English(en)": "Activate Mega Drop {number} times",
+        "French(fr)": "Activer le Mega Drop {number} fois",
+        "Japanese(ja)": "メガドロップを{number}回発動",
+        "Vietnamese (Vietnam)(vi-VN)": "Kich hoạt Mega Drop {number} times"
+      }
+    },
+    "questtranslator#key:ascend_x_equipment": {
+      "table": "questtranslator",
+      "key": "ascend_x_equipment",
+      "id": "",
+      "entry_uid": "questtranslator#key:ascend_x_equipment",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "晋升{number}件史诗装备",
+        "Chinese (Traditional)(zh-Hant)": "晉升{number}件史詩裝備",
+        "English(en)": "Ascend {number} Epic Equipment",
+        "French(fr)": "Éveiller {number} Équipement Épique",
+        "Japanese(ja)": "エピック装備を{number}個昇華",
+        "Vietnamese (Vietnam)(vi-VN)": "Cường hóa {number} trang bị Sử Thi"
+      }
+    },
+    "questtranslator#key:buy_x_item_in_merchant": {
+      "table": "questtranslator",
+      "key": "buy_x_item_in_merchant",
+      "id": "",
+      "entry_uid": "questtranslator#key:buy_x_item_in_merchant",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在商人处购买{number}件道具",
+        "Chinese (Traditional)(zh-Hant)": "在商人處購買{number}件道具",
+        "English(en)": "Buy {number} items in Merchant",
+        "French(fr)": "Acheter {number} objets chez Marchand",
+        "Japanese(ja)": "商人でアイテムを{number}個購入",
+        "Vietnamese (Vietnam)(vi-VN)": "Mua {number} vật phẩm tại Thương Gia"
+      }
+    },
+    "questtranslator#key:catch_fish": {
+      "table": "questtranslator",
+      "key": "catch_fish",
+      "id": "",
+      "entry_uid": "questtranslator#key:catch_fish",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "捕获{number}条{fish_type}\r\n",
+        "Chinese (Traditional)(zh-Hant)": "捕獲{number}條{fish_type}",
+        "English(en)": "Catch {number} {fish_type}",
+        "French(fr)": "Prise {number} {fish_type}",
+        "Japanese(ja)": "{fish_type}を{number}匹釣る",
+        "Vietnamese (Vietnam)(vi-VN)": "Câu {number} con {fish_type}"
+      }
+    },
+    "questtranslator#key:catch_x_snail": {
+      "table": "questtranslator",
+      "key": "catch_x_snail",
+      "id": "",
+      "entry_uid": "questtranslator#key:catch_x_snail",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "捕捉{number}只蜗牛",
+        "Chinese (Traditional)(zh-Hant)": "捕捉{number}只蝸牛",
+        "English(en)": "Catch {number} snails",
+        "French(fr)": "Attrapez {number} escargots",
+        "Japanese(ja)": "{number}匹のカタツムリを捕まえる",
+        "Vietnamese (Vietnam)(vi-VN)": "Bắt {number} ốc sên"
+      }
+    },
+    "questtranslator#key:complete_challenge_chapter_x": {
+      "table": "questtranslator",
+      "key": "complete_challenge_chapter_x",
+      "id": "",
+      "entry_uid": "questtranslator#key:complete_challenge_chapter_x",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "以任意难度完成挑战关卡{number}",
+        "Chinese (Traditional)(zh-Hant)": "以任意難度完成挑戰關卡{number}",
+        "English(en)": "Complete Challenge Chapter {number} with any difficulty",
+        "French(fr)": "Terminer le défi du chapitre {number} avec n'importe quelle difficulté",
+        "Japanese(ja)": "第{number}挑戦章をクリア（難易度不問）",
+        "Vietnamese (Vietnam)(vi-VN)": "Hoàn thành Chương Thử thách {number} ở bất kỳ độ khó nào"
+      }
+    },
+    "questtranslator#key:complete_chapter_x": {
+      "table": "questtranslator",
+      "key": "complete_chapter_x",
+      "id": "",
+      "entry_uid": "questtranslator#key:complete_chapter_x",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "完成第{number}章",
+        "Chinese (Traditional)(zh-Hant)": "完成第{number}章",
+        "English(en)": "Complete Chapter {number}",
+        "French(fr)": "Terminer le chapitre {number}",
+        "Japanese(ja)": "第{number}章をクリア",
+        "Vietnamese (Vietnam)(vi-VN)": "Hoàn thành chương {number}"
+      }
+    },
+    "questtranslator#key:complete_x_floor_gold_mine": {
+      "table": "questtranslator",
+      "key": "complete_x_floor_gold_mine",
+      "id": "",
+      "entry_uid": "questtranslator#key:complete_x_floor_gold_mine",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在金矿完成{number}层",
+        "Chinese (Traditional)(zh-Hant)": "在金礦完成{number}層",
+        "English(en)": "Complete {number} floor in Gold Mine",
+        "French(fr)": "Terminer {number} étage dans la mine d'or",
+        "Japanese(ja)": "金鉱山で{number}階をクリア",
+        "Vietnamese (Vietnam)(vi-VN)": "Hoàn thành {number} tầng trong Mỏ Vàng"
+      }
+    },
+    "questtranslator#key:consume_x_stamina_energy": {
+      "table": "questtranslator",
+      "key": "consume_x_stamina_energy",
+      "id": "",
+      "entry_uid": "questtranslator#key:consume_x_stamina_energy",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "消耗{number}点体力",
+        "Chinese (Traditional)(zh-Hant)": "消耗{number}點體力",
+        "English(en)": "Consume {number} Stamina Energy",
+        "French(fr)": "Consommer {number} énergie d'endurance",
+        "Japanese(ja)": "スタミナエネルギーを{number}消費",
+        "Vietnamese (Vietnam)(vi-VN)": "Tiêu thụ {number} Năng lượng"
+      }
+    },
+    "questtranslator#key:craft_x_item": {
+      "table": "questtranslator",
+      "key": "craft_x_item",
+      "id": "",
+      "entry_uid": "questtranslator#key:craft_x_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "冒险中，在<sprite name=icon_btn_alchemist>炼金术士处合成{number}件道具。",
+        "Chinese (Traditional)(zh-Hant)": "冒險中，在<sprite name=icon_btn_alchemist>煉金術士處合成{number}件道具。",
+        "English(en)": "During the adventure, craft {number} items in <sprite name=icon_btn_alchemist> Alchemist.",
+        "French(fr)": "Au cours de l'aventure, fabriquez {number} objets dans <sprite name=icon_btn_alchemist> Alchimiste.",
+        "Japanese(ja)": "冒険中、<sprite name=icon_btn_alchemist>錬金術師の所でアイテムを{number}個錬成",
+        "Vietnamese (Vietnam)(vi-VN)": "Chế tạo {number} vật phẩm trong <sprite name=icon_btn_alchemist> Giả Kim."
+      }
+    },
+    "questtranslator#key:craft_x_item_rarity": {
+      "table": "questtranslator",
+      "key": "craft_x_item_rarity",
+      "id": "",
+      "entry_uid": "questtranslator#key:craft_x_item_rarity",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "冒险中，在<sprite name=icon_btn_alchemist>炼金术士处合成{number}件{rarity}道具。",
+        "Chinese (Traditional)(zh-Hant)": "冒險中，在<sprite name=icon_btn_alchemist>煉金術士處合成{number}件{rarity}道具。",
+        "English(en)": "During the adventure, craft {number} {rarity} items in <sprite name=icon_btn_alchemist> Alchemist.",
+        "French(fr)": "Au cours de l'aventure, fabriquez {number} {rarity} objets dans <sprite name=icon_btn_alchemist> Alchimiste.",
+        "Japanese(ja)": "冒険中、<sprite name=icon_btn_alchemist>錬金術師の所で{rarity}のアイテムを{number}個錬成",
+        "Vietnamese (Vietnam)(vi-VN)": "Chế tạo {number} vật phẩm {rarity} bằng <sprite name=icon_btn_alchemist>thuật Giả Kim"
+      }
+    },
+    "questtranslator#key:defeat_x_boss": {
+      "table": "questtranslator",
+      "key": "defeat_x_boss",
+      "id": "",
+      "entry_uid": "questtranslator#key:defeat_x_boss",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "击败{number}个Boss",
+        "Chinese (Traditional)(zh-Hant)": "擊敗{number}個Boss",
+        "English(en)": "Defeat {number} Boss",
+        "French(fr)": "Vaincre {number} Boss",
+        "Japanese(ja)": "ボスを{number}体撃破",
+        "Vietnamese (Vietnam)(vi-VN)": "Đánh bại {number} trùm"
+      }
+    },
+    "questtranslator#key:defeat_x_enemy": {
+      "table": "questtranslator",
+      "key": "defeat_x_enemy",
+      "id": "",
+      "entry_uid": "questtranslator#key:defeat_x_enemy",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "击败{number}名敌人",
+        "Chinese (Traditional)(zh-Hant)": "擊敗{number}名敵人",
+        "English(en)": "Defeat {number} Enemy",
+        "French(fr)": "Vaincre {number} ennemi",
+        "Japanese(ja)": "敵を{number}体撃破",
+        "Vietnamese (Vietnam)(vi-VN)": "Đánh bại {number} kẻ thù"
+      }
+    },
+    "questtranslator#key:grab_x_seed_bag": {
+      "table": "questtranslator",
+      "key": "grab_x_seed_bag",
+      "id": "",
+      "entry_uid": "questtranslator#key:grab_x_seed_bag",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "冒险期间抓取{number}个{item_name}",
+        "Chinese (Traditional)(zh-Hant)": "活動期間取得 {number} {item_name}",
+        "English(en)": "Grab {number} {item_name} during Campaign",
+        "French(fr)": "Obtenez {number} {item_name} pendant la campagne",
+        "Japanese(ja)": "キャンペーンで{item_name}を{number}個入手",
+        "Vietnamese (Vietnam)(vi-VN)": "Gắp {number} {item_name} trong Chiến dịch"
+      }
+    },
+    "questtranslator#key:join_discord": {
+      "table": "questtranslator",
+      "key": "join_discord",
+      "id": "",
+      "entry_uid": "questtranslator#key:join_discord",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "加入Discord频道",
+        "Chinese (Traditional)(zh-Hant)": "加入Discord頻道",
+        "English(en)": "Join Discord Channel",
+        "French(fr)": "Rejoindre le canal Discord",
+        "Japanese(ja)": "Discordチャネルに参加",
+        "Vietnamese (Vietnam)(vi-VN)": "Tham gia Discord của game"
+      }
+    },
+    "questtranslator#key:login_game_x": {
+      "table": "questtranslator",
+      "key": "login_game_x",
+      "id": "",
+      "entry_uid": "questtranslator#key:login_game_x",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "登录游戏{number}次",
+        "Chinese (Traditional)(zh-Hant)": "登入遊戲{number}次",
+        "English(en)": "Log in game {number} times",
+        "French(fr)": "Se connecter au jeu {number} fois",
+        "Japanese(ja)": "{number}回ログイン",
+        "Vietnamese (Vietnam)(vi-VN)": "Đăng nhập vào game {number} lần"
+      }
+    },
+    "questtranslator#key:make_x_iap_purchase": {
+      "table": "questtranslator",
+      "key": "make_x_iap_purchase",
+      "id": "",
+      "entry_uid": "questtranslator#key:make_x_iap_purchase",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "进行{number}次内购",
+        "Chinese (Traditional)(zh-Hant)": "進行{number}次內購",
+        "English(en)": "Make {number} In-App Purchase",
+        "French(fr)": "Effectuer {number} achats dans l'application",
+        "Japanese(ja)": "アプリで{number}回課金",
+        "Vietnamese (Vietnam)(vi-VN)": "Thực hiện {number} lần mua gói bán trong game"
+      }
+    },
+    "questtranslator#key:open_x_equipment_chest": {
+      "table": "questtranslator",
+      "key": "open_x_equipment_chest",
+      "id": "",
+      "entry_uid": "questtranslator#key:open_x_equipment_chest",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "开启{number}个装备宝箱",
+        "Chinese (Traditional)(zh-Hant)": "開啟{number}個裝備寶箱",
+        "English(en)": "Open {number} Equipment Chest",
+        "French(fr)": "Ouvrir le Coffre {number} de l'Équipement",
+        "Japanese(ja)": "装備宝箱を{number}回開封",
+        "Vietnamese (Vietnam)(vi-VN)": "Mở {number} Rương trang bị"
+      }
+    },
+    "questtranslator#key:plant_crop": {
+      "table": "questtranslator",
+      "key": "plant_crop",
+      "id": "",
+      "entry_uid": "questtranslator#key:plant_crop",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "种植{number} {crop_type}",
+        "Chinese (Traditional)(zh-Hant)": "種植{number} {crop_type}",
+        "English(en)": "Plant {number} {crop_type}",
+        "French(fr)": "Plante {number} {crop_type}",
+        "Japanese(ja)": "{crop_type}を{number}個植える",
+        "Vietnamese (Vietnam)(vi-VN)": "Trồng {number} {crop_type}"
+      }
+    },
+    "questtranslator#key:play_pachinko_machine_x": {
+      "table": "questtranslator",
+      "key": "play_pachinko_machine_x",
+      "id": "",
+      "entry_uid": "questtranslator#key:play_pachinko_machine_x",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "游玩Plinko机器{number}次",
+        "Chinese (Traditional)(zh-Hant)": "遊玩Plinko機台{number}次",
+        "English(en)": "Play the Plinko Machine {number} times",
+        "French(fr)": "Jouer à la La Machine {number} fois",
+        "Japanese(ja)": "プリンコを{number}回プレイ",
+        "Vietnamese (Vietnam)(vi-VN)": "Chơi trò chơi Plinko {number} lần"
+      }
+    },
+    "questtranslator#key:purchase_x_item_daily_shop": {
+      "table": "questtranslator",
+      "key": "purchase_x_item_daily_shop",
+      "id": "",
+      "entry_uid": "questtranslator#key:purchase_x_item_daily_shop",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在每日商店购买{number}件道具",
+        "Chinese (Traditional)(zh-Hant)": "在每日商店購買{number}件道具",
+        "English(en)": "Purchase {number} item in daily shop",
+        "French(fr)": "Acheter {number} objet dans le magasin du jour",
+        "Japanese(ja)": "デイリーショップでアイテムを{number}回購入",
+        "Vietnamese (Vietnam)(vi-VN)": "Mua {number} vật phẩm trong cửa hàng hàng ngày"
+      }
+    },
+    "questtranslator#key:quick_claim_idle_reward_x_time": {
+      "table": "questtranslator",
+      "key": "quick_claim_idle_reward_x_time",
+      "id": "",
+      "entry_uid": "questtranslator#key:quick_claim_idle_reward_x_time",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "快速领取离线奖励{number}次",
+        "Chinese (Traditional)(zh-Hant)": "快速領取離線獎勵{number}次",
+        "English(en)": "Quick Claim Idle Reward {number} times",
+        "French(fr)": "Récupérer rapidement la Récompense d'inactivité {number} fois",
+        "Japanese(ja)": "放置報酬を{number}回即時受取",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận nhanh phần thưởng tự động {number} lần"
+      }
+    },
+    "questtranslator#key:reach_account_level_x": {
+      "table": "questtranslator",
+      "key": "reach_account_level_x",
+      "id": "",
+      "entry_uid": "questtranslator#key:reach_account_level_x",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "账号等级达到{number}",
+        "Chinese (Traditional)(zh-Hant)": "帳號等級達到{number}",
+        "English(en)": "Reach Account Level {number}",
+        "French(fr)": "Atteindre le niveau de compte {number}",
+        "Japanese(ja)": "アカウントLv.{number}到達",
+        "Vietnamese (Vietnam)(vi-VN)": "Tài khoản đạt đến cấp độ {number}"
+      }
+    },
+    "questtranslator#key:reach_class_level_x": {
+      "table": "questtranslator",
+      "key": "reach_class_level_x",
+      "id": "",
+      "entry_uid": "questtranslator#key:reach_class_level_x",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "战士职业等级达到{number}",
+        "Chinese (Traditional)(zh-Hant)": "戰士職業等級達到{number}",
+        "English(en)": "Reach Level {number} Class Warrior",
+        "French(fr)": "Atteindre le niveau {number} Classe Guerrier",
+        "Japanese(ja)": "戦士Lv.{number}到達",
+        "Vietnamese (Vietnam)(vi-VN)": "Đạt cấp {number} chức nghiệp Chiến binh"
+      }
+    },
+    "questtranslator#key:reach_x_combat_power": {
+      "table": "questtranslator",
+      "key": "reach_x_combat_power",
+      "id": "",
+      "entry_uid": "questtranslator#key:reach_x_combat_power",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "战力达到{number}",
+        "Chinese (Traditional)(zh-Hant)": "戰力達到{number}",
+        "English(en)": "Reach {number} Combat Power",
+        "French(fr)": "Atteindre {number} Puissance de combat",
+        "Japanese(ja)": "戦闘力{number}到達",
+        "Vietnamese (Vietnam)(vi-VN)": "Đạt {number} Sức mạnh chiến đấu"
+      }
+    },
+    "questtranslator#key:spend_x_diamond": {
+      "table": "questtranslator",
+      "key": "spend_x_diamond",
+      "id": "",
+      "entry_uid": "questtranslator#key:spend_x_diamond",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "消耗{number}颗钻石",
+        "Chinese (Traditional)(zh-Hant)": "消耗{number}顆鑽石",
+        "English(en)": "Spend {number} Diamond",
+        "French(fr)": "Dépenser {number} Diamant",
+        "Japanese(ja)": "ダイヤを{number}個消費",
+        "Vietnamese (Vietnam)(vi-VN)": "Tiêu {number} Kim cương"
+      }
+    },
+    "questtranslator#key:unlock_talent_tree_x_time": {
+      "table": "questtranslator",
+      "key": "unlock_talent_tree_x_time",
+      "id": "",
+      "entry_uid": "questtranslator#key:unlock_talent_tree_x_time",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "解锁天赋树{number}次",
+        "Chinese (Traditional)(zh-Hant)": "解鎖天賦樹{number}次",
+        "English(en)": "Unlock talent tree {number} time",
+        "French(fr)": "Déverrouiller l'arbre à talents {number} temps",
+        "Japanese(ja)": "才能ツリーを{number}回解放",
+        "Vietnamese (Vietnam)(vi-VN)": "Mở khóa cây thiên phú {number} lần"
+      }
+    },
+    "questtranslator#key:upgrade_equipment_to_level_x": {
+      "table": "questtranslator",
+      "key": "upgrade_equipment_to_level_x",
+      "id": "",
+      "entry_uid": "questtranslator#key:upgrade_equipment_to_level_x",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "将1件装备升级至{number}级",
+        "Chinese (Traditional)(zh-Hant)": "將1件裝備升級至{number}級",
+        "English(en)": "Upgrade 1 Equipment to level {number}",
+        "French(fr)": "Améliorer 1 Équipement au niveau {number}",
+        "Japanese(ja)": "装備1個をLv.{number}まで強化",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng cấp 1 trang bị lên cấp {number}"
+      }
+    },
+    "questtranslator#key:upgrade_x_success_item": {
+      "table": "questtranslator",
+      "key": "upgrade_x_success_item",
+      "id": "",
+      "entry_uid": "questtranslator#key:upgrade_x_success_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在铁匠或商人处成功升级{number}件道具",
+        "Chinese (Traditional)(zh-Hant)": "在鐵匠或商人處成功升級{number}件道具",
+        "English(en)": "Upgrade {number} items successfully in Blacksmiths or Merchant",
+        "French(fr)": "Améliorer {number} objets avec succès dans Forgeron ou Marchand",
+        "Japanese(ja)": "鍛冶屋または商人で{number}個のアイテム強化に成功",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng cấp thành công {number} vật phẩm ở Thợ rèn hoặc Thương nhân"
+      }
+    },
+    "questtranslator#key:use_item_x_to_kill_y_enemy": {
+      "table": "questtranslator",
+      "key": "use_item_x_to_kill_y_enemy",
+      "id": "",
+      "entry_uid": "questtranslator#key:use_item_x_to_kill_y_enemy",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使用道具{item_name}击杀{number}名敌人",
+        "Chinese (Traditional)(zh-Hant)": "使用道具{item_name}擊殺{number}名敵人",
+        "English(en)": "Use item {item_name} to kill {number} enemies",
+        "French(fr)": "Utiliser l'objet {item_name} pour tuer {number} ennemis",
+        "Japanese(ja)": "{item_name}の使用で敵を{number}体撃破",
+        "Vietnamese (Vietnam)(vi-VN)": "Sử dụng {item_name} để tiêu diệt {number} kẻ thù"
+      }
+    },
+    "questtranslator#key:use_spell_x_time": {
+      "table": "questtranslator",
+      "key": "use_spell_x_time",
+      "id": "",
+      "entry_uid": "questtranslator#key:use_spell_x_time",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使用法术{number}次",
+        "Chinese (Traditional)(zh-Hant)": "使用法術{number}次",
+        "English(en)": "Use Spell {number} times",
+        "French(fr)": "Utiliser le sort {number} fois",
+        "Japanese(ja)": "魔法を{number}回使用",
+        "Vietnamese (Vietnam)(vi-VN)": "Sử dụng phép {number} lần"
+      }
+    },
+    "questtranslator#key:watch_ads": {
+      "table": "questtranslator",
+      "key": "watch_ads",
+      "id": "",
+      "entry_uid": "questtranslator#key:watch_ads",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "观看此广告",
+        "Chinese (Traditional)(zh-Hant)": "觀看此廣告",
+        "English(en)": "Watch this ads",
+        "French(fr)": "Regarder cette publicité",
+        "Japanese(ja)": "広告を視聴",
+        "Vietnamese (Vietnam)(vi-VN)": "Xem quảng cáo này"
+      }
+    }
+  }
+}

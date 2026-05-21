@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "mailtranslator",
+  "table_hash": "b4eaa6366a6880fe324dc98ad82bbee45a6c29054e9613e39805e6ac07fe274a",
+  "rows": {
+    "mailtranslator#key:missing_monthly_des": {
+      "table": "mailtranslator",
+      "key": "missing_monthly_des",
+      "id": "",
+      "entry_uid": "mailtranslator#key:missing_monthly_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "这些是你尚未领取的奖励！",
+        "Chinese (Traditional)(zh-Hant)": "以下是您錯過的獎勵！",
+        "English(en)": "Here are the rewards you missed to claim!",
+        "French(fr)": "Voici les récompenses que vous n'avez pas pu réclamer !",
+        "Japanese(ja)": "未獲得の報酬があります！",
+        "Vietnamese (Vietnam)(vi-VN)": "Đây là những phần thưởng bạn đã bỏ lỡ!"
+      }
+    },
+    "mailtranslator#key:missing_monthly_title": {
+      "table": "mailtranslator",
+      "key": "missing_monthly_title",
+      "id": "",
+      "entry_uid": "mailtranslator#key:missing_monthly_title",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "补领奖励",
+        "Chinese (Traditional)(zh-Hant)": "未收到每月每日獎勵",
+        "English(en)": "Missing Monthly Daily Rewards",
+        "French(fr)": "Récompenses quotidiennes mensuelles manquantes",
+        "Japanese(ja)": "未受け取りの月間ログイン報酬",
+        "Vietnamese (Vietnam)(vi-VN)": "Thiếu phần thưởng hàng ngày hàng tháng"
+      }
+    },
+    "mailtranslator#key:purchase_error": {
+      "table": "mailtranslator",
+      "key": "purchase_error",
+      "id": "",
+      "entry_uid": "mailtranslator#key:purchase_error",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "付款失败",
+        "Chinese (Traditional)(zh-Hant)": "付款失敗",
+        "English(en)": "Your payment has failed",
+        "French(fr)": "Votre paiement a échoué",
+        "Japanese(ja)": "支払いに失敗しました",
+        "Vietnamese (Vietnam)(vi-VN)": "Thanh toán của bạn không thành công"
+      }
+    },
+    "mailtranslator#key:purchase_error_desc": {
+      "table": "mailtranslator",
+      "key": "purchase_error_desc",
+      "id": "",
+      "entry_uid": "mailtranslator#key:purchase_error_desc",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "付款出现问题，请稍后重试。",
+        "Chinese (Traditional)(zh-Hant)": "付款發生問題，請稍後再試。",
+        "English(en)": "Something went wrong with your payment. Please try again later.",
+        "French(fr)": "Un problème s'est produit lors de votre paiement. Veuillez réessayer plus tard.",
+        "Japanese(ja)": "支払い処理に問題が発生しました。後ほど再試行してください。",
+        "Vietnamese (Vietnam)(vi-VN)": "Có lỗi xảy ra với giao dịch thanh toán của bạn. Vui lòng thử lại sau."
+      }
+    },
+    "mailtranslator#key:purchase_success": {
+      "table": "mailtranslator",
+      "key": "purchase_success",
+      "id": "",
+      "entry_uid": "mailtranslator#key:purchase_success",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "付款成功",
+        "Chinese (Traditional)(zh-Hant)": "付款成功",
+        "English(en)": "Your payment was successful",
+        "French(fr)": "Votre paiement a été effectué avec succès",
+        "Japanese(ja)": "支払いが完了しました",
+        "Vietnamese (Vietnam)(vi-VN)": "\r\nThanh toán của bạn đã thành công"
+      }
+    },
+    "mailtranslator#key:sender_admin": {
+      "table": "mailtranslator",
+      "key": "sender_admin",
+      "id": "",
+      "entry_uid": "mailtranslator#key:sender_admin",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "管理员",
+        "Chinese (Traditional)(zh-Hant)": "管理員",
+        "English(en)": "Admin",
+        "French(fr)": "Administrateur",
+        "Japanese(ja)": "管理者",
+        "Vietnamese (Vietnam)(vi-VN)": "Quản trị viên"
+      }
+    },
+    "mailtranslator#key:seven-day-quests-title": {
+      "table": "mailtranslator",
+      "key": "seven-day-quests-title",
+      "id": "",
+      "entry_uid": "mailtranslator#key:seven-day-quests-title",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "7日活动里程碑奖励",
+        "Chinese (Traditional)(zh-Hant)": "7日活動里程碑獎勵",
+        "English(en)": "7-Day Event Milestone Reward",
+        "French(fr)": "Récompense d'étape de l'événement de 7 jours",
+        "Japanese(ja)": "7日間イベントマイルストーンの報酬",
+        "Vietnamese (Vietnam)(vi-VN)": "Phần thưởng nhiệm vụ 7 ngày"
+      }
+    },
+    "mailtranslator#key:unclaim_reward": {
+      "table": "mailtranslator",
+      "key": "unclaim_reward",
+      "id": "",
+      "entry_uid": "mailtranslator#key:unclaim_reward",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "这是你未领取的奖励",
+        "Chinese (Traditional)(zh-Hant)": "這是你未領取的獎勵",
+        "English(en)": "This is your unclaim reward",
+        "French(fr)": "Voici votre Récompense non réclamée",
+        "Japanese(ja)": "未受取報酬です",
+        "Vietnamese (Vietnam)(vi-VN)": "Đây là phần thưởng chưa được nhận của bạn"
+      }
+    },
+    "mailtranslator#key:unexpected_error": {
+      "table": "mailtranslator",
+      "key": "unexpected_error",
+      "id": "",
+      "entry_uid": "mailtranslator#key:unexpected_error",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "意外错误",
+        "Chinese (Traditional)(zh-Hant)": "意外錯誤",
+        "English(en)": "Unexpected Error",
+        "French(fr)": "Erreur inattendue",
+        "Japanese(ja)": "予期せぬエラーです",
+        "Vietnamese (Vietnam)(vi-VN)": "Lỗi không mong muốn"
+      }
+    },
+    "mailtranslator#key:welcome_des": {
+      "table": "mailtranslator",
+      "key": "welcome_des",
+      "id": "",
+      "entry_uid": "mailtranslator#key:welcome_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "感谢加入我们的游戏！这是我们送给你的小礼物。",
+        "Chinese (Traditional)(zh-Hant)": "感謝加入我們的遊戲！這是我們送給你的小禮物。",
+        "English(en)": "Thank you for joining our game! Here is our small gift",
+        "French(fr)": "Merci d'avoir rejoint notre jeu ! Voici notre petit cadeau",
+        "Japanese(ja)": "ゲームへの参加ありがとうございます！こちらはささやかな贈り物です。",
+        "Vietnamese (Vietnam)(vi-VN)": "Cảm ơn bạn đã tham gia trò chơi của chúng tôi! Đây là một món quà."
+      }
+    },
+    "mailtranslator#key:welcome_title": {
+      "table": "mailtranslator",
+      "key": "welcome_title",
+      "id": "",
+      "entry_uid": "mailtranslator#key:welcome_title",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "欢迎来到《铁爪探险》",
+        "Chinese (Traditional)(zh-Hant)": "歡迎來到《鐵爪探險》",
+        "English(en)": "Welcome to Claw Quest",
+        "French(fr)": "Bienvenue à Claw Quest",
+        "Japanese(ja)": "Claw Questへようこそ！",
+        "Vietnamese (Vietnam)(vi-VN)": "Chào mừng đến với Claw Quest"
+      }
+    }
+  }
+}

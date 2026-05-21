@@ -1,0 +1,52 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh),Chinese (Traditional)(zh-TW),Korean (South Korea)(ko-KR),Japanese (Japan)(ja-JP)
+summon_x,,Summon {number} units,Triệu hồi {number} đơn vị,召唤{number} 个单位,召喚{number}個單位,유닛 {number}명 소환하기,{number}ユニットを召喚する
+win_x_battle,,Win {number} battles,Thắng {number} lượt chiến đấu,赢得{number}场战斗,赢得{number}場戰鬥,전투에서 {number}번 승리하기,{number}戦闘に勝利する
+buy_x_units,,Buy {number} units,Mua {number} đơn vị,购买{number}个单位,購買{number}個單位,유닛 {number}명 구매하기,{number}ユニットを購入する
+kill_x_enemy_unit,,Slay {number} enemies,Kết liễu {number} kẻ địch,击杀{number}个敌方单位,擊殺{number}個敵方單位,적 {number}명 처치하기,敵を{number}体撃破する
+upgrade_tavern_x_times,,Upgrade your {sanctum} {number} times,Nâng cấp {sanctum} {number} lần,升级你的{sanctum}{number}次,升級你的{sanctum}{number}次,자신의 {sanctum} {number}번 업그레이드 하기,{sanctum}を{number}回アップグレードする
+use_tavern_spell_x_times,,Play {number} {spell},Dùng {number} {spell},打出{number}张{spell},打出{number}張{spell},{spell}을 {number}번 사용하기,{spell}を{number}つプレイする
+trigger_keyword_x_times,,Trigger {keyword} {number} times,Kích hoạt {keyword} {number} lần,触发{keyword}{number}次,觸發{keyword}{number}次,{keyword}를 {number}번 발동하기,{keyword}を{number}回発動する
+enhance_unit_to_x_highest_stat,,Enhance a unit to at least {number} Attack or Health,Nâng cấp 1 đơn vị lên đến ít nhất {number} Sát Thương hoặc Máu,将一个单位强化至至少{number}点攻击或生命值,將一個單位強化至至少{number}點攻擊或生命值,유닛 하나의 공격력 혹은 체력을 {number} 이상으로 올리기,1ユニットの攻撃力または体力を{number}以上にする
+rf_sanctum,,{ref} the {sanctum} {number} times,{ref} {sanctum} {number} lần,{ref}{sanctum}{number}次,{ref}{sanctum}{number}次,{sanctum}를 {number}번 {ref} 하기,{sanctum}を{number}回{ref}する
+permanent_inc_reach_x,,Increase your permanent {inc} to +{number},Tăng vĩnh viễn {inc} lên +{number},将你的永久{inc}提升至+{number},將你的永久{inc}提升至+{number},영구 {inc}을 +{number}로 증가시키기,恒久的な{inc}を+{number}まで上昇させる
+play_x_normal_or_ranked_games,,Play {number} Normal or Ranked games,Chơi {number} trận Đấu Thường hoặc Đấu Hạng,进行{number}场普通或排位游戏,進行{number}場普通或排位遊戲,일반전 혹은 경쟁전 {number}번 플레이,普通戦またはランク戦を{number}回プレイする
+rank_up_x_units,,Rank up {number} units to Rank {number2},Nâng {number} đơn vị lên Cấp {number2},将{number}个单位晋阶至{number2}品,將{number}個單位進階至{number2}品,유닛 {number}명을 {number2} 랭크까지 승진시키기,{number}ユニットをランク{number2}までランクアップさせる
+use_spell_x_times,,Play {number} Spells,Dùng {number} Phép,打出{number}张法术,打出{number}張法術,주문을 {number}번 사용하기,スペルを{number}つプレイする
+give_x_stat_to_allies,,Give {number} stats to allies,Cho đồng minh {number} chỉ số,赋予友方单位共{number}点属性,賦予友方單位共{number}點屬性,아군에게 능력치를 {number}만큼 주기,味方に合計{number}のステータスを付与する
+deal_x_damage,,Deal {number} damage,Gây {number} sát thương,造成{number}点伤害,造成{number}點傷害,적에게 {number}만큼의 피해를 주기,{number}ダメージを与える
+win_x_battle,,Win {number} Battles,Thắng {number} lượt đấu,赢得{number}场战斗,赢得{number}場戰鬥,전투에서 {number}번 승리하기,{number}戦闘に勝利する
+deal_damage_without_attack_x_times,,Deal {number} damage not from attacking or counter attacking,Gây ra {number} sát thương mà không từ tấn công hay phản công,通过非攻击或反击方式造成{number}点伤害,通过非攻擊或反擊方式造成{number}點傷害,공격과 반격을 제외한 수단으로 피해를 {number}만큼 입히기,攻撃および反撃以外で{number}ダメージを与える
+add_safeguard_x_times,,Give {safeguard} to {number} allies,Cho {number} đồng minh {safeguard},赋予{number}个友方单位{safeguard},賦予{number}個友方單位{safeguard},아군에게 {safeguard}을 {number}번 입히기,味方{number}体に{safeguard}を付与する
+rb_x_times,,Have {number} units {rb},Có {number} đơn vị được {rb},使{number}个单位触发{rb},使{number}個單位觸發{rb},아군을 {number}번 {rb}시키기,{rb}を持つ{number}ユニットを所持する
+trigger_slay_x_times,,Trigger {keyword} {number} times,Kích hoạt {keyword} {number} lần,触发{keyword} {number} 次,觸發{keyword} {number} 次,{keyword}를 {number}번 발동하기,{keyword}を{number}回発動する
+add_medicine_x_times,,Get {number} {med},Nhận {number} {med},获得{number}个{med},獲得{number}個{med},{med}을 {number}개 얻기,{med}を{number}個獲得する
+cast_medicine_x_times,,Cast {number} {med},Cho {number} {med},施放{number}个{med},施放{number}個{med},{med}을 {number}번 사용하기,{med}を{number}つ使用する
+get_unit_not_from_buy_quest_x_times,,Get {number} units not from buying,Nhận được {number} đơn vị mà không cần mua,通过非购买方式获得{number}个单位,通过非購買方式獲得{number}個單位,구매를 제외한 방법으로 유닛을 {number}명 얻기,購入以外で{number}ユニットを入手する
+add_conceal_x_times,,Give {number} {conceal} to allies,Cho {number} đồng minh {conceal},赋予友方单位{number}次{conceal},賦予友方單位{number}次{conceal},아군에게 {conceal}을 {number}번 부여하기,味方に{number}{conceal}を付与する
+enhance_medicine_to_x_stat,,Increase your {med} pills to give +{number}/+{number2},Nâng {med} lên +{number}/+{number2},将你的{med}强化至赋予+{number}/+{number2},將你的{med}強化至賦予+{number}/+{number2},{med}의 효과를 +{number}/+{number2}로 올리기,{med}の値を+{number}/+{number2}まで強化する
+deploy_x_units_in_single_turn,,Deploy {number} units in a single turn,Triển khai {number} đơn vị trong 1 lượt duy nhất,在单回合内部署{number}个单位,在單回合内部署{number}個單位,한 차례에 유닛을 {number}명 배치하기,1ターン中に{number}ユニットを配置する
+trigger_end_turn_x_times,,Trigger your {et} effects {number} times,Kích hoạt hiệu ứng {et} {number} lần,触发你的{et}效果{number}次,觸發你的{et}效果{number}次,{et} 효과를 {number}번 발동하기,あなたの{et}効果を{number}回発動する
+trigger_lethal_x_times,,Slay {number} enemies with {lethal},Kết liễu {number} kẻ địch bằng {lethal},用{lethal}击杀{number}个敌方单位,用{lethal}擊殺{number}個敵方單位,{lethal}으로 적 {number}명 처치하기,{lethal}で敵を{number}体撃破する
+win_battle_with_3_realms_x_times,,Win {number} Battle Phase with units from 3 different Realms,Thắng {number} ván đấu với 3 Tộc khác nhau,用来自3个不同神域的单位赢得{number}次战斗阶段,用來自3個不同神域的單位赢得{number}次戰鬥階段,3개 이상의 각기 다른 세계관 유닛이 있는 전투에서 {number}번 승리하기,異なる3つの領域からのユニットでバトルフェーズに{number}回勝利する
+summon_by_id,,Summon {number} {sumId},Triệu hồi {number} {sumId},召唤{number} {sumId},召喚{number} {sumId},{sumId} {number}번 소환하기,{number}{sumId}を召喚する
+yggdrasil_self_damage,,Deal {number} damage to Yggdrasil allies,Gây {number} sát thương lên đồng minh Yggdrasil,对世界树友方单位造成{number}点伤害,对世界樹友方單位造成{number}點傷害,위그드라실 아군에게 {number} 피해 입히기,ユグドラシルの味方に{number}ダメージを与える
+trigger_unit_passive,,Trigger {name}'s effect {number} times,Kích hoạt nội tại của {name} {number} lần,触发{name}的效果{number}次,觸發{name}的效果{number}次,{name}의 효과를 {number}번 발동하기,{name}の効果を{number}回発動する
+transform_wukong,,Transform {number} Small Monkeys into Sun Wukong,Biến {number} Khỉ Nhỏ thành Tôn Ngộ Không,将{number}只小猴子变形为孙悟空,將{number}隻小猴子變形為孫悟空,작은 원숭이 {number}마리를 손오공으로 변환하기,小猿を{number}体、孫悟空に変身させる
+survival_x_game,,Survive {number} games,Sống sót {number} trận,在{number}场游戏中存活至最后,在{number}場遊戲中存活至最後,게임에서 {number}번 생존하기,{number}戦闘を生存する
+battle_win_streak,,Win {number} battles in a row,Thắng {number} lượt đấu liên tiếp,连续赢得{number}场战斗,連續赢得{number}場戰鬥,전투에 연속해서 {number}번 승리하기,{number}連勝する
+use_spell_x_times,,Use {spell} {number} times,Dùng lá {spell} {number} lần,使用{spell}{number}次,使用{spell}{number}次,{spell}을 {number}번 사용하기,{spell}を{number}回使用する
+deploy_babylon_unit,,Deploy {number} Babylon units,Triển khai {number} đơn vị Babylon,部署{number}个巴比伦单位,部署{number}個巴比倫單位,바빌론 유닛을 {number}번 배치하기,{number}バビロンユニットを配置する
+hachiman_strike,,Have Hachiman deal damage {number} times in a single attack,Hachiman gây sát thương {number} lần trong một lần đánh,使八幡神在单次攻击中造成{number}次伤害,使八幡神在單次攻擊中造成{number}次傷害,하치만의 공격 한 번으로 {number} 이상의 피해를 주기,八幡神が1回の攻撃で{number}回ダメージを与える
+victory_x_game,,Get {number} Victories,Đạt được {number} Chiến Thắng,获得{number}次胜利,獲得{number}次勝利,{number}번 승리하기,{number}勝利を取得する
+loki_transformation,,Use all other <style.highlight_orange>God's Power</style> as Loki,Sử dụng tất cả <style.highlight_orange>Quyền Năng</style> của các Thần Bảo Hộ khác khi chơi Loki,以洛基的身份使用所有其他<style.highlight_orange>神明之力</style>,以洛基的身份使用所有其他<style.highlight_orange>神明之力</style>,로키로 다른 <style.highlight_orange>신의 능력</style>을 모두 사용하기,ロキとして他のすべての<style.highlight_orange>神の力</style>を使用する
+summon_hand_unit_with_at_least_x_stat,,Summon a {number}/{number} unit from your hand in battle,Triệu hồi một đơn vị {number}/{number} từ tay trong chiến đấu,在战斗中从手牌召唤一个{number}/{number}的单位,在戰鬥中從手牌召喚一個{number}/{number}的單位,{number}/{number} 유닛을 손패에서 소환하기.,戦闘中、手札から{number}/{number}のユニットを召喚する
+enhance_tavern_unit_to_x_highest_stat,,Enhance a unit on the {sanctum} to at least {number}/{number},Cường hóa một đơn vị trong {sanctum} lên ít nhất {number}/{number},将{sanctum}中一个单位强化至至少{number}/{number},將{sanctum}中一個單位強化至至少{number}/{number},{sanctum}의 유닛을 최소 {number}/{number}까지 강화하기,{sanctum}内のユニット1体のステータスを{number}/{number2}以上にする
+spread_sonnimne_passive,,Give {name}'s effect to {number} units,Cho hiệu ứng của {name} cho {number} đơn vị,将{name}的效果赋予{number}个单位,將{name}的效果賦予{number}個單位,{name}의 효과를 유닛 {number}명에게 주기,{name}の効果を{number}ユニットに付与する
+trigger_demise_by_id,,Trigger {name}'s {dm} {number} times,Kích hoạt {dm} của {name} {number} lần,触发{name}的{dm}效果{number}次,觸發{name}的{dm}效果{number}次,{name}의 {dm}를 {number}번 발동하기,{name}の{dm}を{number}回発動する
+consume_x_unit_from_tavern,,Consume {number} units from the {sanctum},Hấp Thụ {number} đơn vị từ {sanctum},从{sanctum}中消耗{number}个单位,從{sanctum}中消耗{number}個單位,{sanctum}에서 유닛 {number}명을 흡수하기,{sanctum}からの{number}ユニットを{consume}する
+summon_from_hand_x_times,,Summon {number} units from your hand in battle,Triệu hồi {number} đơn vị từ tay trong chiến đấu,在战斗中从手牌召唤{number}个单位,在戰鬥中從手牌召喚{number}個單位,손패에서 유닛을 {number}명 소환,戦闘中、手札から{number}ユニットを召喚する
+add_x_card,,Add {number} cards to your hand,Thêm {number} lá bài vào tay,将{number}张牌加入手牌,將{number}張牌加入手牌,손패에 카드 {number}장 추가,手札にカードを{number}枚追加する
+reborn_x_times,,Have {number} units {rb},Có {number} đơn vị được {rb},使{number}个单位触发{rb},使{number}個單位觸發{rb},유닛 {number}명 {rb}시키기,{rb}を持つ{number}ユニットを所持する
+refresh_sanctum,,{ref} the {sanctum} {number} times,{ref} {sanctum} {number} lần,{ref}{sanctum}{number}次,{ref}{sanctum}{number}次,{sanctum}를 {number}번 {ref}하기,{sanctum}を{number}回{ref}する
+permanent_income_reach_x,,Increase your permanent {inc} to +{number},Tăng vĩnh viễn {inc} lên +{number},将你的永久{inc}提升至+{number},將你的永久{inc}提升至+{number},{inc}을 +{number}까지 늘리기,恒久的な{inc}を+{number}まで上昇させる
+use_sanctum_spell_x_times,,Play {number} Spells,Dùng {number} Phép,打出{number}张法术,打出{number}張法術,주문을 {number}번 시전하기,スペルを{number}つプレイする

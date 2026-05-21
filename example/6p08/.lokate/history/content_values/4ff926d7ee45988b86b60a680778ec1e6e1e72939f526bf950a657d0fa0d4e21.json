@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "spelllocalize",
+  "table_hash": "4ff926d7ee45988b86b60a680778ec1e6e1e72939f526bf950a657d0fa0d4e21",
+  "rows": {
+    "spelllocalize#key:Auto": {
+      "table": "spelllocalize",
+      "key": "Auto",
+      "id": "",
+      "entry_uid": "spelllocalize#key:Auto",
+      "cells": {
+        "format": "[spell_format#Auto]"
+      }
+    },
+    "spelllocalize#key:Manual": {
+      "table": "spelllocalize",
+      "key": "Manual",
+      "id": "",
+      "entry_uid": "spelllocalize#key:Manual",
+      "cells": {
+        "format": "[spell_format#Manual]"
+      }
+    },
+    "spelllocalize#key:activate-spell": {
+      "table": "spelllocalize",
+      "key": "activate-spell",
+      "id": "",
+      "entry_uid": "spelllocalize#key:activate-spell",
+      "cells": {
+        "format": "[spell_format#activate-spell]"
+      }
+    },
+    "spelllocalize#key:battle-spell": {
+      "table": "spelllocalize",
+      "key": "battle-spell",
+      "id": "",
+      "entry_uid": "spelllocalize#key:battle-spell",
+      "cells": {
+        "format": "[spell_format#battle-spell]"
+      }
+    },
+    "spelllocalize#key:cant_use_spell": {
+      "table": "spelllocalize",
+      "key": "cant_use_spell",
+      "id": "",
+      "entry_uid": "spelllocalize#key:cant_use_spell",
+      "cells": {
+        "format": "[spell_format#cant_use_spell]"
+      }
+    },
+    "spelllocalize#key:choose_to_replace": {
+      "table": "spelllocalize",
+      "key": "choose_to_replace",
+      "id": "",
+      "entry_uid": "spelllocalize#key:choose_to_replace",
+      "cells": {
+        "format": "[spell_format#choose_to_replace]"
+      }
+    },
+    "spelllocalize#key:cooldown_not_finish": {
+      "table": "spelllocalize",
+      "key": "cooldown_not_finish",
+      "id": "",
+      "entry_uid": "spelllocalize#key:cooldown_not_finish",
+      "cells": {
+        "format": "[spell_format#cooldown_not_finish]"
+      }
+    },
+    "spelllocalize#key:day_unit": {
+      "table": "spelllocalize",
+      "key": "day_unit",
+      "id": "",
+      "entry_uid": "spelllocalize#key:day_unit",
+      "cells": {
+        "format": "[spell_format#day_unit]"
+      }
+    },
+    "spelllocalize#key:equipment-spell": {
+      "table": "spelllocalize",
+      "key": "equipment-spell",
+      "id": "",
+      "entry_uid": "spelllocalize#key:equipment-spell",
+      "cells": {
+        "format": "[spell_format#equipment-spell]"
+      }
+    },
+    "spelllocalize#key:explore-spell": {
+      "table": "spelllocalize",
+      "key": "explore-spell",
+      "id": "",
+      "entry_uid": "spelllocalize#key:explore-spell",
+      "cells": {
+        "format": "[spell_format#explore-spell]"
+      }
+    },
+    "spelllocalize#key:new_spell_slot": {
+      "table": "spelllocalize",
+      "key": "new_spell_slot",
+      "id": "",
+      "entry_uid": "spelllocalize#key:new_spell_slot",
+      "cells": {
+        "format": "[spell_format#new_spell_slot]"
+      }
+    },
+    "spelllocalize#key:not_in_boss": {
+      "table": "spelllocalize",
+      "key": "not_in_boss",
+      "id": "",
+      "entry_uid": "spelllocalize#key:not_in_boss",
+      "cells": {
+        "format": "(Cannot be used if the next day is a Boss Battle)"
+      }
+    },
+    "spelllocalize#key:not_in_challenge": {
+      "table": "spelllocalize",
+      "key": "not_in_challenge",
+      "id": "",
+      "entry_uid": "spelllocalize#key:not_in_challenge",
+      "cells": {
+        "format": "(Can't use in challenge)"
+      }
+    },
+    "spelllocalize#key:open_new_slot": {
+      "table": "spelllocalize",
+      "key": "open_new_slot",
+      "id": "",
+      "entry_uid": "spelllocalize#key:open_new_slot",
+      "cells": {
+        "format": "[spell_format#open_new_slot]"
+      }
+    },
+    "spelllocalize#key:spell-initial-cd": {
+      "table": "spelllocalize",
+      "key": "spell-initial-cd",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell-initial-cd",
+      "cells": {
+        "format": "[spell_format#spell-initial-cd]"
+      }
+    },
+    "spelllocalize#key:spell-list": {
+      "table": "spelllocalize",
+      "key": "spell-list",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell-list",
+      "cells": {
+        "format": "[spell_format#spell-list]"
+      }
+    },
+    "spelllocalize#key:spell-locked": {
+      "table": "spelllocalize",
+      "key": "spell-locked",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell-locked",
+      "cells": {
+        "format": "[spell_format#spell-locked]"
+      }
+    },
+    "spelllocalize#key:spell_cooldown": {
+      "table": "spelllocalize",
+      "key": "spell_cooldown",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_cooldown",
+      "cells": {
+        "format": "[spell_format#spell_cooldown]"
+      }
+    },
+    "spelllocalize#key:spell_des_1": {
+      "table": "spelllocalize",
+      "key": "spell_des_1",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_1",
+      "cells": {
+        "format": "[spell_format#spell_des_1]"
+      }
+    },
+    "spelllocalize#key:spell_des_10": {
+      "table": "spelllocalize",
+      "key": "spell_des_10",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_10",
+      "cells": {
+        "format": "[spell_format#spell_des_10]\r\n[spell_format#not_in_challenge]"
+      }
+    },
+    "spelllocalize#key:spell_des_11": {
+      "table": "spelllocalize",
+      "key": "spell_des_11",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_11",
+      "cells": {
+        "format": "[:[spell_format#spell_des_11]::[json.spell_const.spell_11.Amount]::[item#1128]:]"
+      }
+    },
+    "spelllocalize#key:spell_des_12": {
+      "table": "spelllocalize",
+      "key": "spell_des_12",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_12",
+      "cells": {
+        "format": "[:[spell_format#change_claw]::[spell#vaccum_name]:]\r\n[:[spell_format#change_claw_not]::[keyword#107]:]"
+      }
+    },
+    "spelllocalize#key:spell_des_13": {
+      "table": "spelllocalize",
+      "key": "spell_des_13",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_13",
+      "cells": {
+        "format": "[:[spell_format#spell_meet]::[stageevent#gamemaster]:]\r\n[spell_format#not_in_boss]"
+      }
+    },
+    "spelllocalize#key:spell_des_14": {
+      "table": "spelllocalize",
+      "key": "spell_des_14",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_14",
+      "cells": {
+        "format": "[:[spell_format#spell_des_14]::[keyword#301]::[keyword#302]::[keyword#311]::[json.keyword_const.buff_254.PercentStackRemove:P]:]"
+      }
+    },
+    "spelllocalize#key:spell_des_15": {
+      "table": "spelllocalize",
+      "key": "spell_des_15",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_15",
+      "cells": {
+        "format": "[spell_format#spell_des_15]"
+      }
+    },
+    "spelllocalize#key:spell_des_16": {
+      "table": "spelllocalize",
+      "key": "spell_des_16",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_16",
+      "cells": {
+        "format": "[spell_format#spell_des_16]"
+      }
+    },
+    "spelllocalize#key:spell_des_2": {
+      "table": "spelllocalize",
+      "key": "spell_des_2",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_2",
+      "cells": {
+        "format": "[:[spell_format#spell_des_2]::[json.spell_const.spell_01.HPPercent:P]::[icon#maxhealth]:]"
+      }
+    },
+    "spelllocalize#key:spell_des_3": {
+      "table": "spelllocalize",
+      "key": "spell_des_3",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_3",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.spell_const.spell_03.TokenAmount]::[item#1023]:]"
+      }
+    },
+    "spelllocalize#key:spell_des_4": {
+      "table": "spelllocalize",
+      "key": "spell_des_4",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_4",
+      "cells": {
+        "format": "[spell_format#spell_des_4]"
+      }
+    },
+    "spelllocalize#key:spell_des_5": {
+      "table": "spelllocalize",
+      "key": "spell_des_5",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_5",
+      "cells": {
+        "format": "[:[spell_format#change_claw]::[item#1105]:]\r\n[:[spell_format#spell_des_5]::[keyword#107]:]"
+      }
+    },
+    "spelllocalize#key:spell_des_6": {
+      "table": "spelllocalize",
+      "key": "spell_des_6",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_6",
+      "cells": {
+        "format": "[spell_format#spell_des_6]"
+      }
+    },
+    "spelllocalize#key:spell_des_7": {
+      "table": "spelllocalize",
+      "key": "spell_des_7",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_7",
+      "cells": {
+        "format": "[:[spell_format#spell_meet]::[stageevent#blacksmith]:]\r\n[spell_format#not_in_boss]"
+      }
+    },
+    "spelllocalize#key:spell_des_8": {
+      "table": "spelllocalize",
+      "key": "spell_des_8",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_8",
+      "cells": {
+        "format": "[:[spell_format#spell_meet]::[stageevent#merchant]:]\r\n[spell_format#not_in_boss]"
+      }
+    },
+    "spelllocalize#key:spell_des_9": {
+      "table": "spelllocalize",
+      "key": "spell_des_9",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_des_9",
+      "cells": {
+        "format": "[:[spell_format#spell_meet]::[stageevent#collector]:]\r\n[spell_format#not_in_boss]"
+      }
+    },
+    "spelllocalize#key:spell_name_1": {
+      "table": "spelllocalize",
+      "key": "spell_name_1",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_1",
+      "cells": {
+        "format": "[spell_format#spell_name_1]"
+      }
+    },
+    "spelllocalize#key:spell_name_10": {
+      "table": "spelllocalize",
+      "key": "spell_name_10",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_10",
+      "cells": {
+        "format": "[spell_format#spell_name_10]"
+      }
+    },
+    "spelllocalize#key:spell_name_11": {
+      "table": "spelllocalize",
+      "key": "spell_name_11",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_11",
+      "cells": {
+        "format": "[spell_format#spell_name_11]"
+      }
+    },
+    "spelllocalize#key:spell_name_12": {
+      "table": "spelllocalize",
+      "key": "spell_name_12",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_12",
+      "cells": {
+        "format": "[spell_format#spell_name_12]"
+      }
+    },
+    "spelllocalize#key:spell_name_13": {
+      "table": "spelllocalize",
+      "key": "spell_name_13",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_13",
+      "cells": {
+        "format": "[spell_format#spell_name_13]"
+      }
+    },
+    "spelllocalize#key:spell_name_14": {
+      "table": "spelllocalize",
+      "key": "spell_name_14",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_14",
+      "cells": {
+        "format": "[spell_format#spell_name_14]"
+      }
+    },
+    "spelllocalize#key:spell_name_15": {
+      "table": "spelllocalize",
+      "key": "spell_name_15",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_15",
+      "cells": {
+        "format": "[spell_format#spell_name_15]"
+      }
+    },
+    "spelllocalize#key:spell_name_16": {
+      "table": "spelllocalize",
+      "key": "spell_name_16",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_16",
+      "cells": {
+        "format": "[stageevent_format#theunexpectedguest]"
+      }
+    },
+    "spelllocalize#key:spell_name_2": {
+      "table": "spelllocalize",
+      "key": "spell_name_2",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_2",
+      "cells": {
+        "format": "[spell_format#spell_name_2]"
+      }
+    },
+    "spelllocalize#key:spell_name_3": {
+      "table": "spelllocalize",
+      "key": "spell_name_3",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_3",
+      "cells": {
+        "format": "[spell_format#spell_name_3]"
+      }
+    },
+    "spelllocalize#key:spell_name_4": {
+      "table": "spelllocalize",
+      "key": "spell_name_4",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_4",
+      "cells": {
+        "format": "[spell_format#spell_name_4]"
+      }
+    },
+    "spelllocalize#key:spell_name_5": {
+      "table": "spelllocalize",
+      "key": "spell_name_5",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_5",
+      "cells": {
+        "format": "[spell_format#spell_name_5]"
+      }
+    },
+    "spelllocalize#key:spell_name_6": {
+      "table": "spelllocalize",
+      "key": "spell_name_6",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_6",
+      "cells": {
+        "format": "[spell_format#spell_name_6]"
+      }
+    },
+    "spelllocalize#key:spell_name_7": {
+      "table": "spelllocalize",
+      "key": "spell_name_7",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_7",
+      "cells": {
+        "format": "[spell_format#spell_name_7]"
+      }
+    },
+    "spelllocalize#key:spell_name_8": {
+      "table": "spelllocalize",
+      "key": "spell_name_8",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_8",
+      "cells": {
+        "format": "[spell_format#spell_name_8]"
+      }
+    },
+    "spelllocalize#key:spell_name_9": {
+      "table": "spelllocalize",
+      "key": "spell_name_9",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_name_9",
+      "cells": {
+        "format": "[spell_format#spell_name_9]"
+      }
+    },
+    "spelllocalize#key:spell_trigger": {
+      "table": "spelllocalize",
+      "key": "spell_trigger",
+      "id": "",
+      "entry_uid": "spelllocalize#key:spell_trigger",
+      "cells": {
+        "format": "[spell_format#spell_trigger]"
+      }
+    },
+    "spelllocalize#key:turn_unit": {
+      "table": "spelllocalize",
+      "key": "turn_unit",
+      "id": "",
+      "entry_uid": "spelllocalize#key:turn_unit",
+      "cells": {
+        "format": "[spell_format#turn_unit]"
+      }
+    }
+  }
+}

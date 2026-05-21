@@ -1,0 +1,97 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh-Hans),Chinese (Traditional)(zh-Hant),French(fr),Japanese(ja)
+activate-spell,,Use,Sử dụng,使用,使用,Utilisation,使用
+Auto,,Auto,Tự động,自动,自動,Auto,オート
+battle-spell,,Battle Spells,Phép Thuật Chiến Đấu,战斗法术,戰鬥法術,Sorts de bataille,戦闘の魔法
+cant_use_spell,,Can't use spell now,Không thể dùng phép ngay bây giờ,现在无法使用法术,現在無法使用法術,Impossible d'utiliser le sort maintenant,現在魔法は使用できません
+choose_to_replace,,Choose one spell to replace,Chọn một phép để đổi,选择一个法术替换,選擇一個法術替換,Choisissez un sort à remplacer,置き換える魔法を選択してください
+cooldown_not_finish,,Cooldown hasn't finished yet,Chưa hồi chiêu xong,冷却时间尚未结束,冷卻時間尚未結束,Le Temps de recharge n'est pas encore terminé,クールダウンが終了していません
+day_unit,,day(s),ngày,天,天,jour(s),日
+equipment-spell,,Spell,Phép,法术,法術,Sort,魔法
+explore-spell,,Explore Spells,Phép Thuật Khám Phá,探索法术,探索法術,Sorts d'exploration,探索の魔法
+Manual,,Manual,Thủ công,手动,手動,Manuel,マニュアル
+new_spell_slot,,New Spell Slot,Ô Phép Mới,新法术槽位,新法術槽位,Nouvelle fente pour les sorts,新規の魔法スロット
+new_spell_slot,,New Spell Slot,Ô Phép Mới,新法术槽位,新法術槽位,Nouvelle fente pour les sorts,新規の魔法スロット
+not_in_boss,,(Cannot be used if the next day is a Boss Battle),(Cannot be used if the next day is a Boss Battle),(Cannot be used if the next day is a Boss Battle),(Cannot be used if the next day is a Boss Battle),(Cannot be used if the next day is a Boss Battle),(Cannot be used if the next day is a Boss Battle)
+not_in_challenge,,(Can't use in challenge),(Can't use in challenge),(Can't use in challenge),(Can't use in challenge),(Can't use in challenge),(Can't use in challenge)
+open_new_slot,,Open new Spell Slot for your adventure,Mở ô phép thuật mới cho chuyến hành trình của bạn,为你的冒险开启新的法术槽位,為你的冒險開啟新的法術槽位,Ouvrez un nouvel emplacement de sort pour votre aventure.,冒険用の新しい魔法スロットを開放します
+open_new_slot,,Open new Spell Slot for your adventure,Mở ô phép thuật mới cho chuyến hành trình của bạn,为你的冒险开启新的法术槽位,為你的冒險開啟新的法術槽位,Ouvrez un nouvel emplacement de sort pour votre aventure.,冒険用の新しい魔法スロットを開放します
+spell_cooldown,,Cooldown: <color=#40800c>{number}</color> {unit},Thời gian hồi: <color=#40800c>{number}</color> {unit},冷却时间：<color=#40800c>{number}</color> {unit},冷卻時間：<color=#40800c>{number}</color> {unit},Temps de recharge : <color=#40800c>{number}</color> {unit},クールダウン：<color=#40800c>{number}</color> {unit}
+spell_des_1,,Shuffle all items in your machine.,Trộn tất cả các mục trong máy của bạn.,随机打乱你机器中所有道具的位置。,隨機打亂你機台中所有道具的位置。,Mélangez tous les objets présents dans La Machine.,マシン内のすべてのアイテムをシャッフルする。
+spell_des_10,,"Remove a random Curse.
+(Can't use in Challenge)","Xóa bỏ một Lời nguyền ngẫu nhiên.
+(Không thể sử dụng trong thử thách)","移除一个随机诅咒。
+（挑战模式中无法使用）","移除一個隨機詛咒。
+（挑戰模式中無法使用）","Supprimer une Malédiction aléatoire.
+(Ne peut être utilisé dans le Défi)","ランダムな呪いを1つ解除する。
+（チャレンジでは使用不可）"
+spell_des_11,,Drop 3 <color=#40800c>Sticky Web</color> into the machine by yourself,Tự mình thả 3 <color=#40800c>Tơ dính</color> vào máy,由你自行向机器中投入3个<color=#40800c>蜘蛛网</color>。,由你自行向機台中投入3個<color=#40800c>蜘蛛網</color>。,Déposez 3 <color=#40800c>Web collant</color> dans la Machine par vous-même.,自身でマシンに<color=#40800c>粘着の網</color>を3個ドロップさせる。
+spell_des_12,,"Change your current grabber into <color=#40800c>Vaccum Grabber</color>.
+This grabber attracts items that are not made from <color=#40800c>Metal</color>","Đổi đồ gắp hiện tại của bạn thành <color=#40800c>Máy hút</color>.
+Bộ gắp này dùng để thu hút các vật phẩm không làm từ <color=#40800c>Kim loại</color>.","将你当前的抓取器更换为<color=#40800c>真空抓取器</color>。
+此抓取器会吸引非<color=#40800c>金属</color>材质的道具。","將你當前的抓取器更換為<color=#40800c>真空吸取器</color>。
+此抓取器會吸引非<color=#40800c>金屬</color>材質的道具","Remplacez votre grabber actuel par <color=#40800c>Pince à vide</color>.
+Cette pince attire les objets qui ne sont pas en <color=#40800c>Métal</color>","現在のグラバーを<color=#40800c>バキュームグラバー</color>に変更する。
+このグラバーは<color=#40800c>金属</color>製以外のアイテムを引き寄せます。"
+spell_des_13,,"Meet Game Master on the next day.
+(Can't use if next day is a Boss Battle)","Gặp Quản Trò vào ngày hôm sau.
+(Không dùng được nếu ngày hôm đó là Trận chiến Trùm)","在下一天与游戏大师相遇。
+（若下一天是Boss战则无法使用）","在下一天與遊戲大師相遇。
+（若下一天是Boss戰則無法使用）","Rendez-vous le lendemain avec Animatrice.
+(Ne peut être utilisé si le jour suivant est une bataille de boss)","翌日、ゲームマスターと遭遇する。
+（翌日がボス戦の場合は使用不可）"
+spell_des_14,,"Prevent elemental damage in the next turn (<color=#40800c><sprite name=icon_keyword_301> Poison</color>, <color=#40800c><sprite name=icon_keyword_302> Burn</color>, <color=#40800c><sprite name=icon_keyword_311> Shock</color>). Then remove 30% stack of the effect","Ngăn chặn sát thương nguyên tố ở lượt tiếp theo (<color=#40800c><sprite name=icon_keyword_301> Độc</color>, <color=#40800c><sprite name=icon_keyword_302> Đốt cháy</color>, <color=#40800c><sprite name=icon_keyword_311> Giật điện</color>). Sau đó, loại bỏ 30% hiệu ứng cộng dồn.",在下一回合阻止元素伤害（<color=#40800c><sprite name=icon_keyword_301> 中毒</color>、<color=#40800c><sprite name=icon_keyword_302> 燃烧</color>、<color=#40800c><sprite name=icon_keyword_311> 电击</color>）。然后移除效果的30%层。,在下一回合阻止元素傷害（<color=#40800c><sprite name=icon_keyword_301> 中毒</color>、<color=#40800c><sprite name=icon_keyword_302> 燃燒</color>、<color=#40800c><sprite name=icon_keyword_311> 電擊</color>）。然後移除效果的30%層。,"Prévenir les dégâts élémentaires au prochain tour (<color=#40800c><sprite name=icon_keyword_301> Poison</color>, <color=#40800c><sprite name=icon_keyword_302> Brûler</color>, <color=#40800c><sprite name=icon_keyword_311> Choc</color>). Puis supprimer 30% de la pile de l'effet.",次のターンに属性ダメージ（<color=#40800c><sprite name=icon_keyword_301> 毒</color>、<color=#40800c><sprite name=icon_keyword_302> 燃焼</color>、<color=#40800c><sprite name=icon_keyword_311> 感電</color>）を無効化する。その後、その効果のスタックを30%分減少させる。
+spell_des_2,,Heal 20% <sprite name=icon_maxhealth> max HP,Hồi 20% <sprite name=icon_maxhealth> HP tối da,恢复20%<sprite name=icon_maxhealth>。,恢復20%<sprite name=icon_maxhealth>。,Guérir 20% <sprite name=icon_maxhealth> Max HP,<sprite name=icon_maxhealth>を20%回復する。
+spell_des_3,,Gain 1 <color=#40800c>Normal Claw</color>.,Nhận 1 <color=#40800c>Cần gắp thường</color>.,获得1<color=#40800c>普通爪子</color>。,獲得1<color=#40800c>普通爪子</color>。,Gagnez 1 <color=#40800c>La Pince normale</color>.,1 <color=#40800c>通常の爪</color>を獲得する。
+spell_des_4,,Turn Bad Day into a Lucky Day.,Biến ngày xui xẻo thành ngày may mắn. sdsdfsdfsdf,将倒霉日变为幸运日。,將倒霉日變為幸運日。,Tournez le mauvais jour en un jour de chance.,不運の日を幸運の日に変換する。
+spell_des_5,,"Change your current grabber into <color=#40800c>Magnet Grabber</color>.
+This grabber attracts items that are made from <color=#40800c>Metal</color>","Đổi đồ gắp hiện tại của bạn thành <color=#40800c>Nam châm hút đồ</color>.
+Cần gắp này hút các vật phẩm <color=#40800c>Kim loại</color> trong bán kính nhỏ","将你当前的抓取器更换为<color=#40800c>磁铁爪</color>。
+此抓取器会吸引由<color=#40800c>金属</color>制成的道具。","將你當前的抓取器更換為<color=#40800c>磁鐵爪</color>。
+此抓取器會吸引由<color=#40800c>金屬</color>製成的道具。","Remplacez votre grabber actuel par <color=#40800c>Grappin à aimant</color>.
+Ce grappin attire les objets fabriqués en <color=#40800c>Métal</color>.","現在のグラバーを<color=#40800c>マグネットグラバー</color>に変更する。
+このグラバーは<color=#40800c>金属</color>製のアイテムを引き寄せる。"
+spell_des_6,,Reroll all items in your machine.,Đổi lại tất cả các vật phẩm trong máy của bạn.,重新随机机器中所有道具。,重新隨機機台中所有道具。,Relancez tous les objets de La Machine.,マシン内のすべてのアイテムをリロールする。
+spell_des_7,,"Meet Blacksmith on the next day.
+(Can't use if next day is a Boss Battle)","Gặp Thợ rèn vào ngày hôm sau.
+(Không dùng được nếu ngày hôm đó là Trận chiến Trùm)","在下一天与铁匠相遇。
+（若下一天是Boss战则无法使用）","在下一天與鐵匠相遇。
+（若下一天是Boss戰則無法使用）","Rendez-vous le lendemain avec Le Forgeron.
+(Ne peut être utilisé si le jour suivant est une bataille de boss)","翌日、鍛冶屋と遭遇する。
+（翌日がボス戦の場合は使用不可）"
+spell_des_8,,"Meet Merchant on the next day.
+(Can't use if next day is a Boss Battle)","Gặp Thương gia vào ngày hôm sau.
+(Không dùng được nếu ngày hôm đó là Trận chiến Trùm)","在下一天与商人相遇。
+（若下一天是Boss战则无法使用）","在下一天與商人相遇。
+（若下一天是Boss戰則無法使用）","Rendez-vous le lendemain avec Marchand.
+(Ne peut être utilisé si le jour suivant est une bataille de boss)","翌日、商人と遭遇する。
+（翌日がボス戦の場合は使用不可）"
+spell_des_9,,"Meet Collector on the next day.
+(Can't use if next day is a Boss Battle)","Gặp Nhà sưu tập vào ngày hôm sau.
+(Không dùng được nếu ngày hôm đó là Trận chiến Trùm)","在下一天与收藏家相遇。
+（若下一天是Boss战则无法使用）","在下一天與收藏家相遇。
+（若下一天是Boss戰則無法使用）","Rendez-vous le lendemain avec Collectionneur.
+(Ne peut être utilisé si le jour suivant est une bataille de boss)","翌日、コレクターと遭遇する。
+（翌日がボス戦の場合は使用不可）"
+spell_name_1,,Shuffle,Xáo trộn,洗牌,洗牌,Aléatoire,シャッフル
+spell_name_10,,Purify,Thanh tẩy,净化,淨化,Purifier,浄化
+spell_name_11,,Sticky Time,Tới lúc dính rồi,黏性时刻,黏性時刻,Temps collant,スティッキータイム
+spell_name_12,,Vaccum,Máy hút,真空,真空,Vaccum,バキューム
+spell_name_13,,Game Master Meeting,Gặp gỡ Quản trò,游戏大师会面,遊戲大師會面,Réunion des Animatrices,ゲームマスターとの出会い
+spell_name_14,,Elemental Resistance,Kháng nguyên tố,元素抗性,元素抗性,Résistance aux éléments,属性耐性
+spell_name_2,,Heal,Chữa lành,治疗,治療,Guérir,回復
+spell_name_3,,Another One,Thêm một lần nữa,再来一次,再來一次,Une autre,もう一つ
+spell_name_4,,Fortune Reversal,Đảo ngược vận may,命运逆转,命運逆轉,Renversement de fortune,運命反転
+spell_name_5,,Magnetize,Nam châm,磁化,磁化,Magnétiser,磁力付与
+spell_name_6,,Reroll,Đổi lại,重抽,重抽,Reroll,リロール
+spell_name_7,,Blacksmith Meeting,Gặp gỡ Thợ rèn,铁匠会面,鐵匠會面,Rendez-vous du Forgeron,鍛冶屋との出会い
+spell_name_8,,Merchant Meeting,Gặp gỡ Thương gia,商人会面,商人會面,Rendez-vous du Marchand,商人との出会い
+spell_name_9,,Collector Meeting,Gặp gỡ Nhà sưu tập,收藏家会面,收藏家會面,Rendez-vous du Collectionneur,コレクターとの出会い
+spell_trigger,,Trigger: <color=#40800c>{number}</color>,Kích hoạt: <color=#40800c>{number}</color>,触发次数：<color=#40800c>{number}</color>,觸發次數：<color=#40800c>{number}</color>,Déclencheur : <color=#40800c>{number}</color>,発動条件：<color=#40800c>{number}</color>
+spell-initial-cd,,Initial Cooldown : <color=#40800c>{number}</color> {unit},Thời gian hồi ban đầu: <color=#40800c>{number}</color> {unit},初始冷却时间：<color=#40800c>{number}</color> {unit},初始冷卻時間：<color=#40800c>{number}</color> {unit},Temps de recharge initial : <color=#40800c>{number}</color> {unit},初期クールダウン：<color=#40800c>{number}</color> {unit}
+spell-list,,Spells List,Danh sách phép thuật,法术列表,法術列表,Liste des sorts,魔法一覧
+spell-locked,,Spell is locked,Phép bị khóa,法术已锁定,法術已鎖定,Le sort est verrouillé,魔法は未解放です
+turn_unit,,turn(s),lượt,回合,回合,tour(s),ターン
+spell_name_15,,Transmutation,Biến đổi,转化,轉化,Transmutation,錬成
+spell_name_16,,The Unexpected Guest,Vị Khách Bất Ngờ,意外访客,意外訪客,L'invité inattendu,予期せぬ来訪者
+spell_des_15,,"Choose 1 of 3 randoms item in your machine, transform 3 other random items in the machine into the item you choose ","Chọn ngẫu nhiên 1 trong 3 vật phẩm trong máy của bạn, biến đổi 3 vật phẩm ngẫu nhiên khác bên trong máy thành vật phẩm bạn đã chọn.",从机器中的3个随机道具中选择1个，将另外3个随机道具转化为所选道具。,從機器中隨機 3 件物品中挑選 1 件，並將另外 3 件隨機物品轉化為該物品。,Choisissez 1 objet parmi 3 dans la machine và transformez 3 autres objets en celui-ci.,マシン内の3つのランダムアイテムから1つを選択。その後、別の3つのアイテムを選択したものと同じアイテムに変換します。
+spell_des_16,,Meet other Class on the next day.,Gặp gỡ Chức nghiệp vào ngày hôm sau.,第二天遇见其他职业,第二天與其他職業會合。,Retrouvez les autres élèves le lendemain.,翌日、他のクラス（職業）と出会う

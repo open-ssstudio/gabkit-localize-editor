@@ -1,0 +1,26 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh),Chinese (Traditional)(zh-TW),Korean (South Korea)(ko-KR),Japanese (Japan)(ja-JP)
+medicine_took,,Medicine took: {number},Đan đã uống: {number},已获得仙丹：{number},已獲得仙丹：{number},먹은 약 개수: {number},使用した薬：{number}
+burn_stack,,Current {keyword_burn} Damage: {stack},Sát thương {keyword_burn} hiện tại: {stack},当前{keyword_burn}伤害：{stack},當前{keyword_burn}傷害：{stack},현재 {keyword_burn} 피해: {stack},現在の{keyword_burn}ダメージ：{stack}
+eh_play_more_card,,Play {number} more cards to trigger effect,Đánh thêm {number} lá để kích hoạt hiệu ứng,再打出{number}张牌以触发效果,再打出{number}張牌以觸發效果,효과를 발동시키려면 카드를 {number}장 더 내세요.,あと{number}枚カードをプレイすると、効果が発動する
+eh_deploy_more_realm,,{action_deploy} {number} more {realm_name} units to trigger effect,{action_deploy} thêm {number} đơn vị {realm_name} để kích hoạt hiệu ứng,{action_deploy}再部署{number}个{realm_name}单位以触发效果,{action_deploy}再部署{number}個{realm_name}單位以觸發效果,효과를 발동시키려면 {realm_name} 세계관 유닛을 {number}명 더 {action_deploy}하세요.,あと{number}{realm_name}ユニットを{action_deploy}すると、効果が発動する
+eh_trigger_end_turn,,Triggers at the end of this turn,Kích hoạt ở cuối lượt này,在本回合结束时触发,在本回合結束時觸發,이번 차례의 끝에 발동,このターン終了時に発動する
+eh_trigger_turn_left,,{number} turns left until trigger,Kích hoạt sau {number} lượt,距离触发还剩{number}回合,距离觸發还剩{number}回合,발동까지 {number} 차례 남음,"発動まであと{number}ターン。
+"
+repeat_stack,,Current repetition: {stack},Số lần lặp lại: {stack},当前叠加次数：{stack},當前疊加次数：{stack},현재 반복: {stack},現在の繰り返し回数：{stack}
+stack_gain,,Current {type} gain: {stack},{type} nhận được hiện tại: {stack},当前{type}获得量：{stack},當前{type}獲得量：{stack},현재 {type} 부여: {stack},現在の{type}獲得量：{stack}
+m10004_at_sell,,{action_sell} this to {action_conjure} a Tier {number} unit!,{action_sell} đơn vị này để {action_conjure} một đơn vị Bậc {number},{action_sell}此单位以{action_conjure}一个{number}阶单位！,{action_sell}此單位以{action_conjure}一個{number}階單位！,{number} 티어 유닛을 {action_conjure}하려면 {action_sell}하세요!,これを{action_sell}すると、ティア{number}のユニットを{action_conjure}する！
+common,,1,1,1,1,1,1
+uncommon,,2,2,2,2,2,2
+rare,,3,3,3,3,3,3
+epic,,4,4,4,4,4,4
+legendary,,5,5,5,5,5,5
+mythic,,6,6,6,6,6,6
+m05023_counter,,Current stats to give: +{number1}/+{number2},Chỉ số cộng thêm: +{number1}/+{number2},当前赋予属性：+{number1}/+{number2},當前賦予屬性：+{number1}/+{number2},지금 부여할 능력치: +{number1}/+{number2},追加ステータス：+{number1}/+{number2}
+m05022_counter,,Bonus {currency_gold} next turn: {number},{currency_gold} thêm lượt sau: {number},下回合额外{currency_gold}：{number},下回合額外{currency_gold}：{number},다음 차례에 얻을 보너스 {currency_gold}: {number},次のターンの{currency_gold}ボーナス：{number}
+m02006_at_start,,This sells for {number} <sprite name=icon_gold> Gold,Bán đơn vị này được {number} <sprite name=icon_gold> Vàng,此单位出售价为{number}<sprite name=icon_gold>金币,此單位出售價为{number}<sprite name=icon_gold>金幣,판매가: {number} <sprite name=icon_gold> 골드,これは{number}<sprite name=icon_gold>ゴールドで売却できる
+x_turn_left,,({number} turn left),(còn lại {number} lượt),（剩余{number}回合）,（剩餘{number}回合）,({number} 차례 남음),（残り{number}ターン）
+current_income_bonus,,Current bonus <color=#D46C17>Income</color>: +{number},<color=#D46C17>Thu nhập</color> tăng thêm: +{number},当前额外<color=#D46C17>收益</color>：+{number},當前額外<color=#D46C17>收益</color>：+{number},현재 보너스 <color=#D46C17>수익</color>: +{number},現在の<color=#D46C17>収入</color>ボーナス：+{number}
+medicine_bonus,,<sprite name=icon_celestial_medicine><color=#D46C17>Celestial Medicine</color> Bonus Stats: +{number}/+{number2},Chỉ số cộng thêm <sprite name=icon_celestial_medicine><color=#D46C17>Tiên Đan</color>: +{number}/+{number2},<sprite name=icon_celestial_medicine><color=#D46C17>仙丹</color>加成：+{number}/+{number2},<sprite name=icon_celestial_medicine><color=#D46C17>仙丹</color>加成：+{number}/+{number2},<sprite name=icon_celestial_medicine><color=#D46C17>천상약</color> 보너스 능력치: +{number}/+{number2},<sprite name=icon_celestial_medicine><color=#D46C17>仙丹</color>ボーナス：+{number}/+{number2}
+stack_gain_stats,,Current stats to give: +{atk}/+{hp},Chỉ số cộng thêm: +{atk}/+{hp},当前赋予属性：+{atk}/+{hp},當前賦予屬性：+{atk}/+{hp},지금 부여할 능력치: +{atk}/+{hp},追加ステータス：+{atk}/+{hp}
+m07003_at_onSell,,{action_sell} this to get an <style.highlight_orange>{unitName}</style> that gives unit in the {sanctum} {statsAdd},,{action_sell}此单位以获得一个<style.highlight_orange>{unitName}</style>，赋予{sanctum}中的单位{statsAdd},{action_sell}此單位以獲得一個<style.highlight_orange>{unitName}</style>，賦予{sanctum}中的單位{statsAdd},,
+m07013_ps_afterRefresh,,{keyword_refresh} {number} more to trigger,{keyword_refresh} thêm {number} lần nữa để kích hoạt,,,,
