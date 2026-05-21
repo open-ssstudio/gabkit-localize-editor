@@ -10,10 +10,11 @@ under `.agent/tasks/`.
 | 002 | In Progress | Codex | current workspace | `.agent/tasks/task-002-cache-refactor.md` | Workspace-load cache removed; token-cache tranche done; frontend split still continuing. |
 | 003 | Done | Codex | `codex/visual-refactor-high-contrast` | `.agent/tasks/task-003-visual-system-refactor.md` | See `.agent/handoffs/2026-05-20-task-003-visual-system-refactor.md`. |
 | 004 | Done | Codex | current workspace | `.agent/tasks/task-004-ci-windows-gnu-resource.md` | See `.agent/handoffs/2026-05-20-task-004-ci-windows-gnu-resource.md`. |
+| 005 | Done | Codex | `codex/changes-content-hashing` | `.agent/tasks/task-005-changes-content-baseline.md` | See `.agent/handoffs/2026-05-21-task-005-changes-content-baseline.md`. |
 
 ## Next Task Number
 
-Use `005` for the next real task.
+Use `006` for the next real task.
 
 ## Update Rules
 

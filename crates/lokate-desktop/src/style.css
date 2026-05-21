@@ -4242,6 +4242,26 @@ mark {
   font-size: 11px;
 }
 
+.compact-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.compact-segmented button {
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 0;
+}
+
+.compact-segmented button.active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
 .compact-notice {
   padding: 7px 10px;
   border-bottom: 1px solid var(--line);
@@ -4250,11 +4270,44 @@ mark {
   font-size: 12px;
 }
 
+.action-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.action-notice button {
+  min-height: 26px;
+  padding: 4px 8px;
+}
+
+.checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-line input {
+  width: 16px;
+  height: 16px;
+}
+
 .language-change-grid {
   min-height: 0;
   overflow: auto;
   background: var(--panel);
   isolation: isolate;
+}
+
+.change-grid-virtual {
+  position: relative;
+  min-width: max-content;
+}
+
+.change-grid-virtual-inner {
+  position: absolute;
+  inset: 0 auto auto 0;
 }
 
 .change-language-grid-row {
@@ -4382,6 +4435,12 @@ mark {
   background: color-mix(in srgb, var(--warning-soft) 68%, var(--field-bg));
 }
 
+.change-lang-cell.baseline-selected {
+  outline: 2px solid var(--ok);
+  outline-offset: -2px;
+  background: color-mix(in srgb, var(--ok-soft) 56%, var(--field-bg));
+}
+
 .change-lang-cell.selected {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
@@ -4404,6 +4463,20 @@ mark {
 .change-lang-cell small {
   overflow-wrap: anywhere;
   color: var(--muted);
+  font-size: 10px;
+}
+
+.cell-mini-actions {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cell-mini-actions button {
+  min-height: 24px;
+  padding: 3px 6px;
   font-size: 10px;
 }
 
@@ -5126,6 +5199,12 @@ button.danger:not(:disabled):hover,
   border-color: var(--warning);
   background: color-mix(in srgb, var(--warning-soft) 68%, var(--field-bg));
   box-shadow: var(--cell-warning-shadow);
+}
+
+.change-lang-cell.baseline-selected {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok-soft) 58%, var(--field-bg));
+  box-shadow: var(--selected-shadow);
 }
 
 .change-lang-cell.selected {

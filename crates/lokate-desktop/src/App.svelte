@@ -13,6 +13,8 @@
   const JSON_EDITOR_OVERSCAN = 8
   const COMMAND_PALETTE_ITEM_HEIGHT = 50
   const COMMAND_PALETTE_OVERSCAN = 6
+  const CHANGE_GRID_ROW_HEIGHT = 112
+  const CHANGE_GRID_OVERSCAN = 8
   const themeOptions = [
     { id: 'catppuccin', label: 'Catppuccin Mocha' },
     { id: 'catppuccin-macchiato', label: 'Catppuccin Macchiato' },
@@ -200,6 +202,15 @@
   let releaseVersion = ''
   let releaseNote = ''
   let releaseDiffResult = null
+  let changesSummary = null
+  let changesMode = 'attention'
+  let updateScanAfterPublish = true
+  let changeGridScrollTop = 0
+  let changeGridHeight = 520
+  let changeRowValues = {}
+  let changeValueHydrationTimer = null
+  let changeValueHydrationToken = 0
+  let lastHydratedChangeKey = ''
   let selectedDiffRow = null
   let publishModalOpen = false
   let keyHistoryState = null
@@ -233,6 +244,7 @@
   let aliasExpandTimer = null
   let selectedAiDraftIds = {}
   let selectedAiCellIds = {}
+  let selectedBaselineCellIds = {}
   let draftSelectionDrag = null
   let recentWorkspaces = Array.isArray(storedRecentWorkspaces) ? storedRecentWorkspaces.filter((item) => typeof item === 'string') : []
   let recentCommandIds = Array.isArray(storedRecentCommands) ? storedRecentCommands.filter((item) => typeof item === 'string') : []
@@ -373,17 +385,29 @@
   $: currentRowDrafts = aiDrafts.filter((draft) => draft.table === selectedTable && draft.key === selectedRow?.key && draft.language === selectedLanguage)
   $: pendingCurrentDrafts = currentRowDrafts.filter((draft) => draft.status === 'pending')
   $: pendingAiDrafts = aiDrafts.filter((draft) => draft.status === 'pending')
-  $: changeGridRows = changesActive ? buildChangeGridRows(releaseDiffResult, staleState, changeRowDetails, state?.languages || []) : []
+  $: rawChangeGridRows = changesActive ? (changesSummary?.rows || buildChangeGridRows(releaseDiffResult, staleState, changeRowDetails, state?.languages || [])) : []
+  $: changeGridRows = changesActive ? filterChangeRows(rawChangeGridRows, changesMode, !!selectedRelease) : []
+  $: changeVirtualWindow = virtualWindow({
+    total: changeGridRows.length,
+    itemHeight: CHANGE_GRID_ROW_HEIGHT,
+    viewportHeight: changeGridHeight,
+    scrollTop: changeGridScrollTop,
+    overscan: CHANGE_GRID_OVERSCAN,
+    fallbackHeight: 520
+  })
+  $: visibleChangeRows = changeGridRows.slice(changeVirtualWindow.start, changeVirtualWindow.end)
   $: activeDiffRow = selectedDiffRow || changeGridRows[0] || null
-  $: changedKeyIds = changesActive ? new Set((releaseDiffResult?.rows || []).map((row) => changeKeyId(row))) : new Set()
+  $: changedKeyIds = changesActive ? new Set(rawChangeGridRows.map((row) => changeKeyId(row))) : new Set()
   $: changeGridKeyIds = new Set(changeGridRows.map((row) => changeKeyId(row)))
-  $: staleChangedCells = changesActive ? buildAiCandidateCells(staleState, changeGridKeyIds, sourceLanguage) : []
+  $: staleChangedCells = changesActive ? buildSummaryAiCandidateCells(changesSummary, changeGridKeyIds, sourceLanguage) : []
   $: changeGridLanguages = changeGridLanguageColumns(changeGridRows, state?.languages || [])
   $: pendingDraftByCell = changesActive ? buildDraftByCellMap(pendingAiDrafts) : {}
   $: staleCellByKey = changesActive ? buildStaleCellMap(staleState) : {}
   $: changedPendingAiDrafts = changesActive ? pendingAiDrafts.filter((draft) => changeGridKeyIds.has(changeKeyId(draft))) : []
   $: selectedAiDrafts = changedPendingAiDrafts.filter((draft) => selectedAiDraftIds[draft.draft_id])
   $: selectedAiCells = staleChangedCells.filter((cell) => selectedAiCellIds[cellKey(cell.table, cell.key, cell.language)])
+  $: selectedBaselineCells = changesActive ? buildSelectedBaselineCells(rawChangeGridRows, selectedBaselineCellIds) : []
+  $: if (changesActive) scheduleChangeRowHydration(visibleChangeRows)
   $: if (log && log !== lastNotifiedLog) {
     lastNotifiedLog = log
     pushNotification(log, notificationKindForMessage(log))
@@ -2786,31 +2810,47 @@
     if (!workspace) return
     tab = 'changes'
     await run(async () => {
-      staleState = await invoke('stale_report', { path: workspace })
-      if (!staleState?.initialized) {
-        await invoke('history_init', { path: workspace })
-        staleState = await invoke('stale_report', { path: workspace })
+      const summary = await invoke('changes_summary', {
+        path: workspace,
+        selectedRelease: selectedRelease || null
+      })
+      changesSummary = summary
+      staleState = {
+        initialized: !!summary.history_initialized,
+        stale: summary.stale_cells || [],
+        missing: summary.missing_cells || [],
+        up_to_date: 0
       }
-      releases = await invoke('list_releases', { path: workspace })
+      if (!staleState.initialized) {
+        await invoke('history_init', { path: workspace })
+        const initializedSummary = await invoke('changes_summary', {
+          path: workspace,
+          selectedRelease: selectedRelease || null
+        })
+        changesSummary = initializedSummary
+        staleState = {
+          initialized: !!initializedSummary.history_initialized,
+          stale: initializedSummary.stale_cells || [],
+          missing: initializedSummary.missing_cells || [],
+          up_to_date: 0
+        }
+      }
+      releases = changesSummary.releases || []
       const drafts = await invoke('ai_drafts', { path: workspace })
       aiDrafts = drafts.drafts || []
       if (selectedRelease && !releases.some((release) => release.version === selectedRelease)) {
         selectedRelease = releases[releases.length - 1]?.version || ''
       }
-      if (!selectedRelease && releases.length) selectedRelease = releases[releases.length - 1].version
-      if (selectedRelease) {
-        releaseDiffResult = await invoke('release_diff', { path: workspace, version: selectedRelease })
-        selectedDiffRow = releaseDiffResult.rows?.[0] || null
-        changeRowDetails = {}
-      } else {
-        releaseDiffResult = null
-        selectedDiffRow = null
-        await loadChangeRowDetails([...(staleState?.stale || []), ...(staleState?.missing || [])])
-      }
+      releaseDiffResult = changesSummary
+      selectedDiffRow = changesSummary.rows?.[0] || null
+      changeRowDetails = {}
+      changeRowValues = {}
+      lastHydratedChangeKey = ''
+      scheduleChangeRowHydration(visibleChangeRows)
       if (selectedRow) await refreshKeyHistory()
       await refreshUndoState()
       if (options.record !== false) recordNavigationHistory({ tab: 'changes' })
-      log = `Changes: ${staleState.stale.length} stale, ${staleState.missing.length} missing`
+      log = `Changes: ${changesSummary.stale || 0} stale, ${changesSummary.missing || 0} missing`
     })
   }
 
@@ -2823,6 +2863,65 @@
     })
   }
 
+  async function updateScannedBaseline() {
+    if (!workspace) return
+    await run(async () => {
+      const result = await invoke('changes_reconcile', {
+        path: workspace,
+        mode: 'all_current',
+        cells: []
+      })
+      selectedRelease = ''
+      changesMode = 'attention'
+      selectedAiCellIds = {}
+      changeRowValues = {}
+      lastHydratedChangeKey = ''
+      await refreshChanges({ record: false, preserveRelease: true })
+      log = result.skipped_ambiguous
+        ? `Updated scanned baseline for ${result.updated_cells} cell(s). ${result.skipped_ambiguous} ambiguous cell(s) still need review.`
+        : `Updated scanned baseline for ${result.updated_cells} cell(s).`
+    })
+  }
+
+  async function markSelectedCurrent() {
+    if (!workspace || !selectedBaselineCells.length) return
+    await run(async () => {
+      const result = await invoke('changes_reconcile', {
+        path: workspace,
+        mode: 'mark_current',
+        cells: selectedBaselineCells.map((cell) => ({
+          table: cell.table,
+          key: cell.key,
+          language: cell.language
+        }))
+      })
+      selectedRelease = ''
+      changesMode = 'attention'
+      selectedBaselineCellIds = {}
+      changeRowValues = {}
+      lastHydratedChangeKey = ''
+      await refreshChanges({ record: false, preserveRelease: true })
+      log = `Updated scanned baseline for ${result.updated_cells} selected cell(s).`
+    })
+  }
+
+  async function updateBaselineCell(row, language) {
+    if (!workspace || !row?.table || !row?.key || !language) return
+    await run(async () => {
+      const result = await invoke('changes_reconcile', {
+        path: workspace,
+        mode: 'mark_current',
+        cells: [{ table: row.table, key: row.key, language }]
+      })
+      selectedRelease = ''
+      selectedBaselineCellIds = {}
+      changeRowValues = {}
+      lastHydratedChangeKey = ''
+      await refreshChanges({ record: false, preserveRelease: true })
+      log = `Updated scanned baseline for ${result.updated_cells} cell(s).`
+    })
+  }
+
   async function createReleaseFromUi() {
     if (!workspace || !releaseVersion.trim()) return
     await run(async () => {
@@ -2831,12 +2930,21 @@
         version: releaseVersion.trim(),
         note: releaseNote
       })
+      if (updateScanAfterPublish) {
+        await invoke('changes_reconcile', {
+          path: workspace,
+          mode: 'all_current',
+          cells: []
+        })
+      }
       releaseVersion = result.suggested_next_patch
       releaseNote = ''
       selectedRelease = result.version
       publishModalOpen = false
       await refreshChanges({ record: false })
-      log = `Created release ${result.version}.`
+      log = updateScanAfterPublish
+        ? `Created release ${result.version} and updated the scanned baseline.`
+        : `Created release ${result.version}.`
     })
   }
 
@@ -2853,17 +2961,28 @@
 
   async function selectRelease(version) {
     selectedRelease = version
-    if (!workspace || !version) {
-      releaseDiffResult = null
-      selectedDiffRow = null
-      await loadChangeRowDetails([...(staleState?.stale || []), ...(staleState?.missing || [])])
-      return
-    }
+    if (!workspace) return
     await run(async () => {
-      releaseDiffResult = await invoke('release_diff', { path: workspace, version })
-      selectedDiffRow = releaseDiffResult.rows?.[0] || null
+      changesSummary = await invoke('changes_summary', {
+        path: workspace,
+        selectedRelease: version || null
+      })
+      staleState = {
+        initialized: !!changesSummary.history_initialized,
+        stale: changesSummary.stale_cells || [],
+        missing: changesSummary.missing_cells || [],
+        up_to_date: 0
+      }
+      releaseDiffResult = changesSummary
+      releases = changesSummary.releases || releases
+      selectedDiffRow = changesSummary.rows?.[0] || null
       changeRowDetails = {}
-      log = `Diff ${version}: ${releaseDiffResult.rows_changed} row(s).`
+      changeRowValues = {}
+      lastHydratedChangeKey = ''
+      scheduleChangeRowHydration(visibleChangeRows)
+      log = version
+        ? `Diff ${version}: ${changesSummary.rows_changed} row(s).`
+        : `Changes: ${changesSummary.rows_changed} row(s).`
     })
   }
 
@@ -3073,12 +3192,108 @@
     return `${table || ''}#${key || ''}#${language || ''}`
   }
 
+  function baselineCellKey(row, language) {
+    return cellKey(row?.table, row?.key, language)
+  }
+
   function buildAiCandidateCells(report, keyIds, source) {
     const cells = [...(report?.stale || []), ...(report?.missing || [])]
     return cells.filter((cell) => {
       if (!cell?.table || !cell?.key || !cell.language || cell.language === source) return false
       return !keyIds.size || keyIds.has(changeKeyId(cell))
     })
+  }
+
+  function buildSummaryAiCandidateCells(summary, keyIds, source) {
+    if (!summary) return buildAiCandidateCells(staleState, keyIds, source)
+    return (summary.ai_candidate_cells || []).filter((cell) => {
+      if (!cell?.table || !cell?.key || !cell.language || cell.language === source) return false
+      return !keyIds.size || keyIds.has(changeKeyId(cell))
+    })
+  }
+
+  function buildSelectedBaselineCells(rows, selectedIds) {
+    const cells = []
+    const selected = selectedIds || {}
+    for (const row of rows || []) {
+      for (const cell of row.cells || []) {
+        const id = baselineCellKey(row, cell.language)
+        if (!selected[id]) continue
+        cells.push({ table: row.table, key: row.key, language: cell.language })
+      }
+    }
+    return cells
+  }
+
+  function isSelectedBaselineCell(row, language) {
+    return !!selectedBaselineCellIds[baselineCellKey(row, language)]
+  }
+
+  function toggleBaselineCellSelection(row, language, checked = undefined) {
+    const id = baselineCellKey(row, language)
+    if (!id.trim()) return
+    const next = { ...selectedBaselineCellIds }
+    const shouldSelect = checked ?? !next[id]
+    if (shouldSelect) next[id] = true
+    else delete next[id]
+    selectedBaselineCellIds = next
+  }
+
+  function filterChangeRows(rows, mode, hasRelease) {
+    const list = rows || []
+    if (mode === 'release') {
+      return hasRelease ? list.filter((row) => (row.cells || []).some((cell) => cell.changed)) : list
+    }
+    if (mode === 'changed') {
+      return list.filter((row) => (row.cells || []).some((cell) => cell.changed || cell.external))
+    }
+    return list.filter((row) => (row.cells || []).some((cell) => cell.ai_candidate || cell.stale || cell.missing || cell.ambiguous))
+  }
+
+  function hydratedCell(row, cell) {
+    const values = changeRowValues[changeKeyId(row)]?.[cell.language]
+    if (!values) return cell
+    return {
+      ...cell,
+      old_value: values.old_value,
+      new_value: values.new_value
+    }
+  }
+
+  function scheduleChangeRowHydration(rowsToHydrate) {
+    if (!workspace || !changesActive || !rowsToHydrate?.length) return
+    const requests = rowsToHydrate.map((row) => ({
+      table: row.table,
+      key: row.key,
+      entry_uid: row.entry_uid || ''
+    }))
+    const requestKey = `${selectedRelease || ''}|${requests.map((row) => row.entry_uid || `${row.table}#${row.key}`).join('|')}`
+    if (requestKey === lastHydratedChangeKey) return
+    lastHydratedChangeKey = requestKey
+    clearTimeout(changeValueHydrationTimer)
+    changeValueHydrationTimer = setTimeout(() => {
+      hydrateChangeRowValues(requests, requestKey)
+    }, 80)
+  }
+
+  async function hydrateChangeRowValues(requests, requestKey) {
+    if (!workspace || !requests?.length) return
+    const token = ++changeValueHydrationToken
+    try {
+      const result = await invoke('changes_row_values', {
+        path: workspace,
+        selectedRelease: selectedRelease || null,
+        rows: requests
+      })
+      if (token !== changeValueHydrationToken || requestKey !== lastHydratedChangeKey) return
+      const next = { ...changeRowValues }
+      for (const row of result?.rows || []) {
+        next[changeKeyId(row)] = Object.fromEntries((row.cells || []).map((cell) => [cell.language, cell]))
+      }
+      changeRowValues = next
+    } catch (error) {
+      console.warn('changes row hydration failed', error)
+    }
   }
 
   function buildChangeGridRows(diff, report, details, languageOrder) {
@@ -3185,11 +3400,11 @@
   }
 
   function changeGridCellText(cell, draft) {
-    return draft?.suggestion?.translated_text ?? cell?.new_value ?? ''
+    return draft?.suggestion?.translated_text ?? cell?.new_value ?? cell?.new_preview ?? ''
   }
 
   function changeGridCurrentValue(cell, draft, staleCell) {
-    return draft?.context?.current_target ?? cell?.new_value ?? staleCell?.current_value ?? ''
+    return draft?.context?.current_target ?? cell?.new_value ?? cell?.new_preview ?? staleCell?.current_value ?? ''
   }
 
   function isAiCandidateCell(row, language, draft, staleCell) {
@@ -3244,6 +3459,7 @@
   function clearChangeSelections() {
     selectedAiDraftIds = {}
     selectedAiCellIds = {}
+    selectedBaselineCellIds = {}
   }
 
   function selectChangeGridRow(row) {
@@ -6397,13 +6613,15 @@
           <label class="release-picker">
             <span>Release</span>
             <select bind:value={selectedRelease} on:change={(event) => selectRelease(event.currentTarget.value)}>
-              <option value="">Stale workspace</option>
+              <option value="">Working scan</option>
               {#each releases as release}
                 <option value={release.version}>{release.version}</option>
               {/each}
             </select>
           </label>
           <button on:click={initHistory} disabled={!workspace}>Initialize</button>
+          <button on:click={updateScannedBaseline} disabled={!workspace || busy || !(changesSummary?.external_edits || changesSummary?.rows_changed)}>Update all baseline</button>
+          <button on:click={markSelectedCurrent} disabled={!workspace || busy || !selectedBaselineCells.length}>Update selected baseline {selectedBaselineCells.length || ''}</button>
           <button on:click={generateAiForChangedStale} disabled={!workspace || busy || !staleChangedCells.length}>AI update {staleChangedCells.length || ''}</button>
           <button on:click={generateAiForSelectedCells} disabled={!workspace || busy || !selectedAiCells.length}>AI selected {selectedAiCells.length || ''}</button>
           <button class="primary" on:click={refreshChanges} disabled={!workspace}>Refresh</button>
@@ -6413,25 +6631,39 @@
       <div class="changes-grid-shell">
         <div class="changes-grid-bar">
           <div>
-            <strong>{releaseDiffResult ? `Diff vs ${releaseDiffResult.version}` : 'Stale workspace'}</strong>
+            <strong>{selectedRelease ? `Diff vs ${selectedRelease}` : 'Working changes'}</strong>
             <span>{changeGridRows.length} key{changeGridRows.length === 1 ? '' : 's'} · {changeGridLanguages.length} language column{changeGridLanguages.length === 1 ? '' : 's'}</span>
           </div>
+          <div class="segmented compact-segmented" role="tablist" aria-label="Change mode">
+            <button class:active={changesMode === 'attention'} on:click={() => { changesMode = 'attention'; changeGridScrollTop = 0 }}>Needs attention</button>
+            <button class:active={changesMode === 'changed'} on:click={() => { changesMode = 'changed'; changeGridScrollTop = 0 }}>Changed content</button>
+            <button class:active={changesMode === 'release'} on:click={() => { changesMode = 'release'; changeGridScrollTop = 0 }} disabled={!selectedRelease}>Release diff</button>
+          </div>
           <div class="row-actions">
-            <button on:click={clearChangeSelections} disabled={!selectedAiDrafts.length && !selectedAiCells.length}>Clear</button>
+            <button on:click={clearChangeSelections} disabled={!selectedAiDrafts.length && !selectedAiCells.length && !selectedBaselineCells.length}>Clear</button>
             <button on:click={generateAiForSelectedCells} disabled={!selectedAiCells.length}>Request selected {selectedAiCells.length || ''}</button>
+            <button on:click={markSelectedCurrent} disabled={busy || !selectedBaselineCells.length}>Update selected baseline {selectedBaselineCells.length || ''}</button>
             <button class="danger" on:click={() => rejectAiDrafts(selectedAiDrafts)} disabled={!selectedAiDrafts.length}>Discard selected {selectedAiDrafts.length || ''}</button>
             <button on:click={() => keepAiDrafts(selectedAiDrafts)} disabled={!selectedAiDrafts.length}>Keep selected {selectedAiDrafts.length || ''}</button>
             <button class="primary" on:click={() => keepAiDrafts(changedPendingAiDrafts)} disabled={!changedPendingAiDrafts.length}>Keep everything</button>
           </div>
         </div>
 
-        {#if !releases.length && !releaseDiffResult}
+        {#if !releases.length && !selectedRelease}
           <div class="compact-notice">No release snapshot yet. Publish creates the baseline; this grid is showing stale and missing cells for now.</div>
+        {/if}
+        {#if changesSummary?.external_edits}
+          <div class="compact-notice action-notice">
+            <span>{changesSummary.external_edits} direct CSV edit{changesSummary.external_edits === 1 ? '' : 's'} detected since Lokate last scanned this workspace.</span>
+            <button on:click={updateScannedBaseline} disabled={busy}>Update scanned baseline</button>
+          </div>
         {/if}
 
         <div
           class="language-change-grid"
           style={`--language-columns: repeat(${Math.max(changeGridLanguages.length, 1)}, var(--change-language-column-width));`}
+          bind:clientHeight={changeGridHeight}
+          on:scroll={(event) => { changeGridScrollTop = event.currentTarget.scrollTop }}
           role="table"
           aria-label="Changed localization cells"
         >
@@ -6442,80 +6674,111 @@
             {/each}
           </div>
 
-          {#each changeGridRows as row}
-            <div
-              class="change-language-grid-row"
-              class:active={activeDiffRow?.entry_uid === row.entry_uid}
-              role="row"
-              tabindex="0"
-              on:click={() => selectChangeGridRow(row)}
-              on:keydown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault()
-                  selectChangeGridRow(row)
-                }
-              }}
-            >
-              <div class="change-key-cell" role="rowheader">
-                <strong>{row.table}#{row.key}</strong>
-                <span>{row.status} · {(row.cells || []).filter((cell) => cell.changed).length}/{changeGridLanguages.length} changed</span>
-                <div class="change-key-actions">
-                  <button on:click|stopPropagation={() => openNavigationLocation({ table: row.table, key: row.key, language: sourceLanguage }, true)}>Open</button>
-                  <button on:click|stopPropagation={() => keepAiDrafts(draftsForRow(row))} disabled={!draftsForRow(row).length}>Keep row</button>
-                  <button class="danger" on:click|stopPropagation={() => rejectAiDrafts(draftsForRow(row))} disabled={!draftsForRow(row).length}>Discard row</button>
-                </div>
-              </div>
-
-              {#each changeGridLanguages as language}
-                {@const cell = changeGridCell(row, language)}
-                {@const draft = changeGridDraft(row, language)}
-                {@const staleCell = changeGridStaleCell(row, language)}
-                <button
-                  class="change-lang-cell"
-                  class:changed={cell.changed}
-                  class:stale={!!staleCell}
-                  class:draft-cell={!!draft}
-                  class:ai-candidate={isAiCandidateCell(row, language, draft, staleCell)}
-                  class:ai-selected={isSelectedAiCell(row, language)}
-                  class:selected={!!draft && !!selectedAiDraftIds[draft.draft_id]}
-                  data-draft-id={draft?.draft_id}
-                  role="cell"
-                  title={draft ? 'AI draft. Click or drag to select this result.' : staleCell ? 'Stale or missing cell. Click to select it for AI translation.' : 'Current value'}
-                  on:pointerdown={(event) => beginDraftCellSelection(event, row, draft)}
-                  on:click|stopPropagation={() => handleChangeGridCellClick(row, language, draft)}
-                  on:keydown={(event) => handleChangeGridCellKeydown(event, row, language, draft)}
+          {#if changeGridRows.length}
+          <div class="change-grid-virtual" style={`height: ${changeVirtualWindow.totalHeight}px`}>
+            <div class="change-grid-virtual-inner" style={`transform: translateY(${changeVirtualWindow.offset}px)`}>
+              {#each visibleChangeRows as row}
+                <div
+                  class="change-language-grid-row"
+                  class:active={activeDiffRow?.entry_uid === row.entry_uid}
+                  role="row"
+                  tabindex="0"
+                  on:click={() => selectChangeGridRow(row)}
+                  on:keydown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      selectChangeGridRow(row)
+                    }
+                  }}
                 >
-                  <span class="cell-flags">
-                    {#if language === sourceLanguage}<b>source</b>{/if}
-                    {#if staleCell}<b>{staleCell.reason === 'missing_translation' ? 'missing' : 'stale'}</b>{/if}
-                    {#if cell.changed}<b>changed</b>{/if}
-                    {#if draft}<b>AI</b>{/if}
-                    {#if draft && selectedAiDraftIds[draft.draft_id]}<b>keep</b>{/if}
-                    {#if !draft && isSelectedAiCell(row, language)}<b>request</b>{/if}
-                  </span>
-                  {#if draft}
-                    <div class="draft-cell-values">
-                      <div>
-                        <span>Current</span>
-                        <pre>{changeGridCurrentValue(cell, draft, staleCell) || '-'}</pre>
-                      </div>
-                      <div>
-                        <span>Draft</span>
-                        <pre>{changeGridCellText(cell, draft) || '-'}</pre>
-                      </div>
+                  <div class="change-key-cell" role="rowheader">
+                    <strong>{row.table}#{row.key}</strong>
+                    <span>{row.status} · {(row.cells || []).filter((cell) => cell.changed).length}/{changeGridLanguages.length} changed</span>
+                    <div class="change-key-actions">
+                      <button on:click|stopPropagation={() => openNavigationLocation({ table: row.table, key: row.key, language: sourceLanguage }, true)}>Open</button>
+                      <button on:click|stopPropagation={() => keepAiDrafts(draftsForRow(row))} disabled={!draftsForRow(row).length}>Keep row</button>
+                      <button class="danger" on:click|stopPropagation={() => rejectAiDrafts(draftsForRow(row))} disabled={!draftsForRow(row).length}>Discard row</button>
                     </div>
-                  {:else}
-                    <pre>{changeGridCellText(cell, draft) || '-'}</pre>
-                  {/if}
-                  {#if draft}
-                    <small>{draft.model} · {draftConfidenceLabel(draft)} · {draftTokenLabel(draft)}</small>
-                  {/if}
-                </button>
+                  </div>
+
+                  {#each changeGridLanguages as language}
+                    {@const baseCell = changeGridCell(row, language)}
+                    {@const cell = hydratedCell(row, baseCell)}
+                    {@const draft = changeGridDraft(row, language)}
+                    {@const staleCell = changeGridStaleCell(row, language)}
+                    <div
+                      class="change-lang-cell"
+                      class:changed={cell.changed}
+                      class:stale={!!staleCell}
+                      class:draft-cell={!!draft}
+                      class:ai-candidate={isAiCandidateCell(row, language, draft, staleCell)}
+                      class:ai-selected={isSelectedAiCell(row, language)}
+                      class:baseline-selected={isSelectedBaselineCell(row, language)}
+                      class:selected={!!draft && !!selectedAiDraftIds[draft.draft_id]}
+                      data-draft-id={draft?.draft_id}
+                      role="cell"
+                      tabindex="0"
+                      title={draft ? 'AI draft. Click or drag to select this result.' : staleCell ? 'Stale or missing cell. Click to select it for AI translation.' : 'Current value'}
+                      on:pointerdown={(event) => beginDraftCellSelection(event, row, draft)}
+                      on:click|stopPropagation={() => handleChangeGridCellClick(row, language, draft)}
+                      on:keydown={(event) => handleChangeGridCellKeydown(event, row, language, draft)}
+                    >
+                      <span class="cell-flags">
+                        {#if language === sourceLanguage}<b>source</b>{/if}
+                        {#if staleCell}<b>{staleCell.reason === 'missing_translation' ? 'missing' : 'stale'}</b>{/if}
+                        {#if cell.ambiguous}<b>review</b>{/if}
+                        {#if cell.external}<b>external</b>{/if}
+                        {#if cell.changed}<b>changed</b>{/if}
+                        {#if isSelectedBaselineCell(row, language)}<b>baseline</b>{/if}
+                        {#if draft}<b>AI</b>{/if}
+                        {#if draft && selectedAiDraftIds[draft.draft_id]}<b>keep</b>{/if}
+                        {#if !draft && isSelectedAiCell(row, language)}<b>request</b>{/if}
+                      </span>
+                      {#if draft}
+                        <div class="draft-cell-values">
+                          <div>
+                            <span>Current</span>
+                            <pre>{changeGridCurrentValue(cell, draft, staleCell) || '-'}</pre>
+                          </div>
+                          <div>
+                            <span>Draft</span>
+                            <pre>{changeGridCellText(cell, draft) || '-'}</pre>
+                          </div>
+                        </div>
+                      {:else if cell.changed}
+                        <div class="draft-cell-values">
+                          <div>
+                            <span>Before</span>
+                            <pre>{cell.old_value ?? cell.old_preview ?? '-'}</pre>
+                          </div>
+                          <div>
+                            <span>Now</span>
+                            <pre>{changeGridCellText(cell, draft) || '-'}</pre>
+                          </div>
+                        </div>
+                      {:else}
+                        <pre>{changeGridCellText(cell, draft) || '-'}</pre>
+                      {/if}
+                      {#if draft}
+                        <small>{draft.model} · {draftConfidenceLabel(draft)} · {draftTokenLabel(draft)}</small>
+                      {/if}
+                      {#if cell.changed || cell.external || cell.ambiguous}
+                        <div class="cell-mini-actions" role="group" aria-label="Baseline update actions">
+                          <button on:pointerdown|stopPropagation on:keydown|stopPropagation on:click|stopPropagation={() => updateBaselineCell(row, language)} disabled={busy}>Update cell</button>
+                          <button on:pointerdown|stopPropagation on:keydown|stopPropagation on:click|stopPropagation={() => toggleBaselineCellSelection(row, language)}>
+                            {isSelectedBaselineCell(row, language) ? 'Unselect' : 'Select'}
+                          </button>
+                        </div>
+                      {/if}
+                    </div>
+                  {/each}
+                </div>
               {/each}
             </div>
+          </div>
           {:else}
             <div class="change-grid-empty">No changed or stale keys to show. Create a release baseline, then edit source text to build a diff.</div>
-          {/each}
+          {/if}
         </div>
       </div>
 
@@ -7271,6 +7534,10 @@
           <label>
             <span>Release note</span>
             <textarea bind:value={releaseNote} placeholder="What changed for translators?"></textarea>
+          </label>
+          <label class="checkbox-line">
+            <input type="checkbox" bind:checked={updateScanAfterPublish} />
+            <span>Update scanned baseline after publishing</span>
           </label>
           <div class="change-summary compact-summary">
             <div><strong>{staleState?.stale?.length || 0}</strong><span>Stale cells</span></div>
