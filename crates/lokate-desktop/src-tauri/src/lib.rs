@@ -1,16 +1,19 @@
 use lokate_core::{
     accept_ai_draft as core_accept_ai_draft, ai_prompt_text, atomic_write,
-    build_ai_context_with_tokens as core_build_ai_context_with_tokens,
-    build_reference_report_with_tokens, create_format_row as core_create_format_row,
+    build_ai_context_with_tokens as core_build_ai_context_with_tokens, build_changes_summary,
+    build_content_index, build_reference_report_with_tokens, content_index_path,
+    create_format_row as core_create_format_row,
     create_release as core_create_release, create_translator_row as core_create_translator_row,
-    delete_row as core_delete_row, duplicate_row as core_duplicate_row, entry_uid_for_table,
-    export_package as core_export_package, fingerprint_files,
+    delete_row as core_delete_row, duplicate_row as core_duplicate_row, ensure_content_baseline,
+    entry_uid_for_table, export_package as core_export_package, fingerprint_files,
     generate_workspace_with_validation_report as core_generate_workspace_with_validation_report,
+    hydrate_change_row_values as core_hydrate_change_row_values,
     import_package as core_import_package, import_preview as core_import_preview,
     init_history as core_init_history, key_history as core_key_history,
     key_reference_report_from_report, list_ai_drafts as core_list_ai_drafts,
     list_releases as core_list_releases, load_glossary as core_load_glossary,
-    preview_row_with_tokens as core_preview_row_with_tokens, read_history_state,
+    preview_row_with_tokens as core_preview_row_with_tokens, read_content_index, read_history_state,
+    read_release as core_read_release, reconcile_changes as core_reconcile_changes,
     reject_ai_draft as core_reject_ai_draft, release_diff as core_release_diff,
     resolve_value_with_tokens as core_resolve_value_with_tokens,
     save_glossary as core_save_glossary, source_revision_for_entry,
@@ -18,11 +21,12 @@ use lokate_core::{
     update_translator_row as core_update_translator_row,
     validate_workspace_with_reference_report as core_validate_workspace_with_reference_report,
     AiAcceptResult, AiContextPacket, AiDraft, AiDraftList, AiTokenUsage, CacheDependency, CacheKey,
-    CacheStore, DiagnosticReport, ExportResult, FileMetadata, GenerateResult, Glossary,
-    GlossaryTerm, HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, PreviewResult,
-    ReferenceReport, ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary,
-    StaleCell, StaleReport, StyleEntry, TableSummary, TextTokenCache, Workspace,
-    WorkspaceFingerprint,
+    CacheStore, ChangesReconcileCell, ChangesReconcileResult, ChangesRowValueRequest,
+    ChangesRowValues, ChangesSummary, DiagnosticReport, ExportResult,
+    FileMetadata, GenerateResult, Glossary, GlossaryTerm, HistoryInitResult, ImportResult,
+    KeyHistory, KeyReferenceReport, PreviewResult, ReferenceReport, ReleaseCreateResult,
+    ReleaseDiff, ReleaseListItem, RowDetail, RowSummary, StaleCell, StaleReport, StyleEntry,
+    TableSummary, TextTokenCache, Workspace, WorkspaceContentIndex, WorkspaceFingerprint,
 };
 use lokate_db::{LokateDb, RowWorkflow};
 use serde::{Deserialize, Serialize};
@@ -113,6 +117,9 @@ struct WorkspaceSession {
     reference_report: Option<ReferenceReport>,
     history_index: Option<HistoryIndex>,
     history_fingerprint: Option<WorkspaceFingerprint>,
+    current_content_index: Option<WorkspaceContentIndex>,
+    baseline_content_index: Option<WorkspaceContentIndex>,
+    baseline_content_snapshot: Option<WorkspaceFileSnapshot>,
     validation: Option<DiagnosticReport>,
     opened_at: String,
     last_used_at: String,
@@ -202,6 +209,13 @@ struct AiDraftBatchCommandResult {
     token_usages: Vec<AiTokenUsage>,
 }
 
+#[derive(Debug, Serialize)]
+struct ChangesSummaryCommandResult {
+    #[serde(flatten)]
+    summary: ChangesSummary,
+    releases: Vec<ReleaseListItem>,
+}
+
 #[derive(Debug, Clone, Deserialize)]
 struct AiSuggestBatchCell {
     table: String,
@@ -238,6 +252,9 @@ impl WorkspaceSession {
             reference_report: None,
             history_index: None,
             history_fingerprint: None,
+            current_content_index: None,
+            baseline_content_index: None,
+            baseline_content_snapshot: None,
             validation: None,
             opened_at: stamp.clone(),
             last_used_at: stamp,
@@ -293,6 +310,8 @@ fn refresh_session(store: &State<'_, WorkspaceSessionStore>, path: &str, scope: 
                 if let Some(session) = sessions.get_mut(&root) {
                     session.history_index = None;
                     session.history_fingerprint = None;
+                    session.baseline_content_index = None;
+                    session.baseline_content_snapshot = None;
                     session.validation = None;
                 }
             }
@@ -354,36 +373,32 @@ fn workspace_dependency_snapshot(root: &Path) -> Result<WorkspaceDependencySnaps
     for dep in workspace_cache_dependencies(root) {
         let relative_path = dep.relative_path.to_string_lossy().replace('\\', "/");
         let path = root.join(&dep.relative_path);
-        match std::fs::metadata(&path) {
-            Ok(metadata) => {
-                let modified_millis = metadata
-                    .modified()
-                    .ok()
-                    .and_then(|time| time.duration_since(UNIX_EPOCH).ok())
-                    .map(|duration| duration.as_millis());
-                files.insert(
-                    relative_path,
-                    WorkspaceFileSnapshot {
-                        exists: true,
-                        len: metadata.len(),
-                        modified_millis,
-                    },
-                );
-            }
-            Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
-                files.insert(
-                    relative_path,
-                    WorkspaceFileSnapshot {
-                        exists: false,
-                        len: 0,
-                        modified_millis: None,
-                    },
-                );
-            }
-            Err(err) => return Err(err.to_string()),
-        }
+        files.insert(relative_path, file_snapshot(&path)?);
     }
     Ok(WorkspaceDependencySnapshot { files })
+}
+
+fn file_snapshot(path: &Path) -> Result<WorkspaceFileSnapshot, String> {
+    match std::fs::metadata(path) {
+        Ok(metadata) => {
+            let modified_millis = metadata
+                .modified()
+                .ok()
+                .and_then(|time| time.duration_since(UNIX_EPOCH).ok())
+                .map(|duration| duration.as_millis());
+            Ok(WorkspaceFileSnapshot {
+                exists: true,
+                len: metadata.len(),
+                modified_millis,
+            })
+        }
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(WorkspaceFileSnapshot {
+            exists: false,
+            len: 0,
+            modified_millis: None,
+        }),
+        Err(err) => Err(err.to_string()),
+    }
 }
 
 fn workspace_cache_dependencies(root: &Path) -> Vec<CacheDependency> {
@@ -592,6 +607,33 @@ fn session_history_index(session: &mut WorkspaceSession) -> Result<HistoryIndex,
     perf_log("cache.write", write_start);
     session.history_fingerprint = Some(fingerprint);
     session.history_index = Some(index.clone());
+    Ok(index)
+}
+
+fn session_current_content_index(
+    session: &mut WorkspaceSession,
+) -> Result<WorkspaceContentIndex, String> {
+    if let Some(index) = &session.current_content_index {
+        return Ok(index.clone());
+    }
+    let start = Instant::now();
+    let index = build_content_index(&session.workspace);
+    perf_log("changes.index", start);
+    session.current_content_index = Some(index.clone());
+    Ok(index)
+}
+
+fn session_baseline_content_index(
+    session: &mut WorkspaceSession,
+) -> Result<Option<WorkspaceContentIndex>, String> {
+    let path = content_index_path(&session.root);
+    let snapshot = file_snapshot(&path)?;
+    if session.baseline_content_snapshot.as_ref() == Some(&snapshot) {
+        return Ok(session.baseline_content_index.clone());
+    }
+    let index = read_content_index(&session.root).map_err(|err| err.to_string())?;
+    session.baseline_content_snapshot = Some(snapshot);
+    session.baseline_content_index = index.clone();
     Ok(index)
 }
 
@@ -1616,6 +1658,85 @@ fn stale_report(
 }
 
 #[tauri::command]
+fn changes_summary(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    selected_release: Option<String>,
+) -> Result<ChangesSummaryCommandResult, String> {
+    with_workspace(&state, &path, |session| {
+        let start = Instant::now();
+        let releases = core_list_releases(&session.root).map_err(|err| err.to_string())?;
+        let current = session_current_content_index(session)?;
+        let history_state = read_history_state(&session.root).ok();
+        let mut baseline_created = false;
+        let mut baseline = session_baseline_content_index(session)?;
+        if history_state.is_some() && baseline.is_none() {
+            ensure_content_baseline(&session.workspace).map_err(|err| err.to_string())?;
+            session.baseline_content_index = None;
+            session.baseline_content_snapshot = None;
+            baseline = session_baseline_content_index(session)?;
+            baseline_created = true;
+        }
+        let release = selected_release
+            .as_deref()
+            .filter(|version| !version.trim().is_empty())
+            .map(|version| core_read_release(&session.root, version).map_err(|err| err.to_string()))
+            .transpose()?;
+        let mut summary = build_changes_summary(
+            &session.workspace,
+            &current,
+            baseline.as_ref(),
+            history_state.as_ref(),
+            release.as_ref(),
+        );
+        summary.baseline_created = baseline_created;
+        perf_log("changes.summary", start);
+        Ok(ChangesSummaryCommandResult { summary, releases })
+    })
+}
+
+#[tauri::command]
+fn changes_row_values(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    selected_release: Option<String>,
+    rows: Vec<ChangesRowValueRequest>,
+) -> Result<ChangesRowValues, String> {
+    with_workspace(&state, &path, |session| {
+        let start = Instant::now();
+        let baseline = session_baseline_content_index(session)?;
+        let release = selected_release
+            .as_deref()
+            .filter(|version| !version.trim().is_empty())
+            .map(|version| core_read_release(&session.root, version).map_err(|err| err.to_string()))
+            .transpose()?;
+        let values = core_hydrate_change_row_values(
+            &session.workspace,
+            baseline.as_ref(),
+            release.as_ref(),
+            &rows,
+        )
+        .map_err(|err| err.to_string())?;
+        perf_log("changes.values", start);
+        Ok(values)
+    })
+}
+
+#[tauri::command]
+fn changes_reconcile(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    mode: String,
+    cells: Vec<ChangesReconcileCell>,
+) -> Result<ChangesReconcileResult, String> {
+    let result = with_workspace(&state, &path, |session| {
+        core_reconcile_changes(&session.workspace, &mode, &cells).map_err(|err| err.to_string())
+    })?;
+    refresh_session(&state, &path, RefreshScope::History);
+    Ok(result)
+}
+
+#[tauri::command]
 fn ai_context(
     state: State<'_, WorkspaceSessionStore>,
     path: String,
@@ -2155,6 +2276,9 @@ pub fn run() {
             create_release,
             release_diff,
             stale_report,
+            changes_summary,
+            changes_row_values,
+            changes_reconcile,
             ai_context,
             ai_context_prompt,
             ai_suggest,

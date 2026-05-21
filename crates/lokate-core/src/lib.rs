@@ -1,5 +1,6 @@
 pub mod ai_context;
 pub mod cache;
+pub mod changes;
 pub mod diagnostics;
 pub mod exchange;
 pub mod generation;
@@ -15,6 +16,7 @@ pub mod workspace;
 
 pub use ai_context::*;
 pub use cache::*;
+pub use changes::*;
 pub use diagnostics::*;
 pub use exchange::*;
 pub use generation::*;
