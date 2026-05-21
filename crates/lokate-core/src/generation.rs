@@ -226,6 +226,19 @@ fn resolve_value_internal(
                     language,
                     depth + 1,
                 );
+                let source_template = if language == workspace.source_language {
+                    template.clone()
+                } else {
+                    resolve_value_internal(
+                        workspace,
+                        token_cache,
+                        resolving_table,
+                        style_table,
+                        &format,
+                        &workspace.source_language,
+                        depth + 1,
+                    )
+                };
                 let resolved_args = args
                     .iter()
                     .map(|arg| {
@@ -240,8 +253,9 @@ fn resolve_value_internal(
                         )
                     })
                     .collect::<Vec<_>>();
-                output.push_str(&apply_format_args_with_tokens(
+                output.push_str(&apply_format_args_with_source_template(
                     &template,
+                    &source_template,
                     &resolved_args,
                     token_cache,
                 ));
@@ -304,8 +318,18 @@ fn apply_format_args(template: &str, args: &[String]) -> String {
     apply_format_args_with_tokens(template, args, &mut token_cache)
 }
 
+#[cfg(test)]
 fn apply_format_args_with_tokens(
     template: &str,
+    args: &[String],
+    token_cache: &mut TextTokenCache,
+) -> String {
+    apply_format_args_with_source_template(template, template, args, token_cache)
+}
+
+fn apply_format_args_with_source_template(
+    template: &str,
+    source_template: &str,
     args: &[String],
     token_cache: &mut TextTokenCache,
 ) -> String {
@@ -314,21 +338,32 @@ fn apply_format_args_with_tokens(
         output = output.replace(&format!("{{{index}}}"), arg);
     }
 
-    let mut ordered_names = Vec::new();
-    for token in token_cache.analysis_for_text(template).tokens {
-        if let Token::Placeholder { name, .. } = token {
-            if !ordered_names.contains(&name) {
-                ordered_names.push(name);
-            }
+    let mut source_names = ordered_placeholder_names(source_template, token_cache);
+    let target_names = ordered_placeholder_names(template, token_cache);
+    for name in target_names {
+        if !source_names.contains(&name) {
+            source_names.push(name);
         }
     }
-    for (index, name) in ordered_names.iter().enumerate() {
+    for (index, name) in source_names.iter().enumerate() {
         let Some(arg) = args.get(index) else {
             break;
         };
         output = output.replace(&format!("{{{name}}}"), arg);
     }
     output
+}
+
+fn ordered_placeholder_names(template: &str, token_cache: &mut TextTokenCache) -> Vec<String> {
+    let mut names = Vec::new();
+    for token in token_cache.analysis_for_text(template).tokens {
+        if let Token::Placeholder { name, .. } = token {
+            if !names.contains(&name) {
+                names.push(name);
+            }
+        }
+    }
+    names
 }
 
 fn json_to_string(value: &Value) -> String {
@@ -497,6 +532,30 @@ mod tests {
             apply_format_args("Drop {number} {item}", &args),
             "Drop 3 Potion"
         );
+    }
+
+    #[test]
+    fn localized_format_args_use_source_placeholder_order() {
+        let workspace = reordered_format_workspace();
+        let mut token_cache = TextTokenCache::from_workspace(&workspace);
+
+        let english = resolve_value_with_tokens(
+            &workspace,
+            &mut token_cache,
+            "skilllocalize",
+            "[:[skill_format#buff]::10%::Burn:]",
+            "English(en)",
+        );
+        let french = resolve_value_with_tokens(
+            &workspace,
+            &mut token_cache,
+            "skilllocalize",
+            "[:[skill_format#buff]::10%::Burn:]",
+            "French(fr)",
+        );
+
+        assert_eq!(english, "Do 10% Burn thing");
+        assert_eq!(french, "Do Burn thing 10%");
     }
 
     #[test]
@@ -784,6 +843,75 @@ mod tests {
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles,
+            json_sources: BTreeMap::new(),
+            tables,
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        }
+    }
+
+    fn reordered_format_workspace() -> Workspace {
+        let root = tempfile::tempdir().unwrap().keep();
+
+        let mut format_values = BTreeMap::new();
+        format_values.insert(
+            "English(en)".to_string(),
+            "Do {percent} {effect} thing".to_string(),
+        );
+        format_values.insert(
+            "French(fr)".to_string(),
+            "Do {effect} thing {percent}".to_string(),
+        );
+        let format_entry = StringEntry {
+            key: "buff".to_string(),
+            id: String::new(),
+            values: format_values,
+            format: None,
+        };
+        let mut format_entries = BTreeMap::new();
+        format_entries.insert(format_entry.key.clone(), format_entry);
+
+        let mut tables = BTreeMap::new();
+        tables.insert(
+            "skill_format".to_string(),
+            StringTable {
+                key: "skill_format".to_string(),
+                path: None,
+                output: None,
+                keyword: None,
+                is_translator: true,
+                is_resource: false,
+                stylize: false,
+                style: None,
+                languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
+                entries: format_entries,
+                order: vec!["buff".to_string()],
+            },
+        );
+        tables.insert(
+            "skilllocalize".to_string(),
+            StringTable {
+                key: "skilllocalize".to_string(),
+                path: None,
+                output: Some("final/SkillLocalize.csv".to_string()),
+                keyword: None,
+                is_translator: false,
+                is_resource: false,
+                stylize: false,
+                style: None,
+                languages: Vec::new(),
+                entries: BTreeMap::new(),
+                order: Vec::new(),
+            },
+        );
+
+        Workspace {
+            root,
+            languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
+            source_language: "English(en)".to_string(),
+            locs: Vec::<FileMetadata>::new(),
+            refs: Vec::<FileMetadata>::new(),
+            styles: BTreeMap::new(),
             json_sources: BTreeMap::new(),
             tables,
             aliases: BTreeMap::new(),
