@@ -173,6 +173,7 @@ fn resolve_value_internal(
                 table, key, raw, ..
             } => {
                 if let Some(entry) = workspace.entry(&table, &key) {
+                    let target_table = workspace.table(&table);
                     let replacement = entry
                         .values
                         .get(language)
@@ -189,6 +190,11 @@ fn resolve_value_internal(
                         language,
                         depth + 1,
                     );
+                    let nested = if target_table.is_some_and(|table| table.stylize) {
+                        wrap_auto_style(workspace, style_table, &nested)
+                    } else {
+                        nested
+                    };
                     output.push_str(&nested);
                 } else {
                     output.push_str(&format!("<missing {raw}>"));
@@ -374,6 +380,33 @@ fn trim_float(value: f64) -> String {
     text
 }
 
+fn wrap_auto_style(workspace: &Workspace, style_table: &str, value: &str) -> String {
+    if value.trim().is_empty() || has_outer_rich_text_wrapper(value) {
+        return value.to_string();
+    }
+    let Some(style) = workspace
+        .table(style_table)
+        .and_then(|table| table.style.as_deref())
+    else {
+        return value.to_string();
+    };
+    let open = style_open(workspace, style);
+    let close = style_close(workspace, style);
+    if open.is_empty() && close.is_empty() {
+        return value.to_string();
+    }
+    format!("{open}{value}{close}")
+}
+
+fn has_outer_rich_text_wrapper(value: &str) -> bool {
+    let trimmed = value.trim();
+    (trimmed.starts_with("<style") && trimmed.ends_with("</style>"))
+        || (trimmed.starts_with("<color") && trimmed.ends_with("</color>"))
+        || (trimmed.starts_with("<size") && trimmed.ends_with("</size>"))
+        || (trimmed.starts_with("<b>") && trimmed.ends_with("</b>"))
+        || (trimmed.starts_with("<i>") && trimmed.ends_with("</i>"))
+}
+
 fn style_open(workspace: &Workspace, style: &str) -> String {
     let Some(entry) = workspace
         .styles
@@ -447,7 +480,7 @@ fn snapshot_file(workspace: &Workspace, path: &std::path::Path) -> crate::worksp
 mod tests {
     use super::*;
     use crate::diagnostics::DiagnosticReport;
-    use crate::workspace::{FileMetadata, StringEntry, StringTable};
+    use crate::workspace::{FileMetadata, StringEntry, StringTable, StyleEntry};
     use std::collections::BTreeMap;
 
     #[test]
@@ -597,5 +630,164 @@ mod tests {
         assert_eq!(result.generated_files.len(), 1);
         let output = fs::read_to_string(root.path().join("final/ItemLocalize.csv")).unwrap();
         assert!(output.contains("item_hit,,Deal 10 damage,Inflige 10 degats"));
+    }
+
+    #[test]
+    fn stylizes_referenced_tables_when_output_table_has_style() {
+        let workspace = stylize_workspace(
+            Some("info"),
+            "Wet Fluffy",
+            "[:[item_format#add_item]::[item#1012]:]",
+        );
+
+        let result = generate_workspace(&workspace, false).unwrap();
+        assert_eq!(result.generated_files.len(), 1);
+        let output = fs::read_to_string(workspace.root.join("final/ItemLocalize.csv")).unwrap();
+        assert!(output.contains("Add <color=#40800c>Wet Fluffy</color>"));
+    }
+
+    #[test]
+    fn stylize_reference_without_output_style_stays_plain() {
+        let workspace = stylize_workspace(
+            None,
+            "Wet Fluffy",
+            "[:[item_format#add_item]::[item#1012]:]",
+        );
+
+        generate_workspace(&workspace, false).unwrap();
+        let output = fs::read_to_string(workspace.root.join("final/ItemLocalize.csv")).unwrap();
+        assert!(output.contains("item_hit,,Add Wet Fluffy"));
+        assert!(!output.contains("<color="));
+    }
+
+    #[test]
+    fn stylize_reference_does_not_double_wrap_outer_rich_text() {
+        let workspace = stylize_workspace(
+            Some("info"),
+            "<color=#ba3f25>Wet Fluffy</color>",
+            "[:[item_format#add_item]::[item#1012]:]",
+        );
+
+        generate_workspace(&workspace, false).unwrap();
+        let output = fs::read_to_string(workspace.root.join("final/ItemLocalize.csv")).unwrap();
+        assert!(output.contains("Add <color=#ba3f25>Wet Fluffy</color>"));
+        assert!(!output.contains("<color=#40800c><color=#ba3f25>"));
+    }
+
+    fn stylize_workspace(
+        output_style: Option<&str>,
+        item_value: &str,
+        final_format: &str,
+    ) -> Workspace {
+        let root = tempfile::tempdir().unwrap().keep();
+        let mut styles = BTreeMap::new();
+        styles.insert(
+            "default_hightlight1".to_string(),
+            BTreeMap::from([(
+                "info".to_string(),
+                StyleEntry {
+                    color: "#40800c".to_string(),
+                    style: String::new(),
+                    size: String::new(),
+                    start: String::new(),
+                    end: String::new(),
+                },
+            )]),
+        );
+
+        let mut item_values = BTreeMap::new();
+        item_values.insert("English(en)".to_string(), item_value.to_string());
+        let item_entry = StringEntry {
+            key: "1012".to_string(),
+            id: String::new(),
+            values: item_values,
+            format: None,
+        };
+
+        let mut format_values = BTreeMap::new();
+        format_values.insert("English(en)".to_string(), "Add {item}".to_string());
+        let format_entry = StringEntry {
+            key: "add_item".to_string(),
+            id: String::new(),
+            values: format_values,
+            format: None,
+        };
+
+        let final_entry = StringEntry {
+            key: "item_hit".to_string(),
+            id: String::new(),
+            values: BTreeMap::new(),
+            format: Some(final_format.to_string()),
+        };
+
+        let mut item_entries = BTreeMap::new();
+        item_entries.insert(item_entry.key.clone(), item_entry);
+        let mut format_entries = BTreeMap::new();
+        format_entries.insert(format_entry.key.clone(), format_entry);
+        let mut final_entries = BTreeMap::new();
+        final_entries.insert(final_entry.key.clone(), final_entry);
+
+        let mut tables = BTreeMap::new();
+        tables.insert(
+            "item".to_string(),
+            StringTable {
+                key: "item".to_string(),
+                path: None,
+                output: None,
+                keyword: None,
+                is_translator: true,
+                is_resource: false,
+                stylize: true,
+                style: None,
+                languages: vec!["English(en)".to_string()],
+                entries: item_entries,
+                order: vec!["1012".to_string()],
+            },
+        );
+        tables.insert(
+            "item_format".to_string(),
+            StringTable {
+                key: "item_format".to_string(),
+                path: None,
+                output: None,
+                keyword: None,
+                is_translator: true,
+                is_resource: false,
+                stylize: false,
+                style: None,
+                languages: vec!["English(en)".to_string()],
+                entries: format_entries,
+                order: vec!["add_item".to_string()],
+            },
+        );
+        tables.insert(
+            "itemlocalize".to_string(),
+            StringTable {
+                key: "itemlocalize".to_string(),
+                path: None,
+                output: Some("final/ItemLocalize.csv".to_string()),
+                keyword: None,
+                is_translator: false,
+                is_resource: false,
+                stylize: false,
+                style: output_style.map(str::to_string),
+                languages: Vec::new(),
+                entries: final_entries,
+                order: vec!["item_hit".to_string()],
+            },
+        );
+
+        Workspace {
+            root,
+            languages: vec!["English(en)".to_string()],
+            source_language: "English(en)".to_string(),
+            locs: Vec::<FileMetadata>::new(),
+            refs: Vec::<FileMetadata>::new(),
+            styles,
+            json_sources: BTreeMap::new(),
+            tables,
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        }
     }
 }

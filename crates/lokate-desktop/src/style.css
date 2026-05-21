@@ -1632,6 +1632,19 @@ code {
   justify-content: flex-start;
 }
 
+.rendered-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.stylize-preview-toggle {
+  padding-right: 8px;
+  border-right: 1px solid var(--line);
+}
+
 .language-pills button {
   min-height: 24px;
   border-color: var(--line);

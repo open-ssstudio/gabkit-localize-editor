@@ -397,7 +397,8 @@ fn dfs_cycle(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::workspace::Workspace;
+    use crate::diagnostics::DiagnosticReport;
+    use crate::workspace::{FileMetadata, StringEntry, StringTable, Workspace};
 
     #[test]
     fn reports_key_references() {
@@ -407,5 +408,115 @@ mod tests {
         }
         let report = build_reference_report(&ws.unwrap());
         assert!(report.edges.iter().any(|edge| edge.kind == "placeholder"));
+    }
+
+    #[test]
+    fn stylized_and_plain_reference_tables_are_both_valid_targets() {
+        let workspace = stylized_reference_workspace();
+        let report = build_reference_report(&workspace);
+
+        assert!(report.broken.is_empty());
+        assert!(report.edges.iter().any(|edge| {
+            matches!(
+                &edge.to,
+                ReferenceTarget::Csv { table, key } if table == "keyword" && key == "106"
+            ) && edge.status == "ok"
+        }));
+        assert!(report.edges.iter().any(|edge| {
+            matches!(
+                &edge.to,
+                ReferenceTarget::Csv { table, key } if table == "keyword_format" && key == "106"
+            ) && edge.status == "ok"
+        }));
+    }
+
+    fn stylized_reference_workspace() -> Workspace {
+        let mut keyword_values = BTreeMap::new();
+        keyword_values.insert("English(en)".to_string(), "Water".to_string());
+        let keyword_entry = StringEntry {
+            key: "106".to_string(),
+            id: "106".to_string(),
+            values: keyword_values,
+            format: None,
+        };
+
+        let mut format_values = BTreeMap::new();
+        format_values.insert(
+            "English(en)".to_string(),
+            "[keyword#106] [keyword_format#106]".to_string(),
+        );
+        let format_entry = StringEntry {
+            key: "line".to_string(),
+            id: String::new(),
+            values: format_values,
+            format: None,
+        };
+
+        let mut keyword_entries = BTreeMap::new();
+        keyword_entries.insert(keyword_entry.key.clone(), keyword_entry);
+        let mut format_entries = BTreeMap::new();
+        format_entries.insert(format_entry.key.clone(), format_entry);
+
+        Workspace {
+            root: std::env::temp_dir(),
+            languages: vec!["English(en)".to_string()],
+            source_language: "English(en)".to_string(),
+            locs: Vec::<FileMetadata>::new(),
+            refs: Vec::<FileMetadata>::new(),
+            styles: BTreeMap::new(),
+            json_sources: BTreeMap::new(),
+            tables: BTreeMap::from([
+                (
+                    "keyword".to_string(),
+                    StringTable {
+                        key: "keyword".to_string(),
+                        path: Some("translator/KeywordTranslator.csv".to_string()),
+                        output: None,
+                        keyword: None,
+                        is_translator: true,
+                        is_resource: false,
+                        stylize: true,
+                        style: None,
+                        languages: vec!["English(en)".to_string()],
+                        entries: keyword_entries.clone(),
+                        order: vec!["106".to_string()],
+                    },
+                ),
+                (
+                    "keyword_format".to_string(),
+                    StringTable {
+                        key: "keyword_format".to_string(),
+                        path: Some("translator/KeywordTranslator.csv".to_string()),
+                        output: None,
+                        keyword: None,
+                        is_translator: true,
+                        is_resource: false,
+                        stylize: false,
+                        style: None,
+                        languages: vec!["English(en)".to_string()],
+                        entries: keyword_entries,
+                        order: vec!["106".to_string()],
+                    },
+                ),
+                (
+                    "itemlocalize".to_string(),
+                    StringTable {
+                        key: "itemlocalize".to_string(),
+                        path: Some("format/ItemFormat.csv".to_string()),
+                        output: Some("final/ItemLocalize.csv".to_string()),
+                        keyword: None,
+                        is_translator: false,
+                        is_resource: false,
+                        stylize: false,
+                        style: Some("info".to_string()),
+                        languages: vec!["English(en)".to_string()],
+                        entries: format_entries,
+                        order: vec!["line".to_string()],
+                    },
+                ),
+            ]),
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        }
     }
 }
