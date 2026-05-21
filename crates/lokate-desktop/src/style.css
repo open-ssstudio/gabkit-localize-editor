@@ -3977,6 +3977,15 @@ mark {
   overflow-wrap: anywhere;
 }
 
+.session-history-event {
+  border-left: 3px solid var(--accent);
+}
+
+.session-history-event.redoable {
+  border-left-color: var(--warning);
+  opacity: 0.82;
+}
+
 .diff-detail {
   display: grid;
   gap: 10px;
@@ -4594,6 +4603,8 @@ mark {
 }
 
 .settings-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
 }
 
@@ -4601,6 +4612,7 @@ mark {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 14px;
+  height: 100%;
   min-height: 0;
   overflow: hidden;
 }
@@ -4609,6 +4621,8 @@ mark {
   display: grid;
   align-content: start;
   gap: 6px;
+  min-height: 0;
+  overflow: auto;
   padding-right: 8px;
   border-right: 1px solid var(--border);
 }
@@ -4628,8 +4642,10 @@ mark {
 }
 
 .settings-main {
+  min-height: 0;
   min-width: 0;
   overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .settings-section {
@@ -4756,6 +4772,48 @@ mark {
 .glossary-list {
   display: grid;
   gap: 10px;
+}
+
+.alias-settings-section {
+  max-width: none;
+}
+
+.alias-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 10px;
+}
+
+.alias-card {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-2);
+  box-shadow: 0 2px 0 var(--edge-soft);
+}
+
+.alias-shortcut-input {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--field-bg);
+  overflow: hidden;
+}
+
+.alias-shortcut-input b {
+  padding: 0 0 0 10px;
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.alias-shortcut-input input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .glossary-card {

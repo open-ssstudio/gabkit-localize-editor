@@ -17,5 +17,6 @@ lokate-ai = { path = "../../lokate-ai" }
 lokate-db = { path = "../../lokate-db" }
 serde.workspace = true
 serde_json.workspace = true
+csv.workspace = true
 tauri = { version = "2.0", features = ["protocol-asset"] }
 tauri-plugin-dialog = "2.0"
