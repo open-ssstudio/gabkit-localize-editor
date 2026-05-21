@@ -1,0 +1,9 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN)
+eh_tag,33302192128,{0}. Added by {1},
+eff_stack,33327357952,{0} (x{1}),
+m01021_at_demise_r0,33327357953,Demise: Summon an exact copy of that ally,
+m01021_at_demise_r1,33327357954,Demise: Summon that ally and double its stats,
+m01021_at_demise_r2,33327357955,Demise: Summon that ally and tripple its stats,
+daily_prefix,,Daily,Ngày
+weekly_prefix,,Weekly,Tuần
+objective_prefix,,Objective,Mục tiêu

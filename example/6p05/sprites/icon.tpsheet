@@ -1,0 +1,49 @@
+#
+# Sprite sheet data for Unity.
+#
+# To import these sprites into your Unity project, download "TexturePackerImporter":
+# https://assetstore.unity.com/packages/tools/sprite-management/texturepacker-importer-16641
+#
+# created with Free texture packer v0.6.7
+# http://free-tex-packer.com
+#
+:format=40300
+:texture=icon.png
+:size=464x464
+:pivotpoints=enabled
+:borders=disabled
+
+icon_attack;1;407;56;56; 0.5;0.5; 0;0;0;0
+icon_babylon;1;349;56;56; 0.5;0.5; 0;0;0;0
+icon_burn;1;291;56;56; 0.5;0.5; 0;0;0;0
+icon_celestial_medicine;1;233;56;56; 0.5;0.5; 0;0;0;0
+icon_cleave;1;175;56;56; 0.5;0.5; 0;0;0;0
+icon_coin;1;117;56;56; 0.5;0.5; 0;0;0;0
+icon_conceal;1;59;56;56; 0.5;0.5; 0;0;0;0
+icon_crystal;1;1;56;56; 0.5;0.5; 0;0;0;0
+icon_daehan;59;407;56;56; 0.5;0.5; 0;0;0;0
+icon_demise;117;407;56;56; 0.5;0.5; 0;0;0;0
+icon_deploy;175;407;56;56; 0.5;0.5; 0;0;0;0
+icon_double_strike;233;407;56;56; 0.5;0.5; 0;0;0;0
+icon_end_turn;291;407;56;56; 0.5;0.5; 0;0;0;0
+icon_gold;349;407;56;56; 0.5;0.5; 0;0;0;0
+icon_health;407;407;56;56; 0.5;0.5; 0;0;0;0
+icon_kami;59;349;56;56; 0.5;0.5; 0;0;0;0
+icon_lethal;59;291;56;56; 0.5;0.5; 0;0;0;0
+icon_neutral;59;233;56;56; 0.5;0.5; 0;0;0;0
+icon_niles;59;175;56;56; 0.5;0.5; 0;0;0;0
+icon_olympus;59;117;56;56; 0.5;0.5; 0;0;0;0
+icon_pass_xp;59;59;56;56; 0.5;0.5; 0;0;0;0
+icon_pierce;59;1;56;56; 0.5;0.5; 0;0;0;0
+icon_ranged;117;349;56;56; 0.5;0.5; 0;0;0;0
+icon_reborn;175;349;56;56; 0.5;0.5; 0;0;0;0
+icon_refresh;233;349;56;56; 0.5;0.5; 0;0;0;0
+icon_safeguard;291;349;56;56; 0.5;0.5; 0;0;0;0
+icon_shenzhou;349;349;56;56; 0.5;0.5; 0;0;0;0
+icon_slay;407;349;56;56; 0.5;0.5; 0;0;0;0
+icon_taunt;117;291;56;56; 0.5;0.5; 0;0;0;0
+icon_ticket;117;233;56;56; 0.5;0.5; 0;0;0;0
+icon_unrealm;117;175;56;56; 0.5;0.5; 0;0;0;0
+icon_venomous;117;117;56;56; 0.5;0.5; 0;0;0;0
+icon_vulnerable;117;59;56;56; 0.5;0.5; 0;0;0;0
+icon_yggdrasil;117;1;56;56; 0.5;0.5; 0;0;0;0

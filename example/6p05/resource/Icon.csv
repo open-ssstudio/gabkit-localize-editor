@@ -1,0 +1,11 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh),Chinese (Traditional)(zh-TW),Korean (Korea)(ko-KR)
+niles,,<sprite name=icon_niles>,<sprite name=icon_niles>,<sprite name=icon_niles>,<sprite name=icon_niles>,<sprite name=icon_niles>
+yggdrasil,,<sprite name=icon_yggdrasil>,<sprite name=icon_yggdrasil>,<sprite name=icon_yggdrasil>,<sprite name=icon_yggdrasil>,<sprite name=icon_yggdrasil>
+olympus,,<sprite name=icon_olympus>,<sprite name=icon_olympus>,<sprite name=icon_olympus>,<sprite name=icon_olympus>,<sprite name=icon_olympus>
+babylon,,<sprite name=icon_babylon>,<sprite name=icon_babylon>,<sprite name=icon_babylon>,<sprite name=icon_babylon>,<sprite name=icon_babylon>
+shenzhou,,<sprite name=icon_shenzhou>,<sprite name=icon_shenzhou>,<sprite name=icon_shenzhou>,<sprite name=icon_shenzhou>,<sprite name=icon_shenzhou>
+kami,,<sprite name=icon_kami>,<sprite name=icon_kami>,<sprite name=icon_kami>,<sprite name=icon_kami>,<sprite name=icon_kami>
+daehan,,<sprite name=icon_daehan>,<sprite name=icon_daehan>,<sprite name=icon_daehan>,<sprite name=icon_daehan>,<sprite name=icon_daehan>
+neutral,,<sprite name=icon_neutral>,<sprite name=icon_neutral>,<sprite name=icon_neutral>,<sprite name=icon_neutral>,<sprite name=icon_neutral>
+attack,,<sprite name=icon_attack>,<sprite name=icon_attack>,<sprite name=icon_attack>,<sprite name=icon_attack>,<sprite name=icon_attack>
+health,,<sprite name=icon_health>,<sprite name=icon_health>,<sprite name=icon_health>,<sprite name=icon_health>,<sprite name=icon_health>

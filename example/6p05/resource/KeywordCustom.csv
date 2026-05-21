@@ -1,0 +1,32 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh),Chinese (Traditional)(zh-TW),Korean (Korea)(ko-KR)
+stackable_kw,,{keyword}<color=#D46C17>(X):</color>,{keyword}<color=#D46C17>(X):</color>,{keyword}<color=#D46C17>(X):</color>,{keyword}<color=#D46C17>(X):</color>,{keyword}<color=#D46C17>(X):</color>
+realm_with_icon,,{realm_icon}{realm_name},{realm_icon}{realm_name},{realm_icon}{realm_name},{realm_icon}{realm_name},{realm_icon}{realm_name}
+medicine_atk,,{0},{0},{0},{0},{0}
+medicine_hp,,{1},{1},{1},{1},{1}
+enhance_stat,,{0}: {1},{0}: {1},{0}: {1},{0}: {1},{0}: {1}
+quest_progress,,{0},{0},{0},{0},{0}
+tier0,,1,1,1,1,1
+tier1,,2,2,2,2,2
+tier2,,3,3,3,3,3
+tier3,,4,4,4,4,4
+tier4,,5,5,5,5,5
+tier5,,6,6,6,6,6
+sanctum,,Sanctum,Thánh Đền,,,
+sanctum_spell,,Sanctum Spell,Phép Thánh Đền,,,
+demise,,<sprite name=icon_demise>Demise,<sprite name=icon_demise>Tử Vong,<sprite name=icon_demise>消亡,<sprite name=icon_demise>消亡,
+deploy,,<sprite name=icon_deploy>Deploy,<sprite name=icon_deploy>Triển Khai,<sprite name=icon_deploy>部署,<sprite name=icon_deploy>部署,
+safeguard,,<sprite name=icon_safeguard>Safeguard,<sprite name=icon_safeguard>Lá Chắn,<sprite name=icon_safeguard>护盾,<sprite name=icon_safeguard>護盾,
+conceal,,<sprite name=icon_conceal>Conceal,<sprite name=icon_conceal>Ẩn Thân,<sprite name=icon_conceal>隐匿,<sprite name=icon_conceal>隱匿,
+reborn,,<sprite name=icon_reborn>Reborn,<sprite name=icon_reborn>Tái Sinh,<sprite name=icon_reborn>重生,<sprite name=icon_reborn>重生,
+slay,,<sprite name=icon_slay>Slay,<sprite name=icon_slay>Kết Liễu,<sprite name=icon_slay>击杀,<sprite name=icon_slay>擊殺,
+celestial_medicine,,<sprite name=icon_celestial_medicine>Celestial Medicine,<sprite name=icon_celestial_medicine>Tiên Đan,<sprite name=icon_celestial_medicine>仙丹,<sprite name=icon_celestial_medicine>仙丹,
+income,,Income,Thu Nhập,收益,收益,
+end_turn,,End Turn,Kết Lượt,,,
+lethal,,<sprite name=icon_lethal>Lethal,<sprite name=icon_lethal>Hiểm Độc,,,
+refresh,,Refresh,Đổi Lại,,,
+realm_kw,,{0}<style.highlight_orange>{1}</style>,{0}<style.highlight_orange>{1}</style>,{0}<style.highlight_orange>{1}</style>,{0}<style.highlight_orange>{1}</style>,{0}<style.highlight_orange>{1}</style>
+statsAdd,,+{0}/+{1},+{0}/+{1},,,
+number,,{0},{0},{0},{0},{0}
+param1,,{0},{0},{0},{0},{0}
+param2,,{1},{1},{1},{1},{1}
+param3,,{2},{2},{2},{2},{2}

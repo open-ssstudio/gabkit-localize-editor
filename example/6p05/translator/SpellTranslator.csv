@@ -1,0 +1,129 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh),Chinese (Traditional)(zh-TW),Korean (South Korea)(ko-KR),Japanese (Japan)(ja-JP)
+s_001_name,,Ancient Coin,Đồng Vàng Cổ,古代金币,古代金幣,호루스,ホルス
+s_001_des,,Gain 1 Gold,Nhận 1 Vàng,获得1枚金币,獲得1枚金幣,호루스의 눈,ホルスの目
+s_002_name,,Sharpen Blade,Kiếm Đã Mài,磨刃,磨刃,현재 자신의 {sanctum}보다 한 티어 높은 유닛을 {conjure}합니다.,現在の{sanctum}より1ティア高いユニットを{conjure}する
+s_002_des,,Give a unit +3 Attack,Cho một đơn vị+3 Sát Thương,赋予一个单位+3攻击,賦予一個單位+3攻擊,라,ラー
+s_003_name,,Plated Armor,Giáp Đã Độn,甲胄,甲冑,태양의 가호,太陽の祝福
+s_003_des,,Give a unit +3 Health and {taunt},Cho một đơn vị+3 Máu và {taunt},赋予一个单位+3生命值及{taunt},賦予一個單位+3生命值及{taunt},지속 효과: 전투 중 유닛을 소환하면 그 유닛에게 +1/+1과 {taunt}을 부여합니다.,パッシブ：戦闘中にユニットを召喚した後、それに+1/+1と{taunt}を付与する
+s_004_name,,Quick Recruit,Tuyển Quân Nhanh,快速招募,快速招募,세트,セト
+s_004_des,,Get a random Tier 1 unit,Nhận một đơn vị Bậc 1 ngẫu nhiên,获得一个随机1阶单位,獲得一個隨機1階單位,난도질,ミューティレート
+s_005_name,,Sanctum Heist,Kẻ Trộm Thánh Đền,圣所劫夺,聖所劫奪,"{niles} 아군 하나를 파괴하고, 자신의 다른 {niles} 유닛들에게 해당 유닛의 티어만큼 공격력을 추가로 부여합니다.",{niles}の味方1体を破壊する。あなたの{niles}は、そのティアに等しい追加攻撃力を獲得する（どこにいても）
+s_005_des,,Take a random unit from the current {sanctum},Trộm một đơn vị ngẫu nhiên từ {sanctum} hiện tại,从当前{sanctum}中取走一个随机单位,從當前{sanctum}中取走一個隨機單位,아누,アヌ
+s_006_name,,Let's Feast!,Nhập Tiệc!,大快朵颐！,大快朵頤！,승천,昇格
+s_006_des,,Give all units in the current {sanctum} +3 Health,Cho mọi đơn vị trong {sanctum} hiện tại +3 Máu,赋予当前{sanctum}中所有单位+3生命值,賦予當前{sanctum}中所有單位+3生命值,"유닛 하나를 고르고, 그보다 더 높은 티어의 유닛을 또 하나 골라 낮은 티어의 유닛을 해당 유닛으로 변신시킵니다.",ユニットを選び、そのユニットをより高いティアの別のユニットへ変身させる。
+s_007_name,,Balance Stance,Thái Cực Tấn,均衡姿态,均衡姿態,엔릴,エンリル
+s_007_des,,Give a unit +2/+2,Cho một đơn vị +2/+2,赋予一个单位+2/+2,賦予一個單位+2/+2,절대적인 힘,至高の力
+s_008_name,,Trader's Trick,Đầu Tư Khôn Ngoan,商人妙计,商人妙計,"게임 중 한 번, 아군을 승진시킵니다. (3 번째 차례부터 사용 가능)",１戦闘に味方1体を1回ランクアップする（3ターン目に解放）
+s_008_des,,Increase your {inc} by 2 until next turn,Tăng {inc} của ngươi thêm 2 cho đến lượt sau,在下个回合前将你的{inc}提升2点,在下個回合前將你的{inc}提升2點,네르갈,ネルガル
+s_009_name,,Tailored Recruit,Tuyển Chọn Kỹ Càng,精准招募,精準招募,저승의 사슬,冥界の鎖
+s_009_des,,Choose a unit. Get a different unit from the same Realm,Chọn một đơn vị. Nhận một đơn vị khác đến từ cùng Tộc,选择一个单位，获得来自相同神域的另一个不同单位,選擇一個單位，獲得來自相同神域的另一個不同單位,{sanctum}에 있는 유닛을 하나 골라 2 차례 동안 +2/+2를 부여하고 손패에 묶어둡니다.,{sanctum}内のユニットを選び、それに+2/+2を付与し、2ターンの間手札でロックする
+s_010_name,,Devil's Deal,Giao Kèo Của Quỷ,恶魔交易,惡魔交易,티아마트,ティアマト
+s_010_des,,"Lose a Life, then gain 6 Gold","Mất một Mạng, sau đó nhận 6 Vàng",失去1条生命，获得6枚金币,失去1條生命，獲得6枚金幣,태초의 자식,原初の子
+s_011_name,,Divine Inspiration,Ý Chỉ Thần Thánh,神圣启示,神聖啟示,{babyl} 유닛을 {conjure}합니다.\n(12개의 유닛을 배치하기 전까지 사용 불가),{babyl}ユニットを{conjure}する\n（12ユニットを配置するまでロック）
+s_011_des,,Give a unit stats equal to the {sanctum}'s Tier,Cho một đơn vị chỉ số bằng với Bậc của {sanctum},赋予一个单位等同于{sanctum}阶级的属性值,賦予一個單位等同於{sanctum}階級的屬性值,이슈타르,イシュタル
+s_012_name,,Caishen's Knock,Thần Tài Gõ Cửa,财神叩门,財神叩門,사자의 심장,獅子の心
+s_012_des,,Increase your {inc} by 1 permanently,Tăng vĩnh viễn {inc} của ngươi thêm 1,永久提升你的{inc}1点,永久提升你的{inc}1點,목숨을 추가로 3개 더 가지고 시작합니다.,追加ライフを3持った状態で開始する
+s_013_name,,Strengthen Bond,Đồng Dạ Đồng Lòng,凝聚羁绊,凝聚羈絆,하데스,ハデス
+s_013_des,,Give 3 allies +1/+1,Cho 3 đồng minh +1/+1,赋予3个友方单位+1/+1,賦予3個友方單位+1/+1,죽음의 신,死者の神
+s_014_name,,Rising Spirit,Hào Khí Dâng Cao,觉醒之魂,覺醒之魂,"아군이 처치당하면 해당 유닛의 {atkStat}을 전투 중 한 번에 한해 다른 무작위의 아군에게 부여합니다. 이 효과를 3번 사용하면, 이 효과를 받는 아군의 수가 1 증가합니다.",味方1体が倒された後、その味方の{atkStat}をランダムな別の味方1体に付与する（戦闘ごとに1回）。これを3回使用した後、付与対象の味方数を1体増やす
+s_014_des,,"Give a unit ""At the end of your turn, gain +2/+1""","Cho một đơn vị ""Mỗi khi ngươi kết thúc lượt, nhận +2/+1""",赋予一个单位“你的回合结束时，获得+2/+1”,賦予一個單位“你的回合結束時，獲得+2/+1”,제우스,ゼウス
+s_015_name,,Battle Cry,Tiếng Hét Xung Trận,战吼,戰吼,천둥,雷撃
+s_015_des,,{sob} Give all allies +2/+1,{sob} Cho tất cả đồng minh +2/+1,{sob}赋予所有友方单位+2/+1,{sob}賦予所有友方單位+2/+1,{sob} {hpStat}이 제일 높은 적에게 3의 피해를 입힙니다. {spell}을 사용하면 피해량이 3 증가합니다. (3번째 차례부터 사용 가능),{sob}最も{hpStat}が高い敵に3ダメージを与える。{spell}をプレイするたびにダメージが+3される（3ターン目に解放）
+s_016_name,,Land's Blessing,Phước Lành Đất Mẹ,大地祝福,大地祝福,포세이돈,ポセイドン
+s_016_des,,Choose a unit. Give all units with the same Realm +2/+2,Chọn một đơn vị. Cho tất cả đơn vị cùng Tộc +2/+2,选择一个单位，赋予所有相同神域的单位+2/+2,選擇一個單位，賦予所有相同神域的單位+2/+2,바다의 흐름,海流
+s_017_name,,Wager,Đặt Cược,豪赌,豪賭,{et}: 무작위의 아군에게 이번 차례에 사용한 {spell} 수만큼 +1/+1을 부여합니다.\n(3번째 차례부터 사용 가능),{et}：このターンにプレイした{spell}1つにつき、ランダムな味方1体に+1/+1を付与する\n（3ターン目に解放）
+s_017_des,,"If you win your next battle, gain 3 Gold","Nếu ngươi thắng trận đấu tiếp theo, nhận 3 Vàng",若你赢得下一场战斗，获得3枚金币,若你贏得下一場戰鬥，獲得3枚金幣,헬,ヘル
+s_018_name,,Ritual of the Realm,Nghi Lễ Triệu Tập,神域仪式,神域儀式,생명력 전환,生命転移
+s_018_des,,"Choose a unit, {conjure} a unit from the same Realm","Chọn một đơn vị, {conjure} một đơn vị khác từ cùng Tộc",选择一个单位，{conjure}一个来自相同神域的单位,選擇一個單位，{conjure}一個來自相同神域的單位,"아군 하나를 {remove}하고, 해당 유닛의 능력치를 다른 무작위의 아군에게 부여합니다.",味方1体を{remove}し、そのステータスをランダムな別の味方1体に付与する
+s_019_name,,Sanctum's Flame,Thắp Lửa Thánh Đền,圣所烈焰,聖所烈焰,로키,ロキ
+s_019_des,,Units in the {sanctum} have +1/+2 this game,Các đơn vị trong {sanctum} có +1/+2 trong game này,本局游戏中，{sanctum}内的单位获得+1/+2,本局遊戲中，{sanctum}內的單位獲得+1/+2,장난꾼의 변신,トリックスターの変身
+s_020_name,,Change of Heart,Thay Tâm Đổi Tính,改变心意,改變心意,"첫 차례, 그리고 매 7 차례마다 <style.highlight_orange>신의 능력</style> 2개 중 하나를 고릅니다.",戦闘開始時および7ターンごとに、新たな<style.highlight_orange>神の力</style>を2つの中から選択する
+s_020_des,,"Give a unit {taunt} and +3 Health. If it already has {taunt}, remove {taunt} and give it +3 Attack.","Cho một đơn vị {taunt} và +3 Máu. Nếu nó đã có {taunt}, loại bỏ {taunt} và cho nó +3 Sát Thương.",赋予一个单位{taunt}及+3生命值。若其已有{taunt}，移除{taunt}并赋予+3攻击。,賦予一個單位{taunt}及+3生命值。若其已有{taunt}，移除{taunt}並賦予+3攻擊。,오딘,オーディン
+s_021_name,,Practice Target,Hình Nhân Luyện Tập,训练靶,訓練靶,발할라의 보상,ヴァルハラの報酬
+s_021_des,,"When there is space on the enemy board, summon a 0/1 <style.highlight_orange>Dummy</style>. (This spell cannot be stacked)","Khi có khoảng trống trên sân của kẻ địch, triệu hồi một <style.highlight_orange>Hình Nhân</style> 0/1. (Phép này không thể cộng dồn)",当敌方场地有空位时，召唤一个0/1的<style.highlight_orange>靶人</style>。（此法术不可叠加）,當敵方場地有空位時，召喚一個0/1的<style.highlight_orange>靶人</style>。（此法術不可疊加）,지속 능력: 아군 하나가 적을 15명 {slay}하면 전투 중 한 번에 한해 <style.highlight_orange>승진 보상</style>을 받습니다.,パッシブ：味方が敵を15体倒す、または{slay}を9回発動した後、<style.highlight_orange>昇格報酬</style>を獲得する（戦闘ごとに1回）
+s_022_name,,Blade for Hire,Lính Đánh Thuê,佣剑客,傭劍客,이랑진군,二郎神
+s_022_des,,"When there is space on your board during battle, summon a <style.highlight_orange>Mercenary</style>","Khi có khoảng trống trên sân trong lúc chiến đấu, triệu hồi một <style.highlight_orange>Lính Đánh Thuê</style>",战斗中你的场地有空位时，召唤一个<style.highlight_orange>佣兵</style>,戰鬥中你的場地有空位時，召喚一個<style.highlight_orange>傭兵</style>,효천견,哮天犬
+s_023_name,,Necromancy,Phép Chiêu Hồn,死灵术,死靈術,지속 효과: {med}을 20번 시전하면 <style.highlight_orange>효천견</style>을 얻습니다.,パッシブ：{med}を20回使用した後、<style.highlight_orange>哮天犬</style>を入手する
+s_023_des,,{conjure} a {dm} unit,{conjure} một đơn vị có {dm},{conjure}一个{dm}单位,{conjure}一個{dm}單位,나타,哪吒
+s_024_name,,Deployment Call,Gọi Nhập Ngũ,部署号令,部署號令,화륜아,風火輪
+s_024_des,,{conjure} a {dp} unit,{conjure} một đơn vị có {dp},{conjure}一个{dp}单位,{conjure}一個{dp}單位,아군을 하나 고릅니다. {sob} 해당 아군 유닛은 +2/+2를 부여받고 즉시 공격합니다. (4번째 차례부터 사용 가능),味方1体を選ぶ。{sob}そのユニットは+2/+2を獲得し、即座に攻撃する（4ターン目に解放）
+s_025_name,,Ascension Rite,Thức Thăng Hoa,升华仪式,升華儀式,이자나미,イザナミ
+s_025_des,,Replace all cards in the {sanctum} with ones of a Tier higher,Thay thế tất cả mọi thẻ bài trong {sanctum} bằng những thẻ cao hơn một Bậc,将{sanctum}中所有单位替换为高一阶的单位,將{sanctum}中所有單位替換為高一階的單位,원혼,怨霊
+s_026_name,,Realm's Unite,Liên Thủ Liên Giới,神域合并,神域合併,"지속 효과: 아군이 4명 처치되면, 이번 전투에서 처음으로 쓰러진 아군 {kami} 유닛을 소환합니다.",パッシブ：味方が4体倒された後、この戦闘で最初に倒された{kami}の味方を召喚する
+s_026_des,,Give an ally from each Realm +4/+4,Cho một đồng minh từ mỗi Tộc +4/+4,赋予每个神域的一个友方单位+4/+4,賦予每個神域的一個友方單位+4/+4,,
+s_027_name,,Desert's Deadliest,Độc Nhất Sa Mạc,沙漠死神,沙漠死神,,
+s_027_des,,"When you have space in battle, summon a 1/1 <style.highlight_orange>Scorpion</style> with {lethal}. (This spell cannot be stacked)","Khi có khoảng trống trên sân trong lúc chiến đấu, triệu hồi một <style.highlight_orange>Bọ Cạp</style> 1/1 với {lethal}. (Phép này không thể cộng dồn)",战斗中有空位时，召唤一个1/1拥有{lethal}的<style.highlight_orange>蝎子</style>。（此法术不可叠加）,戰鬥中有空位時，召喚一個1/1擁有{lethal}的<style.highlight_orange>蠍子</style>。（此法術不可疊加）,,
+s_028_name,,Imperial Arms,Binh Khí Hoàng Gia,帝国武器,帝國武器,,
+s_028_des,,Give an ally +4/+8 and {taunt},Cho một đồng minh +4/+8 và {taunt},赋予一个友方单位+4/+8及{taunt},賦予一個友方單位+4/+8及{taunt},,
+s_032_name,,Sword of the Chosen One,Thánh Kiếm của Kẻ Được Chọn,天选者之剑,天選者之劍,,
+s_032_des,,Rank up a Rank 1 unit from Tier 4 or lower,Thăng cấp một đơn vị Cấp 1 từ Bậc 4 trở xuống,使一个4阶或以下的1品单位晋阶,使一個4階或以下的1品單位晉階,,
+s_033_name,,Hail of Arrows,Mưa Tên,箭雨,箭雨,,
+s_033_des,,"Choose an ally. {sob} Give it ""{dm}: Deal 2 damage to all units""","Chọn một đồng minh. {sob} Cho nó ""{dm}: Gây 2 sát thương lên toàn bộ đơn vị""",选择一个友方单位。{sob}赋予其“{dm}：对所有单位造成2点伤害”,選擇一個友方單位。{sob}賦予其“{dm}：對所有單位造成2點傷害”。,,
+s_034_name,,Greek's Fire,Lửa Hy Lạp,希腊火焰,希臘火焰,,
+s_034_des,,{sob} {burn}(4) a random enemy on the front row,{sob} {burn}(4) một kẻ địch ngẫu nhiên trên hàng trước,{sob}对前排一个随机敌方单位施加{burn}(4),{sob}對前排一個隨機敵方單位施加{burn}(4),,
+s_036_name,,Mummification,Ướp Xác,木乃伊化,木乃伊化,,
+s_036_des,,"Destroy a {niles} ally. When you have space in battle, summon that unit and set its {hpStat} to 1. (This spell cannot be stacked)","Hủy diệt một đồng minh {niles}. Khi có khoảng trống trong chiến đấu, triệu hồi đơn vị đó và biển {hpStat} to 1. (Phép này không thể cộng dồn)",摧毁一个{niles}友方单位。战斗中有空位时，召唤该单位并将其{hpStat}设为1。（此法术不可叠加）,摧毀一個{niles}友方單位。戰鬥中有空位時，召喚該單位並將其{hpStat}設為1。（此法術不可疊加）,,
+s_035_name,,Mystical Pouch,Túi Thần,神秘药囊,神秘藥囊,,
+s_035_des,,Get 3 random {med},Nhận 3 {med} ngẫu nhiên,获得3个随机{med},獲得3個隨機{med},,
+s_038_name,,Invoke Maxima,Triệu Tập Tối Cao,召唤极限,召喚極限,,
+s_038_des,,{conjure} 1 unit from Tier 6,{conjure} một đơn vị từ Bậc 6,{conjure}1个6阶单位,{conjure}1個6階單位,,
+s_040_name,,Battle Curse,Lời Nguyền Chiến Trận,战斗诅咒,戰鬥詛咒,,
+s_040_des,,{sob} Set a random enemy's {hpStat} to 1,{sob} Biến {hpStat} của một kẻ địch ngẫu nhiên thành 1,{sob}将一个随机敌方单位的{hpStat}设为1,{sob}將一個隨機敵方單位的{hpStat}設為1,,
+s_044_name,,Enlightenment,Khai Sáng,顿悟,頓悟,,
+s_044_des,,Set a unit's stats to 20/20.,Biến chỉ số của một đơn vị thành 20/20,将一个单位的属性设为20/20。,將一個單位的屬性設為20/20。,,
+s_045_name,,Arcanic Temple,Đền Phép,秘法神殿,秘法神殿,,
+s_045_des,,{ref} the {sanctum} with {spell},{ref} toàn bộ {sanctum} thành {spell},用{spell}{ref}{sanctum},用{spell}{ref}{sanctum},,
+s_046_name,,Essence Offering,Dâng Hồn,精华献祭,精華獻祭,,
+s_046_des,,Choose a unit. {ref} the {sanctum} with units from the same Realm,Chọn một đơn vị. {ref} toàn bộ {sanctum} bằng những đơn vị cùng Tộc,选择一个单位，用来自相同神域的单位{ref}{sanctum},選擇一個單位，用來自相同神域的單位{ref}{sanctum},,
+s_047_name,,Jörmungandr's Devour,Jörmungandr Nuốt Chửng,尤弥尔冈德的吞噬,尤彌爾岡德的吞噬,,
+s_047_des,,{remove} a unit. Give its stats to a random ally,{remove} một đơn vị. Đưa chỉ số của nó cho một đồng minh ngẫu nhiên,{remove}一个单位，将其属性转移给一个随机友方单位,{remove}一個單位，將其屬性轉移給一個隨機友方單位,,
+s_049_name,,The Exhortation,Phất Cờ Hiệu Triệu,激励令,激勵令,,
+s_049_des,,Give all allies +6/+6,Cho tất cả đồng minh +6/+6,赋予所有友方单位+6/+6,賦予所有友方單位+6/+6,,
+s_050_name,,Salvager,Tận Dụng,拆解者,拆解者,,
+s_050_des,,"Choose One: {remove} an ally, give its {atkStat} or {hpStat} to a random ally","Chọn Một: {remove} một đồng minh, đưa {atkStat} hoặc {hpStat} của nó cho một đồng minh khác",二选一：{remove}一个友方单位，将其{atkStat}或{hpStat}转移给一个随机友方单位,二選一：{remove}一個友方單位，將其{atkStat}或{hpStat}轉移給一個隨機友方單位,,
+s_052_name,,Precise Invocation,Triệu Tập Chuẩn Xác,精准召唤,精准召喚,,
+s_052_des,,Choose a unit. {conjure} a unit from the same Tier,Chọn một đơn vị. {conjure} một đơn vị cùng Bậc,选择一个单位，{conjure}一个相同阶级的单位,選擇一個單位，{conjure}一個相同階級的單位,,
+s_053_name,,Call for the Ferry,Gọi Đò,呼唤渡船,呼喚渡船,,
+s_053_des,,Get a <style.highlight_orange>Charon</style> next turn,Nhận một <style.highlight_orange>Charon</style> vào lượt sau,下回合获得一个<style.highlight_orange>卡戎</style>,下回合獲得一個<style.highlight_orange>卡戎</style>,,
+s_054_name,,Small Gathering,Hội Họp Quân Đoàn,小型集会,小型集會,,
+s_054_des,,Choose One: Get 2 random Tier 3; Tier 4; or Tier 5 units,Chọn Một: Nhận 2 đơn vị ngẫu nhiên từ Bậc 3; Bậc 4; hoặc Bậc 5,三选一：获得2个随机3阶、4阶或5阶单位,三選一：獲得2個隨機3階、4階或5階單位,,
+s_055_name,,Silver Edge,Lương Ngân Binh Khí,银刃,銀刃,,
+s_055_des,,Give a unit +8/+8 times its Rank,Cho một đơn vị +8/+8 nhân với Cấp của nó,赋予一个单位+8/+8乘以其品阶,賦予一個單位+8/+8乘以其品階,,
+s_056_name,,Tablet of Destinies,Phiến Đá Số Phận,命运石板,命運石板,,
+s_056_des,,"Choose a unit, then choose a {babyl} unit to transform it into","Chọn một đơn vị, sau đó chọn một đơn vị {babyl} để biến nó thành",选择一个单位，再选择一个{babyl}单位，将前者变形为后者,選擇一個單位，再選擇一個{babyl}單位，將前者變形為後者,,
+s_057_name,,Unseen Aid,Viện Trợ Vô Danh,无形援助,無形援助,,
+s_057_des,,"If you lost your last battle, gain 4 Gold","Nếu ngươi thua trận chiến trước, nhận 4 Vàng",若你在上一场战斗中落败，获得4枚金币,若你在上一場戰鬥中落敗，獲得4枚金幣,,
+s_058_name,,Tiny Scout,Trinh Sát Tí Hon,小斥候,小斥候,,
+s_058_des,,Choose a space on the enemy board to <style.highlight_orange>Reveal</style>,Chọn một khoảng trống trên sân của kẻ địch kế tiếp để <style.highlight_orange>Do Thám</style>,选择敌方场地上的一个位置<style.highlight_orange>侦察</style>,選擇敵方場地上的一個位置<style.highlight_orange>偵察</style>,,
+s_060_name,,Borrowed Aegis,Khiên Mượn,借来的神盾,借來的神盾,,
+s_060_des,,Give an {olym} ally {safeguard} until next turn,Cho một đồng minh {olym} {safeguard} cho đến lượt sau,赋予一个{olym}友方单位{safeguard}至下回合,賦予一個{olym}友方單位{safeguard}至下回合,,
+s_04001_name,,Amplification Pill,Bội Lực Đan,强攻丸,強攻丸,,
+s_04001_des,,Give an ally +{medAtk} Attack permanently,Cho một đồng minh +{medAtk} Sát Thương vĩnh viễn,永久赋予一个友方单位+{medAtk}攻击,永久賦予一個友方單位+{medAtk}攻擊,,
+s_04002_name,,Longevity Pills,Diên Thọ Đan,延寿丸,延壽丸,,
+s_04002_des,,Give an ally +{medHp} Health permanently,Cho một đồng minh +{medHp} Máu vĩnh viễn,永久赋予一个友方单位+{medHp}生命值,永久賦予一個友方單位+{medHp}生命值,,
+s_04003_name,,Balance Pill,Thái Cực Đan,均衡丸,均衡丸,,
+s_04003_des,,Give an ally +{medAtk}/+{medHp} permanently,Cho một đồng minh +{medAtk}/+{medHp} vĩnh viễn,永久赋予一个友方单位+{medAtk}/+{medHp},永久賦予一個友方單位+{medAtk}/+{medHp},,
+s_04004_name,,Fortifying Pill,Kiên Cốt Đan,固守丸,固守丸,,
+s_04004_des,,Give an ally +{medAtk}/+{medHp} permanently and {taunt} until next turn,Cho một đồng minh +{medAtk}/+{medHp} vĩnh viễn và {taunt} cho đến lượt sau,永久赋予一个友方单位+{medAtk}/+{medHp}，并赋予{taunt}至下回合,永久賦予一個友方單位+{medAtk}/+{medHp}，並賦予{taunt}至下回合,,
+s_04005_name,,Soul Remigration Pill,Hoàn Hồn Đan,魂归丸,魂歸丸,,
+s_04005_des,,Give an ally <style.highlight_orange>{rb} with its maximum {atkStat}</style> until next turn,Cho một đồng minh <style.highlight_orange>{rb} với toàn bộ {atkStat}</style> cho đến lượt sau,赋予一个友方单位<style.highlight_orange>{rb}并以其最大{atkStat}</style>至下回合,賦予一個友方單位<style.highlight_orange>{rb}並以其最大{atkStat}</style>至下回合,,
+s_04006_name,,Dragon Scale Pill,Long Lân Đan,龙鳞丸,龍鱗丸,,
+s_04006_des,,Give an ally +{medAtk}/+{medHp} permanently and {safeguard} until next turn,Cho một đồng minh +{medAtk}/+{medHp} vĩnh viễn và {safeguard} cho đến lượt sau,永久赋予一个友方单位+{medAtk}/+{medHp}，并赋予{safeguard}至下回合,永久賦予一個友方單位+{medAtk}/+{medHp}，並賦予{safeguard}至下回合,,
+s_04007_name,,Awakening Pill,Giác Ngộ Đan,觉醒丸,覺醒丸,,
+s_04007_des,,Give an ally +{medAtk}/+{medHp} permanently and triggers its {dp},Cho một đồng minh +{medAtk}/+{medHp} vĩnh viễn và kích hoạt {dp} của nó,永久赋予一个友方单位+{medAtk}/+{medHp}并触发其{dp},永久賦予一個友方單位+{medAtk}/+{medHp}並觸發其{dp},,
+s_04008_name,,Life-Saving Pill,Bảo Mệnh Đan,救命丸,救命丸,,
+s_04008_des,,"Give an ally ""Ignore the first time this take fatal damage in battle"" until next turn","Cho một đồng minh ""Bỏ qua lần đầu tiên nhận sát thương gây tử vong"" cho đến lượt sau","赋予一个友方单位""在本场战斗中忽略首次致命伤害""至下回合",賦予一個友方單位“在本場戰鬥中忽略首次致命傷害”至下回合,,
+s_04009_name,,Ascencion Pill,Thăng Hoa Đan,飞升丸,飛升丸,,
+s_04009_des,,Double an ally stats until next turn,Tăng gấp đôi chỉ số của một đồng minh cho đến lượt sau,将一个友方单位的属性翻倍至下回合,將一個友方單位的屬性翻倍至下回合,,
+s_04010_name,,Five Skandhas Pill,Ngũ Uẩn Đan,五蕴丸,五蘊丸,,
+s_04010_des,,"Give an ally +{medAtk}/+{medHp} permanently and {safeguard}, {rb}, {cleave}, {taunt}, {pierce} until next turn","Cho một đồng minh +{medAtk}/+{medHp} vĩnh viễn và cho nó {safeguard}, {rb}, {cleave}, {taunt}, {pierce} đến lượt sau",永久赋予一个友方单位+{medAtk}/+{medHp}，并赋予{safeguard}、{rb}、{cleave}、{taunt}、{pierce}至下回合,永久賦予一個友方單位+{medAtk}/+{medHp}，並賦予{safeguard}、{rb}、{cleave}、{taunt}、{pierce}至下回合,,
+s_04011_name,,Laozi's Pills,Lão Tử Tiên Đan,太上老君丹,太上老君丹,,
+s_04011_des,,Give a <style.highlight_orange>Sun Wukong</style> +{medAtk}/+{medHp} permanently; or {safeguard} ; or {pierce}; or {cleave} until next turn,Cho <style.highlight_orange>Tôn Ngộ Không</style> +{medAtk}/+{medHp} vĩnh viễn; hoặc {safeguard} ;hoặc {pierce}; hoặc {cleave} cho đến lượt sau,赋予一个<style.highlight_orange>孙悟空</style>永久+{medAtk}/+{medHp}；或{safeguard}；或{pierce}；或{cleave}至下回合,賦予一個<style.highlight_orange>孫悟空</style>永久+{medAtk}/+{medHp}；或{safeguard}；或{pierce}；或{cleave}至下回合,,
+s_04012_name,,Raging Tiger Pill,Hổ Cuồng Đan,猛虎丸,猛虎丸,,
+s_04012_des,,Double an ally {atkStat} until next turn,Tăng gấp đôi {atkStat} cho đến lượt sau,将一个友方单位的{atkStat}翻倍至下回合,將一個友方單位的{atkStat}翻倍至下回合,,
+s_01001_name,,Promotion Reward,Phần Thưởng Thăng Cấp,晋阶奖励,晉階獎勵,,
+s_01001_des,,{conjure} a unit a Tier higher than your current {sanctum} tier,{conjure} một đơn vị cao hơn {sanctum} một Bậc,,,,
+s_04011_opt_stats,,Give a {champId} +{stats0}/+{stats1} permanently,Cho {champId} +{stats0}/+{stats1} vĩnh viễn,,,,
+s_04011_opt_tag,,Give a {champId} {keyword} until next turn,Cho {champId} {keyword} cho tới lượt sau,,,,
+s_054_opt,,Get 2 random Tier {number} units.,Nhận ngẫu nhiên 2 đơn vị Bậc {number},,,,
+s_050_opt,,"{remove} an ally, give its {stat_type} to a random ally","{remove} một đồng minh, đưa {stat_type} của nó cho một đồng minh khác",,,,

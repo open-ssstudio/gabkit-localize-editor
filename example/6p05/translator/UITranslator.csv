@@ -1,0 +1,259 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh),Chinese (Traditional)(zh-TW),Korean (South Korea)(ko-KR),Japanese (Japan)(ja-JP)
+mythic_shop,,Mythic Shop,Cửa hàng Thần Thoại,神话商店,神話商店,신화 상점,ミシックショップ
+mythic_pass,,Mythic Pass,Vé Thần Thoại,神话通行证,神話通行證,신화 패스,ミシックパス
+premium_mythic_pass,,Premium Mythic Pass,Vé Thần Thoại Thượng hạng,高级神话通行证,高級神話通行證,프리미엄 신화 패스,プレミアム・ミシックパス
+mythic_journey,,Mythic Journey,Hành trình Thần Thoại,神话之旅,神話之旅,신화 여정,ミシックジャーニー
+err_inefficient_currency,,You don't have enough to buy this.,Không đủ để mua.,你没有足够的资源购买此物品。,你沒有足夠的資源購買此物品。,재화가 부족합니다.,購入に必要な数が不足しています！
+err_god_not_unlocked,,"I am not your Patron, mortal. Offer me {coin_name} or {crystal_name} at the {mythic_shop} first.",Ta không phải Thần Bảo Hộ của ngươi. Hiến tế cho ta {coin_name} hoặc {crystal_name} tại {mythic_shop} đã.,凡人，我不是你的守护神。先在{mythic_shop}供奉{coin_name}或{crystal_name}。,凡人，我還不是你的守護神。先在{mythic_shop}供奉{coin_name}或{crystal_name}。,"나는 자선가가 아니다, 필멸자여. {coin_name} 또는 {crystal_name}을 {mythic_shop}에 있는 나에게 바치도록.",我はあなたの守護神ではない、定命の者よ。まず{mythic_shop}で{coin_name}または{crystal_name}を捧げよ。
+err_combat_data_not_found,,Data not found.,Không tìm thấy dữ liệu,数据未找到。,資料未找到。,데이터를 찾을 수 없습니다.,データが見つかりません。
+err_event_has_ended,,This event has ended.,Sự kiện đã kết thúc,此活动已结束。,此活動已結束。,해당 이벤트는 종료되었습니다.,このイベントは終了しました。
+err_internal_error,,"Something is wrong, try again later.","Có gì đó không đúng, vui lòng thử lại sau.",出现错误，请稍后再试。,發生錯誤，請稍後再試。,문제가 발생했습니다. 잠시 뒤에 다시 시도해 주세요.,エラーが発生しました。後でもう一度お試しください！
+err_event_not_enough_level_to_claim_reward,,Your Level is not enough to claim this.,Không đủ Cấp để nhận.,你的等级不足以领取此项目。,你的等級不足以領取此项目。,수령하기 위한 레벨에 아직 도달하지 못했습니다.,レベルが不足しているため、受け取れません。
+err_event_reward_already_claimed,,You already claimed this.,Đã nhận rồi.,已领取。,你已領取此项目。,이미 수령한 상품입니다.,すでに受け取っています。
+err_event_not_unlocked_premium,,Please buy the {premium_mythic_pass} to access this.,Hãy mua {premium_mythic_pass} để nhận được.,请购买{premium_mythic_pass}以解锁此内容。,請購買{premium_mythic_pass}以解鎖此内容。,{premium_mythic_pass}를 구매해 이용할 수 있습니다.,これにアクセスするには、{premium_mythic_pass}を購入してください！
+err_event_invalid_reward_index,,"Something is wrong, try again later.","Có gì đó không đúng, thử lại sau.",出现错误，请稍后重试。,發生錯誤，請稍後再試。,문제가 발생했습니다. 잠시 뒤에 다시 시도해 주세요.,エラーが発生しました。後でもう一度お試しください！
+err_not_modified,,"Something is wrong, try again later.","Có gì đó không đúng, thử lại sau.",出现错误，请稍后重试。,發生錯誤，請稍後再試。,문제가 발생했습니다. 잠시 뒤에 다시 시도해 주세요.,エラーが発生しました。後でもう一度お試しください！
+err_not_implemented,,This is a work in progress.,Đang trong quá trình phát triển.,此功能正在开发中。,此功能正在開發中。,아직 개발 중인 콘텐츠입니다.,開発中のコンテンツです。
+err_action_has_no_meaning,,Your action is not legible,Hành động không hợp lệ,无效操作,无效操作,아무 효과 없는 행동입니다.,無効な操作です！
+err_inventory_already_unlock,,You already have this.,Đã sở hữu,已拥有。,你已擁有。,이미 보유하고 있습니다.,すでに所持しています。
+err_unknown_error_,,"Something is wrong, try again later.","Có gì đó không đúng, thử lại sau.",出现错误，请稍后再试。,發生錯誤，請稍後再試。,문제가 발생했습니다. 잠시 뒤에 다시 시도해 주세요.,エラーが発生しました。後でもう一度お試しください！
+err_unknown_error,,Unknown Error: {0},Lỗi: {0},未知错误：{0},未知錯誤：{0},알 수 없는 오류: {0},不明なエラー：{0}
+ccy_coin_name,,Coins,Xu,金币,金幣,코인,コイン
+ccy_crystal_name,,Crystals,Tinh thể,水晶,水晶,크리스탈,クリスタル
+ccy_ticket_name,,Tickets,Vé,门票,門票,티켓,チケット
+ccy_coin_des,,"Coins are used to offer to Gods and purchase Emote in the Mythic Shop.\nEarn Coin by completing battles , or find them as rewards in Mythic Journey and Mythic Pass.",Xu dùng để mua Thần Bảo Hộ và Biểu cảm trong Cửa Hàng Thần Thoại.\nNhận Xu bằng cách hoàn thành trận đấu hoặc nhận từ quà Hành Trình Thần Thoại và Vé Thần Thoại.,金币用于向神明供奉及在神话商店购买表情。\n完成战斗可获得金币，也可在神话之旅及神话通行证奖励中找到。,金幣用于向神明供奉及在神話商店購買表情。\n完成戰鬥可獲得金幣，也可在神話之旅及神話通行證獎勵中找到。,"코인은 신화 상점에서 신에게 바치거나, 감정 표현을 구매하는 데에 사용할 수 있습니다.\n전투, 신화 여정, 혹은 신화 패스를 완료해 코인을 모을 수 있습니다.",コインは神への供物として使用する、またはミシックショップでのエモート購入に使用します。\n戦闘の完了、またはミシックジャーニーやミシックパスの報酬で獲得できます。
+ccy_crystal_des,,"Crystals are used to buy Patron God, Emote and Strike in the Mythic Shop. Get Crystal in Mythic Journey and Mythic Pass, or purchase from Mythic Shop with real money.","Tinh Thể dùng để mua Thần Bảo Hộ, Biểu cảm và Chưởng lực trong Cửa Hàng Thần Thoại. Nhận Tinh Thể trong Hành Trình Thần Thoại và Vé Thần Thoại, hoặc mua từ Cửa Hàng Thần Thoại.",水晶用于在神话商店购买守护神、表情及攻击特效。可从神话之旅和神话通行证获得，或以真实货币购买。,水晶用于在神話商店購買守護神、表情及攻擊特效。可从神話之旅和神話通行證獲得，或以真實貨幣購買。,"크리스탈은 신, 감정 표현, 그리고 결정타를 구매하는 데에 사용할 수 있습니다. 크리스탈은 신화 여정, 신화 패스에서 획득하거나, 신화 상점에서 결제할 수 있습니다.",クリスタルはミシックショップで守護神、エモート、ストライクの購入に使用します。ミシックジャーニーやミシックパスで獲得するか、課金で購入できます。
+ccy_ticket_des,,Tickets are used to enter Ranked games. You can buy Tickets at the Mythic Shop or claim them in your Mythic Journey and Mythic Pass. You also get 2 Tickets every 24 hours,Vé dùng để chơi Xếp hạng. Bạn có thể mua Vé trong Cửa Hàng Thần Thoại hoặc nhận từ Hành Trình Thần Thoại và Vé Thần Thoại. Bạn có thể nhận 2 Vé mỗi 24h.,门票用于进入排位游戏。可在神话商店购买，或从神话之旅和神话通行证中领取。每24小时可免费获得2张门票。,門票用于進入排位遊戲。可在神話商店購買，或从神話之旅和神話通行證中领取。每24小時可免費獲得2張門票。,"티켓은 경쟁전의 입장표이며, 신화 상점에서 구매하거나 신화 여정, 신화 패스에서 획득할 수 있습니다. 또, 24시간마다 2개씩 무료로 지급됩니다.",チケットはランク戦への参加に使用します。ミシックショップで購入するか、ミシックジャーニーやミシックパスで獲得できます。また、24時間ごとに2枚配布されます。
+display_name_change_too_soon,,Your display name can be changed every {0} days. You will be able to change it again on {1},Bạn có thể đổi Tên hiển thị mỗi {0} ngày. Có thể đổi tên sau {1} ngày.,你的显示名称每{0}天可更改一次，下次可更改时间为{1},你的顯示名称每{0}天可更改一次，下次可更改時間為{1},표시 이름은 {0}일마다 바꿀 수 있습니다. 현재 이름을 바꿀 수 있는 날짜는 {1}입니다.,表示名は{0}日ごとに変更できます。次回の変更可能日は{1}です。
+display_name_change_warning,,You are about to change your display name to <#FF5A4D><size=120%><i>{0}</i></size></color>.\nYou will not be able to change your username again for {1} days,Xác nhận đổi Tên hiển thị thành <#FF5A4D><size=120%><i>{0}</i></size></color>.\nBạn sẽ không thể đổi tên trong {1} ngày.,你即将将显示名称更改为<#FF5A4D><size=120%><i>{0}</i></size></color>。\n更改后{1}天内无法再次修改,你即將將顯示名称更改為<#FF5A4D><size=120%><i>{0}</i></size></color>。\n更改后{1}天内無法再次修改,표시 이름을 <#FF5A4D><size=120%><i>{0}</i></size></color>(으)로 변경합니다.\n이름을 변경하면 {1}일 동안 다시 변경할 수 없습니다.,表示名を<#FF5A4D><size=120%><i>{0}</i></size></color>に変更しようとしています。\n{1}日間にユーザー名を再変更できません。
+invalid_display_name,,"Display name must be 6-24 characters long, and cannot contain special characters.",Tên hiển thị phải dài từ 6-24 kí tự và không thể chứa kí tự đặc biệt.,显示名称须为6至24个字符，且不可包含特殊字符。,顯示名称須為6至24个字符，且不可包含特殊字符。,"표시 이름은 6~24자 내여야 하며, 특수문자를 포함할 수 없습니다.",表示名は6〜24文字で、特殊文字は使用できません。
+warning,,Warning,Cảnh Báo,警告,警告,경고,警告
+error,,Error,Lỗi,错误,錯誤,오류,エラー
+unexpected_error_title,,Unexpected Error,Lỗi Không Lường Trước,意外错误,意外錯誤,예기치 못한 오류,予期しないエラー
+first_purchase_bonus,,1st Purchase +{0},Mua lần đầu +{0},首次购买+{0},首次購買+{0},첫 번째 구매 +{0},初回購入 +{0}
+base_bonus,,Bonus +{0},Khuyến mãi +{0},额外+{0},額外+{0},보너스 +{0},ボーナス +{0}
+feat_shop,,Mythic Shop,Cửa hàng Thần Thoại,神话商店,神話商店,신화 상점,ミシックショップ
+feat_mythic_pass,,Mythic Pass,Vé Thần Thoại,神话通行证,神話通行證,신화 패스,ミシックパス
+feat_lobby_name,,Lobby,Sảnh,大厅,大廳,로비,ロビー
+feat_season,,Season,Mùa Giải,赛季,賽季,시즌,シーズン
+feat_collection,,Collection,Bộ Sưu Tập,收藏,收藏,컬렉션,コレクション
+battle,,Battle,Đấu,战斗,戰鬥,전투,戦闘
+ranked,,Ranked,Xếp hạng,段位,段位,경쟁전,ランク
+normal,,Normal,Thường,普通,普通,일반,普通
+loadout,,Loadout,Trang Bị,配置,配置,로드아웃,ロードアウト
+patch_notes,,Patch Notes,Thông tin cập nhật,版本更新,版本更新,패치 이력,パッチノート
+settings,,Settings,Cài đặt,设置,設定,설정,設定
+rulebook,,Rulebook,Hướng dẫn,规则手册,規則手冊,규칙서,ルールブック
+patron_gods,,Patron God,Thần Bảo Hộ,守护神,守護神,신,守護神
+units,,Units,Đơn Vị,单位,單位,유닛,ユニット
+spells,,Spells,Phép,法术,法術,주문,スペル
+volume,,Volume,Âm lượng,音量,音量,볼륨,音量
+game_settings,,Game Settings,Cài đặt game,游戏设置,遊戲設定,게임 설정,ゲーム設定
+language,,Language,Ngôn ngữ,语言,語言,언어,言語
+camera_shake,,Camera Shake,Lắc màn hình,镜头震动,镜头震動,카메라 흔들림,画面振動
+vibration,,Vibration,Rung,震动,震動,진동,バイブレーション
+account,,Account,Tài khoản,账号,帳號,계정,アカウント
+others,,Others,Khác,其他,其他,기타,その他
+report_bugs,,Report Bugs,Báo lỗi,举报问题,舉報Bug,버그 제보,不具合報告
+btn_change,,Change,Thay đổi,更改,更改,변경,変更
+profile,,Profile,Hồ sơ,档案,個人資料,프로필,プロフィール
+stats,,Stats,Thông số,数值,數值,스탯,ステータス
+history,,History,Lịch sử đấu,历史,歷史,기록,履歴
+avatar,,Avatar,Hình đại diện,头像,頭像,아바타,アバター
+frame,,Frame,Khung,边框,邊框,프레임,フレーム
+title,,Title,Danh hiệu,称号,稱號,칭호,タイトル
+btn_in_use,,In Used,Đang dùng,使用中,使用中,사용 중,使用中
+btn_equip,,Equip,Trang Bị,装备,裝備,장착,装備
+match_history,,Match History,Lịch sử đấu,对局记录,对局记录,매치 이력,対戦履歴
+turn,,Turn,Lượt,回合,回合,차례,ターン
+rating,,Rating,Điểm hạng,积分,積分,등급,レーティング
+level,,Level,Cấp,等级,等級,레벨,レベル
+next_level,,Next Level,Cấp tiếp theo,下一等级,下一等級,다음 레벨,次のレベル
+show_completed_quest,,Show completed quests,Hiện đã hoàn thành,显示已完成任务,顯示已完成任務,완료한 퀘스트 보기,クリア済みクエストを表示
+quests,,Quests,Nhiệm vụ,任务,任務,퀘스트,クエスト
+rewards,,Rewards,Phần thưởng,奖励,獎勵,보상,報酬
+daily_quests,,Daily Quests,Nhiệm vụ ngày,每日任务,每日任務,일일 퀘스트,日次クエスト
+weekly_quests,,Weekly Quests,Nhiệm vụ tuần,每周任务,每週任務,주간 퀘스트,週次クエスト
+seasonal_quests,,Objectives,Mục tiêu,目标,目標,목표,目標
+reset_in,,Reset in,Làm mới trong,重置倒计时,重置倒计時,초기화까지,リセットまで
+emote,,Emote,Biểu cảm,表情,表情,감정 표현,エモート
+strike,,Strike,Chưởng Lực,攻击特效,攻擊特效,결정타,ストライク
+resources,,Resources,Tài nguyên,资源,资源,자원,資源
+favors,,Favors,Ưu Đãi,供奉,供奉,도움,Favors
+free,,Free,Miễn phí,免费,免費,무료,無料
+select_emote,,Select an Emote,Chọn một Biểu cảm,选择表情,選擇表情,감정 표현을 선택하세요.,エモートを選択
+victory,,Victory,Chiến thắng,胜利,勝利,승리,勝利
+defeat,,Defeat,Thất bại,失败,失敗,패배,敗北
+draw,,Draw,Hòa,平局,平局,무승부,引き分け
+start_of_battle,,Start of battle,Bắt đầu trận,战斗开始时,戰鬥開始時,전투 시작,戦闘開始
+god,,Patron God,Thần Bảo Hộ,守护神,守護神,신,守護神
+continue,,Continue,Tiếp Tục,继续,繼續,계속하기,続ける
+instant_reward,,Instant Reward,Nhận Ngay,即时奖励,即時獎勵,즉각 보상,即時報酬
+claim_all,,Claim All,Nhận Tất Cả,全部领取,全部領取,전부 획득하기,すべて受け取る
+unlock_premium,,Unlock Premium,Mở Vé Thượng Hạng,解锁高级版,解鎖高級版,프리미엄 해금,プレミアム解放
+premium_benefit,,"<sprite name=decor_24"" color=#72470D> Benefit: <color=#3366B0>+1<sprite name=icon_ticket>Ticket Discount</color>","<sprite name=decor_24"" color=#72470D> Quyền lợi : <color=#3366B0>+1 lần giảm giá Vé<sprite name=icon_ticket></color>","<sprite name=decor_24"" color=#72470D>特权：<color=#3366B0>+1<sprite name=icon_ticket>门票折扣</color>","<sprite name=decor_24"" color=#72470D>特權：<color=#3366B0>+1<sprite name=icon_ticket>門票折扣</color>","<sprite name=decor_24"" color=#72470D> 이점: <color=#3366B0>+1<sprite name=icon_ticket>티켓 할인</color>","<sprite name=decor_24"" color=#72470D>特典：<color=#3366B0>+1<sprite name=icon_ticket>チケット割引</color>"
+premium_value,,Value,Trị giá,价值,价值,가치,価値
+premium_pass_info,,Purchase <color=#3366B0>Premium Pass</color> and complete missions to receive all of these rewards:,Mua <color=#3366B0>Premium Pass</color> và hoàn thành Nhiệm vụ để nhận các phần thưởng sau:,购买<color=#3366B0>高级通行证</color>并完成任务以获得所有奖励：,購買<color=#3366B0>高級通行證</color>并完成任務以獲得所有獎勵：,<color=#3366B0>프리미엄 패스</color>를 구매하고 임무를 완수해 다음 보상을 획득하세요:,<color=#3366B0>プレミアムパス</color>を購入し、ミッションを達成すると、以下の報酬をすべて獲得できます。
+premium_instant_info,,Receive these rewards immediately when purchase,Nhận các phần thưởng này ngay sau khi mua:,购买后立即获得这些奖励,購買后立即獲得这些獎勵,구매 시 즉시 다음 보상을 얻을 수 있습니다.,購入時にこちらの報酬が即時獲得できます
+button_purchase,,Purchase,Mua Ngay,购买,購買,구매,購入
+realm_bound,,<#D46C17><size=36>Realm Bound</color></size>\nToggling this on will guarantee this Realm to be in your games,<#D46C17><size=36>Khoá Tộc</color></size>\nBật để đảm bảo tộc này sẽ xuất hiện trong các trận đấu của ngươi,<#D46C17><size=36>神域锁定</color></size>\n开启后可保证该神域出现在你的游戏中,<#D46C17><size=36>神域鎖定</color></size>\n開啟後可保證該神域出現在你的遊戲中。,<#D46C17><size=36>세계 결속</color></size>\n활성화 시 이 세계관이 게임에 확정적으로 등장합니다.,<#D46C17><size=36>領域固定</color></size>\n有効にすると、この領域が必ずゲームに出現します
+hide_ui,,Hide UI,Ẩn giao diện,隐藏界面,隱藏界面,UI 숨기기,UIを非表示
+tap_on_blank,,Tap on any blank space to close,Chạm vào khoảng trống để tắt,点击任意空白处关闭,點擊任意空白处關閉,화면의 빈 공간을 터치해 닫으세요,空白部分をタップして閉じます。
+your_rank,,Rank,Hạng,段位,段位,랭크,ランク
+your_ranking_this_season,,Your Rank this Season,Hạng của bạn Mùa này,本赛季段位,本賽季段位,이번 시즌의 랭크,今シーズンのランク
+last_update,,Last update,Lần cuối cập nhật,上次更新,上次更新,마지막 업데이트,最終更新
+next_update,,Next update,Lần cập nhật tiếp theo,下次更新,下次更新,다음 업데이트,次回更新
+leaderboard,,Leaderboard,Bảng Xếp Hạng,排行榜,排行榜,리더보드,ランキング
+empty_match_history,,No matches found,Không tìm thấy trận đấu,暂无对局记录,暫無對局記錄,매치 없음,対戦履歴が見つかりません。
+stats_highest_rating,,Highest rating,Điểm hạng cao nhất,最高积分,最高積分,최상위 등급,最高レート
+stats_victories,,Victories,Chiến thắng,胜场,勝場,승리,勝利数
+stats_defeats,,Defeats,Thất bại,败场,敗場,패배,敗北数
+stats_total_game,,Total games,Tổng số trận,总游戏场次,總遊戲場次,총 게임,総プレイ数
+stats_win_rate,,Win rate,Tỉ lệ thắng,胜率,勝率,승률,勝率
+stats_time_played,,Time played,Thời gian đã chơi,游玩时间,游玩時間,플레이 시간,プレイ時間
+stats_total_battles_won,,Total battles won,Tổng số trận chiến đã thắng,总胜利场次,总勝利場次,승리한 전투,総勝利数
+stats_avg_battles_won,,Average battles won,Trung bình số trận chiến đã thắng,平均胜利场次,平均勝利場次,평균 전투 승리 수,平均勝利数
+stats_most_used_realm,,Most used realm,Tộc sử dụng nhiều nhất,最常使用神域,最常使用神域,가장 많이 사용한 세계관,最も使用した領域
+stats_most_used_patron_god,,Most used Patron God,Thần Bảo Hộ sử dụng nhiều nhất,最常使用守护神,最常使用守護神,가장 많이 사용한 신,最も使用した守護神
+stats_players_eliminated,,Players eliminated by your boards,Người chơi bị loại bởi đội hình của bạn,被你的阵容淘汰的玩家数,被你的陣容淘汰的玩家数,쓰러트린 플레이어,自分の盤面で倒したプレイヤー数
+game_tab,,Game,Trò chơi,游戏,遊戲,게임,ゲーム
+bgm,,BGM,Nhạc nền,背景音乐,背景音樂,배경 음악,BGM
+sfx,,SFX,Hiệu ứng,音效,音效,효과음,効果音
+tap_to_play,,Tap to Play,Bắt đầu chơi,点击开始游玩,點擊開始游玩,터치해 플레이,タップしてプレイ
+unlock_sanctum_spell,,Progress your Mythic Journey to unlock,Tăng tiến Hành Trình Thần Thoại để mở khóa,推进神话之旅以解锁,推進神话之旅以解鎖,신화 여정을 이어나가 해금하세요.,ミシックジャーニーを進めて解放
+unlock_celestial_medicine,,This will be unlock along with Shenzhou Realm,Tiên Đan sẽ được mở khóa cùng với Tộc Shenzhou,此内容将随神州神域一同解锁,此內容將随神州神域一同解鎖,신주 세계관과 함께 해금됩니다.,これは神州領域と同時に解放されます
+sanctum_spells,,Sanctum Spells,Phép Thánh Đền,圣所法术,聖所法術,성소 주문,聖域スペル
+celestial_medicines,,Celestial Medicines,Tiên Đan,仙丹,仙丹,천상약,仙丹
+btn_end_turn,,End Turn,Kết Lượt,结束回合,結束回合,차례 마치기,ターン終了
+btn_activate,,Activate,Kích Hoạt,激活,激活,발동,発動
+sanctum_units,,Sanctum Units,Đơn Vị trong Thánh Đền,圣所单位,聖所單位,성소 유닛,聖域のユニット
+cannot_scout,,Cannot Scout until Turn 3,Không thể Do Thám cho đến lượt 3,第3回合前无法侦察,第3回合前無法偵察,3번째 차례까지 고용 불가,3ターン目までスカウト不可
+copied_to_clipboard,,Copied to clipboard,Đã sao chép vào bộ nhớ,已复制到剪贴板,已複製到剪貼板,클립보드에 복사 완료,クリップボードにコピーしました。
+realms_in_battle,,Realms in this game,Tộc trong trận này,本局神域,本局神域,이번 게임의 세계관,本ゲームの領域
+btn_join,,Join,Tham gia,加入,加入,참가,参加
+new_realm,,New Realm,Tộc Mới,新神域,新神域,새 세계관,"新しい領域
+"
+new_feature,,New Feature,Mở Khóa,新功能,新功能,신기능,新機能
+ticket_discount_title,,Ticket Discount,Giảm Giá Vé,门票折扣,門票折扣,티켓 할인,チケット割引
+ticket_discount_des,,Selecting this Patron God for a Ranked Game will reduce the <sprite name=icon_ticket>Ticket cost by 1.,Chọn Thần Bảo Hộ này sẽ giảm giá vé yêu cầu xuống còn 1 vé.,在排位游戏中选择此守护神可将<sprite name=icon_ticket>门票费用减少1。,在排位遊戲中選擇此守護神可將<sprite name=icon_ticket>門票費用減少1。,경쟁전에 이 신을 선택하면 <sprite name=icon_ticket>티켓의 가격이 1 할인됩니다.,この守護神をランク戦で選択すると、<sprite name=icon_ticket>チケットが1枚減少する。
+err_unauthorized,,Unauthorized,Không có quyền truy cập,未授权,未授權,비허가,認証エラー
+err_expired_session,,Your session has expired.\n Please log in again.,Phiên truy cập của bạn đã hết hạn.\nVui lòng đăng nhập lại,你的登录已过期。\n请重新登录。,你的登錄已过期。\n請重新登录。,세션이 만료되었습니다.\n다시 로그인을 시도해 주세요.,セッションの有効期限が切れました。\n再度ログインしてください！
+feat_god_power,,God's Power,Quyền Năng của Thần,神明之力,神明之力,신의 능력,神の力
+feat_scouting,,Scout,Do Thám,侦察,偵察,고용,スカウト
+btn_read,,Read,Đọc,阅读,閱讀,읽기,詳細
+btn_abandon,,Abandon,Bỏ Cuộc,放弃,放棄,버리기,放棄
+btn_save_and_exit,,Save and Exit,Lưu và Thoát,保存并退出,保存并退出,저장 후 종료,保存して終了
+journey_des,,Earn EXP from battles to progress your Journey and earn your rightful rewards,Nhận kinh nghiệm từ các trận đấu để tăng tiến Hành Trình và nhận các phần thưởng xứng đáng,通过战斗获得经验值以推进你的旅程并获得应得的奖励,通过戰鬥獲得經驗值以推進你的旅程并獲得应得的獎勵,전투를 통해 EXP를 얻어 여정을 나아가고 보상을 획득하세요.,戦闘でEXPを獲得し、ジャーニーを進めて報酬を手に入れましょう！
+player_profile,,Player Profile,Hồ Sơ Người Chơi,玩家档案,玩家档案,플레이어 프로필,プレイヤープロフィール
+go_to_shop,,Go to Shop,Đến Cửa Hàng,前往商店,前往商店,상점으로 이동,ショップへ
+shuffle_favourite,,Shuffle Favourite,Ngẫu nhiên Yêu Thích,随机常用,隨機常用,즐겨찾기 섞기,お気に入りをシャッフル
+btn_favourite,,Favourite,Yêu Thích,常用,常用,즐겨찾기,お気に入り
+unspent_gold_title,,Unspent Gold,Vàng Còn Dư,剩余金币,剩餘金幣,사용하지 않은 골드,未使用のゴールド
+unspent_gold_des,,You will not keep any unspent <sprite name=icon_gold><#E0A23F>Gold.</color>,Ngươi sẽ không giữ lại <sprite name=icon_gold><#E0A23F>Gold.</color> chưa sử dụng,你将失去所有未花费的<sprite name=icon_gold><#E0A23F>金币。</color>,你將失去所有未花費的<sprite name=icon_gold><#E0A23F>金幣。</color>,사용하지 않은 <sprite name=icon_gold><#E0A23F>골드</color>는 버려집니다.,未使用の<sprite name=icon_gold><#E0A23F>ゴールド</color>は持ち越されません。
+Are you sure you want to end your turn?,,,Ngươi sẽ không giữ lại <sprite name=icon_gold><#E0A23F>Vàng</color> còn dư. \nNgươi có chắc muốn kết lượt?,确定要结束回合吗？,确定要结束回合吗？,정말 차례를 마치시겠나요?,ターンを終了しますか？
+dont_show_again,,Don't show again this game,Không hiển thị lại trận này,本局不再显示,本局不再顯示,이번 게임에서 다시 보이지 않기,このゲームでは今後表示しません
+not_enough_gold,,Not enough <sprite name=icon_gold><#E0A23F>Gold</color>,Không đủ <sprite name=icon_gold><#E0A23F>Vàng</color>,<sprite name=icon_gold><#E0A23F>金币</color>不足,<sprite name=icon_gold><#E0A23F>金幣</color>不足,<sprite name=icon_gold><#E0A23F>골드</color> 부족,<sprite name=icon_gold><#E0A23F>ゴールド</color>が不足しています。
+btn_confirm,,Confirm,Xác nhận,确认,確認,확인,確認
+btn_cancel,,Cancel,Hủy,取消,取消,취소,キャンセル
+title_warning,,Warning,Cảnh Báo,警告,警告,경고,警告
+are_you_sure,,Are you sure?,Bạn có chắc không?,确定吗？,确定吗？,확실하신가요?,よろしいですか？
+are_you_sure_skip_tutorial,,Are you sure you want to skip the Trial?,Bạn có chắc muốn bỏ qua Thử Thách?,确定要跳过试炼吗？,确定要跳過試煉吗？,정말 튜토리얼을 건너뛰시겠나요?,試練をスキップしますか？
+title_confirm,,Confirm,Xác Nhận,确认,確認,확인,確認
+err_no_charge,,No charges left,Hết tích trữ,已无剩余次数,已无剩餘次数,사용 불가,使用回数が残っていません。
+err_power_locked,,Power is locked,Quyền năng đã bị khóa,神明之力已锁定,神明之力已鎖定,능력 잠김,能力はロックされています。
+btn_power_lock,,Unlock on turn 3,Mở khóa ở lượt 3,第3回合解锁,第3回合解鎖,3번째 차례에 해금,3ターン目に解放します。
+sanctum_unit_rate,,Sanctum Unit's Rate,Tỉ lệ các đơn vị của Thánh Đền,圣所单位出现率,聖所單位出現率,성소 유닛 등급,聖域ユニット出現率
+btn_accept_victory,,Accept Victory,Chấp nhận Chiến Thắng,接受胜利,接受勝利,승리하고 마치기,勝利を確定
+btn_enter_survival,,Enter Survival,Vào Sinh Tồn,进入生存模式,進入生存模式,서바이벌에 진입하기,サバイバルに入る
+survived_rounds,,Survived Rounds,Lượt Sinh Tồn,存活轮数,存活輪數,생존한 라운드,生存ラウンド数
+total_victory,,Total Victories,Tổng lượt thắng,总胜场,总勝場,총 승리,総勝利数
+turn_x,,Turn {number},Lượt {number},第{number}回合,第{number}回合,{number}번째 차례,ターン{number}
+survival_mode,,Survival Mode,Sinh Tồn,生存模式,生存模式,서바이벌 모드,サバイバルモード
+remaining_live,,Remaining Lives,Số mạng còn lại,剩余生命,剩餘生命,남은 목숨,残りライフ
+recover,,Recover 1,Hồi lại 1,恢复1条,恢复1条,1개 회복,ライフを1回復
+recover_des,,You recover 1 Life on Turn 3 if you have lost at least one Battle,Bạn được hồi 1 Mạng ở lượt 3 nếu trước đó đã thua ít nhất 1 lượt,若你在第3回合前至少输掉一场战斗，你将在第3回合恢复1条生命,若你在第3回合前至少輸掉一場戰鬥，你將在第3回合恢复1条生命,최소 한 번의 전투에서 패배했다면 3번째 차례에 목숨을 1 회복합니다.,1回以上敗北している場合、3ターン目にライフを1回復します。
+new_game_selection_des,,<color=#3BC6FF>Accept Victory:</color>\n+{number}<sprite name=icon_coin>,<color=#3BC6FF>Chấp nhận Chiến Thắng:</color>\n+{number}<sprite name=icon_coin>,<color=#3BC6FF>接受胜利：</color>\n+{number}<sprite name=icon_coin>,<color=#3BC6FF>接受勝利：</color>\n+{number}<sprite name=icon_coin>,<color=#3BC6FF>승리하고 마치기:</color>\n+{number}<sprite name=icon_coin>,<color=#3BC6FF>勝利の確定：</color>\n+{number}<sprite name=icon_coin>
+new_ranked_game_selection_des,,<color=#3BC6FF>Accept Victory:</color>\n+{number} Rating\n+{number2}<sprite name=icon_coin>,<color=#3BC6FF>Chấp nhận Chiến Thắng:</color>\n+{number} Điểm Xếp Hạng\n+{number2}<sprite name=icon_coin>,<color=#3BC6FF>接受胜利：</color>\n+{number}积分\n+{number2}<sprite name=icon_coin>,<color=#3BC6FF>接受勝利：</color>\n+{number}積分\n+{number2}<sprite name=icon_coin>,<color=#3BC6FF>승리하고 마치기:</color>\n+{number} 등급\n+{number2}<sprite name=icon_coin>,<color=#3BC6FF>勝利の確定：</color>\n+{number}レーティング\n+{number2}<sprite name=icon_coin>
+enter_survival_selection_des,,<color=#FE4D33>Survive {number} more rounds:</color>\n{number_min} - {number_max}<sprite name=icon_coin>,<color=#FE4D33>Sống sót thêm {number} lượt:</color>\n{number_min} - {number_max}<sprite name=icon_coin>,<color=#FE4D33>再存活{number}轮：</color>\n{number_min} - {number_max}<sprite name=icon_coin>,<color=#FE4D33>再存活{number}輪：</color>\n{number_min} - {number_max}<sprite name=icon_coin>,<color=#FE4D33>{number} 라운드 더 생존하기:</color>\n{number_min} - {number_max}<sprite name=icon_coin>,<color=#FE4D33>あと{number}ラウンド生存：</color>\n{number_min} - {number_max}<sprite name=icon_coin>
+enter_ranked_survival_selection_des,,<color=#FE4D33>Survive {number} more rounds:</color>\n{number_min} - {number_max} Rating\n{number_min2} - {number_max2}<sprite name=icon_coin>,<color=#FE4D33>Sống sót thêm {number} lượt:</color>\n{number_min} - {number_max} Điểm Xếp Hạng\n{number_min2} - {number_max2}<sprite name=icon_coin>,<color=#FE4D33>再存活{number}轮：</color>\n{number_min} - {number_max}积分\n{number_min2} - {number_max2}<sprite name=icon_coin>,<color=#FE4D33>再存活{number}輪：</color>\n{number_min} - {number_max}積分\n{number_min2} - {number_max2}<sprite name=icon_coin>,<color=#FE4D33>{number} 라운드 더 생존하기:</color>\n{number_min} - {number_max} 등급\n{number_min2} - {number_max2}<sprite name=icon_coin>,<color=#FE4D33>あと{number}ラウンド生存：</color>\n{number_min} - {number_max}レーティング\n{number_min2} - {number_max2}<sprite name=icon_coin>
+dont_show_again,,Don't show again this game,Không hiển thị lại trận này,本局不再显示,本局不再顯示,이번 게임에 다시 보이지 않기,このゲームでは今後表示しません。
+abandon_the_game,,Abandon the game?,Bỏ cuộc trận này?,放弃本局游戏？,放棄本局遊戲？,게임을 포기할까요?,ゲームを放棄しますか？
+abandon_the_game_ranked,,Abandon the game? Rating change: {0},Bỏ cuộc trận này? Thay đổi điểm hạng: {0},放弃本局游戏？积分变化：{0},放棄本局遊戲？積分变化：{0},게임을 포기할까요? 등급 변경: {0},ゲームを放棄しますか？レーティングの変更：{0}
+btn_back_to_lobby,,Back to Lobby,Về lại Sảnh,返回大厅,返回大廳,로비로 돌아가기,ロビーへ戻る
+locked_for,,Locked for,Khóa trong,锁定剩余,鎖定剩餘,잠김:,ロック中
+current_rank,,Current: Rank {number},Hiện tại: Cấp {number},当前段位：{number},當前段位：{number},현재: {number} 랭크,現在：ランク{number}
+rank,,Rank {number},Cấp {number},段位{number},段位{number},{number} 랭크,ランク{number}
+linked_card,,Linked Card,Bài liên quan,关联牌,關聯牌,연결된 카드,連携カード
+btn_buy,,Buy,Mua,购买,購買,구매,購入
+btn_sell_for,,Sell for,Bán lấy,出售价,出售價,판매가:,売却
+btn_deploy,,Deploy,Triển khai,部署,部署,배치,配置
+btn_cast,,Cast,Thi triển,施放,施放,시전,使用
+profit_speed_up,,Unlock <#ECBB60>x3 speed</color> in battle,Mở khóa <#ECBB60>x3 tốc độ</color> trong trận,解锁战斗中的<#ECBB60>3倍速</color>,解鎖戰鬥中的<#ECBB60>3倍速</color>,전투에서 <#ECBB60>x3 속도</color> 해금,戦闘中に<#ECBB60>3倍速</color>を解放します
+profit_skip_ads,,<#ECBB60>Skip Ads</color> every where,<#ECBB60>Bỏ qua quảng cáo</color> ở mọi nơi,随时<#ECBB60>跳过广告</color>,随時<#ECBB60>跳過廣告</color>,어디서든 <#ECBB60>광고 건너뛰기</color>,<#ECBB60>広告スキップ</color>（全体）
+chronos_pack,,Chronos Pack,Gói Thời Không,时间包,時間包,크로노스 팩,クロノスパック
+temp_skip_ads,,Temporary Chronos,Gói Thời Không tạm thời,临时时间控制,临時時間控制,임시 크로노스,一時クロノス
+temp_skip_ads_des,,Watch Ads to gain Time Control this game?,Xem quảng cáo để nhận Điều khiển Tốc độ trong trận này,观看广告以获得本局游戏的时间控制权？,觀看廣告以獲得本局遊戲的時間控制權？,이번 게임에서 시간 제어를 사용하기 위해 광고를 시청하시겠나요?,広告を視聴して、このゲームで時間操作を獲得しますか？
+available,,Available,Hiện có,可用,可用,가능,利用可能
+btn_watch_ads,,Watch Ads,Xem quảng cáo,观看广告,觀看廣告,광고 보기,広告を見る
+recruit_phase,,Recruit Phase,Chiêu mộ,招募阶段,招募階段,고용 단계,リクルートフェーズ
+battle_phase,,Battle Phase,Chiến đấu,战斗阶段,戰鬥階段,전투 단계,バトルフェーズ
+btn_rate_us,,Rate,Đánh giá,评分,評分,평가,評価
+rate_us_des,,Rate your experience below,Đánh giá trải nghiệm của bạn,请在下方为你的体验评分,請在下方為你的體驗評分,게임을 아래에 평가해 주세요.,体験を評価してください。
+shopkeeper,,Shopkeeper,Gấp đôi Xu,店主,店主,상인,ショップ店主
+x2_coin_end_game,,"Watch ads to double the <sprite name=""icon_coin""> Coins (Current Coins:{number} <sprite name=""icon_coin"">)","Xem quảng cáo để nhận gấp đôi <sprite name=""icon_coin""> Xu (Hiện có: {number} <sprite name=""icon_coin"">)","观看广告将<sprite name=""icon_coin"">金币翻倍（当前金币：{number}<sprite name=""icon_coin"">）","觀看廣告將<sprite name=""icon_coin"">金幣翻倍（當前金幣：{number}<sprite name=""icon_coin"">）","광고를 보고 <sprite name=""icon_coin""> 코인 (현재 코인:{number} <sprite name=""icon_coin"">) 을 두 배로 얻어가세요.","広告を視聴してコインを2倍にします（現在：{number}<sprite name=""icon_coin"">）"
+season_end_date,,End date: {month}/{day}/{year},Ngày kết thúc: {day}/{month}/{year},截止日期：{month}/{day}/{year},截止日期：{month}/{day}/{year},종료일: 2026년 3월 31일,終了日：2026年3月31日
+permanent,,Permanent,Vĩnh viễn,永久,永久,영구적,永久
+30_days,,30 Days,30 ngày,30天,30天,30일,30日間
+ccy_bp-exp_name,,Pass EXP,Kinh nghiệm Vé,通行证经验,通行證經驗,패스 EXP,EXPパス
+ccy_bp-exp_des,,Experiences to progress your Mythic Pass,Kinh nghiệm dùng để thăng tiến quá trình của Vé,推进神话通行证进度所需经验,推進神话通行證進度所需經驗,신화 패스를 진행시키기 위한 경험치,ミシックパスを進行するための経験値
+reset_time_control_each_battle,,Reset Time Control each Battle,Reset Điều Khiển Thời Gian mỗi lượt đấu,每场战斗重置时间控制,每場戰鬥重置時間控制,각 전투마다 시간 제어 초기화,
+apply_time_control_during_strike,,Apply Time Control during Strike,Điều Khiển Thời Gian khi đang diễn Chưởng Lực,在攻击特效期间激活时间控制,在攻擊特效期間啟動時間控制,결정타 때 시간 제어 적용,
+join_discord,,Join our Discord,Tham gia Discord,加入我们的Discord,加入我們的Discord,디스코드 서버에 참여하세요!,
+pass_flavor_text,,"The havoc left a tear in the fabric of reality, from it, the gods and creatures of Daehan emerges","Chán những trò lừa gạt đơn giản, Loki tìm tới một nguồn sức mạnh mới khiến cả Thần và người đều không thể làm ngơ...",这场浩劫撕裂了现实的织物，大韩的神明与生灵从裂缝中涌现而出,這場浩劫撕裂了現實的織物，大韓的神明與生靈從裂縫中湧現而出,"진부한 장난에 지친 로키는 신들도, 필멸자들도 무시할 수 없을 정도의 위험한 힘을 찾아내고 마는데...",
+max_level,,Max level,Cấp tối đa,已满级,已滿級,최대 레벨,
+unlock_feat,,Unlock {0},Mở khóa {0},解锁{0},解鎖{0},{0} 해금,
+new_god,,New Patron God,Thần Bảo Hộ Mới,新守护神,新守護神,새로운 신,
+apply_time_control_ui,,Apply Time Control for UI,Áp dụng Tăng Thời Gian vào UI,对UI应用时间控制,對UI應用時間控制,UI 시간 조종 적용,
+delete_account,,Delete Account,Xóa Tài Khoản,删除账号,刪除帳號,계정 삭제,
+btn_delete,,Delete,Xóa ,删除,刪除,삭제,
+display_name,,Display name,Tên hiển thị,显示名称,顯示名稱,표시 이름,
+err_switch_game_mode,,Cannot change mode duo to battle is in progress,Không thể đổi chế độ chơi vì trận đấu đang diễn ra,战斗进行中，无法切换模式,戰鬥進行中，無法切換模式,진행 중인 전투가 있어 모드를 변경할 수 없습니다.,
+err_feat_required_level_not_reach,,{0} unlocks on level {1},{0} mở khóa ở cấp {1},{0}在{1}级解锁,{0}在{1}級解鎖,레벨 {1}에 {0}(이)가 해금됩니다.,
+coming_soon,,Coming soon!,Sắp ra mắt!,敬请期待！,敬請期待！,곧 공개!,
+max,,Max,Tối đa,上限,上限,최대,
+promoted_notice,,Promoted to {0} {1},Thăng lên {0} {1},晋升至{0} {1},晉升至{0} {1},{0} {1} 등급으로 승급,
+demoted_notice,,Demoted to {0} {1},Giáng xuống {0} {1},降级至{0} {1},降級至{0} {1},{0} {1} 등급으로 강등,
+bronze,,Bronze,Đồng,青铜,青銅,브론즈,
+silver,,Silver,Bạc,白银,白銀,실버,
+gold,,Gold,Vàng,黄金,黃金,골드,
+platinum,,Platinum,Bạch Kim,铂金,鉑金,플래티넘,
+emerald,,Emerald,Lục Bảo,翠玉,翠玉,에메랄드,
+diamond,,Diamond,Kim Cương,钻石,鑽石,다이아몬드,
+master,,Master,Cao Thủ,大师,大師,마스터,
+grandmaster,,Grand Master,Đại Cao Thủ,宗师,宗師,그랜드마스터,
+mythic,,Mythic,Thần Thoại,神话,神話,신화,
+common,,Common,Thường,普通,普通,일반,
+rare,,Rare,Hiếm,稀有,稀有,희귀,
+epic,,Epic,Sử Thi,史诗,史詩,에픽,
+legendary,,Legendary,Huyền Thoại,传说,傳說,전설,
+not_available,,Not Available,Không Có Sẵn,暂不可用,暫不可用,사용 불가,
+activated_date,,Activated: {0}D {1}h left,Đã kích hoạt: còn {0} ngày {1} giờ,已激活：剩余{0}天{1}小时,已啟用：剩餘{0}天{1}小時,활성화됨: {0}일 {1}시간 남음,
+activated_permanent,,Activated: Permanent,Đã kích hoạt: Vĩnh viễn,已激活：永久,已啟用：永久,활성화됨: 영구적,
+pass_name,,Daehan's Arrival,Daehan Nhập Thế,大韩降临,大韓降臨,대한의 도래,
+game_name,,Mythic Tactics,Mythic Tactics,万神战棋,萬神戰棋,Mythic Tactics,
+premium_pass,,Premium Pass,Vé Thượng Hạng,高级通行证,高級通行證,프리미엄 패스,
+mythic_pass,,Mythic Pass,Vé Thần Thoại,神话通行证,神話通行證,신화 패스,
+reward_obtain,,Rewards Obtained,Quà Nhận Được,已获得奖励,已獲得獎勵,획득 보상,
+ss_highlight_title_1,,NEW RANKED SEASON,MUÀ GIẢI MỚI,新排位赛季,新排位賽季,새로운 경쟁전 시즌,
+ss_highlight_title_2,,NEW MYTHIC PASS,VÉ THẦN THOẠI MỚI,新神话通行证,新神話通行證,새로운 신화 패스,
+ss_highlight_title_3,,NEW REALM,TỘC MỚI,新神域,新神域,새로운 세계관,
+ss_highlight_desc_1,,"Climb your way through the Ranks once again, this time with a more challenging Rating system, especially if you want to get to Mythic.","Cơ hội để chứng tỏ kỹ năng của ngươi qua chế độ Xếp Hạng. Hệ thống mới sẽ thử thách hơn, nhất là nếu ngươi muốn đạt đến Thần Thoại",再次征战排位，这一次迎接更具挑战的积分体系——尤其是想要登顶神话段位的你。,再次征戰排位，這一次迎接更具挑戰的積分體系——尤其是想要登頂神話段位的你。,다시 한번 랭크를 증명할 시간입니다. 신화 등급에 도달하고 싶다면 더욱 까다로워진 점수 시스템에 도전해야 할 것입니다.,
+ss_highlight_desc_2,,Claim various new rewards inspired by new gods and creatures of Daehan.,Nhận các phần thưởng mới được lấy cảm hứng từ thần thoại Daehan,领取以大韩神明与生灵为灵感设计的全新奖励。,領取以大韓神明與生靈為靈感設計的全新獎勵。,대한의 새로운 신과 요괴들에서 영감을 받은 다양한 신규 보상을 획득하세요.,
+ss_highlight_desc_3,,"Daehan is here! Explore various new ways to enhance your units, from cooking up a feast in the Sanctum, spreading an everlasting virus, or just enhance them directly in your hand.",Tộc mới Daehan! Khám phá thêm nhiều cách mới để cường hóa các đơn vị!,大韩降临！探索强化单位的全新玩法——在圣所大宴宾客、散播不灭病毒，或直接在手牌中强化它们。,大韓降臨！探索強化單位的全新玩法——在聖所大宴賓客、散播不滅病毒，或直接在手牌中強化它們。,"대한이 도래했습니다! 성소를 한바탕의 잔치마냥 들이키거나, 맴도는 역병을 퍼트리거나,  손패의 유닛을 직접 강화하는 등 새롭고 다양한 유닛 강화 방법을 탐구해 보세요.",
+top_200,,Top 200 {0},Top 200 {0},前200名 {0},前200名 {0},상위 200위 {0},
+result,,Result,Kết quả,结果,結果,결과,
+play_to_unlock_realm,,Progress your Mythic Journey to unlock this Realm,Tăng tiến Hành Trình Thần Thoại để mở khóa Tộc này,推进神话之旅以解锁此神域,推進神話之旅以解鎖此神域,신화 여정을 이어나가 해금하세요.,
+err_no_reward_to_claim,,No rewards to claim,Không có phần thưởng để nhận,暂无可领取的奖励,暫無可領取的獎勵,수령할 보상이 없습니다,
+enhancement,,Enhancement,Nâng cấp,强化,強化,강화,
+new_day,,New day!,,,,,
+new_day_des,,A new day has begun! Daily rewards have been refreshed,,,,,

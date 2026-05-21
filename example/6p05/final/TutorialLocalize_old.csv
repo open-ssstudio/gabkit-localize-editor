@@ -1,0 +1,32 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN)
+chapter_01_recruit,,Recruit <#EB7E00>Units</color> from \nthe <#EB7E00>Sanctum</color> to fight for you!,Mua các <#EB7E00>Đơn vị</color> từ \n<#EB7E00>Thánh Đền</color> để chiến đấu cho ngươi
+chapter_01_drag_to_buy,,Drag <#EB7E00>Units</color> from the <#EB7E00>Sanctum</color> to <#EB7E00>Buy</color>,Kéo <#EB7E00>Đơn vị</color> từ <#EB7E00>Thánh Đền</color> để <#EB7E00>Mua</color>
+chapter_01_drag_to_field,,Drag <#EB7E00>Units</color> to \n<#EB7E00>Field</color> to <#EB7E00>Deploy</color>,Kéo <#EB7E00>Đơn vị</color> lên\n<#EB7E00>Sân</color> để <#EB7E00>Triển Khai</color>
+chapter_01_cost,,"<#EB7E00>Units</color> costs <sprite name=""icon-coin""><#E0A23F>3 GOLD</color> by default","Mọi <#EB7E00>Đơn vị</color> đều có giá mặc định là <sprite name=""icon-coin""><#E0A23F>3 VÀNG</color>"
+chapter_01_fight_rule,,Your <#EB7E00>Units</color> will do the fighting,<#EB7E00>Đơn vị</color> của ngươi sẽ tự chiến đấu
+chapter_01_stats_atk,,<#EB7E00>Units</color> deal damage \nwith their <sprite name=icon_attack><color=#0068A9>Attack</color>,<#EB7E00>Đơn vị</color> sẽ gây sát thương \nbằng chỉ số <sprite name=icon_attack><color=#0068A9>Sát Thương</color>
+chapter_01_stats_hp,,and take damage \nto their <sprite name=icon_health><color=#DA4D31>Health</color>,và nhận sát thương \nvào chỉ số<sprite name=icon_health><color=#DA4D31>Máu</color>
+chapter_01_viking_effect,,<#EB7E00>Viking Warrior's</color> effect trigger\n when he slays an enemy!,<#EB7E00>Chiến binh Viking</color> kích hoạt hiệu ứng\n khi hắn kết liễu một kẻ địch!
+chapter_01_rank_up,,Owning THREE <#97643A>Rank 1</color> copies will \n<#EB7E00>Promote</color> the Unit to <#90A1BA>Rank 2</color>,Sở hữu 3 bản sao của một đơn vị <#97643A>Cấp 1</color> sẽ \n<#EB7E00>Thăng Cấp</color> đơn vị đó lên <#90A1BA>Cấp 2</color>
+chapter_01_incorrect_buy,,<#EB7E00>Buy</color> copies of <#EB7E00>Viking Warrior</color> to <#EB7E00>Promote</color> it,Hãy <#EB7E00>Mua</color> bản sao của <#EB7E00>Chiến Binh Viking</color> để <#EB7E00>Thăng Cấp</color> hắn
+chapter_01_freeze,,<#EB7E00>Freeze</color> the <#EB7E00>Sanctum</color>\n to keep units until next turn,<#EB7E00>Đóng Băng</color> <#EB7E00>Thánh Đền</color>\n để giữ lại đơn vị cho đến lượt sau
+chapter_01_buy_first,,You still have <#EB7E00>Units</color> to <#EB7E00>Buy</color>!,Ngươi vẫn còn <#EB7E00>Đơn vị</color> chưa <#EB7E00>Mua</color>!
+chapter_01_deploy_first,,You still have <#EB7E00>Unit</color> to <#EB7E00>Deploy</color>!,Ngươi vẫn còn <#EB7E00>Đơn vị</color> chưa <#EB7E00>Triển Khai</color>!
+chapter_01_buy_to_promote,,<#EB7E00>Buy</color> copies of <#EB7E00>Viking Warrior</color> to <#EB7E00>Promote</color> it,<#EB7E00>Mua</color> thêm bản sao của <#EB7E00>Chiến Binh Viking</color> để <#EB7E00>Thăng Cấp</color> hắn
+chapter_01_cast_first,,Cast your <#EB7E00>Promotion Reward</color> first!,Sử dụng <#EB7E00>Thưởng Thăng Cấp</color> đã!
+chapter_01_buy_3rd,,Buy the 3rd copy of \n<#EB7E00>Viking Warrior</color> to <#EB7E00>Promote</color> it,Mua bản sao thứ 3 của \n<#EB7E00>Chiến Binh Viking</color> để <#EB7E00>Thăng Cấp</color> hắn
+chapter_01_deploy_promoted,,<#EB7E00>Deploy</color> a <#EB7E00>Promoted</color> unit gives you a <#EB7E00>Promotion Reward</color>,<#EB7E00>Triển Khai</color> một đơn vị vừa được <#EB7E00>Thăng Cấp</color> sẽ cho ngươi một <#EB7E00>Thưởng Thăng Cấp</color>
+chapter_01_not_synergize,,This does not synergize well with your current unit,Đơn vị này không phù hợp với đội hình của ngươi
+chapter_01_keep_enhancement,,<#EB7E00>Enhancements</color> gained in <#EB7E00>Battle Phase</color> will <#EB7E00>RESET</color> unless effect say <#EB7E00>permanently</color>,<#EB7E00>Cường hóa</color> nhận được trong <#EB7E00>Lượt Chiến Đấu</color> sẽ bị <#EB7E00>KHÔNG GIỮ LẠI</color> trừ khi hiệu ứng ghi <#EB7E00>vĩnh viễn</color>
+chapter_01_reset,,Stats given by<#EB7E00> {0} </color>will be <#EB7E00>RESET</color>,Chỉ số được mà<#EB7E00> {0} </color>cho sẽ <#EB7E00>KHÔNG GIỮ LẠI</color>
+chapter_01_try_rank_up,,Try Rank up another <#EB7E00>Viking Warrior</color>,Hãy thử Thăng Cấp một <#EB7E00>Chiến binh Viking</color> nữa
+chapter_01_r3_require,,<#EA9800>Rank 3</color> only requires TWO <#90A1BA>Rank 2</color> units,<#EA9800>Cấp 3</color> chỉ cần HAI bản sao của đơn vị <#90A1BA>Cấp 2</color>
+chapter_01_unit_turn_order,,"Unit acts from <#EB7E00>left to right</color>, \n<#EB7E00>alternating</color> between players","Đơn vị hành động <#EB7E00>từ trái qua phải</color>, \n<#EB7E00>luân phiên</color> giữa 2 người chơi"
+chapter_01_first_strike_rule,,Whoever has <#EB7E00>more units</color> will <#EB7E00>act first</color>.\n<#EB7E00>A tie</color> will be resolved by <#EB7E00>random</color>,Bên nào có <#EB7E00>nhiều đơn vị hơn</color> sẽ <#EB7E00>đánh trước</color>.\n<#EB7E00>Nếu hòa</color> thì sẽ chọn <#EB7E00>ngẫu nhiên</color>
+chapter_02_prevent_sell,,Let's keep your Units on the Field for now,Hãy giữ đơn vị của bạn trên sân để chiến đấu
+chapter_02_income_intro,,"This is your <#EB7E00>Income</color>\n<sprite name=""icon-coin""><#E0A23F>GOLD</color> you gain next turn","Đây là <#EB7E00>Thu Nhập</color> của ngươi\nSố<sprite name=""icon-coin""><#E0A23F>VÀNG</color> ngươi sẽ nhận vào lượt sau"
+chapter_02_income_gain,,<#EB7E00>Income</color> increases by 1 every turn\nUp to <#EB7E00>+10,<#EB7E00>Thu Nhập</color> tự động tăng mỗi lượt\nLên đến <#EB7E00>+10
+chapter_02_refresh,,"You can spend <sprite name=""icon-coin""><#E0A23F>1 GOLD</color> to \n<sprite name=icon_refresh><#EB7E00>Refresh</color> the <#EB7E00>Sanctum</color>","Ngươi có thể sử dụng <sprite name=""icon-coin""><#E0A23F>1 VÀNG</color> để \n<sprite name=icon_refresh><#EB7E00>Đổi Lại</color> <#EB7E00>Thánh Đền</color>"
+chapter_02_sanctum_tier,,"The <#EB7E00>Sanctum</color> now offer units \nup to <#EB7E00>Tier 2</color> (<sprite name=""icon-star-2"">)","<#EB7E00>Thánh Đền</color> sẽ bắt đầu cho đơn vị \nlên đến <#EB7E00>Bậc 2</color> (<sprite name=""icon-star-2"">)"
+chapter_02_upgrade_sanctum,,<sprite name=icon-upgrade><#EB7E00>Upgrade</color> your <#EB7E00>Sanctum</color>\n to get better <#EB7E00>Units</color>!,<sprite name=icon-upgrade><#EB7E00>Nâng cấp</color> <#EB7E00>Thánh Đền</color>\n để có được những <#EB7E00>Đơn vị</color> mạnh hơn!
+chapter_02_introduce_sell,,You can drag your <#EB7E00>Units</color> to \nthe <#EB7E00>Sanctum</color> to <#EB7E00>Sell</color>,Ngươi có thể kéo <#EB7E00>Đơn vị</color> lên \n<#EB7E00>Thánh Đền</color> để <#EB7E00>Bán</color>
