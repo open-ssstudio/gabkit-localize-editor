@@ -166,8 +166,7 @@ fn parse_brace(input: &str, start: usize) -> Option<Token> {
 }
 
 fn parse_square_reference(input: &str, start: usize) -> Option<Token> {
-    let end_rel = input[start + 1..].find(']')?;
-    let end = start + 1 + end_rel + 1;
+    let end = find_square_reference_end(input, start)?;
     let raw = &input[start..end];
     let content = &input[start + 1..end - 1];
     let (table, key) = content.split_once('#')?;
@@ -184,6 +183,24 @@ fn parse_square_reference(input: &str, start: usize) -> Option<Token> {
         raw: raw.to_string(),
         span: (start, end),
     })
+}
+
+fn find_square_reference_end(input: &str, start: usize) -> Option<usize> {
+    let mut depth = 0usize;
+    let mut index = start + 1;
+    while index < input.len() {
+        let rest = &input[index..];
+        if rest.starts_with('[') {
+            depth += 1;
+        } else if rest.starts_with(']') {
+            if depth == 0 {
+                return Some(index + 1);
+            }
+            depth -= 1;
+        }
+        index += next_char_len(input, index);
+    }
+    None
 }
 
 fn parse_json(input: &str, start: usize) -> Option<Token> {
@@ -225,11 +242,10 @@ fn parse_json(input: &str, start: usize) -> Option<Token> {
 }
 
 fn parse_format(input: &str, start: usize) -> Option<Token> {
-    let end_rel = input[start + 2..].find(":]")?;
-    let end = start + 2 + end_rel + 2;
+    let end = find_format_end(input, start)?;
     let raw = &input[start..end];
     let body = &input[start + 2..end - 2];
-    let mut parts = body.split("::").map(str::to_string).collect::<Vec<_>>();
+    let mut parts = split_format_parts(body);
     if parts.is_empty() || parts[0].is_empty() {
         return Some(Token::Malformed {
             message: "format expression must include a format".to_string(),
@@ -244,6 +260,72 @@ fn parse_format(input: &str, start: usize) -> Option<Token> {
         raw: raw.to_string(),
         span: (start, end),
     })
+}
+
+fn find_format_end(input: &str, start: usize) -> Option<usize> {
+    let mut depth = 1usize;
+    let mut index = start + 2;
+    while index < input.len() {
+        let rest = &input[index..];
+        if rest.starts_with("[:") {
+            depth += 1;
+            index += 2;
+            continue;
+        }
+        if rest.starts_with(":]") {
+            depth -= 1;
+            index += 2;
+            if depth == 0 {
+                return Some(index);
+            }
+            continue;
+        }
+        index += next_char_len(input, index);
+    }
+    None
+}
+
+fn split_format_parts(body: &str) -> Vec<String> {
+    let mut parts = Vec::new();
+    let mut part_start = 0usize;
+    let mut index = 0usize;
+    let mut format_depth = 0usize;
+    let mut square_depth = 0usize;
+
+    while index < body.len() {
+        let rest = &body[index..];
+        if rest.starts_with("[:") {
+            format_depth += 1;
+            square_depth += 1;
+            index += 2;
+            continue;
+        }
+        if rest.starts_with(":]") && format_depth > 0 {
+            format_depth -= 1;
+            square_depth = square_depth.saturating_sub(1);
+            index += 2;
+            continue;
+        }
+        if rest.starts_with('[') {
+            square_depth += 1;
+            index += 1;
+            continue;
+        }
+        if rest.starts_with(']') {
+            square_depth = square_depth.saturating_sub(1);
+            index += 1;
+            continue;
+        }
+        if rest.starts_with("::") && format_depth == 0 && square_depth == 0 {
+            parts.push(body[part_start..index].to_string());
+            index += 2;
+            part_start = index;
+            continue;
+        }
+        index += next_char_len(body, index);
+    }
+    parts.push(body[part_start..].to_string());
+    parts
 }
 
 fn parse_style(input: &str, start: usize) -> Option<Token> {
@@ -323,5 +405,28 @@ mod tests {
         assert!(tokens
             .iter()
             .any(|t| matches!(t, Token::CsvReference { table, key, .. } if table == "spell_format" && key == "spell_des_11")));
+    }
+
+    #[test]
+    fn parses_square_csv_reference_with_nested_json_key() {
+        let tokens =
+            parse_text("Use [spell_translator#s_[json.const_minion.M04017.PillID:D5]_name]");
+        assert!(tokens.iter().any(|t| matches!(
+            t,
+            Token::CsvReference { table, key, .. }
+                if table == "spell_translator"
+                    && key == "s_[json.const_minion.M04017.PillID:D5]_name"
+        )));
+    }
+
+    #[test]
+    fn parses_format_arg_with_nested_format_inside_csv_key() {
+        let tokens = parse_text("[:[outer#fmt]::[spell#s_[:[inner#id]::7:]_name]:]");
+        assert!(tokens.iter().any(|t| matches!(
+            t,
+            Token::FormatExpression { format, args, .. }
+                if format == "[outer#fmt]"
+                    && args == &vec!["[spell#s_[:[inner#id]::7:]_name]".to_string()]
+        )));
     }
 }

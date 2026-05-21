@@ -158,6 +158,16 @@ pub fn resolve_value_with_tokens(
     )
 }
 
+pub fn resolve_reference_key_with_tokens(
+    workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
+    current_table: &str,
+    key: &str,
+    language: &str,
+) -> String {
+    resolve_reference_key_internal(workspace, token_cache, current_table, key, language, 0)
+}
+
 fn resolve_value_internal(
     workspace: &Workspace,
     token_cache: &mut TextTokenCache,
@@ -181,7 +191,15 @@ fn resolve_value_internal(
             Token::CsvReference {
                 table, key, raw, ..
             } => {
-                if let Some(entry) = workspace.entry(&table, &key) {
+                let resolved_key = resolve_reference_key_internal(
+                    workspace,
+                    token_cache,
+                    resolving_table,
+                    &key,
+                    language,
+                    depth + 1,
+                );
+                if let Some(entry) = workspace.entry(&table, &resolved_key) {
                     let target_table = workspace.table(&table);
                     let replacement = entry
                         .values
@@ -290,6 +308,120 @@ fn resolve_value_internal(
                 }
             }
             Token::Malformed { raw, .. } => output.push_str(&raw),
+        }
+    }
+    output
+}
+
+fn resolve_reference_key_internal(
+    workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
+    current_table: &str,
+    value: &str,
+    language: &str,
+    depth: usize,
+) -> String {
+    if depth > 32 {
+        return value.to_string();
+    }
+
+    let mut output = String::new();
+    for token in token_cache.analysis_for_text(value).tokens {
+        match token {
+            Token::Literal { value, .. } | Token::Placeholder { raw: value, .. } => {
+                output.push_str(&value)
+            }
+            Token::CsvReference {
+                table, key, raw, ..
+            } => {
+                let resolved_key = resolve_reference_key_internal(
+                    workspace,
+                    token_cache,
+                    current_table,
+                    &key,
+                    language,
+                    depth + 1,
+                );
+                if let Some(entry) = workspace.entry(&table, &resolved_key) {
+                    let replacement = entry
+                        .values
+                        .get(language)
+                        .or_else(|| entry.values.get(&workspace.source_language))
+                        .cloned()
+                        .or_else(|| entry.format.clone())
+                        .unwrap_or_default();
+                    output.push_str(&resolve_reference_key_internal(
+                        workspace,
+                        token_cache,
+                        &table,
+                        &replacement,
+                        language,
+                        depth + 1,
+                    ));
+                } else {
+                    output.push_str(&raw);
+                }
+            }
+            Token::JsonReference {
+                file,
+                path,
+                format,
+                raw,
+                ..
+            } => {
+                let replacement = workspace
+                    .json_sources
+                    .get(&file)
+                    .and_then(|value| json_path(value, &path))
+                    .map(json_to_string)
+                    .map(|value| apply_json_format(&value, format.as_deref()))
+                    .unwrap_or_else(|| format!("<ERR_JSON#{raw}>"));
+                output.push_str(&replacement);
+            }
+            Token::FormatExpression { format, args, .. } => {
+                let template = resolve_reference_key_internal(
+                    workspace,
+                    token_cache,
+                    current_table,
+                    &format,
+                    language,
+                    depth + 1,
+                );
+                let source_template = if language == workspace.source_language {
+                    template.clone()
+                } else {
+                    resolve_reference_key_internal(
+                        workspace,
+                        token_cache,
+                        current_table,
+                        &format,
+                        &workspace.source_language,
+                        depth + 1,
+                    )
+                };
+                let resolved_args = args
+                    .iter()
+                    .map(|arg| {
+                        resolve_reference_key_internal(
+                            workspace,
+                            token_cache,
+                            current_table,
+                            arg,
+                            language,
+                            depth + 1,
+                        )
+                    })
+                    .collect::<Vec<_>>();
+                output.push_str(&apply_format_args_with_source_template(
+                    &template,
+                    &source_template,
+                    &resolved_args,
+                    token_cache,
+                ));
+            }
+            Token::StyleOpen { raw, .. }
+            | Token::StyleClose { raw, .. }
+            | Token::Malformed { raw, .. } => output.push_str(&raw),
         }
     }
     output
@@ -565,6 +697,69 @@ mod tests {
 
         assert_eq!(english, "Do 10% Burn thing");
         assert_eq!(french, "Do Burn thing 10%");
+    }
+
+    #[test]
+    fn resolves_nested_json_inside_csv_reference_key() {
+        let workspace = nested_json_key_workspace();
+        let mut token_cache = TextTokenCache::new();
+        let value = "[spell_translator#s_[json.const_minion.M04017.PillID:D5]_name]";
+
+        let rendered = resolve_value_with_tokens(
+            &workspace,
+            &mut token_cache,
+            "minionlocalize",
+            value,
+            "English(en)",
+        );
+
+        assert_eq!(rendered, "Fire Pill");
+    }
+
+    #[test]
+    fn reported_nested_json_format_arg_regression_renders_final_value() {
+        let workspace = nested_json_key_workspace();
+        let mut token_cache = TextTokenCache::new();
+        let input = "[:[minion_translator#m04017_des_r2]::[keyword_translator#end_turn]::[json.const_minion.M04017.Amount#Get.2]::[spell_translator#s_[json.const_minion.M04017.PillID:D5]_name]:]";
+
+        let rendered = resolve_value_with_tokens(
+            &workspace,
+            &mut token_cache,
+            "minionlocalize",
+            input,
+            "English(en)",
+        );
+
+        assert_eq!(
+            rendered,
+            "End Turn: Cast 3 Fire Pill on allies on the same row"
+        );
+        assert!(!rendered.contains("<missing"));
+    }
+
+    #[test]
+    fn generation_and_preview_resolve_nested_json_inside_csv_reference_key() {
+        let workspace = nested_json_key_workspace();
+        let mut token_cache = TextTokenCache::new();
+
+        let preview = crate::validation::preview_row_with_tokens(
+            &workspace,
+            &mut token_cache,
+            "minionlocalize",
+            "m04017_final",
+            "English(en)",
+            None,
+        )
+        .unwrap();
+        assert_eq!(
+            preview.output_value,
+            "End Turn: Cast 3 Fire Pill on allies on the same row"
+        );
+
+        let result = generate_workspace(&workspace, false).unwrap();
+        assert_eq!(result.generated_files.len(), 1);
+        let output = fs::read_to_string(workspace.root.join("final/MinionLocalize.csv")).unwrap();
+        assert!(output.contains("End Turn: Cast 3 Fire Pill on allies on the same row"));
     }
 
     #[test]
@@ -853,6 +1048,137 @@ mod tests {
             refs: Vec::<FileMetadata>::new(),
             styles,
             json_sources: BTreeMap::new(),
+            tables,
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        }
+    }
+
+    fn nested_json_key_workspace() -> Workspace {
+        let root = tempfile::tempdir().unwrap().keep();
+        let languages = vec!["English(en)".to_string()];
+
+        let mut minion_values = BTreeMap::new();
+        minion_values.insert(
+            "English(en)".to_string(),
+            "{action}: Cast {amount} {spell} on allies on the same row".to_string(),
+        );
+        let minion_entry = StringEntry {
+            key: "m04017_des_r2".to_string(),
+            id: String::new(),
+            values: minion_values,
+            format: None,
+        };
+
+        let mut keyword_values = BTreeMap::new();
+        keyword_values.insert("English(en)".to_string(), "End Turn".to_string());
+        let keyword_entry = StringEntry {
+            key: "end_turn".to_string(),
+            id: String::new(),
+            values: keyword_values,
+            format: None,
+        };
+
+        let mut spell_values = BTreeMap::new();
+        spell_values.insert("English(en)".to_string(), "Fire Pill".to_string());
+        let spell_entry = StringEntry {
+            key: "s_00017_name".to_string(),
+            id: String::new(),
+            values: spell_values,
+            format: None,
+        };
+
+        let final_value = "[:[minion_translator#m04017_des_r2]::[keyword_translator#end_turn]::[json.const_minion.M04017.Amount#Get.2]::[spell_translator#s_[json.const_minion.M04017.PillID:D5]_name]:]";
+        let final_entry = StringEntry {
+            key: "m04017_final".to_string(),
+            id: String::new(),
+            values: BTreeMap::new(),
+            format: Some(final_value.to_string()),
+        };
+
+        let tables = BTreeMap::from([
+            (
+                "minion_translator".to_string(),
+                StringTable {
+                    key: "minion_translator".to_string(),
+                    path: None,
+                    output: None,
+                    keyword: None,
+                    is_translator: true,
+                    is_resource: false,
+                    stylize: false,
+                    style: None,
+                    languages: languages.clone(),
+                    entries: BTreeMap::from([(minion_entry.key.clone(), minion_entry)]),
+                    order: vec!["m04017_des_r2".to_string()],
+                },
+            ),
+            (
+                "keyword_translator".to_string(),
+                StringTable {
+                    key: "keyword_translator".to_string(),
+                    path: None,
+                    output: None,
+                    keyword: None,
+                    is_translator: true,
+                    is_resource: false,
+                    stylize: false,
+                    style: None,
+                    languages: languages.clone(),
+                    entries: BTreeMap::from([(keyword_entry.key.clone(), keyword_entry)]),
+                    order: vec!["end_turn".to_string()],
+                },
+            ),
+            (
+                "spell_translator".to_string(),
+                StringTable {
+                    key: "spell_translator".to_string(),
+                    path: None,
+                    output: None,
+                    keyword: None,
+                    is_translator: true,
+                    is_resource: false,
+                    stylize: false,
+                    style: None,
+                    languages: languages.clone(),
+                    entries: BTreeMap::from([(spell_entry.key.clone(), spell_entry)]),
+                    order: vec!["s_00017_name".to_string()],
+                },
+            ),
+            (
+                "minionlocalize".to_string(),
+                StringTable {
+                    key: "minionlocalize".to_string(),
+                    path: None,
+                    output: Some("final/MinionLocalize.csv".to_string()),
+                    keyword: None,
+                    is_translator: false,
+                    is_resource: false,
+                    stylize: false,
+                    style: None,
+                    languages: Vec::new(),
+                    entries: BTreeMap::from([(final_entry.key.clone(), final_entry)]),
+                    order: vec!["m04017_final".to_string()],
+                },
+            ),
+        ]);
+
+        Workspace {
+            root,
+            languages,
+            source_language: "English(en)".to_string(),
+            locs: Vec::<FileMetadata>::new(),
+            refs: Vec::<FileMetadata>::new(),
+            styles: BTreeMap::new(),
+            json_sources: BTreeMap::from([(
+                "const_minion".to_string(),
+                serde_json::json!({
+                    "M04017": {
+                        "Amount#Get": [0, 0, 3],
+                        "PillID": 17
+                    }
+                }),
+            )]),
             tables,
             aliases: BTreeMap::new(),
             load_report: DiagnosticReport::default(),
