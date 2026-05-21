@@ -41,10 +41,13 @@
   const syntaxPartsCacheLimit = 1200
   const productionTextPartsCache = new Map()
   const productionTextPartsCacheLimit = 800
+  const contextMenuWidth = 260
+  const contextMenuViewportPadding = 8
   const settingsCommandSections = [
     { id: 'ai', label: 'AI', keywords: 'openai key model endpoint api' },
     { id: 'glossary', label: 'Glossary', keywords: 'terms terminology translations' },
     { id: 'context', label: 'Game Context', keywords: 'tone lore rules ai context' },
+    { id: 'aliases', label: 'Aliases', keywords: 'shortcut reference expand insert' },
     { id: 'appearance', label: 'Appearance', keywords: 'theme color mode' },
     { id: 'styles', label: 'Styles', keywords: 'style json color bold italic size' }
   ]
@@ -191,6 +194,8 @@
   let rightWidth = 430
   let navigationHistory = []
   let navigationHistoryIndex = -1
+  let undoState = { can_undo: false, can_redo: false, undo: null, redo: null }
+  let undoHistoryItems = []
   let staleState = null
   let releases = []
   let selectedRelease = ''
@@ -227,6 +232,16 @@
   let selectedGlossaryTermIds = {}
   let gameContextText = ''
   let gameContextDirty = false
+  let referenceAliases = []
+  let referenceAliasDirty = false
+  let aliasSearch = ''
+  let aliasExpandOpen = false
+  let aliasExpandIndex = 0
+  let aliasExpandEditingIndex = -1
+  let aliasExpandRemoteItems = []
+  let aliasExpandLoading = false
+  let aliasExpandRequestToken = 0
+  let aliasExpandTimer = null
   let selectedAiDraftIds = {}
   let selectedAiCellIds = {}
   let selectedBaselineCellIds = {}
@@ -246,8 +261,29 @@
     item,
     search: `${item.kind} ${item.label} ${item.value}`.toLowerCase()
   }))
+  $: aliasCompletionItems = referenceAliases.map((alias) => ({
+    kind: 'alias',
+    label: `@${alias.shortcut}`,
+    value: normalizeAliasValue(alias.value),
+    preview: normalizeAliasValue(alias.value),
+    note: alias.note || ''
+  }))
   $: referenceCompletionSearchItems = completionSearchItems.filter((entry) => entry.item.kind === 'reference')
-  $: sourceCompletionSearchItems = completionSearchItems.filter((entry) => entry.item.kind === 'reference' || entry.item.kind === 'json')
+  $: sourceCompletionSearchItems = [
+    ...completionSearchItems.filter((entry) => entry.item.kind === 'reference' || entry.item.kind === 'json'),
+    ...aliasCompletionItems.map((item) => ({
+      item,
+      search: `${item.kind} ${item.label} ${item.value} ${item.preview} ${item.note || ''}`.toLowerCase()
+    }))
+  ]
+  $: aliasExpandCompletionSearchItems = completionSearchItems.filter((entry) => entry.item.kind === 'reference' || entry.item.kind === 'json')
+  $: aliasExpandRemoteSearchItems = mergeCompletionItems(aliasExpandRemoteItems, localCompletionItems)
+    .filter((item) => item.kind === 'reference' || item.kind === 'json')
+    .map((item) => ({
+      item,
+      search: `${item.kind} ${item.label} ${item.value} ${item.preview || ''}`.toLowerCase()
+    }))
+  $: aliasExpandLocalSearchItems = buildAliasExpandLocalSearchItems(rows, rowsTable || selectedTable)
   $: completionItemLookup = buildCompletionItemLookup(mergedCompletionItems)
   $: tableSearchItems = tables
     .filter((table) => tableVisibleInTab(table, tab))
@@ -302,6 +338,19 @@
     .filter((index) => Number.isInteger(index) && selectedGlossaryTermIds[index] && index >= 0 && index < (glossaryState.terms || []).length)
     .sort((left, right) => left - right)
   $: selectedGlossaryTermCount = selectedGlossaryTermIndexes.length
+  $: referenceAliasLookup = buildReferenceAliasLookup(referenceAliases)
+  $: filteredReferenceAliases = filterReferenceAliases(referenceAliases, aliasSearch)
+  $: aliasExpandQuery = aliasExpandEditingIndex >= 0 ? referenceAliases[aliasExpandEditingIndex]?.value || '' : ''
+  $: aliasExpandOptions = aliasExpandOpen
+    ? filterAliasExpandOptions(
+      aliasExpandEditingIndex,
+      aliasExpandQuery,
+      aliasExpandRemoteSearchItems,
+      aliasExpandCompletionSearchItems,
+      aliasExpandLocalSearchItems
+    )
+    : []
+  $: clampAliasExpandIndex(aliasExpandOptions.length)
   $: spriteCatalog = buildSpriteCatalog(spriteEntries, workspace)
   $: spritesWithUrls = Object.values(spriteCatalog)
   $: selectedJsonFile = jsonFiles.find((file) => file.key === selectedJsonKey)
@@ -374,6 +423,8 @@
       appSettingsDirty,
       glossaryDirty,
       gameContextDirty,
+      referenceAliasDirty,
+      referenceAliases,
       styleDirty,
       creatingKey,
       selectedRow,
@@ -390,6 +441,7 @@
       state?.validation,
       issueSummary,
       staleState,
+      undoState,
       canNavigateBack,
       canNavigateForward,
       selectedJsonKey,
@@ -474,17 +526,19 @@
       ? 'commandPalette'
       : quickFixModalOpen
         ? 'quickFix'
-          : publishModalOpen
-            ? 'publish'
-            : createTablePickerOpen
-              ? 'createTablePicker'
-              : sourceRefOpen
-                ? 'sourceRef'
-                : referenceKeyOpen
-                  ? 'referenceKey'
-                  : creatingKey
-                    ? 'composer'
-                    : 'app'
+            : publishModalOpen
+              ? 'publish'
+              : aliasExpandOpen
+                ? 'aliasExpand'
+                : createTablePickerOpen
+                  ? 'createTablePicker'
+                  : sourceRefOpen
+                    ? 'sourceRef'
+                    : referenceKeyOpen
+                      ? 'referenceKey'
+                      : creatingKey
+                        ? 'composer'
+                        : 'app'
   $: rowStyleUsages = collectStyleUsages(
     [selectedRow?.values?.[sourceLanguage], draftValue, preview?.output_value].filter(Boolean).join('\n')
   )
@@ -526,6 +580,345 @@
     } catch {
       return []
     }
+  }
+
+  async function loadReferenceAliases(path = workspace) {
+    if (!path) {
+      referenceAliases = []
+      referenceAliasDirty = false
+      return
+    }
+    try {
+      const aliases = await invoke('reference_aliases', { path })
+      referenceAliases = (aliases || []).map(normalizedReferenceAlias).filter((item) => item.shortcut && item.value)
+      referenceAliasDirty = false
+    } catch (error) {
+      referenceAliases = []
+      referenceAliasDirty = false
+      log = String(error)
+    }
+  }
+
+  async function saveReferenceAliases() {
+    if (!workspace) return
+    await run(async () => {
+      const aliases = referenceAliases.map(persistedReferenceAlias)
+      const backup = await invoke('save_reference_aliases', { path: workspace, aliases })
+      referenceAliases = aliases.filter((item) => item.shortcut && item.value)
+      referenceAliasDirty = false
+      await refreshUndoState()
+      log = `Saved ${referenceAliases.length} reference alias${referenceAliases.length === 1 ? '' : 'es'}. Backup: ${backup}`
+    })
+  }
+
+  function normalizedReferenceAlias(alias = {}) {
+    return {
+      shortcut: normalizeAliasShortcut(alias.shortcut),
+      value: String(alias.value || '').trim(),
+      note: String(alias.note || '').trim()
+    }
+  }
+
+  function persistedReferenceAlias(alias = {}) {
+    const normalized = normalizedReferenceAlias(alias)
+    return { ...normalized, value: normalizeAliasValue(normalized.value) }
+  }
+
+  function normalizeAliasShortcut(value) {
+    return String(value || '')
+      .trim()
+      .replace(/^@+/, '')
+      .replace(/\s+/g, '-')
+      .replace(/[^A-Za-z0-9_.-]/g, '')
+  }
+
+  function normalizeAliasValue(value) {
+    const text = String(value || '').trim()
+    const source = parseSourceRef(text)
+    if (source.table && source.key && !/^[\[{<]/.test(text)) return `[${source.table}#${source.key}]`
+    return text
+  }
+
+  function buildReferenceAliasLookup(aliases) {
+    const lookup = new Map()
+    for (const alias of aliases || []) {
+      const normalized = normalizedReferenceAlias(alias)
+      const value = normalizeAliasValue(normalized.value)
+      if (normalized.shortcut && value) lookup.set(normalized.shortcut.toLowerCase(), { ...normalized, value })
+    }
+    return lookup
+  }
+
+  function filterReferenceAliases(aliases, queryText) {
+    const items = (aliases || []).map((alias, index) => ({
+      item: { ...alias, index },
+      search: `${alias.shortcut || ''} ${alias.value || ''} ${alias.note || ''}`.toLowerCase()
+    }))
+    return fuzzyFilter(items, queryText, 200)
+  }
+
+  function filterAliasExpandOptions(index, queryText, remoteEntries, completionEntries, localEntries) {
+    if (index < 0) return []
+    if (!referenceAliases[index]) return []
+    const entries = mergeSearchEntries([
+      remoteEntries,
+      completionEntries,
+      localEntries
+    ])
+    return fuzzyFilter(entries, queryText || '', 80)
+  }
+
+  function mergeSearchEntries(lists) {
+    const merged = new Map()
+    for (const list of lists || []) {
+      for (const entry of list || []) {
+        const item = entry.item || entry
+        const key = `${item.kind}:${item.label}`
+        if (!merged.has(key)) merged.set(key, entry)
+      }
+    }
+    return [...merged.values()]
+  }
+
+  function buildAliasExpandLocalSearchItems(currentRows, tableKey) {
+    if (!tableKey || !Array.isArray(currentRows) || !currentRows.length) return []
+    return currentRows
+      .filter((row) => row?.key)
+      .map((row) => {
+        const label = `${tableKey}#${row.key}`
+        const item = {
+          kind: 'reference',
+          label,
+          value: `[${label}]`,
+          preview: row.source || row.target || ''
+        }
+        return {
+          item,
+          search: `${item.kind} ${item.label} ${item.value} ${item.preview}`.toLowerCase()
+        }
+      })
+  }
+
+  function clampAliasExpandIndex(length) {
+    if (length <= 0) {
+      aliasExpandIndex = 0
+    } else if (aliasExpandIndex >= length) {
+      aliasExpandIndex = length - 1
+    } else if (aliasExpandIndex < 0) {
+      aliasExpandIndex = 0
+    }
+  }
+
+  function openAliasExpandPicker(index) {
+    aliasExpandEditingIndex = index
+    aliasExpandIndex = 0
+    aliasExpandOpen = true
+    scheduleAliasExpandOptions(index, 0)
+  }
+
+  function closeAliasExpandPicker() {
+    aliasExpandOpen = false
+    aliasExpandEditingIndex = -1
+    aliasExpandIndex = 0
+    aliasExpandLoading = false
+    aliasExpandRequestToken += 1
+    if (aliasExpandTimer) {
+      clearTimeout(aliasExpandTimer)
+      aliasExpandTimer = null
+    }
+  }
+
+  function scheduleAliasExpandOptions(index, delay = 100) {
+    if (aliasExpandTimer) clearTimeout(aliasExpandTimer)
+    aliasExpandTimer = setTimeout(() => {
+      aliasExpandTimer = null
+      void loadAliasExpandOptions(index)
+    }, delay)
+  }
+
+  function aliasExpandBackendQuery(value) {
+    const text = String(value || '').trim().replace(/^\[/, '').replace(/\]$/, '')
+    if (/^(?:json|j)\.[^\s]+$/i.test(text) || /^[A-Za-z0-9_.-]+#[^\s]+$/i.test(text)) return text
+    const terms = searchTerms(text)
+    if (!terms.length) return ''
+    return terms.sort((left, right) => right.length - left.length)[0]
+  }
+
+  async function loadAliasExpandOptions(index) {
+    if (!workspace || index < 0) {
+      aliasExpandRemoteItems = []
+      aliasExpandLoading = false
+      return
+    }
+    const alias = referenceAliases[index]
+    const query = aliasExpandBackendQuery(alias?.value || '')
+    const token = ++aliasExpandRequestToken
+    aliasExpandLoading = true
+    try {
+      const items = await invoke('completion_items', {
+        path: workspace,
+        query,
+        limit: 160
+      })
+      if (token !== aliasExpandRequestToken) return
+      aliasExpandRemoteItems = (items || []).filter((item) => item.kind === 'reference' || item.kind === 'json')
+      aliasExpandIndex = 0
+    } catch (error) {
+      if (token === aliasExpandRequestToken) log = String(error)
+    } finally {
+      if (token === aliasExpandRequestToken) aliasExpandLoading = false
+    }
+  }
+
+  function chooseAliasExpandOption(index, option) {
+    if (!option) return
+    updateReferenceAlias(index, { value: option.value })
+    closeAliasExpandPicker()
+  }
+
+  function handleAliasExpandKeydown(event, index) {
+    if (!aliasExpandOpen || aliasExpandEditingIndex !== index) return
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      aliasExpandIndex = Math.min(aliasExpandIndex + 1, aliasExpandOptions.length - 1)
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      aliasExpandIndex = Math.max(aliasExpandIndex - 1, 0)
+    } else if (event.key === 'Enter') {
+      event.preventDefault()
+      chooseAliasExpandOption(index, aliasExpandOptions[aliasExpandIndex])
+    } else if (event.key === 'Escape') {
+      event.preventDefault()
+      closeAliasExpandPicker()
+    }
+  }
+
+  function handleAliasExpandFocusout(event, index) {
+    if (!aliasExpandOpen || aliasExpandEditingIndex !== index) return
+    if (event.currentTarget.contains(event.relatedTarget)) return
+    closeAliasExpandPicker()
+  }
+
+  function defaultAliasValue() {
+    if (selectedTable && selectedRow?.key) return `[${selectedTable}#${selectedRow.key}]`
+    if (referenceFocus?.table && referenceFocus?.key) return `[${referenceFocus.table}#${referenceFocus.key}]`
+    return ''
+  }
+
+  function addReferenceAlias() {
+    const value = defaultAliasValue()
+    appendReferenceAlias(value)
+  }
+
+  function appendReferenceAlias(value = defaultAliasValue(), preferredShortcut = '') {
+    const base = value ? value.replace(/^\[/, '').replace(/\]$/, '').replace('#', '.') : 'alias'
+    let shortcut = normalizeAliasShortcut(preferredShortcut || base.split('.').filter(Boolean).slice(-2).join('_') || 'alias')
+    const existing = new Set(referenceAliases.map((alias) => alias.shortcut.toLowerCase()))
+    let index = 2
+    const root = shortcut
+    while (existing.has(shortcut.toLowerCase())) {
+      shortcut = `${root}_${index}`
+      index += 1
+    }
+    referenceAliases = [...referenceAliases, { shortcut, value, note: '' }]
+    referenceAliasDirty = true
+    return shortcut
+  }
+
+  function updateReferenceAlias(index, patch) {
+    const next = [...referenceAliases]
+    const current = next[index] || { shortcut: '', value: '', note: '' }
+    next[index] = normalizedReferenceAlias({ ...current, ...patch })
+    referenceAliases = next
+    referenceAliasDirty = true
+    if (aliasExpandOpen && aliasExpandEditingIndex === index && Object.prototype.hasOwnProperty.call(patch, 'value')) {
+      scheduleAliasExpandOptions(index)
+    }
+  }
+
+  function deleteReferenceAlias(index) {
+    referenceAliases = referenceAliases.filter((_, itemIndex) => itemIndex !== index)
+    referenceAliasDirty = true
+  }
+
+  async function handleReferenceAliasKeydown(event, setValue, afterExpand = null) {
+    const expand = referenceAliasExpandRequest(event)
+    if (!expand) return
+    const match = referenceAliasAtCursor(event.currentTarget)
+    if (!match) return
+    event.preventDefault()
+    event.stopPropagation()
+    await expandReferenceAliasAtCursor(event.currentTarget, setValue, afterExpand, expand.appendText, match)
+  }
+
+  async function handleGenericReferenceAliasShortcut(event) {
+    const expand = referenceAliasExpandRequest(event)
+    if (!expand || !eventTargetAllowsAliasExpansion(event.target)) return false
+    const match = referenceAliasAtCursor(event.target)
+    if (!match) return false
+    event.preventDefault()
+    event.stopPropagation()
+    await expandReferenceAliasInTextField(event.target, expand.appendText, match)
+    return true
+  }
+
+  function referenceAliasExpandRequest(event) {
+    if (event.key === 'Tab') return { appendText: '' }
+    if ((event.key === ' ' || event.key === 'Spacebar') && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      return { appendText: ' ' }
+    }
+    return null
+  }
+
+  function eventTargetAllowsAliasExpansion(target) {
+    const tag = target?.tagName?.toLowerCase()
+    if (tag === 'textarea') return true
+    if (tag !== 'input') return false
+    const type = (target.getAttribute('type') || 'text').toLowerCase()
+    return !['button', 'checkbox', 'color', 'file', 'hidden', 'image', 'radio', 'range', 'reset', 'submit'].includes(type)
+  }
+
+  function referenceAliasAtCursor(target) {
+    if (!target || !referenceAliasLookup.size) return false
+    const text = target.value || ''
+    const start = target.selectionStart ?? text.length
+    const end = target.selectionEnd ?? start
+    const prefix = text.slice(0, start)
+    const match = prefix.match(/(?:^|[\s([{:,])(@[A-Za-z0-9_.-]+)$/)
+    const token = match?.[1] || ''
+    if (!token) return false
+    const alias = referenceAliasLookup.get(token.slice(1).toLowerCase())
+    if (!alias?.value) return false
+    const tokenStart = start - token.length
+    return { text, start, end, alias, tokenStart }
+  }
+
+  async function expandReferenceAliasInTextField(target, appendText = '', match = referenceAliasAtCursor(target)) {
+    if (!target || !match) return false
+    const { text, end, alias, tokenStart } = match
+    const replacement = `${alias.value}${appendText}`
+    const nextValue = `${text.slice(0, tokenStart)}${replacement}${text.slice(end)}`
+    const nextPosition = tokenStart + replacement.length
+    target.value = nextValue
+    target.dispatchEvent(new Event('input', { bubbles: true }))
+    await tick()
+    target.focus()
+    target.setSelectionRange?.(nextPosition, nextPosition)
+    return true
+  }
+
+  async function expandReferenceAliasAtCursor(target, setValue, afterExpand = null, appendText = '', match = referenceAliasAtCursor(target)) {
+    if (!target || !match) return false
+    const { text, end, alias, tokenStart } = match
+    const replacement = `${alias.value}${appendText}`
+    const nextValue = `${text.slice(0, tokenStart)}${replacement}${text.slice(end)}`
+    const nextPosition = tokenStart + replacement.length
+    await setValue(nextValue)
+    if (afterExpand) await afterExpand(nextValue)
+    await tick()
+    target.focus()
+    target.setSelectionRange?.(nextPosition, nextPosition)
+    return true
   }
 
   function rememberWorkspace(pathToRemember) {
@@ -579,6 +972,100 @@
     }
   }
 
+  async function refreshUndoState() {
+    if (!workspace) {
+      undoState = { can_undo: false, can_redo: false, undo: null, redo: null }
+      undoHistoryItems = []
+      return
+    }
+    try {
+      undoState = await invoke('undo_status', { path: workspace })
+      const result = await invoke('undo_history', { path: workspace, limit: 24 })
+      undoHistoryItems = result?.items || []
+    } catch (error) {
+      log = String(error)
+    }
+  }
+
+  async function performUndoRedo(action) {
+    if (!workspace) return
+    const command = action === 'redo' ? 'redo_last' : 'undo_last'
+    await run(async () => {
+      const result = await invoke(command, { path: workspace })
+      await refreshWorkspaceAfterUndoRedo()
+      undoState = result.status || undoState
+      const label = result.transaction?.label || 'change'
+      log = `${action === 'redo' ? 'Redid' : 'Undid'} ${label}.`
+    })
+  }
+
+  async function refreshWorkspaceAfterUndoRedo() {
+    const previousTable = selectedTable
+    const previousKey = selectedRow?.key
+    invalidateCompletionItems()
+    jsonFilesLoaded = false
+    jsonFilesLoading = null
+    syntaxPartsCache.clear()
+    productionTextPartsCache.clear()
+    const refreshed = await invoke('open_workspace', { path: workspace })
+    state = refreshed
+    tables = state.tables.filter((table) => !table.is_resource)
+    if (previousTable && tables.some((table) => table.key === previousTable)) {
+      selectedTable = previousTable
+    } else {
+      selectedTable = selectableTablesForTab(tab).find(Boolean)?.key || tables[0]?.key || ''
+    }
+    const active = tables.find((table) => table.key === selectedTable)
+    selectedLanguage = active?.languages?.includes(selectedLanguage) ? selectedLanguage : preferredTableLanguage(active)
+    renderLanguage = active?.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
+    styleDirty = false
+    styleVersion += 1
+    await loadReferenceAliases()
+    if (selectedTable) {
+      await loadRows({ keepSelection: true })
+      if (previousKey && !selectedRow && rows.some((row) => row.key === previousKey)) {
+        await chooseRow({ key: previousKey }, { record: false })
+      }
+    }
+    if (tab === 'json') await loadJsonFiles()
+    if (tab === 'settings' && (settingsCategory === 'glossary' || settingsCategory === 'context')) await loadAiKnowledge()
+    if (tab === 'changes') await refreshChanges({ record: false })
+    else await refreshUndoState()
+  }
+
+  async function withUndoGroup(label, origin, action) {
+    if (!workspace) return action()
+    let groupStarted = false
+    try {
+      await invoke('undo_begin_group', { path: workspace, label, origin })
+      groupStarted = true
+      const result = await action()
+      await invoke('undo_end_group', { path: workspace })
+      await refreshUndoState()
+      return result
+    } catch (error) {
+      if (groupStarted) {
+        try {
+          await invoke('undo_end_group', { path: workspace })
+          await refreshUndoState()
+        } catch (_groupError) {
+          try {
+            await invoke('undo_cancel_group', { path: workspace })
+          } catch (_cancelError) {
+            // Best effort: the original error is more useful to show.
+          }
+        }
+      }
+      throw error
+    }
+  }
+
+  function undoSummaryLabel(transaction) {
+    if (!transaction) return ''
+    const count = transaction.change_count || transaction.affected?.length || 0
+    return count > 1 ? `${transaction.label} (${count})` : transaction.label
+  }
+
   function resetWorkspaceLazyData() {
     completionItemsVersion += 1
     completionItems = []
@@ -595,6 +1082,20 @@
     selectedJsonKey = ''
     jsonTextDraft = ''
     selectedSpriteName = ''
+    referenceAliases = []
+    referenceAliasDirty = false
+    aliasSearch = ''
+    aliasExpandOpen = false
+    aliasExpandEditingIndex = -1
+    aliasExpandRemoteItems = []
+    aliasExpandLoading = false
+    aliasExpandRequestToken += 1
+    if (aliasExpandTimer) {
+      clearTimeout(aliasExpandTimer)
+      aliasExpandTimer = null
+    }
+    undoState = { can_undo: false, can_redo: false, undo: null, redo: null }
+    undoHistoryItems = []
     syntaxPartsCache.clear()
     productionTextPartsCache.clear()
   }
@@ -627,6 +1128,8 @@
       await loadRows()
       await loadAppSettings()
       await loadAiKnowledge()
+      await loadReferenceAliases()
+      await refreshUndoState()
       void ensureSpriteCatalog()
       void refreshValidationBadge(requestedPath)
       rememberWorkspace(requestedPath)
@@ -1032,16 +1535,43 @@
     if (opened) navigationHistoryIndex = nextIndex
   }
 
+  function clampNumber(value, min, max) {
+    return Math.min(Math.max(value, min), Math.max(min, max))
+  }
+
+  function contextMenuPosition(event, actionCount = 6) {
+    const rect = event.currentTarget?.getBoundingClientRect?.()
+    const clientX = event.clientX || rect?.left || contextMenuViewportPadding
+    const clientY = event.clientY || (rect ? rect.bottom : contextMenuViewportPadding)
+    const width = contextMenuWidth
+    const height = Math.min(window.innerHeight - contextMenuViewportPadding * 2, 16 + actionCount * 34)
+    return {
+      x: clampNumber(clientX, contextMenuViewportPadding, window.innerWidth - width - contextMenuViewportPadding),
+      y: clampNumber(clientY, contextMenuViewportPadding, window.innerHeight - height - contextMenuViewportPadding)
+    }
+  }
+
   function openRowContextMenu(event, row) {
     event.preventDefault()
     event.stopPropagation()
-    contextMenu = { type: 'row', x: event.clientX, y: event.clientY, row }
+    contextMenu = {
+      type: 'row',
+      ...contextMenuPosition(event, 8),
+      row,
+      table: selectedTable,
+      tableInfo: activeTable
+    }
   }
 
   function openTableContextMenu(event, table) {
     event.preventDefault()
     event.stopPropagation()
-    contextMenu = { type: 'table', x: event.clientX, y: event.clientY, table }
+    contextMenu = { type: 'table', ...contextMenuPosition(event, 7), table }
+  }
+
+  function handleTableInfoKeydown(event) {
+    if (!activeTable || (event.key !== 'Enter' && event.key !== ' ')) return
+    openTableContextMenu(event, activeTable)
   }
 
   function closeContextMenu() {
@@ -1079,6 +1609,7 @@
 
   function closeFloatingInputLayer(layer = activeInputLayer) {
     if (layer === 'contextMenu') closeContextMenu()
+    else if (layer === 'aliasExpand') closeAliasExpandPicker()
     else if (layer === 'createTablePicker') createTablePickerOpen = false
     else if (layer === 'sourceRef') sourceRefOpen = false
     else if (layer === 'referenceKey') referenceKeyOpen = false
@@ -1089,13 +1620,15 @@
     else if (layer === 'commandPalette') closeCommandPalette()
     else if (layer === 'quickFix') closeQuickFixModal()
     else if (layer === 'publish') publishModalOpen = false
+    else if (layer === 'aliasExpand') closeAliasExpandPicker()
     else if (layer === 'createTablePicker') createTablePickerOpen = false
     else if (layer === 'sourceRef') sourceRefOpen = false
     else if (layer === 'referenceKey') referenceKeyOpen = false
     else if (layer === 'composer') closeComposer()
   }
 
-  function handleGlobalKeydown(event) {
+  async function handleGlobalKeydown(event) {
+    if (await handleGenericReferenceAliasShortcut(event)) return
     if (activeInputLayer !== 'app' && activeInputLayer !== 'commandPalette') {
       if (event.key === 'Escape') {
         event.preventDefault()
@@ -1135,6 +1668,19 @@
       return
     }
     if (eventTargetAcceptsText(event)) return
+    const key = event.key.toLowerCase()
+    if ((event.ctrlKey || event.metaKey) && key === 'z') {
+      event.preventDefault()
+      event.stopPropagation()
+      performUndoRedo(event.shiftKey ? 'redo' : 'undo')
+      return
+    }
+    if ((event.ctrlKey || event.metaKey) && key === 'y') {
+      event.preventDefault()
+      event.stopPropagation()
+      performUndoRedo('redo')
+      return
+    }
     if (event.altKey && event.key === 'ArrowLeft') {
       event.preventDefault()
       event.stopPropagation()
@@ -1208,6 +1754,7 @@
     if (settingsCategory === 'ai') return appSettingsDirty
     if (settingsCategory === 'glossary') return glossaryDirty
     if (settingsCategory === 'context') return gameContextDirty
+    if (settingsCategory === 'aliases') return referenceAliasDirty
     if (settingsCategory === 'styles') return styleDirty
     return false
   }
@@ -1227,6 +1774,8 @@
       await saveGlossary()
     } else if (settingsCategory === 'context') {
       await saveGameContext()
+    } else if (settingsCategory === 'aliases') {
+      saveReferenceAliases()
     } else if (settingsCategory === 'styles') {
       await saveStyles()
     }
@@ -1556,6 +2105,20 @@
         keywords: 'write persist translation json settings glossary context styles',
         disabled: !canSaveCurrentContext(),
         run: saveCurrentContext
+      }),
+      commandItem('edit:undo', 'Actions', 'Undo last change', {
+        description: undoSummaryLabel(undoState.undo) || 'No edit to undo',
+        shortcut: 'Ctrl/Cmd+Z',
+        keywords: 'history revert rollback',
+        disabled: !undoState.can_undo,
+        run: () => performUndoRedo('undo')
+      }),
+      commandItem('edit:redo', 'Actions', 'Redo last change', {
+        description: undoSummaryLabel(undoState.redo) || 'No edit to redo',
+        shortcut: 'Ctrl/Cmd+Y',
+        keywords: 'history restore reapply',
+        disabled: !undoState.can_redo,
+        run: () => performUndoRedo('redo')
       }),
       commandItem('key:new', 'Actions', 'New key', {
         shortcut: 'Ctrl/Cmd+N',
@@ -1922,23 +2485,65 @@
   }
 
   async function duplicateRowFromMenu(row = contextMenu?.row) {
-    if (!row || !workspace || !selectedTable) return
+    const tableKey = contextMenu?.table || selectedTable
+    if (!row || !workspace || !tableKey) return
     const newKey = window.prompt('Duplicate key as', uniqueDuplicateKey(row.key))
     closeContextMenu()
     if (!newKey?.trim()) return
     await run(async () => {
       const backup = await invoke('duplicate_row', {
         path: workspace,
-        table: selectedTable,
+        table: tableKey,
         key: row.key,
         newKey: newKey.trim()
       })
-      rememberReferenceCompletion(selectedTable, newKey.trim(), row.target || row.source || row.format || '')
+      rememberReferenceCompletion(tableKey, newKey.trim(), row.target || row.source || row.format || '')
       invalidateCompletionItems()
       await loadRows()
-      await chooseRow({ key: newKey.trim() })
+      await openNavigationLocation({ table: tableKey, key: newKey.trim(), language: selectedLanguage }, true)
+      await refreshUndoState()
       log = `Duplicated ${row.key} to ${newKey.trim()}. Backup: ${backup}`
     })
+  }
+
+  async function selectRowFromMenu(row = contextMenu?.row) {
+    const tableKey = contextMenu?.table || selectedTable
+    closeContextMenu()
+    if (!row || !tableKey) return
+    await openNavigationLocation({ table: tableKey, key: row.key, language: selectedLanguage }, true)
+  }
+
+  async function inspectRowReferencesFromMenu(row = contextMenu?.row) {
+    const tableKey = contextMenu?.table || selectedTable
+    closeContextMenu()
+    if (!row || !tableKey) return
+    await loadReferenceDetails({ table: tableKey, key: row.key })
+    tab = 'references'
+    log = `References for ${tableKey}#${row.key}`
+  }
+
+  async function copyTextFromMenu(text, label = 'Copied') {
+    closeContextMenu()
+    if (!text) return
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API is not available')
+      await navigator.clipboard.writeText(text)
+      log = label
+    } catch (error) {
+      log = `Clipboard unavailable: ${String(error)}`
+    }
+  }
+
+  function createAliasFromMenu(row = contextMenu?.row) {
+    const tableKey = contextMenu?.table || selectedTable
+    closeContextMenu()
+    if (!row || !tableKey) return
+    const value = `[${tableKey}#${row.key}]`
+    const shortcut = appendReferenceAlias(value, row.key)
+    tab = 'settings'
+    settingsCategory = 'aliases'
+    recordNavigationHistory({ tab: 'settings' })
+    log = `Added @${shortcut} for ${value}. Save aliases when ready.`
   }
 
   async function openTableSourceFromMenu(table = contextMenu?.table) {
@@ -1954,16 +2559,32 @@
   }
 
   async function editRowFromMenu(row = contextMenu?.row) {
+    const tableKey = contextMenu?.table || selectedTable
     closeContextMenu()
-    if (!row) return
-    await editRowFromGrid(row)
+    if (!row || !tableKey) return
+    await openNavigationLocation({ table: tableKey, key: row.key, language: selectedLanguage }, true)
+    await startEditRow()
   }
 
   async function deleteRowFromMenu(row = contextMenu?.row) {
+    const tableKey = contextMenu?.table || selectedTable
     closeContextMenu()
-    if (!row) return
-    await chooseRow(row)
+    if (!row || !tableKey) return
+    await openNavigationLocation({ table: tableKey, key: row.key, language: selectedLanguage }, true)
     await deleteSelectedRow()
+  }
+
+  async function selectTableFromMenu(table = contextMenu?.table) {
+    closeContextMenu()
+    if (!table) return
+    await openNavigationLocation({ table: table.key }, true)
+  }
+
+  async function createKeyInTableFromMenu(table = contextMenu?.table) {
+    closeContextMenu()
+    if (!table) return
+    await openNavigationLocation({ table: table.key }, true)
+    await startCreateKey()
   }
 
   async function editRowFromGrid(row) {
@@ -2122,6 +2743,7 @@
       invalidateCompletionItems()
       await loadRows()
       await chooseRow({ key: draftKey })
+      await refreshUndoState()
       log = `Saved ${draftKey}. Backup: ${backup}`
     })
   }
@@ -2226,6 +2848,7 @@
       lastHydratedChangeKey = ''
       scheduleChangeRowHydration(visibleChangeRows)
       if (selectedRow) await refreshKeyHistory()
+      await refreshUndoState()
       if (options.record !== false) recordNavigationHistory({ tab: 'changes' })
       log = `Changes: ${changesSummary.stale || 0} stale, ${changesSummary.missing || 0} missing`
     })
@@ -2523,6 +3146,7 @@
       await loadRows()
       await chooseRow({ key: result.draft.key })
       await refreshChanges({ record: false })
+      await refreshUndoState()
       log = `Accepted AI draft for ${result.draft.key}. Backup: ${result.backup}`
     })
   }
@@ -2537,20 +3161,23 @@
       const currentKey = selectedRow?.key
       let accepted = 0
       const failed = []
-      for (const draft of pending) {
-        try {
-          await invoke('ai_accept', { path: workspace, draftId: draft.draft_id })
-          accepted += 1
-          log = `Keeping AI drafts: ${accepted}/${pending.length}`
-        } catch (error) {
-          failed.push(`${draft.table}#${draft.key} ${draft.language}: ${String(error)}`)
+      await withUndoGroup(`Keep ${pending.length} AI draft(s)`, 'ai_accept_batch', async () => {
+        for (const draft of pending) {
+          try {
+            await invoke('ai_accept', { path: workspace, draftId: draft.draft_id })
+            accepted += 1
+            log = `Keeping AI drafts: ${accepted}/${pending.length}`
+          } catch (error) {
+            failed.push(`${draft.table}#${draft.key} ${draft.language}: ${String(error)}`)
+          }
         }
-      }
+      })
       selectedAiDraftIds = {}
       selectedAiCellIds = {}
       if (selectedTable) await loadRows()
       if (currentKey && rows.some((row) => row.key === currentKey)) await chooseRow({ key: currentKey }, { record: false })
       await refreshChanges({ record: false })
+      await refreshUndoState()
       log = failed.length
         ? `Kept ${accepted} AI draft(s). ${failed.length} failed: ${failed.slice(0, 3).join(' | ')}`
         : `Kept ${accepted} AI draft(s).`
@@ -3081,6 +3708,7 @@
     await run(async () => {
       await invoke('save_glossary', { path: workspace, glossary: glossaryState })
       await loadAiKnowledge()
+      await refreshUndoState()
       log = 'Saved glossary.'
     })
   }
@@ -3131,6 +3759,7 @@
     await run(async () => {
       await invoke('save_game_context', { path: workspace, text: gameContextText })
       gameContextDirty = false
+      await refreshUndoState()
       log = 'Saved game context.'
     })
   }
@@ -3781,6 +4410,7 @@
       creatingKey = false
       await loadRows()
       await chooseRow({ key: newKey })
+      await refreshUndoState()
       log = `Created ${newKey}. Backup: ${backup}`
     })
   }
@@ -3805,6 +4435,7 @@
       preview = null
       rowRefs = null
       await loadRows()
+      await refreshUndoState()
       log = `Deleted ${rowKey}. Backup: ${backup}`
     })
   }
@@ -4183,6 +4814,7 @@
       styleDirty = false
       styleVersion += 1
       productionTextPartsCache.clear()
+      await refreshUndoState()
       void refreshValidationBadge()
       log = `Saved styles. Backup: ${backup}`
     })
@@ -4224,6 +4856,7 @@
     createTablePickerOpen = false
     sourceRefOpen = false
     referenceKeyOpen = false
+    closeAliasExpandPicker()
   }
 
   function clampSourceRefIndex(length) {
@@ -4273,7 +4906,7 @@
     }
   }
 
-  function chooseSourceOption(option) {
+  async function chooseSourceOption(option) {
     if (option?.kind === 'source-string') {
       updateSourceRef('')
       useManualOverride = true
@@ -4284,6 +4917,19 @@
       updateSourceRef('')
       newValue = option.value
       useManualOverride = true
+      sourceRefOpen = false
+      return
+    }
+    if (option?.kind === 'alias') {
+      const ref = parseSingleCsvReference(option.value)
+      if (ref) {
+        useManualOverride = false
+        await updateSourceRef(`${ref.table}#${ref.key}`)
+      } else {
+        await updateSourceRef('')
+        newValue = option.value
+        useManualOverride = true
+      }
       sourceRefOpen = false
       return
     }
@@ -4978,6 +5624,7 @@
       const backup = await invoke('save_json_file', { path: workspace, key: selectedJsonKey, value: parsed.value })
       await loadJsonFiles()
       invalidateCompletionItems()
+      await refreshUndoState()
       log = `Saved ${selectedJsonKey}. Backup: ${backup}`
     })
   }
@@ -5057,14 +5704,17 @@
     await run(async () => {
       let changed = 0
       const currentKey = selectedRow?.key
-      for (const change of changes) {
-        const didFix = await applySpriteQuickFix(change)
-        if (didFix) changed += 1
-      }
+      await withUndoGroup(`Apply ${changes.length} quick fix(es)`, 'quick_fix', async () => {
+        for (const change of changes) {
+          const didFix = await applySpriteQuickFix(change)
+          if (didFix) changed += 1
+        }
+      })
       const report = await invoke('validate_workspace', { path: workspace })
       state = { ...state, validation: report }
       if (selectedTable) await loadRows()
       if (currentKey) await chooseRow({ key: currentKey }, { record: false })
+      await refreshUndoState()
       log = `Applied ${changed} quick fix${changed === 1 ? '' : 'es'}.`
     })
     pendingQuickFixChanges = []
@@ -5601,6 +6251,8 @@
     <div class="nav-history">
       <button data-arrow-item aria-label="Back" title="Back" on:click={() => goNavigationHistory(-1)} disabled={!canNavigateBack}>‹</button>
       <button data-arrow-item aria-label="Forward" title="Forward" on:click={() => goNavigationHistory(1)} disabled={!canNavigateForward}>›</button>
+      <button data-arrow-item aria-label="Undo" title={undoSummaryLabel(undoState.undo) || 'Undo'} on:click={() => performUndoRedo('undo')} disabled={!undoState.can_undo}>↶</button>
+      <button data-arrow-item aria-label="Redo" title={undoSummaryLabel(undoState.redo) || 'Redo'} on:click={() => performUndoRedo('redo')} disabled={!undoState.can_redo}>↷</button>
     </div>
     <button data-arrow-item class:active={tab === 'home'} on:click={() => switchTab('home')}>Home</button>
     <button data-arrow-item class:active={tab === 'editor'} on:click={() => switchTab('editor')}>Editor</button>
@@ -5759,7 +6411,7 @@
               </label>
             {/if}
           </div>
-          <div class="table-info" role="button" tabindex="0" aria-label="Source file actions" on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
+          <div class="table-info" role="button" tabindex="0" aria-label="Source file actions" on:click={(event) => activeTable && openTableContextMenu(event, activeTable)} on:keydown={handleTableInfoKeydown} on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
             <span>{activeTable?.is_translator ? 'Source file' : 'Format file'}</span>
             <code>{activeTable?.path || '-'}</code>
             {#if activeTable?.output}
@@ -5776,7 +6428,7 @@
           <div class="source-editor" class:readonly={sourceHasReferences}>
             <pre class="syntax-block editor-highlight" style={sourceHasReferences ? '' : `transform: translate(${-editorScrollLeft}px, ${-editorScrollTop}px)`}>{#each syntaxParts(draftValue) as part}<mark class="syntax-{part.type}" class:clickable-ref={part.ref || part.asset} title={sourcePartTitle(part)} on:dblclick={(event) => { if (part.ref || part.asset) { event.stopPropagation(); openSourcePart(part) } }}>{part.value}</mark>{/each}</pre>
             {#if !sourceHasReferences}
-              <textarea bind:value={draftValue} on:input={() => refreshPreview()} on:scroll={syncEditorScroll} on:dblclick={handleInspectorSourceDblClick} spellcheck="false" disabled={!canEditText}></textarea>
+              <textarea bind:value={draftValue} on:input={() => refreshPreview()} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { draftValue = value; await refreshPreview() })} on:scroll={syncEditorScroll} on:dblclick={handleInspectorSourceDblClick} spellcheck="false" disabled={!canEditText}></textarea>
             {/if}
           </div>
 
@@ -6150,6 +6802,27 @@
           {/each}
         </div>
       </details>
+      <details class="changes-details session-history" open>
+        <summary>Session undo history <span>{undoHistoryItems.length}</span></summary>
+        <div class="row-actions history-actions">
+          <button on:click={() => performUndoRedo('undo')} disabled={!undoState.can_undo}>Undo</button>
+          <button on:click={() => performUndoRedo('redo')} disabled={!undoState.can_redo}>Redo</button>
+          <button on:click={refreshUndoState} disabled={!workspace}>Refresh</button>
+        </div>
+        <div class="asset-list compact-list">
+          {#each undoHistoryItems as item}
+            <div class="history-event session-history-event" class:redoable={item.state === 'redoable'}>
+              <strong>{item.transaction.label}</strong>
+              <span>{item.state === 'redoable' ? 'redo' : 'undo'} · {item.transaction.occurred_at}</span>
+              {#if item.transaction.affected?.length}
+                <p>{item.transaction.affected.slice(0, 4).map((affected) => affected.label).join(', ')}{item.transaction.affected.length > 4 ? ' ...' : ''}</p>
+              {/if}
+            </div>
+          {:else}
+            <div class="empty-row">No edits in this app session yet.</div>
+          {/each}
+        </div>
+      </details>
     </section>
   {:else if tab === 'json'}
     <section class="panel asset-panel">
@@ -6501,6 +7174,10 @@
             <strong>Game Context</strong>
             <small>Tone, lore, rules for AI</small>
           </button>
+          <button class:active={settingsCategory === 'aliases'} on:click={() => settingsCategory = 'aliases'}>
+            <strong>Aliases</strong>
+            <small>Fast reference shortcuts</small>
+          </button>
           <button class:active={settingsCategory === 'appearance'} on:click={() => settingsCategory = 'appearance'}>
             <strong>Appearance</strong>
             <small>Theme and local UI options</small>
@@ -6655,6 +7332,79 @@
                 </div>
               </div>
               <textarea class="game-context-editor" value={gameContextText} on:input={(event) => updateGameContext(event.currentTarget.value)} spellcheck="false"></textarea>
+            </div>
+          {:else if settingsCategory === 'aliases'}
+            <div class="settings-section alias-settings-section">
+              <div class="settings-section-head">
+                <div>
+                  <h3>Reference Aliases</h3>
+                  <p>Type <code>@shortcut</code> in source or arg fields, then press <code>Space</code> to expand it.</p>
+                </div>
+                <div class="row-actions">
+                  <button on:click={addReferenceAlias} disabled={!workspace}>New alias</button>
+                  <button class="primary" on:click={saveReferenceAliases} disabled={!workspace || !referenceAliasDirty}>Save aliases</button>
+                </div>
+              </div>
+              <div class="asset-toolbar">
+                <input placeholder="Search aliases" bind:value={aliasSearch} />
+                <span>{filteredReferenceAliases.length} alias{filteredReferenceAliases.length === 1 ? '' : 'es'}</span>
+              </div>
+              <div class="alias-list">
+                {#each filteredReferenceAliases as alias (alias.index)}
+                  <article class="alias-card">
+                    <label>
+                      <span>Shortcut</span>
+                      <div class="alias-shortcut-input">
+                        <b>@</b>
+                        <input value={alias.shortcut} on:input={(event) => updateReferenceAlias(alias.index, { shortcut: event.currentTarget.value })} placeholder="coin" />
+                      </div>
+                    </label>
+                    <label>
+                      <span>Expands to</span>
+                      <div
+                        class="combo alias-expand-combo"
+                        data-input-layer={aliasExpandOpen && aliasExpandEditingIndex === alias.index ? 'aliasExpand' : 'app'}
+                        role="presentation"
+                        on:keydown={(event) => handleAliasExpandKeydown(event, alias.index)}
+                        on:focusout={(event) => handleAliasExpandFocusout(event, alias.index)}
+                        on:click|stopPropagation
+                      >
+                        <input
+                          value={alias.value}
+                          on:focus={() => openAliasExpandPicker(alias.index)}
+                          on:input={(event) => { updateReferenceAlias(alias.index, { value: event.currentTarget.value }); openAliasExpandPicker(alias.index) }}
+                          placeholder="[table#key], [json.file.path], <sprite name=...>"
+                        />
+                        {#if aliasExpandOpen && aliasExpandEditingIndex === alias.index}
+                          <div class="combo-menu" role="listbox" aria-label="Alias expansion targets">
+                            {#each aliasExpandOptions as item, optionIndex}
+                              <button class:active={optionIndex === aliasExpandIndex} on:mouseenter={() => (aliasExpandIndex = optionIndex)} on:click={() => chooseAliasExpandOption(alias.index, item)}>
+                                <strong>{item.label}</strong>
+                                <span>{comboPreviewValue(item)}</span>
+                              </button>
+                            {:else}
+                              <div class="combo-empty">{aliasExpandLoading ? 'Loading references...' : 'No references found'}</div>
+                            {/each}
+                          </div>
+                        {/if}
+                      </div>
+                    </label>
+                    <label>
+                      <span>Note</span>
+                      <input value={alias.note} on:input={(event) => updateReferenceAlias(alias.index, { note: event.currentTarget.value })} placeholder="Optional hint" />
+                    </label>
+                    <div class="style-card-actions">
+                      <code>@{alias.shortcut} -> {alias.value || '-'}</code>
+                      <button class="danger" on:click={() => deleteReferenceAlias(alias.index)}>Delete</button>
+                    </div>
+                  </article>
+                {:else}
+                  <div class="empty-state">
+                    <strong>No aliases yet</strong>
+                    <p>Create one from the current selected key, then type it in an editable source field.</p>
+                  </div>
+                {/each}
+              </div>
             </div>
           {:else if settingsCategory === 'appearance'}
             <div class="settings-section">
@@ -6867,7 +7617,7 @@
             <label>
               <span>Source</span>
               <div class:disabled={useManualOverride} class="combo" data-input-layer={sourceRefOpen ? 'sourceRef' : 'composer'} role="presentation" on:keydown={handleSourceRefKeydown} on:click|stopPropagation>
-                <input value={newSourceRef} disabled={useManualOverride} on:focus={() => { if (!useManualOverride) { sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems() } }} on:input={(event) => { sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems(); updateSourceRef(event.currentTarget.value) }} placeholder="table#key or leave empty for text mode" />
+                <input value={newSourceRef} disabled={useManualOverride} on:focus={() => { if (!useManualOverride) { sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems() } }} on:input={(event) => { sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems(); updateSourceRef(event.currentTarget.value) }} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateSourceRef(normalizeSourceRef(value)))} placeholder="table#key or @alias" />
                 {#if sourceRefOpen && !useManualOverride}
                   <div class="combo-menu">
                     {#each sourceRefOptions as item, index}
@@ -6897,7 +7647,7 @@
                 {#each newArgNames as arg}
                   <div class="arg-row" class:nested={nestedArgNames(newArgValues[arg]).length}>
                     <span>{arg}</span>
-                    <input value={newArgValues[arg] || ''} on:input={(event) => updateNewArg(arg, event.currentTarget.value)} placeholder="Sample or raw arg value" />
+                    <input value={newArgValues[arg] || ''} on:input={(event) => updateNewArg(arg, event.currentTarget.value)} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateNewArg(arg, value))} placeholder="Sample, raw arg, or @alias" />
                     <code>{compactArgValue(argPreviewValue(arg))}</code>
                     <div class="mini-actions">
                       <button on:click={() => startEditArg(arg)}>Edit</button>
@@ -6909,7 +7659,7 @@
             {#if useManualOverride || !newSourceRef}
               <label>
                 <span>Text</span>
-                <textarea bind:value={newValue} placeholder="Type the raw source string here."></textarea>
+                <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the raw source string here. Use @alias then Space to expand."></textarea>
               </label>
             {/if}
             <div class="field-label inline label-row">
@@ -6940,7 +7690,7 @@
               <div class="issue ok">Ready to create.</div>
             {/if}
           {:else}
-            <textarea bind:value={newValue} placeholder="Type the source string for this key."></textarea>
+            <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the source string for this key. Use @alias then Space to expand."></textarea>
             <div class="field-label inline label-row">
               <span>Rendered</span>
               <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
@@ -6979,24 +7729,35 @@
   {/if}
 
   {#if contextMenu}
-    <button class="context-menu-shield" aria-label="Close context menu" data-input-layer="contextMenu" on:pointerdown|preventDefault|stopPropagation={closeContextMenu}></button>
     <div
       class="context-menu"
       data-input-layer="contextMenu"
-      style={`left: ${contextMenu.x}px; top: ${contextMenu.y}px`}
+      style={`left: ${contextMenu.x}px; top: ${contextMenu.y}px; --context-menu-width: ${contextMenuWidth}px`}
       role="menu"
       tabindex="-1"
       on:click|stopPropagation
+      on:pointerdown|stopPropagation
       on:keydown={handleContextMenuKeydown}
       on:contextmenu|preventDefault|stopPropagation
     >
       {#if contextMenu.type === 'row'}
-        <button role="menuitem" on:click={() => duplicateRowFromMenu()}>Duplicate key</button>
+        <button role="menuitem" on:click={() => selectRowFromMenu()}>Open key</button>
         <button role="menuitem" on:click={() => editRowFromMenu()}>Edit key</button>
+        <button role="menuitem" on:click={() => duplicateRowFromMenu()} disabled={!canEditStructure}>Duplicate key</button>
+        <div class="context-menu-separator"></div>
+        <button role="menuitem" on:click={() => inspectRowReferencesFromMenu()}>Inspect references</button>
+        <button role="menuitem" on:click={() => copyTextFromMenu(`[${contextMenu.table || selectedTable}#${contextMenu.row.key}]`, `Copied [${contextMenu.table || selectedTable}#${contextMenu.row.key}]`)}>Copy reference</button>
+        <button role="menuitem" on:click={() => createAliasFromMenu()}>Create alias</button>
+        <div class="context-menu-separator"></div>
         <button role="menuitem" class="danger-action" on:click={() => deleteRowFromMenu()} disabled={!canEditStructure}>Delete key</button>
       {:else if contextMenu.type === 'table'}
+        <button role="menuitem" on:click={() => selectTableFromMenu()}>Open table</button>
+        <button role="menuitem" on:click={() => createKeyInTableFromMenu()} disabled={!workspace || !(canEditStructure || contextMenu.table?.is_translator)}>New key in table</button>
+        <button role="menuitem" on:click={() => copyTextFromMenu(contextMenu.table?.key, `Copied ${contextMenu.table?.key}`)}>Copy table key</button>
+        <div class="context-menu-separator"></div>
         <button role="menuitem" on:click={() => openTableSourceFromMenu()} disabled={!contextMenu.table?.path}>Open source in file explorer</button>
-        <button role="menuitem" on:click={() => { closeContextMenu(); chooseTable(contextMenu.table) }}>Select source file</button>
+        <button role="menuitem" on:click={() => { closeContextMenu(); validate() }} disabled={!workspace}>Validate workspace</button>
+        <button role="menuitem" on:click={() => { closeContextMenu(); generate(false) }} disabled={!workspace || role !== 'developer'}>Generate outputs</button>
       {/if}
     </div>
   {/if}

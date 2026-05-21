@@ -1864,6 +1864,7 @@ dependencies = [
 name = "lokate-desktop"
 version = "0.1.0"
 dependencies = [
+ "csv",
  "lokate-ai",
  "lokate-core",
  "lokate-db",

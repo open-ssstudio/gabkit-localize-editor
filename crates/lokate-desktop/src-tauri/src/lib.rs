@@ -20,25 +20,29 @@ use lokate_core::{
     store_ai_draft as core_store_ai_draft, update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
     validate_workspace_with_reference_report as core_validate_workspace_with_reference_report,
-    AiAcceptResult, AiContextPacket, AiDraft, AiDraftList, AiTokenUsage, CacheDependency, CacheKey,
-    CacheStore, ChangesReconcileCell, ChangesReconcileResult, ChangesRowValueRequest,
-    ChangesRowValues, ChangesSummary, DiagnosticReport, ExportResult,
-    FileMetadata, GenerateResult, Glossary, GlossaryTerm, HistoryInitResult, ImportResult,
-    KeyHistory, KeyReferenceReport, PreviewResult, ReferenceReport, ReleaseCreateResult,
-    ReleaseDiff, ReleaseListItem, RowDetail, RowSummary, StaleCell, StaleReport, StyleEntry,
-    TableSummary, TextTokenCache, Workspace, WorkspaceContentIndex, WorkspaceFingerprint,
+    write_format_table, write_language_table, AiAcceptResult, AiContextPacket, AiDraft,
+    AiDraftList, AiTokenUsage, CacheDependency, CacheKey, CacheStore, ChangesReconcileCell,
+    ChangesReconcileResult, ChangesRowValueRequest, ChangesRowValues, ChangesSummary,
+    DiagnosticReport, ExportResult, FileMetadata, GenerateResult, Glossary, GlossaryTerm,
+    HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, PreviewResult,
+    ReferenceReport, ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary,
+    StaleCell, StaleReport, StringEntry, StyleEntry, TableSummary, TextTokenCache, Workspace,
+    WorkspaceContentIndex, WorkspaceFingerprint,
 };
 use lokate_db::{LokateDb, RowWorkflow};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
+use std::io::Cursor;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use tauri::State;
 
 const AI_BATCH_CHUNK_SIZE: usize = 40;
+static UNDO_ID_COUNTER: AtomicU64 = AtomicU64::new(1);
 
 #[derive(Debug, Serialize)]
 struct OpenWorkspaceResult {
@@ -104,6 +108,7 @@ struct JsonFileEntry {
 #[derive(Default)]
 struct WorkspaceSessionStore {
     sessions: Mutex<BTreeMap<PathBuf, WorkspaceSession>>,
+    undo_sessions: Mutex<BTreeMap<PathBuf, UndoSession>>,
 }
 
 struct WorkspaceSession {
@@ -123,6 +128,113 @@ struct WorkspaceSession {
     validation: Option<DiagnosticReport>,
     opened_at: String,
     last_used_at: String,
+}
+
+#[derive(Debug, Clone, Default)]
+struct UndoSession {
+    undo_stack: Vec<UndoTransaction>,
+    redo_stack: Vec<UndoTransaction>,
+    active_group: Option<UndoGroup>,
+}
+
+#[derive(Debug, Clone)]
+struct UndoGroup {
+    id: String,
+    label: String,
+    origin: String,
+    occurred_at: String,
+    changes: Vec<UndoChange>,
+}
+
+#[derive(Debug, Clone)]
+struct UndoTransaction {
+    id: String,
+    label: String,
+    origin: String,
+    occurred_at: String,
+    changes: Vec<UndoChange>,
+}
+
+#[derive(Debug, Clone)]
+enum UndoChange {
+    Row {
+        before: Option<UndoRowSnapshot>,
+        after: Option<UndoRowSnapshot>,
+    },
+    JsonFile {
+        label: String,
+        relative_path: String,
+        before: Value,
+        after: Value,
+    },
+    TextFile {
+        label: String,
+        relative_path: String,
+        before: String,
+        after: String,
+    },
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct UndoRowSnapshot {
+    table: String,
+    key: String,
+    id: String,
+    values: BTreeMap<String, String>,
+    format: Option<String>,
+    is_translator: bool,
+    order_index: usize,
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct UndoAffectedItem {
+    kind: String,
+    label: String,
+    table: Option<String>,
+    key: Option<String>,
+    file: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct UndoTransactionSummary {
+    id: String,
+    label: String,
+    origin: String,
+    occurred_at: String,
+    change_count: usize,
+    affected: Vec<UndoAffectedItem>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct UndoStatus {
+    can_undo: bool,
+    can_redo: bool,
+    undo: Option<UndoTransactionSummary>,
+    redo: Option<UndoTransactionSummary>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct UndoHistoryItem {
+    state: String,
+    transaction: UndoTransactionSummary,
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct UndoHistoryResult {
+    items: Vec<UndoHistoryItem>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct UndoCommandResult {
+    action: String,
+    transaction: UndoTransactionSummary,
+    status: UndoStatus,
+}
+
+#[derive(Debug, Clone, Copy)]
+enum UndoDirection {
+    Undo,
+    Redo,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -223,6 +335,14 @@ struct AiSuggestBatchCell {
     language: String,
 }
 
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+struct ReferenceAlias {
+    shortcut: String,
+    value: String,
+    #[serde(default)]
+    note: String,
+}
+
 impl Default for AppSettings {
     fn default() -> Self {
         Self {
@@ -267,6 +387,275 @@ impl WorkspaceSession {
             self.opened_at = self.last_used_at.clone();
         }
     }
+}
+
+impl UndoChange {
+    fn is_noop(&self) -> bool {
+        match self {
+            UndoChange::Row { before, after } => {
+                undo_row_snapshots_equal(before.as_ref(), after.as_ref())
+            }
+            UndoChange::JsonFile { before, after, .. } => before == after,
+            UndoChange::TextFile { before, after, .. } => before == after,
+        }
+    }
+}
+
+fn new_undo_id() -> String {
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_nanos())
+        .unwrap_or_default();
+    let count = UNDO_ID_COUNTER.fetch_add(1, Ordering::Relaxed);
+    format!("u{nanos:x}-{count:x}")
+}
+
+fn undo_transaction(
+    label: impl Into<String>,
+    origin: impl Into<String>,
+    changes: Vec<UndoChange>,
+) -> UndoTransaction {
+    UndoTransaction {
+        id: new_undo_id(),
+        label: label.into(),
+        origin: origin.into(),
+        occurred_at: now_stamp(),
+        changes: changes
+            .into_iter()
+            .filter(|change| !change.is_noop())
+            .collect(),
+    }
+}
+
+fn record_undo_transaction(
+    store: &State<'_, WorkspaceSessionStore>,
+    path: &str,
+    transaction: UndoTransaction,
+) -> Result<(), String> {
+    if transaction.changes.is_empty() {
+        return Ok(());
+    }
+    let root = normalize_workspace_root(path);
+    let mut sessions = store.undo_sessions.lock().map_err(|err| err.to_string())?;
+    let session = sessions.entry(root).or_default();
+    if let Some(group) = session.active_group.as_mut() {
+        group.changes.extend(transaction.changes);
+        return Ok(());
+    }
+    session.undo_stack.push(transaction);
+    session.redo_stack.clear();
+    trim_undo_stack(&mut session.undo_stack);
+    Ok(())
+}
+
+fn trim_undo_stack(stack: &mut Vec<UndoTransaction>) {
+    const MAX_UNDO_TRANSACTIONS: usize = 200;
+    if stack.len() > MAX_UNDO_TRANSACTIONS {
+        let excess = stack.len() - MAX_UNDO_TRANSACTIONS;
+        stack.drain(0..excess);
+    }
+}
+
+fn compact_undo_changes(changes: Vec<UndoChange>) -> Vec<UndoChange> {
+    let mut compacted = Vec::<UndoChange>::new();
+    for change in changes.into_iter().filter(|change| !change.is_noop()) {
+        match change {
+            UndoChange::Row { before, after } => {
+                let identity = undo_row_identity(before.as_ref(), after.as_ref());
+                if let Some(position) = compacted.iter().position(|existing| {
+                    matches!(
+                        existing,
+                        UndoChange::Row {
+                            before: existing_before,
+                            after: existing_after
+                        } if undo_row_identity(existing_before.as_ref(), existing_after.as_ref()) == identity
+                    )
+                }) {
+                    if let UndoChange::Row {
+                        before: existing_before,
+                        after: existing_after,
+                    } = &mut compacted[position]
+                    {
+                        *existing_after = after;
+                        if undo_row_snapshots_equal(existing_before.as_ref(), existing_after.as_ref()) {
+                            compacted.remove(position);
+                        }
+                    }
+                } else {
+                    compacted.push(UndoChange::Row { before, after });
+                }
+            }
+            UndoChange::JsonFile {
+                label,
+                relative_path,
+                before,
+                after,
+            } => {
+                if let Some(position) = compacted.iter().position(|existing| {
+                    matches!(existing, UndoChange::JsonFile { relative_path: existing_path, .. } if existing_path == &relative_path)
+                }) {
+                    if let UndoChange::JsonFile {
+                        before: existing_before,
+                        after: existing_after,
+                        ..
+                    } = &mut compacted[position]
+                    {
+                        *existing_after = after;
+                        if existing_before == existing_after {
+                            compacted.remove(position);
+                        }
+                    }
+                } else {
+                    compacted.push(UndoChange::JsonFile {
+                        label,
+                        relative_path,
+                        before,
+                        after,
+                    });
+                }
+            }
+            UndoChange::TextFile {
+                label,
+                relative_path,
+                before,
+                after,
+            } => {
+                if let Some(position) = compacted.iter().position(|existing| {
+                    matches!(existing, UndoChange::TextFile { relative_path: existing_path, .. } if existing_path == &relative_path)
+                }) {
+                    if let UndoChange::TextFile {
+                        before: existing_before,
+                        after: existing_after,
+                        ..
+                    } = &mut compacted[position]
+                    {
+                        *existing_after = after;
+                        if existing_before == existing_after {
+                            compacted.remove(position);
+                        }
+                    }
+                } else {
+                    compacted.push(UndoChange::TextFile {
+                        label,
+                        relative_path,
+                        before,
+                        after,
+                    });
+                }
+            }
+        }
+    }
+    compacted
+}
+
+fn undo_row_identity(before: Option<&UndoRowSnapshot>, after: Option<&UndoRowSnapshot>) -> String {
+    let snapshot = after.or(before);
+    format!(
+        "{}#{}",
+        snapshot.map(|item| item.table.as_str()).unwrap_or_default(),
+        snapshot.map(|item| item.key.as_str()).unwrap_or_default()
+    )
+}
+
+fn undo_row_snapshots_equal(
+    left: Option<&UndoRowSnapshot>,
+    right: Option<&UndoRowSnapshot>,
+) -> bool {
+    match (left, right) {
+        (None, None) => true,
+        (Some(left), Some(right)) => {
+            left.table == right.table
+                && left.key == right.key
+                && left.id == right.id
+                && left.values == right.values
+                && left.format == right.format
+                && left.is_translator == right.is_translator
+                && left.order_index == right.order_index
+        }
+        _ => false,
+    }
+}
+
+fn undo_status_for(
+    store: &State<'_, WorkspaceSessionStore>,
+    path: &str,
+) -> Result<UndoStatus, String> {
+    let root = normalize_workspace_root(path);
+    let sessions = store.undo_sessions.lock().map_err(|err| err.to_string())?;
+    let session = sessions.get(&root).cloned().unwrap_or_default();
+    Ok(UndoStatus {
+        can_undo: session.undo_stack.last().is_some(),
+        can_redo: session.redo_stack.last().is_some(),
+        undo: session.undo_stack.last().map(undo_transaction_summary),
+        redo: session.redo_stack.last().map(undo_transaction_summary),
+    })
+}
+
+fn undo_transaction_summary(transaction: &UndoTransaction) -> UndoTransactionSummary {
+    UndoTransactionSummary {
+        id: transaction.id.clone(),
+        label: transaction.label.clone(),
+        origin: transaction.origin.clone(),
+        occurred_at: transaction.occurred_at.clone(),
+        change_count: transaction.changes.len(),
+        affected: undo_affected_items(&transaction.changes),
+    }
+}
+
+fn undo_affected_items(changes: &[UndoChange]) -> Vec<UndoAffectedItem> {
+    let mut seen = BTreeSet::new();
+    let mut items = Vec::new();
+    for change in changes {
+        let item = match change {
+            UndoChange::Row { before, after } => {
+                let snapshot = after.as_ref().or(before.as_ref());
+                let Some(snapshot) = snapshot else {
+                    continue;
+                };
+                UndoAffectedItem {
+                    kind: "row".to_string(),
+                    label: format!("{}#{}", snapshot.table, snapshot.key),
+                    table: Some(snapshot.table.clone()),
+                    key: Some(snapshot.key.clone()),
+                    file: None,
+                }
+            }
+            UndoChange::JsonFile {
+                label,
+                relative_path,
+                ..
+            } => UndoAffectedItem {
+                kind: "json".to_string(),
+                label: label.clone(),
+                table: None,
+                key: None,
+                file: Some(relative_path.clone()),
+            },
+            UndoChange::TextFile {
+                label,
+                relative_path,
+                ..
+            } => UndoAffectedItem {
+                kind: "text".to_string(),
+                label: label.clone(),
+                table: None,
+                key: None,
+                file: Some(relative_path.clone()),
+            },
+        };
+        let key = format!(
+            "{}:{}:{}",
+            item.kind,
+            item.table.as_deref().unwrap_or_default(),
+            item.file
+                .as_deref()
+                .unwrap_or(item.key.as_deref().unwrap_or_default())
+        );
+        if seen.insert(key) {
+            items.push(item);
+        }
+    }
+    items
 }
 
 fn with_workspace<R>(
@@ -332,6 +721,239 @@ fn invalidate_workspace(store: &State<'_, WorkspaceSessionStore>, path: &str) {
     if let Ok(mut sessions) = store.sessions.lock() {
         sessions.remove(&root);
     }
+}
+
+fn undo_row_snapshot(
+    workspace: &Workspace,
+    table_key: &str,
+    row_key: &str,
+) -> Result<Option<UndoRowSnapshot>, String> {
+    let Some(table) = workspace.table(table_key) else {
+        return Ok(None);
+    };
+    let Some(entry) = table.entries.get(row_key) else {
+        return Ok(None);
+    };
+    Ok(Some(UndoRowSnapshot {
+        table: table.key.clone(),
+        key: entry.key.clone(),
+        id: entry.id.clone(),
+        values: entry.values.clone(),
+        format: entry.format.clone(),
+        is_translator: table.is_translator,
+        order_index: table
+            .order
+            .iter()
+            .position(|key| key == row_key)
+            .unwrap_or(table.order.len()),
+    }))
+}
+
+fn require_undo_row_snapshot(
+    workspace: &Workspace,
+    table_key: &str,
+    row_key: &str,
+) -> Result<UndoRowSnapshot, String> {
+    undo_row_snapshot(workspace, table_key, row_key)?
+        .ok_or_else(|| format!("key {table_key}#{row_key} not found"))
+}
+
+fn undo_row_change(before: Option<UndoRowSnapshot>, after: Option<UndoRowSnapshot>) -> UndoChange {
+    UndoChange::Row { before, after }
+}
+
+fn read_json_value_at(path: &Path) -> Result<Value, String> {
+    let bytes = std::fs::read(path).map_err(|err| err.to_string())?;
+    serde_json::from_slice(&bytes).map_err(|err| err.to_string())
+}
+
+fn write_json_value_at(root: &Path, path: &Path, value: &Value) -> Result<String, String> {
+    let backup = backup_plain_file(root, path)?;
+    let bytes = serde_json::to_vec_pretty(value).map_err(|err| err.to_string())?;
+    atomic_write(path, &bytes).map_err(|err| err.to_string())?;
+    Ok(backup)
+}
+
+fn write_text_at(root: &Path, path: &Path, value: &str) -> Result<String, String> {
+    let backup = backup_plain_file(root, path)?;
+    atomic_write(path, value.as_bytes()).map_err(|err| err.to_string())?;
+    Ok(backup)
+}
+
+fn apply_undo_transaction(
+    store: &State<'_, WorkspaceSessionStore>,
+    path: &str,
+    transaction: &UndoTransaction,
+    direction: UndoDirection,
+) -> Result<(), String> {
+    let mut workspace = workspace_for_mutation(store, path)?;
+    let root = workspace.root.clone();
+    let ordered_changes: Vec<&UndoChange> = match direction {
+        UndoDirection::Undo => transaction.changes.iter().rev().collect(),
+        UndoDirection::Redo => transaction.changes.iter().collect(),
+    };
+    let mut affected_tables = BTreeSet::new();
+    let mut json_writes = Vec::<(String, String, Value)>::new();
+    let mut text_writes = Vec::<(String, String, String)>::new();
+
+    for change in ordered_changes {
+        match change {
+            UndoChange::Row { before, after } => {
+                let (expected, replacement) = match direction {
+                    UndoDirection::Undo => (after.as_ref(), before.as_ref()),
+                    UndoDirection::Redo => (before.as_ref(), after.as_ref()),
+                };
+                apply_undo_row_change(&mut workspace, expected, replacement)?;
+                if let Some(snapshot) = expected.or(replacement) {
+                    affected_tables.insert(snapshot.table.clone());
+                }
+            }
+            UndoChange::JsonFile {
+                label,
+                relative_path,
+                before,
+                after,
+            } => {
+                let (expected, replacement) = match direction {
+                    UndoDirection::Undo => (after, before),
+                    UndoDirection::Redo => (before, after),
+                };
+                let full_path = root.join(relative_path);
+                let current = read_json_value_at(&full_path)?;
+                if &current != expected {
+                    return Err(format!(
+                        "Cannot {} {} because {} changed outside the undo stack.",
+                        undo_direction_label(direction),
+                        label,
+                        relative_path
+                    ));
+                }
+                json_writes.push((label.clone(), relative_path.clone(), replacement.clone()));
+            }
+            UndoChange::TextFile {
+                label,
+                relative_path,
+                before,
+                after,
+            } => {
+                let (expected, replacement) = match direction {
+                    UndoDirection::Undo => (after, before),
+                    UndoDirection::Redo => (before, after),
+                };
+                let full_path = root.join(relative_path);
+                let current = std::fs::read_to_string(&full_path).unwrap_or_default();
+                if &current != expected {
+                    return Err(format!(
+                        "Cannot {} {} because {} changed outside the undo stack.",
+                        undo_direction_label(direction),
+                        label,
+                        relative_path
+                    ));
+                }
+                text_writes.push((label.clone(), relative_path.clone(), replacement.clone()));
+            }
+        }
+    }
+
+    for table_key in affected_tables {
+        write_undo_table(&workspace, &table_key)?;
+    }
+    for (_label, relative_path, value) in json_writes {
+        write_json_value_at(&root, &root.join(relative_path), &value)?;
+    }
+    for (_label, relative_path, value) in text_writes {
+        write_text_at(&root, &root.join(relative_path), &value)?;
+    }
+    refresh_session(store, path, RefreshScope::All);
+    Ok(())
+}
+
+fn undo_direction_label(direction: UndoDirection) -> &'static str {
+    match direction {
+        UndoDirection::Undo => "undo",
+        UndoDirection::Redo => "redo",
+    }
+}
+
+fn apply_undo_row_change(
+    workspace: &mut Workspace,
+    expected: Option<&UndoRowSnapshot>,
+    replacement: Option<&UndoRowSnapshot>,
+) -> Result<(), String> {
+    ensure_undo_row_matches(workspace, expected)?;
+    let table_key = expected
+        .or(replacement)
+        .map(|snapshot| snapshot.table.clone())
+        .ok_or_else(|| "empty row undo change".to_string())?;
+    let table = workspace
+        .table_mut(&table_key)
+        .ok_or_else(|| format!("table {table_key} not found"))?;
+    if let Some(expected) = expected {
+        table.entries.remove(&expected.key);
+        table.order.retain(|key| key != &expected.key);
+    }
+    if let Some(replacement) = replacement {
+        if table.is_translator != replacement.is_translator {
+            return Err(format!(
+                "Cannot restore {}#{} because table type changed.",
+                replacement.table, replacement.key
+            ));
+        }
+        if table.entries.contains_key(&replacement.key) {
+            return Err(format!(
+                "Cannot restore {}#{} because the key already exists.",
+                replacement.table, replacement.key
+            ));
+        }
+        table.entries.insert(
+            replacement.key.clone(),
+            StringEntry {
+                key: replacement.key.clone(),
+                id: replacement.id.clone(),
+                values: replacement.values.clone(),
+                format: replacement.format.clone(),
+            },
+        );
+        let index = replacement.order_index.min(table.order.len());
+        table.order.insert(index, replacement.key.clone());
+    }
+    Ok(())
+}
+
+fn ensure_undo_row_matches(
+    workspace: &Workspace,
+    expected: Option<&UndoRowSnapshot>,
+) -> Result<(), String> {
+    let Some(expected) = expected else {
+        return Ok(());
+    };
+    let current = undo_row_snapshot(workspace, &expected.table, &expected.key)?;
+    if undo_row_snapshots_equal(current.as_ref(), Some(expected)) {
+        return Ok(());
+    }
+    Err(format!(
+        "Cannot apply undo for {}#{} because the row changed outside the undo stack.",
+        expected.table, expected.key
+    ))
+}
+
+fn write_undo_table(workspace: &Workspace, table_key: &str) -> Result<String, String> {
+    let table = workspace
+        .table(table_key)
+        .ok_or_else(|| format!("table {table_key} not found"))?;
+    let path = table
+        .path
+        .clone()
+        .ok_or_else(|| format!("table {table_key} has no source path"))?;
+    let full_path = workspace.root.join(path);
+    let backup = backup_plain_file(&workspace.root, &full_path)?;
+    if table.is_translator {
+        write_language_table(&full_path, table, &workspace.languages)
+            .map_err(|err| err.to_string())?;
+    } else {
+        write_format_table(&full_path, table).map_err(|err| err.to_string())?;
+    }
+    Ok(backup)
 }
 
 fn load_workspace_session(
@@ -479,6 +1101,14 @@ fn session_validation(session: &mut WorkspaceSession) -> DiagnosticReport {
 }
 
 fn session_completion_index(session: &mut WorkspaceSession) -> &Vec<CompletionItem> {
+    if session.completion_index.as_ref().is_some_and(|items| {
+        items.is_empty() && !workspace_completion_sources_empty(&session.workspace)
+    }) {
+        let start = Instant::now();
+        let items = build_completion_index(&session.workspace);
+        perf_log("completion.index", start);
+        session.completion_index = Some(items);
+    }
     if session.completion_index.is_none() {
         let items = match workspace_content_fingerprint(session) {
             Ok(fingerprint) => {
@@ -487,7 +1117,17 @@ fn session_completion_index(session: &mut WorkspaceSession) -> &Vec<CompletionIt
                 let read_start = Instant::now();
                 if let Some(items) = cache.read::<Vec<CompletionItem>>(&key).unwrap_or(None) {
                     perf_log("cache.read", read_start);
-                    items
+                    if !items.is_empty() || workspace_completion_sources_empty(&session.workspace) {
+                        items
+                    } else {
+                        let start = Instant::now();
+                        let rebuilt = build_completion_index(&session.workspace);
+                        perf_log("completion.index", start);
+                        let write_start = Instant::now();
+                        let _ = cache.write(&key, &rebuilt);
+                        perf_log("cache.write", write_start);
+                        rebuilt
+                    }
                 } else {
                     perf_log("cache.read", read_start);
                     let start = Instant::now();
@@ -510,6 +1150,10 @@ fn session_completion_index(session: &mut WorkspaceSession) -> &Vec<CompletionIt
         .completion_index
         .as_ref()
         .expect("completion index initialized")
+}
+
+fn workspace_completion_sources_empty(ws: &Workspace) -> bool {
+    ws.tables.values().all(|table| table.order.is_empty()) && ws.json_sources.is_empty()
 }
 
 fn session_json_path_index(session: &mut WorkspaceSession) -> JsonPathIndex {
@@ -1307,19 +1951,43 @@ fn save_json_file(
     key: String,
     value: Value,
 ) -> Result<String, String> {
-    let (root, relative_path) = with_workspace(&state, &path, |session| {
+    let (root, relative_path, before) = with_workspace(&state, &path, |session| {
         let reference = session
             .workspace
             .refs
             .iter()
             .find(|reference| reference.key == key)
             .ok_or_else(|| format!("json reference {key} not found"))?;
-        Ok((session.root.clone(), reference.path.clone()))
+        let before = session
+            .workspace
+            .json_sources
+            .get(&key)
+            .cloned()
+            .unwrap_or(Value::Null);
+        Ok((session.root.clone(), reference.path.clone(), before))
     })?;
     let full_path = root.join(relative_path);
     let backup = backup_plain_file(&root, &full_path)?;
     let bytes = serde_json::to_vec_pretty(&value).map_err(|err| err.to_string())?;
     atomic_write(&full_path, &bytes).map_err(|err| err.to_string())?;
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            format!("Save JSON {key}"),
+            "json",
+            vec![UndoChange::JsonFile {
+                label: format!("JSON {key}"),
+                relative_path: full_path
+                    .strip_prefix(&root)
+                    .unwrap_or(&full_path)
+                    .to_string_lossy()
+                    .replace('\\', "/"),
+                before,
+                after: value,
+            }],
+        ),
+    )?;
     refresh_session(&state, &path, RefreshScope::Json);
     Ok(backup)
 }
@@ -1330,10 +1998,28 @@ fn save_styles(
     path: String,
     styles: BTreeMap<String, BTreeMap<String, StyleEntry>>,
 ) -> Result<String, String> {
-    let full_path = PathBuf::from(&path).join("style.json");
-    let backup = backup_plain_file(&PathBuf::from(&path), &full_path)?;
+    let before = with_workspace(&state, &path, |session| {
+        serde_json::to_value(&session.workspace.styles).map_err(|err| err.to_string())
+    })?;
+    let root = PathBuf::from(&path);
+    let full_path = root.join("style.json");
+    let backup = backup_plain_file(&root, &full_path)?;
     let bytes = serde_json::to_vec_pretty(&styles).map_err(|err| err.to_string())?;
     atomic_write(&full_path, &bytes).map_err(|err| err.to_string())?;
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            "Save styles",
+            "styles",
+            vec![UndoChange::JsonFile {
+                label: "Styles".to_string(),
+                relative_path: "style.json".to_string(),
+                before,
+                after: serde_json::to_value(&styles).map_err(|err| err.to_string())?,
+            }],
+        ),
+    )?;
     refresh_session(&state, &path, RefreshScope::Styles);
     Ok(backup)
 }
@@ -1354,6 +2040,224 @@ fn completion_items(
 #[tauri::command]
 fn sprite_catalog(path: String) -> Result<Vec<SpriteEntry>, String> {
     cached_sprite_catalog(&normalize_workspace_root(&path))
+}
+
+#[tauri::command]
+fn reference_aliases(path: String) -> Result<Vec<ReferenceAlias>, String> {
+    read_reference_aliases(&normalize_workspace_root(&path))
+}
+
+#[tauri::command]
+fn save_reference_aliases(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    aliases: Vec<ReferenceAlias>,
+) -> Result<String, String> {
+    let root = normalize_workspace_root(&path);
+    let alias_path = reference_aliases_path(&root);
+    let before = std::fs::read_to_string(&alias_path).unwrap_or_default();
+    let normalized = aliases
+        .into_iter()
+        .map(normalize_reference_alias)
+        .filter(|alias| !alias.shortcut.is_empty() && !alias.value.is_empty())
+        .collect::<Vec<_>>();
+    let bytes = reference_aliases_to_csv(&normalized)?;
+    let backup = backup_plain_file(&root, &alias_path)?;
+    atomic_write(&alias_path, &bytes).map_err(|err| err.to_string())?;
+    let after = String::from_utf8(bytes).map_err(|err| err.to_string())?;
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            "Save aliases",
+            "aliases",
+            vec![UndoChange::TextFile {
+                label: "Reference aliases".to_string(),
+                relative_path: "alias.csv".to_string(),
+                before,
+                after,
+            }],
+        ),
+    )?;
+    Ok(backup)
+}
+
+#[tauri::command]
+fn undo_status(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<UndoStatus, String> {
+    undo_status_for(&state, &path)
+}
+
+#[tauri::command]
+fn undo_history(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    limit: Option<usize>,
+) -> Result<UndoHistoryResult, String> {
+    let root = normalize_workspace_root(&path);
+    let sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+    let session = sessions.get(&root).cloned().unwrap_or_default();
+    let limit = limit.unwrap_or(30).min(100);
+    let mut items = Vec::new();
+    for transaction in session.undo_stack.iter().rev().take(limit) {
+        items.push(UndoHistoryItem {
+            state: "undoable".to_string(),
+            transaction: undo_transaction_summary(transaction),
+        });
+    }
+    for transaction in session
+        .redo_stack
+        .iter()
+        .rev()
+        .take(limit.saturating_sub(items.len()))
+    {
+        items.push(UndoHistoryItem {
+            state: "redoable".to_string(),
+            transaction: undo_transaction_summary(transaction),
+        });
+    }
+    Ok(UndoHistoryResult { items })
+}
+
+#[tauri::command]
+fn undo_begin_group(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    label: String,
+    origin: Option<String>,
+) -> Result<UndoStatus, String> {
+    let root = normalize_workspace_root(&path);
+    {
+        let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        let session = sessions.entry(root).or_default();
+        if session.active_group.is_some() {
+            return Err("An undo group is already active.".to_string());
+        }
+        session.active_group = Some(UndoGroup {
+            id: new_undo_id(),
+            label: label.trim().to_string(),
+            origin: origin.unwrap_or_else(|| "manual".to_string()),
+            occurred_at: now_stamp(),
+            changes: Vec::new(),
+        });
+    }
+    undo_status_for(&state, &path)
+}
+
+#[tauri::command]
+fn undo_end_group(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<UndoStatus, String> {
+    let root = normalize_workspace_root(&path);
+    let mut had_group = false;
+    {
+        let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        let session = sessions.entry(root).or_default();
+        if let Some(group) = session.active_group.take() {
+            had_group = true;
+            let changes = compact_undo_changes(group.changes);
+            if !changes.is_empty() {
+                session.undo_stack.push(UndoTransaction {
+                    id: group.id,
+                    label: group.label,
+                    origin: group.origin,
+                    occurred_at: group.occurred_at,
+                    changes,
+                });
+                session.redo_stack.clear();
+                trim_undo_stack(&mut session.undo_stack);
+            }
+        }
+    }
+    let _ = had_group;
+    undo_status_for(&state, &path)
+}
+
+#[tauri::command]
+fn undo_cancel_group(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<UndoStatus, String> {
+    let root = normalize_workspace_root(&path);
+    {
+        let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        if let Some(session) = sessions.get_mut(&root) {
+            session.active_group = None;
+        }
+    }
+    undo_status_for(&state, &path)
+}
+
+#[tauri::command]
+fn undo_last(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<UndoCommandResult, String> {
+    let root = normalize_workspace_root(&path);
+    let transaction = {
+        let sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        sessions
+            .get(&root)
+            .and_then(|session| session.undo_stack.last())
+            .cloned()
+            .ok_or_else(|| "Nothing to undo.".to_string())?
+    };
+    apply_undo_transaction(&state, &path, &transaction, UndoDirection::Undo)?;
+    {
+        let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        let session = sessions.entry(root).or_default();
+        let Some(popped) = session.undo_stack.pop() else {
+            return Err("Undo stack changed before the operation completed.".to_string());
+        };
+        if popped.id != transaction.id {
+            session.undo_stack.push(popped);
+            return Err("Undo stack changed before the operation completed.".to_string());
+        }
+        session.redo_stack.push(transaction.clone());
+    }
+    Ok(UndoCommandResult {
+        action: "undo".to_string(),
+        transaction: undo_transaction_summary(&transaction),
+        status: undo_status_for(&state, &path)?,
+    })
+}
+
+#[tauri::command]
+fn redo_last(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<UndoCommandResult, String> {
+    let root = normalize_workspace_root(&path);
+    let transaction = {
+        let sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        sessions
+            .get(&root)
+            .and_then(|session| session.redo_stack.last())
+            .cloned()
+            .ok_or_else(|| "Nothing to redo.".to_string())?
+    };
+    apply_undo_transaction(&state, &path, &transaction, UndoDirection::Redo)?;
+    {
+        let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        let session = sessions.entry(root).or_default();
+        let Some(popped) = session.redo_stack.pop() else {
+            return Err("Redo stack changed before the operation completed.".to_string());
+        };
+        if popped.id != transaction.id {
+            session.redo_stack.push(popped);
+            return Err("Redo stack changed before the operation completed.".to_string());
+        }
+        session.undo_stack.push(transaction.clone());
+        trim_undo_stack(&mut session.undo_stack);
+    }
+    Ok(UndoCommandResult {
+        action: "redo".to_string(),
+        transaction: undo_transaction_summary(&transaction),
+        status: undo_status_for(&state, &path)?,
+    })
 }
 
 #[tauri::command]
@@ -1388,9 +2292,20 @@ fn update_translator_cell(
     value: String,
 ) -> Result<String, String> {
     let mut ws = workspace_for_mutation(&state, &path)?;
+    let before = require_undo_row_snapshot(&ws, &table, &key)?;
     let result =
         core_update_translator_row(&mut ws, &table, &key, &new_key, &id, &language, &value)
             .map_err(|err| err.to_string())?;
+    let after = require_undo_row_snapshot(&ws, &table, &new_key)?;
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            format!("Edit {table}#{new_key}"),
+            "manual",
+            vec![undo_row_change(Some(before), Some(after))],
+        ),
+    )?;
     refresh_session(&state, &path, RefreshScope::Tables);
     Ok(result)
 }
@@ -1405,8 +2320,19 @@ fn update_format_row(
     value: String,
 ) -> Result<String, String> {
     let mut ws = workspace_for_mutation(&state, &path)?;
+    let before = require_undo_row_snapshot(&ws, &table, &key)?;
     let result = core_update_format_row(&mut ws, &table, &key, &new_key, &value)
         .map_err(|err| err.to_string())?;
+    let after = require_undo_row_snapshot(&ws, &table, &new_key)?;
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            format!("Edit {table}#{new_key}"),
+            "manual",
+            vec![undo_row_change(Some(before), Some(after))],
+        ),
+    )?;
     refresh_session(&state, &path, RefreshScope::Tables);
     Ok(result)
 }
@@ -1422,8 +2348,19 @@ fn create_translator_row(
     value: String,
 ) -> Result<String, String> {
     let mut ws = workspace_for_mutation(&state, &path)?;
+    let before = undo_row_snapshot(&ws, &table, &key)?;
     let result = core_create_translator_row(&mut ws, &table, &key, &id, &language, &value)
         .map_err(|err| err.to_string())?;
+    let after = require_undo_row_snapshot(&ws, &table, &key)?;
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            format!("Create {table}#{key}"),
+            "manual",
+            vec![undo_row_change(before, Some(after))],
+        ),
+    )?;
     refresh_session(&state, &path, RefreshScope::Tables);
     Ok(result)
 }
@@ -1437,8 +2374,19 @@ fn create_format_row(
     value: String,
 ) -> Result<String, String> {
     let mut ws = workspace_for_mutation(&state, &path)?;
+    let before = undo_row_snapshot(&ws, &table, &key)?;
     let result =
         core_create_format_row(&mut ws, &table, &key, &value).map_err(|err| err.to_string())?;
+    let after = require_undo_row_snapshot(&ws, &table, &key)?;
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            format!("Create {table}#{key}"),
+            "manual",
+            vec![undo_row_change(before, Some(after))],
+        ),
+    )?;
     refresh_session(&state, &path, RefreshScope::Tables);
     Ok(result)
 }
@@ -1451,7 +2399,17 @@ fn delete_row(
     key: String,
 ) -> Result<String, String> {
     let mut ws = workspace_for_mutation(&state, &path)?;
+    let before = require_undo_row_snapshot(&ws, &table, &key)?;
     let result = core_delete_row(&mut ws, &table, &key).map_err(|err| err.to_string())?;
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            format!("Delete {table}#{key}"),
+            "manual",
+            vec![undo_row_change(Some(before), None)],
+        ),
+    )?;
     refresh_session(&state, &path, RefreshScope::Tables);
     Ok(result)
 }
@@ -1465,8 +2423,19 @@ fn duplicate_row(
     new_key: String,
 ) -> Result<String, String> {
     let mut ws = workspace_for_mutation(&state, &path)?;
+    let before = undo_row_snapshot(&ws, &table, &new_key)?;
     let result =
         core_duplicate_row(&mut ws, &table, &key, &new_key).map_err(|err| err.to_string())?;
+    let after = require_undo_row_snapshot(&ws, &table, &new_key)?;
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            format!("Duplicate {table}#{new_key}"),
+            "duplicate",
+            vec![undo_row_change(before, Some(after))],
+        ),
+    )?;
     refresh_session(&state, &path, RefreshScope::Tables);
     Ok(result)
 }
@@ -1949,7 +2918,44 @@ fn ai_accept(
     draft_id: String,
 ) -> Result<AiAcceptResult, String> {
     let mut ws = workspace_for_mutation(&state, &path)?;
+    let draft_before = core_list_ai_drafts(&ws)
+        .map_err(|err| err.to_string())?
+        .drafts
+        .into_iter()
+        .find(|draft| draft.draft_id == draft_id)
+        .ok_or_else(|| format!("draft {draft_id} not found"))?;
+    let row_before = require_undo_row_snapshot(&ws, &draft_before.table, &draft_before.key)?;
+    let draft_path = ws
+        .root
+        .join(".lokate")
+        .join("ai")
+        .join("drafts")
+        .join(format!("{draft_id}.json"));
+    let draft_file_before = read_json_value_at(&draft_path)?;
     let result = core_accept_ai_draft(&mut ws, &draft_id).map_err(|err| err.to_string())?;
+    let row_after = require_undo_row_snapshot(&ws, &result.draft.table, &result.draft.key)?;
+    let draft_file_after = read_json_value_at(&draft_path)?;
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            format!("Accept AI draft {}", result.draft.key),
+            "ai_accept",
+            vec![
+                undo_row_change(Some(row_before), Some(row_after)),
+                UndoChange::JsonFile {
+                    label: format!("AI draft {}", result.draft.key),
+                    relative_path: draft_path
+                        .strip_prefix(&ws.root)
+                        .unwrap_or(&draft_path)
+                        .to_string_lossy()
+                        .replace('\\', "/"),
+                    before: draft_file_before,
+                    after: draft_file_after,
+                },
+            ],
+        ),
+    )?;
     refresh_session(&state, &path, RefreshScope::Tables);
     Ok(result)
 }
@@ -1987,10 +2993,28 @@ fn save_glossary(
     path: String,
     glossary: Glossary,
 ) -> Result<(), String> {
+    let before = with_workspace(&state, &path, |session| {
+        let glossary = core_load_glossary(&session.workspace).map_err(|err| err.to_string())?;
+        serde_json::to_value(&glossary).map_err(|err| err.to_string())
+    })?;
     let result = with_workspace(&state, &path, |session| {
         core_save_glossary(&session.workspace, &glossary).map_err(|err| err.to_string())
     });
     if result.is_ok() {
+        record_undo_transaction(
+            &state,
+            &path,
+            undo_transaction(
+                "Save glossary",
+                "ai_metadata",
+                vec![UndoChange::JsonFile {
+                    label: "Glossary".to_string(),
+                    relative_path: ".lokate/ai/glossary.json".to_string(),
+                    before,
+                    after: serde_json::to_value(&glossary).map_err(|err| err.to_string())?,
+                }],
+            ),
+        )?;
         refresh_session(&state, &path, RefreshScope::AiMetadata);
     }
     result
@@ -2012,11 +3036,32 @@ fn get_game_context(path: String) -> Result<String, String> {
 }
 
 #[tauri::command]
-fn save_game_context(path: String, text: String) -> Result<(), String> {
-    let root = PathBuf::from(path);
+fn save_game_context(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    text: String,
+) -> Result<(), String> {
+    let root = PathBuf::from(&path);
     std::fs::create_dir_all(root.join(".lokate").join("ai")).map_err(|err| err.to_string())?;
     let context_path = root.join(".lokate").join("ai").join("game_context.md");
-    atomic_write(&context_path, text.as_bytes()).map_err(|err| err.to_string())
+    let before = std::fs::read_to_string(&context_path).unwrap_or_default();
+    atomic_write(&context_path, text.as_bytes()).map_err(|err| err.to_string())?;
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            "Save game context",
+            "ai_metadata",
+            vec![UndoChange::TextFile {
+                label: "Game context".to_string(),
+                relative_path: ".lokate/ai/game_context.md".to_string(),
+                before,
+                after: text,
+            }],
+        ),
+    )?;
+    refresh_session(&state, &path, RefreshScope::AiMetadata);
+    Ok(())
 }
 
 #[tauri::command]
@@ -2257,6 +3302,15 @@ pub fn run() {
             save_styles,
             completion_items,
             sprite_catalog,
+            reference_aliases,
+            save_reference_aliases,
+            undo_status,
+            undo_history,
+            undo_begin_group,
+            undo_end_group,
+            undo_cancel_group,
+            undo_last,
+            redo_last,
             generate_workspace,
             update_translator_cell,
             update_format_row,
@@ -2298,6 +3352,113 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running Lokate");
+}
+
+#[cfg(test)]
+mod undo_tests {
+    use super::*;
+
+    fn test_workspace() -> Workspace {
+        let mut values = BTreeMap::new();
+        values.insert("English(en)".to_string(), "Alpha".to_string());
+        values.insert("French(fr)".to_string(), "Alpha FR".to_string());
+        Workspace {
+            root: PathBuf::new(),
+            languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
+            source_language: "English(en)".to_string(),
+            locs: Vec::new(),
+            refs: Vec::new(),
+            styles: BTreeMap::new(),
+            json_sources: BTreeMap::new(),
+            tables: BTreeMap::from([(
+                "ui".to_string(),
+                lokate_core::StringTable {
+                    key: "ui".to_string(),
+                    path: Some("ui.csv".to_string()),
+                    output: None,
+                    keyword: None,
+                    is_translator: true,
+                    is_resource: false,
+                    stylize: false,
+                    style: None,
+                    languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
+                    entries: BTreeMap::from([(
+                        "alpha".to_string(),
+                        StringEntry {
+                            key: "alpha".to_string(),
+                            id: "1".to_string(),
+                            values,
+                            format: None,
+                        },
+                    )]),
+                    order: vec!["alpha".to_string()],
+                },
+            )]),
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        }
+    }
+
+    #[test]
+    fn undo_row_change_restores_renamed_row_and_order() {
+        let mut workspace = test_workspace();
+        let before = require_undo_row_snapshot(&workspace, "ui", "alpha").unwrap();
+        {
+            let table = workspace.table_mut("ui").unwrap();
+            let mut entry = table.entries.remove("alpha").unwrap();
+            entry.key = "beta".to_string();
+            entry
+                .values
+                .insert("French(fr)".to_string(), "Beta FR".to_string());
+            table.entries.insert("beta".to_string(), entry);
+            table.order[0] = "beta".to_string();
+        }
+        let after = require_undo_row_snapshot(&workspace, "ui", "beta").unwrap();
+        apply_undo_row_change(&mut workspace, Some(&after), Some(&before)).unwrap();
+        let table = workspace.table("ui").unwrap();
+        assert_eq!(table.order, vec!["alpha".to_string()]);
+        assert!(table.entries.contains_key("alpha"));
+        assert!(!table.entries.contains_key("beta"));
+        assert_eq!(
+            table.entries["alpha"].values["French(fr)"],
+            "Alpha FR".to_string()
+        );
+    }
+
+    #[test]
+    fn compact_undo_changes_merges_repeated_row_edits() {
+        let workspace = test_workspace();
+        let before = require_undo_row_snapshot(&workspace, "ui", "alpha").unwrap();
+        let mut middle = before.clone();
+        middle
+            .values
+            .insert("French(fr)".to_string(), "Middle".to_string());
+        let mut after = middle.clone();
+        after
+            .values
+            .insert("French(fr)".to_string(), "After".to_string());
+        let compacted = compact_undo_changes(vec![
+            undo_row_change(Some(before.clone()), Some(middle.clone())),
+            undo_row_change(Some(middle), Some(after.clone())),
+        ]);
+        assert_eq!(compacted.len(), 1);
+        match &compacted[0] {
+            UndoChange::Row {
+                before: compact_before,
+                after: compact_after,
+            } => {
+                assert!(undo_row_snapshots_equal(
+                    compact_before.as_ref(),
+                    Some(&before)
+                ));
+                assert!(undo_row_snapshots_equal(
+                    compact_after.as_ref(),
+                    Some(&after)
+                ));
+            }
+            _ => panic!("expected compact row change"),
+        }
+    }
 }
 
 fn read_app_settings(root: &Path) -> std::io::Result<AppSettings> {
@@ -2420,12 +3581,87 @@ fn backup_plain_file(root: &Path, path: &Path) -> Result<String, String> {
     let stamp = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_err(|err| err.to_string())?
-        .as_secs();
+        .as_millis();
     let backup = dir.join(format!("{stamp}-{name}.bak"));
     if path.exists() {
         std::fs::copy(path, &backup).map_err(|err| err.to_string())?;
     }
     Ok(backup.display().to_string())
+}
+
+fn reference_aliases_path(root: &Path) -> PathBuf {
+    root.join("alias.csv")
+}
+
+fn normalize_reference_alias(alias: ReferenceAlias) -> ReferenceAlias {
+    ReferenceAlias {
+        shortcut: alias
+            .shortcut
+            .trim()
+            .trim_start_matches('@')
+            .chars()
+            .filter(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '_' | '-' | '.'))
+            .collect(),
+        value: alias.value.trim().to_string(),
+        note: alias.note.trim().to_string(),
+    }
+}
+
+fn read_reference_aliases(root: &Path) -> Result<Vec<ReferenceAlias>, String> {
+    let path = reference_aliases_path(root);
+    if !path.exists() {
+        return Ok(Vec::new());
+    }
+    let mut reader = csv::ReaderBuilder::new()
+        .flexible(true)
+        .from_path(path)
+        .map_err(|err| err.to_string())?;
+    let headers = reader.headers().map_err(|err| err.to_string())?.clone();
+    let shortcut_idx =
+        csv_header_index(&headers, &["Shortcut", "shortcut", "Alias", "alias"]).unwrap_or(0);
+    let value_idx =
+        csv_header_index(&headers, &["Value", "value", "ExpandsTo", "expand_to"]).unwrap_or(1);
+    let note_idx = csv_header_index(&headers, &["Note", "note", "Description", "description"]);
+    let mut aliases = Vec::new();
+    for record in reader.records() {
+        let record = record.map_err(|err| err.to_string())?;
+        let alias = normalize_reference_alias(ReferenceAlias {
+            shortcut: record.get(shortcut_idx).unwrap_or_default().to_string(),
+            value: record.get(value_idx).unwrap_or_default().to_string(),
+            note: note_idx
+                .and_then(|idx| record.get(idx))
+                .unwrap_or_default()
+                .to_string(),
+        });
+        if !alias.shortcut.is_empty() && !alias.value.is_empty() {
+            aliases.push(alias);
+        }
+    }
+    Ok(aliases)
+}
+
+fn reference_aliases_to_csv(aliases: &[ReferenceAlias]) -> Result<Vec<u8>, String> {
+    let mut writer = csv::WriterBuilder::new().from_writer(Cursor::new(Vec::new()));
+    writer
+        .write_record(["Shortcut", "Value", "Note"])
+        .map_err(|err| err.to_string())?;
+    for alias in aliases {
+        writer
+            .write_record([
+                alias.shortcut.as_str(),
+                alias.value.as_str(),
+                alias.note.as_str(),
+            ])
+            .map_err(|err| err.to_string())?;
+    }
+    let cursor = writer.into_inner().map_err(|err| err.to_string())?;
+    Ok(cursor.into_inner())
+}
+
+fn csv_header_index(headers: &csv::StringRecord, names: &[&str]) -> Option<usize> {
+    headers
+        .iter()
+        .position(|header| names.iter().any(|name| header.eq_ignore_ascii_case(name)))
 }
 
 fn parse_tpsheet(
