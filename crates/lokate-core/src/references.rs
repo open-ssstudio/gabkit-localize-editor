@@ -133,8 +133,16 @@ pub fn key_reference_report_with_tokens(
     key: &str,
     token_cache: &mut TextTokenCache,
 ) -> KeyReferenceReport {
-    let key_id = format!("{}#{}", table.to_lowercase(), key);
     let report = build_reference_report_with_tokens(workspace, token_cache);
+    key_reference_report_from_report(&report, table, key)
+}
+
+pub fn key_reference_report_from_report(
+    report: &ReferenceReport,
+    table: &str,
+    key: &str,
+) -> KeyReferenceReport {
+    let key_id = format!("{}#{}", table.to_lowercase(), key);
     let outgoing = report
         .edges
         .iter()

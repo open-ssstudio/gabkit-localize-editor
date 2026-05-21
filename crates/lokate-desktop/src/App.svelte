@@ -35,6 +35,10 @@
   const recentCommandPaletteKey = 'lokate-recent-command-palette'
   const maxRecentWorkspaces = 6
   const maxRecentCommands = 20
+  const syntaxPartsCache = new Map()
+  const syntaxPartsCacheLimit = 1200
+  const productionTextPartsCache = new Map()
+  const productionTextPartsCacheLimit = 800
   const settingsCommandSections = [
     { id: 'ai', label: 'AI', keywords: 'openai key model endpoint api' },
     { id: 'glossary', label: 'Glossary', keywords: 'terms terminology translations' },
@@ -66,6 +70,7 @@
   let renderLanguage = ''
   let rows = []
   let rowsTable = ''
+  let rowInspectToken = 0
   let selectedRow = null
   let draftKey = ''
   let draftId = ''
@@ -127,9 +132,16 @@
   let composerRenderToken = 0
   let argRenderToken = 0
   let completionItems = []
+  let completionItemsLoaded = false
+  let completionItemsLoading = null
   let spriteEntries = []
+  let spriteEntriesLoaded = false
+  let spriteEntriesLoading = null
+  let spriteCatalogVersion = 0
   let spriteCatalog = {}
   let jsonFiles = []
+  let jsonFilesLoaded = false
+  let jsonFilesLoading = null
   let selectedJsonKey = ''
   let jsonDraft = null
   let jsonTextDraft = ''
@@ -209,6 +221,7 @@
   let recentCommandIds = Array.isArray(storedRecentCommands) ? storedRecentCommands.filter((item) => typeof item === 'string') : []
   let stylizedPreviewEnabled = false
   let stylizedPreviewBaseTable = ''
+  let styleVersion = 0
 
   $: rowSearchItems = rows.map((row) => ({
     item: row,
@@ -218,6 +231,9 @@
     item,
     search: `${item.kind} ${item.label} ${item.value}`.toLowerCase()
   }))
+  $: referenceCompletionSearchItems = completionSearchItems.filter((entry) => entry.item.kind === 'reference')
+  $: sourceCompletionSearchItems = completionSearchItems.filter((entry) => entry.item.kind === 'reference' || entry.item.kind === 'json')
+  $: completionItemLookup = buildCompletionItemLookup(completionItems)
   $: tableSearchItems = tables
     .filter((table) => tableVisibleInTab(table, tab))
     .map((table) => ({
@@ -244,7 +260,9 @@
   $: editableValue = isFormatTable ? selectedRow?.format || '' : selectedRow?.values?.[selectedLanguage] || ''
   $: filteredRows = fuzzyFilter(rowSearchItems, query, 400)
   $: layoutStyle = `grid-template-columns: ${leftWidth}px 6px minmax(380px, 1fr) 6px ${rightWidth}px`
-  $: rawVisibleIssues = filterIssues(state?.validation?.diagnostics || [], issueSearch)
+  $: issuesActive = tab === 'issues'
+  $: changesActive = tab === 'changes'
+  $: rawVisibleIssues = issuesActive ? filterIssues(state?.validation?.diagnostics || [], issueSearch) : []
   $: visibleIssues = mergeLanguageIssues(rawVisibleIssues)
   $: issueGroups = groupIssues(visibleIssues, issueGroupBy, issueSort)
   $: issueSummary = summarizeIssues(mergeLanguageIssues(filterIssues(state?.validation?.diagnostics || [], '')))
@@ -291,23 +309,27 @@
   $: jsonVisibleTextTop = jsonVirtualWindow.offset - jsonEditorScrollTop
   $: jsonVisibleGutterTop = JSON_EDITOR_PADDING_TOP + jsonVirtualWindow.offset - jsonEditorScrollTop
   $: jsonActiveLineTop = JSON_EDITOR_PADDING_TOP + (jsonActiveLine - 1) * JSON_EDITOR_LINE_HEIGHT - jsonEditorScrollTop
-  $: filteredJsonFiles = jsonFiles.filter((file) => !jsonSearch.trim() || `${file.key} ${file.path}`.toLowerCase().includes(jsonSearch.trim().toLowerCase()))
-  $: filteredSprites = spritesWithUrls.filter((sprite) => !spriteSearch.trim() || `${sprite.name} ${sprite.sheet_path} ${sprite.image_path}`.toLowerCase().includes(spriteSearch.trim().toLowerCase()))
+  $: filteredJsonFiles = tab === 'json'
+    ? jsonFiles.filter((file) => !jsonSearch.trim() || `${file.key} ${file.path}`.toLowerCase().includes(jsonSearch.trim().toLowerCase()))
+    : []
+  $: filteredSprites = tab === 'sprites' || (commandPaletteOpen && commandPaletteCategory === 'sprites')
+    ? spritesWithUrls.filter((sprite) => !spriteSearch.trim() || `${sprite.name} ${sprite.sheet_path} ${sprite.image_path}`.toLowerCase().includes(spriteSearch.trim().toLowerCase()))
+    : []
   $: selectedSprite = spriteCatalog[selectedSpriteName]
   $: canNavigateBack = navigationHistoryIndex > 0
   $: canNavigateForward = navigationHistoryIndex > -1 && navigationHistoryIndex < navigationHistory.length - 1
   $: currentRowDrafts = aiDrafts.filter((draft) => draft.table === selectedTable && draft.key === selectedRow?.key && draft.language === selectedLanguage)
   $: pendingCurrentDrafts = currentRowDrafts.filter((draft) => draft.status === 'pending')
   $: pendingAiDrafts = aiDrafts.filter((draft) => draft.status === 'pending')
-  $: changeGridRows = buildChangeGridRows(releaseDiffResult, staleState, changeRowDetails, state?.languages || [])
+  $: changeGridRows = changesActive ? buildChangeGridRows(releaseDiffResult, staleState, changeRowDetails, state?.languages || []) : []
   $: activeDiffRow = selectedDiffRow || changeGridRows[0] || null
-  $: changedKeyIds = new Set((releaseDiffResult?.rows || []).map((row) => changeKeyId(row)))
+  $: changedKeyIds = changesActive ? new Set((releaseDiffResult?.rows || []).map((row) => changeKeyId(row))) : new Set()
   $: changeGridKeyIds = new Set(changeGridRows.map((row) => changeKeyId(row)))
-  $: staleChangedCells = buildAiCandidateCells(staleState, changeGridKeyIds, sourceLanguage)
+  $: staleChangedCells = changesActive ? buildAiCandidateCells(staleState, changeGridKeyIds, sourceLanguage) : []
   $: changeGridLanguages = changeGridLanguageColumns(changeGridRows, state?.languages || [])
-  $: pendingDraftByCell = buildDraftByCellMap(pendingAiDrafts)
-  $: staleCellByKey = buildStaleCellMap(staleState)
-  $: changedPendingAiDrafts = pendingAiDrafts.filter((draft) => changeGridKeyIds.has(changeKeyId(draft)))
+  $: pendingDraftByCell = changesActive ? buildDraftByCellMap(pendingAiDrafts) : {}
+  $: staleCellByKey = changesActive ? buildStaleCellMap(staleState) : {}
+  $: changedPendingAiDrafts = changesActive ? pendingAiDrafts.filter((draft) => changeGridKeyIds.has(changeKeyId(draft))) : []
   $: selectedAiDrafts = changedPendingAiDrafts.filter((draft) => selectedAiDraftIds[draft.draft_id])
   $: selectedAiCells = staleChangedCells.filter((cell) => selectedAiCellIds[cellKey(cell.table, cell.key, cell.language)])
   $: if (log && log !== lastNotifiedLog) {
@@ -316,43 +338,44 @@
   }
   $: sourceTables = tables.filter((table) => table.is_translator)
   $: formatTables = tables.filter((table) => table.is_format)
-  $: commandPaletteItems = (
-    workspace,
-    role,
-    tab,
-    settingsCategory,
-    appSettingsDirty,
-    glossaryDirty,
-    gameContextDirty,
-    styleDirty,
-    creatingKey,
-    selectedRow,
-    selectedTable,
-    selectedLanguage,
-    activeTable,
-    canEditText,
-    visibleTables,
-    filteredRows,
-    completionItems,
-    commandPaletteCompletionItems,
-    jsonFiles,
-    spritesWithUrls,
-    allStyles,
-    state?.validation,
-    issueSummary,
-    staleState,
-    canNavigateBack,
-    canNavigateForward,
-    selectedJsonKey,
-    jsonDirty,
-    jsonParseResult,
-    recentWorkspaces,
-    recentCommandIds,
-    commandPaletteCategory,
-    buildCommandPaletteItems()
-  )
-  $: filteredCommandPaletteItems = fuzzyCommandPaletteItems(commandPaletteItems, commandPaletteQuery, 120, commandPaletteCategory)
-  $: commandPaletteCategories = buildCommandPaletteCategories(commandPaletteItems)
+  $: commandPaletteItems = commandPaletteOpen
+    ? (
+      workspace,
+      role,
+      tab,
+      settingsCategory,
+      appSettingsDirty,
+      glossaryDirty,
+      gameContextDirty,
+      styleDirty,
+      creatingKey,
+      selectedRow,
+      selectedTable,
+      selectedLanguage,
+      activeTable,
+      canEditText,
+      visibleTables,
+      filteredRows,
+      commandPaletteCompletionItems,
+      jsonFiles,
+      spritesWithUrls,
+      allStyles,
+      state?.validation,
+      issueSummary,
+      staleState,
+      canNavigateBack,
+      canNavigateForward,
+      selectedJsonKey,
+      jsonDirty,
+      jsonParseResult,
+      recentWorkspaces,
+      recentCommandIds,
+      commandPaletteCategory,
+      buildCommandPaletteItems()
+    )
+    : []
+  $: filteredCommandPaletteItems = commandPaletteOpen ? fuzzyCommandPaletteItems(commandPaletteItems, commandPaletteQuery, 120, commandPaletteCategory) : []
+  $: commandPaletteCategories = commandPaletteOpen ? buildCommandPaletteCategories(commandPaletteItems) : []
   $: if (commandPaletteIndex >= filteredCommandPaletteItems.length) {
     commandPaletteIndex = Math.max(0, filteredCommandPaletteItems.length - 1)
   }
@@ -369,17 +392,21 @@
   $: commandPaletteVisibleItems = filteredCommandPaletteItems.slice(commandPaletteVisibleStartIndex, commandPaletteVisibleEndIndex)
   $: commandPaletteVirtualHeight = commandPaletteVirtualWindow.totalHeight
   $: commandPaletteVisibleOffset = commandPaletteVirtualWindow.offset
-  $: referenceKeyOptions = fuzzyFilter(
-    completionSearchItems.filter((entry) => entry.item.kind === 'reference'),
-    referenceKeyInput,
-    120
-  )
+  $: referenceKeyOptions = referenceKeyOpen
+    ? fuzzyFilter(
+      referenceCompletionSearchItems,
+      referenceKeyInput,
+      120
+    )
+    : []
   $: clampReferenceKeyIndex(referenceKeyOptions.length)
-  $: filteredSourceRefs = filterSourceRefs(completionItems, newSourceRef)
-  $: sourceRefOptions = [
-    { kind: 'source-string', label: 'Source string', value: 'Use the text area below' },
-    ...filteredSourceRefs
-  ]
+  $: filteredSourceRefs = creatingKey && sourceRefOpen ? filterSourceRefs(completionItems, newSourceRef) : []
+  $: sourceRefOptions = creatingKey
+    ? [
+      { kind: 'source-string', label: 'Source string', value: 'Use the text area below' },
+      ...filteredSourceRefs
+    ]
+    : []
   $: clampSourceRefIndex(sourceRefOptions.length)
   $: selectedSourceRow = newSourceTable && newSourceKey ? newSourceRows.find((row) => row.key === newSourceKey.trim()) : null
   $: selectedSourceValue = newSourceValue || selectedSourceRow?.source || selectedSourceRow?.target || ''
@@ -412,7 +439,7 @@
   $: refreshArgPreviews(newArgNames, newArgValues, selectedTable, activeRenderLanguage, workspace, creatingKey)
   $: newPreviewParts = productionTextParts(composerRenderedText || '-')
   $: newIssueReport = (composerPreviewValue, newArgValues, buildNewIssueReport())
-  $: createTableOptions = (tables, canEditStructure, createTableQuery, filteredCreateTargetTables(createTableQuery))
+  $: createTableOptions = createTablePickerOpen ? (tables, canEditStructure, createTableQuery, filteredCreateTargetTables(createTableQuery)) : []
   $: clampCreateTableIndex(createTableOptions.length)
   $: activeInputLayer = contextMenu
     ? 'contextMenu'
@@ -525,6 +552,30 @@
     }
   }
 
+  function resetWorkspaceLazyData() {
+    completionItems = []
+    completionItemsLoaded = false
+    completionItemsLoading = null
+    spriteEntries = []
+    spriteEntriesLoaded = false
+    spriteEntriesLoading = null
+    spriteCatalogVersion += 1
+    jsonFiles = []
+    jsonFilesLoaded = false
+    jsonFilesLoading = null
+    selectedJsonKey = ''
+    jsonTextDraft = ''
+    selectedSpriteName = ''
+    syntaxPartsCache.clear()
+    productionTextPartsCache.clear()
+  }
+
+  function invalidateCompletionItems() {
+    completionItems = []
+    completionItemsLoaded = false
+    completionItemsLoading = null
+  }
+
   async function openWorkspace(pathToOpen = workspace) {
     const requestedPath = typeof pathToOpen === 'string' ? pathToOpen : workspace
     if (!requestedPath) {
@@ -533,8 +584,10 @@
     }
     await run(async () => {
       workspace = requestedPath
+      resetWorkspaceLazyData()
       state = await invoke('open_workspace', { path: requestedPath })
       styleDirty = false
+      styleVersion += 1
       tables = state.tables.filter((table) => !table.is_resource)
       const firstTable = selectableTablesForTab(tab).find(Boolean) || selectableTablesForTab('editor')[0] || tables[0]
       selectedTable = firstTable?.key || ''
@@ -542,11 +595,10 @@
       preferredLanguage = selectedLanguage
       renderLanguage = selectedLanguage || state.source_language || ''
       await loadRows()
-      await loadCompletionItems()
-      await loadSpriteCatalog()
-      await loadJsonFiles()
       await loadAppSettings()
       await loadAiKnowledge()
+      void ensureSpriteCatalog()
+      void refreshValidationBadge(requestedPath)
       rememberWorkspace(requestedPath)
       if (tab === 'home') await switchTab('editor')
       log = `Opened ${requestedPath}`
@@ -592,22 +644,33 @@
 
   async function chooseRow(row, options = {}) {
     if (rowsTable && rowsTable !== selectedTable) return
-    selectedRow = await invoke('get_row', { path: workspace, table: selectedTable, key: row.key })
+    const token = ++rowInspectToken
+    const inspectTable = selectedTable
+    const inspectLanguage = selectedLanguage
+    const inspectWorkflowLanguage = selectedLanguage || sourceLanguage
+    const active = tables.find((table) => table.key === inspectTable)
+    const inspectPreviewTable = previewTableKeyForStylize(stylizedPreviewEnabled, active) || inspectTable
+    const inspected = await invoke('inspect_row', {
+      path: workspace,
+      table: inspectTable,
+      key: row.key,
+      language: activeRenderLanguage,
+      workflowLanguage: inspectWorkflowLanguage,
+      previewTable: inspectPreviewTable,
+      draft: null
+    })
+    if (token !== rowInspectToken || selectedTable !== inspectTable || selectedLanguage !== inspectLanguage) return
+    selectedRow = inspected.row
     draftKey = selectedRow.key
     draftId = selectedRow.id || ''
     draftValue = selectedRow.values?.[selectedLanguage] || selectedRow.format || ''
-    const workflowLanguage = selectedLanguage || sourceLanguage
-    const workflow = await invoke('get_workflow', {
-      path: workspace,
-      table: selectedTable,
-      key: row.key,
-      language: workflowLanguage
-    })
+    const workflow = inspected.workflow
     status = workflow.status
     comment = workflow.comment
     context = workflow.context
-    await refreshPreview()
-    await refreshRowRefs()
+    preview = inspected.preview
+    rowRefs = inspected.refs
+    referenceFocus = { table: selectedTable, key: selectedRow.key }
     if (tab === 'changes') await refreshKeyHistory()
     if (options.record !== false) {
       recordNavigationHistory({
@@ -632,6 +695,8 @@
   async function switchTab(nextTab, options = {}) {
     tab = nextTab
     if (nextTab !== 'editor' && nextTab !== 'formats') {
+      if (nextTab === 'json') await ensureJsonFiles()
+      if (nextTab === 'sprites') await ensureSpriteCatalog()
       if (options.record !== false) recordNavigationHistory({ tab: nextTab })
       return
     }
@@ -708,6 +773,7 @@
   async function openJsonReference(ref, record = true) {
     if (!ref?.file) return
     tab = 'json'
+    await ensureJsonFiles()
     selectJsonFileByKey(ref.file, ref.path || [])
     await revealJsonPath(ref.path || [])
     if (record) recordNavigationHistory({ tab: 'json', jsonKey: ref.file, jsonPath: (ref.path || []).join('.') })
@@ -716,6 +782,7 @@
   async function openSpriteReference(name, record = true) {
     if (!name) return
     tab = 'sprites'
+    await ensureSpriteCatalog()
     selectSprite(name)
     if (record) recordNavigationHistory({ tab: 'sprites', sprite: name })
   }
@@ -864,12 +931,14 @@
     }
     if (location?.tab === 'json') {
       tab = 'json'
+      await ensureJsonFiles()
       if (location.jsonKey) selectJsonFileByKey(location.jsonKey, pathStringToArray(location.jsonPath || ''))
       if (record) recordNavigationHistory(location)
       return true
     }
     if (location?.tab === 'sprites') {
       tab = 'sprites'
+      await ensureSpriteCatalog()
       if (location.sprite) selectSprite(location.sprite)
       if (record) recordNavigationHistory(location)
       return true
@@ -1141,7 +1210,6 @@
     commandPaletteScrollTop = 0
     commandPaletteFocusToken += 1
     focusCommandPalette(commandPaletteFocusToken)
-    ensureCommandPaletteIndexes()
     closeFloatingPanels()
     closeContextMenu()
   }
@@ -1224,6 +1292,13 @@
     commandPaletteScrollTop = 0
     if (commandPaletteResults) commandPaletteResults.scrollTop = 0
     scheduleCommandPaletteCompletionSearch(commandPaletteQuery)
+    warmCommandPaletteAssets(commandPaletteCategory, commandPaletteQuery)
+  }
+
+  function setCommandPaletteCategory(category) {
+    commandPaletteCategory = category
+    commandPaletteIndex = 0
+    warmCommandPaletteAssets(category, commandPaletteQuery)
   }
 
   function scheduleCommandPaletteCompletionSearch(queryText) {
@@ -1250,7 +1325,8 @@
     try {
       const items = await invoke('completion_items', {
         path: workspace,
-        query: queryText
+        query: queryText,
+        limit: 80
       })
       if (token !== commandPaletteCompletionToken || !commandPaletteOpen) return
       commandPaletteCompletionQuery = queryText
@@ -1416,8 +1492,6 @@
       ...recentWorkspaceCommandItems(),
       ...tableCommandItems(),
       ...rowCommandItems(),
-      ...keyCommandItems(),
-      ...completionCommandItems(),
       ...jsonFileCommandItems(),
       ...spriteCommandItems(),
       ...styleCommandItems()
@@ -1634,8 +1708,16 @@
       if (row) return row.target || row.source || row.format || ''
     }
     const label = `${ref.table}#${ref.key}`
-    const item = completionItems.find((candidate) => candidate.kind === 'reference' && candidate.label === label)
+    const item = completionItemLookup.get(`reference:${label}`)
     return item?.preview || item?.value || ''
+  }
+
+  function buildCompletionItemLookup(items) {
+    const map = new Map()
+    for (const item of items || []) {
+      map.set(`${item.kind}:${item.label}`, item)
+    }
+    return map
   }
 
   function parseSingleJsonReference(value) {
@@ -1716,12 +1798,12 @@
     }))
   }
 
-  async function ensureCommandPaletteIndexes() {
+  async function warmCommandPaletteAssets(category = commandPaletteCategory, queryText = commandPaletteQuery) {
     if (!workspace) return
+    const terms = searchTerms(queryText)
     try {
-      if (!completionItems.length) await loadCompletionItems()
-      if (!jsonFiles.length) await loadJsonFiles()
-      if (!spriteEntries.length) await loadSpriteCatalog()
+      if (category === 'json' || terms.includes('json')) void ensureJsonFiles()
+      if (category === 'sprites' || terms.includes('sprite') || terms.includes('icon')) void ensureSpriteCatalog()
     } catch (error) {
       log = String(error)
     }
@@ -1785,6 +1867,7 @@
         key: row.key,
         newKey: newKey.trim()
       })
+      invalidateCompletionItems()
       await loadRows()
       await chooseRow({ key: newKey.trim() })
       log = `Duplicated ${row.key} to ${newKey.trim()}. Backup: ${backup}`
@@ -1894,11 +1977,25 @@
   async function validate() {
     await run(async () => {
       const report = await invoke('validate_workspace', { path: workspace })
-      state.validation = report
+      state = { ...state, validation: report }
       tab = 'issues'
       recordNavigationHistory({ tab: 'issues' })
       log = `Validation: ${filterIssues(report.diagnostics, '').length} issue(s)`
     })
+  }
+
+  async function refreshValidationBadge(pathToValidate = workspace) {
+    if (!pathToValidate) return
+    try {
+      const report = await invoke('validate_workspace', { path: pathToValidate })
+      if (workspace === pathToValidate && state) {
+        state = { ...state, validation: report }
+      }
+    } catch (error) {
+      if (workspace === pathToValidate) {
+        log = String(error)
+      }
+    }
   }
 
   async function generate(ignoreErrors = false) {
@@ -1909,7 +2006,7 @@
       log = `Generated ${result.generated_files.length} file(s).${warningText}`
       if (shouldIgnoreErrors) {
         const report = await invoke('validate_workspace', { path: workspace })
-        state.validation = report
+        state = { ...state, validation: report }
       }
     })
   }
@@ -1953,6 +2050,7 @@
             language: selectedLanguage,
             value: draftValue
           })
+      invalidateCompletionItems()
       await loadRows()
       await chooseRow({ key: draftKey })
       log = `Saved ${draftKey}. Backup: ${backup}`
@@ -2112,12 +2210,12 @@
       unique.push({ table: item.table, key: item.key })
     }
     const next = {}
-    for (const item of unique.slice(0, 400)) {
-      try {
-        next[changeKeyId(item)] = await invoke('get_row', { path: workspace, table: item.table, key: item.key })
-      } catch {
-        next[changeKeyId(item)] = null
-      }
+    const results = await invoke('get_rows', {
+      path: workspace,
+      items: unique.slice(0, 400)
+    })
+    for (const result of results || []) {
+      next[changeKeyId(result)] = result.row || null
     }
     changeRowDetails = next
   }
@@ -2914,7 +3012,15 @@
 
   function syntaxParts(value) {
     if (!value) return [{ type: 'text', value: '-' }]
-    return syntaxPartsInRange(value, 0, value.length, 0)
+    const cacheKey = `${activeTable?.style || ''}\u0001${value}`
+    const cached = syntaxPartsCache.get(cacheKey)
+    if (cached) return cached
+    const parts = syntaxPartsInRange(value, 0, value.length, 0)
+    syntaxPartsCache.set(cacheKey, parts)
+    if (syntaxPartsCache.size > syntaxPartsCacheLimit) {
+      syntaxPartsCache.delete(syntaxPartsCache.keys().next().value)
+    }
+    return parts
   }
 
   function syntaxPartsInRange(value, start, end, depth) {
@@ -3028,6 +3134,8 @@
     createTableQuery = selectedTable
     createTablePickerOpen = false
     createTableIndex = 0
+    void ensureCompletionItems()
+    void ensureSpriteCatalog()
     resetComposer('', '', '')
   }
 
@@ -3134,6 +3242,8 @@
     creatingKey = true
     composerMode = 'arg'
     composerArg = arg
+    void ensureCompletionItems()
+    void ensureSpriteCatalog()
     await resetComposer('', '', newArgValues[arg] || '')
   }
 
@@ -3142,6 +3252,8 @@
     creatingKey = true
     composerMode = 'row'
     composerArg = ''
+    void ensureCompletionItems()
+    void ensureSpriteCatalog()
     await resetComposer('', draftId, draftValue)
   }
 
@@ -3189,23 +3301,68 @@
 
   async function loadCompletionItems() {
     if (!workspace) return
-    completionItems = await invoke('completion_items', {
-      path: workspace,
-      query: ''
+    const requestedPath = workspace
+    const items = await invoke('completion_items', {
+      path: requestedPath,
+      query: '',
+      limit: null
     })
+    if (workspace !== requestedPath) return
+    completionItems = items
+    completionItemsLoaded = true
   }
 
   async function loadSpriteCatalog() {
     if (!workspace) return
-    spriteEntries = await invoke('sprite_catalog', { path: workspace })
+    const requestedPath = workspace
+    const entries = await invoke('sprite_catalog', { path: requestedPath })
+    if (workspace !== requestedPath) return
+    spriteEntries = entries
+    spriteEntriesLoaded = true
+    spriteCatalogVersion += 1
+    productionTextPartsCache.clear()
     if (!selectedSpriteName && spriteEntries.length) selectedSpriteName = spriteEntries[0].name
   }
 
   async function loadJsonFiles() {
     if (!workspace) return
-    jsonFiles = await invoke('json_files', { path: workspace })
+    const requestedPath = workspace
+    const files = await invoke('json_files', { path: requestedPath })
+    if (workspace !== requestedPath) return
+    jsonFiles = files
+    jsonFilesLoaded = true
     if (!selectedJsonKey && jsonFiles.length) selectJsonFile(jsonFiles[0])
     else if (selectedJsonKey) selectJsonFileByKey(selectedJsonKey, selectedJsonPath)
+  }
+
+  async function ensureCompletionItems() {
+    if (!workspace || completionItemsLoaded) return
+    if (!completionItemsLoading) {
+      completionItemsLoading = loadCompletionItems()
+        .catch((error) => { log = String(error) })
+        .finally(() => { completionItemsLoading = null })
+    }
+    await completionItemsLoading
+  }
+
+  async function ensureSpriteCatalog() {
+    if (!workspace || spriteEntriesLoaded) return
+    if (!spriteEntriesLoading) {
+      spriteEntriesLoading = loadSpriteCatalog()
+        .catch((error) => { log = String(error) })
+        .finally(() => { spriteEntriesLoading = null })
+    }
+    await spriteEntriesLoading
+  }
+
+  async function ensureJsonFiles() {
+    if (!workspace || jsonFilesLoaded) return
+    if (!jsonFilesLoading) {
+      jsonFilesLoading = loadJsonFiles()
+        .catch((error) => { log = String(error) })
+        .finally(() => { jsonFilesLoading = null })
+    }
+    await jsonFilesLoading
   }
 
   function selectJsonFile(file, path = [], record = false) {
@@ -3356,6 +3513,7 @@
             language: selectedLanguage || sourceLanguage,
             value
           })
+      invalidateCompletionItems()
       creatingKey = false
       await loadRows()
       await chooseRow({ key: newKey })
@@ -3374,6 +3532,7 @@
         table: selectedTable,
         key: rowKey
       })
+      invalidateCompletionItems()
       selectedRow = null
       draftKey = ''
       draftId = ''
@@ -3481,6 +3640,9 @@
   }
 
   function productionTextParts(value) {
+    const cacheKey = `${activeTable?.style || ''}\u0001${styleVersion}\u0001${spriteCatalogVersion}\u0001${value || ''}`
+    const cached = productionTextPartsCache.get(cacheKey)
+    if (cached) return cached
     const parts = []
     const stack = []
     const pattern = /<(\/)?(stype|style|color|b|i|size|sprite)([^>]*)>/g
@@ -3509,7 +3671,12 @@
     if (last < (value || '').length) {
       parts.push({ kind: 'text', text: value.slice(last), classes: activeClasses(stack), style: activeStyle(stack) })
     }
-    return parts.length ? parts : [{ kind: 'text', text: '-', classes: '', style: '' }]
+    const result = parts.length ? parts : [{ kind: 'text', text: '-', classes: '', style: '' }]
+    productionTextPartsCache.set(cacheKey, result)
+    if (productionTextPartsCache.size > productionTextPartsCacheLimit) {
+      productionTextPartsCache.delete(productionTextPartsCache.keys().next().value)
+    }
+    return result
   }
 
   function styleValueFromAttrs(attrs) {
@@ -3695,6 +3862,8 @@
     selectedStyleTheme = theme
     selectedStyleName = name
     styleDirty = true
+    styleVersion += 1
+    productionTextPartsCache.clear()
   }
 
   function toggleStyleFlag(theme, name, flag) {
@@ -3736,6 +3905,8 @@
       selectedStyleName = ''
     }
     styleDirty = true
+    styleVersion += 1
+    productionTextPartsCache.clear()
   }
 
   async function saveStyles() {
@@ -3745,6 +3916,9 @@
       const refreshed = await invoke('open_workspace', { path: workspace })
       state = { ...state, styles: refreshed.styles, validation: refreshed.validation }
       styleDirty = false
+      styleVersion += 1
+      productionTextPartsCache.clear()
+      void refreshValidationBadge()
       log = `Saved styles. Backup: ${backup}`
     })
   }
@@ -3884,7 +4058,7 @@
 
   function filterSourceRefs(items, queryText) {
     return fuzzyFilter(
-      completionSearchItems.filter((entry) => entry.item.kind === 'reference' || entry.item.kind === 'json'),
+      sourceCompletionSearchItems,
       normalizeSourceRef(queryText),
       120
     )
@@ -4144,7 +4318,7 @@
         if (!newSourceRows.some((row) => row.key === ref.key)) {
           issues.push({ level: 'error', text: `Reference "${ref.table}#${ref.key}" does not exist.` })
         }
-      } else if (!completionItems.some((item) => item.kind === 'reference' && item.label === `${ref.table}#${ref.key}`)) {
+      } else if (completionItemsLoaded && !completionItemLookup.has(`reference:${ref.table}#${ref.key}`)) {
         issues.push({ level: 'error', text: `Reference "${ref.table}#${ref.key}" does not exist.` })
       }
     }
@@ -4153,7 +4327,7 @@
       const key = `json:${ref.path}`
       if (seen.has(key)) continue
       seen.add(key)
-      if (!completionItems.some((item) => item.kind === 'json' && item.label === ref.path)) {
+      if (completionItemsLoaded && !completionItemLookup.has(`json:${ref.path}`)) {
         issues.push({ level: 'error', text: `JSON reference "${ref.path}" does not exist.` })
       }
     }
@@ -4538,7 +4712,7 @@
     await run(async () => {
       const backup = await invoke('save_json_file', { path: workspace, key: selectedJsonKey, value: parsed.value })
       await loadJsonFiles()
-      await loadCompletionItems()
+      invalidateCompletionItems()
       log = `Saved ${selectedJsonKey}. Backup: ${backup}`
     })
   }
@@ -4623,7 +4797,7 @@
         if (didFix) changed += 1
       }
       const report = await invoke('validate_workspace', { path: workspace })
-      state.validation = report
+      state = { ...state, validation: report }
       if (selectedTable) await loadRows()
       if (currentKey) await chooseRow({ key: currentKey }, { record: false })
       log = `Applied ${changed} quick fix${changed === 1 ? '' : 'es'}.`
@@ -4699,6 +4873,7 @@
         newKey: change.key,
         value: next
       })
+      invalidateCompletionItems()
       return true
     }
     const current = row.values?.[change.language] || ''
@@ -4713,6 +4888,7 @@
       language: change.language,
       value: next
     })
+    invalidateCompletionItems()
     return true
   }
 
@@ -5067,7 +5243,7 @@
               class:active={commandPaletteCategory === category.id}
               role="tab"
               aria-selected={commandPaletteCategory === category.id}
-              on:click={() => { commandPaletteCategory = category.id; commandPaletteIndex = 0 }}
+              on:click={() => setCommandPaletteCategory(category.id)}
               disabled={!category.count}
             >
               <span>{category.label}</span>
@@ -6375,7 +6551,7 @@
             <label>
               <span>Source</span>
               <div class:disabled={useManualOverride} class="combo" data-input-layer={sourceRefOpen ? 'sourceRef' : 'composer'} role="presentation" on:keydown={handleSourceRefKeydown} on:click|stopPropagation>
-                <input value={newSourceRef} disabled={useManualOverride} on:focus={() => { if (!useManualOverride) { sourceRefOpen = true; sourceRefIndex = 0 } }} on:input={(event) => { sourceRefOpen = true; sourceRefIndex = 0; updateSourceRef(event.currentTarget.value) }} placeholder="table#key or leave empty for text mode" />
+                <input value={newSourceRef} disabled={useManualOverride} on:focus={() => { if (!useManualOverride) { sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems() } }} on:input={(event) => { sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems(); updateSourceRef(event.currentTarget.value) }} placeholder="table#key or leave empty for text mode" />
                 {#if sourceRefOpen && !useManualOverride}
                   <div class="combo-menu">
                     {#each sourceRefOptions as item, index}
