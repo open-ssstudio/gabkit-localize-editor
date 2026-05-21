@@ -39,6 +39,8 @@
   const syntaxPartsCacheLimit = 1200
   const productionTextPartsCache = new Map()
   const productionTextPartsCacheLimit = 800
+  const contextMenuWidth = 260
+  const contextMenuViewportPadding = 8
   const settingsCommandSections = [
     { id: 'ai', label: 'AI', keywords: 'openai key model endpoint api' },
     { id: 'glossary', label: 'Glossary', keywords: 'terms terminology translations' },
@@ -781,8 +783,12 @@
 
   function addReferenceAlias() {
     const value = defaultAliasValue()
+    appendReferenceAlias(value)
+  }
+
+  function appendReferenceAlias(value = defaultAliasValue(), preferredShortcut = '') {
     const base = value ? value.replace(/^\[/, '').replace(/\]$/, '').replace('#', '.') : 'alias'
-    let shortcut = normalizeAliasShortcut(base.split('.').filter(Boolean).slice(-2).join('_') || 'alias')
+    let shortcut = normalizeAliasShortcut(preferredShortcut || base.split('.').filter(Boolean).slice(-2).join('_') || 'alias')
     const existing = new Set(referenceAliases.map((alias) => alias.shortcut.toLowerCase()))
     let index = 2
     const root = shortcut
@@ -792,6 +798,7 @@
     }
     referenceAliases = [...referenceAliases, { shortcut, value, note: '' }]
     referenceAliasDirty = true
+    return shortcut
   }
 
   function updateReferenceAlias(index, patch) {
@@ -1504,16 +1511,43 @@
     if (opened) navigationHistoryIndex = nextIndex
   }
 
+  function clampNumber(value, min, max) {
+    return Math.min(Math.max(value, min), Math.max(min, max))
+  }
+
+  function contextMenuPosition(event, actionCount = 6) {
+    const rect = event.currentTarget?.getBoundingClientRect?.()
+    const clientX = event.clientX || rect?.left || contextMenuViewportPadding
+    const clientY = event.clientY || (rect ? rect.bottom : contextMenuViewportPadding)
+    const width = contextMenuWidth
+    const height = Math.min(window.innerHeight - contextMenuViewportPadding * 2, 16 + actionCount * 34)
+    return {
+      x: clampNumber(clientX, contextMenuViewportPadding, window.innerWidth - width - contextMenuViewportPadding),
+      y: clampNumber(clientY, contextMenuViewportPadding, window.innerHeight - height - contextMenuViewportPadding)
+    }
+  }
+
   function openRowContextMenu(event, row) {
     event.preventDefault()
     event.stopPropagation()
-    contextMenu = { type: 'row', x: event.clientX, y: event.clientY, row }
+    contextMenu = {
+      type: 'row',
+      ...contextMenuPosition(event, 8),
+      row,
+      table: selectedTable,
+      tableInfo: activeTable
+    }
   }
 
   function openTableContextMenu(event, table) {
     event.preventDefault()
     event.stopPropagation()
-    contextMenu = { type: 'table', x: event.clientX, y: event.clientY, table }
+    contextMenu = { type: 'table', ...contextMenuPosition(event, 7), table }
+  }
+
+  function handleTableInfoKeydown(event) {
+    if (!activeTable || (event.key !== 'Enter' && event.key !== ' ')) return
+    openTableContextMenu(event, activeTable)
   }
 
   function closeContextMenu() {
@@ -2427,24 +2461,65 @@
   }
 
   async function duplicateRowFromMenu(row = contextMenu?.row) {
-    if (!row || !workspace || !selectedTable) return
+    const tableKey = contextMenu?.table || selectedTable
+    if (!row || !workspace || !tableKey) return
     const newKey = window.prompt('Duplicate key as', uniqueDuplicateKey(row.key))
     closeContextMenu()
     if (!newKey?.trim()) return
     await run(async () => {
       const backup = await invoke('duplicate_row', {
         path: workspace,
-        table: selectedTable,
+        table: tableKey,
         key: row.key,
         newKey: newKey.trim()
       })
-      rememberReferenceCompletion(selectedTable, newKey.trim(), row.target || row.source || row.format || '')
+      rememberReferenceCompletion(tableKey, newKey.trim(), row.target || row.source || row.format || '')
       invalidateCompletionItems()
       await loadRows()
-      await chooseRow({ key: newKey.trim() })
+      await openNavigationLocation({ table: tableKey, key: newKey.trim(), language: selectedLanguage }, true)
       await refreshUndoState()
       log = `Duplicated ${row.key} to ${newKey.trim()}. Backup: ${backup}`
     })
+  }
+
+  async function selectRowFromMenu(row = contextMenu?.row) {
+    const tableKey = contextMenu?.table || selectedTable
+    closeContextMenu()
+    if (!row || !tableKey) return
+    await openNavigationLocation({ table: tableKey, key: row.key, language: selectedLanguage }, true)
+  }
+
+  async function inspectRowReferencesFromMenu(row = contextMenu?.row) {
+    const tableKey = contextMenu?.table || selectedTable
+    closeContextMenu()
+    if (!row || !tableKey) return
+    await loadReferenceDetails({ table: tableKey, key: row.key })
+    tab = 'references'
+    log = `References for ${tableKey}#${row.key}`
+  }
+
+  async function copyTextFromMenu(text, label = 'Copied') {
+    closeContextMenu()
+    if (!text) return
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API is not available')
+      await navigator.clipboard.writeText(text)
+      log = label
+    } catch (error) {
+      log = `Clipboard unavailable: ${String(error)}`
+    }
+  }
+
+  function createAliasFromMenu(row = contextMenu?.row) {
+    const tableKey = contextMenu?.table || selectedTable
+    closeContextMenu()
+    if (!row || !tableKey) return
+    const value = `[${tableKey}#${row.key}]`
+    const shortcut = appendReferenceAlias(value, row.key)
+    tab = 'settings'
+    settingsCategory = 'aliases'
+    recordNavigationHistory({ tab: 'settings' })
+    log = `Added @${shortcut} for ${value}. Save aliases when ready.`
   }
 
   async function openTableSourceFromMenu(table = contextMenu?.table) {
@@ -2460,16 +2535,32 @@
   }
 
   async function editRowFromMenu(row = contextMenu?.row) {
+    const tableKey = contextMenu?.table || selectedTable
     closeContextMenu()
-    if (!row) return
-    await editRowFromGrid(row)
+    if (!row || !tableKey) return
+    await openNavigationLocation({ table: tableKey, key: row.key, language: selectedLanguage }, true)
+    await startEditRow()
   }
 
   async function deleteRowFromMenu(row = contextMenu?.row) {
+    const tableKey = contextMenu?.table || selectedTable
     closeContextMenu()
-    if (!row) return
-    await chooseRow(row)
+    if (!row || !tableKey) return
+    await openNavigationLocation({ table: tableKey, key: row.key, language: selectedLanguage }, true)
     await deleteSelectedRow()
+  }
+
+  async function selectTableFromMenu(table = contextMenu?.table) {
+    closeContextMenu()
+    if (!table) return
+    await openNavigationLocation({ table: table.key }, true)
+  }
+
+  async function createKeyInTableFromMenu(table = contextMenu?.table) {
+    closeContextMenu()
+    if (!table) return
+    await openNavigationLocation({ table: table.key }, true)
+    await startCreateKey()
   }
 
   async function editRowFromGrid(row) {
@@ -6104,7 +6195,7 @@
               </label>
             {/if}
           </div>
-          <div class="table-info" role="button" tabindex="0" aria-label="Source file actions" on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
+          <div class="table-info" role="button" tabindex="0" aria-label="Source file actions" on:click={(event) => activeTable && openTableContextMenu(event, activeTable)} on:keydown={handleTableInfoKeydown} on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
             <span>{activeTable?.is_translator ? 'Source file' : 'Format file'}</span>
             <code>{activeTable?.path || '-'}</code>
             {#if activeTable?.output}
@@ -7371,24 +7462,35 @@
   {/if}
 
   {#if contextMenu}
-    <button class="context-menu-shield" aria-label="Close context menu" data-input-layer="contextMenu" on:pointerdown|preventDefault|stopPropagation={closeContextMenu}></button>
     <div
       class="context-menu"
       data-input-layer="contextMenu"
-      style={`left: ${contextMenu.x}px; top: ${contextMenu.y}px`}
+      style={`left: ${contextMenu.x}px; top: ${contextMenu.y}px; --context-menu-width: ${contextMenuWidth}px`}
       role="menu"
       tabindex="-1"
       on:click|stopPropagation
+      on:pointerdown|stopPropagation
       on:keydown={handleContextMenuKeydown}
       on:contextmenu|preventDefault|stopPropagation
     >
       {#if contextMenu.type === 'row'}
-        <button role="menuitem" on:click={() => duplicateRowFromMenu()}>Duplicate key</button>
+        <button role="menuitem" on:click={() => selectRowFromMenu()}>Open key</button>
         <button role="menuitem" on:click={() => editRowFromMenu()}>Edit key</button>
+        <button role="menuitem" on:click={() => duplicateRowFromMenu()} disabled={!canEditStructure}>Duplicate key</button>
+        <div class="context-menu-separator"></div>
+        <button role="menuitem" on:click={() => inspectRowReferencesFromMenu()}>Inspect references</button>
+        <button role="menuitem" on:click={() => copyTextFromMenu(`[${contextMenu.table || selectedTable}#${contextMenu.row.key}]`, `Copied [${contextMenu.table || selectedTable}#${contextMenu.row.key}]`)}>Copy reference</button>
+        <button role="menuitem" on:click={() => createAliasFromMenu()}>Create alias</button>
+        <div class="context-menu-separator"></div>
         <button role="menuitem" class="danger-action" on:click={() => deleteRowFromMenu()} disabled={!canEditStructure}>Delete key</button>
       {:else if contextMenu.type === 'table'}
+        <button role="menuitem" on:click={() => selectTableFromMenu()}>Open table</button>
+        <button role="menuitem" on:click={() => createKeyInTableFromMenu()} disabled={!workspace || !(canEditStructure || contextMenu.table?.is_translator)}>New key in table</button>
+        <button role="menuitem" on:click={() => copyTextFromMenu(contextMenu.table?.key, `Copied ${contextMenu.table?.key}`)}>Copy table key</button>
+        <div class="context-menu-separator"></div>
         <button role="menuitem" on:click={() => openTableSourceFromMenu()} disabled={!contextMenu.table?.path}>Open source in file explorer</button>
-        <button role="menuitem" on:click={() => { closeContextMenu(); chooseTable(contextMenu.table) }}>Select source file</button>
+        <button role="menuitem" on:click={() => { closeContextMenu(); validate() }} disabled={!workspace}>Validate workspace</button>
+        <button role="menuitem" on:click={() => { closeContextMenu(); generate(false) }} disabled={!workspace || role !== 'developer'}>Generate outputs</button>
       {/if}
     </div>
   {/if}

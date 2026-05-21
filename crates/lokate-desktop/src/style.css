@@ -2336,25 +2336,15 @@ mark {
   position: fixed;
   z-index: 60;
   display: grid;
-  min-width: 190px;
-  overflow: hidden;
+  width: min(var(--context-menu-width, 260px), calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow: auto;
   border: 1px solid var(--line-strong);
   border-radius: 4px;
   background: var(--panel-3);
   box-shadow: 3px 4px 0 var(--edge), 6px 8px 0 var(--edge-soft);
   padding: 4px;
   transform: translate(-2px, -2px);
-}
-
-.context-menu-shield {
-  position: fixed;
-  inset: 0;
-  z-index: 59;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  transform: none;
 }
 
 .context-menu button {
@@ -2369,6 +2359,12 @@ mark {
   padding: 6px 9px;
   text-align: left;
   transform: none;
+}
+
+.context-menu-separator {
+  height: 1px;
+  margin: 4px 3px;
+  background: var(--line);
 }
 
 .context-menu button:hover {
@@ -4886,7 +4882,7 @@ mark {
 
 /* High-contrast interaction normalization. Keep this late in the file so
    component-specific rules inherit one consistent stroke/depth model. */
-button:not(.context-menu-shield):not(.splitter),
+button:not(.splitter),
 select,
 .button-link,
 .table,
@@ -4917,7 +4913,7 @@ select,
   transition: border-color 120ms ease, background 120ms ease, color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
 }
 
-button:not(.context-menu-shield):not(.splitter):not(:disabled):hover,
+button:not(.splitter):not(:disabled):hover,
 select:hover,
 .button-link:hover,
 .table:hover,
@@ -4945,7 +4941,7 @@ select:hover,
   transform: var(--lift-hover);
 }
 
-button:not(.context-menu-shield):not(.splitter):not(:disabled):active,
+button:not(.splitter):not(:disabled):active,
 select:active,
 .button-link:active,
 .table:active,
@@ -4970,7 +4966,7 @@ select:active,
   transform: var(--press-active);
 }
 
-button:not(.context-menu-shield):not(.splitter):focus-visible,
+button:not(.splitter):focus-visible,
 select:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
@@ -4993,8 +4989,8 @@ textarea:focus-visible,
   box-shadow: var(--focus-ring), var(--raised-shadow-hover);
 }
 
-button:not(.context-menu-shield):not(.splitter):disabled,
-button:not(.context-menu-shield):not(.splitter):disabled:hover,
+button:not(.splitter):disabled,
+button:not(.splitter):disabled:hover,
 select:disabled,
 select:disabled:hover {
   border-color: var(--stroke-muted);
@@ -5212,10 +5208,7 @@ aside,
 
 .splitter,
 .splitter:hover,
-.splitter:active,
-.context-menu-shield,
-.context-menu-shield:hover,
-.context-menu-shield:active {
+.splitter:active {
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -5682,6 +5675,35 @@ nav button.active,
 .sprite-card.active,
 .settings-sidebar button.active {
   font-weight: var(--weight-strong);
+}
+
+/* Vertical scrollers should never grow a surprise horizontal bar. Keep the
+   intentionally wide comparison/code grids on their own explicit x-scroll. */
+aside,
+.inspector,
+.grid,
+.source-editor.readonly,
+.nested-modal > .create-panel,
+.create-modal > .create-panel,
+.command-palette-results,
+.combo-menu,
+.context-menu,
+.panel,
+.asset-list,
+.json-document,
+.json-text-editor,
+.sprite-grid,
+.compact-list,
+.draft-review-row pre,
+.ai-draft pre,
+.ai-draft-compare pre,
+.ai-context-preview pre,
+.diff-table-row pre,
+.inline-diff,
+.settings-sidebar,
+.settings-main {
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 @media (max-width: 1100px) {
