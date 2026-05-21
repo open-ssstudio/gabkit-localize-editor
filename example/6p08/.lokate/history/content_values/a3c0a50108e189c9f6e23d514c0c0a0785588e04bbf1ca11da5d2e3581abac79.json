@@ -1,0 +1,3060 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "keyword",
+  "table_hash": "a3c0a50108e189c9f6e23d514c0c0a0785588e04bbf1ca11da5d2e3581abac79",
+  "rows": {
+    "keyword#key:101": {
+      "table": "keyword",
+      "key": "101",
+      "id": "",
+      "entry_uid": "keyword#key:101",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_currenthealth> 生命值",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_currenthealth> 生命值",
+        "English(en)": "<sprite name=icon_currenthealth> Health",
+        "French(fr)": "<sprite name=icon_currenthealth> Santé",
+        "Japanese(ja)": "<sprite name=icon_currenthealth> 体力",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_currenthealth> Máu"
+      }
+    },
+    "keyword#key:102": {
+      "table": "keyword",
+      "key": "102",
+      "id": "",
+      "entry_uid": "keyword#key:102",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_102> 格挡",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_102> 格擋",
+        "English(en)": "<sprite name=icon_keyword_102> Block",
+        "French(fr)": "<sprite name=icon_keyword_102> Blocage",
+        "Japanese(ja)": "<sprite name=icon_keyword_102> ブロック",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_102> Giáp"
+      }
+    },
+    "keyword#key:103": {
+      "table": "keyword",
+      "key": "103",
+      "id": "",
+      "entry_uid": "keyword#key:103",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_103> 穿透",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_103> 穿透",
+        "English(en)": "<sprite name=icon_keyword_103> Pierce",
+        "French(fr)": "<sprite name=icon_keyword_103> Pierce",
+        "Japanese(ja)": "<sprite name=icon_keyword_103> 貫通",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_103> Xuyên Giáp"
+      }
+    },
+    "keyword#key:104": {
+      "table": "keyword",
+      "key": "104",
+      "id": "",
+      "entry_uid": "keyword#key:104",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_102> 法力",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_102> 法力",
+        "English(en)": "<sprite name=icon_keyword_102> Mana",
+        "French(fr)": "<sprite name=icon_keyword_102> Mana",
+        "Japanese(ja)": "<sprite name=icon_keyword_102> マナ",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_102> Năng lượng"
+      }
+    },
+    "keyword#key:105": {
+      "table": "keyword",
+      "key": "105",
+      "id": "",
+      "entry_uid": "keyword#key:105",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_102> 暴击",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_102> 暴擊",
+        "English(en)": "<sprite name=icon_keyword_102> Crit",
+        "French(fr)": "<sprite name=icon_keyword_102> CRIT",
+        "Japanese(ja)": "<sprite name=icon_keyword_102> 会心",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_102> Chí mạng"
+      }
+    },
+    "keyword#key:106": {
+      "table": "keyword",
+      "key": "106",
+      "id": "",
+      "entry_uid": "keyword#key:106",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "水",
+        "Chinese (Traditional)(zh-Hant)": "水",
+        "English(en)": "Water",
+        "French(fr)": "L'eau",
+        "Japanese(ja)": "水",
+        "Vietnamese (Vietnam)(vi-VN)": "Nước"
+      }
+    },
+    "keyword#key:107": {
+      "table": "keyword",
+      "key": "107",
+      "id": "",
+      "entry_uid": "keyword#key:107",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "金属",
+        "Chinese (Traditional)(zh-Hant)": "金屬",
+        "English(en)": "Metal",
+        "French(fr)": "Métal",
+        "Japanese(ja)": "金属",
+        "Vietnamese (Vietnam)(vi-VN)": "Kim loại"
+      }
+    },
+    "keyword#key:108": {
+      "table": "keyword",
+      "key": "108",
+      "id": "",
+      "entry_uid": "keyword#key:108",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_108> 魔法",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_108> 魔法",
+        "English(en)": "<sprite name=icon_keyword_108> Magic",
+        "French(fr)": "<sprite name=icon_keyword_108> Magie",
+        "Japanese(ja)": "<sprite name=icon_keyword_108> 魔法",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_108> Phép thuật"
+      }
+    },
+    "keyword#key:109": {
+      "table": "keyword",
+      "key": "109",
+      "id": "",
+      "entry_uid": "keyword#key:109",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_109> 即死",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_109> 即死",
+        "English(en)": "<sprite name=icon_keyword_109> Execute",
+        "French(fr)": "<sprite name=icon_keyword_109> Exécuter",
+        "Japanese(ja)": "<sprite name=icon_keyword_109> 処刑",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_109> Kết liễu"
+      }
+    },
+    "keyword#key:110": {
+      "table": "keyword",
+      "key": "110",
+      "id": "",
+      "entry_uid": "keyword#key:110",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "自然生命值",
+        "Chinese (Traditional)(zh-Hant)": "自然生命值",
+        "English(en)": "Nature HP",
+        "French(fr)": "Nature HP",
+        "Japanese(ja)": "自然体力",
+        "Vietnamese (Vietnam)(vi-VN)": "HP thiên nhiên"
+      }
+    },
+    "keyword#key:111": {
+      "table": "keyword",
+      "key": "111",
+      "id": "",
+      "entry_uid": "keyword#key:111",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "暗影生命值",
+        "Chinese (Traditional)(zh-Hant)": "暗影生命值",
+        "English(en)": "Shadow HP",
+        "French(fr)": "Ombre HP",
+        "Japanese(ja)": "影体力",
+        "Vietnamese (Vietnam)(vi-VN)": "HP hắc ám"
+      }
+    },
+    "keyword#key:201": {
+      "table": "keyword",
+      "key": "201",
+      "id": "",
+      "entry_uid": "keyword#key:201",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_201> 力量",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_201> 力量",
+        "English(en)": "<sprite name=icon_keyword_201> Strength",
+        "French(fr)": "<sprite name=icon_keyword_201> Force",
+        "Japanese(ja)": "<sprite name=icon_keyword_201> 筋力",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_201> Sức mạnh"
+      }
+    },
+    "keyword#key:202": {
+      "table": "keyword",
+      "key": "202",
+      "id": "",
+      "entry_uid": "keyword#key:202",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_202> 生命偷取",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_202> 生命偷取",
+        "English(en)": "<sprite name=icon_keyword_202> Life steal",
+        "French(fr)": "<sprite name=icon_keyword_202> Vol de vie",
+        "Japanese(ja)": "<sprite name=icon_keyword_202> ライフスティール",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_202> Hút máu"
+      }
+    },
+    "keyword#key:203": {
+      "table": "keyword",
+      "key": "203",
+      "id": "",
+      "entry_uid": "keyword#key:203",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_203> 荆棘",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_203> 荊棘",
+        "English(en)": "<sprite name=icon_keyword_203> Thorn",
+        "French(fr)": "<sprite name=icon_keyword_203> Épine",
+        "Japanese(ja)": "<sprite name=icon_keyword_203> トゲ",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_203> Gai"
+      }
+    },
+    "keyword#key:204": {
+      "table": "keyword",
+      "key": "204",
+      "id": "",
+      "entry_uid": "keyword#key:204",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_204> 闪避",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_204> 閃避",
+        "English(en)": "<sprite name=icon_keyword_204> Evasion",
+        "French(fr)": "<sprite name=icon_keyword_204> Evasion",
+        "Japanese(ja)": "<sprite name=icon_keyword_204> 回避",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_204> Né tránh"
+      }
+    },
+    "keyword#key:205": {
+      "table": "keyword",
+      "key": "205",
+      "id": "",
+      "entry_uid": "keyword#key:205",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_205> 自然",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_205> 自然",
+        "English(en)": "<sprite name=icon_keyword_205> Nature",
+        "French(fr)": "<sprite name=icon_keyword_205> Nature",
+        "Japanese(ja)": "<sprite name=icon_keyword_205> 自然",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_205> Thiên nhiên"
+      }
+    },
+    "keyword#key:206": {
+      "table": "keyword",
+      "key": "206",
+      "id": "",
+      "entry_uid": "keyword#key:206",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_206> 再生",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_206> 再生",
+        "English(en)": "<sprite name=icon_keyword_206> Regenerate",
+        "French(fr)": "<sprite name=icon_keyword_206> Régénérer",
+        "Japanese(ja)": "<sprite name=icon_keyword_206> 再生",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_206> Hồi phục"
+      }
+    },
+    "keyword#key:207": {
+      "table": "keyword",
+      "key": "207",
+      "id": "",
+      "entry_uid": "keyword#key:207",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_207> 无敌",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_207> 無敵",
+        "English(en)": "<sprite name=icon_keyword_207> Invincible",
+        "French(fr)": "<sprite name=icon_keyword_207> Invincible",
+        "Japanese(ja)": "<sprite name=icon_keyword_207> 無敵",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_207> Bất khả chiến bại"
+      }
+    },
+    "keyword#key:208": {
+      "table": "keyword",
+      "key": "208",
+      "id": "",
+      "entry_uid": "keyword#key:208",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_208> 守护",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_208> 守護",
+        "English(en)": "<sprite name=icon_keyword_208> Safeguard",
+        "French(fr)": "<sprite name=icon_keyword_208> Bouclier",
+        "Japanese(ja)": "<sprite name=icon_keyword_208> 守護",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_208> Bảo vệ"
+      }
+    },
+    "keyword#key:209": {
+      "table": "keyword",
+      "key": "209",
+      "id": "",
+      "entry_uid": "keyword#key:209",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_209> 防火",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_209> 防火",
+        "English(en)": "<sprite name=icon_keyword_209> Flameproof",
+        "French(fr)": "<sprite name=icon_keyword_209> Ignifugé",
+        "Japanese(ja)": "<sprite name=icon_keyword_209> 耐炎",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_209> Kháng lửa"
+      }
+    },
+    "keyword#key:210": {
+      "table": "keyword",
+      "key": "210",
+      "id": "",
+      "entry_uid": "keyword#key:210",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_210> 毒素抗性",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_210> 毒素抗性",
+        "English(en)": "<sprite name=icon_keyword_210> Poison Resistance",
+        "French(fr)": "<sprite name=icon_keyword_210> Résist. Poison",
+        "Japanese(ja)": "<sprite name=icon_keyword_210> 毒耐性",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_210> Kháng độc"
+      }
+    },
+    "keyword#key:211": {
+      "table": "keyword",
+      "key": "211",
+      "id": "",
+      "entry_uid": "keyword#key:211",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_211> 蓄力",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_211> 蓄力",
+        "English(en)": "<sprite name=icon_keyword_211> Charge",
+        "French(fr)": "<sprite name=icon_keyword_211> Charge",
+        "Japanese(ja)": "<sprite name=icon_keyword_211> チャージ",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_211> Sạc điện"
+      }
+    },
+    "keyword#key:212": {
+      "table": "keyword",
+      "key": "212",
+      "id": "",
+      "entry_uid": "keyword#key:212",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_212> 破冰",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_212> 破冰",
+        "English(en)": "<sprite name=icon_keyword_212> Icebreaker",
+        "French(fr)": "<sprite name=icon_keyword_212> Icebreaker",
+        "Japanese(ja)": "<sprite name=icon_keyword_212> 氷砕き",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_212> Kháng Băng"
+      }
+    },
+    "keyword#key:213": {
+      "table": "keyword",
+      "key": "213",
+      "id": "",
+      "entry_uid": "keyword#key:213",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_213> 持续",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_213> 持久",
+        "English(en)": "<sprite name=icon_keyword_213> Sustain",
+        "French(fr)": "<sprite name=icon_keyword_213> Durabilité",
+        "Japanese(ja)": "<sprite name=icon_keyword_213> 維持力",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_213> Duy trì"
+      }
+    },
+    "keyword#key:214": {
+      "table": "keyword",
+      "key": "214",
+      "id": "",
+      "entry_uid": "keyword#key:214",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_214> 强化",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_214> 強化",
+        "English(en)": "<sprite name=icon_keyword_214> Power up",
+        "French(fr)": "<sprite name=icon_keyword_214> Montée en puissance",
+        "Japanese(ja)": "<sprite name=icon_keyword_214> 強化",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_214> Tăng sức mạnh"
+      }
+    },
+    "keyword#key:215": {
+      "table": "keyword",
+      "key": "215",
+      "id": "",
+      "entry_uid": "keyword#key:215",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_215> 长弓",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_215> 長弓",
+        "English(en)": "<sprite name=icon_keyword_215> Long Bow",
+        "French(fr)": "<sprite name=icon_keyword_215> Arc long",
+        "Japanese(ja)": "<sprite name=icon_keyword_215> 長弓",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_215> Cung dài"
+      }
+    },
+    "keyword#key:216": {
+      "table": "keyword",
+      "key": "216",
+      "id": "",
+      "entry_uid": "keyword#key:216",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_216> 弩",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_216> 弩",
+        "English(en)": "<sprite name=icon_keyword_216> Crossbow",
+        "French(fr)": "<sprite name=icon_keyword_216> Arbalète",
+        "Japanese(ja)": "<sprite name=icon_keyword_216> 弩",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_216> Nỏ"
+      }
+    },
+    "keyword#key:217": {
+      "table": "keyword",
+      "key": "217",
+      "id": "",
+      "entry_uid": "keyword#key:217",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_217> 利剑",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_217> 利劍",
+        "English(en)": "<sprite name=icon_keyword_217> Sharp sword",
+        "French(fr)": "<sprite name=icon_keyword_217> Épée tranchante",
+        "Japanese(ja)": "<sprite name=icon_keyword_217> 鋭刃",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_217> Kiếm sắc"
+      }
+    },
+    "keyword#key:218": {
+      "table": "keyword",
+      "key": "218",
+      "id": "",
+      "entry_uid": "keyword#key:218",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_218> 瘟疫",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_218> 瘟疫",
+        "English(en)": "<sprite name=icon_keyword_218> Plague",
+        "French(fr)": "<sprite name=icon_keyword_218> Peste",
+        "Japanese(ja)": "<sprite name=icon_keyword_218> 疫病",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_218> Dịch hạch"
+      }
+    },
+    "keyword#key:219": {
+      "table": "keyword",
+      "key": "219",
+      "id": "",
+      "entry_uid": "keyword#key:219",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_219> 落骨",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_219> 落骨",
+        "English(en)": "<sprite name=icon_keyword_219> Bonefall",
+        "French(fr)": "<sprite name=icon_keyword_219> Bonefall",
+        "Japanese(ja)": "<sprite name=icon_keyword_219> ボーンフォール",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_219> Xương rơi"
+      }
+    },
+    "keyword#key:220": {
+      "table": "keyword",
+      "key": "220",
+      "id": "",
+      "entry_uid": "keyword#key:220",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_220> 休息",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_220> 休息",
+        "English(en)": "<sprite name=icon_keyword_220> Rest",
+        "French(fr)": "<sprite name=icon_keyword_220> Repos",
+        "Japanese(ja)": "<sprite name=icon_keyword_220> 休息",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_220> Nghỉ ngơi"
+      }
+    },
+    "keyword#key:221": {
+      "table": "keyword",
+      "key": "221",
+      "id": "",
+      "entry_uid": "keyword#key:221",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_221> 嘲讽",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_221> 嘲諷",
+        "English(en)": "<sprite name=icon_keyword_221> Taunt",
+        "French(fr)": "<sprite name=icon_keyword_221> Provoc",
+        "Japanese(ja)": "<sprite name=icon_keyword_221> 挑発",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_221> Khiêu khích"
+      }
+    },
+    "keyword#key:223": {
+      "table": "keyword",
+      "key": "223",
+      "id": "",
+      "entry_uid": "keyword#key:223",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_223> 分裂",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_223> 分裂",
+        "English(en)": "<sprite name=icon_keyword_223> Split",
+        "French(fr)": "<sprite name=icon_keyword_223> Split",
+        "Japanese(ja)": "<sprite name=icon_keyword_223> 分裂",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_223> Tách"
+      }
+    },
+    "keyword#key:224": {
+      "table": "keyword",
+      "key": "224",
+      "id": "",
+      "entry_uid": "keyword#key:224",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_204> 集结",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_204> 集結",
+        "English(en)": "<sprite name=icon_keyword_204> Rally",
+        "French(fr)": "<sprite name=icon_keyword_204> Rallye",
+        "Japanese(ja)": "<sprite name=icon_keyword_204> ラリー",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_204> Khích lệ"
+      }
+    },
+    "keyword#key:225": {
+      "table": "keyword",
+      "key": "225",
+      "id": "",
+      "entry_uid": "keyword#key:225",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_225> 狂怒",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_225> 狂怒",
+        "English(en)": "<sprite name=icon_keyword_225> Fury",
+        "French(fr)": "<sprite name=icon_keyword_225> Furie",
+        "Japanese(ja)": "<sprite name=icon_keyword_225> 激怒",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_225> Cơn thịnh nộ"
+      }
+    },
+    "keyword#key:226": {
+      "table": "keyword",
+      "key": "226",
+      "id": "",
+      "entry_uid": "keyword#key:226",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_226> 石心",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_226> 石心",
+        "English(en)": "<sprite name=icon_keyword_226> Stone Heart",
+        "French(fr)": "<sprite name=icon_keyword_226> Cœur de pierre",
+        "Japanese(ja)": "<sprite name=icon_keyword_226> 石の心",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_226> Trái tim đá"
+      }
+    },
+    "keyword#key:228": {
+      "table": "keyword",
+      "key": "228",
+      "id": "",
+      "entry_uid": "keyword#key:228",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_228> 进化",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_228> 進化",
+        "English(en)": "<sprite name=icon_keyword_228> Evolution",
+        "French(fr)": "<sprite name=icon_keyword_228> Evolution",
+        "Japanese(ja)": "<sprite name=icon_keyword_228> 進化",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_228> Tiến hóa"
+      }
+    },
+    "keyword#key:229": {
+      "table": "keyword",
+      "key": "229",
+      "id": "",
+      "entry_uid": "keyword#key:229",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_229> 退缩",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_229> 退縮",
+        "English(en)": "<sprite name=icon_keyword_229> Fallback",
+        "French(fr)": "<sprite name=icon_keyword_229> Fallback",
+        "Japanese(ja)": "<sprite name=icon_keyword_229> 後退",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_229> Dự phòng"
+      }
+    },
+    "keyword#key:230": {
+      "table": "keyword",
+      "key": "230",
+      "id": "",
+      "entry_uid": "keyword#key:230",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_230> 不朽",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_230> 不朽",
+        "English(en)": "<sprite name=icon_keyword_230> Immortal",
+        "French(fr)": "<sprite name=icon_keyword_230> Immortel",
+        "Japanese(ja)": "<sprite name=icon_keyword_230> 不死",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_230> Bất tử"
+      }
+    },
+    "keyword#key:231": {
+      "table": "keyword",
+      "key": "231",
+      "id": "",
+      "entry_uid": "keyword#key:231",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_231> 障碍物",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_231> 障礙物",
+        "English(en)": "<sprite name=icon_keyword_231> Obstacle",
+        "French(fr)": "<sprite name=icon_keyword_231> Obstacle",
+        "Japanese(ja)": "<sprite name=icon_keyword_231> 障害物",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_231> Chướng ngại vật"
+      }
+    },
+    "keyword#key:232": {
+      "table": "keyword",
+      "key": "232",
+      "id": "",
+      "entry_uid": "keyword#key:232",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_232> 永久嘲讽",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_232> 永久嘲諷",
+        "English(en)": "<sprite name=icon_keyword_232> Permanent Taunt",
+        "French(fr)": "<sprite name=icon_keyword_232> Provoc. permanente",
+        "Japanese(ja)": "<sprite name=icon_keyword_232> 永続挑発",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_232> Khiêu khích vĩnh viễn"
+      }
+    },
+    "keyword#key:233": {
+      "table": "keyword",
+      "key": "233",
+      "id": "",
+      "entry_uid": "keyword#key:233",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_233> 变形",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_233> 變形",
+        "English(en)": "<sprite name=icon_keyword_233> Transform",
+        "French(fr)": "<sprite name=icon_keyword_233> Transformer",
+        "Japanese(ja)": "<sprite name=icon_keyword_233> 変化",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_233> Biến đổi"
+      }
+    },
+    "keyword#key:234": {
+      "table": "keyword",
+      "key": "234",
+      "id": "",
+      "entry_uid": "keyword#key:234",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_234> 反击",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_234> 反擊",
+        "English(en)": "<sprite name=icon_keyword_234> Counterstrike",
+        "French(fr)": "<sprite name=icon_keyword_234> Contre-attaque",
+        "Japanese(ja)": "<sprite name=icon_keyword_234> 反撃",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_234> Phản công"
+      }
+    },
+    "keyword#key:235": {
+      "table": "keyword",
+      "key": "235",
+      "id": "",
+      "entry_uid": "keyword#key:235",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_235> 复活",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_235> 復活",
+        "English(en)": "<sprite name=icon_keyword_235> Revive",
+        "French(fr)": "<sprite name=icon_keyword_235> Revivre",
+        "Japanese(ja)": "<sprite name=icon_keyword_235> 復活",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_235> Hồi sinh"
+      }
+    },
+    "keyword#key:236": {
+      "table": "keyword",
+      "key": "236",
+      "id": "",
+      "entry_uid": "keyword#key:236",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_236> 提升暴击",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_236> 提升暴擊",
+        "English(en)": "<sprite name=icon_keyword_236> Increase CRIT",
+        "French(fr)": "<sprite name=icon_keyword_236> Augmenter le CRIT",
+        "Japanese(ja)": "<sprite name=icon_keyword_236> 会心率の上昇",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_236> Tăng Chí mạng"
+      }
+    },
+    "keyword#key:237": {
+      "table": "keyword",
+      "key": "237",
+      "id": "",
+      "entry_uid": "keyword#key:237",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_237> 毒皮",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_237> 毒皮",
+        "English(en)": "<sprite name=icon_keyword_237> Toxic Skin",
+        "French(fr)": "<sprite name=icon_keyword_237> Peau Toxique",
+        "Japanese(ja)": "<sprite name=icon_keyword_237> 毒の皮膚",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_237> Da độc"
+      }
+    },
+    "keyword#key:238": {
+      "table": "keyword",
+      "key": "238",
+      "id": "",
+      "entry_uid": "keyword#key:238",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_238> 冰甲",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_238> 冰甲",
+        "English(en)": "<sprite name=icon_keyword_238> Frozen Hide",
+        "French(fr)": "<sprite name=icon_keyword_238> Peau Gelée",
+        "Japanese(ja)": "<sprite name=icon_keyword_238> 凍結の皮膚",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_238> Giáp đông lạnh"
+      }
+    },
+    "keyword#key:239": {
+      "table": "keyword",
+      "key": "239",
+      "id": "",
+      "entry_uid": "keyword#key:239",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_239> 火皮",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_239> 火皮",
+        "English(en)": "<sprite name=icon_keyword_239> Fire Skin",
+        "French(fr)": "<sprite name=icon_keyword_239> Peau de feu",
+        "Japanese(ja)": "<sprite name=icon_keyword_239> 炎の皮膚",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_239> Da lửa"
+      }
+    },
+    "keyword#key:240": {
+      "table": "keyword",
+      "key": "240",
+      "id": "",
+      "entry_uid": "keyword#key:240",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_240> 黄金饥渴",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_240> 黃金飢渴",
+        "English(en)": "<sprite name=icon_keyword_240> Golden Hunger",
+        "French(fr)": "<sprite name=icon_keyword_240> Faim d'or",
+        "Japanese(ja)": "<sprite name=icon_keyword_240> 黄金の飢え",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_240> Kẻ hám vàng"
+      }
+    },
+    "keyword#key:241": {
+      "table": "keyword",
+      "key": "241",
+      "id": "",
+      "entry_uid": "keyword#key:241",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_241> 电皮",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_241> 電皮",
+        "English(en)": "<sprite name=icon_keyword_241> Electric Skin",
+        "French(fr)": "<sprite name=icon_keyword_241> Peau électrique",
+        "Japanese(ja)": "<sprite name=icon_keyword_241> 電気の皮膚",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_241> Da điện"
+      }
+    },
+    "keyword#key:242": {
+      "table": "keyword",
+      "key": "242",
+      "id": "",
+      "entry_uid": "keyword#key:242",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_242> 寒皮",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_242> 寒皮",
+        "English(en)": "<sprite name=icon_keyword_242> Cold Skin",
+        "French(fr)": "<sprite name=icon_keyword_242> Peau de glace",
+        "Japanese(ja)": "<sprite name=icon_keyword_242> 冷気の皮膚",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_242> Da lạnh"
+      }
+    },
+    "keyword#key:243": {
+      "table": "keyword",
+      "key": "243",
+      "id": "",
+      "entry_uid": "keyword#key:243",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_243> 安全第一",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_243> 安全第一",
+        "English(en)": "<sprite name=icon_keyword_243> Safety First",
+        "French(fr)": "<sprite name=icon_keyword_243> La sécurité avant tout",
+        "Japanese(ja)": "<sprite name=icon_keyword_243> 安全第一",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_243> An toàn là trên hết"
+      }
+    },
+    "keyword#key:244": {
+      "table": "keyword",
+      "key": "244",
+      "id": "",
+      "entry_uid": "keyword#key:244",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_244> 冰宫",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_244> 冰宮",
+        "English(en)": "<sprite name=icon_keyword_244> Frozen Palace",
+        "French(fr)": "<sprite name=icon_keyword_244> Frozen Palace",
+        "Japanese(ja)": "<sprite name=icon_keyword_244> 凍てつく宮殿",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_244> Cung điện băng giá"
+      }
+    },
+    "keyword#key:245": {
+      "table": "keyword",
+      "key": "245",
+      "id": "",
+      "entry_uid": "keyword#key:245",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_245> 贪食",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_245> 貪食",
+        "English(en)": "<sprite name=icon_keyword_245> Gluttonous",
+        "French(fr)": "<sprite name=icon_keyword_245> Glouton",
+        "Japanese(ja)": "<sprite name=icon_keyword_245> 貪欲",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_245> Tham ăn"
+      }
+    },
+    "keyword#key:246": {
+      "table": "keyword",
+      "key": "246",
+      "id": "",
+      "entry_uid": "keyword#key:246",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_246> 獠牙姿态",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_246> 獠牙姿態",
+        "English(en)": "<sprite name=icon_keyword_246> Fang Stance",
+        "French(fr)": "<sprite name=icon_keyword_246> Posture du croc",
+        "Japanese(ja)": "<sprite name=icon_keyword_246> 牙の構え",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_246> Thế công"
+      }
+    },
+    "keyword#key:247": {
+      "table": "keyword",
+      "key": "247",
+      "id": "",
+      "entry_uid": "keyword#key:247",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_247> 荆棘姿态",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_247> 荊棘姿態",
+        "English(en)": "<sprite name=icon_keyword_247> Thorn Stance",
+        "French(fr)": "<sprite name=icon_keyword_247> Posture d'épines",
+        "Japanese(ja)": "<sprite name=icon_keyword_247> 棘の構え",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_247> Thế thủ"
+      }
+    },
+    "keyword#key:248": {
+      "table": "keyword",
+      "key": "248",
+      "id": "",
+      "entry_uid": "keyword#key:248",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_248> 毒缚",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_248> 毒縛",
+        "English(en)": "<sprite name=icon_keyword_248> Poisonbound",
+        "French(fr)": "<sprite name=icon_keyword_248> Poisonbound",
+        "Japanese(ja)": "<sprite name=icon_keyword_248> 毒縛",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_248> Đầu độc"
+      }
+    },
+    "keyword#key:249": {
+      "table": "keyword",
+      "key": "249",
+      "id": "",
+      "entry_uid": "keyword#key:249",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_249> 电阻",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_249> 電阻",
+        "English(en)": "<sprite name=icon_keyword_249> Electric Resistance",
+        "French(fr)": "<sprite name=icon_keyword_249> Résistance électrique",
+        "Japanese(ja)": "<sprite name=icon_keyword_249> 電撃耐性",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_249> Điện trở"
+      }
+    },
+    "keyword#key:250": {
+      "table": "keyword",
+      "key": "250",
+      "id": "",
+      "entry_uid": "keyword#key:250",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_250> 烬焰之力",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_250> 燼焰之力",
+        "English(en)": "<sprite name=icon_keyword_250> Ember Power",
+        "French(fr)": "<sprite name=icon_keyword_250> Puissance de la braise",
+        "Japanese(ja)": "<sprite name=icon_keyword_250> 燃え上がる力",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_250> Hỏa ấn"
+      }
+    },
+    "keyword#key:251": {
+      "table": "keyword",
+      "key": "251",
+      "id": "",
+      "entry_uid": "keyword#key:251",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_251> 凤凰重生",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_251> 鳳凰重生",
+        "English(en)": "<sprite name=icon_keyword_251> Phoenix Rebirth",
+        "French(fr)": "<sprite name=icon_keyword_251> Phoenix Rebirth",
+        "Japanese(ja)": "<sprite name=icon_keyword_251> フェニックスの再生",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_251> Phượng hoàng tái sinh"
+      }
+    },
+    "keyword#key:252": {
+      "table": "keyword",
+      "key": "252",
+      "id": "",
+      "entry_uid": "keyword#key:252",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_252> 共鸣",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_252> 共鳴",
+        "English(en)": "<sprite name=icon_keyword_252> Resonance",
+        "French(fr)": "<sprite name=icon_keyword_252> Résonance",
+        "Japanese(ja)": "<sprite name=icon_keyword_252> 共鳴",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_252> Cộng hưởng"
+      }
+    },
+    "keyword#key:253": {
+      "table": "keyword",
+      "key": "253",
+      "id": "",
+      "entry_uid": "keyword#key:253",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_253> 以太再生",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_253> 以太再生",
+        "English(en)": "<sprite name=icon_keyword_253> Aether Regenerate",
+        "French(fr)": "<sprite name=icon_keyword_253> Régénération de l'éther",
+        "Japanese(ja)": "<sprite name=icon_keyword_253> エーテル再生",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_253> Hồi phục Aether"
+      }
+    },
+    "keyword#key:254": {
+      "table": "keyword",
+      "key": "254",
+      "id": "",
+      "entry_uid": "keyword#key:254",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_254> 元素抗性",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_254> 元素抗性",
+        "English(en)": "<sprite name=icon_keyword_254> Elemental Resistance",
+        "French(fr)": "<sprite name=icon_keyword_254> Résistance élémentaire",
+        "Japanese(ja)": "<sprite name=icon_keyword_254> 属性耐性",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_254> Kháng nguyên tố"
+      }
+    },
+    "keyword#key:255": {
+      "table": "keyword",
+      "key": "255",
+      "id": "",
+      "entry_uid": "keyword#key:255",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_255> 以太",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_255> 以太",
+        "English(en)": "<sprite name=icon_keyword_255> Aether",
+        "French(fr)": "<sprite name=icon_keyword_255> Ether",
+        "Japanese(ja)": "<sprite name=icon_keyword_255> エーテル",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_255> Aether"
+      }
+    },
+    "keyword#key:256": {
+      "table": "keyword",
+      "key": "256",
+      "id": "",
+      "entry_uid": "keyword#key:256",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_256> 暗影本能",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_256> 暗影本能",
+        "English(en)": "<sprite name=icon_keyword_256> Dark Instinct",
+        "French(fr)": "<sprite name=icon_keyword_256> Dark Instinct",
+        "Japanese(ja)": "<sprite name=icon_keyword_256> 闇の本能",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_256> Bản năng bóng đêm"
+      }
+    },
+    "keyword#key:257": {
+      "table": "keyword",
+      "key": "257",
+      "id": "",
+      "entry_uid": "keyword#key:257",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_257> 魔法扫帚",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_257> 魔法掃帚",
+        "English(en)": "<sprite name=icon_keyword_257> Magic Broom",
+        "French(fr)": "<sprite name=icon_keyword_257> Balai magique",
+        "Japanese(ja)": "<sprite name=icon_keyword_257> 魔法の箒",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_257> Chổi thần kỳ"
+      }
+    },
+    "keyword#key:301": {
+      "table": "keyword",
+      "key": "301",
+      "id": "",
+      "entry_uid": "keyword#key:301",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_301> 中毒",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_301> 中毒",
+        "English(en)": "<sprite name=icon_keyword_301> Poison",
+        "French(fr)": "<sprite name=icon_keyword_301> Poison",
+        "Japanese(ja)": "<sprite name=icon_keyword_301> 毒",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_301> Độc"
+      }
+    },
+    "keyword#key:302": {
+      "table": "keyword",
+      "key": "302",
+      "id": "",
+      "entry_uid": "keyword#key:302",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_302> 燃烧",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_302> 燃燒",
+        "English(en)": "<sprite name=icon_keyword_302> Burn",
+        "French(fr)": "<sprite name=icon_keyword_302> Brûler",
+        "Japanese(ja)": "<sprite name=icon_keyword_302> 燃焼",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_302> Đốt cháy"
+      }
+    },
+    "keyword#key:303": {
+      "table": "keyword",
+      "key": "303",
+      "id": "",
+      "entry_uid": "keyword#key:303",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_303> 冰冻",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_303> 冰凍",
+        "English(en)": "<sprite name=icon_keyword_303> Freeze",
+        "French(fr)": "<sprite name=icon_keyword_303> Geler",
+        "Japanese(ja)": "<sprite name=icon_keyword_303> 凍結",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_303> Đóng băng"
+      }
+    },
+    "keyword#key:304": {
+      "table": "keyword",
+      "key": "304",
+      "id": "",
+      "entry_uid": "keyword#key:304",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_304> 突然死亡",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_304> 突然死亡",
+        "English(en)": "<sprite name=icon_keyword_304> Sudden Death",
+        "French(fr)": "<sprite name=icon_keyword_304> Mort subite",
+        "Japanese(ja)": "<sprite name=icon_keyword_304> 即死",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_304> Cái chết bất ngờ"
+      }
+    },
+    "keyword#key:305": {
+      "table": "keyword",
+      "key": "305",
+      "id": "",
+      "entry_uid": "keyword#key:305",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_305> 虚弱",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_305> 虛弱",
+        "English(en)": "<sprite name=icon_keyword_305> Weak",
+        "French(fr)": "<sprite name=icon_keyword_305> Faible",
+        "Japanese(ja)": "<sprite name=icon_keyword_305> 弱体",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_305> Yếu"
+      }
+    },
+    "keyword#key:306": {
+      "table": "keyword",
+      "key": "306",
+      "id": "",
+      "entry_uid": "keyword#key:306",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_306> 易伤",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_306> 易傷",
+        "English(en)": "<sprite name=icon_keyword_306> Vulnerable",
+        "French(fr)": "<sprite name=icon_keyword_306> Vulnérable",
+        "Japanese(ja)": "<sprite name=icon_keyword_306> 脆弱",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_306> Tổn thương"
+      }
+    },
+    "keyword#key:307": {
+      "table": "keyword",
+      "key": "307",
+      "id": "",
+      "entry_uid": "keyword#key:307",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_307> 流血",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_307> 流血",
+        "English(en)": "<sprite name=icon_keyword_307> Bleed",
+        "French(fr)": "<sprite name=icon_keyword_307> Saignement",
+        "Japanese(ja)": "<sprite name=icon_keyword_307> 出血",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_307> Chảy máu"
+      }
+    },
+    "keyword#key:308": {
+      "table": "keyword",
+      "key": "308",
+      "id": "",
+      "entry_uid": "keyword#key:308",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_308> 定时炸弹",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_308> 定時炸彈",
+        "English(en)": "<sprite name=icon_keyword_308> Time bomb",
+        "French(fr)": "<sprite name=icon_keyword_308> Bombe à retardement",
+        "Japanese(ja)": "<sprite name=icon_keyword_308> 時限爆弾",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_308> Bom hẹn giờ"
+      }
+    },
+    "keyword#key:309": {
+      "table": "keyword",
+      "key": "309",
+      "id": "",
+      "entry_uid": "keyword#key:309",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_309> 束缚",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_309> 束縛",
+        "English(en)": "<sprite name=icon_keyword_309> Bind",
+        "French(fr)": "<sprite name=icon_keyword_309> Lier",
+        "Japanese(ja)": "<sprite name=icon_keyword_309> 拘束",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_309> Liên kết"
+      }
+    },
+    "keyword#key:310": {
+      "table": "keyword",
+      "key": "310",
+      "id": "",
+      "entry_uid": "keyword#key:310",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_310> 暗影",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_310> 暗影",
+        "English(en)": "<sprite name=icon_keyword_310> Shadow",
+        "French(fr)": "<sprite name=icon_keyword_310> Ombre",
+        "Japanese(ja)": "<sprite name=icon_keyword_310> 影",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_310> Bóng tối"
+      }
+    },
+    "keyword#key:311": {
+      "table": "keyword",
+      "key": "311",
+      "id": "",
+      "entry_uid": "keyword#key:311",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_311> 电击",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_311> 電擊",
+        "English(en)": "<sprite name=icon_keyword_311> Shock",
+        "French(fr)": "<sprite name=icon_keyword_311> Choc",
+        "Japanese(ja)": "<sprite name=icon_keyword_311> 感電",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_311> Giật điện"
+      }
+    },
+    "keyword#key:312": {
+      "table": "keyword",
+      "key": "312",
+      "id": "",
+      "entry_uid": "keyword#key:312",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_312> 油脂",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_312> 油脂",
+        "English(en)": "<sprite name=icon_keyword_312> Grease",
+        "French(fr)": "<sprite name=icon_keyword_312> Graisse",
+        "Japanese(ja)": "<sprite name=icon_keyword_312> 油まみれ",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_312> Dầu Mỡ"
+      }
+    },
+    "keyword#key:313": {
+      "table": "keyword",
+      "key": "313",
+      "id": "",
+      "entry_uid": "keyword#key:313",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_313> 潮湿",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_313> 潮濕",
+        "English(en)": "<sprite name=icon_keyword_313> Wet",
+        "French(fr)": "<sprite name=icon_keyword_313> Humide",
+        "Japanese(ja)": "<sprite name=icon_keyword_313> 濡れ",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_313> Ướt"
+      }
+    },
+    "keyword#key:314": {
+      "table": "keyword",
+      "key": "314",
+      "id": "",
+      "entry_uid": "keyword#key:314",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_314> 兴奋剂",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_314> 興奮劑",
+        "English(en)": "<sprite name=icon_keyword_314> Doping",
+        "French(fr)": "<sprite name=icon_keyword_314> Dopage",
+        "Japanese(ja)": "<sprite name=icon_keyword_314> ドーピング",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_314> Thuốc lắc"
+      }
+    },
+    "keyword#key:315": {
+      "table": "keyword",
+      "key": "315",
+      "id": "",
+      "entry_uid": "keyword#key:315",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_315> 魅惑",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_315> 魅惑",
+        "English(en)": "<sprite name=icon_keyword_315> Charm",
+        "French(fr)": "<sprite name=icon_keyword_315> Charme",
+        "Japanese(ja)": "<sprite name=icon_keyword_315> 魅了",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_315> Mê hoặc"
+      }
+    },
+    "keyword#key:316": {
+      "table": "keyword",
+      "key": "316",
+      "id": "",
+      "entry_uid": "keyword#key:316",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_316> 赏金加成",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_316> 賞金加成",
+        "English(en)": "<sprite name=icon_keyword_316> Bounty Bonus",
+        "French(fr)": "<sprite name=icon_keyword_316> Bonus de prime",
+        "Japanese(ja)": "<sprite name=icon_keyword_316> 報酬ボーナス",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_316> Tiền thưởng mục tiêu"
+      }
+    },
+    "keyword#key:317": {
+      "table": "keyword",
+      "key": "317",
+      "id": "",
+      "entry_uid": "keyword#key:317",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_317> 岩爆",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_317> 岩爆",
+        "English(en)": "<sprite name=icon_keyword_317> Rock Blast",
+        "French(fr)": "<sprite name=icon_keyword_317> Explosion de rochers",
+        "Japanese(ja)": "<sprite name=icon_keyword_317> 岩砕き",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_317> Đá văng"
+      }
+    },
+    "keyword#key:318": {
+      "table": "keyword",
+      "key": "318",
+      "id": "",
+      "entry_uid": "keyword#key:318",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_318> 创伤",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_318> 創傷",
+        "English(en)": "<sprite name=icon_keyword_318> Wound",
+        "French(fr)": "<sprite name=icon_keyword_318> Plaie",
+        "Japanese(ja)": "<sprite name=icon_keyword_318> 傷",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_318> Vết thương"
+      }
+    },
+    "keyword#key:319": {
+      "table": "keyword",
+      "key": "319",
+      "id": "",
+      "entry_uid": "keyword#key:319",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_319> 致盲",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_319> 致盲",
+        "English(en)": "<sprite name=icon_keyword_319> Blind",
+        "French(fr)": "<sprite name=icon_keyword_319> Aveugle",
+        "Japanese(ja)": "<sprite name=icon_keyword_319> 盲目",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_319> Mù"
+      }
+    },
+    "keyword#key:320": {
+      "table": "keyword",
+      "key": "320",
+      "id": "",
+      "entry_uid": "keyword#key:320",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_320> 绞索",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_320> 絞索",
+        "English(en)": "<sprite name=icon_keyword_320> Garrote Wire",
+        "French(fr)": "<sprite name=icon_keyword_320> Fil de garrot",
+        "Japanese(ja)": "<sprite name=icon_keyword_320> 絞殺ワイヤー",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_320> Dây thắt"
+      }
+    },
+    "keyword#key:321": {
+      "table": "keyword",
+      "key": "321",
+      "id": "",
+      "entry_uid": "keyword#key:321",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_321> 腐蚀",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_321> 腐蝕",
+        "English(en)": "<sprite name=icon_keyword_321> Corrosive",
+        "French(fr)": "<sprite name=icon_keyword_321> Corrosif",
+        "Japanese(ja)": "<sprite name=icon_keyword_321> 腐食性",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_321> Ăn mòn"
+      }
+    },
+    "keyword#key:322": {
+      "table": "keyword",
+      "key": "322",
+      "id": "",
+      "entry_uid": "keyword#key:322",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_322> 过饱",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_322> 過飽",
+        "English(en)": "<sprite name=icon_keyword_322> Overfed",
+        "French(fr)": "<sprite name=icon_keyword_322> Suralimenté",
+        "Japanese(ja)": "<sprite name=icon_keyword_322> 過食",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_322> Đầy bụng"
+      }
+    },
+    "keyword#key:323": {
+      "table": "keyword",
+      "key": "323",
+      "id": "",
+      "entry_uid": "keyword#key:323",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_323> 冻伤",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_323> 凍傷",
+        "English(en)": "<sprite name=icon_keyword_323> Frostbite",
+        "French(fr)": "<sprite name=icon_keyword_323> Frostbite",
+        "Japanese(ja)": "<sprite name=icon_keyword_323> 凍傷",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_323> Bỏng lạnh"
+      }
+    },
+    "keyword#key:324": {
+      "table": "keyword",
+      "key": "324",
+      "id": "",
+      "entry_uid": "keyword#key:324",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_304> 潘多拉诅咒",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_304> 潘朵拉詛咒",
+        "English(en)": "<sprite name=icon_keyword_304> Pandora Curse",
+        "French(fr)": "<sprite name=icon_keyword_304> Malédiction de Pandore",
+        "Japanese(ja)": "<sprite name=icon_keyword_304> パンドラの呪い",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_304> Lời nguyền Pandora"
+      }
+    },
+    "keyword#key:325": {
+      "table": "keyword",
+      "key": "325",
+      "id": "",
+      "entry_uid": "keyword#key:325",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_325> 服从",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_325> 服從",
+        "English(en)": "<sprite name=icon_keyword_325> Obedience",
+        "French(fr)": "<sprite name=icon_keyword_325> Obéissance",
+        "Japanese(ja)": "<sprite name=icon_keyword_325> 服従",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_325> Lệnh của Nữ hoàng"
+      }
+    },
+    "keyword#key:326": {
+      "table": "keyword",
+      "key": "326",
+      "id": "",
+      "entry_uid": "keyword#key:326",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_326> 过热",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_326> 過熱",
+        "English(en)": "<sprite name=icon_keyword_326> Overheat",
+        "French(fr)": "<sprite name=icon_keyword_326> Gavé",
+        "Japanese(ja)": "<sprite name=icon_keyword_326> オーバーヒート",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_326> Quá Tải"
+      }
+    },
+    "keyword#key:501": {
+      "table": "keyword",
+      "key": "501",
+      "id": "",
+      "entry_uid": "keyword#key:501",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_501> 消耗",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_501> 消耗",
+        "English(en)": "<sprite name=icon_keyword_501> Consume",
+        "French(fr)": "<sprite name=icon_keyword_501> Consommer",
+        "Japanese(ja)": "<sprite name=icon_keyword_501> 消費",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_501> Tiêu thụ"
+      }
+    },
+    "keyword#key:502": {
+      "table": "keyword",
+      "key": "502",
+      "id": "",
+      "entry_uid": "keyword#key:502",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_502> 火焰",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_502> 火焰",
+        "English(en)": "<sprite name=icon_keyword_502> Fire",
+        "French(fr)": "<sprite name=icon_keyword_502> Feu",
+        "Japanese(ja)": "<sprite name=icon_keyword_502> 火",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_502> Lửa"
+      }
+    },
+    "keyword#key:503": {
+      "table": "keyword",
+      "key": "503",
+      "id": "",
+      "entry_uid": "keyword#key:503",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_503> 剧毒",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_503> 劇毒",
+        "English(en)": "<sprite name=icon_keyword_503> Toxic",
+        "French(fr)": "<sprite name=icon_keyword_503> Toxique",
+        "Japanese(ja)": "<sprite name=icon_keyword_503> 毒",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_503> Tẩm Độc"
+      }
+    },
+    "keyword#key:504": {
+      "table": "keyword",
+      "key": "504",
+      "id": "",
+      "entry_uid": "keyword#key:504",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_504> 闪电",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_504> 閃電",
+        "English(en)": "<sprite name=icon_keyword_504> Electric",
+        "French(fr)": "<sprite name=icon_keyword_504> Électrique",
+        "Japanese(ja)": "<sprite name=icon_keyword_504> 電気",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_504> Điện"
+      }
+    },
+    "keyword#key:505": {
+      "table": "keyword",
+      "key": "505",
+      "id": "",
+      "entry_uid": "keyword#key:505",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_505> 冰",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_505> 冰",
+        "English(en)": "<sprite name=icon_keyword_505> Ice",
+        "French(fr)": "<sprite name=icon_keyword_505> Glace",
+        "Japanese(ja)": "<sprite name=icon_keyword_505> 氷",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_505> Băng"
+      }
+    },
+    "keyword#key:515": {
+      "table": "keyword",
+      "key": "515",
+      "id": "",
+      "entry_uid": "keyword#key:515",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_515> 暗黑",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_515> 暗黑",
+        "English(en)": "<sprite name=icon_keyword_515> Darkness",
+        "French(fr)": "<sprite name=icon_keyword_515> Ténèbres",
+        "Japanese(ja)": "<sprite name=icon_keyword_515> 闇",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_515> Bóng tối"
+      }
+    },
+    "keyword#key:518": {
+      "table": "keyword",
+      "key": "518",
+      "id": "",
+      "entry_uid": "keyword#key:518",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_keyword_518> 潮湿",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_keyword_518> 潮濕",
+        "English(en)": "<sprite name=icon_keyword_518> Humid",
+        "French(fr)": "<sprite name=icon_keyword_518> Humide",
+        "Japanese(ja)": "<sprite name=icon_keyword_518> 湿気",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_keyword_518> Ẩm ướt"
+      }
+    },
+    "keyword#key:always_has": {
+      "table": "keyword",
+      "key": "always_has",
+      "id": "",
+      "entry_uid": "keyword#key:always_has",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "该单位始终拥有至少{number1}{effect1}、{number2}{effect2}和{number3}{effect3}",
+        "Chinese (Traditional)(zh-Hant)": "此單位始終擁有至少{number1}{effect1}、{number2}{effect2}和{number3}{effect3}",
+        "English(en)": "This unit always has at least {number1} {effect1}, {number2} {effect2} and {number3} {effect3}",
+        "French(fr)": "Cette unité a toujours au moins {number1} {effect1}, {number2} {effect2} et {number3} {effect3}",
+        "Japanese(ja)": "このユニットは常に{number1} {effect1}、{number2} {effect2}および{number3} {effect3}を最低限保持する",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị này luôn có ít nhất {number1} {effect1}, {number2} {effect2} và {number3} {effect3}"
+      }
+    },
+    "keyword#key:gain_two_buff": {
+      "table": "keyword",
+      "key": "gain_two_buff",
+      "id": "",
+      "entry_uid": "keyword#key:gain_two_buff",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "获得{number1}{effect1}并获得{number2}{effect2}",
+        "Chinese (Traditional)(zh-Hant)": "獲得{number1}{effect1}並獲得{number2}{effect2}",
+        "English(en)": "Gain {number1} {effect1} and {number2} {effect2}",
+        "French(fr)": "Gagnez {number1} {effect1} et {number2} {effect2}",
+        "Japanese(ja)": "{number1} {effect1}を獲得してから、{number2} {effect2}を獲得する",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận {number1} {effect1} và {number2} {effect2}"
+      }
+    },
+    "keyword#key:inflict_attacker": {
+      "table": "keyword",
+      "key": "inflict_attacker",
+      "id": "",
+      "entry_uid": "keyword#key:inflict_attacker",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "该单位每次在回合中受到攻击时，每损失{percent}{icon_hp}，就对攻击者施加{number}{effect}",
+        "Chinese (Traditional)(zh-Hant)": "此單位每次在回合中受到攻擊時，每損失{percent}{icon_hp}，就對攻擊者施加{number}{effect}",
+        "English(en)": "Every {percent} {icon_hp} this unit loses when it gets hit in turn, inflict {number} {effect} on attacker",
+        "French(fr)": "Chaque {percent} {icon_hp} que cette unité perd lorsqu'elle se fait frapper à son tour, inflige {number} {effect} à l'attaquant.",
+        "Japanese(ja)": "このユニットがターン中に被弾して{percent} {icon_hp}を失うごとに、攻撃者へ{number} {effect}を付与する",
+        "Vietnamese (Vietnam)(vi-VN)": "Mỗi {percent} {icon_hp} mà đơn vị này mất đi khi bị tấn công trong lượt, gây ra {number} {effect} cho kẻ tấn công"
+      }
+    },
+    "keyword#key:keyword101_des": {
+      "table": "keyword",
+      "key": "keyword101_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword101_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "单位的生命值。",
+        "Chinese (Traditional)(zh-Hant)": "單位的生命值。",
+        "English(en)": "Unit's health point.",
+        "French(fr)": "Point de vie de l'unité.",
+        "Japanese(ja)": "ユニットの体力値。",
+        "Vietnamese (Vietnam)(vi-VN)": "Máu của đơn vị."
+      }
+    },
+    "keyword#key:keyword102_des": {
+      "table": "keyword",
+      "key": "keyword102_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword102_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "格挡所有伤害，除{icon_pierce}伤害外。\r\n在单位回合开始时，失去所有{icon_block}。",
+        "Chinese (Traditional)(zh-Hant)": "格擋所有傷害，除{icon_pierce}傷害外。\r\n在單位回合開始時，失去所有{icon_block}。",
+        "English(en)": "Block all damage, except {icon_pierce} damage.\r\nAt the start of unit's turn, lose all {icon_block}.",
+        "French(fr)": "Bloque tous les dégâts, sauf les dégâts {icon_pierce}.\r\nAu début du tour de l'unité, perdez tous les {icon_block}.",
+        "Japanese(ja)": "{icon_pierce}ダメージを除き、すべてのダメージを無効化する。\r\nユニットのターン開始時、{icon_block}をすべて失う。",
+        "Vietnamese (Vietnam)(vi-VN)": "Chặn toàn bộ sát thương, ngoại trừ sát thương {icon_pierce}.\r\nKhi bắt đầu lượt của đơn vị, mất toàn bộ {icon_block}."
+      }
+    },
+    "keyword#key:keyword103_des": {
+      "table": "keyword",
+      "key": "keyword103_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword103_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "绕过{icon_block}。",
+        "Chinese (Traditional)(zh-Hant)": "繞過{icon_block}。",
+        "English(en)": "Bypasses {icon_block}.",
+        "French(fr)": "Contourne {icon_block}.",
+        "Japanese(ja)": "{icon_block}を無視する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bỏ qua {icon_block}."
+      }
+    },
+    "keyword#key:keyword106_des": {
+      "table": "keyword",
+      "key": "keyword106_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword106_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "{number} 回合后消失。\r\n使部分道具漂浮于表面。\r\n在你的回合开始时，移除机器内道具的 {effect}。\r\n",
+        "Chinese (Traditional)(zh-Hant)": "{number} 回合後消失。\r\n使部分道具漂浮於表面。\r\n在你的回合開始時，移除機台內道具的 {effect}。",
+        "English(en)": "Disappears after {number} turns.\r\nMake some items float on the surface.\r\nAt the start of your turn, remove {effect} from items in the machine.",
+        "French(fr)": "Disparaître après {number} tours.\r\nFaire flotter certains objets à la surface de l'eau.\r\nAu début de votre tour, supprimez {effect} des objets se trouvant dans la Machine.",
+        "Japanese(ja)": "{number}ターン後に消える。\r\nいくつかのアイテムを水面に浮上させる。\r\nターン開始時、マシン内のアイテムから{effect}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Biến mất sau {number} lượt.\r\nLàm cho một số vật phẩm nổi trên bề mặt.\r\nKhi bắt đầu lượt của bạn, loại bỏ {effect} khỏi các vật phẩm trong máy."
+      }
+    },
+    "keyword#key:keyword107_des": {
+      "table": "keyword",
+      "key": "keyword107_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword107_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "由{material1}和{material2}製成的道具",
+        "Chinese (Traditional)(zh-Hant)": "由{material1}和{material2}製成的道具",
+        "English(en)": "Item make from {material1} and {material2}",
+        "French(fr)": "Objet fabriqué à partir de {material1} et de {material2}",
+        "Japanese(ja)": "{material1}および{material2}で錬成されたアイテム",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm được làm từ {material1} và {material2}"
+      }
+    },
+    "keyword#key:keyword109_des": {
+      "table": "keyword",
+      "key": "keyword109_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword109_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "对普通敌人造成即死伤害，对Boss造成等于{percent}{icon_maxhp}的伤害。",
+        "Chinese (Traditional)(zh-Hant)": "對普通敵人造成即死傷害，對Boss造成等於{percent}{icon_maxhp}的傷害。",
+        "English(en)": "Damage that instantly kills normal enemies or deal damage equal to {percent} {icon_maxhp} for bosses.",
+        "French(fr)": "Dégâts qui tuent instantanément les ennemis normaux ou infligent des dégâts égaux à {percent} {icon_maxhp} pour les boss.",
+        "Japanese(ja)": "通常の敵を即死させるかボスに{percent} {icon_maxhp}に相当するダメージ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Sát thương giết kẻ địch thông thường ngay lập tức hoặc gây sát thương bằng {percent} {icon_maxhp} của trùm."
+      }
+    },
+    "keyword#key:keyword110_des": {
+      "table": "keyword",
+      "key": "keyword110_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword110_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "伤害在{icon_block}之后、{icon_hp}之前施加于{nature_hp}。\r\n{nature_hp}可抵消{shadow_hp}。",
+        "Chinese (Traditional)(zh-Hant)": "傷害在{icon_block}之後、{icon_hp}之前施加於{nature_hp}。\r\n{nature_hp}可抵消{shadow_hp}。",
+        "English(en)": "Damage is applied to {nature_hp} after {icon_block}, before {icon_hp}.\r\n{nature_hp} negates {shadow_hp}.",
+        "French(fr)": "Les dégâts sont appliqués à {nature_hp} après {icon_block}, avant {icon_hp}.\r\n{nature_hp} annule {shadow_hp}.",
+        "Japanese(ja)": "ダメージは{icon_block}の後および{icon_hp}の前に{nature_hp}へ適用される。\r\n{nature_hp}は{shadow_hp}を相殺する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Sát thương được áp dụng lên {nature_hp} sau {icon_block}, trước khi tính lên {icon_hp}.\r\n{nature_hp} vô hiệu hóa {shadow_hp}."
+      }
+    },
+    "keyword#key:keyword111_des": {
+      "table": "keyword",
+      "key": "keyword111_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword111_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "若{shadow_hp}超过单位当前{icon_hp}，该单位将被击败。\r\n{shadow_hp}可抵消{nature_hp}。",
+        "Chinese (Traditional)(zh-Hant)": "若{shadow_hp}超過單位當前{icon_hp}，該單位將被擊敗。\r\n{shadow_hp}可抵消{nature_hp}。",
+        "English(en)": "If {shadow_hp} exceeds unit current {icon_hp}, it will be defeated.\r\n{shadow_hp} negate {nature_hp}.",
+        "French(fr)": "Si {shadow_hp} dépasse le {icon_hp} actuel de l'unité, celle-ci sera vaincue.\r\nLes {shadow_hp} annulent les {nature_hp}.",
+        "Japanese(ja)": "{shadow_hp}が現在の{icon_hp}を上回ると、撃破される。\r\n{shadow_hp}は{nature_hp}を相殺する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Nếu {shadow_hp} vượt quá {icon_hp} hiện tại của đơn vị, nó sẽ bị đánh bại.\r\n{shadow_hp} vô hiệu hóa {nature_hp}."
+      }
+    },
+    "keyword#key:keyword201_des": {
+      "table": "keyword",
+      "key": "keyword201_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword201_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每有一个{effect}，攻击提升{percent}。",
+        "Chinese (Traditional)(zh-Hant)": "每有一個{effect}，攻擊力提升{percent}。",
+        "English(en)": "Increase ATK by {percent} per {effect}.",
+        "French(fr)": "Augmente l'ATK de {percent} par {effect}.",
+        "Japanese(ja)": "{effect}ごとに攻撃力が{percent}増加する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng ATK thêm {percent} với mỗi {effect}."
+      }
+    },
+    "keyword#key:keyword202_des": {
+      "table": "keyword",
+      "key": "keyword202_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword202_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "当单位攻击时，获得等于所造成伤害{percent}的{icon_hp}，然后移除{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "當單位攻擊時，獲得等於所造成傷害{percent}的{icon_hp}，然後移除{number}{effect}。",
+        "English(en)": "When unit attack, Gain {icon_hp} equal to {percent} of the damage dealt then remove {number} {effect}.",
+        "French(fr)": "Lorsque l'unité attaque, gagnez {icon_hp} égal à {percent} des Infligâts infligés puis supprimez {number} {effect}.",
+        "Japanese(ja)": "ユニットの攻撃時に、与えたダメージの{percent}分の{icon_hp}を回復し、{number} {effect}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi đơn vị tấn công, tăng {icon_hp} bằng {percent} sát thương gây ra sau đó loại bỏ {number} {effect}."
+      }
+    },
+    "keyword#key:keyword203_des": {
+      "table": "keyword",
+      "key": "keyword203_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword203_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "受到攻击时，每有{effect}便向攻击者造成[{percent}攻击]伤害。",
+        "Chinese (Traditional)(zh-Hant)": "受到攻擊時，每有{effect}便向攻擊者造成[{percent}攻擊]傷害。",
+        "English(en)": "Deals [{percent} ATK] damage per {effect} back to the attacker when get hit.",
+        "French(fr)": "Inflige [{percent} ATK] dégâts par {effect} à l'attaquant lorsqu'il se fait frapper.",
+        "Japanese(ja)": "攻撃を受ける時、{effect}ごとに[{percent} 攻撃力]のダメージを攻撃者へ反射する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây [{percent} ATK] sát thương cho kẻ tấn công khi bị tấn công với mỗi {effect}."
+      }
+    },
+    "keyword#key:keyword204_des": {
+      "table": "keyword",
+      "key": "keyword204_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword204_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "需要{number1}+个{effect1}时生效，允许单位在受到攻击时抵消伤害，然后移除{number2}{effect2}。\r\n对Boss攻击，需要{number3}+个{effect3}才能激活。",
+        "Chinese (Traditional)(zh-Hant)": "需要{number1}+個{effect1}時生效，允許單位在受到攻擊時抵消傷害，然後移除{number2}{effect2}。\r\n對Boss攻擊，需要{number3}+個{effect3}才能啟動。",
+        "English(en)": "Works when there are {number1}+ {effect1}, allow the unit to prevent the damage when it get hit then remove {number2} {effect2}.\r\nAgainst Boss attacks, requires {number3}+ {effect3} to activate.",
+        "French(fr)": "Fonctionne lorsqu'il y a {number1}+ {effect1}, permet à l'unité d'éviter les dégâts lorsqu'elle se fait frapper puis supprime {number2}. {effect2}.\r\nContre les attaques de Boss, nécessite {number3}+ {effect3} pour être activé.",
+        "Japanese(ja)": "{effect1}が{number1}以上ある場合に発動する。被ダメージ時、そのダメージを無効化し、{number2} {effect2}を消費する。\r\nボスの攻撃に対しては、発動に{effect3}が{number3}以上必要になる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Có hiệu lực khi có {number1}+ {effect1}, cho phép đơn vị ngăn chặn sát thương khi bị tấn công, sau đó loại bỏ {number2} {effect2}.\r\nKhi đối đầu với Trùm, cần {number3}+ {effect3} để kích hoạt."
+      }
+    },
+    "keyword#key:keyword205_des": {
+      "table": "keyword",
+      "key": "keyword205_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword205_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在你的回合结束时，每有{effect1}便获得等于{icon_maxhp}{percent}的{nature_hp}，然后移除{number}{effect2}\r\n若此单位拥有{effect4}，则阻止{effect5}的减少\r\n",
+        "Chinese (Traditional)(zh-Hant)": "在你的回合結束時，每有{effect1}便獲得等於{icon_maxhp}{percent}的{nature_hp}，然後移除{number}{effect2}\r\n若此單位擁有{effect4}，則阻止{effect5}的減少\r\n",
+        "English(en)": "At the end of your turn, gain {nature_hp} equal to {percent} of your {icon_maxhp} per {effect1} then remove {number} {effect2}\r\nIf this unit has {effect4}, prevent {effect5} from reducing",
+        "French(fr)": "À la fin de votre tour, gagnez {nature_hp} équivalents à {percent} de votre {icon_maxhp} pour chaque {effect1}, puis supprimez {number} {effect2}.\r\nSi cette unité possède {effect4}, empêchez la réduction de {effect5}.",
+        "Japanese(ja)": "ターン終了時、{effect1}ごとに{icon_maxhp}の{percent}に等しい{nature_hp}を獲得し、{number} {effect2}を除去する。\r\nこのユニットが{effect4}を持つ場合、{effect5}による減少を防ぐ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi kết thúc lượt của bạn, nhận được {nature_hp} bằng {percent} lượng {icon_maxhp} của bạn với mỗi {effect1} sau đó loại bỏ {number} {effect2} Nếu đơn vị này có {effect4}, ngăn chặn {effect5} giảm đi"
+      }
+    },
+    "keyword#key:keyword206_des": {
+      "table": "keyword",
+      "key": "keyword206_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword206_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合结束时，每有{effect1}便治疗[{percent}HA]{icon_hp}，然后移除{number}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合結束時，每有{effect1}便治療[{percent}HA]{icon_hp}，然後移除{number}{effect2}。",
+        "English(en)": "At the end of unit's turn, heal [{percent} HA] {icon_hp} per {effect1} then remove {number} {effect2}.",
+        "French(fr)": "A la fin du tour de l'unité, soigne [{percent} HA] {icon_hp} par {effect1} puis supprime {number} {effect2}.",
+        "Japanese(ja)": "ユニットのターン終了時、{effect1}ごとに[{percent} 行動力] {icon_hp}を回復し、{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vào cuối lượt của đơn vị, hồi [{percent} HA] {icon_hp} với mỗi {effect1} sau đó loại bỏ {number} {effect2}."
+      }
+    },
+    "keyword#key:keyword207_des": {
+      "table": "keyword",
+      "key": "keyword207_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword207_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合开始之前无法受到伤害，除{icon_execute}即死伤害外。",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合開始之前無法受到傷害，除{icon_execute}即死傷害外。",
+        "English(en)": "Can't take damage until the start of unit's turn. Except {icon_execute} execute damage",
+        "French(fr)": "Ne peut pas subir de dégâts avant le début du tour de l'unité. Sauf {icon_execute} exécuter des dégâts",
+        "Japanese(ja)": "ユニットのターン開始までダメージを受けない。ただし、{icon_execute}ダメージは除く。",
+        "Vietnamese (Vietnam)(vi-VN)": "Không thể chịu sát thương cho đến khi lượt của đơn vị bắt đầu. Trừ sát thương {icon_execute}"
+      }
+    },
+    "keyword#key:keyword208_des": {
+      "table": "keyword",
+      "key": "keyword208_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword208_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合结束时，每有{effect1}便获得[{percent}防御]{icon_block}，然后移除{number}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合結束時，每有{effect1}便獲得[{percent}防禦]{icon_block}，然後移除{number}{effect2}。",
+        "English(en)": "At the end of unit's turn, gain [{percent} DEF] {icon_block} per {effect1} then remove {number} {effect2}.",
+        "French(fr)": "À la fin du tour de l'unité, gagnez [{percent} DEF] {icon_block} par {effect1} puis supprimez {number} {effect2}.",
+        "Japanese(ja)": "ユニットのターン終了時、{effect1}ごとに[{percent} 防御力] {icon_block}を獲得し、{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vào cuối lượt của đơn vị, nhận [{percent} DEF] {icon_block} với mỗi {effect1} sau đó loại bỏ {number} {effect2}."
+      }
+    },
+    "keyword#key:keyword209_des": {
+      "table": "keyword",
+      "key": "keyword209_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword209_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当此单位承受{number}{effect1}时，将其抵消，然后移除{number}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "每當此單位承受{number}{effect1}時，將其抵消，然後移除{number}{effect2}。",
+        "English(en)": "Whenever this unit suffer {number} {effect1}, prevent it then remove {number} {effect2}.",
+        "French(fr)": "Chaque fois que cette unité souffre de {number} {effect1}, empêchez-la puis retirez {number} {effect2}.",
+        "Japanese(ja)": "このユニットが{number} {effect1}を受けるたびに、それを無効化し、{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bất cứ khi nào đơn vị này bị {number} {effect1}, Chặn nó sau đó loại bỏ {number} {effect2}."
+      }
+    },
+    "keyword#key:keyword211_des": {
+      "table": "keyword",
+      "key": "keyword211_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword211_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当此单位达到{number1}{effect1}时，下次攻击将额外攻击1次，然后移除{number2}{effect2}和{number3}{effect3}。",
+        "Chinese (Traditional)(zh-Hant)": "每當此單位達到{number1}{effect1}時，下次攻擊將額外攻擊1次，然後移除{number2}{effect2}和{number3}{effect3}。",
+        "English(en)": "Whenever this unit reaches {number1} {effect1}, the next attack will attack 1 more time, then remove {number2} {effect2} and {number3} {effect3}.",
+        "French(fr)": "Chaque fois que cette unité atteint {number1} {effect1}, l'attaque suivante attaquera 1 fois de plus, puis enlèvera {number2}. {effect2} et {number3} {effect3}.",
+        "Japanese(ja)": "このユニットが{number1} {effect1}に到達すると、次の攻撃が1回追加され、{number2} {effect2}と{number3} {effect3}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bất cứ khi nào đơn vị này đạt đến {number1} {effect1}, đòn tấn công tiếp theo sẽ tấn công thêm 1 lần nữa, sau đó loại bỏ {number2} {effect2} và {number3} {effect3}."
+      }
+    },
+    "keyword#key:keyword212_des": {
+      "table": "keyword",
+      "key": "keyword212_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword212_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此单位仅在拥有{number1}{effect2}时触发{effect1}效果，而非{number2}。",
+        "Chinese (Traditional)(zh-Hant)": "此單位僅在擁有{number1}{effect2}時觸發{effect1}效果，而非{number2}。",
+        "English(en)": "This unit only trigger {effect1} effect when has {number1} {effect2} instead of {number2}.",
+        "French(fr)": "Cette unité ne déclenche l'effet {effect1} que lorsqu'elle a {number1} {effect2} au lieu de {number2}.",
+        "Japanese(ja)": "このユニットは、{number2}の代わりに{number1} {effect2}を所持している場合のみ{effect1}効果を発動する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị này chỉ kích hoạt hiệu ứng {effect1} khi có {number1} {effect2} thay vì {number2}."
+      }
+    },
+    "keyword#key:keyword213_des": {
+      "table": "keyword",
+      "key": "keyword213_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword213_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合开始时，保留上一回合每有{effect}的{percent}{icon_block}。",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合開始時，保留上一回合每有{effect}的{percent}{icon_block}。",
+        "English(en)": "At the start of unit's turn, retain {percent} {icon_block} from the previous turn per {effect}.",
+        "French(fr)": "Au début du tour de l'unité, conservez {percent} {icon_block}} du tour précédent par {effect}.",
+        "Japanese(ja)": "ユニットのターン開始時、{effect}ごとに、前ターンの{icon_block}を{percent}保持する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu lượt của đơn vị, giữ lại {percent} {icon_block} từ lượt trước với mỗi {effect}."
+      }
+    },
+    "keyword#key:keyword214_des": {
+      "table": "keyword",
+      "key": "keyword214_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword214_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合开始时，每有{effect2}便获得{number}{effect1}。",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合開始時，每有{effect2}便獲得{number}{effect1}。",
+        "English(en)": "At the start of unit's turn, gain {number} {effect1} per {effect2}.",
+        "French(fr)": "Au début du tour de l'unité, gagnez {number} {effect1} par {effect2}.",
+        "Japanese(ja)": "ユニットのターン開始時、{effect2}ごとに{number} {effect1}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu lượt của đơn vị, nhận {number} {effect1} với mỗi {effect2}."
+      }
+    },
+    "keyword#key:keyword215_des": {
+      "table": "keyword",
+      "key": "keyword215_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword215_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "对后排敌人造成额外{percent}伤害。",
+        "Chinese (Traditional)(zh-Hant)": "對後排敵人造成額外{percent}傷害。",
+        "English(en)": "Deal more {percent} damage to the enemy in the backline.",
+        "French(fr)": "Inflige plus de {percent} de dégâts à l'ennemi en ligne de fond.",
+        "Japanese(ja)": "後列の敵に、追加でダメージを{percent}与える。",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây thêm {percent} sát thương cho kẻ địch ở tuyến sau."
+      }
+    },
+    "keyword#key:keyword216_des": {
+      "table": "keyword",
+      "key": "keyword216_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword216_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你使用的所有{icon_arrow}道具额外触发1次。",
+        "Chinese (Traditional)(zh-Hant)": "你使用的所有{icon_arrow}道具額外觸發1次。",
+        "English(en)": "All {icon_arrow} items you use trigger 1 extra time.",
+        "French(fr)": "ous các objets {icon_arrow} que vous utilisez se déclenchent 1 fois de plus.",
+        "Japanese(ja)": "使用するすべての{icon_arrow}アイテムは、追加で1回発動する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tất cả các vật phẩm {icon_arrow} sử dụng đều kích hoạt thêm 1 lần."
+      }
+    },
+    "keyword#key:keyword217_des": {
+      "table": "keyword",
+      "key": "keyword217_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword217_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你接下来使用的{icon_swords}道具造成暴击伤害，然后移除1{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "你接下來使用的{icon_swords}道具造成暴擊傷害，然後移除1{effect}。",
+        "English(en)": "The next {icon_swords} items you use deal crit damage, then remove 1 {effect}",
+        "French(fr)": "Les prochains objets {icon_swords} que vous utilisez infligent des Infliger Dégâts, puis enlèvent 1 {effect}.",
+        "Japanese(ja)": "次に使用する{icon_swords}アイテムは、会心ダメージを与え、1 {effect}を消去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm {icon_swords} bạn sử dụng tiếp theo sẽ gây sát thương chí mạng, sau đó bỏ 1 {effect}"
+      }
+    },
+    "keyword#key:keyword218_des": {
+      "table": "keyword",
+      "key": "keyword218_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword218_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "当此单位被击败时，将向你施加{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "當此單位被擊敗時，將向你施加{number}{effect}。",
+        "English(en)": "When this unit is defeated, it will inflict {number} {effect} on you.",
+        "French(fr)": "Lorsque cette unité est vaincue, elle vous inflige {number} {effect}.",
+        "Japanese(ja)": "このユニットが倒された時、あなたに{number} {effect}を付与する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi đơn vị này bị tiệu diệt, nó sẽ gây ra {number} {effect} cho bạn."
+      }
+    },
+    "keyword#key:keyword219_des": {
+      "table": "keyword",
+      "key": "keyword219_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword219_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "当此单位被击败时，将{number}{item}投入你的机器。",
+        "Chinese (Traditional)(zh-Hant)": "當此單位被擊敗時，將{number}{item}投入你的機台。",
+        "English(en)": "When this unit is defeated, drop {number} {item} in to your machine.",
+        "French(fr)": "Lorsque cette unité est défaite, déposez {number} {item} dans votre Machine.",
+        "Japanese(ja)": "このユニットが倒された時、マシンに{item}を{number}個ドロップする。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi đơn vị này bị tiệu diệt, thả {number} {item} vào máy của bạn."
+      }
+    },
+    "keyword#key:keyword220_des": {
+      "table": "keyword",
+      "key": "keyword220_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword220_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合开始时，治疗[{percent}HA]并移除{effect1}。\r\n受到攻击时，移除{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合開始時，治療[{percent}HA]並移除{effect1}。\r\n受到攻擊時，移除{effect2}。",
+        "English(en)": "At the start of unit's turn, Heal [{percent} HA] and remove {effect1}.\r\nWhen get hit, remove {effect2}.",
+        "French(fr)": "Au début du tour de l'unité, soigne [{percent} HA] et supprime {effect1}.\r\nLorsqu'elle se fait frapper, supprime {effect2}.",
+        "Japanese(ja)": "ユニットのターン開始時、[{percent} 行動力]を回復し、{effect1}を除去する。\r\n被弾時、{effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vào đầu lượt đơn vị, hồi máu [{percent} HA] và loại bỏ {effect1}.\r\nKhi bị tấn công, loại bỏ {effect2}."
+      }
+    },
+    "keyword#key:keyword221_des": {
+      "table": "keyword",
+      "key": "keyword221_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword221_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你的攻击在{number}回合内优先针对此敌人。",
+        "Chinese (Traditional)(zh-Hant)": "你的攻擊在{number}回合內優先針對此敵人。",
+        "English(en)": "Your attacks prioritize this enemy in {number} turns.",
+        "French(fr)": "Vos attaques donnent la priorité à cet ennemi pendant {number} tours.",
+        "Japanese(ja)": "あなたの攻撃は、{number}ターンの間にこの敵を優先する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Các đòn tấn công của bạn sẽ ưu tiên kẻ địch này trong {number} lượt."
+      }
+    },
+    "keyword#key:keyword223_des": {
+      "table": "keyword",
+      "key": "keyword223_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword223_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "死亡时分裂为{number}个史莱姆。",
+        "Chinese (Traditional)(zh-Hant)": "死亡時分裂為{number}個史萊姆。",
+        "English(en)": "Splits into {number} slime upon death.",
+        "French(fr)": "Se divise en {number} baveux à la mort.",
+        "Japanese(ja)": "死亡時、{number}体のスライムに分裂する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tách thành {number} quái nhờn khi chết."
+      }
+    },
+    "keyword#key:keyword224_des": {
+      "table": "keyword",
+      "key": "keyword224_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword224_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "攻击提升{percent}，且单位意图始终为「攻击」。旗帜也会为此单位承受伤害。",
+        "Chinese (Traditional)(zh-Hant)": "攻擊力提升{percent}，且單位意圖始終為「攻擊」。旗幟也會為此單位承受傷害。",
+        "English(en)": "Gains +{percent} ATK and unit's intent is always 'Strike'. The flag also takes damage for this unit.",
+        "French(fr)": "Gagne +{percent} ATK et l'intention de l'unité est toujours 'Frapper'. Le drapeau subit également des dégâts pour cette unité.",
+        "Japanese(ja)": "攻撃力が{percent}増加し、行動は常に「ストライク」となる。旗はこのユニットの代わりにダメージを受ける。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng +{percent} ATK và ý định của đơn vị luôn là 'Đánh'. Lá cờ sẽ đỡ sát thương cho đơn vị"
+      }
+    },
+    "keyword#key:keyword225_des": {
+      "table": "keyword",
+      "key": "keyword225_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword225_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此单位在回合中每受到攻击损失{percent}{icon_hp}，便获得{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "此單位在回合中每受到攻擊損失{percent}{icon_hp}，便獲得{number}{effect}。",
+        "English(en)": "Every {percent} {icon_hp} this unit loses when it gets hit in turn, gain {number} {effect}.",
+        "French(fr)": "Chaque {percent} {icon_hp} que cette unité perd lorsqu'elle se fait frapper au tour, gagnez {number} {effect}.",
+        "Japanese(ja)": "このユニットがターン中に被弾して{percent} {icon_hp}を失うごとに、{number} {effect}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Mỗi {percent} {icon_hp} mà đơn vị này mất đi khi bị tấn công trong lượt, sẽ nhận được {number} {effect}."
+      }
+    },
+    "keyword#key:keyword226_des": {
+      "table": "keyword",
+      "key": "keyword226_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword226_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此单位对所有伤害免疫。取而代之，每当战斗中有盟友被击败，它就失去{percent}{icon_hp}。",
+        "Chinese (Traditional)(zh-Hant)": "此單位對所有傷害免疫。取而代之，每當戰鬥中有隊友被擊敗，它就失去{percent}{icon_hp}。",
+        "English(en)": "This unit is immune to all damage sources. Instead, it loses {percent} {icon_hp} each time an ally is defeated in battle.",
+        "French(fr)": "Cette unité est immunisée contre toutes les sources de dégâts. Au lieu de cela, elle perd {percent} {icon_hp} à chaque fois qu'un allié est vaincu dans la bataille.",
+        "Japanese(ja)": "このユニットはすべてのダメージを無効化する。代わりに、味方が倒されるたびに{icon_hp}を{percent}失う。",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị này miễn nhiễm với mọi nguồn sát thương. Thay vào đó, nó sẽ mất {percent} {icon_hp} mỗi khi một đồng minh bị tiệu diệt trong trận chiến."
+      }
+    },
+    "keyword#key:keyword228_des": {
+      "table": "keyword",
+      "key": "keyword228_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword228_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "完美进化：在蛹形态存活{number}回合。\r\n进化失败：蛹的{icon_hp}耗尽。",
+        "Chinese (Traditional)(zh-Hant)": "完美進化：在蛹形態存活{number}回合。\r\n進化失敗：蛹的{icon_hp}耗盡。",
+        "English(en)": "Perfect Evolution: Survive in cocoon form for {number} turns.\r\nFailed Evolution: The cocoon runs out of {icon_hp}.",
+        "French(fr)": "Evolution parfaite : Survivre sous forme de cocon pendant {number} tours.\r\nÉvolution ratée : Le cocon n'a plus de {icon_hp}.",
+        "Japanese(ja)": "完全進化：繭の姿で{number}のターンに生存する。\r\n失敗進化：繭の{icon_hp}が尽きる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tiến hóa hoàn hảo: Sống sót trong dạng kén trong {number} lượt.\r\nTiến hóa thất bại: Kén hết {icon_hp}."
+      }
+    },
+    "keyword#key:keyword229_des": {
+      "table": "keyword",
+      "key": "keyword229_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword229_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "{icon_hp}耗尽时返回本体。",
+        "Chinese (Traditional)(zh-Hant)": "{icon_hp}耗盡時返回本體。",
+        "English(en)": "Comback to the body when out of {icon_hp}.",
+        "French(fr)": "Revenir au corps lorsqu'il n'y a plus de {icon_hp}.",
+        "Japanese(ja)": "{icon_hp}が尽きると、本体へ戻る。",
+        "Vietnamese (Vietnam)(vi-VN)": "Trở về cơ thể khi hết {icon_hp}."
+      }
+    },
+    "keyword#key:keyword230_des": {
+      "table": "keyword",
+      "key": "keyword230_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword230_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "重甲守卫，失去头颅后，只承受{percent}的伤害。",
+        "Chinese (Traditional)(zh-Hant)": "重甲守衛，失去頭顱後，只承受{percent}的傷害。",
+        "English(en)": "Armored Guardian, without its head, only takes {percent} of damage received.",
+        "French(fr)": "Gardien blindé, sans sa tête, ne subit que {percent} des dégâts reçus.",
+        "Japanese(ja)": "頭部を失った装甲守護者は、受けるダメージが{percent}になる",
+        "Vietnamese (Vietnam)(vi-VN)": "Armored Guardian, không có đầu, chỉ chịu {percent} sát thương nhận được."
+      }
+    },
+    "keyword#key:keyword231_des": {
+      "table": "keyword",
+      "key": "keyword231_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword231_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此单位存活时，你的机器内会有障碍物漂浮。",
+        "Chinese (Traditional)(zh-Hant)": "此單位存活時，你的機台內會有障礙物漂浮。",
+        "English(en)": "When this unit is alive, your machine has obstacles floating inside.",
+        "French(fr)": "Lorsque cette unité est vivante, votre Machine a des obstacles qui flottent à l'intérieur.",
+        "Japanese(ja)": "このユニットが生存している間、マシン内に障害物が浮遊する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi đơn vị này tồn tại, máy của bạn sẽ có vật cản trôi nổi bên trong."
+      }
+    },
+    "keyword#key:keyword232_des": {
+      "table": "keyword",
+      "key": "keyword232_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword232_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你的攻击优先针对此敌人。",
+        "Chinese (Traditional)(zh-Hant)": "你的攻擊優先針對此敵人。",
+        "English(en)": "Your attacks prioritize this enemy.",
+        "French(fr)": "Vos attaques donnent la priorité à cet ennemi.",
+        "Japanese(ja)": "あなたの攻撃はこの敵を優先する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Các đòn tấn công của bạn sẽ ưu tiên kẻ địch này."
+      }
+    },
+    "keyword#key:keyword233_des": {
+      "table": "keyword",
+      "key": "keyword233_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword233_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在{icon_hp}降至{percent}时进入下一阶段。",
+        "Chinese (Traditional)(zh-Hant)": "在{icon_hp}降至{percent}時進入下一階段。",
+        "English(en)": "Advance to the next phase when at {percent} {icon_hp}.",
+        "French(fr)": "Passez à la phase suivante lorsque vous êtes à {percent} {icon_hp}.",
+        "Japanese(ja)": "{icon_hp}が{percent}に到達すると、次のフェーズへ移行する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tiến tới giai đoạn tiếp theo khi đạt {percent} {icon_hp}."
+      }
+    },
+    "keyword#key:keyword234_des": {
+      "table": "keyword",
+      "key": "keyword234_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword234_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当你受到攻击时，对攻击者造成[{percent}攻击]伤害，然后移除{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "每當你受到攻擊時，對攻擊者造成[{percent}攻擊]傷害，然後移除{number}{effect}。",
+        "English(en)": "Whenever you get hit, deal [{percent} ATK] to the attacker, then remove {number} {effect}.",
+        "French(fr)": "Chaque fois que vous vous faites frapper, infligez [{percent} ATK] à l'attaquant, puis supprimez {number} {effect}.",
+        "Japanese(ja)": "攻撃を受ける時、攻撃者に[{percent} 攻撃力]を与え、{number} {effect}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bất cứ khi nào bạn bị tấn công, gây [{percent} ATK] cho kẻ tấn công, sau đó loại bỏ {number} {effect}."
+      }
+    },
+    "keyword#key:keyword235_des": {
+      "table": "keyword",
+      "key": "keyword235_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword235_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当战斗中{icon_hp}耗尽时，以{percent}{icon_maxhp}复活并获得{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "每當戰鬥中{icon_hp}耗盡時，以{percent}{icon_maxhp}復活並獲得{number}{effect}。",
+        "English(en)": "Whenever out of {icon_hp} in battle, revive with {percent} {icon_maxhp} and gain {number} {effect}.",
+        "French(fr)": "Lorsqu'il n'y a plus de {icon_hp} en bataille, vous revivez avec {percent} {icon_maxhp} et gagnez {number} {effect}.",
+        "Japanese(ja)": "戦闘中に{icon_hp}が0になると、{icon_maxhp}の{percent}で復活し、{number} {effect}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bất cứ khi nào hết {icon_hp} trong trận chiến, hồi sinh với {percent} {icon_maxhp} và nhận được {number} {effect}."
+      }
+    },
+    "keyword#key:keyword236_des": {
+      "table": "keyword",
+      "key": "keyword236_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword236_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "暴击率提升{percent}。",
+        "Chinese (Traditional)(zh-Hant)": "暴擊率提升{percent}。",
+        "English(en)": "Increase crit hit chance by {percent}.",
+        "French(fr)": "Augmente les chances de succès de CRIT de {percent}.",
+        "Japanese(ja)": "会心率を{percent}増加させる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng tỉ lệ chí mạng thêm {percent}."
+      }
+    },
+    "keyword#key:keyword238_des": {
+      "table": "keyword",
+      "key": "keyword238_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword238_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当此单位承受{effect1}时，获得{number}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "每當此單位承受{effect1}時，獲得{number}{effect2}。",
+        "English(en)": "Whenever this unit suffer {effect1}, gain {number} {effect2}",
+        "French(fr)": "Chaque fois que cette unité souffre de {effect1}, gagnez {number} {effect2}",
+        "Japanese(ja)": "このユニットが{effect1}を受けるたびに、{number} {effect2}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bất cứ khi nào đơn vị này chịu {effect1}, sẽ nhận được {number} {effect2}"
+      }
+    },
+    "keyword#key:keyword240_des": {
+      "table": "keyword",
+      "key": "keyword240_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword240_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在你的回合开始时，将{number1}{item}投入你的机器\r\n机器中每有{material}道具，便获得{number2}{effect1}和{number3}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "在你的回合開始時，將{number1}{item}投入你的機台\r\n機台中每有{material}道具，便獲得{number2}{effect1}和{number3}{effect2}。",
+        "English(en)": "At the start of your turn, drop {number1} {item} into your machine\r\nFor each {material} item in your machine, gain {number2} {effect1} and {number3} {effect2}.",
+        "French(fr)": "Au début de votre tour, déposez {number1} {item} dans votre Machine\r\nPour chaque objet {material} dans votre Machine, gagnez {number2} {effect1} et {number3} {effect2}.",
+        "Japanese(ja)": "ターン開始時、マシンに{item}を{number1}個ドロップする。\r\nマシン内の1個の{material}アイテムごとに、{number2} {effect1}と{number3} {effect2}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu lượt chơi của bạn, thả {number1} {item} vào máy của bạn\r\nBạn sẽ nhận được {number2} {effect1} và {number3} {effect2} với mỗi vật phẩm {material} trong máy."
+      }
+    },
+    "keyword#key:keyword243_des": {
+      "table": "keyword",
+      "key": "keyword243_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword243_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当{icon_hp}降至{percent}{icon_maxhp}以下时，获得{effect}（倒计时{number}回合）\r\n",
+        "Chinese (Traditional)(zh-Hant)": "每當{icon_hp}降至{percent}{icon_maxhp}以下時，獲得{effect}（倒數{number}回合）\r\n",
+        "English(en)": "Whenever {icon_hp} drops below {percent} {icon_maxhp}, gain {effect} (countdown {number} turns)\r\n",
+        "French(fr)": "Chaque fois que {icon_hp} tombe en dessous de {percent} {icon_maxhp}, gagnez {effect} (compte à rebours {number} tours)\r\n",
+        "Japanese(ja)": "{icon_hp}が{icon_maxhp}の{percent}未満になると、{effect}を獲得する（{number}ターン持続）",
+        "Vietnamese (Vietnam)(vi-VN)": "Bất cứ khi nào {icon_hp} giảm xuống dưới {percent} {icon_maxhp}, nhận được {effect} (hồi trong {number} lượt)\r\n"
+      }
+    },
+    "keyword#key:keyword244_des": {
+      "table": "keyword",
+      "key": "keyword244_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword244_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "单位生命值拥有{number1}层叠加生命值，\r\n在单位回合开始时，移除{number2}层叠加生命值并恢复{percent}{icon_maxhp}。\r\n每当此单位受到攻击，移除{number3}层生命值。\r\n每当此单位承受{effect}时，恢复{number4}层生命值。",
+        "Chinese (Traditional)(zh-Hant)": "單位生命值擁有{number1}層疊加HP，\r\n在單位回合開始時，移除{number2}層疊加HP並恢復{percent}{icon_maxhp}。\r\n每當此單位受到攻擊，移除{number3}層HP。\r\n每當此單位承受{effect}時，恢復{number4}層HP。",
+        "English(en)": "Unit's health has {number1} Stack HP, \r\nAt the start of unit's turn, remove {number2} Stack HP and Heal {percent} {icon_maxhp}.\r\nWhenever this unit gets hit, remove {number3} stack of HP.\r\nWhenever this unit suffers {effect}, regen {number4} stack of HP.",
+        "French(fr)": "La santé de l'unité a {number1} HP en pile,\r\nAu début du tour de l'unité, retirez {number2} HP et soigne {percent} {icon_maxhp}.\r\nChaque fois que cette unité se fait frapper, retirez {number3} pile de HP.\r\nLorsque cette unité souffre d'un {effect}, elle régénère {number4} pile de HP.",
+        "Japanese(ja)": "ユニットの体力は、体力の{number1}スタックを持つ。\r\nユニットのターン開始時、体力の{number2}スタックを失い、{icon_maxhp}を{percent}回復する。\r\nユニットが攻撃を受けるたびに、体力の{number3}スタックを失う。\r\nユニットが{effect}を受けるたびに、体力の{number4}スタックを回復する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Máu của đơn vị có {number1} điểm HP cộng dồn,\r\nKhi bắt đầu lượt của đơn vị, loại bỏ {number2} điểm HP cộng dồn và hồi {percent} {icon_maxhp}\r\nMỗi khi đơn vị này bị tấn công, loại bỏ {number3} điểm HP cộng dồn\r\nMỗi khi đơn vị này bị {effect}, hồi lại {number4} điểm HP cộng dồn"
+      }
+    },
+    "keyword#key:keyword245_des": {
+      "table": "keyword",
+      "key": "keyword245_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword245_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此单位每有{effect1}，{icon_maxhp}提升{percent}。\r\n当此单位受到攻击时，若持有你的道具，将归还1件道具并移除1{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "此單位每有{effect1}，{icon_maxhp}提升{percent}。\r\n當此單位受到攻擊時，若持有你的道具，將歸還1件道具並移除1{effect2}。",
+        "English(en)": "For each {effect1} this unit has, increase {percent} {icon_maxhp}.\r\nWhen this unit gets hit, if it is holding your item, it will return 1 item and remove 1 {effect2}.",
+        "French(fr)": "Pour chaque {effect1} que cette unité a, augmentez {percent} {icon_maxhp}.\r\nLorsque cette unité se fait frapper, si elle tient votre objet, elle rend 1 objet et retire 1 {effect2}.",
+        "Japanese(ja)": "このユニットが持つ{effect1}ごとに、{icon_maxhp}を{percent}増加させる。\r\nこのユニットが攻撃を受けるたびに、あなたのアイテムを保持している場合、アイテム1個を返却し、1 {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng {percent} {icon_maxhp} với mỗi {effect1}.\r\nKhi đơn vị này bị tấn công, nếu nó đang giữ vật phẩm của bạn, trả 1 item và giảm 1 {effect2}."
+      }
+    },
+    "keyword#key:keyword248_des": {
+      "table": "keyword",
+      "key": "keyword248_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword248_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "当此单位攻击并使目标损失{icon_hp}时，对目标施加{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "當此單位攻擊並使目標損失{icon_hp}時，對目標施加{number}{effect}。",
+        "English(en)": "When this unit attack and make target lost {icon_hp}, inflict {number} {effect} to the target",
+        "French(fr)": "Lorsque cette unité attaque et fait perdre {icon_hp} à la cible, inflige {number} {effect} à la cible.",
+        "Japanese(ja)": "このユニットが攻撃して対象の{icon_hp}を減少させた時、対象に{number} {effect}を付与する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi đơn vị này tấn công và khiến mục tiêu mất {icon_hp}, gây {number} {effect} lên mục tiêu."
+      }
+    },
+    "keyword#key:keyword250_des": {
+      "table": "keyword",
+      "key": "keyword250_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword250_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当你使用{item_tag}道具时，每有{effect1}便增加[{percent1}攻击]+[{percent2}攻击]伤害，然后移除{number}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "每當你使用{item_tag}道具時，每有{effect1}便增加[{percent1}攻擊]+[{percent2}攻擊]傷害，然後移除{number}{effect2}。",
+        "English(en)": "Whenever you use {item_tag} item, Increase [{percent1} ATK],+[{percent2} ATK] damage per {effect1} you have then remove {number} {effect2}.",
+        "French(fr)": "Chaque fois que vous utilisez l'objet {item_tag}, augmentez les dégâts de [{percent1} ATK],+[{percent2} ATK] par {effect1} que vous avez puis supprimez {number} {effect2}.",
+        "Japanese(ja)": "{item_tag}アイテムを使用するたびに、[{percent1} 攻撃力]が増加し、所持する{effect1}ごとに[{percent2} 攻撃力]ダメージを追加し、{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Mỗi khi bạn dùng vật phẩm {item_tag}, tăng [{percent1} ATK],+[{percent2} ATK] sát thương với mỗi {effect1} bạn có, sau đó loại bỏ {number} {effect2}."
+      }
+    },
+    "keyword#key:keyword251_des": {
+      "table": "keyword",
+      "key": "keyword251_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword251_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "当此单位被{effect}击败时，以满{icon_hp}复活\r\n被击败前每有{number1}{effect1}，便获得{number2}{effect2}、{number3}{effect3}、{number4}{effect4}、{number5}{effect5}",
+        "Chinese (Traditional)(zh-Hant)": "當此單位被{effect}擊敗時，以滿{icon_hp}復活\r\n被擊敗前每有{number1}{effect1}，便獲得{number2}{effect2}、{number3}{effect3}、{number4}{effect4}、{number5}{effect5}",
+        "English(en)": "When this unit was defeated by {effect}, Revive with full {icon_hp}\r\nFor every {number1} {effect1} it had before being defeated, gain {number2} {effect2}, {number3} {effect3}, {number4} {effect4}, {number5} {effect5}",
+        "French(fr)": "Lorsque cette unité a été vaincue par {effect}, elle revit avec une {icon_hp} complète.\r\nPour chaque {number1} {effect1} qu'elle avait avant d'être vaincue, gagnez {number2} {effect2}, {number3} {effect3}, {number4} {effect4}, {number5} {effect5}",
+        "Japanese(ja)": "このユニットが{effect}により倒された場合、最大{icon_hp}で復活する。\r\n倒される前の{number1} {effect1}のごとに、{number2} {effect2}、{number3} {effect3}、{number4} {effect4}と{number5} {effect5}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi đơn vị này bị đánh bại bởi {effect}, Hồi sinh với đầy {icon_hp}\r\nVới mỗi {number1} {effect1} mà nó có trước khi bị đánh bại, nhận được {number2} {effect2}, {number3} {effect3}, {number4} {effect4}, {number5} {effect5}"
+      }
+    },
+    "keyword#key:keyword252_des": {
+      "table": "keyword",
+      "key": "keyword252_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword252_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使用{item_type}道具时，\r\n{effect1}附加效果触发两次，然后移除{number}{effect2}",
+        "Chinese (Traditional)(zh-Hant)": "使用{item_type}道具時，\r\n{effect1}附加效果觸發兩次，然後移除{number}{effect2}",
+        "English(en)": "When using {item_type} item, \r\n{effect1} bonus effect trigger twice then remove {number} {effect2}",
+        "French(fr)": "En utilisant l'objet {item_type},\r\n{effect1} l'effet bonus se déclenche deux fois puis supprime {number} {effect2}",
+        "Japanese(ja)": "{item_type}アイテム使用時、{effect1}の追加効果は2回発動し、{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi sử dụng vật phẩm {item_type},\r\nHiệu ứng của {effect1} kích hoạt hai lần sau đó loại bỏ {number} {effect2}"
+      }
+    },
+    "keyword#key:keyword253_des": {
+      "table": "keyword",
+      "key": "keyword253_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword253_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合开始时，每有{effect2}便获得{number}{effect1}",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合開始時，每有{effect2}便獲得{number}{effect1}",
+        "English(en)": "At the start of unit's turn, gain {number} {effect1} per {effect2}",
+        "French(fr)": "Au début du tour de l'unité, gagnez {number} {effect1} par {effect2}",
+        "Japanese(ja)": "ユニットのターン開始時、{effect2}ごとに{number} {effect1}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu lượt của đơn vị, nhận được {number} {effect1} với mỗi {effect2}"
+      }
+    },
+    "keyword#key:keyword254_des": {
+      "table": "keyword",
+      "key": "keyword254_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword254_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在下一回合阻止元素伤害（{effect1}、{effect2}、{effect3}）。然后移除效果的{percent}层\r\n在单位回合结束时，移除{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "在下一回合阻止元素傷害（{effect1}、{effect2}、{effect3}）。然後移除效果的{percent}層\r\n在單位回合結束時，移除{number}{effect}。",
+        "English(en)": "Prevent elemental damage in the next turn ({effect1}, {effect2}, {effect3}). Then remove {percent} stack of the effect\r\nAt the end of unit's turn, remove {number} {effect}.",
+        "French(fr)": "Empêchez les dégâts élémentaires au prochain tour ({effect1}, {effect2}, {effect3}). Retirez ensuite {percent} de la pile de l'effet.\r\nÀ la fin du tour de l'unité, supprimez {number} {effect}.",
+        "Japanese(ja)": "次のターンの属性ダメージ（{effect1}、{effect2}、{effect3}）を無効化し、スタックを{percent}減少させる。\r\nユニットのターン終了時、{number} {effect}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Ngăn chặn sát thương nguyên tố trong lượt tiếp theo ({effect1}, {effect2}, {effect3}). Sau đó loại bỏ {percent} điểm cộng dồn của hiệu ứng.\r\nVào cuối lượt của đơn vị, loại bỏ {number} {effect}."
+      }
+    },
+    "keyword#key:keyword255_des": {
+      "table": "keyword",
+      "key": "keyword255_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword255_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "{item_type}道具在拥有足够{effect1}时触发附加效果。\r\n更多{effect2}也会增加抓取器的尺寸。",
+        "Chinese (Traditional)(zh-Hant)": "{item_type}道具在擁有足夠{effect1}時觸發附加效果。\r\n更多{effect2}也會增加抓取器的尺寸。",
+        "English(en)": "{item_type} items trigger their bonus effects when you have enough {effect1}.\r\nMore {effect2} also increases the grabber's size.",
+        "French(fr)": "Les objets de type {item_type} déclenchent leurs effets bonus lorsque vous avez suffisamment d'{effect1}.\r\nUne plus grande quantité d'{effect2} augmente également la taille du grappin.",
+        "Japanese(ja)": "自分が十分な{effect1}がある場合、{item_type}アイテムは追加効果を発動する。\r\n{effect2}が多いほどグラバーのサイズが増加する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Các vật phẩm {item_type} kích hoạt hiệu ứng phụ khi bạn có đủ {effect1}.\r\nCàng nhiều {effect2} thì kích thước của đồ gắp càng tăng."
+      }
+    },
+    "keyword#key:keyword256_des": {
+      "table": "keyword",
+      "key": "keyword256_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword256_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "无法获得{nature_hp}和{shadow_hp}\r\n若你拥有{effect1}，每当你使用道具时，额外触发一次，然后移除{number}{effect2}",
+        "Chinese (Traditional)(zh-Hant)": "無法獲得{nature_hp}和{shadow_hp}\r\n若你擁有{effect1}，每當你使用道具時，額外觸發一次，然後移除{number}{effect2}",
+        "English(en)": "Cannot gain {nature_hp} and {shadow_hp}\r\nIf you have {effect1}, whenever you use an item, trigger it an extra time, then remove {number} {effect2}",
+        "French(fr)": "Impossible de gagner {nature_hp} et {shadow_hp}\r\nSi vous avez {effect1}, chaque fois que vous utilisez un objet, le Déclencher une fois de plus, puis retirer {number} {effect2}.",
+        "Japanese(ja)": "{nature_hp}と{shadow_hp}を獲得できない。\r\n{effect1}を所持している場合、アイテムを使用するたびに、追加で1回発動し、{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Không thể nhận {nature_hp} và {shadow_hp}\r\nNếu bạn có {effect1}, mỗi khi bạn sử dụng một vật phẩm, kích hoạt nó thêm một lần, sau đó loại bỏ {number} {effect2}"
+      }
+    },
+    "keyword#key:keyword301_des": {
+      "table": "keyword",
+      "key": "keyword301_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword301_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合开始时，每有{effect1}便承受等于{icon_maxhp}{percent}的{icon_pierce}伤害，然后移除{number}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合開始時，每有{effect1}便承受等於{icon_maxhp}{percent}的{icon_pierce}傷害，然後移除{number}{effect2}。",
+        "English(en)": "At the start of unit's turn, take {icon_pierce} damage equal to {percent} of {icon_maxhp} per {effect1}, then remove {number} {effect2}.",
+        "French(fr)": "Au début du tour de l'unité, subissez des dégâts {icon_pierce} égaux à {percent} de {icon_maxhp} par {effect1}, puis supprimez {number} {effect2}.",
+        "Japanese(ja)": "ユニットのターン開始時、{effect1}ごとに{percent} {icon_maxhp}分に等しい{icon_pierce}ダメージを受け、{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu lượt của đơn vị, chịu sát thương {icon_pierce} bằng {percent} của {icon_maxhp} với mỗi {effect1}\r\nsau đó loại bỏ {number} {effect2}."
+      }
+    },
+    "keyword#key:keyword302_des": {
+      "table": "keyword",
+      "key": "keyword302_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword302_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合开始时，每有{effect}便承受等于{icon_maxhp}{percent}的伤害，然后移除{number2}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合開始時，每有{effect}便承受等於{icon_maxhp}{percent}的傷害，然後移除{number2}{effect2}。",
+        "English(en)": "At the start of unit's turn, take damage equal to {percent} of {icon_maxhp} per {effect} then remove {number2} {effect2}.",
+        "French(fr)": "Au début du tour de l'unité, subissez des dégâts égaux à {percent} de {icon_maxhp} par {effect} puis supprimez {number2}. {effect2}.",
+        "Japanese(ja)": "ユニットのターン開始時、{effect}ごとに{percent} {icon_maxhp}分に等しいダメージを受け、{number2} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu lượt của đơn vị, phải chịu sát thương bằng {percent} của {icon_maxhp} trên mỗi {effect} sau đó loại bỏ {number2} {effect2}."
+      }
+    },
+    "keyword#key:keyword303_des": {
+      "table": "keyword",
+      "key": "keyword303_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword303_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "需要{number}+个{effect1}时生效。\r\n玩家：跳过1次爪子。\r\n敌人：跳过1个回合。\r\n然后移除{number}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "需要{number}+個{effect1}時生效。\r\n玩家：跳過1次爪子。\r\n敵人：跳過1個回合。\r\n然後移除{number}{effect2}。",
+        "English(en)": "Works when {number}+ {effect1}.\r\nPlayer: skip 1 claw.\r\nEnemy: skip 1 turn.\r\nthen remove {number} {effect2}.",
+        "French(fr)": "Fonctionne avec {number}+ {effect1}.\r\nJoueur : saute 1 Pince.\r\nEnnemi : sautez 1 tour.\r\npuis retirer {number} {effect2}.",
+        "Japanese(ja)": "{effect1}が{number}以上の時に発動する。\r\nプレイヤー：爪を1回スキップする。\r\n敵：1ターンをスキップする。\r\nその後、{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bất cứ khi nào đơn vị này đạt đến {number} {effect1}.\r\nNgười chơi: bỏ qua 1 cần gắp.\r\nKẻ thù: bỏ qua 1 lượt.\r\nsau đó loại bỏ {number} {effect2}."
+      }
+    },
+    "keyword#key:keyword304_des": {
+      "table": "keyword",
+      "key": "keyword304_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword304_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此单位将在第{number}轮后死亡。",
+        "Chinese (Traditional)(zh-Hant)": "此單位將在第{number}回合後死亡。",
+        "English(en)": "This unit will die after round {number}.",
+        "French(fr)": "Cette unité mourra après la manche {number}.",
+        "Japanese(ja)": "このユニットは第{number}ラウンド後に死亡する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị này sẽ chết sau vòng {number}."
+      }
+    },
+    "keyword#key:keyword305_des": {
+      "table": "keyword",
+      "key": "keyword305_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword305_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每有{effect}，攻击降低{percent}。",
+        "Chinese (Traditional)(zh-Hant)": "每有{effect}，攻擊力降低{percent}。",
+        "English(en)": "Decrease unit's ATK by {percent} per {effect}.",
+        "French(fr)": "Diminue l'ATK de l'unité de {percent} par {effect}.",
+        "Japanese(ja)": "{effect}ごとにユニットの攻撃力を{percent}減少させる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Giảm ATK của đơn vị đi {percent} với mỗi {effect}."
+      }
+    },
+    "keyword#key:keyword306_des": {
+      "table": "keyword",
+      "key": "keyword306_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword306_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当单位受到伤害时，每有{effect}便额外承受{percent}伤害。",
+        "Chinese (Traditional)(zh-Hant)": "每當單位受到傷害時，每有{effect}便額外承受{percent}傷害。",
+        "English(en)": "Whenever unit takes damage, take {percent} additional damage per {effect}.",
+        "French(fr)": "Chaque fois que l'unité subit des dégâts, elle subit {percent} de dégâts supplémentaires par {effect}.",
+        "Japanese(ja)": "ユニットがダメージを受けるたびに、{effect}ごとに追加でダメージを{percent}受ける。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bất cứ khi nào đơn vị bị sát thương, sẽ phải chịu thêm {percent} sát thương với mỗi {effect}."
+      }
+    },
+    "keyword#key:keyword307_des": {
+      "table": "keyword",
+      "key": "keyword307_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword307_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当你使用{icon_attack}道具时，每有{effect1}便损失{percent}{icon_hp}。\r\n在其回合结束时移除一半{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "每當你使用{icon_attack}道具時，每有{effect1}便損失{percent}{icon_hp}。\r\n在其回合結束時移除一半{effect2}。",
+        "English(en)": "Whenever you use {icon_attack} item, lose {percent} of {icon_hp} per {effect1}. \r\nRemove half {effect2} At the end of its turn.",
+        "French(fr)": "Chaque fois que vous utilisez l'objet {icon_attack}, vous perdez {percent} de {icon_hp} par {effect1}.\r\nEnlève la moitié de {effect2} À la fin du tour.",
+        "Japanese(ja)": "{icon_attack}アイテムを使用するたびに、{effect1}ごとに{icon_hp}を{percent}失う。\r\nターン終了時、{effect2}の半分を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bất cứ khi nào bạn sử dụng {icon_attack} item, nó sẽ mất {percent} lượng {icon_hp} tối đa với mỗi {effect1}. \r\nLoại bỏ một nửa {effect2} vào cuối lượt của nó."
+      }
+    },
+    "keyword#key:keyword308_des": {
+      "table": "keyword",
+      "key": "keyword308_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword308_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在{number}回合后对持有者造成[{percent}攻击]伤害。",
+        "Chinese (Traditional)(zh-Hant)": "在{number}回合後對持有者造成[{percent}攻擊]傷害。",
+        "English(en)": "Deal [{percent} ATK] damage to owner after {number} turns.",
+        "French(fr)": "Inflige [{percent} ATK] dégâts à son propriétaire après {number} tours.",
+        "Japanese(ja)": "{number}ターン後に所有者へ[{percent} 攻撃力]ダメージを与える。",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây [{percent} ATK] sát thương lên chủ sở hữu sau {number} lượt."
+      }
+    },
+    "keyword#key:keyword309_des": {
+      "table": "keyword",
+      "key": "keyword309_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword309_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当此单位受到攻击时，拥有{effect1}的敌人每有{effect2}就承受该伤害的{percent}。",
+        "Chinese (Traditional)(zh-Hant)": "每當此單位受到攻擊時，擁有{effect1}的敵人每有{effect2}就承受該傷害的{percent}。",
+        "English(en)": "Whenever this unit gets hit, enemies with {effect1} take {percent} of that damage for each {effect2} they have.",
+        "French(fr)": "Lorsque cette unité se fait frapper, les ennemis avec {effect1} subissent {percent} des dégâts pour chaque {effect2} qu'ils ont.",
+        "Japanese(ja)": "このユニットが攻撃を受けるたびに、{effect1}を持つ敵は所持する{effect2}ごとにその{percent}分のダメージを受ける。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bất cứ khi nào đơn vị này bị tấn công, kẻ địch có {effect1} sẽ phải chịu {percent} sát thương đó với mỗi {effect2} mà chúng có."
+      }
+    },
+    "keyword#key:keyword310_des": {
+      "table": "keyword",
+      "key": "keyword310_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword310_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在你的回合开始时，每有{effect}便获得等于{icon_maxhp}{percent}的{shadow_hp}。",
+        "Chinese (Traditional)(zh-Hant)": "在你的回合開始時，每有{effect}便獲得等於{icon_maxhp}{percent}的{shadow_hp}。",
+        "English(en)": "At the start of your turn, gain {shadow_hp} equal to {percent} of your {icon_maxhp} per {effect}.",
+        "French(fr)": "Au début de votre tour, gagnez {shadow_hp} égal à {percent} de votre {icon_maxhp} par {effect}.",
+        "Japanese(ja)": "ターン開始時、{effect}ごとに{icon_maxhp}の{percent}分に等しい{shadow_hp}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu lượt của bạn, nhận được {shadow_hp} bằng {percent} {icon_maxhp} của bạn với mỗi {effect}."
+      }
+    },
+    "keyword#key:keyword311_des": {
+      "table": "keyword",
+      "key": "keyword311_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword311_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在你的回合开始时，每有{effect1}便承受当前{icon_hp}{percent}的伤害。每当你使用道具时移除{number}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "在你的回合開始時，每有{effect1}便承受當前{icon_hp}{percent}的傷害。每當你使用道具時移除{number}{effect2}。",
+        "English(en)": "At the start of your turn, take damage equal to {percent} of current {icon_hp} per {effect1}. Whenever you use an item remove {number} {effect2}.",
+        "French(fr)": "Au début de votre tour, subissez des dégâts égaux à {percent} de votre {icon_hp} actuelle par {effect1}. Chaque fois que vous utilisez un objet, retirez {number} {effect2}.",
+        "Japanese(ja)": "ターン開始時、{effect1}ごとに現在の{icon_hp}の{percent}分に等しいダメージを受ける。アイテム使用時に{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu lượt của bạn, chịu sát thương bằng {percent} lượng {icon_hp} hiện tại trên mỗi {effect1}. Mỗi khi sử dụng vật phẩm, loại bỏ {number} {effect2}."
+      }
+    },
+    "keyword#key:keyword312_des": {
+      "table": "keyword",
+      "key": "keyword312_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword312_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当此单位承受{effect1}时，每有{effect3}便额外承受{number}{effect2}，然后移除所有{effect4}。",
+        "Chinese (Traditional)(zh-Hant)": "每當此單位承受{effect1}時，每有{effect3}便額外承受{number}{effect2}，然後移除所有{effect4}。",
+        "English(en)": "Whenever this unit suffers {effect1}, it suffers {number} additional {effect2} for each {effect3} it has then remove all {effect4}",
+        "French(fr)": "Chaque fois que cette unité souffre de {effect1}, elle subit {number} {effect2} supplémentaires pour chaque {effect3} qu'elle a puis supprimez tous les {effect4}.",
+        "Japanese(ja)": "このユニットが{effect1}を受けるたびに、所持する{effect3}ごとに追加で{number} {effect2}を受け、その後すべての{effect4}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Mỗi khi đơn vị này chịu {effect1}, nó sẽ chịu thêm {number} {effect2} với mỗi {effect3} mà nó đang có, sau đó loại bỏ tất cả {effect4}."
+      }
+    },
+    "keyword#key:keyword313_des": {
+      "table": "keyword",
+      "key": "keyword313_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword313_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "需要{number1}+个{effect1}时生效，敌人的下次攻击意图将失效，然后移除{number2}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "需要{number1}+個{effect1}時生效，敵人的下次攻擊意圖將失效，然後移除{number2}{effect2}。",
+        "English(en)": "Works when there are {number1}+ {effect1}, the next attack intent of the enemy will fail, then remove {number2} {effect2}.",
+        "French(fr)": "Fonctionne lorsqu'il y a {number1}+ {effect1}, la prochaine intention d'attaque de l'ennemi échoue, puis supprime {number2}. {effect2}.",
+        "Japanese(ja)": "{effect1}が{number1}以上の時に発動し、敵の次の攻撃意図を失敗させ、{number2} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Có hiệu lực khi có {number1}+ {effect1}, ý định tấn công tiếp theo của kẻ địch sẽ thất bại, sau đó loại bỏ {number2} {effect2}."
+      }
+    },
+    "keyword#key:keyword314_des": {
+      "table": "keyword",
+      "key": "keyword314_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword314_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在你的回合结束时，每有{effect2}，便损失{number}{effect1}，然后移除所有{effect3}。",
+        "Chinese (Traditional)(zh-Hant)": "在你的回合結束時，每有{effect2}，便損失{number}{effect1}，然後移除所有{effect3}。",
+        "English(en)": "At the end of your turn, for each {effect2}, lose {number} {effect1} then remove all {effect3}.",
+        "French(fr)": "À la fin de votre tour, pour chaque {effect2}, perdez {number} {effect1} puis retirez tous les {effect3}.",
+        "Japanese(ja)": "ターン終了時、{effect2}ごとに{number} {effect1}を失い、その後すべての{effect3}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vào cuối lượt của bạn, mất {number} {effect1} với mỗi {effect2} sau đó loại bỏ tất cả {effect3}."
+      }
+    },
+    "keyword#key:keyword315_des": {
+      "table": "keyword",
+      "key": "keyword315_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword315_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "若此敌人有盟友，每当它攻击时，会随机选择一名盟友作为目标而非你。\r\n受到攻击时移除{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "若此敵人有隊友，每當它攻擊時，會隨機選擇一名隊友作為目標而非你。\r\n受到攻擊時移除{number}{effect}。",
+        "English(en)": "If this enemy has allies, whenever it attacks, it will choose a random ally as its target instead of you.\r\nRemove {number} {effect} when it takes damage.",
+        "French(fr)": "Si cet ennemi a des alliés, chaque fois qu'il attaque, il choisit un allié au hasard comme cible à votre place.\r\nSupprime {number} {effect} lorsqu'il subit des dégâts.",
+        "Japanese(ja)": "この敵は味方がいる場合、攻撃時にあなたではなくランダムな味方を対象にする。\r\nダメージを受けると、{number} {effect}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Nếu kẻ địch này có đồng minh, mỗi khi tấn công, nó sẽ chọn một đồng minh ngẫu nhiên làm mục tiêu thay vì bạn.\r\nloại bỏ {number} {effect} khi nó nhận sát thương."
+      }
+    },
+    "keyword#key:keyword316_des": {
+      "table": "keyword",
+      "key": "keyword316_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword316_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "若你率先击败此敌人，获得{number}{icon_item}。",
+        "Chinese (Traditional)(zh-Hant)": "若你率先擊敗此敵人，獲得{number}{icon_item}。",
+        "English(en)": "If you kill this enemy first, gain {number} {icon_item}.",
+        "French(fr)": "Si vous tuez cet ennemi en premier, gagnez {number} {icon_item}.",
+        "Japanese(ja)": "この敵を最初に倒すと、{number} {icon_item}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Nếu bạn tiêu diệt kẻ địch này trước, bạn sẽ nhận được {number} {icon_item}."
+      }
+    },
+    "keyword#key:keyword317_des": {
+      "table": "keyword",
+      "key": "keyword317_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword317_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "受到攻击时，随机一名盟友承受等于其{icon_maxhp}{percent}的伤害。\r\n将{number}{item_name}投入机器。",
+        "Chinese (Traditional)(zh-Hant)": "受到攻擊時，隨機一名隊友承受等於其{icon_maxhp}{percent}的傷害。\r\n將{number}{item_name}投入機台。",
+        "English(en)": "When get hit, a random ally takes damage equal to {percent} of it's {icon_maxhp}. \r\nDrop {number} {item_name} into the machine.",
+        "French(fr)": "Lorsqu'il se fait frapper, un allié aléatoire subit des dégâts égaux à {percent} de sa {icon_maxhp}.\r\nDéposez {number} {item_name} dans la Machine.",
+        "Japanese(ja)": "攻撃を受ける時、ランダムな味方は自身の{icon_maxhp}の{percent}分に等しいダメージを受ける。\r\nマシンに{item_name}を{number}個ドロップする。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bị tấn công, một đồng minh ngẫu nhiên sẽ chịu sát thương bằng {percent} {icon_maxhp} của đồng minh đó.\r\nThả {number} {item_name} vào cỗ máy."
+      }
+    },
+    "keyword#key:keyword318_des": {
+      "table": "keyword",
+      "key": "keyword318_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword318_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "当此单位受到攻击时，每有{effect}便承受等于当前{icon_hp}{percent}的額外{icon_pierce}伤害。",
+        "Chinese (Traditional)(zh-Hant)": "當此單位受到攻擊時，每有{effect}便承受等於當前{icon_hp}{percent}的額外{icon_pierce}傷害。",
+        "English(en)": "When this unit gets hit, for each {effect} it has, takes bonus {icon_pierce} damage equal to {percent} of its current {icon_hp}.",
+        "French(fr)": "Lorsque cette unité se fait frapper, pour chaque {effect} qu'elle possède, elle subit des dégâts bonus {icon_pierce} égaux à {percent} de sa {icon_hp} actuelle.",
+        "Japanese(ja)": "このユニットが攻撃を受ける時、所持する{effect}ごとに、現在の{icon_hp}の{percent}分に等しい追加{icon_pierce}ダメージを受ける。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi đơn vị bị tấn công, nó sẽ phải chịu thêm sát thương từ {icon_pierce} bằng {percent} {icon_hp} hiện tại của nó với mỗi điểm cộng dồn của {effect}."
+      }
+    },
+    "keyword#key:keyword319_des": {
+      "table": "keyword",
+      "key": "keyword319_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword319_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当此单位攻击或施加減益时，有{percent1}的概率失误，然后移除{number}{effect1}。\r\n每有{effect2}，此概率提高{percent2}。",
+        "Chinese (Traditional)(zh-Hant)": "每當此單位攻擊或施加減益時，有{percent1}的機率失誤，然後移除{number}{effect1}。\r\n每有{effect2}，此機率提高{percent2}。",
+        "English(en)": "Whenever this unit attacks or inflict debuff, it has a {percent1} chance to miss then remove {number} {effect1}.\r\nThis chance is increased by {percent2} for each {effect2} it has.",
+        "French(fr)": "Chaque fois que cette unité attaque ou inflige un affaiblissement, elle a {percent1} de chances de rater puis de supprimer {number} {effect1}.\r\nCette chance est augmentée de {percent2} pour chaque {effect2} qu'elle possède.",
+        "Japanese(ja)": "このユニットが攻撃またはデバフ付与時、{percent1}の確率でミスし、{number} {effect1}を除去する。\r\nこの確率は所持する{effect2}ごとに{percent2}増加する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Mỗi khi đơn vị này tấn công hoặc gây hiệu ứng bất lợi, có {percent1} khả năng bị hụt sau đó loại bỏ {number} {effect1}.\r\nCơ hội này tăng lên {percent2} với mỗi {effect2} mà nó có."
+      }
+    },
+    "keyword#key:keyword320_des": {
+      "table": "keyword",
+      "key": "keyword320_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword320_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在{number}回合后，此单位失去{percent}{icon_maxhp}。",
+        "Chinese (Traditional)(zh-Hant)": "在{number}回合後，此單位失去{percent}{icon_maxhp}。",
+        "English(en)": "After {number} turns, this unit lose {percent} of {icon_maxhp}.",
+        "French(fr)": "Après {number} tours, cette unité perd {percent} de {icon_maxhp}.",
+        "Japanese(ja)": "{number}ターン後、このユニットは{icon_maxhp}を{percent}失う。",
+        "Vietnamese (Vietnam)(vi-VN)": "Sau {number} lượt, đơn vị này mất {percent} lượng {icon_maxhp} tối đa."
+      }
+    },
+    "keyword#key:keyword321_des": {
+      "table": "keyword",
+      "key": "keyword321_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword321_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在回合结束时，每有{effect1}便移除{percent}{icon_block}，然后移除{number}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "在回合結束時，每有{effect1}便移除{percent}{icon_block}，然後移除{number}{effect2}。",
+        "English(en)": "At the end of turn, remove {percent} {icon_block} per {effect1} then remove {number} {effect2}.",
+        "French(fr)": "A la fin du tour, retirez {percent} {icon_block} par {effect1} puis supprimez {number} {effect2}.",
+        "Japanese(ja)": "ターン終了時、{effect1}ごとに{icon_block}を{percent}減少させ、{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vào cuối lượt chơi, loại bỏ {percent} {icon_block} với mỗi {effect1}, sau đó loại bỏ {number} {effect2}."
+      }
+    },
+    "keyword#key:keyword322_des": {
+      "table": "keyword",
+      "key": "keyword322_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword322_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "若此单位拥有超过{number1}{effect1}。\r\n移除所有{effect1}并获得{number2}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "若此單位擁有超過{number1}{effect1}。\r\n移除所有{effect1}並獲得{number2}{effect2}。",
+        "English(en)": "If this unit has more than {number1} {effect1}.\r\nRemove all {effect1} and gain {number2} {effect2}.",
+        "French(fr)": "Si cette unité a plus de {number1} {effect1}.\r\nSupprimez tous les {effect1} et gagnez {number2}. {effect2}.",
+        "Japanese(ja)": "このユニットが{number1}以上の{effect1}を持つ場合、すべての{effect1}を除去し、{number2} {effect2}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Nếu đơn vị này có nhiều hơn {number1} {effect1}.\r\nLoại bỏ tất cả {effect1} và nhận {number2} {effect2}."
+      }
+    },
+    "keyword#key:keyword323_des": {
+      "table": "keyword",
+      "key": "keyword323_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword323_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当此单位受到伤害时，每有{effect1}便将该伤害的{percent1}转化为{icon_pierce}伤害。\r\n在单位回合结束时，移除{number}{effect4}",
+        "Chinese (Traditional)(zh-Hant)": "每當此單位受到傷害時，每有{effect1}便將該傷害的{percent1}轉化為{icon_pierce}傷害。\r\n在單位回合結束時，移除{number}{effect4}",
+        "English(en)": "Whenever this unit takes damage, {percent1} of that damage is converted to {icon_pierce} damage per {effect1}.\r\nAt the end of unit's turn, remove {number} {effect4}",
+        "French(fr)": "Chaque fois que cette unité subit des dégâts, {percent1} de ces dégâts est converti en dégâts {icon_pierce} par {effect1}.\r\nÀ la fin du tour de l'unité, retirez {number} {effect4}",
+        "Japanese(ja)": "このユニットがダメージを受けるたびに、{effect1}ごとに、その{percent1}のダメージが{icon_pierce}ダメージに変換される。\r\nユニットのターン終了時、{number} {effect4}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Mỗi khi đơn vị này nhận sát thương, {percent1} sát thương đó được chuyển đổi thành sát thương {icon_pierce} với mỗi {effect1}.\r\nVào cuối lượt của đơn vị, loại bỏ {number} {effect4}"
+      }
+    },
+    "keyword#key:keyword325_des": {
+      "table": "keyword",
+      "key": "keyword325_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword325_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当{effect1}被触发时，单位将攻击随机敌人（包括自身）\r\n在单位回合结束时，移除{number}{effect2}",
+        "Chinese (Traditional)(zh-Hant)": "每當{effect1}被觸發時，單位將攻擊隨機敵人（包括自身）\r\n在單位回合結束時，移除{number}{effect2}",
+        "English(en)": "Whenever {effect1} has been triggered,unit will attack a random enemy (including itself)\r\nAt the end of unit's turn, remove {number} {effect2}",
+        "French(fr)": "Lorsque {effect1} a été déclenché, l'unité attaque un ennemi au hasard (y compris elle-même).\r\nA la fin du tour de l'unité, supprimez {number} {effect2}",
+        "Japanese(ja)": "{effect1}が発動するたびに、ユニットがランダムな敵を攻撃する（自身も対象に含まれる）\r\nユニットのターン終了時、{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vào đầu lượt của đơn vị, nếu {effect1} được kích hoạt, nó sẽ tấn công một kẻ địch ngẫu nhiên (bao gồm cả chính nó).\r\nVào cuối lượt của đơn vị, loại bỏ {number} {effect2}"
+      }
+    },
+    "keyword#key:keyword326_des": {
+      "table": "keyword",
+      "key": "keyword326_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword326_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合开始时，每有{effect1}，所有敌人承受等于此单位{icon_maxhp}{percent}的伤害\r\n然后移除{number}{effect2}",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合開始時，每有{effect1}，所有敵人承受等於此單位{icon_maxhp}{percent}的傷害\r\n然後移除{number}{effect2}",
+        "English(en)": "At the start of unit's turn, all enemies take damage equal to {percent} of this unit's {icon_maxhp} per {effect1}\r\nthen remove {number} {effect2}",
+        "French(fr)": "Au début du tour de l'unité, tous les ennemis subissent des dégâts égaux à {percent} de la {icon_maxhp} par {effect1}\r\npuis retirer {number} {effect2}",
+        "Japanese(ja)": "ユニットのターン開始時、すべての敵は、{effect1}ごとにこのユニットの{icon_maxhp}の{percent}分に等しいダメージを受け、{number} {effect2}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu lượt của đơn vị, tất cả kẻ địch chịu sát thương bằng {percent} {icon_maxhp} của đơn vị này mỗi {effect1}\r\nsau đó loại bỏ {number} {effect2}"
+      }
+    },
+    "keyword#key:keyword501_des": {
+      "table": "keyword",
+      "key": "keyword501_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword501_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每场战斗使用次数有限，用完后移除。",
+        "Chinese (Traditional)(zh-Hant)": "每場戰鬥使用次數有限，用完後移除。",
+        "English(en)": "Removed after a limited number of uses per battle.",
+        "French(fr)": "Supprimée après un nombre limité d'utilisations par bataille.",
+        "Japanese(ja)": "戦闘中使用回数制限に達すると、解除される。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bị loại bỏ sau một số lần sử dụng giới hạn trong mỗi trận chiến."
+      }
+    },
+    "keyword#key:keyword502_des": {
+      "table": "keyword",
+      "key": "keyword502_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword502_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在机器中{number}回合后，此道具消失并对小范围内的道具施加{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "在機台中{number}回合後，此道具消失並對小範圍內的道具施加{effect}。",
+        "English(en)": "After {number} turns in the machine, this item disappears and inflicts {effect} on items in a small radius.",
+        "French(fr)": "Après {number} tours dans la Machine, cet objet disparaît et inflige {effect} aux objets dans un petit rayon.",
+        "Japanese(ja)": "マシン内の{number}ターン経過後、このアイテムは消え、小範囲のアイテムに{effect}を付与する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Sau {number} lượt trong máy, vật phẩm này sẽ biến mất và gây hiệu ứng {effect} lên các vật phẩm trong phạm vi nhỏ."
+      }
+    },
+    "keyword#key:keyword503_des": {
+      "table": "keyword",
+      "key": "keyword503_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword503_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "对目标敌人施加{number}{effect}，同时对自身施加{number2}{effect2}。",
+        "Chinese (Traditional)(zh-Hant)": "對目標敵人施加{number}{effect}，同時對自身施加{number2}{effect2}。",
+        "English(en)": "Inflict {number} {effect} on target enemy and {number2} {effect2} on yourself.",
+        "French(fr)": "Infligez {number} {effect} à l'ennemi ciblé et {number2} {effect2} à vous-même.",
+        "Japanese(ja)": "対象の敵に{number} {effect}を付与し、自身に{number2} {effect2}を付与する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây {number} hiệu ứng {effect} lên kẻ địch mục tiêu và {number2} {effect2} lên bản thân."
+      }
+    },
+    "keyword#key:keyword506_des": {
+      "table": "keyword",
+      "key": "keyword506_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword506_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此道具会不规则地四处弹跳。",
+        "Chinese (Traditional)(zh-Hant)": "此道具會不規則地四處彈跳。",
+        "English(en)": "This item jumps around unpredictably.",
+        "French(fr)": "Cet objet se déplace de manière imprévisible.",
+        "Japanese(ja)": "このアイテムは予測不能に跳ね回る。",
+        "Vietnamese (Vietnam)(vi-VN)": "Mục này thay đổi một cách khó lường."
+      }
+    },
+    "keyword#key:keyword507_des": {
+      "table": "keyword",
+      "key": "keyword507_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword507_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "尺寸缩小{percent}。",
+        "Chinese (Traditional)(zh-Hant)": "尺寸縮小{percent}。",
+        "English(en)": "Decrease size by {percent}.",
+        "French(fr)": "Diminuer la taille de {percent}.",
+        "Japanese(ja)": "サイズを{percent}減少させる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Giảm kích thước đi {percent}."
+      }
+    },
+    "keyword#key:keyword508_des": {
+      "table": "keyword",
+      "key": "keyword508_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword508_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "尺寸增大{percent}。",
+        "Chinese (Traditional)(zh-Hant)": "尺寸增大{percent}。",
+        "English(en)": "Increase size by {percent}.",
+        "French(fr)": "Augmenter la taille de {percent}.",
+        "Japanese(ja)": "サイズを{percent}増加させる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng kích thước lên {percent}."
+      }
+    },
+    "keyword#key:keyword509_des": {
+      "table": "keyword",
+      "key": "keyword509_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword509_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使用时此道具造成暴击伤害。",
+        "Chinese (Traditional)(zh-Hant)": "使用時此道具造成暴擊傷害。",
+        "English(en)": "This item deal crit damage when use.",
+        "French(fr)": "Cet objet inflige des Infligâts crit lorsqu'il est utilisé.",
+        "Japanese(ja)": "このアイテムは使用時に会心ダメージを与える。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm này gây sát thương chí mạng khi sử dụng."
+      }
+    },
+    "keyword#key:keyword510_des": {
+      "table": "keyword",
+      "key": "keyword510_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword510_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此道具造成{icon_pierce}伤害。",
+        "Chinese (Traditional)(zh-Hant)": "此道具造成{icon_pierce}傷害。",
+        "English(en)": "This item deal {icon_pierce} damage.",
+        "French(fr)": "Cet objet inflige des Infligâts {icon_pierce}.",
+        "Japanese(ja)": "このアイテムは{icon_pierce}ダメージを与える。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm này gây ra sát thương {icon_pierce}."
+      }
+    },
+    "keyword#key:keyword511_des": {
+      "table": "keyword",
+      "key": "keyword511_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword511_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使用时此道具额外触发1次。",
+        "Chinese (Traditional)(zh-Hant)": "使用時此道具額外觸發1次。",
+        "English(en)": "This item trigger 1 extra time when use.",
+        "French(fr)": "Cet objet seclenche 1 fois de plus lors de son utilisation.",
+        "Japanese(ja)": "このアイテムは使用時に追加で1回発動する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm này kích hoạt thêm 1 lần khi sử dụng."
+      }
+    },
+    "keyword#key:keyword512_des": {
+      "table": "keyword",
+      "key": "keyword512_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword512_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "增加[{percent}攻击]伤害。",
+        "Chinese (Traditional)(zh-Hant)": "增加[{percent}攻擊]傷害。",
+        "English(en)": "Increase [{percent} ATK] damage.",
+        "French(fr)": "Augmente les dégâts de [{percent} ATK].",
+        "Japanese(ja)": "[{percent} 攻撃力]ダメージを増加させる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng [{percent} ATK] sát thương ."
+      }
+    },
+    "keyword#key:keyword513_des": {
+      "table": "keyword",
+      "key": "keyword513_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword513_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "弹跳次数：{number}",
+        "Chinese (Traditional)(zh-Hant)": "彈跳次數：{number}",
+        "English(en)": "Bounce times: {number}",
+        "French(fr)": "Nombre de rebonds : {number}",
+        "Japanese(ja)": "バウンド回数：{number}",
+        "Vietnamese (Vietnam)(vi-VN)": "Số lần nảy: {number}"
+      }
+    },
+    "keyword#key:keyword514_des": {
+      "table": "keyword",
+      "key": "keyword514_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword514_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "攻击次数：{number}",
+        "Chinese (Traditional)(zh-Hant)": "攻擊次數：{number}",
+        "English(en)": "Attack times: {number}",
+        "French(fr)": "Nombre d'attaques : {number}",
+        "Japanese(ja)": "攻撃回数：{number}",
+        "Vietnamese (Vietnam)(vi-VN)": "Số lần đánh: {number}"
+      }
+    },
+    "keyword#key:keyword516_des": {
+      "table": "keyword",
+      "key": "keyword516_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword516_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "{effect}已吸收：{number}",
+        "Chinese (Traditional)(zh-Hant)": "{effect}已吸收：{number}",
+        "English(en)": "{effect} absorbed: {number}",
+        "French(fr)": "{effect} absorbé : {number}",
+        "Japanese(ja)": "吸収した{effect}：{number}",
+        "Vietnamese (Vietnam)(vi-VN)": "{effect} đã hấp thụ: {number}"
+      }
+    },
+    "keyword#key:keyword519_des": {
+      "table": "keyword",
+      "key": "keyword519_des",
+      "id": "",
+      "entry_uid": "keyword#key:keyword519_des",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "当前能量值：{number}",
+        "Chinese (Traditional)(zh-Hant)": "當前能量值：{number}",
+        "English(en)": "Current energy point: {number}",
+        "French(fr)": "Point d'énergie actuel : {number}",
+        "Japanese(ja)": "現在のエネルギーポイント：{number}",
+        "Vietnamese (Vietnam)(vi-VN)": "Điểm năng lượng hiện tại: {number}"
+      }
+    },
+    "keyword#key:keywordArrow_name": {
+      "table": "keyword",
+      "key": "keywordArrow_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordArrow_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_arrow> 箭矢",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_arrow> 箭矢",
+        "English(en)": "<sprite name=icon_arrow> Arrow",
+        "French(fr)": "<sprite name=icon_arrow> Flèche",
+        "Japanese(ja)": "<sprite name=icon_arrow> 矢",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_arrow> Mũi tên"
+      }
+    },
+    "keyword#key:keywordAttack_name": {
+      "table": "keyword",
+      "key": "keywordAttack_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordAttack_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_attack> 攻击",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_attack> 攻擊",
+        "English(en)": "<sprite name=icon_attack> Attack",
+        "French(fr)": "<sprite name=icon_attack> Attaque",
+        "Japanese(ja)": "<sprite name=icon_attack> 攻撃",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_attack> Tấn công"
+      }
+    },
+    "keyword#key:keywordAura_name": {
+      "table": "keyword",
+      "key": "keywordAura_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordAura_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_aura> 光环",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_aura> 光環",
+        "English(en)": "<sprite name=icon_aura> Aura",
+        "French(fr)": "<sprite name=icon_aura> Aura",
+        "Japanese(ja)": "<sprite name=icon_aura> オーラ",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_aura> Hào quang"
+      }
+    },
+    "keyword#key:keywordAxe_name": {
+      "table": "keyword",
+      "key": "keywordAxe_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordAxe_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_axe> 斧头",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_axe> 斧頭",
+        "English(en)": "<sprite name=icon_axe> Axe",
+        "French(fr)": "<sprite name=icon_axe> Hache",
+        "Japanese(ja)": "<sprite name=icon_axe> 斧",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_axe> Rìu"
+      }
+    },
+    "keyword#key:keywordBomb_name": {
+      "table": "keyword",
+      "key": "keywordBomb_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordBomb_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_bomb> 炸弹",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_bomb> 炸彈",
+        "English(en)": "<sprite name=icon_bomb> Bomb",
+        "French(fr)": "<sprite name=icon_bomb> Bombe",
+        "Japanese(ja)": "<sprite name=icon_bomb> 爆弾",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_bomb> Bom"
+      }
+    },
+    "keyword#key:keywordDefense_name": {
+      "table": "keyword",
+      "key": "keywordDefense_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordDefense_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_defense> 防御",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_defense> 防禦",
+        "English(en)": "<sprite name=icon_defense> Defense",
+        "French(fr)": "<sprite name=icon_defense> Défense",
+        "Japanese(ja)": "<sprite name=icon_defense> 防御",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_defense> Phòng thủ"
+      }
+    },
+    "keyword#key:keywordEnemy_name": {
+      "table": "keyword",
+      "key": "keywordEnemy_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordEnemy_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_enemy> 敌人",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_enemy> 敵人",
+        "English(en)": "<sprite name=icon_enemy> Enemy",
+        "French(fr)": "<sprite name=icon_enemy> Ennemi",
+        "Japanese(ja)": "<sprite name=icon_enemy> 敵",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_enemy> Kẻ thù"
+      }
+    },
+    "keyword#key:keywordFluffy_name": {
+      "table": "keyword",
+      "key": "keywordFluffy_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordFluffy_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_fluffy> 毛茸茸",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_fluffy> 毛茸茸",
+        "English(en)": "<sprite name=icon_fluffy> Fluffy",
+        "French(fr)": "<sprite name=icon_fluffy> Fluffy",
+        "Japanese(ja)": "<sprite name=icon_fluffy> フラッフィー",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_fluffy> Bông gòn"
+      }
+    },
+    "keyword#key:keywordGlass_name": {
+      "table": "keyword",
+      "key": "keywordGlass_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordGlass_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_glass> 玻璃",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_glass> 玻璃",
+        "English(en)": "<sprite name=icon_glass> Glass",
+        "French(fr)": "<sprite name=icon_glass> Verre",
+        "Japanese(ja)": "<sprite name=icon_glass> ガラス",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_glass> Thủy Tinh"
+      }
+    },
+    "keyword#key:keywordGold_name": {
+      "table": "keyword",
+      "key": "keywordGold_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordGold_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_gold> 黄金",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_gold> 黃金",
+        "English(en)": "<sprite name=icon_gold> Gold",
+        "French(fr)": "<sprite name=icon_gold> Or",
+        "Japanese(ja)": "<sprite name=icon_gold> ゴールド",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_gold> Vàng"
+      }
+    },
+    "keyword#key:keywordHealing_name": {
+      "table": "keyword",
+      "key": "keywordHealing_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordHealing_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_healing> 治疗",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_healing> 治療",
+        "English(en)": "<sprite name=icon_healing> Healing",
+        "French(fr)": "<sprite name=icon_healing> Guérison",
+        "Japanese(ja)": "<sprite name=icon_healing> 回復",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_healing> Hồi phục"
+      }
+    },
+    "keyword#key:keywordIron_name": {
+      "table": "keyword",
+      "key": "keywordIron_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordIron_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_iron> 铁",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_iron> 鐵",
+        "English(en)": "<sprite name=icon_iron> Iron",
+        "French(fr)": "<sprite name=icon_iron> Fer",
+        "Japanese(ja)": "<sprite name=icon_iron> 鉄",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_iron> Sắt"
+      }
+    },
+    "keyword#key:keywordLeatherFabric_name": {
+      "table": "keyword",
+      "key": "keywordLeatherFabric_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordLeatherFabric_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_leatherfabric> 皮革/布料",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_leatherfabric> 皮革/布料",
+        "English(en)": "<sprite name=icon_leatherfabric> Leather/Fabric",
+        "French(fr)": "<sprite name=icon_leatherfabric> Cuir/Fabrication",
+        "Japanese(ja)": "<sprite name=icon_leatherfabric> 革／布",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_leatherfabric> Vải da"
+      }
+    },
+    "keyword#key:keywordMagic_name": {
+      "table": "keyword",
+      "key": "keywordMagic_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordMagic_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_magic> 魔法",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_magic> 魔法",
+        "English(en)": "<sprite name=icon_magic> Magic",
+        "French(fr)": "<sprite name=icon_magic> Magie",
+        "Japanese(ja)": "<sprite name=icon_magic> 魔法",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_magic> Phép thuật"
+      }
+    },
+    "keyword#key:keywordOrganic_name": {
+      "table": "keyword",
+      "key": "keywordOrganic_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordOrganic_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_organic> 有机",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_organic> 有機",
+        "English(en)": "<sprite name=icon_organic> Organic",
+        "French(fr)": "<sprite name=icon_organic> Organique",
+        "Japanese(ja)": "<sprite name=icon_organic> 有機物",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_organic> Hữu cơ"
+      }
+    },
+    "keyword#key:keywordSupport_name": {
+      "table": "keyword",
+      "key": "keywordSupport_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordSupport_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_support> 辅助",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_support> 輔助",
+        "English(en)": "<sprite name=icon_support> Support",
+        "French(fr)": "<sprite name=icon_support> Support",
+        "Japanese(ja)": "<sprite name=icon_support> 支援",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_support> Hỗ trợ"
+      }
+    },
+    "keyword#key:keywordSword_name": {
+      "table": "keyword",
+      "key": "keywordSword_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordSword_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_sword> 剑",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_sword> 劍",
+        "English(en)": "<sprite name=icon_sword> Sword",
+        "French(fr)": "<sprite name=icon_sword> Épée",
+        "Japanese(ja)": "<sprite name=icon_sword> 剣",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_sword> Kiếm"
+      }
+    },
+    "keyword#key:keywordUnique_name": {
+      "table": "keyword",
+      "key": "keywordUnique_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordUnique_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_unique> 独特",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_unique> 獨特",
+        "English(en)": "<sprite name=icon_unique> Unique",
+        "French(fr)": "<sprite name=icon_unique> Unique",
+        "Japanese(ja)": "<sprite name=icon_unique> ユニーク",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_unique> Độc nhất"
+      }
+    },
+    "keyword#key:keywordWood_name": {
+      "table": "keyword",
+      "key": "keywordWood_name",
+      "id": "",
+      "entry_uid": "keyword#key:keywordWood_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_wood> 木",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_wood> 木",
+        "English(en)": "<sprite name=icon_wood> Wood",
+        "French(fr)": "<sprite name=icon_wood> Bois",
+        "Japanese(ja)": "<sprite name=icon_wood> 木",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_wood> Gỗ"
+      }
+    },
+    "keyword#key:remove_end_turn": {
+      "table": "keyword",
+      "key": "remove_end_turn",
+      "id": "",
+      "entry_uid": "keyword#key:remove_end_turn",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合结束时，移除{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合結束時，移除{number}{effect}。",
+        "English(en)": "At the end of unit's turn, remove {number} {effect}.",
+        "French(fr)": "À la fin du tour de l'unité, supprimez {number} {effect}.",
+        "Japanese(ja)": "ユニットのターン終了時、{number} {effect}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vào cuối lượt của đơn vị, loại bỏ {number} {effect}."
+      }
+    },
+    "keyword#key:remove_start_turn": {
+      "table": "keyword",
+      "key": "remove_start_turn",
+      "id": "",
+      "entry_uid": "keyword#key:remove_start_turn",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在单位回合开始时，移除{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "在單位回合開始時，移除{number}{effect}。",
+        "English(en)": "At the start of unit's turn, remove {number} {effect}.",
+        "French(fr)": "Au début du tour de l'unité, supprimez {number} {effect}.",
+        "Japanese(ja)": "ユニットのターン開始時、{number} {effect}を除去する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu lượt chơi, loại bỏ {number} {effect}."
+      }
+    },
+    "keyword#key:turn_fang_stance": {
+      "table": "keyword",
+      "key": "turn_fang_stance",
+      "id": "",
+      "entry_uid": "keyword#key:turn_fang_stance",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "若此单位在回合中未损失{icon_hp}，{effect1}变为{effect2}",
+        "Chinese (Traditional)(zh-Hant)": "若此單位在回合中未損失{icon_hp}，{effect1}變為{effect2}",
+        "English(en)": "If this unit didn't lost {icon_hp} in turn, {effect1} change to {effect2}",
+        "French(fr)": "Si cette unité n'a pas perdu {icon_hp} à son tour, {effect1} se transforme en {effect2}",
+        "Japanese(ja)": "このユニットがそのターン中に{icon_hp}を失わなかった場合、{effect1}は{effect2}に変化される。",
+        "Vietnamese (Vietnam)(vi-VN)": "Nếu đơn vị này không mất {icon_hp} trong lượt, {effect1} chuyển sang {effect2}."
+      }
+    },
+    "keyword#key:turn_thorn_stance": {
+      "table": "keyword",
+      "key": "turn_thorn_stance",
+      "id": "",
+      "entry_uid": "keyword#key:turn_thorn_stance",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每当此单位在回合中损失超过{percent}{icon_maxhp}时，{effect1}变为{effect2}",
+        "Chinese (Traditional)(zh-Hant)": "每當此單位在回合中損失超過{percent}{icon_maxhp}時，{effect1}變為{effect2}",
+        "English(en)": "Whenever this unit lost more than {percent} {icon_maxhp} in turn, {effect1} change to {effect2}",
+        "French(fr)": "Chaque fois que cette unité a perdu plus de {percent} {icon_maxhp} à son tour, {effect1} devient {effect2}",
+        "Japanese(ja)": "このユニットがそのターン中に{percent}以上の{icon_maxhp}を失った場合、{effect1}は{effect2}に変化される。",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi đơn vị này mất hơn {percent} {icon_maxhp} trong lượt, {effect1} chuyển sang {effect2}."
+      }
+    }
+  }
+}

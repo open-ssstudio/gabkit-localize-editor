@@ -1,0 +1,2024 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "keywordtranslator",
+  "table_hash": "0b8172bad39d5df002c0233b97456b993bdaecdea32c01f639b32870f7aa7ddc",
+  "rows": {
+    "keywordtranslator#key:keyword101_des": {
+      "table": "keywordtranslator",
+      "key": "keyword101_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword101_des",
+      "cells": {
+        "format": "[keyword_format#keyword101_des]"
+      }
+    },
+    "keywordtranslator#key:keyword101_name": {
+      "table": "keywordtranslator",
+      "key": "keyword101_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword101_name",
+      "cells": {
+        "format": "[keyword_format#101]"
+      }
+    },
+    "keywordtranslator#key:keyword102_des": {
+      "table": "keywordtranslator",
+      "key": "keyword102_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword102_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword102_des]::[keyword#103]::[keyword#102]:]"
+      }
+    },
+    "keywordtranslator#key:keyword102_name": {
+      "table": "keywordtranslator",
+      "key": "keyword102_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword102_name",
+      "cells": {
+        "format": "[keyword_format#102]"
+      }
+    },
+    "keywordtranslator#key:keyword103_des": {
+      "table": "keywordtranslator",
+      "key": "keyword103_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword103_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword103_des]::[keyword#102]:]"
+      }
+    },
+    "keywordtranslator#key:keyword103_name": {
+      "table": "keywordtranslator",
+      "key": "keyword103_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword103_name",
+      "cells": {
+        "format": "[keyword_format#103]"
+      }
+    },
+    "keywordtranslator#key:keyword104_name": {
+      "table": "keywordtranslator",
+      "key": "keyword104_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword104_name",
+      "cells": {
+        "format": "[keyword_format#104]"
+      }
+    },
+    "keywordtranslator#key:keyword105_name": {
+      "table": "keywordtranslator",
+      "key": "keyword105_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword105_name",
+      "cells": {
+        "format": "[keyword_format#105]"
+      }
+    },
+    "keywordtranslator#key:keyword106_des": {
+      "table": "keywordtranslator",
+      "key": "keyword106_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword106_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword106_des]::[json.keyword_const.water.Turn]::[keyword#502]:]"
+      }
+    },
+    "keywordtranslator#key:keyword106_name": {
+      "table": "keywordtranslator",
+      "key": "keyword106_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword106_name",
+      "cells": {
+        "format": "[keyword_format#106]"
+      }
+    },
+    "keywordtranslator#key:keyword107_des": {
+      "table": "keywordtranslator",
+      "key": "keyword107_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword107_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword107_des]::[icon#iron]::[icon#gold]:]"
+      }
+    },
+    "keywordtranslator#key:keyword107_name": {
+      "table": "keywordtranslator",
+      "key": "keyword107_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword107_name",
+      "cells": {
+        "format": "[keyword_format#107]"
+      }
+    },
+    "keywordtranslator#key:keyword108_name": {
+      "table": "keywordtranslator",
+      "key": "keyword108_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword108_name",
+      "cells": {
+        "format": "[keyword_format#108]"
+      }
+    },
+    "keywordtranslator#key:keyword109_des": {
+      "table": "keywordtranslator",
+      "key": "keyword109_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword109_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword109_des]::[json.keyword_const.execute_damage.Percent:P]::[icon#maxhealth]:]"
+      }
+    },
+    "keywordtranslator#key:keyword109_name": {
+      "table": "keywordtranslator",
+      "key": "keyword109_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword109_name",
+      "cells": {
+        "format": "[keyword_format#109]"
+      }
+    },
+    "keywordtranslator#key:keyword110_des": {
+      "table": "keywordtranslator",
+      "key": "keyword110_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword110_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword110_des]::[keyword#110]::[keyword#102]::[icon#currenthealth]::[keyword#111]:]"
+      }
+    },
+    "keywordtranslator#key:keyword110_name": {
+      "table": "keywordtranslator",
+      "key": "keyword110_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword110_name",
+      "cells": {
+        "format": "[keyword_format#110]"
+      }
+    },
+    "keywordtranslator#key:keyword111_des": {
+      "table": "keywordtranslator",
+      "key": "keyword111_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword111_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword111_des]::[keyword#111]::[icon#currenthealth]::[keyword#110]:]"
+      }
+    },
+    "keywordtranslator#key:keyword111_name": {
+      "table": "keywordtranslator",
+      "key": "keyword111_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword111_name",
+      "cells": {
+        "format": "[keyword_format#111]"
+      }
+    },
+    "keywordtranslator#key:keyword201_des": {
+      "table": "keywordtranslator",
+      "key": "keyword201_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword201_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword201_des]::[json.keyword_const.buff_201.ATKScale:P]::[icon#201]:]\r\n[:[keyword_format#remove_end_turn]::[json.keyword_const.buff_201.StackRemove]::[icon#201]:]"
+      }
+    },
+    "keywordtranslator#key:keyword201_name": {
+      "table": "keywordtranslator",
+      "key": "keyword201_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword201_name",
+      "cells": {
+        "format": "[keyword_format#201]"
+      }
+    },
+    "keywordtranslator#key:keyword202_des": {
+      "table": "keywordtranslator",
+      "key": "keyword202_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword202_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword202_des]::[icon#currenthealth]::[json.keyword_const.buff_202.HealthGainPercent:P]::[json.keyword_const.buff_202.StackRemove]::[icon#202]:]"
+      }
+    },
+    "keywordtranslator#key:keyword202_name": {
+      "table": "keywordtranslator",
+      "key": "keyword202_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword202_name",
+      "cells": {
+        "format": "[keyword_format#202]"
+      }
+    },
+    "keywordtranslator#key:keyword203_des": {
+      "table": "keywordtranslator",
+      "key": "keyword203_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword203_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword203_des]::[json.keyword_const.buff_203.ATKScale:P]::[icon#203]:]\r\n[:[keyword_format#remove_start_turn]::[json.keyword_const.buff_203.StackRemove]::[icon#203]:]"
+      }
+    },
+    "keywordtranslator#key:keyword203_name": {
+      "table": "keywordtranslator",
+      "key": "keyword203_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword203_name",
+      "cells": {
+        "format": "[keyword_format#203]"
+      }
+    },
+    "keywordtranslator#key:keyword204_des": {
+      "table": "keywordtranslator",
+      "key": "keyword204_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword204_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword204_des]::[json.keyword_const.buff_204.StackEnemyEvade]::[icon#204]::[json.keyword_const.buff_204.StackEnemyEvade]::[icon#204]::[json.keyword_const.buff_204.StackBossEvade]::[icon#204]:]"
+      }
+    },
+    "keywordtranslator#key:keyword204_name": {
+      "table": "keywordtranslator",
+      "key": "keyword204_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword204_name",
+      "cells": {
+        "format": "[keyword_format#204]"
+      }
+    },
+    "keywordtranslator#key:keyword205_des": {
+      "table": "keywordtranslator",
+      "key": "keyword205_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword205_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword205_des]::[keyword#110]::[json.keyword_const.buff_205.MaxHPScale:P]::[icon#maxhealth]::[icon#205]::[json.keyword_const.buff_205.StackRemove]::[icon#205]::[keyword#313]::[icon#205]:]"
+      }
+    },
+    "keywordtranslator#key:keyword205_name": {
+      "table": "keywordtranslator",
+      "key": "keyword205_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword205_name",
+      "cells": {
+        "format": "[keyword_format#205]"
+      }
+    },
+    "keywordtranslator#key:keyword206_des": {
+      "table": "keywordtranslator",
+      "key": "keyword206_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword206_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword206_des]::[json.keyword_const.buff_206.HAScale:P]::[icon#currenthealth]::[icon#206]::[json.keyword_const.buff_206.StackRemove]::[icon#206]:]"
+      }
+    },
+    "keywordtranslator#key:keyword206_name": {
+      "table": "keywordtranslator",
+      "key": "keyword206_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword206_name",
+      "cells": {
+        "format": "[keyword_format#206]"
+      }
+    },
+    "keywordtranslator#key:keyword207_des": {
+      "table": "keywordtranslator",
+      "key": "keyword207_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword207_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword207_des]::[icon#execute]:]"
+      }
+    },
+    "keywordtranslator#key:keyword207_name": {
+      "table": "keywordtranslator",
+      "key": "keyword207_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword207_name",
+      "cells": {
+        "format": "[keyword_format#207]"
+      }
+    },
+    "keywordtranslator#key:keyword208_des": {
+      "table": "keywordtranslator",
+      "key": "keyword208_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword208_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword208_des]::[json.keyword_const.buff_208.DEFScale:P]::[keyword#102]::[icon#208]::[json.keyword_const.buff_208.StackRemove]::[icon#208]:]"
+      }
+    },
+    "keywordtranslator#key:keyword208_name": {
+      "table": "keywordtranslator",
+      "key": "keyword208_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword208_name",
+      "cells": {
+        "format": "[keyword_format#208]"
+      }
+    },
+    "keywordtranslator#key:keyword209_des": {
+      "table": "keywordtranslator",
+      "key": "keyword209_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword209_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword209_des]::[json.keyword_const.buff_209.StackPrevent]::[keyword#302]::[json.keyword_const.buff_209.StackRemove]::[icon#209]:]"
+      }
+    },
+    "keywordtranslator#key:keyword209_name": {
+      "table": "keywordtranslator",
+      "key": "keyword209_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword209_name",
+      "cells": {
+        "format": "[keyword_format#209]"
+      }
+    },
+    "keywordtranslator#key:keyword210_des": {
+      "table": "keywordtranslator",
+      "key": "keyword210_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword210_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword209_des]::[json.keyword_const.buff_210.StackPrevent]::[keyword#301]::[json.keyword_const.buff_210.StackRemove]::[icon#210]:]"
+      }
+    },
+    "keywordtranslator#key:keyword210_name": {
+      "table": "keywordtranslator",
+      "key": "keyword210_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword210_name",
+      "cells": {
+        "format": "[keyword_format#210]"
+      }
+    },
+    "keywordtranslator#key:keyword211_des": {
+      "table": "keywordtranslator",
+      "key": "keyword211_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword211_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword211_des]::[json.keyword_const.buff_211.PassiveConsume.Stack]::[keyword#311]::[json.keyword_const.buff_211.PassiveConsume.Stack]::[keyword#311]::[json.keyword_const.buff_211.StackRemove]::[keyword#211]:]"
+      }
+    },
+    "keywordtranslator#key:keyword211_name": {
+      "table": "keywordtranslator",
+      "key": "keyword211_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword211_name",
+      "cells": {
+        "format": "[keyword_format#211]"
+      }
+    },
+    "keywordtranslator#key:keyword212_des": {
+      "table": "keywordtranslator",
+      "key": "keyword212_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword212_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword212_des]::[keyword#303]::[json.keyword_const.buff_212.StackFreeze]::[keyword#303]::[json.keyword_const.debuff_303.StackFreeze]:]"
+      }
+    },
+    "keywordtranslator#key:keyword212_name": {
+      "table": "keywordtranslator",
+      "key": "keyword212_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword212_name",
+      "cells": {
+        "format": "[keyword_format#212]"
+      }
+    },
+    "keywordtranslator#key:keyword213_des": {
+      "table": "keywordtranslator",
+      "key": "keyword213_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword213_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword213_des]::[json.keyword_const.buff_213.RetainPercent:P]::[keyword#102]::[icon#213]:]"
+      }
+    },
+    "keywordtranslator#key:keyword213_name": {
+      "table": "keywordtranslator",
+      "key": "keyword213_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword213_name",
+      "cells": {
+        "format": "[keyword_format#213]"
+      }
+    },
+    "keywordtranslator#key:keyword214_des": {
+      "table": "keywordtranslator",
+      "key": "keyword214_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword214_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword214_des]::[json.keyword_const.buff_214.StackStrengthGain]::[keyword#201]::[icon#214]:]"
+      }
+    },
+    "keywordtranslator#key:keyword214_name": {
+      "table": "keywordtranslator",
+      "key": "keyword214_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword214_name",
+      "cells": {
+        "format": "[keyword_format#214]"
+      }
+    },
+    "keywordtranslator#key:keyword215_des": {
+      "table": "keywordtranslator",
+      "key": "keyword215_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword215_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword215_des]::[json.keyword_const.buff_215.AdditionalDamagePercent:P]:]\r\n[:[keyword_format#remove_end_turn]::[json.keyword_const.buff_215.StackRemove]::[icon#215]:]"
+      }
+    },
+    "keywordtranslator#key:keyword215_name": {
+      "table": "keywordtranslator",
+      "key": "keyword215_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword215_name",
+      "cells": {
+        "format": "[keyword_format#215]"
+      }
+    },
+    "keywordtranslator#key:keyword216_des": {
+      "table": "keywordtranslator",
+      "key": "keyword216_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword216_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword216_des]::[icon#arrow]:]\r\n[:[keyword_format#remove_end_turn]::[json.keyword_const.buff_216.StackRemove]::[icon#216]:]"
+      }
+    },
+    "keywordtranslator#key:keyword216_name": {
+      "table": "keywordtranslator",
+      "key": "keyword216_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword216_name",
+      "cells": {
+        "format": "[keyword_format#216]"
+      }
+    },
+    "keywordtranslator#key:keyword217_des": {
+      "table": "keywordtranslator",
+      "key": "keyword217_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword217_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword217_des]::[icon#sword]::[icon#217]:]"
+      }
+    },
+    "keywordtranslator#key:keyword217_name": {
+      "table": "keywordtranslator",
+      "key": "keyword217_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword217_name",
+      "cells": {
+        "format": "[keyword_format#217]"
+      }
+    },
+    "keywordtranslator#key:keyword218_des": {
+      "table": "keywordtranslator",
+      "key": "keyword218_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword218_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword218_des]::[json.keyword_const.buff_218.StackInflict]::[keyword#301]:]"
+      }
+    },
+    "keywordtranslator#key:keyword218_name": {
+      "table": "keywordtranslator",
+      "key": "keyword218_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword218_name",
+      "cells": {
+        "format": "[keyword_format#218]"
+      }
+    },
+    "keywordtranslator#key:keyword219_des": {
+      "table": "keywordtranslator",
+      "key": "keyword219_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword219_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword219_des]::[json.keyword_const.buff_219.Item.DropAmount]::[item#1017]:]"
+      }
+    },
+    "keywordtranslator#key:keyword219_name": {
+      "table": "keywordtranslator",
+      "key": "keyword219_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword219_name",
+      "cells": {
+        "format": "[keyword_format#219]"
+      }
+    },
+    "keywordtranslator#key:keyword220_des": {
+      "table": "keywordtranslator",
+      "key": "keyword220_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword220_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword220_des]::[json.keyword_const.buff_220.HAScale:P]::[icon#220]::[icon#220]:]"
+      }
+    },
+    "keywordtranslator#key:keyword220_name": {
+      "table": "keywordtranslator",
+      "key": "keyword220_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword220_name",
+      "cells": {
+        "format": "[keyword_format#220]"
+      }
+    },
+    "keywordtranslator#key:keyword221_des": {
+      "table": "keywordtranslator",
+      "key": "keyword221_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword221_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword221_des]::[json.keyword_const.buff_221.Turn]:]"
+      }
+    },
+    "keywordtranslator#key:keyword221_name": {
+      "table": "keywordtranslator",
+      "key": "keyword221_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword221_name",
+      "cells": {
+        "format": "[keyword_format#221]"
+      }
+    },
+    "keywordtranslator#key:keyword223_des": {
+      "table": "keywordtranslator",
+      "key": "keyword223_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword223_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword223_des]::[json.keyword_const.buff_223.AmountEnemy]::[othername#character_1016_name]:]"
+      }
+    },
+    "keywordtranslator#key:keyword223_name": {
+      "table": "keywordtranslator",
+      "key": "keyword223_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword223_name",
+      "cells": {
+        "format": "[keyword_format#223]"
+      }
+    },
+    "keywordtranslator#key:keyword224_des": {
+      "table": "keywordtranslator",
+      "key": "keyword224_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword224_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword224_des]::[json.keyword_const.buff_224.ATKGain:P]:]"
+      }
+    },
+    "keywordtranslator#key:keyword224_name": {
+      "table": "keywordtranslator",
+      "key": "keyword224_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword224_name",
+      "cells": {
+        "format": "[keyword_format#224]"
+      }
+    },
+    "keywordtranslator#key:keyword225_des": {
+      "table": "keywordtranslator",
+      "key": "keyword225_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword225_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword225_des]::[json.keyword_const.buff_225.PercentHPLost:P]::[icon#currenthealth]::[json.keyword_const.buff_225.StackGain]::[keyword#201]:]"
+      }
+    },
+    "keywordtranslator#key:keyword225_name": {
+      "table": "keywordtranslator",
+      "key": "keyword225_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword225_name",
+      "cells": {
+        "format": "[keyword_format#225]"
+      }
+    },
+    "keywordtranslator#key:keyword226_des": {
+      "table": "keywordtranslator",
+      "key": "keyword226_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword226_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword226_des]::[json.keyword_const.buff_226.PercentHPLost:P]::[icon#maxhealth]:]"
+      }
+    },
+    "keywordtranslator#key:keyword226_name": {
+      "table": "keywordtranslator",
+      "key": "keyword226_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword226_name",
+      "cells": {
+        "format": "[keyword_format#226]"
+      }
+    },
+    "keywordtranslator#key:keyword228_des": {
+      "table": "keywordtranslator",
+      "key": "keyword228_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword228_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword228_des]::[json.keyword_const.buff_228.TurnRequire]::[icon#currenthealth]:]"
+      }
+    },
+    "keywordtranslator#key:keyword228_name": {
+      "table": "keywordtranslator",
+      "key": "keyword228_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword228_name",
+      "cells": {
+        "format": "[keyword_format#228]"
+      }
+    },
+    "keywordtranslator#key:keyword229_des": {
+      "table": "keywordtranslator",
+      "key": "keyword229_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword229_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword229_des]::[icon#currenthealth]:]"
+      }
+    },
+    "keywordtranslator#key:keyword229_name": {
+      "table": "keywordtranslator",
+      "key": "keyword229_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword229_name",
+      "cells": {
+        "format": "[keyword_format#229]"
+      }
+    },
+    "keywordtranslator#key:keyword230_des": {
+      "table": "keywordtranslator",
+      "key": "keyword230_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword230_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword230_des]::[json.keyword_const.buff_230.PercentReduce:P]:]"
+      }
+    },
+    "keywordtranslator#key:keyword230_name": {
+      "table": "keywordtranslator",
+      "key": "keyword230_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword230_name",
+      "cells": {
+        "format": "[keyword_format#230]"
+      }
+    },
+    "keywordtranslator#key:keyword231_des": {
+      "table": "keywordtranslator",
+      "key": "keyword231_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword231_des",
+      "cells": {
+        "format": "[keyword_format#keyword231_des]"
+      }
+    },
+    "keywordtranslator#key:keyword231_name": {
+      "table": "keywordtranslator",
+      "key": "keyword231_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword231_name",
+      "cells": {
+        "format": "[keyword_format#231]"
+      }
+    },
+    "keywordtranslator#key:keyword232_des": {
+      "table": "keywordtranslator",
+      "key": "keyword232_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword232_des",
+      "cells": {
+        "format": "[keyword_format#keyword232_des]"
+      }
+    },
+    "keywordtranslator#key:keyword232_name": {
+      "table": "keywordtranslator",
+      "key": "keyword232_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword232_name",
+      "cells": {
+        "format": "[keyword_format#232]"
+      }
+    },
+    "keywordtranslator#key:keyword233_des": {
+      "table": "keywordtranslator",
+      "key": "keyword233_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword233_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword233_des]::[json.keyword_const.buff_233.PercentHP:P]::[icon#currenthealth]:]"
+      }
+    },
+    "keywordtranslator#key:keyword233_name": {
+      "table": "keywordtranslator",
+      "key": "keyword233_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword233_name",
+      "cells": {
+        "format": "[keyword_format#233]"
+      }
+    },
+    "keywordtranslator#key:keyword234_des": {
+      "table": "keywordtranslator",
+      "key": "keyword234_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword234_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword234_des]::[json.keyword_const.buff_234.ATKScale:P]::[json.keyword_const.buff_234.StackRemove]::[icon#234]:]"
+      }
+    },
+    "keywordtranslator#key:keyword234_name": {
+      "table": "keywordtranslator",
+      "key": "keyword234_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword234_name",
+      "cells": {
+        "format": "[keyword_format#234]"
+      }
+    },
+    "keywordtranslator#key:keyword235_des": {
+      "table": "keywordtranslator",
+      "key": "keyword235_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword235_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword235_des]::[icon#currenthealth]::[json.keyword_const.buff_235.HPRemain:P]::[icon#maxhealth]::[json.keyword_const.buff_235.StackGain]::[icon#235]:]"
+      }
+    },
+    "keywordtranslator#key:keyword235_name": {
+      "table": "keywordtranslator",
+      "key": "keyword235_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword235_name",
+      "cells": {
+        "format": "[keyword_format#235]"
+      }
+    },
+    "keywordtranslator#key:keyword236_des": {
+      "table": "keywordtranslator",
+      "key": "keyword236_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword236_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword236_des]::[json.keyword_const.buff_236.Stat.Percent:P]:]\r\n[:[keyword_format#remove_end_turn]::[json.keyword_const.buff_236.StackRemove]::[icon#236]:]"
+      }
+    },
+    "keywordtranslator#key:keyword236_name": {
+      "table": "keywordtranslator",
+      "key": "keyword236_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword236_name",
+      "cells": {
+        "format": "[keyword_format#236]"
+      }
+    },
+    "keywordtranslator#key:keyword237_des": {
+      "table": "keywordtranslator",
+      "key": "keyword237_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword237_des",
+      "cells": {
+        "format": "[:[keyword_format#inflict_attacker]::[json.keyword_const.buff_237.PercentHPLost:P]::[icon#currenthealth]::[json.keyword_const.buff_237.PassiveStackInflict]::[keyword#301]:]"
+      }
+    },
+    "keywordtranslator#key:keyword237_name": {
+      "table": "keywordtranslator",
+      "key": "keyword237_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword237_name",
+      "cells": {
+        "format": "[keyword_format#237]"
+      }
+    },
+    "keywordtranslator#key:keyword238_des": {
+      "table": "keywordtranslator",
+      "key": "keyword238_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword238_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword238_des]::[keyword#303]::[json.keyword_const.buff_238.PassiveStack]::[keyword#208]:]"
+      }
+    },
+    "keywordtranslator#key:keyword238_name": {
+      "table": "keywordtranslator",
+      "key": "keyword238_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword238_name",
+      "cells": {
+        "format": "[keyword_format#238]"
+      }
+    },
+    "keywordtranslator#key:keyword239_des": {
+      "table": "keywordtranslator",
+      "key": "keyword239_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword239_des",
+      "cells": {
+        "format": "[:[keyword_format#inflict_attacker]::[json.keyword_const.buff_239.PercentHPLost:P]::[icon#currenthealth]::[json.keyword_const.buff_239.PassiveStackInflict]::[keyword#302]:]"
+      }
+    },
+    "keywordtranslator#key:keyword239_name": {
+      "table": "keywordtranslator",
+      "key": "keyword239_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword239_name",
+      "cells": {
+        "format": "[keyword_format#239]"
+      }
+    },
+    "keywordtranslator#key:keyword240_des": {
+      "table": "keywordtranslator",
+      "key": "keyword240_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword240_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword240_des]::[json.keyword_const.buff_240.Item.DropAmount]::[item#1009]::[icon#gold]::[json.keyword_const.buff_240.PassiveStackInflict1]::[keyword#201]::[json.keyword_const.buff_240.PassiveStackInflict2]::[keyword#306]:]"
+      }
+    },
+    "keywordtranslator#key:keyword240_name": {
+      "table": "keywordtranslator",
+      "key": "keyword240_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword240_name",
+      "cells": {
+        "format": "[keyword_format#240]"
+      }
+    },
+    "keywordtranslator#key:keyword241_des": {
+      "table": "keywordtranslator",
+      "key": "keyword241_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword241_des",
+      "cells": {
+        "format": "[:[keyword_format#inflict_attacker]::[json.keyword_const.buff_241.PercentHPLost:P]::[icon#currenthealth]::[json.keyword_const.buff_241.PassiveStackInflict]::[keyword#311]:]"
+      }
+    },
+    "keywordtranslator#key:keyword241_name": {
+      "table": "keywordtranslator",
+      "key": "keyword241_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword241_name",
+      "cells": {
+        "format": "[keyword_format#241]"
+      }
+    },
+    "keywordtranslator#key:keyword242_des": {
+      "table": "keywordtranslator",
+      "key": "keyword242_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword242_des",
+      "cells": {
+        "format": "[:[keyword_format#inflict_attacker]::[json.keyword_const.buff_242.PercentHPLost:P]::[icon#currenthealth]::[json.keyword_const.buff_242.PassiveStackInflict]::[keyword#303]:]"
+      }
+    },
+    "keywordtranslator#key:keyword242_name": {
+      "table": "keywordtranslator",
+      "key": "keyword242_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword242_name",
+      "cells": {
+        "format": "[keyword_format#242]"
+      }
+    },
+    "keywordtranslator#key:keyword243_des": {
+      "table": "keywordtranslator",
+      "key": "keyword243_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword243_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword243_des]::[icon#currenthealth]::[icon#maxhealth]::[json.keyword_const.buff_243.PercentHP:P]::[keyword#244]::[json.keyword_const.buff_243.TurnCount]:]"
+      }
+    },
+    "keywordtranslator#key:keyword243_name": {
+      "table": "keywordtranslator",
+      "key": "keyword243_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword243_name",
+      "cells": {
+        "format": "[keyword_format#243]"
+      }
+    },
+    "keywordtranslator#key:keyword244_des": {
+      "table": "keywordtranslator",
+      "key": "keyword244_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword244_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword244_des]::[json.keyword_const.buff_244.HealthStack]::[json.keyword_const.buff_244.StackRemove]::[json.keyword_const.buff_244.HPGain:P]::[icon#maxhealth]::[json.keyword_const.buff_244.StackRemove]::[keyword#303]::[json.keyword_const.buff_244.StackGain]:]"
+      }
+    },
+    "keywordtranslator#key:keyword244_name": {
+      "table": "keywordtranslator",
+      "key": "keyword244_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword244_name",
+      "cells": {
+        "format": "[keyword_format#244]"
+      }
+    },
+    "keywordtranslator#key:keyword245_des": {
+      "table": "keywordtranslator",
+      "key": "keyword245_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword245_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword245_des]::[icon#245]::[json.keyword_const.buff_245.MaxHPScale:P]::[icon#maxhealth]::[icon#245]:]"
+      }
+    },
+    "keywordtranslator#key:keyword245_name": {
+      "table": "keywordtranslator",
+      "key": "keyword245_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword245_name",
+      "cells": {
+        "format": "[keyword_format#245]"
+      }
+    },
+    "keywordtranslator#key:keyword246_des": {
+      "table": "keywordtranslator",
+      "key": "keyword246_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword246_des",
+      "cells": {
+        "format": "[:[keyword_format#always_has]::[json.keyword_const.buff_246.PassiveStackInflict1]::[keyword#201]::[json.keyword_const.buff_246.PassiveStackInflict2]::[keyword#306]::[json.keyword_const.buff_246.PassiveStackInflict3]::[keyword#214]:]\r\n[:[keyword_format#turn_thorn_stance]::[json.keyword_const.buff_246.PercentHPLost:P]::[icon#maxhealth]::[keyword#246]::[keyword#247]:]"
+      }
+    },
+    "keywordtranslator#key:keyword246_name": {
+      "table": "keywordtranslator",
+      "key": "keyword246_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword246_name",
+      "cells": {
+        "format": "[keyword_format#246]"
+      }
+    },
+    "keywordtranslator#key:keyword247_des": {
+      "table": "keywordtranslator",
+      "key": "keyword247_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword247_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.keyword_const.buff_247.PassiveStackInflict4]::[keyword#207]:]\r\n[:[keyword_format#always_has]::[json.keyword_const.buff_247.PassiveStackInflict1]::[keyword#203]::[json.keyword_const.buff_247.PassiveStackInflict2]::[keyword#208]::[json.keyword_const.buff_247.PassiveStackInflict3]::[keyword#206]:]\r\n[:[keyword_format#turn_fang_stance]::[icon#currenthealth]::[keyword#246]::[keyword#247]:]"
+      }
+    },
+    "keywordtranslator#key:keyword247_name": {
+      "table": "keywordtranslator",
+      "key": "keyword247_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword247_name",
+      "cells": {
+        "format": "[keyword_format#247]"
+      }
+    },
+    "keywordtranslator#key:keyword248_des": {
+      "table": "keywordtranslator",
+      "key": "keyword248_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword248_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword248_des]::[icon#currenthealth]::[json.keyword_const.buff_248.StackInflict]::[keyword#301]:]"
+      }
+    },
+    "keywordtranslator#key:keyword248_name": {
+      "table": "keywordtranslator",
+      "key": "keyword248_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword248_name",
+      "cells": {
+        "format": "[keyword_format#248]"
+      }
+    },
+    "keywordtranslator#key:keyword249_des": {
+      "table": "keywordtranslator",
+      "key": "keyword249_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword249_des",
+      "cells": {
+        "format": "[keyword_format#249]"
+      }
+    },
+    "keywordtranslator#key:keyword249_name": {
+      "table": "keywordtranslator",
+      "key": "keyword249_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword249_name",
+      "cells": {
+        "format": "[keyword_format#249]"
+      }
+    },
+    "keywordtranslator#key:keyword250_des": {
+      "table": "keywordtranslator",
+      "key": "keyword250_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword250_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword250_des]::[icon#attack]::[json.keyword_const.buff_250.BaseATKScale:P]::[json.keyword_const.buff_250.StackATKScale:P]::[keyword#302]::[json.keyword_const.buff_250.StackRemove]::[icon#250]:]"
+      }
+    },
+    "keywordtranslator#key:keyword250_name": {
+      "table": "keywordtranslator",
+      "key": "keyword250_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword250_name",
+      "cells": {
+        "format": "[keyword_format#250]"
+      }
+    },
+    "keywordtranslator#key:keyword251_des": {
+      "table": "keywordtranslator",
+      "key": "keyword251_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword251_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword251_des]::[keyword#302]::[icon#currenthealth]::[json.keyword_const.buff_251.PassiveCount.Stack]::[keyword#302]::[json.keyword_const.buff_251.Passive1.Stack]::[keyword#208]::[json.keyword_const.buff_251.Passive2.Stack]::[keyword#201]::[json.keyword_const.buff_251.Passive3.Stack]::[keyword#250]::[json.keyword_const.buff_251.Passive4.Stack]::[keyword#214]:]"
+      }
+    },
+    "keywordtranslator#key:keyword251_name": {
+      "table": "keywordtranslator",
+      "key": "keyword251_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword251_name",
+      "cells": {
+        "format": "[keyword_format#251]"
+      }
+    },
+    "keywordtranslator#key:keyword252_des": {
+      "table": "keywordtranslator",
+      "key": "keyword252_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword252_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword252_des]::[icon#magic]::[keyword#255]::[json.keyword_const.buff_252.StackRemove]::[icon#252]:]"
+      }
+    },
+    "keywordtranslator#key:keyword252_name": {
+      "table": "keywordtranslator",
+      "key": "keyword252_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword252_name",
+      "cells": {
+        "format": "[keyword_format#252]"
+      }
+    },
+    "keywordtranslator#key:keyword253_des": {
+      "table": "keywordtranslator",
+      "key": "keyword253_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword253_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword253_des]::[json.keyword_const.buff_253.Stack]::[keyword#255]::[icon#253]:]"
+      }
+    },
+    "keywordtranslator#key:keyword253_name": {
+      "table": "keywordtranslator",
+      "key": "keyword253_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword253_name",
+      "cells": {
+        "format": "[keyword_format#253]"
+      }
+    },
+    "keywordtranslator#key:keyword254_des": {
+      "table": "keywordtranslator",
+      "key": "keyword254_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword254_des",
+      "cells": {
+        "format": "[:[spell_format#spell_des_14]::[keyword#301]::[keyword#302]::[keyword#311]::[json.keyword_const.buff_254.PercentStackRemove:P]:]"
+      }
+    },
+    "keywordtranslator#key:keyword254_name": {
+      "table": "keywordtranslator",
+      "key": "keyword254_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword254_name",
+      "cells": {
+        "format": "[keyword_format#254]"
+      }
+    },
+    "keywordtranslator#key:keyword255_des": {
+      "table": "keywordtranslator",
+      "key": "keyword255_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword255_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword255_des]::[icon#magic]::[icon#255]::[icon#255]:]"
+      }
+    },
+    "keywordtranslator#key:keyword255_name": {
+      "table": "keywordtranslator",
+      "key": "keyword255_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword255_name",
+      "cells": {
+        "format": "[keyword_format#255]"
+      }
+    },
+    "keywordtranslator#key:keyword256_des": {
+      "table": "keywordtranslator",
+      "key": "keyword256_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword256_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword256_des]::[keyword#110]::[keyword#111]::[keyword#310]::[json.keyword_const.buff_256.StackRemove]::[keyword#310]:]"
+      }
+    },
+    "keywordtranslator#key:keyword256_name": {
+      "table": "keywordtranslator",
+      "key": "keyword256_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword256_name",
+      "cells": {
+        "format": "[keyword_format#256]"
+      }
+    },
+    "keywordtranslator#key:keyword257_des": {
+      "table": "keywordtranslator",
+      "key": "keyword257_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword257_des",
+      "cells": {
+        "format": "[:[item_format#magic_broom]::[item#1177]:]"
+      }
+    },
+    "keywordtranslator#key:keyword257_name": {
+      "table": "keywordtranslator",
+      "key": "keyword257_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword257_name",
+      "cells": {
+        "format": "[keyword_format#257]"
+      }
+    },
+    "keywordtranslator#key:keyword301_des": {
+      "table": "keywordtranslator",
+      "key": "keyword301_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword301_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword301_des]::[keyword#103]::[json.keyword_const.debuff_301.HPLost:P]::[icon#maxhealth]::[icon#301]::[json.keyword_const.debuff_301.StackRemove]::[icon#301]:]"
+      }
+    },
+    "keywordtranslator#key:keyword301_name": {
+      "table": "keywordtranslator",
+      "key": "keyword301_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword301_name",
+      "cells": {
+        "format": "[keyword_format#301]"
+      }
+    },
+    "keywordtranslator#key:keyword302_des": {
+      "table": "keywordtranslator",
+      "key": "keyword302_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword302_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword302_des]::[json.keyword_const.debuff_302.HPToDamage:P]::[icon#maxhealth]::[icon#302]::[json.keyword_const.debuff_302.StackRemove]::[icon#302]:]"
+      }
+    },
+    "keywordtranslator#key:keyword302_name": {
+      "table": "keywordtranslator",
+      "key": "keyword302_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword302_name",
+      "cells": {
+        "format": "[keyword_format#302]"
+      }
+    },
+    "keywordtranslator#key:keyword303_des": {
+      "table": "keywordtranslator",
+      "key": "keyword303_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword303_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword303_des]::[json.keyword_const.debuff_303.StackFreeze]::[icon#303]::[icon#303]:]"
+      }
+    },
+    "keywordtranslator#key:keyword303_name": {
+      "table": "keywordtranslator",
+      "key": "keyword303_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword303_name",
+      "cells": {
+        "format": "[keyword_format#303]"
+      }
+    },
+    "keywordtranslator#key:keyword304_des": {
+      "table": "keywordtranslator",
+      "key": "keyword304_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword304_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword304_des]::[json.keyword_const.debuff_304.TurnCount]:]"
+      }
+    },
+    "keywordtranslator#key:keyword304_name": {
+      "table": "keywordtranslator",
+      "key": "keyword304_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword304_name",
+      "cells": {
+        "format": "[keyword_format#304]"
+      }
+    },
+    "keywordtranslator#key:keyword305_des": {
+      "table": "keywordtranslator",
+      "key": "keyword305_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword305_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword305_des]::[json.keyword_const.debuff_305.ATKScale:P]::[icon#305]:]\r\n[:[keyword_format#remove_end_turn]::[json.keyword_const.debuff_305.StackRemove]::[icon#305]:]"
+      }
+    },
+    "keywordtranslator#key:keyword305_name": {
+      "table": "keywordtranslator",
+      "key": "keyword305_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword305_name",
+      "cells": {
+        "format": "[keyword_format#305]"
+      }
+    },
+    "keywordtranslator#key:keyword306_des": {
+      "table": "keywordtranslator",
+      "key": "keyword306_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword306_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword306_des]::[json.keyword_const.debuff_306.PercentAdditional:P]::[icon#306]:]"
+      }
+    },
+    "keywordtranslator#key:keyword306_name": {
+      "table": "keywordtranslator",
+      "key": "keyword306_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword306_name",
+      "cells": {
+        "format": "[keyword_format#306]"
+      }
+    },
+    "keywordtranslator#key:keyword307_des": {
+      "table": "keywordtranslator",
+      "key": "keyword307_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword307_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword307_des]::[icon#attack]::[json.keyword_const.debuff_307.HPLost:P]::[icon#currenthealth]::[icon#307]::[icon#307]:]"
+      }
+    },
+    "keywordtranslator#key:keyword307_name": {
+      "table": "keywordtranslator",
+      "key": "keyword307_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword307_name",
+      "cells": {
+        "format": "[keyword_format#307]"
+      }
+    },
+    "keywordtranslator#key:keyword308_des": {
+      "table": "keywordtranslator",
+      "key": "keyword308_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword308_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword308_des]::[json.keyword_const.debuff_308.ATKScale:P]::[json.keyword_const.debuff_308.Timer]:]"
+      }
+    },
+    "keywordtranslator#key:keyword308_name": {
+      "table": "keywordtranslator",
+      "key": "keyword308_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword308_name",
+      "cells": {
+        "format": "[keyword_format#308]"
+      }
+    },
+    "keywordtranslator#key:keyword309_des": {
+      "table": "keywordtranslator",
+      "key": "keyword309_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword309_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword309_des]::[icon#309]::[json.keyword_const.debuff_309.DamageShare:P]::[icon#309]:]\r\n[:[keyword_format#remove_end_turn]::[json.keyword_const.debuff_309.StackRemove]::[icon#309]:]"
+      }
+    },
+    "keywordtranslator#key:keyword309_name": {
+      "table": "keywordtranslator",
+      "key": "keyword309_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword309_name",
+      "cells": {
+        "format": "[keyword_format#309]"
+      }
+    },
+    "keywordtranslator#key:keyword310_des": {
+      "table": "keywordtranslator",
+      "key": "keyword310_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword310_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword310_des]::[keyword#111]::[json.keyword_const.debuff_310.MaxHPScale:P]::[icon#maxhealth]::[icon#310]:]"
+      }
+    },
+    "keywordtranslator#key:keyword310_name": {
+      "table": "keywordtranslator",
+      "key": "keyword310_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword310_name",
+      "cells": {
+        "format": "[keyword_format#310]"
+      }
+    },
+    "keywordtranslator#key:keyword311_des": {
+      "table": "keywordtranslator",
+      "key": "keyword311_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword311_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword311_des]::[json.keyword_const.debuff_311.HPToDamage:P]::[icon#currenthealth]::[icon#311]::[json.keyword_const.debuff_311.StackRemove]::[icon#311]:]"
+      }
+    },
+    "keywordtranslator#key:keyword311_name": {
+      "table": "keywordtranslator",
+      "key": "keyword311_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword311_name",
+      "cells": {
+        "format": "[keyword_format#311]"
+      }
+    },
+    "keywordtranslator#key:keyword312_des": {
+      "table": "keywordtranslator",
+      "key": "keyword312_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword312_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword312_des]::[keyword#302]::[json.keyword_const.debuff_312.SufferAmount]::[keyword#302]::[icon#312]::[icon#312]:]"
+      }
+    },
+    "keywordtranslator#key:keyword312_name": {
+      "table": "keywordtranslator",
+      "key": "keyword312_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword312_name",
+      "cells": {
+        "format": "[keyword_format#312]"
+      }
+    },
+    "keywordtranslator#key:keyword313_des": {
+      "table": "keywordtranslator",
+      "key": "keyword313_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword313_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword313_des]::[json.keyword_const.debuff_313.StackWork]::[icon#313]::[json.keyword_const.debuff_313.StackWork]::[icon#313]:]"
+      }
+    },
+    "keywordtranslator#key:keyword313_name": {
+      "table": "keywordtranslator",
+      "key": "keyword313_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword313_name",
+      "cells": {
+        "format": "[keyword_format#313]"
+      }
+    },
+    "keywordtranslator#key:keyword314_des": {
+      "table": "keywordtranslator",
+      "key": "keyword314_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword314_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword314_des]::[icon#314]::[json.keyword_const.debuff_314.StackRemove]::[keyword#201]::[icon#314]:]"
+      }
+    },
+    "keywordtranslator#key:keyword314_name": {
+      "table": "keywordtranslator",
+      "key": "keyword314_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword314_name",
+      "cells": {
+        "format": "[keyword_format#314]"
+      }
+    },
+    "keywordtranslator#key:keyword315_des": {
+      "table": "keywordtranslator",
+      "key": "keyword315_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword315_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword315_des]::[json.keyword_const.debuff_315.StackRemove]::[icon#315]:]"
+      }
+    },
+    "keywordtranslator#key:keyword315_name": {
+      "table": "keywordtranslator",
+      "key": "keyword315_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword315_name",
+      "cells": {
+        "format": "[keyword_format#315]"
+      }
+    },
+    "keywordtranslator#key:keyword316_des": {
+      "table": "keywordtranslator",
+      "key": "keyword316_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword316_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword316_des]::[json.keyword_const.debuff_316.CoinGain]::[icon#coin]:]"
+      }
+    },
+    "keywordtranslator#key:keyword316_name": {
+      "table": "keywordtranslator",
+      "key": "keyword316_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword316_name",
+      "cells": {
+        "format": "[keyword_format#316]"
+      }
+    },
+    "keywordtranslator#key:keyword317_des": {
+      "table": "keywordtranslator",
+      "key": "keyword317_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword317_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword317_des]::[json.keyword_const.debuff_317.PercentHP:P]::[icon#maxhealth]::[json.keyword_const.debuff_317.Item.DropAmount]::[item#1126]:]"
+      }
+    },
+    "keywordtranslator#key:keyword317_name": {
+      "table": "keywordtranslator",
+      "key": "keyword317_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword317_name",
+      "cells": {
+        "format": "[keyword_format#317]"
+      }
+    },
+    "keywordtranslator#key:keyword318_des": {
+      "table": "keywordtranslator",
+      "key": "keyword318_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword318_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword318_des]::[icon#318]::[keyword#103]::[json.keyword_const.debuff_318.PercentHP:P]::[icon#currenthealth]:]\r\n[:[keyword_format#remove_end_turn]::[json.keyword_const.debuff_318.StackRemove]::[icon#318]:]"
+      }
+    },
+    "keywordtranslator#key:keyword318_name": {
+      "table": "keywordtranslator",
+      "key": "keyword318_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword318_name",
+      "cells": {
+        "format": "[keyword_format#318]"
+      }
+    },
+    "keywordtranslator#key:keyword319_des": {
+      "table": "keywordtranslator",
+      "key": "keyword319_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword319_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword319_des]::[json.keyword_const.debuff_319.MissChance:P]::[json.keyword_const.debuff_319.StackRemove]::[keyword#319]::[json.keyword_const.debuff_319.Passive.MissChance:P]::[keyword#310]:]"
+      }
+    },
+    "keywordtranslator#key:keyword319_name": {
+      "table": "keywordtranslator",
+      "key": "keyword319_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword319_name",
+      "cells": {
+        "format": "[keyword_format#319]"
+      }
+    },
+    "keywordtranslator#key:keyword320_des": {
+      "table": "keywordtranslator",
+      "key": "keyword320_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword320_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword320_des]::[json.keyword_const.debuff_320.Turn]::[json.keyword_const.debuff_320.PercentHP:P]::[icon#maxhealth]:]"
+      }
+    },
+    "keywordtranslator#key:keyword320_name": {
+      "table": "keywordtranslator",
+      "key": "keyword320_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword320_name",
+      "cells": {
+        "format": "[keyword_format#320]"
+      }
+    },
+    "keywordtranslator#key:keyword321_des": {
+      "table": "keywordtranslator",
+      "key": "keyword321_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword321_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword321_des]::[json.keyword_const.debuff_321.Stat.Percent:P]::[keyword#102]::[icon#321]::[json.keyword_const.debuff_321.StackRemove]::[icon#321]:]\r\n"
+      }
+    },
+    "keywordtranslator#key:keyword321_name": {
+      "table": "keywordtranslator",
+      "key": "keyword321_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword321_name",
+      "cells": {
+        "format": "[keyword_format#321]"
+      }
+    },
+    "keywordtranslator#key:keyword322_des": {
+      "table": "keywordtranslator",
+      "key": "keyword322_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword322_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword322_des]::[json.keyword_const.debuff_322.PassiveStack1]::[keyword#245]::[json.keyword_const.debuff_322.PassiveStackInflict2]::[keyword#306]:]"
+      }
+    },
+    "keywordtranslator#key:keyword322_name": {
+      "table": "keywordtranslator",
+      "key": "keyword322_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword322_name",
+      "cells": {
+        "format": "[keyword_format#322]"
+      }
+    },
+    "keywordtranslator#key:keyword323_des": {
+      "table": "keywordtranslator",
+      "key": "keyword323_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword323_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword323_des]::[json.keyword_const.debuff_323.PercentTakeDamage:P]::[keyword#103]::[keyword#323]::[json.keyword_const.debuff_323.StackRemove]::[icon#323]:]"
+      }
+    },
+    "keywordtranslator#key:keyword323_name": {
+      "table": "keywordtranslator",
+      "key": "keyword323_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword323_name",
+      "cells": {
+        "format": "[keyword_format#323]"
+      }
+    },
+    "keywordtranslator#key:keyword325_des": {
+      "table": "keywordtranslator",
+      "key": "keyword325_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword325_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword325_des]::[keyword#303]::[json.keyword_const.debuff_325.StackRemove]::[icon#325]:]"
+      }
+    },
+    "keywordtranslator#key:keyword325_name": {
+      "table": "keywordtranslator",
+      "key": "keyword325_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword325_name",
+      "cells": {
+        "format": "[keyword_format#325]"
+      }
+    },
+    "keywordtranslator#key:keyword326_des": {
+      "table": "keywordtranslator",
+      "key": "keyword326_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword326_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword326_des]::[json.keyword_const.debuff_326.HPToDamage:P]::[icon#maxhealth]::[keyword#326]::[json.keyword_const.debuff_326.StackRemove]::[icon#326]:]"
+      }
+    },
+    "keywordtranslator#key:keyword326_name": {
+      "table": "keywordtranslator",
+      "key": "keyword326_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword326_name",
+      "cells": {
+        "format": "[keyword_format#326]"
+      }
+    },
+    "keywordtranslator#key:keyword501_des": {
+      "table": "keywordtranslator",
+      "key": "keyword501_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword501_des",
+      "cells": {
+        "format": "[keyword_format#keyword501_des]"
+      }
+    },
+    "keywordtranslator#key:keyword501_name": {
+      "table": "keywordtranslator",
+      "key": "keyword501_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword501_name",
+      "cells": {
+        "format": "[keyword_format#501]"
+      }
+    },
+    "keywordtranslator#key:keyword502_des": {
+      "table": "keywordtranslator",
+      "key": "keyword502_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword502_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword503_des]::[json.keyword_const.item_effect_502.StackInflict]::[keyword#302]::[json.keyword_const.item_effect_502.StackSuffer]::[keyword#302]:]\r\n[:[keyword_format#keyword502_des]::[json.keyword_const.item_effect_502.Turn]::[icon#502]:]"
+      }
+    },
+    "keywordtranslator#key:keyword502_name": {
+      "table": "keywordtranslator",
+      "key": "keyword502_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword502_name",
+      "cells": {
+        "format": "[keyword_format#502]"
+      }
+    },
+    "keywordtranslator#key:keyword503_des": {
+      "table": "keywordtranslator",
+      "key": "keyword503_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword503_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword503_des]::[json.keyword_const.item_effect_503.StackInflict]::[keyword#301]::[json.keyword_const.item_effect_503.StackInflictSelf]::[keyword#301]:]"
+      }
+    },
+    "keywordtranslator#key:keyword503_name": {
+      "table": "keywordtranslator",
+      "key": "keyword503_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword503_name",
+      "cells": {
+        "format": "[keyword_format#503]"
+      }
+    },
+    "keywordtranslator#key:keyword504_des": {
+      "table": "keywordtranslator",
+      "key": "keyword504_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword504_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword503_des]::[json.keyword_const.item_effect_504.StackInflict]::[keyword#311]::[json.keyword_const.item_effect_504.StackInflictSelf]::[keyword#311]:]"
+      }
+    },
+    "keywordtranslator#key:keyword504_name": {
+      "table": "keywordtranslator",
+      "key": "keyword504_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword504_name",
+      "cells": {
+        "format": "[keyword_format#504]"
+      }
+    },
+    "keywordtranslator#key:keyword505_des": {
+      "table": "keywordtranslator",
+      "key": "keyword505_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword505_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword503_des]::[json.keyword_const.item_effect_505.StackInflict]::[keyword#303]::[json.keyword_const.item_effect_505.StackInflictSelf]::[keyword#303]:]"
+      }
+    },
+    "keywordtranslator#key:keyword505_name": {
+      "table": "keywordtranslator",
+      "key": "keyword505_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword505_name",
+      "cells": {
+        "format": "[keyword_format#505]"
+      }
+    },
+    "keywordtranslator#key:keyword506_des": {
+      "table": "keywordtranslator",
+      "key": "keyword506_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword506_des",
+      "cells": {
+        "format": "[keyword_format#keyword506_des]"
+      }
+    },
+    "keywordtranslator#key:keyword507_des": {
+      "table": "keywordtranslator",
+      "key": "keyword507_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword507_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword507_des]::[json.keyword_const.item_effect_507.SizeScale:P]:]"
+      }
+    },
+    "keywordtranslator#key:keyword508_des": {
+      "table": "keywordtranslator",
+      "key": "keyword508_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword508_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword508_des]::[json.keyword_const.item_effect_508.SizeScale:P]:]"
+      }
+    },
+    "keywordtranslator#key:keyword509_des": {
+      "table": "keywordtranslator",
+      "key": "keyword509_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword509_des",
+      "cells": {
+        "format": "[keyword_format#keyword509_des]"
+      }
+    },
+    "keywordtranslator#key:keyword510_des": {
+      "table": "keywordtranslator",
+      "key": "keyword510_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword510_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword510_des]::[keyword#103]:]"
+      }
+    },
+    "keywordtranslator#key:keyword511_des": {
+      "table": "keywordtranslator",
+      "key": "keyword511_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword511_des",
+      "cells": {
+        "format": "[keyword_format#keyword511_des]"
+      }
+    },
+    "keywordtranslator#key:keyword512_des": {
+      "table": "keywordtranslator",
+      "key": "keyword512_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword512_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword512_des]:]"
+      }
+    },
+    "keywordtranslator#key:keyword513_des": {
+      "table": "keywordtranslator",
+      "key": "keyword513_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword513_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword513_des]:]"
+      }
+    },
+    "keywordtranslator#key:keyword514_des": {
+      "table": "keywordtranslator",
+      "key": "keyword514_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword514_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword514_des]:]"
+      }
+    },
+    "keywordtranslator#key:keyword515_des": {
+      "table": "keywordtranslator",
+      "key": "keyword515_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword515_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword503_des]::[json.keyword_const.item_effect_515.StackInflict]::[keyword#310]::[json.keyword_const.item_effect_515.StackInflictSelf]::[keyword#310]:]"
+      }
+    },
+    "keywordtranslator#key:keyword515_name": {
+      "table": "keywordtranslator",
+      "key": "keyword515_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword515_name",
+      "cells": {
+        "format": "[keyword_format#515]"
+      }
+    },
+    "keywordtranslator#key:keyword516_des": {
+      "table": "keywordtranslator",
+      "key": "keyword516_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword516_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword516_des]::[keyword#311]:]"
+      }
+    },
+    "keywordtranslator#key:keyword517_des": {
+      "table": "keywordtranslator",
+      "key": "keyword517_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword517_des",
+      "cells": {
+        "format": "[:[item_format#fire_cannot_destroy]::[keyword#502]:]"
+      }
+    },
+    "keywordtranslator#key:keyword518_des": {
+      "table": "keywordtranslator",
+      "key": "keyword518_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword518_des",
+      "cells": {
+        "format": "[:[keyword_format#keyword503_des]::[json.keyword_const.item_effect_518.StackInflict]::[keyword#313]::[json.keyword_const.item_effect_518.StackInflictSelf]::[keyword#313]:]"
+      }
+    },
+    "keywordtranslator#key:keyword518_name": {
+      "table": "keywordtranslator",
+      "key": "keyword518_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword518_name",
+      "cells": {
+        "format": "[keyword_format#518]"
+      }
+    },
+    "keywordtranslator#key:keyword519_des": {
+      "table": "keywordtranslator",
+      "key": "keyword519_des",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keyword519_des",
+      "cells": {
+        "format": "[keyword_format#keyword519_des]"
+      }
+    },
+    "keywordtranslator#key:keywordArrow_name": {
+      "table": "keywordtranslator",
+      "key": "keywordArrow_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordArrow_name",
+      "cells": {
+        "format": "[keyword_format#keywordArrow_name]"
+      }
+    },
+    "keywordtranslator#key:keywordAttack_name": {
+      "table": "keywordtranslator",
+      "key": "keywordAttack_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordAttack_name",
+      "cells": {
+        "format": "[keyword_format#keywordAttack_name]"
+      }
+    },
+    "keywordtranslator#key:keywordAura_name": {
+      "table": "keywordtranslator",
+      "key": "keywordAura_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordAura_name",
+      "cells": {
+        "format": "[keyword_format#keywordAura_name]"
+      }
+    },
+    "keywordtranslator#key:keywordAxe_name": {
+      "table": "keywordtranslator",
+      "key": "keywordAxe_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordAxe_name",
+      "cells": {
+        "format": "[keyword_format#keywordAxe_name]"
+      }
+    },
+    "keywordtranslator#key:keywordBomb_name": {
+      "table": "keywordtranslator",
+      "key": "keywordBomb_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordBomb_name",
+      "cells": {
+        "format": "[keyword_format#keywordBomb_name]"
+      }
+    },
+    "keywordtranslator#key:keywordDefense_name": {
+      "table": "keywordtranslator",
+      "key": "keywordDefense_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordDefense_name",
+      "cells": {
+        "format": "[keyword_format#keywordDefense_name]"
+      }
+    },
+    "keywordtranslator#key:keywordEnemy_name": {
+      "table": "keywordtranslator",
+      "key": "keywordEnemy_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordEnemy_name",
+      "cells": {
+        "format": "[keyword_format#keywordEnemy_name]"
+      }
+    },
+    "keywordtranslator#key:keywordFluffy_name": {
+      "table": "keywordtranslator",
+      "key": "keywordFluffy_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordFluffy_name",
+      "cells": {
+        "format": "[keyword_format#keywordFluffy_name]"
+      }
+    },
+    "keywordtranslator#key:keywordGlass_name": {
+      "table": "keywordtranslator",
+      "key": "keywordGlass_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordGlass_name",
+      "cells": {
+        "format": "[keyword_format#keywordGlass_name]"
+      }
+    },
+    "keywordtranslator#key:keywordGold_name": {
+      "table": "keywordtranslator",
+      "key": "keywordGold_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordGold_name",
+      "cells": {
+        "format": "[keyword_format#keywordGold_name]"
+      }
+    },
+    "keywordtranslator#key:keywordHealing_name": {
+      "table": "keywordtranslator",
+      "key": "keywordHealing_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordHealing_name",
+      "cells": {
+        "format": "[keyword_format#keywordHealing_name]"
+      }
+    },
+    "keywordtranslator#key:keywordIron_name": {
+      "table": "keywordtranslator",
+      "key": "keywordIron_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordIron_name",
+      "cells": {
+        "format": "[keyword_format#keywordIron_name]"
+      }
+    },
+    "keywordtranslator#key:keywordLeatherFabric_name": {
+      "table": "keywordtranslator",
+      "key": "keywordLeatherFabric_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordLeatherFabric_name",
+      "cells": {
+        "format": "[keyword_format#keywordLeatherFabric_name]"
+      }
+    },
+    "keywordtranslator#key:keywordMagic_name": {
+      "table": "keywordtranslator",
+      "key": "keywordMagic_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordMagic_name",
+      "cells": {
+        "format": "[keyword_format#keywordMagic_name]"
+      }
+    },
+    "keywordtranslator#key:keywordOrganic_name": {
+      "table": "keywordtranslator",
+      "key": "keywordOrganic_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordOrganic_name",
+      "cells": {
+        "format": "[keyword_format#keywordOrganic_name]"
+      }
+    },
+    "keywordtranslator#key:keywordSupport_name": {
+      "table": "keywordtranslator",
+      "key": "keywordSupport_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordSupport_name",
+      "cells": {
+        "format": "[keyword_format#keywordSupport_name]"
+      }
+    },
+    "keywordtranslator#key:keywordSword_name": {
+      "table": "keywordtranslator",
+      "key": "keywordSword_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordSword_name",
+      "cells": {
+        "format": "[keyword_format#keywordSword_name]"
+      }
+    },
+    "keywordtranslator#key:keywordUnique_name": {
+      "table": "keywordtranslator",
+      "key": "keywordUnique_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordUnique_name",
+      "cells": {
+        "format": "[keyword_format#keywordUnique_name]"
+      }
+    },
+    "keywordtranslator#key:keywordWood_name": {
+      "table": "keywordtranslator",
+      "key": "keywordWood_name",
+      "id": "",
+      "entry_uid": "keywordtranslator#key:keywordWood_name",
+      "cells": {
+        "format": "[keyword_format#keywordWood_name]"
+      }
+    }
+  }
+}

@@ -1,0 +1,834 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "intent_format",
+  "table_hash": "c282c65896724e93add28a88d654e06893d467ce87149e130723648836103375",
+  "rows": {
+    "intent_format#key:create_obstacle": {
+      "table": "intent_format",
+      "key": "create_obstacle",
+      "id": "",
+      "entry_uid": "intent_format#key:create_obstacle",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在机器内创造障碍物。",
+        "Chinese (Traditional)(zh-Hant)": "在機台內創造障礙物。",
+        "English(en)": "Create obstacles inside the machine",
+        "French(fr)": "Créer des obstacles à l'intérieur de La Machine",
+        "Japanese(ja)": "マシン内に障害物を生成する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tạo chướng ngại vật bên trong máy"
+      }
+    },
+    "intent_format#key:deal_pierce_you": {
+      "table": "intent_format",
+      "key": "deal_pierce_you",
+      "id": "",
+      "entry_uid": "intent_format#key:deal_pierce_you",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "对你造成[{percent}攻击]{icon_pierce}伤害。",
+        "Chinese (Traditional)(zh-Hant)": "對你造成[{percent}攻擊]{icon_pierce}傷害。",
+        "English(en)": "Deal [{percent} ATK] {icon_pierce} damage to you.",
+        "French(fr)": "Inflige [{percent} ATK] {icon_pierce} dégâts à vous.",
+        "Japanese(ja)": "自身に[{percent} 攻撃力]の{icon_pierce}ダメージを与える。",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây [{percent} ATK] sát thương {icon_pierce} cho bạn."
+      }
+    },
+    "intent_format#key:deal_you": {
+      "table": "intent_format",
+      "key": "deal_you",
+      "id": "",
+      "entry_uid": "intent_format#key:deal_you",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "对你造成[{percent}攻击]伤害。",
+        "Chinese (Traditional)(zh-Hant)": "對你造成[{percent}攻擊]傷害。",
+        "English(en)": "Deal [{percent} ATK] damage to you.",
+        "French(fr)": "Inflige [{percent} ATK] dégâts à vous.",
+        "Japanese(ja)": "自身に[{percent} 攻撃力]ダメージを与える。",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây [{percent} ATK] sát thương cho bạn."
+      }
+    },
+    "intent_format#key:drop_item": {
+      "table": "intent_format",
+      "key": "drop_item",
+      "id": "",
+      "entry_uid": "intent_format#key:drop_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "向机器中投入{number}个{item_name}。",
+        "Chinese (Traditional)(zh-Hant)": "向機台中投入{number}個{item_name}。",
+        "English(en)": "Drop {number} {item_name} into the machine.",
+        "French(fr)": "Déposez {number} {item_name} dans la Machine.",
+        "Japanese(ja)": "マシンに{item_name}を{number}個ドロップする。",
+        "Vietnamese (Vietnam)(vi-VN)": "Thả {number} {item_name} vào máy của bạn."
+      }
+    },
+    "intent_format#key:eat_ally": {
+      "table": "intent_format",
+      "key": "eat_ally",
+      "id": "",
+      "entry_uid": "intent_format#key:eat_ally",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "吞噬附近一名盟友以恢复{percent}{icon_hp}。获得{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "吞噬附近一名隊友以恢復{percent}{icon_hp}。獲得{number}{effect}。",
+        "English(en)": "Eat a nearby ally to restore {percent} {icon_hp}. Gain {number} {effect}.",
+        "French(fr)": "Mangez un allié proche pour restaurer {percent} {icon_hp}. Gagnez {number} {effect}.",
+        "Japanese(ja)": "近くの味方を捕食し、{icon_hp}を{percent}回復し、{number} {effect}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Ăn một đồng minh gần đó để hồi {percent} {icon_hp}. Nhận {number} {effect}."
+      }
+    },
+    "intent_format#key:eat_item": {
+      "table": "intent_format",
+      "key": "eat_item",
+      "id": "",
+      "entry_uid": "intent_format#key:eat_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "吞噬{number1}个指定道具以恢复{percent}{icon_hp}。获得{number2}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "吞噬{number1}個指定道具以恢復{percent}{icon_hp}。獲得{number2}{effect}。",
+        "English(en)": "Eat {number1} targeted items to restore {percent} {icon_hp}. Gain {number2} {effect}.",
+        "French(fr)": "Mangez {number1} objets ciblés pour restaurer {percent} {icon_hp}. Gagnez {number2} {effect}.",
+        "Japanese(ja)": "対象のアイテム{number1}個を捕食し、{icon_hp}を{percent}回復する。{number2} {effect}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Ăn {number1} vật phẩm mục tiêu để phục hồi {percent} {icon_hp}. Nhận {number2} {effect}."
+      }
+    },
+    "intent_format#key:enlarge_item": {
+      "table": "intent_format",
+      "key": "enlarge_item",
+      "id": "",
+      "entry_uid": "intent_format#key:enlarge_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "放大机器中{number}个随机道具。",
+        "Chinese (Traditional)(zh-Hant)": "放大機台中{number}個隨機道具。",
+        "English(en)": "Enlarge {number} random items in the machine.",
+        "French(fr)": "Agrandir {number} d'objets aléatoires dans la Machine.",
+        "Japanese(ja)": "マシン内のランダムなアイテム{number}個を拡大する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Phóng to {number} vật phẩm ngẫu nhiên trong máy."
+      }
+    },
+    "intent_format#key:fuse_slime": {
+      "table": "intent_format",
+      "key": "fuse_slime",
+      "id": "",
+      "entry_uid": "intent_format#key:fuse_slime",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "与其他小史莱姆融合，变成巨型史莱姆。",
+        "Chinese (Traditional)(zh-Hant)": "與其他小史萊姆融合，變成巨型史萊姆。",
+        "English(en)": "Fuse with other small slimes and turn into Giant Slime.",
+        "French(fr)": "Fusionnez avec d'autres petits slimes et tournez en Giant Slime.",
+        "Japanese(ja)": "他の小型スライムと融合し、ジャイアントスライムへ進化する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Kết hợp với các loại slime nhỏ khác và biến thành Slime khổng lồ."
+      }
+    },
+    "intent_format#key:gain_block": {
+      "table": "intent_format",
+      "key": "gain_block",
+      "id": "",
+      "entry_uid": "intent_format#key:gain_block",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "获得[{percent}防御]{icon_block}。",
+        "Chinese (Traditional)(zh-Hant)": "獲得[{percent}防禦]{icon_block}。",
+        "English(en)": "Gain [{percent} DEF] {icon_block}.",
+        "French(fr)": "Gagnez [{percent} DEF] {icon_block}.",
+        "Japanese(ja)": "[{percent} 防御力] {icon_block}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận [{percent} DEF] {icon_block}."
+      }
+    },
+    "intent_format#key:gain_effect": {
+      "table": "intent_format",
+      "key": "gain_effect",
+      "id": "",
+      "entry_uid": "intent_format#key:gain_effect",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "获得{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "獲得{number}{effect}。",
+        "English(en)": "Gain {number} {effect}.",
+        "French(fr)": "Gagnez {number} {effect}.",
+        "Japanese(ja)": "{number} {effect}を獲得する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận {number} {effect}."
+      }
+    },
+    "intent_format#key:goblin_chief_flag": {
+      "table": "intent_format",
+      "key": "goblin_chief_flag",
+      "id": "",
+      "entry_uid": "intent_format#key:goblin_chief_flag",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在随机盟友的位置插上旗帜，旗帜生效时该盟友攻击+{percent}，且意图始终为「攻击」。旗帜也会为该盟友承受伤害。",
+        "Chinese (Traditional)(zh-Hant)": "在隨機隊友的位置插上旗幟，旗幟生效時該隊友攻擊+{percent}，且意圖始終為「攻擊」。旗幟也會為該隊友承受傷害。",
+        "English(en)": "Place a flag on a random ally's position, while this flag is active, that ally +{percent} ATK, and its intent is always \"Strike\". The flag also takes damage for that ally",
+        "French(fr)": "Placez un drapeau sur la position d'un allié au hasard, tant que ce drapeau est actif, cet allié +{percent} ATK, et son intention est toujours \"Frapper\". Le drapeau subit également des dégâts pour cet allié",
+        "Japanese(ja)": "ランダムな味方の位置にフラグを設置する。フラグが有効な間に、その味方は攻撃力が{percent}増加し、行動は常に「ストライク」になる。さらに、フラグがその味方のダメージを肩代わりする。",
+        "Vietnamese (Vietnam)(vi-VN)": "Đặt một lá cờ vào vị trí ngẫu nhiên của một đồng minh, trong khi lá cờ này còn hiệu lực, đồng minh đó +{percent} ATK và mục đích của nó luôn là \"Tấn công\". Lá cờ này nhận sát thương giúm đồng minh đó"
+      }
+    },
+    "intent_format#key:grant_effect": {
+      "table": "intent_format",
+      "key": "grant_effect",
+      "id": "",
+      "entry_uid": "intent_format#key:grant_effect",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "为所有盟友赋予{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "為所有隊友賦予{number}{effect}。",
+        "English(en)": "Grants all allies {number} {effect}.",
+        "French(fr)": "Accorde à tous les alliés {number} {effect}.",
+        "Japanese(ja)": "すべての味方に{number} {effect}を付与する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Ban cho tất cả đồng minh {number} {effect}."
+      }
+    },
+    "intent_format#key:heal_allies": {
+      "table": "intent_format",
+      "key": "heal_allies",
+      "id": "",
+      "entry_uid": "intent_format#key:heal_allies",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "治疗其他盟友[{percent} HA]{icon_hp}。",
+        "Chinese (Traditional)(zh-Hant)": "治療其他隊友[{percent}HA]{icon_hp}。",
+        "English(en)": "Heal [{percent} HA] {icon_hp} other allies.",
+        "French(fr)": "Soigne [{percent} HA] {icon_hp} les autres alliés.",
+        "Japanese(ja)": "他の味方の[{percent} 行動力] {icon_hp}を回復する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Hồi [{percent} HA] {icon_hp} cho những đồng minh khác."
+      }
+    },
+    "intent_format#key:heal_self": {
+      "table": "intent_format",
+      "key": "heal_self",
+      "id": "",
+      "entry_uid": "intent_format#key:heal_self",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "治疗自身[{percent} HA]{icon_hp}。",
+        "Chinese (Traditional)(zh-Hant)": "治療自身[{percent}HA]{icon_hp}。",
+        "English(en)": "Heal [{percent} HA] {icon_hp} itself.",
+        "French(fr)": "Soigne [{percent} HA] {icon_hp} lui-même.",
+        "Japanese(ja)": "自身の[{percent} 行動力] {icon_hp}を回復する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tự hồi [{percent} HA] {icon_hp}."
+      }
+    },
+    "intent_format#key:icy_roof": {
+      "table": "intent_format",
+      "key": "icy_roof",
+      "id": "",
+      "entry_uid": "intent_format#key:icy_roof",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "创造一个冰顶，使你的爪子变得滑溜。",
+        "Chinese (Traditional)(zh-Hant)": "創造一個冰頂，使你的爪子變得滑溜。",
+        "English(en)": "Creates an icy roof that makes your claw slipery.",
+        "French(fr)": "Crée un toit glacé qui rend votre Pince glissante.",
+        "Japanese(ja)": "氷の天井を生成し、爪を滑りやすくする。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tạo một mảng băng khiên cho cần của bạn trơn trượt"
+      }
+    },
+    "intent_format#key:inflict_effect_item": {
+      "table": "intent_format",
+      "key": "inflict_effect_item",
+      "id": "",
+      "entry_uid": "intent_format#key:inflict_effect_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "对机器中{number2}个随机道具施加{number1}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "對機台中{number2}個隨機道具施加{number1}{effect}。",
+        "English(en)": "Inflict {number1} {effect} on {number2} random items in the machine.",
+        "French(fr)": "Infliger {number1} {effect} sur {number2} objets aléatoires dans La Machine.",
+        "Japanese(ja)": "マシン内のランダムなアイテム{number2}個に{number1} {effect}を付与する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây ra {number1} {effect} cho {number2} vật phẩm ngẫu nhiên trong máy."
+      }
+    },
+    "intent_format#key:inflict_effect_you": {
+      "table": "intent_format",
+      "key": "inflict_effect_you",
+      "id": "",
+      "entry_uid": "intent_format#key:inflict_effect_you",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "对你施加{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "對你施加{number}{effect}。",
+        "English(en)": "Inflict {number} {effect} on you.",
+        "French(fr)": "Vous inflige {number} {effect}.",
+        "Japanese(ja)": "自身に{number} {effect}を付与する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây ra {number} {effect} cho bạn."
+      }
+    },
+    "intent_format#key:inflict_item_all": {
+      "table": "intent_format",
+      "key": "inflict_item_all",
+      "id": "",
+      "entry_uid": "intent_format#key:inflict_item_all",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "对机器中所有道具施加{number}{effect}。",
+        "Chinese (Traditional)(zh-Hant)": "對機台中所有道具施加{number}{effect}。",
+        "English(en)": "Inflict {number} {effect} on all items in the machine.",
+        "French(fr)": "Infliger {number} {effect} à tous les objets de la Machine.",
+        "Japanese(ja)": "マシン内のすべてのアイテムに{number} {effect}を付与する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây {number} {effect} lên tất cả vật phẩm trong máy."
+      }
+    },
+    "intent_format#key:intent_accelerate": {
+      "table": "intent_format",
+      "key": "intent_accelerate",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_accelerate",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_accelerate> 加速",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_accelerate> 加速",
+        "English(en)": "<sprite name=icon_intent_accelerate> Accelerate",
+        "French(fr)": "<sprite name=icon_intent_accelerate> Accélérer",
+        "Japanese(ja)": "<sprite name=icon_intent_accelerate> 加速",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_accelerate> Tăng tốc"
+      }
+    },
+    "intent_format#key:intent_break": {
+      "table": "intent_format",
+      "key": "intent_break",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_break",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_break> 破坏",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_break> 破壞",
+        "English(en)": "<sprite name=icon_intent_break> Break",
+        "French(fr)": "<sprite name=icon_intent_break> Pause",
+        "Japanese(ja)": "<sprite name=icon_intent_break> 破壊",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_break> Phá giáp"
+      }
+    },
+    "intent_format#key:intent_cleanse": {
+      "table": "intent_format",
+      "key": "intent_cleanse",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_cleanse",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_cleanse> 净化",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_cleanse> 淨化",
+        "English(en)": "<sprite name=icon_intent_cleanse> Cleanse",
+        "French(fr)": "<sprite name=icon_intent_cleanse> Nettoyage",
+        "Japanese(ja)": "<sprite name=icon_intent_cleanse> 浄化",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_cleanse> Thanh tẩy"
+      }
+    },
+    "intent_format#key:intent_clone": {
+      "table": "intent_format",
+      "key": "intent_clone",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_clone",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_clone> 克隆",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_clone> 克隆",
+        "English(en)": "<sprite name=icon_intent_clone> Clone",
+        "French(fr)": "<sprite name=icon_intent_clone> Clone",
+        "Japanese(ja)": "<sprite name=icon_intent_clone> 複製",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_clone> Phân thân"
+      }
+    },
+    "intent_format#key:intent_devourally": {
+      "table": "intent_format",
+      "key": "intent_devourally",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_devourally",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_devourally> 吞噬盟友",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_devourally> 吞噬隊友",
+        "English(en)": "<sprite name=icon_intent_devourally> Devour ally",
+        "French(fr)": "<sprite name=icon_intent_devourally> Dévorer l'allié",
+        "Japanese(ja)": "<sprite name=icon_intent_devourally> 味方捕食",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_devourally> Nuốt đồng đội"
+      }
+    },
+    "intent_format#key:intent_devouritem": {
+      "table": "intent_format",
+      "key": "intent_devouritem",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_devouritem",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_devouritem> 吞噬道具",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_devouritem> 吞噬道具",
+        "English(en)": "<sprite name=icon_intent_devouritem> Devour item",
+        "French(fr)": "<sprite name=icon_intent_devouritem> Dévorer l'objet",
+        "Japanese(ja)": "<sprite name=icon_intent_devouritem> アイテム捕食",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_devouritem> Nuốt vật phẩm"
+      }
+    },
+    "intent_format#key:intent_drop": {
+      "table": "intent_format",
+      "key": "intent_drop",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_drop",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_drop> 投放",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_drop> 投放",
+        "English(en)": "<sprite name=icon_intent_drop> Drop",
+        "French(fr)": "<sprite name=icon_intent_drop> Drop",
+        "Japanese(ja)": "<sprite name=icon_intent_drop> ドロップ",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_drop> Thả đồ"
+      }
+    },
+    "intent_format#key:intent_empower": {
+      "table": "intent_format",
+      "key": "intent_empower",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_empower",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_empower> 强化",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_empower> 強化",
+        "English(en)": "<sprite name=icon_intent_empower> Empower",
+        "French(fr)": "<sprite name=icon_intent_empower> Empower",
+        "Japanese(ja)": "<sprite name=icon_intent_empower> 強化",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_empower> Cường hóa"
+      }
+    },
+    "intent_format#key:intent_enchant": {
+      "table": "intent_format",
+      "key": "intent_enchant",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_enchant",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_enchant> 附魔",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_enchant> 附魔",
+        "English(en)": "<sprite name=icon_intent_enchant> Enchant",
+        "French(fr)": "<sprite name=icon_intent_enchant> Enchanter",
+        "Japanese(ja)": "<sprite name=icon_intent_enchant> 付与",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_enchant> Phù phép"
+      }
+    },
+    "intent_format#key:intent_fire": {
+      "table": "intent_format",
+      "key": "intent_fire",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_fire",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_fire> 火焰",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_fire> 火焰",
+        "English(en)": "<sprite name=icon_intent_fire> Fire",
+        "French(fr)": "<sprite name=icon_intent_fire> Feu",
+        "Japanese(ja)": "<sprite name=icon_intent_fire> 炎撃",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_fire> Đốt Lửa"
+      }
+    },
+    "intent_format#key:intent_flag": {
+      "table": "intent_format",
+      "key": "intent_flag",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_flag",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_flag> 旗帜",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_flag> 旗幟",
+        "English(en)": "<sprite name=icon_intent_flag> Flag",
+        "French(fr)": "<sprite name=icon_intent_flag> Drapeau",
+        "Japanese(ja)": "<sprite name=icon_intent_flag> フラグ設置",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_flag> Cắm cờ"
+      }
+    },
+    "intent_format#key:intent_freeze": {
+      "table": "intent_format",
+      "key": "intent_freeze",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_freeze",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_freeze> 冰冻",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_freeze> 冰凍",
+        "English(en)": "<sprite name=icon_intent_freeze> Freeze",
+        "French(fr)": "<sprite name=icon_intent_freeze> Geler",
+        "Japanese(ja)": "<sprite name=icon_intent_freeze> 凍結",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_freeze> Đóng băng"
+      }
+    },
+    "intent_format#key:intent_fusion": {
+      "table": "intent_format",
+      "key": "intent_fusion",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_fusion",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_fusion> 融合",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_fusion> 融合",
+        "English(en)": "<sprite name=icon_intent_fusion> Fusion",
+        "French(fr)": "<sprite name=icon_intent_fusion> Fusion",
+        "Japanese(ja)": "<sprite name=icon_intent_fusion> 融合",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_fusion> Hợp thể"
+      }
+    },
+    "intent_format#key:intent_guard": {
+      "table": "intent_format",
+      "key": "intent_guard",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_guard",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_guard> 守卫",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_guard> 守衛",
+        "English(en)": "<sprite name=icon_intent_guard> Guard",
+        "French(fr)": "<sprite name=icon_intent_guard> Garde",
+        "Japanese(ja)": "<sprite name=icon_intent_guard> 防御",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_guard> Bảo vệ"
+      }
+    },
+    "intent_format#key:intent_heal": {
+      "table": "intent_format",
+      "key": "intent_heal",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_heal",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_heal> 治疗",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_heal> 治療",
+        "English(en)": "<sprite name=icon_intent_heal> Heal",
+        "French(fr)": "<sprite name=icon_intent_heal> Guérir",
+        "Japanese(ja)": "<sprite name=icon_intent_heal> 回復",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_heal> Chữa lành"
+      }
+    },
+    "intent_format#key:intent_lacerate": {
+      "table": "intent_format",
+      "key": "intent_lacerate",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_lacerate",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_lacerate> 撕裂",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_lacerate> 撕裂",
+        "English(en)": "<sprite name=icon_intent_lacerate> Lacerate",
+        "French(fr)": "<sprite name=icon_intent_lacerate> Lacérer",
+        "Japanese(ja)": "<sprite name=icon_intent_lacerate> 裂傷",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_lacerate> Cào xé"
+      }
+    },
+    "intent_format#key:intent_pierce": {
+      "table": "intent_format",
+      "key": "intent_pierce",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_pierce",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_pierce> 穿透",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_pierce> 穿透",
+        "English(en)": "<sprite name=icon_intent_pierce> Pierce",
+        "French(fr)": "<sprite name=icon_intent_pierce> Pierce",
+        "Japanese(ja)": "<sprite name=icon_intent_pierce> 貫通",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_pierce> Đánh xuyên giáp"
+      }
+    },
+    "intent_format#key:intent_poison": {
+      "table": "intent_format",
+      "key": "intent_poison",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_poison",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_poison> 中毒",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_poison> 中毒",
+        "English(en)": "<sprite name=icon_intent_poison> Poison",
+        "French(fr)": "<sprite name=icon_intent_poison> Poison",
+        "Japanese(ja)": "<sprite name=icon_intent_poison> 毒",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_poison> Tẩm Độc"
+      }
+    },
+    "intent_format#key:intent_rally": {
+      "table": "intent_format",
+      "key": "intent_rally",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_rally",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_rally> 集结",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_rally> 集結",
+        "English(en)": "<sprite name=icon_intent_rally> Rally",
+        "French(fr)": "<sprite name=icon_intent_rally> Rallye",
+        "Japanese(ja)": "<sprite name=icon_intent_rally> 鼓舞",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_rally> Khích lệ"
+      }
+    },
+    "intent_format#key:intent_regen": {
+      "table": "intent_format",
+      "key": "intent_regen",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_regen",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_regen> 再生",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_regen> 再生",
+        "English(en)": "<sprite name=icon_intent_regen> Regen",
+        "French(fr)": "<sprite name=icon_intent_regen> Regen",
+        "Japanese(ja)": "<sprite name=icon_intent_regen> 再生",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_regen> Tái tạo"
+      }
+    },
+    "intent_format#key:intent_rest": {
+      "table": "intent_format",
+      "key": "intent_rest",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_rest",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_rest> 休息",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_rest> 休息",
+        "English(en)": "<sprite name=icon_intent_rest> Rest",
+        "French(fr)": "<sprite name=icon_intent_rest> Repos",
+        "Japanese(ja)": "<sprite name=icon_intent_rest> 休息",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_rest> Nghỉ ngơi"
+      }
+    },
+    "intent_format#key:intent_run": {
+      "table": "intent_format",
+      "key": "intent_run",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_run",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_run> 逃跑",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_run> 逃跑",
+        "English(en)": "<sprite name=icon_intent_run> Run",
+        "French(fr)": "<sprite name=icon_intent_run> Courir",
+        "Japanese(ja)": "<sprite name=icon_intent_run> 逃走",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_run> Chạy"
+      }
+    },
+    "intent_format#key:intent_scramble": {
+      "table": "intent_format",
+      "key": "intent_scramble",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_scramble",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_scramble> 扰乱",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_scramble> 擾亂",
+        "English(en)": "<sprite name=icon_intent_scramble> Scramble",
+        "French(fr)": "<sprite name=icon_intent_scramble> Scramble",
+        "Japanese(ja)": "<sprite name=icon_intent_scramble> 撹乱",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_scramble> Gây rối"
+      }
+    },
+    "intent_format#key:intent_silkbound": {
+      "table": "intent_format",
+      "key": "intent_silkbound",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_silkbound",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_silkbound> 丝缚",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_silkbound> 絲縛",
+        "English(en)": "<sprite name=icon_intent_silkbound> Silk Bound",
+        "French(fr)": "<sprite name=icon_intent_silkbound> Lien de soie",
+        "Japanese(ja)": "<sprite name=icon_intent_silkbound> 糸拘束",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_silkbound> Quấn tơ"
+      }
+    },
+    "intent_format#key:intent_steal": {
+      "table": "intent_format",
+      "key": "intent_steal",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_steal",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_steal> 偷窃",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_steal> 偷竊",
+        "English(en)": "<sprite name=icon_intent_steal> Steal",
+        "French(fr)": "<sprite name=icon_intent_steal> Voler",
+        "Japanese(ja)": "<sprite name=icon_intent_steal> 盗取",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_steal> Ăn cắp"
+      }
+    },
+    "intent_format#key:intent_strike": {
+      "table": "intent_format",
+      "key": "intent_strike",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_strike",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_strike> 攻击",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_strike> 攻擊",
+        "English(en)": "<sprite name=icon_intent_strike> Strike",
+        "French(fr)": "<sprite name=icon_intent_strike> Frappe",
+        "Japanese(ja)": "<sprite name=icon_intent_strike> ストライク",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_strike> Đánh"
+      }
+    },
+    "intent_format#key:intent_summon": {
+      "table": "intent_format",
+      "key": "intent_summon",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_summon",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_summon> 召唤",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_summon> 召喚",
+        "English(en)": "<sprite name=icon_intent_summon> Summon",
+        "French(fr)": "<sprite name=icon_intent_summon> Convoquer",
+        "Japanese(ja)": "<sprite name=icon_intent_summon> 召喚",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_summon> Triệu hồi"
+      }
+    },
+    "intent_format#key:intent_taunt": {
+      "table": "intent_format",
+      "key": "intent_taunt",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_taunt",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_taunt> 嘲讽",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_taunt> 嘲諷",
+        "English(en)": "<sprite name=icon_intent_taunt> Taunt",
+        "French(fr)": "<sprite name=icon_intent_taunt> Taunt",
+        "Japanese(ja)": "<sprite name=icon_intent_taunt> 挑発",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_taunt> Khiêu khích"
+      }
+    },
+    "intent_format#key:intent_thunder": {
+      "table": "intent_format",
+      "key": "intent_thunder",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_thunder",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_thunder> 雷霆",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_thunder> 雷霆",
+        "English(en)": "<sprite name=icon_intent_thunder> Thunder",
+        "French(fr)": "<sprite name=icon_intent_thunder> Tonnerre",
+        "Japanese(ja)": "<sprite name=icon_intent_thunder> 雷撃",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_thunder> Giật sét"
+      }
+    },
+    "intent_format#key:intent_wait": {
+      "table": "intent_format",
+      "key": "intent_wait",
+      "id": "",
+      "entry_uid": "intent_format#key:intent_wait",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<sprite name=icon_intent_waiting> 等待",
+        "Chinese (Traditional)(zh-Hant)": "<sprite name=icon_intent_waiting> 等待",
+        "English(en)": "<sprite name=icon_intent_waiting> Wait",
+        "French(fr)": "<sprite name=icon_intent_waiting> Attendre",
+        "Japanese(ja)": "<sprite name=icon_intent_waiting> 待機",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_intent_waiting> Chờ"
+      }
+    },
+    "intent_format#key:item_jump": {
+      "table": "intent_format",
+      "key": "item_jump",
+      "id": "",
+      "entry_uid": "intent_format#key:item_jump",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使{number}个随机道具四处跳动。",
+        "Chinese (Traditional)(zh-Hant)": "使{number}個隨機道具四處跳動。",
+        "English(en)": "Make {number} random items jump around.",
+        "French(fr)": "Faire sauter {number} objets aléatoires.",
+        "Japanese(ja)": "ランダムなアイテム{number}個を跳ね回らせる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Làm cho {number} vật phẩm ngẫu nhiên nhảy lung tung."
+      }
+    },
+    "intent_format#key:leave_battle": {
+      "table": "intent_format",
+      "key": "leave_battle",
+      "id": "",
+      "entry_uid": "intent_format#key:leave_battle",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "下个回合离开战斗。",
+        "Chinese (Traditional)(zh-Hant)": "下個回合離開戰鬥。",
+        "English(en)": "Leave battle next turn.",
+        "French(fr)": "Quitter la bataille au prochain tour.",
+        "Japanese(ja)": "次のターンに戦闘から離脱する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Rời khỏi trận chiến ở lượt tiếp theo."
+      }
+    },
+    "intent_format#key:remove_block": {
+      "table": "intent_format",
+      "key": "remove_block",
+      "id": "",
+      "entry_uid": "intent_format#key:remove_block",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "移除你当前{icon_block}的{percent}。",
+        "Chinese (Traditional)(zh-Hant)": "移除你當前{icon_block}的{percent}。",
+        "English(en)": "Removes {percent} of your current {icon_block}.",
+        "French(fr)": "Supprime {percent} de votre {icon_block} actuel.",
+        "Japanese(ja)": "現在の{icon_block}を{percent}減少させる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Phá {percent} {icon_block} hiện tại của bạn."
+      }
+    },
+    "intent_format#key:remove_effect": {
+      "table": "intent_format",
+      "key": "remove_effect",
+      "id": "",
+      "entry_uid": "intent_format#key:remove_effect",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "移除所有负面效果。",
+        "Chinese (Traditional)(zh-Hant)": "移除所有負面效果。",
+        "English(en)": "Remove all negative effect.",
+        "French(fr)": "Supprimer tout effet négatif.",
+        "Japanese(ja)": "すべてのデバフを解除する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Loại bỏ mọi hiệu ứng tiêu cực."
+      }
+    },
+    "intent_format#key:steal_item": {
+      "table": "intent_format",
+      "key": "steal_item",
+      "id": "",
+      "entry_uid": "intent_format#key:steal_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "从你的机器中窃取1件道具。击败该敌人即可取回。",
+        "Chinese (Traditional)(zh-Hant)": "從你的機台中竊取1件道具。擊敗該敵人即可取回。",
+        "English(en)": "Steals 1 item from your machine. Defeat the enemy to retrieve it.",
+        "French(fr)": "Vole 1 objet dans votre Machine. Battez l'ennemi pour le récupérer.",
+        "Japanese(ja)": "マシンからアイテムを1つ盗む。敵を撃破すると、取り戻せる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Trộm 1 vật phẩm từ máy của bạn. tiệu diệt kẻ địch để lấy lại vật phẩm đó."
+      }
+    },
+    "intent_format#key:summon_clone": {
+      "table": "intent_format",
+      "key": "summon_clone",
+      "id": "",
+      "entry_uid": "intent_format#key:summon_clone",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "召唤1个自身的克隆。",
+        "Chinese (Traditional)(zh-Hant)": "召喚1個自身的克隆。",
+        "English(en)": "Summon 1 Clone of itself",
+        "French(fr)": "Convoque 1 Clone de lui-même",
+        "Japanese(ja)": "自身のクローンを1体召喚する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Triệu hồi 1 bản sao của chính nó"
+      }
+    },
+    "intent_format#key:summon_enemy": {
+      "table": "intent_format",
+      "key": "summon_enemy",
+      "id": "",
+      "entry_uid": "intent_format#key:summon_enemy",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "召唤1个{enemy_name}。",
+        "Chinese (Traditional)(zh-Hant)": "召喚1個{enemy_name}。",
+        "English(en)": "Summon 1 {enemy_name}",
+        "French(fr)": "Convoquer 1 {enemy_name}",
+        "Japanese(ja)": "{enemy_name}を1体召喚する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Triệu hồi 1 {enemy_name}"
+      }
+    },
+    "intent_format#key:taunt": {
+      "table": "intent_format",
+      "key": "taunt",
+      "id": "",
+      "entry_uid": "intent_format#key:taunt",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在接下来{number}回合内，你的攻击将优先针对此敌人。",
+        "Chinese (Traditional)(zh-Hant)": "在接下來{number}回合內，你的攻擊將優先針對此敵人。",
+        "English(en)": "Your attacks will prioritize this enemy in the next {number} turns.",
+        "French(fr)": "Vos attaques donneront la priorité à cet ennemi au cours des {number} prochains tours.",
+        "Japanese(ja)": "次の{number}ターンの間、この敵を優先的に攻撃する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Các đòn tấn công của bạn sẽ ưu tiên kẻ địch này trong {number} lượt tiếp theo."
+      }
+    },
+    "intent_format#key:tornado_create": {
+      "table": "intent_format",
+      "key": "tornado_create",
+      "id": "",
+      "entry_uid": "intent_format#key:tornado_create",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在你的机器中创造一个移动的龙卷风。",
+        "Chinese (Traditional)(zh-Hant)": "在你的機台中創造一個移動的龍捲風。",
+        "English(en)": "Create a Tornado moving in your machine",
+        "French(fr)": "Créer une tornade se déplaçant dans votre Machine",
+        "Japanese(ja)": "マシン内にトルネードを生成する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tạo một lốc xoáy di chuyển trong máy"
+      }
+    },
+    "intent_format#key:turn_cocoon": {
+      "table": "intent_format",
+      "key": "turn_cocoon",
+      "id": "",
+      "entry_uid": "intent_format#key:turn_cocoon",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使{number}件道具变形为{item_name}。",
+        "Chinese (Traditional)(zh-Hant)": "使{number}件道具變形為{item_name}。",
+        "English(en)": "make {number} items turn into {item_name}.",
+        "French(fr)": "faire tourner {number} objets en {item_name}.",
+        "Japanese(ja)": "ランダムなアイテム{number}個を{item_name}に変換する。",
+        "Vietnamese (Vietnam)(vi-VN)": "làm cho {number} vật phẩm biến thành {item_name}."
+      }
+    },
+    "intent_format#key:wait_do_nothing": {
+      "table": "intent_format",
+      "key": "wait_do_nothing",
+      "id": "",
+      "entry_uid": "intent_format#key:wait_do_nothing",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "等待，什么都不做。",
+        "Chinese (Traditional)(zh-Hant)": "等待，什麼都不做。",
+        "English(en)": "Wait and do nothing.",
+        "French(fr)": "Attendre et ne rien faire.",
+        "Japanese(ja)": "待機し、何もしない。",
+        "Vietnamese (Vietnam)(vi-VN)": "Chờ đợi và không làm gì cả."
+      }
+    }
+  }
+}

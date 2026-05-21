@@ -1,0 +1,2555 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "percurselocalize",
+  "table_hash": "a194fb17fd00810a0f197cd3190bfbcd2ee2dbc10b7102e67f0458b18d04b46e",
+  "rows": {
+    "percurselocalize#key:4001_passive_des": {
+      "table": "percurselocalize",
+      "key": "4001_passive_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:4001_passive_des",
+      "cells": {
+        "format": "[passive_format#third_slot]"
+      }
+    },
+    "percurselocalize#key:Curse2000_des": {
+      "table": "percurselocalize",
+      "key": "Curse2000_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2000_des",
+      "cells": {
+        "format": "[:[passive_format#reduce_maxhp]::[icon#maxhealth]::[json.perk_curse_const.curse_2000.PercentMaxHP:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2000_name": {
+      "table": "percurselocalize",
+      "key": "Curse2000_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2000_name",
+      "cells": {
+        "format": "[passive_format#Curse2000_name]"
+      }
+    },
+    "percurselocalize#key:Curse2001_des": {
+      "table": "percurselocalize",
+      "key": "Curse2001_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2001_des",
+      "cells": {
+        "format": "[:[passive_format#reduce_maxhp]::[icon#maxhealth]::[json.perk_curse_const.curse_2001.PercentMaxHP:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2001_name": {
+      "table": "percurselocalize",
+      "key": "Curse2001_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2001_name",
+      "cells": {
+        "format": "[passive_format#Curse2001_name]"
+      }
+    },
+    "percurselocalize#key:Curse2002_des": {
+      "table": "percurselocalize",
+      "key": "Curse2002_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2002_des",
+      "cells": {
+        "format": "[:[passive_format#inc_ene_maxhp]::[icon#maxhealth]::[json.perk_curse_const.curse_2002.PercentMaxHP:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2002_name": {
+      "table": "percurselocalize",
+      "key": "Curse2002_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2002_name",
+      "cells": {
+        "format": "[passive_format#Curse2002_name]"
+      }
+    },
+    "percurselocalize#key:Curse2003_des": {
+      "table": "percurselocalize",
+      "key": "Curse2003_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2003_des",
+      "cells": {
+        "format": "[:[passive_format#lost_ha]::[json.perk_curse_const.curse_2003.HAScale:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2003_name": {
+      "table": "percurselocalize",
+      "key": "Curse2003_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2003_name",
+      "cells": {
+        "format": "[passive_format#Curse2003_name]"
+      }
+    },
+    "percurselocalize#key:Curse2004_des": {
+      "table": "percurselocalize",
+      "key": "Curse2004_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2004_des",
+      "cells": {
+        "format": "[:[passive_format#startt_losr_token]::[json.perk_curse_const.curse_2004.Rate:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2004_name": {
+      "table": "percurselocalize",
+      "key": "Curse2004_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2004_name",
+      "cells": {
+        "format": "[passive_format#Curse2004_name]"
+      }
+    },
+    "percurselocalize#key:Curse2005_des": {
+      "table": "percurselocalize",
+      "key": "Curse2005_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2005_des",
+      "cells": {
+        "format": "[:[passive_format#decr_item_drop]::[json.perk_curse_const.curse_2005.ItemAmount]:]"
+      }
+    },
+    "percurselocalize#key:Curse2005_name": {
+      "table": "percurselocalize",
+      "key": "Curse2005_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2005_name",
+      "cells": {
+        "format": "[passive_format#Curse2005_name]"
+      }
+    },
+    "percurselocalize#key:Curse2006_des": {
+      "table": "percurselocalize",
+      "key": "Curse2006_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2006_des",
+      "cells": {
+        "format": "[:[passive_format#lost_crit]::[json.perk_curse_const.curse_2006.CritScale:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2006_name": {
+      "table": "percurselocalize",
+      "key": "Curse2006_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2006_name",
+      "cells": {
+        "format": "[passive_format#Curse2006_name]"
+      }
+    },
+    "percurselocalize#key:Curse2007_des": {
+      "table": "percurselocalize",
+      "key": "Curse2007_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2007_des",
+      "cells": {
+        "format": "[passive_format#startb_fill_water]"
+      }
+    },
+    "percurselocalize#key:Curse2007_name": {
+      "table": "percurselocalize",
+      "key": "Curse2007_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2007_name",
+      "cells": {
+        "format": "[passive_format#Curse2007_name]"
+      }
+    },
+    "percurselocalize#key:Curse2008_des": {
+      "table": "percurselocalize",
+      "key": "Curse2008_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2008_des",
+      "cells": {
+        "format": "[:[passive_format#startt_add_item]::[json.perk_curse_const.curse_2008.Item.DropAmount]::[item#1011]:]"
+      }
+    },
+    "percurselocalize#key:Curse2008_name": {
+      "table": "percurselocalize",
+      "key": "Curse2008_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2008_name",
+      "cells": {
+        "format": "[passive_format#Curse2008_name]"
+      }
+    },
+    "percurselocalize#key:Curse2009_des": {
+      "table": "percurselocalize",
+      "key": "Curse2009_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2009_des",
+      "cells": {
+        "format": "[:[passive_format#skill_limit]::[general#epic]:]"
+      }
+    },
+    "percurselocalize#key:Curse2009_name": {
+      "table": "percurselocalize",
+      "key": "Curse2009_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2009_name",
+      "cells": {
+        "format": "[passive_format#Curse2009_name]"
+      }
+    },
+    "percurselocalize#key:Curse2010_des": {
+      "table": "percurselocalize",
+      "key": "Curse2010_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2010_des",
+      "cells": {
+        "format": "[:[passive_format#skill_limit]::[general#rare]:]"
+      }
+    },
+    "percurselocalize#key:Curse2010_name": {
+      "table": "percurselocalize",
+      "key": "Curse2010_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2010_name",
+      "cells": {
+        "format": "[passive_format#Curse2010_name]"
+      }
+    },
+    "percurselocalize#key:Curse2011_des": {
+      "table": "percurselocalize",
+      "key": "Curse2011_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2011_des",
+      "cells": {
+        "format": "[:[passive_format#hp_not_exceed]::[icon#currenthealth]::[json.perk_curse_const.curse_2011.PercentHP:P]::[icon#maxhealth]:]"
+      }
+    },
+    "percurselocalize#key:Curse2011_name": {
+      "table": "percurselocalize",
+      "key": "Curse2011_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2011_name",
+      "cells": {
+        "format": "[passive_format#Curse2011_name]"
+      }
+    },
+    "percurselocalize#key:Curse2012_des": {
+      "table": "percurselocalize",
+      "key": "Curse2012_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2012_des",
+      "cells": {
+        "format": "[:[passive_format#startt_dup_ene_item]::[json.perk_curse_const.curse_2012.ItemAmount]::[json.perk_curse_const.curse_2012.Limit]:]"
+      }
+    },
+    "percurselocalize#key:Curse2012_name": {
+      "table": "percurselocalize",
+      "key": "Curse2012_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2012_name",
+      "cells": {
+        "format": "[passive_format#Curse2012_name]"
+      }
+    },
+    "percurselocalize#key:Curse2013_des": {
+      "table": "percurselocalize",
+      "key": "Curse2013_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2013_des",
+      "cells": {
+        "format": "[:[passive_format#cant_heal]::[icon#currenthealth]::[icon#currenthealth]:]"
+      }
+    },
+    "percurselocalize#key:Curse2013_name": {
+      "table": "percurselocalize",
+      "key": "Curse2013_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2013_name",
+      "cells": {
+        "format": "[passive_format#Curse2013_name]"
+      }
+    },
+    "percurselocalize#key:Curse2014_des": {
+      "table": "percurselocalize",
+      "key": "Curse2014_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2014_des",
+      "cells": {
+        "format": "[:[passive_format#startt_enlar_shri]::[icon#currenthealth]:]"
+      }
+    },
+    "percurselocalize#key:Curse2014_name": {
+      "table": "percurselocalize",
+      "key": "Curse2014_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2014_name",
+      "cells": {
+        "format": "[passive_format#Curse2014_name]"
+      }
+    },
+    "percurselocalize#key:Curse2015_des": {
+      "table": "percurselocalize",
+      "key": "Curse2015_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2015_des",
+      "cells": {
+        "format": "[passive_format#fixed_stat]"
+      }
+    },
+    "percurselocalize#key:Curse2015_name": {
+      "table": "percurselocalize",
+      "key": "Curse2015_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2015_name",
+      "cells": {
+        "format": "[passive_format#Curse2015_name]"
+      }
+    },
+    "percurselocalize#key:Curse2016_des": {
+      "table": "percurselocalize",
+      "key": "Curse2016_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2016_des",
+      "cells": {
+        "format": "[:[passive_format#one_claw]::[icon#currenthealth]:]"
+      }
+    },
+    "percurselocalize#key:Curse2016_name": {
+      "table": "percurselocalize",
+      "key": "Curse2016_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2016_name",
+      "cells": {
+        "format": "[passive_format#Curse2016_name]"
+      }
+    },
+    "percurselocalize#key:Curse2017_des": {
+      "table": "percurselocalize",
+      "key": "Curse2017_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2017_des",
+      "cells": {
+        "format": "[:[passive_format#force_class]::[general#class_warrior_name]:]"
+      }
+    },
+    "percurselocalize#key:Curse2017_name": {
+      "table": "percurselocalize",
+      "key": "Curse2017_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2017_name",
+      "cells": {
+        "format": "[passive_format#Curse2017_name]"
+      }
+    },
+    "percurselocalize#key:Curse2018_des": {
+      "table": "percurselocalize",
+      "key": "Curse2018_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2018_des",
+      "cells": {
+        "format": "[:[passive_format#force_class]::[general#class_rogue_name]:]"
+      }
+    },
+    "percurselocalize#key:Curse2018_name": {
+      "table": "percurselocalize",
+      "key": "Curse2018_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2018_name",
+      "cells": {
+        "format": "[passive_format#Curse2018_name]"
+      }
+    },
+    "percurselocalize#key:Curse2019_des": {
+      "table": "percurselocalize",
+      "key": "Curse2019_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2019_des",
+      "cells": {
+        "format": "[:[passive_format#enemy_revive]::[json.perk_curse_const.curse_2019.PercentHP:P]::[icon#currenthealth]::[json.perk_curse_const.curse_2019.StackGain]::[keyword#207]:]"
+      }
+    },
+    "percurselocalize#key:Curse2019_name": {
+      "table": "percurselocalize",
+      "key": "Curse2019_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2019_name",
+      "cells": {
+        "format": "[passive_format#Curse2019_name]"
+      }
+    },
+    "percurselocalize#key:Curse2020_des": {
+      "table": "percurselocalize",
+      "key": "Curse2020_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2020_des",
+      "cells": {
+        "format": "[:[passive_format#block_not_exceed]::[keyword#102]::[json.perk_curse_const.curse_2020.PercentHP:P]::[icon#maxhealth]:]"
+      }
+    },
+    "percurselocalize#key:Curse2020_name": {
+      "table": "percurselocalize",
+      "key": "Curse2020_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2020_name",
+      "cells": {
+        "format": "[passive_format#Curse2020_name]"
+      }
+    },
+    "percurselocalize#key:Curse2021_des": {
+      "table": "percurselocalize",
+      "key": "Curse2021_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2021_des",
+      "cells": {
+        "format": "[:[passive_format#use_item_inflict_effect]::[json.perk_curse_const.curse_2021.Passive.Stack]::[keyword#307]:]"
+      }
+    },
+    "percurselocalize#key:Curse2021_name": {
+      "table": "percurselocalize",
+      "key": "Curse2021_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2021_name",
+      "cells": {
+        "format": "[passive_format#Curse2021_name]"
+      }
+    },
+    "percurselocalize#key:Curse2022_des": {
+      "table": "percurselocalize",
+      "key": "Curse2022_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2022_des",
+      "cells": {
+        "format": "[:[passive_format#killed_ene_restore]::[json.perk_curse_const.curse_2022.Stat.Percent:P]::[icon#maxhealth]:]"
+      }
+    },
+    "percurselocalize#key:Curse2022_name": {
+      "table": "percurselocalize",
+      "key": "Curse2022_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2022_name",
+      "cells": {
+        "format": "[passive_format#Curse2022_name]"
+      }
+    },
+    "percurselocalize#key:Curse2023_des": {
+      "table": "percurselocalize",
+      "key": "Curse2023_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2023_des",
+      "cells": {
+        "format": "[:[passive_format#not_damage_buff]::[json.perk_curse_const.curse_2023.Passive.Stack]::[keyword#204]:]"
+      }
+    },
+    "percurselocalize#key:Curse2023_name": {
+      "table": "percurselocalize",
+      "key": "Curse2023_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2023_name",
+      "cells": {
+        "format": "[passive_format#Curse2023_name]"
+      }
+    },
+    "percurselocalize#key:Curse2024_des": {
+      "table": "percurselocalize",
+      "key": "Curse2024_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2024_des",
+      "cells": {
+        "format": "[:[passive_format#startb_all_ene_gain]::[json.perk_curse_const.curse_2024.Passive.Stack]::[keyword#207]:]"
+      }
+    },
+    "percurselocalize#key:Curse2024_name": {
+      "table": "percurselocalize",
+      "key": "Curse2024_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2024_name",
+      "cells": {
+        "format": "[passive_format#Curse2024_name]"
+      }
+    },
+    "percurselocalize#key:Curse2025_des": {
+      "table": "percurselocalize",
+      "key": "Curse2025_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2025_des",
+      "cells": {
+        "format": "[:[passive_format#ene_atk_rehp]::[icon#currenthealth]::[json.perk_curse_const.curse_2025.Stat.Multiplier]:]"
+      }
+    },
+    "percurselocalize#key:Curse2025_name": {
+      "table": "percurselocalize",
+      "key": "Curse2025_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2025_name",
+      "cells": {
+        "format": "[passive_format#Curse2025_name]"
+      }
+    },
+    "percurselocalize#key:Curse2026_des": {
+      "table": "percurselocalize",
+      "key": "Curse2026_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2026_des",
+      "cells": {
+        "format": "[:[passive_format#startt_rand_taunt]::[json.perk_curse_const.curse_2026.Stat.Multiplier:P]::[keyword#102]:]"
+      }
+    },
+    "percurselocalize#key:Curse2026_name": {
+      "table": "percurselocalize",
+      "key": "Curse2026_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2026_name",
+      "cells": {
+        "format": "[passive_format#Curse2026_name]"
+      }
+    },
+    "percurselocalize#key:Curse2027_des": {
+      "table": "percurselocalize",
+      "key": "Curse2027_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2027_des",
+      "cells": {
+        "format": "[:[passive_format#startb_all_ene_gain]::[json.perk_curse_const.curse_2027.Passive.Stack]::[keyword#213]:]"
+      }
+    },
+    "percurselocalize#key:Curse2027_name": {
+      "table": "percurselocalize",
+      "key": "Curse2027_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2027_name",
+      "cells": {
+        "format": "[passive_format#Curse2027_name]"
+      }
+    },
+    "percurselocalize#key:Curse2028_des": {
+      "table": "percurselocalize",
+      "key": "Curse2028_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2028_des",
+      "cells": {
+        "format": "[:[passive_format#damage_ene_block]::[keyword#102]::[json.perk_curse_const.curse_2028.Stat.Multiplier:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2028_name": {
+      "table": "percurselocalize",
+      "key": "Curse2028_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2028_name",
+      "cells": {
+        "format": "[passive_format#Curse2028_name]"
+      }
+    },
+    "percurselocalize#key:Curse2029_des": {
+      "table": "percurselocalize",
+      "key": "Curse2029_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2029_des",
+      "cells": {
+        "format": "[:[passive_format#startb_all_ene_gain]::[json.perk_curse_const.curse_2029.Passive.StartBattleStack]::[keyword#208]:]\r\n[:[passive_format#startt_all_ene_gain]::[json.perk_curse_const.curse_2029.Passive.StartTurnStack]::[keyword#208]:]"
+      }
+    },
+    "percurselocalize#key:Curse2029_name": {
+      "table": "percurselocalize",
+      "key": "Curse2029_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2029_name",
+      "cells": {
+        "format": "[passive_format#Curse2029_name]"
+      }
+    },
+    "percurselocalize#key:Curse2030_des": {
+      "table": "percurselocalize",
+      "key": "Curse2030_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2030_des",
+      "cells": {
+        "format": "[:[passive_format#lowhp_buffatk]::[icon#currenthealth]::[json.perk_curse_const.curse_2030.Stat.Threshold:P]::[icon#maxhealth]::[json.perk_curse_const.curse_2030.Stat.AdditionalPercent:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2030_name": {
+      "table": "percurselocalize",
+      "key": "Curse2030_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2030_name",
+      "cells": {
+        "format": "[passive_format#Curse2030_name]"
+      }
+    },
+    "percurselocalize#key:Curse2031_des": {
+      "table": "percurselocalize",
+      "key": "Curse2031_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2031_des",
+      "cells": {
+        "format": "[:[passive_format#startt_all_ene_gain]::[json.perk_curse_const.curse_2031.Passive.StartTurnStack]::[keyword#203]:]"
+      }
+    },
+    "percurselocalize#key:Curse2031_name": {
+      "table": "percurselocalize",
+      "key": "Curse2031_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2031_name",
+      "cells": {
+        "format": "[passive_format#Curse2031_name]"
+      }
+    },
+    "percurselocalize#key:Curse2032_des": {
+      "table": "percurselocalize",
+      "key": "Curse2032_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2032_des",
+      "cells": {
+        "format": "[:[passive_format#startt_all_ene_block_hp]::[keyword#102]::[json.perk_curse_const.curse_2032.Stat.PercentGain:P]::[icon#currenthealth]:]"
+      }
+    },
+    "percurselocalize#key:Curse2032_name": {
+      "table": "percurselocalize",
+      "key": "Curse2032_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2032_name",
+      "cells": {
+        "format": "[passive_format#Curse2032_name]"
+      }
+    },
+    "percurselocalize#key:Curse2033_des": {
+      "table": "percurselocalize",
+      "key": "Curse2033_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2033_des",
+      "cells": {
+        "format": "[:[passive_format#one_ene_reatk]::[json.perk_curse_const.curse_2033.DamageReductionPercent:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2033_name": {
+      "table": "percurselocalize",
+      "key": "Curse2033_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2033_name",
+      "cells": {
+        "format": "[passive_format#Curse2033_name]"
+      }
+    },
+    "percurselocalize#key:Curse2034_des": {
+      "table": "percurselocalize",
+      "key": "Curse2034_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2034_des",
+      "cells": {
+        "format": "[passive_format#ene_share_damage]"
+      }
+    },
+    "percurselocalize#key:Curse2034_name": {
+      "table": "percurselocalize",
+      "key": "Curse2034_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2034_name",
+      "cells": {
+        "format": "[passive_format#Curse2034_name]"
+      }
+    },
+    "percurselocalize#key:Curse2035_des": {
+      "table": "percurselocalize",
+      "key": "Curse2035_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2035_des",
+      "cells": {
+        "format": "[:[passive_format#unblock_suffer]::[json.perk_curse_const.curse_2035.Passive.Stack]::[keyword#307]:]"
+      }
+    },
+    "percurselocalize#key:Curse2035_name": {
+      "table": "percurselocalize",
+      "key": "Curse2035_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2035_name",
+      "cells": {
+        "format": "[passive_format#Curse2035_name]"
+      }
+    },
+    "percurselocalize#key:Curse2036_des": {
+      "table": "percurselocalize",
+      "key": "Curse2036_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2036_des",
+      "cells": {
+        "format": "[:[passive_format#eneatk_other_deal]::[json.perk_curse_const.curse_2036.Stat.Percent:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2036_name": {
+      "table": "percurselocalize",
+      "key": "Curse2036_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2036_name",
+      "cells": {
+        "format": "[passive_format#Curse2036_name]"
+      }
+    },
+    "percurselocalize#key:Curse2037_des": {
+      "table": "percurselocalize",
+      "key": "Curse2037_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2037_des",
+      "cells": {
+        "format": "[:[passive_format#use_allene_buff]::[json.perk_curse_const.curse_2037.ItemQuantity]::[json.perk_curse_const.curse_2037.Passive.Stack]::[keyword#201]:]"
+      }
+    },
+    "percurselocalize#key:Curse2037_name": {
+      "table": "percurselocalize",
+      "key": "Curse2037_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2037_name",
+      "cells": {
+        "format": "[passive_format#Curse2037_name]"
+      }
+    },
+    "percurselocalize#key:Curse2038_des": {
+      "table": "percurselocalize",
+      "key": "Curse2038_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2038_des",
+      "cells": {
+        "format": "[:[passive_format#reduceatk_lowhp]::[json.perk_curse_const.curse_2038.DamageReductionCap:P]::[icon#maxhealth]::[json.perk_curse_const.curse_2038.ReducePercent:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2038_name": {
+      "table": "percurselocalize",
+      "key": "Curse2038_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2038_name",
+      "cells": {
+        "format": "[passive_format#Curse2038_name]"
+      }
+    },
+    "percurselocalize#key:Curse2039_des": {
+      "table": "percurselocalize",
+      "key": "Curse2039_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2039_des",
+      "cells": {
+        "format": "[:[passive_format#two_item_suffer]::[json.perk_curse_const.curse_2039.ItemAmount]::[icon#wood]::[icon#leather_fabric]::[json.perk_curse_const.curse_2039.Passive.Stack]::[keyword#502]:]"
+      }
+    },
+    "percurselocalize#key:Curse2039_name": {
+      "table": "percurselocalize",
+      "key": "Curse2039_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2039_name",
+      "cells": {
+        "format": "[passive_format#Curse2039_name]"
+      }
+    },
+    "percurselocalize#key:Curse2040_des": {
+      "table": "percurselocalize",
+      "key": "Curse2040_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2040_des",
+      "cells": {
+        "format": "[:[passive_format#one_item_suffer]::[json.perk_curse_const.curse_2040.ItemAmount]::[icon#iron]::[json.perk_curse_const.curse_2040.Passive.Stack]::[keyword#504]:]"
+      }
+    },
+    "percurselocalize#key:Curse2040_name": {
+      "table": "percurselocalize",
+      "key": "Curse2040_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2040_name",
+      "cells": {
+        "format": "[passive_format#Curse2040_name]"
+      }
+    },
+    "percurselocalize#key:Curse2041_des": {
+      "table": "percurselocalize",
+      "key": "Curse2041_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2041_des",
+      "cells": {
+        "format": "[:[passive_format#back_block_front]::[keyword#102]::[json.perk_curse_const.curse_2041.Stat.Percent:P]:]"
+      }
+    },
+    "percurselocalize#key:Curse2041_name": {
+      "table": "percurselocalize",
+      "key": "Curse2041_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2041_name",
+      "cells": {
+        "format": "[passive_format#Curse2041_name]"
+      }
+    },
+    "percurselocalize#key:Curse2042_des": {
+      "table": "percurselocalize",
+      "key": "Curse2042_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2042_des",
+      "cells": {
+        "format": "[:[passive_format#enemies_take_buff]::[json.perk_curse_const.curse_2042.Passive.Stack]::[keyword#201]:]"
+      }
+    },
+    "percurselocalize#key:Curse2042_name": {
+      "table": "percurselocalize",
+      "key": "Curse2042_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Curse2042_name",
+      "cells": {
+        "format": "[passive_format#Curse2042_name]"
+      }
+    },
+    "percurselocalize#key:Perk1000_des": {
+      "table": "percurselocalize",
+      "key": "Perk1000_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1000_des",
+      "cells": {
+        "format": "[:[passive_format#max_gain_hp_by_hp]::[icon#maxhealth]::[json.perk_curse_const.perk_1000.PercentMaxHP:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1000_name": {
+      "table": "percurselocalize",
+      "key": "Perk1000_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1000_name",
+      "cells": {
+        "format": "[passive_format#Perk1006_name]"
+      }
+    },
+    "percurselocalize#key:Perk1002_des": {
+      "table": "percurselocalize",
+      "key": "Perk1002_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1002_des",
+      "cells": {
+        "format": "[passive_format#alone_extra_time]"
+      }
+    },
+    "percurselocalize#key:Perk1002_name": {
+      "table": "percurselocalize",
+      "key": "Perk1002_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1002_name",
+      "cells": {
+        "format": "[passive_format#Perk1002_name]"
+      }
+    },
+    "percurselocalize#key:Perk1003_des": {
+      "table": "percurselocalize",
+      "key": "Perk1003_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1003_des",
+      "cells": {
+        "format": "[passive_format#first_extra_time]"
+      }
+    },
+    "percurselocalize#key:Perk1003_name": {
+      "table": "percurselocalize",
+      "key": "Perk1003_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1003_name",
+      "cells": {
+        "format": "[passive_format#Perk1003_name]"
+      }
+    },
+    "percurselocalize#key:Perk1005_des": {
+      "table": "percurselocalize",
+      "key": "Perk1005_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1005_des",
+      "cells": {
+        "format": "[:[passive_format#inc_fluffy_drop]::[item#1010]::[json.perk_curse_const.perk_1005.ItemAmount]:]"
+      }
+    },
+    "percurselocalize#key:Perk1005_name": {
+      "table": "percurselocalize",
+      "key": "Perk1005_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1005_name",
+      "cells": {
+        "format": "[passive_format#Perk1005_name]"
+      }
+    },
+    "percurselocalize#key:Perk1006_des": {
+      "table": "percurselocalize",
+      "key": "Perk1006_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1006_des",
+      "cells": {
+        "format": "[:[passive_format#max_gain_hp_by_hp]::[icon#maxhealth]::[json.perk_curse_const.perk_1006.PercentMaxHP:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1006_name": {
+      "table": "percurselocalize",
+      "key": "Perk1006_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1006_name",
+      "cells": {
+        "format": "[passive_format#Perk1006_name]"
+      }
+    },
+    "percurselocalize#key:Perk1008_des": {
+      "table": "percurselocalize",
+      "key": "Perk1008_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1008_des",
+      "cells": {
+        "format": "[:[passive_format#decrease_all_maxHP]::[icon#maxhealth]::[json.perk_curse_const.perk_1008.PercentMaxHP:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1008_name": {
+      "table": "percurselocalize",
+      "key": "Perk1008_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1008_name",
+      "cells": {
+        "format": "[passive_format#Perk1008_name]"
+      }
+    },
+    "percurselocalize#key:Perk1009_des": {
+      "table": "percurselocalize",
+      "key": "Perk1009_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1009_des",
+      "cells": {
+        "format": "[:[passive_format#gain_crit]::[json.perk_curse_const.perk_1009.PercentCrit:P]:]\r\n[:[passive_format#crit_deal_pierce]::[keyword#103]:]"
+      }
+    },
+    "percurselocalize#key:Perk1009_name": {
+      "table": "percurselocalize",
+      "key": "Perk1009_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1009_name",
+      "cells": {
+        "format": "[passive_format#Perk1009_name]"
+      }
+    },
+    "percurselocalize#key:Perk1010_des": {
+      "table": "percurselocalize",
+      "key": "Perk1010_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1010_des",
+      "cells": {
+        "format": "[:[passive_format#kill_heal_maxHP]::[json.perk_curse_const.perk_1010.PercentMaxHP:P]::[icon#maxhealth]:]"
+      }
+    },
+    "percurselocalize#key:Perk1010_name": {
+      "table": "percurselocalize",
+      "key": "Perk1010_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1010_name",
+      "cells": {
+        "format": "[passive_format#Perk1010_name]"
+      }
+    },
+    "percurselocalize#key:Perk1011_des": {
+      "table": "percurselocalize",
+      "key": "Perk1011_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1011_des",
+      "cells": {
+        "format": "[:[passive_format#reduce_all]::[json.perk_curse_const.perk_1011.PercentDamage:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1011_name": {
+      "table": "percurselocalize",
+      "key": "Perk1011_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1011_name",
+      "cells": {
+        "format": "[passive_format#Perk1011_name]"
+      }
+    },
+    "percurselocalize#key:Perk1013_des": {
+      "table": "percurselocalize",
+      "key": "Perk1013_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1013_des",
+      "cells": {
+        "format": "[:[passive_format#swords_trigger_extra]::[icon#sword]:]"
+      }
+    },
+    "percurselocalize#key:Perk1013_name": {
+      "table": "percurselocalize",
+      "key": "Perk1013_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1013_name",
+      "cells": {
+        "format": "[passive_format#Perk1013_name]"
+      }
+    },
+    "percurselocalize#key:Perk1015_des": {
+      "table": "percurselocalize",
+      "key": "Perk1015_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1015_des",
+      "cells": {
+        "format": "[:[passive_format#sword_perma_health]::[icon#sword]::[icon#maxhealth]::[json.perk_curse_const.perk_1015.PercentMaxHP:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1015_name": {
+      "table": "percurselocalize",
+      "key": "Perk1015_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1015_name",
+      "cells": {
+        "format": "[passive_format#Perk1015_name]"
+      }
+    },
+    "percurselocalize#key:Perk1016_des": {
+      "table": "percurselocalize",
+      "key": "Perk1016_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1016_des",
+      "cells": {
+        "format": "[:[passive_format#lose_hp_gain_buff]::[icon#currenthealth]::[json.perk_curse_const.perk_1016.StackGain]::[keyword#201]:]"
+      }
+    },
+    "percurselocalize#key:Perk1016_name": {
+      "table": "percurselocalize",
+      "key": "Perk1016_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1016_name",
+      "cells": {
+        "format": "[passive_format#Perk1016_name]"
+      }
+    },
+    "percurselocalize#key:Perk1017_des": {
+      "table": "percurselocalize",
+      "key": "Perk1017_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1017_des",
+      "cells": {
+        "format": "[:[passive_format#startb_gain_effect]::[json.perk_curse_const.perk_1017.StackGain]::[keyword#201]:]"
+      }
+    },
+    "percurselocalize#key:Perk1017_name": {
+      "table": "percurselocalize",
+      "key": "Perk1017_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1017_name",
+      "cells": {
+        "format": "[passive_format#Perk1017_name]"
+      }
+    },
+    "percurselocalize#key:Perk1018_des": {
+      "table": "percurselocalize",
+      "key": "Perk1018_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1018_des",
+      "cells": {
+        "format": "[:[passive_format#double_gain_effect]::[keyword#201]:]"
+      }
+    },
+    "percurselocalize#key:Perk1018_name": {
+      "table": "percurselocalize",
+      "key": "Perk1018_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1018_name",
+      "cells": {
+        "format": "[passive_format#Perk1018_name]"
+      }
+    },
+    "percurselocalize#key:Perk1019_des": {
+      "table": "percurselocalize",
+      "key": "Perk1019_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1019_des",
+      "cells": {
+        "format": "[:[passive_format#gain_hp_gain_buff]::[icon#currenthealth]::[json.perk_curse_const.perk_1019.StackGain]::[keyword#201]::[icon#currenthealth]:]"
+      }
+    },
+    "percurselocalize#key:Perk1019_name": {
+      "table": "percurselocalize",
+      "key": "Perk1019_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1019_name",
+      "cells": {
+        "format": "[passive_format#Perk1019_name]"
+      }
+    },
+    "percurselocalize#key:Perk1020_des": {
+      "table": "percurselocalize",
+      "key": "Perk1020_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1020_des",
+      "cells": {
+        "format": "[:[passive_format#pierce_gain_effect]::[keyword#103]::[json.perk_curse_const.perk_1020.StackGain]::[keyword#201]:]"
+      }
+    },
+    "percurselocalize#key:Perk1020_name": {
+      "table": "percurselocalize",
+      "key": "Perk1020_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1020_name",
+      "cells": {
+        "format": "[passive_format#Perk1020_name]"
+      }
+    },
+    "percurselocalize#key:Perk1021_des": {
+      "table": "percurselocalize",
+      "key": "Perk1021_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1021_des",
+      "cells": {
+        "format": "[:[passive_format#first_eweapon_pierce]::[keyword#103]:]"
+      }
+    },
+    "percurselocalize#key:Perk1021_name": {
+      "table": "percurselocalize",
+      "key": "Perk1021_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1021_name",
+      "cells": {
+        "format": "[passive_format#Perk1021_name]"
+      }
+    },
+    "percurselocalize#key:Perk1022_des": {
+      "table": "percurselocalize",
+      "key": "Perk1022_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1022_des",
+      "cells": {
+        "format": "[:[passive_format#weapon_deal_pierce]::[keyword#103]:]"
+      }
+    },
+    "percurselocalize#key:Perk1022_name": {
+      "table": "percurselocalize",
+      "key": "Perk1022_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1022_name",
+      "cells": {
+        "format": "[passive_format#Perk1022_name]"
+      }
+    },
+    "percurselocalize#key:Perk1023_des": {
+      "table": "percurselocalize",
+      "key": "Perk1023_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1023_des",
+      "cells": {
+        "format": "[:[passive_format#no_gain_hp]::[icon#currenthealth]::[keyword#202]:]"
+      }
+    },
+    "percurselocalize#key:Perk1023_name": {
+      "table": "percurselocalize",
+      "key": "Perk1023_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1023_name",
+      "cells": {
+        "format": "[passive_format#Perk1023_name]"
+      }
+    },
+    "percurselocalize#key:Perk1024_des": {
+      "table": "percurselocalize",
+      "key": "Perk1024_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1024_des",
+      "cells": {
+        "format": "[:[passive_format#start_lost_hp_gain_effect]::[json.perk_curse_const.perk_1024.PercentHPLost:P]::[icon#currenthealth]::[json.perk_curse_const.perk_1024.StackGain]::[keyword#202]:]"
+      }
+    },
+    "percurselocalize#key:Perk1024_name": {
+      "table": "percurselocalize",
+      "key": "Perk1024_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1024_name",
+      "cells": {
+        "format": "[passive_format#Perk1024_name]"
+      }
+    },
+    "percurselocalize#key:Perk1025_des": {
+      "table": "percurselocalize",
+      "key": "Perk1025_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1025_des",
+      "cells": {
+        "format": "[:[passive_format#startt_gain_enemy_affected]::[json.perk_curse_const.perk_1025.passive.stack]::[keyword#202]::[keyword#318]:]"
+      }
+    },
+    "percurselocalize#key:Perk1025_name": {
+      "table": "percurselocalize",
+      "key": "Perk1025_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1025_name",
+      "cells": {
+        "format": "[passive_format#Perk1025_name]"
+      }
+    },
+    "percurselocalize#key:Perk1026_des": {
+      "table": "percurselocalize",
+      "key": "Perk1026_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1026_des",
+      "cells": {
+        "format": "[:[passive_format#first_hp_gain_buff]::[icon#currenthealth]::[json.perk_curse_const.perk_1026.PercentHPRemain:P]::[icon#maxhealth]::[json.perk_curse_const.perk_1026.StackGain]::[keyword#201]:]"
+      }
+    },
+    "percurselocalize#key:Perk1026_name": {
+      "table": "percurselocalize",
+      "key": "Perk1026_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1026_name",
+      "cells": {
+        "format": "[passive_format#Perk1026_name]"
+      }
+    },
+    "percurselocalize#key:Perk1027_des": {
+      "table": "percurselocalize",
+      "key": "Perk1027_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1027_des",
+      "cells": {
+        "format": "[:[passive_format#first_revive]::[icon#currenthealth]::[json.perk_curse_const.perk_1027.PercentHP:P]::[icon#maxhealth]::[json.perk_curse_const.perk_1027.StackGain]::[keyword#207]:]"
+      }
+    },
+    "percurselocalize#key:Perk1027_name": {
+      "table": "percurselocalize",
+      "key": "Perk1027_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1027_name",
+      "cells": {
+        "format": "[passive_format#Perk1027_name]"
+      }
+    },
+    "percurselocalize#key:Perk1028_des": {
+      "table": "percurselocalize",
+      "key": "Perk1028_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1028_des",
+      "cells": {
+        "format": "[:[passive_format#startt_gain_claw]::[icon#currenthealth]::[json.perk_curse_const.perk_1028.PercentHPRemain:P]::[icon#maxhealth]::[json.perk_curse_const.perk_1028.AmountGain]::[item#1023]:]"
+      }
+    },
+    "percurselocalize#key:Perk1028_name": {
+      "table": "percurselocalize",
+      "key": "Perk1028_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1028_name",
+      "cells": {
+        "format": "[passive_format#Perk1028_name]"
+      }
+    },
+    "percurselocalize#key:Perk1029_des": {
+      "table": "percurselocalize",
+      "key": "Perk1029_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1029_des",
+      "cells": {
+        "format": "[:[passive_format#wooden_pierce]::[icon#wood]::[icon#attack]::[json.perk_curse_const.perk_1029.AdditionalDamage:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1029_name": {
+      "table": "percurselocalize",
+      "key": "Perk1029_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1029_name",
+      "cells": {
+        "format": "[passive_format#Perk1029_name]"
+      }
+    },
+    "percurselocalize#key:Perk1030_des": {
+      "table": "percurselocalize",
+      "key": "Perk1030_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1030_des",
+      "cells": {
+        "format": "[:[passive_format#gain_effect_arrow]::[icon#arrow]::[json.perk_curse_const.perk_1030.StackGain]::[keyword#201]:]"
+      }
+    },
+    "percurselocalize#key:Perk1030_name": {
+      "table": "percurselocalize",
+      "key": "Perk1030_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1030_name",
+      "cells": {
+        "format": "[passive_format#Perk1030_name]"
+      }
+    },
+    "percurselocalize#key:Perk1031_des": {
+      "table": "percurselocalize",
+      "key": "Perk1031_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1031_des",
+      "cells": {
+        "format": "[:[passive_format#kill_poison_other]::[keyword#301]:]"
+      }
+    },
+    "percurselocalize#key:Perk1031_name": {
+      "table": "percurselocalize",
+      "key": "Perk1031_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1031_name",
+      "cells": {
+        "format": "[passive_format#Perk1031_name]"
+      }
+    },
+    "percurselocalize#key:Perk1032_des": {
+      "table": "percurselocalize",
+      "key": "Perk1032_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1032_des",
+      "cells": {
+        "format": "[:[passive_format#trigger_buff_deal]::[keyword#204]::[json.perk_curse_const.perk_1032.ATKScale:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1032_name": {
+      "table": "percurselocalize",
+      "key": "Perk1032_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1032_name",
+      "cells": {
+        "format": "[passive_format#Perk1032_name]"
+      }
+    },
+    "percurselocalize#key:Perk1033_des": {
+      "table": "percurselocalize",
+      "key": "Perk1033_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1033_des",
+      "cells": {
+        "format": "[:[passive_format#endt_gain_effect_if]::[json.perk_curse_const.perk_1033.StackGain]::[keyword#204]::[keyword#102]:]"
+      }
+    },
+    "percurselocalize#key:Perk1033_name": {
+      "table": "percurselocalize",
+      "key": "Perk1033_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1033_name",
+      "cells": {
+        "format": "[passive_format#Perk1033_name]"
+      }
+    },
+    "percurselocalize#key:Perk1034_des": {
+      "table": "percurselocalize",
+      "key": "Perk1034_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1034_des",
+      "cells": {
+        "format": "[passive_format#shooting_path]"
+      }
+    },
+    "percurselocalize#key:Perk1034_name": {
+      "table": "percurselocalize",
+      "key": "Perk1034_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1034_name",
+      "cells": {
+        "format": "[passive_format#Perk1034_name]"
+      }
+    },
+    "percurselocalize#key:Perk1035_des": {
+      "table": "percurselocalize",
+      "key": "Perk1035_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1035_des",
+      "cells": {
+        "format": "[passive_format#gain_extra_arrow]"
+      }
+    },
+    "percurselocalize#key:Perk1035_name": {
+      "table": "percurselocalize",
+      "key": "Perk1035_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1035_name",
+      "cells": {
+        "format": "[passive_format#Perk1035_name]"
+      }
+    },
+    "percurselocalize#key:Perk1036_des": {
+      "table": "percurselocalize",
+      "key": "Perk1036_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1036_des",
+      "cells": {
+        "format": "[:[passive_format#startb_gain_effect]::[json.perk_curse_const.perk_1036.StackGain]::[keyword#213]:]"
+      }
+    },
+    "percurselocalize#key:Perk1036_name": {
+      "table": "percurselocalize",
+      "key": "Perk1036_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1036_name",
+      "cells": {
+        "format": "[passive_format#Perk1036_name]"
+      }
+    },
+    "percurselocalize#key:Perk1037_des": {
+      "table": "percurselocalize",
+      "key": "Perk1037_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1037_des",
+      "cells": {
+        "format": "[:[passive_format#kill_perma_crit]::[json.perk_curse_const.perk_1037.Condition.enemy_count]::[json.perk_curse_const.perk_1037.critical_rate_gain:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1037_name": {
+      "table": "percurselocalize",
+      "key": "Perk1037_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1037_name",
+      "cells": {
+        "format": "[passive_format#Perk1037_name]"
+      }
+    },
+    "percurselocalize#key:Perk1038_des": {
+      "table": "percurselocalize",
+      "key": "Perk1038_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1038_des",
+      "cells": {
+        "format": "[:[passive_format#sword_gain_block]::[icon#sword]::[json.perk_curse_const.perk_1038.DEFScale:P]::[keyword#102]:]"
+      }
+    },
+    "percurselocalize#key:Perk1038_name": {
+      "table": "percurselocalize",
+      "key": "Perk1038_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1038_name",
+      "cells": {
+        "format": "[passive_format#Perk1038_name]"
+      }
+    },
+    "percurselocalize#key:Perk1039_des": {
+      "table": "percurselocalize",
+      "key": "Perk1039_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1039_des",
+      "cells": {
+        "format": "[:[passive_format#get_hit_inflict_attacker]::[json.perk_curse_const.perk_1039.StackInflict]::[keyword#301]:]"
+      }
+    },
+    "percurselocalize#key:Perk1039_name": {
+      "table": "percurselocalize",
+      "key": "Perk1039_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1039_name",
+      "cells": {
+        "format": "[passive_format#Perk1039_name]"
+      }
+    },
+    "percurselocalize#key:Perk1040_des": {
+      "table": "percurselocalize",
+      "key": "Perk1040_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1040_des",
+      "cells": {
+        "format": "[:[passive_format#endt_inflict_all]::[json.perk_curse_const.perk_1040.StackInflict]::[keyword#301]:]"
+      }
+    },
+    "percurselocalize#key:Perk1040_name": {
+      "table": "percurselocalize",
+      "key": "Perk1040_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1040_name",
+      "cells": {
+        "format": "[passive_format#Perk1040_name]"
+      }
+    },
+    "percurselocalize#key:Perk1041_des": {
+      "table": "percurselocalize",
+      "key": "Perk1041_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1041_des",
+      "cells": {
+        "format": "[:[passive_format#gain_effect_turn]::[json.perk_curse_const.perk_1041.ItemUse]::[json.perk_curse_const.perk_1041.StackGain]::[keyword#201]:]"
+      }
+    },
+    "percurselocalize#key:Perk1041_name": {
+      "table": "percurselocalize",
+      "key": "Perk1041_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1041_name",
+      "cells": {
+        "format": "[passive_format#Perk1041_name]"
+      }
+    },
+    "percurselocalize#key:Perk1042_des": {
+      "table": "percurselocalize",
+      "key": "Perk1042_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1042_des",
+      "cells": {
+        "format": "[:[passive_format#max_gaincrease_hpby_hp]::[icon#maxhealth]::[json.perk_curse_const.perk_1042.MaxHPGain:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1042_name": {
+      "table": "percurselocalize",
+      "key": "Perk1042_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1042_name",
+      "cells": {
+        "format": "[passive_format#Perk1042_name]"
+      }
+    },
+    "percurselocalize#key:Perk1043_des": {
+      "table": "percurselocalize",
+      "key": "Perk1043_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1043_des",
+      "cells": {
+        "format": "[:[passive_format#kill_heal]::[json.perk_curse_const.perk_1043.HAScale:P]::[icon#currenthealth]:]"
+      }
+    },
+    "percurselocalize#key:Perk1043_name": {
+      "table": "percurselocalize",
+      "key": "Perk1043_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1043_name",
+      "cells": {
+        "format": "[passive_format#Perk1043_name]"
+      }
+    },
+    "percurselocalize#key:Perk1044_des": {
+      "table": "percurselocalize",
+      "key": "Perk1044_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1044_des",
+      "cells": {
+        "format": "[:[passive_format#deal_add_back]::[json.perk_curse_const.perk_1044.AdditionalDamage:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1044_name": {
+      "table": "percurselocalize",
+      "key": "Perk1044_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1044_name",
+      "cells": {
+        "format": "[passive_format#Perk1044_name]"
+      }
+    },
+    "percurselocalize#key:Perk1045_des": {
+      "table": "percurselocalize",
+      "key": "Perk1045_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1045_des",
+      "cells": {
+        "format": "[:[passive_format#kill_gain_buff]::[json.perk_curse_const.perk_1045.StackGain]::[keyword#204]::[keyword#204]::[json.perk_curse_const.perk_1045.MaxStackGain]:]"
+      }
+    },
+    "percurselocalize#key:Perk1045_name": {
+      "table": "percurselocalize",
+      "key": "Perk1045_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1045_name",
+      "cells": {
+        "format": "[passive_format#Perk1045_name]"
+      }
+    },
+    "percurselocalize#key:Perk1046_des": {
+      "table": "percurselocalize",
+      "key": "Perk1046_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1046_des",
+      "cells": {
+        "format": "[:[passive_format#front_random_back]::[json.perk_curse_const.perk_1046.AdditionalDamage:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1046_name": {
+      "table": "percurselocalize",
+      "key": "Perk1046_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1046_name",
+      "cells": {
+        "format": "[passive_format#Perk1046_name]"
+      }
+    },
+    "percurselocalize#key:Perk1047_des": {
+      "table": "percurselocalize",
+      "key": "Perk1047_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1047_des",
+      "cells": {
+        "format": "[:[passive_format#startb_mark]::[json.perk_curse_const.perk_1047.GoldGain]::[icon#coin]:]"
+      }
+    },
+    "percurselocalize#key:Perk1047_name": {
+      "table": "percurselocalize",
+      "key": "Perk1047_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1047_name",
+      "cells": {
+        "format": "[passive_format#Perk1047_name]"
+      }
+    },
+    "percurselocalize#key:Perk1048_des": {
+      "table": "percurselocalize",
+      "key": "Perk1048_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1048_des",
+      "cells": {
+        "format": "[:[passive_format#less_more_damage_block]::[json.perk_curse_const.perk_1048.DamageDecrement:P]::[keyword#102]::[json.perk_curse_const.perk_1048.DamageIncrement:P]::[keyword#102]:]"
+      }
+    },
+    "percurselocalize#key:Perk1048_name": {
+      "table": "percurselocalize",
+      "key": "Perk1048_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1048_name",
+      "cells": {
+        "format": "[passive_format#Perk1048_name]"
+      }
+    },
+    "percurselocalize#key:Perk1049_des": {
+      "table": "percurselocalize",
+      "key": "Perk1049_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1049_des",
+      "cells": {
+        "format": "[:[passive_format#gain_def]::[json.perk_curse_const.perk_1049.DEFScale:P]:]\r\n[:[passive_format#gain_block_enemy_gain]::[keyword#102]::[json.perk_curse_const.perk_1049.EnemyGain:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1049_name": {
+      "table": "percurselocalize",
+      "key": "Perk1049_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1049_name",
+      "cells": {
+        "format": "[passive_format#Perk1049_name]"
+      }
+    },
+    "percurselocalize#key:Perk1050_des": {
+      "table": "percurselocalize",
+      "key": "Perk1050_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1050_des",
+      "cells": {
+        "format": "[:[passive_format#startt_gain_effect_half_change]::[keyword#202]::[keyword#201]:]"
+      }
+    },
+    "percurselocalize#key:Perk1050_name": {
+      "table": "percurselocalize",
+      "key": "Perk1050_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1050_name",
+      "cells": {
+        "format": "[passive_format#Perk1050_name]"
+      }
+    },
+    "percurselocalize#key:Perk1051_des": {
+      "table": "percurselocalize",
+      "key": "Perk1051_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1051_des",
+      "cells": {
+        "format": "[:[passive_format#hp_low_double_hp]::[icon#currenthealth]::[json.perk_curse_const.perk_1051.HPRemain:P]::[keyword#202]:]"
+      }
+    },
+    "percurselocalize#key:Perk1051_name": {
+      "table": "percurselocalize",
+      "key": "Perk1051_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1051_name",
+      "cells": {
+        "format": "[passive_format#Perk1051_name]"
+      }
+    },
+    "percurselocalize#key:Perk1052_des": {
+      "table": "percurselocalize",
+      "key": "Perk1052_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1052_des",
+      "cells": {
+        "format": "[:[passive_format#hp_full_block]::[icon#currenthealth]::[keyword#202]::[keyword#102]:]"
+      }
+    },
+    "percurselocalize#key:Perk1052_name": {
+      "table": "percurselocalize",
+      "key": "Perk1052_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1052_name",
+      "cells": {
+        "format": "[passive_format#Perk1052_name]"
+      }
+    },
+    "percurselocalize#key:Perk1053_des": {
+      "table": "percurselocalize",
+      "key": "Perk1053_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1053_des",
+      "cells": {
+        "format": "[:[passive_format#deal_effect_heal]::[keyword#318]::[json.perk_curse_const.perk_1053.Percent:P.]::[icon#maxhealth]:]"
+      }
+    },
+    "percurselocalize#key:Perk1053_name": {
+      "table": "percurselocalize",
+      "key": "Perk1053_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1053_name",
+      "cells": {
+        "format": "[passive_format#Perk1053_name]"
+      }
+    },
+    "percurselocalize#key:Perk1054_des": {
+      "table": "percurselocalize",
+      "key": "Perk1054_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1054_des",
+      "cells": {
+        "format": "[:[passive_format#effect_no_decay]::[keyword#318]:]\r\n[:[passive_format#endt_ene_lose_hp_effect]::[keyword#318]::[json.perk_curse_const.perk_1054.Percent:P]::[icon#maxhealth]:]"
+      }
+    },
+    "percurselocalize#key:Perk1054_name": {
+      "table": "percurselocalize",
+      "key": "Perk1054_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1054_name",
+      "cells": {
+        "format": "[passive_format#Perk1054_name]"
+      }
+    },
+    "percurselocalize#key:Perk1055_des": {
+      "table": "percurselocalize",
+      "key": "Perk1055_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1055_des",
+      "cells": {
+        "format": "[passive_format#control_arrow_claw]"
+      }
+    },
+    "percurselocalize#key:Perk1055_name": {
+      "table": "percurselocalize",
+      "key": "Perk1055_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1055_name",
+      "cells": {
+        "format": "[passive_format#Perk1055_name]"
+      }
+    },
+    "percurselocalize#key:Perk1056_des": {
+      "table": "percurselocalize",
+      "key": "Perk1056_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1056_des",
+      "cells": {
+        "format": "[:[passive_format#startt_heal_equal_block]::[icon#currenthealth]::[json.perk_curse_const.perk_1056.PercentBlock:P]::[keyword#102]:]"
+      }
+    },
+    "percurselocalize#key:Perk1056_name": {
+      "table": "percurselocalize",
+      "key": "Perk1056_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1056_name",
+      "cells": {
+        "format": "[passive_format#Perk1056_name]"
+      }
+    },
+    "percurselocalize#key:Perk1057_des": {
+      "table": "percurselocalize",
+      "key": "Perk1057_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1057_des",
+      "cells": {
+        "format": "[:[passive_format#attack_inflict_effect]::[json.perk_curse_const.perk_1057.Passive.Stack]::[keyword#301]:]"
+      }
+    },
+    "percurselocalize#key:Perk1057_name": {
+      "table": "percurselocalize",
+      "key": "Perk1057_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1057_name",
+      "cells": {
+        "format": "[passive_format#Perk1057_name]"
+      }
+    },
+    "percurselocalize#key:Perk1058_des": {
+      "table": "percurselocalize",
+      "key": "Perk1058_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1058_des",
+      "cells": {
+        "format": "[:[passive_format#attack_gain_crit]::[keyword#102]::[json.perk_curse_const.perk_1058.Condition.PercentGain:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1058_name": {
+      "table": "percurselocalize",
+      "key": "Perk1058_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1058_name",
+      "cells": {
+        "format": "[passive_format#Perk1058_name]"
+      }
+    },
+    "percurselocalize#key:Perk1059_des": {
+      "table": "percurselocalize",
+      "key": "Perk1059_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1059_des",
+      "cells": {
+        "format": "[:[passive_format#gain_crit]::[json.perk_curse_const.perk_1059.CritGain:P]:]\r\n[:[passive_format#crit_to_crit_dmg]::[json.perk_curse_const.perk_Condition.Stat.Value:P.]:]"
+      }
+    },
+    "percurselocalize#key:Perk1059_name": {
+      "table": "percurselocalize",
+      "key": "Perk1059_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1059_name",
+      "cells": {
+        "format": "[passive_format#Perk1059_name]"
+      }
+    },
+    "percurselocalize#key:Perk1060_des": {
+      "table": "percurselocalize",
+      "key": "Perk1060_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1060_des",
+      "cells": {
+        "format": "[:[passive_format#damage_reduce_effect]::[keyword#301]::[json.perk_curse_const.perk_1060.Effect.PercentReduce:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1060_name": {
+      "table": "percurselocalize",
+      "key": "Perk1060_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1060_name",
+      "cells": {
+        "format": "[passive_format#Perk1060_name]"
+      }
+    },
+    "percurselocalize#key:Perk1061_des": {
+      "table": "percurselocalize",
+      "key": "Perk1061_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1061_des",
+      "cells": {
+        "format": "[:[passive_format#deal_more_below]::[json.perk_curse_const.perk_1061.Effect.Percent:P]::[icon#currenthealth]::[json.perk_curse_const.perk_1061.Condition.Stat.Percent:P]::[icon#maxhealth]:]"
+      }
+    },
+    "percurselocalize#key:Perk1061_name": {
+      "table": "percurselocalize",
+      "key": "Perk1061_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1061_name",
+      "cells": {
+        "format": "[passive_format#Perk1061_name]"
+      }
+    },
+    "percurselocalize#key:Perk1062_des": {
+      "table": "percurselocalize",
+      "key": "Perk1062_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1062_des",
+      "cells": {
+        "format": "[:[passive_format#crit_bonus_damage]::[json.perk_curse_const.perk_1062.Effect.Stat.Percent:P]::[keyword#103]:]"
+      }
+    },
+    "percurselocalize#key:Perk1062_name": {
+      "table": "percurselocalize",
+      "key": "Perk1062_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1062_name",
+      "cells": {
+        "format": "[passive_format#Perk1062_name]"
+      }
+    },
+    "percurselocalize#key:Perk1063_des": {
+      "table": "percurselocalize",
+      "key": "Perk1063_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1063_des",
+      "cells": {
+        "format": "[:[passive_format#bomb_gain_consume]::[icon#bomb]::[icon#consume]:]"
+      }
+    },
+    "percurselocalize#key:Perk1063_name": {
+      "table": "percurselocalize",
+      "key": "Perk1063_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1063_name",
+      "cells": {
+        "format": "[passive_format#Perk1063_name]"
+      }
+    },
+    "percurselocalize#key:Perk1064_des": {
+      "table": "percurselocalize",
+      "key": "Perk1064_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1064_des",
+      "cells": {
+        "format": "[:[passive_format#endt_gain_block_lostHP]::[keyword#102]::[json.perk_curse_const.perk_1064.PercentlostHP:P]::[icon#maxhealth]:]"
+      }
+    },
+    "percurselocalize#key:Perk1064_name": {
+      "table": "percurselocalize",
+      "key": "Perk1064_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1064_name",
+      "cells": {
+        "format": "[passive_format#Perk1064_name]"
+      }
+    },
+    "percurselocalize#key:Perk1065_des": {
+      "table": "percurselocalize",
+      "key": "Perk1065_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1065_des",
+      "cells": {
+        "format": "[:[passive_format#startt_gain_effect_lost]::[json.perk_curse_const.perk_1065.StackGain]::[keyword#201]::[json.perk_curse_const.perk_1065.PercentlostHP:P]::[icon#maxhealth]:]"
+      }
+    },
+    "percurselocalize#key:Perk1065_name": {
+      "table": "percurselocalize",
+      "key": "Perk1065_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1065_name",
+      "cells": {
+        "format": "[passive_format#Perk1065_name]"
+      }
+    },
+    "percurselocalize#key:Perk1066_des": {
+      "table": "percurselocalize",
+      "key": "Perk1066_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1066_des",
+      "cells": {
+        "format": "[:[passive_format#cannon_perk]::[item#1137]::[item#1137]::[icon#bomb]:]"
+      }
+    },
+    "percurselocalize#key:Perk1066_name": {
+      "table": "percurselocalize",
+      "key": "Perk1066_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1066_name",
+      "cells": {
+        "format": "[passive_format#Perk1066_name]"
+      }
+    },
+    "percurselocalize#key:Perk1067_des": {
+      "table": "percurselocalize",
+      "key": "Perk1067_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1067_des",
+      "cells": {
+        "format": "[:[passive_format#effect_crit]::[keyword#301]:]"
+      }
+    },
+    "percurselocalize#key:Perk1067_name": {
+      "table": "percurselocalize",
+      "key": "Perk1067_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1067_name",
+      "cells": {
+        "format": "[passive_format#Perk1067_name]"
+      }
+    },
+    "percurselocalize#key:Perk1068_des": {
+      "table": "percurselocalize",
+      "key": "Perk1068_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1068_des",
+      "cells": {
+        "format": "[:[passive_format#no_block_double_effect]::[keyword#318]::[keyword#102]:]"
+      }
+    },
+    "percurselocalize#key:Perk1068_name": {
+      "table": "percurselocalize",
+      "key": "Perk1068_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1068_name",
+      "cells": {
+        "format": "[passive_format#Perk1068_name]"
+      }
+    },
+    "percurselocalize#key:Perk1069_des": {
+      "table": "percurselocalize",
+      "key": "Perk1069_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1069_des",
+      "cells": {
+        "format": "[:[passive_format#attack_reduce_def]::[json.perk_curse_const.perk_1069.Stat.Percent:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1069_name": {
+      "table": "percurselocalize",
+      "key": "Perk1069_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1069_name",
+      "cells": {
+        "format": "[passive_format#Perk1069_name]"
+      }
+    },
+    "percurselocalize#key:Perk1070_des": {
+      "table": "percurselocalize",
+      "key": "Perk1070_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1070_des",
+      "cells": {
+        "format": "[:[passive_format#battle_heal]::[json.perk_curse_const.perk_1070.Percent:P]::[icon#currenthealth]:]"
+      }
+    },
+    "percurselocalize#key:Perk1070_name": {
+      "table": "percurselocalize",
+      "key": "Perk1070_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1070_name",
+      "cells": {
+        "format": "[passive_format#Perk1070_name]"
+      }
+    },
+    "percurselocalize#key:Perk1071_des": {
+      "table": "percurselocalize",
+      "key": "Perk1071_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1071_des",
+      "cells": {
+        "format": "[:[passive_format#inc_crit_attack_debuff]::[keyword#318]::[json.perk_curse_const.perk_1071.Stat.Percent:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1071_name": {
+      "table": "percurselocalize",
+      "key": "Perk1071_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1071_name",
+      "cells": {
+        "format": "[passive_format#Perk1071_name]"
+      }
+    },
+    "percurselocalize#key:Perk1072_des": {
+      "table": "percurselocalize",
+      "key": "Perk1072_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1072_des",
+      "cells": {
+        "format": "[:[passive_format#ene_losehp_effect]::[icon#currenthealth]::[json.perk_curse_const.perk_1072.Percent:P]::[keyword#102]::[keyword#321]:]"
+      }
+    },
+    "percurselocalize#key:Perk1072_name": {
+      "table": "percurselocalize",
+      "key": "Perk1072_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1072_name",
+      "cells": {
+        "format": "[passive_format#Perk1072_name]"
+      }
+    },
+    "percurselocalize#key:Perk1073_des": {
+      "table": "percurselocalize",
+      "key": "Perk1073_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1073_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1073_des]::[json.perk_curse_const.perk_1073.ItemUse]::[icon#magic]::[json.perk_curse_const.perk_1073.PassiveGain.Stack]::[keyword#255]:]"
+      }
+    },
+    "percurselocalize#key:Perk1073_name": {
+      "table": "percurselocalize",
+      "key": "Perk1073_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1073_name",
+      "cells": {
+        "format": "[passive_format#Perk1073_name]"
+      }
+    },
+    "percurselocalize#key:Perk1074_des": {
+      "table": "percurselocalize",
+      "key": "Perk1074_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1074_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1074_des]::[icon#magic]::[json.perk_curse_const.perk_1074.PassiveRequire.LessAmount]::[keyword#255]:]"
+      }
+    },
+    "percurselocalize#key:Perk1074_name": {
+      "table": "percurselocalize",
+      "key": "Perk1074_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1074_name",
+      "cells": {
+        "format": "[passive_format#Perk1074_name]"
+      }
+    },
+    "percurselocalize#key:Perk1075_des": {
+      "table": "percurselocalize",
+      "key": "Perk1075_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1075_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1075_des]::[json.perk_curse_const.perk_1075.PassiveRetain.Percent:P]::[keyword#255]:]"
+      }
+    },
+    "percurselocalize#key:Perk1075_name": {
+      "table": "percurselocalize",
+      "key": "Perk1075_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1075_name",
+      "cells": {
+        "format": "[passive_format#Perk1075_name]"
+      }
+    },
+    "percurselocalize#key:Perk1076_des": {
+      "table": "percurselocalize",
+      "key": "Perk1076_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1076_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1076_des]::[keyword#301]::[keyword#302]::[keyword#311]::[keyword#303]::[json.perk_curse_const.perk_1076.PassiveGain.Stack]::[keyword#255]:]"
+      }
+    },
+    "percurselocalize#key:Perk1076_name": {
+      "table": "percurselocalize",
+      "key": "Perk1076_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1076_name",
+      "cells": {
+        "format": "[passive_format#Perk1076_name]"
+      }
+    },
+    "percurselocalize#key:Perk1077_des": {
+      "table": "percurselocalize",
+      "key": "Perk1077_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1077_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1077_des]::[keyword#255]::[keyword#255]::[keyword#201]:]"
+      }
+    },
+    "percurselocalize#key:Perk1077_name": {
+      "table": "percurselocalize",
+      "key": "Perk1077_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1077_name",
+      "cells": {
+        "format": "[passive_format#Perk1077_name]"
+      }
+    },
+    "percurselocalize#key:Perk1078_des": {
+      "table": "percurselocalize",
+      "key": "Perk1078_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1078_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1078_des]::[keyword#504]:]"
+      }
+    },
+    "percurselocalize#key:Perk1078_name": {
+      "table": "percurselocalize",
+      "key": "Perk1078_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1078_name",
+      "cells": {
+        "format": "[passive_format#Perk1078_name]"
+      }
+    },
+    "percurselocalize#key:Perk1079_des": {
+      "table": "percurselocalize",
+      "key": "Perk1079_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1079_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1079_des]::[json.perk_curse_const.perk_1079.PassiveInflict.Stack]::[keyword#311]:]"
+      }
+    },
+    "percurselocalize#key:Perk1079_name": {
+      "table": "percurselocalize",
+      "key": "Perk1079_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1079_name",
+      "cells": {
+        "format": "[passive_format#Perk1079_name]"
+      }
+    },
+    "percurselocalize#key:Perk1080_des": {
+      "table": "percurselocalize",
+      "key": "Perk1080_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1080_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.perk_curse_const.perk_1080.Item.AmountGain]::[item#1149]:]\r\n[:[passive_format#Perk1080_des]::[keyword#211]::[item#1149]:]"
+      }
+    },
+    "percurselocalize#key:Perk1080_name": {
+      "table": "percurselocalize",
+      "key": "Perk1080_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1080_name",
+      "cells": {
+        "format": "[passive_format#Perk1080_name]"
+      }
+    },
+    "percurselocalize#key:Perk1081_des": {
+      "table": "percurselocalize",
+      "key": "Perk1081_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1081_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.perk_curse_const.perk_1081.Item.AmountGain]::[item#1002]:]\r\n[:[passive_format#Perk1081_des]::[keyword#311]::[keyword#313]::[json.perk_curse_const.perk_1081.DamageShare:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1081_name": {
+      "table": "percurselocalize",
+      "key": "Perk1081_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1081_name",
+      "cells": {
+        "format": "[passive_format#Perk1081_name]"
+      }
+    },
+    "percurselocalize#key:Perk1082_des": {
+      "table": "percurselocalize",
+      "key": "Perk1082_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1082_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1082_des]::[json.perk_curse_const.perk_1082.PassiveCheck.Stack]::[keyword#311]::[json.perk_curse_const.perk_1082.PassiveGain.Stack]::[keyword#204]:]"
+      }
+    },
+    "percurselocalize#key:Perk1082_name": {
+      "table": "percurselocalize",
+      "key": "Perk1082_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1082_name",
+      "cells": {
+        "format": "[passive_format#Perk1082_name]"
+      }
+    },
+    "percurselocalize#key:Perk1083_des": {
+      "table": "percurselocalize",
+      "key": "Perk1083_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1083_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_2effect]::[item#1006]::[item#1007]:]\r\n[:[passive_format#Perk1083_des]::[keyword#302]::[keyword#311]::[keyword#326]:]"
+      }
+    },
+    "percurselocalize#key:Perk1083_name": {
+      "table": "percurselocalize",
+      "key": "Perk1083_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1083_name",
+      "cells": {
+        "format": "[passive_format#Perk1083_name]"
+      }
+    },
+    "percurselocalize#key:Perk1084_des": {
+      "table": "percurselocalize",
+      "key": "Perk1084_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1084_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1084_des]::[keyword#250]::[keyword#103]:]"
+      }
+    },
+    "percurselocalize#key:Perk1084_name": {
+      "table": "percurselocalize",
+      "key": "Perk1084_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1084_name",
+      "cells": {
+        "format": "[passive_format#Perk1084_name]"
+      }
+    },
+    "percurselocalize#key:Perk1085_des": {
+      "table": "percurselocalize",
+      "key": "Perk1085_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1085_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1085_des]::[icon#wood]::[icon#leather_fabric]::[icon#organic]::[json.perk_curse_const.perk_1085.PassiveInflict.Stack]::[keyword#302]:]"
+      }
+    },
+    "percurselocalize#key:Perk1085_name": {
+      "table": "percurselocalize",
+      "key": "Perk1085_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1085_name",
+      "cells": {
+        "format": "[passive_format#Perk1085_name]"
+      }
+    },
+    "percurselocalize#key:Perk1086_des": {
+      "table": "percurselocalize",
+      "key": "Perk1086_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1086_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1086_des]::[keyword#302]::[json.perk_curse_const.perk_1086.PassiveGain.Stack]::[keyword#208]:]"
+      }
+    },
+    "percurselocalize#key:Perk1086_name": {
+      "table": "percurselocalize",
+      "key": "Perk1086_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1086_name",
+      "cells": {
+        "format": "[passive_format#Perk1086_name]"
+      }
+    },
+    "percurselocalize#key:Perk1087_des": {
+      "table": "percurselocalize",
+      "key": "Perk1087_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1087_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1087_des]::[keyword#302]::[keyword#311]::[keyword#103]:]"
+      }
+    },
+    "percurselocalize#key:Perk1087_name": {
+      "table": "percurselocalize",
+      "key": "Perk1087_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1087_name",
+      "cells": {
+        "format": "[passive_format#Perk1087_name]"
+      }
+    },
+    "percurselocalize#key:Perk1088_des": {
+      "table": "percurselocalize",
+      "key": "Perk1088_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1088_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1088_des]::[keyword#302]::[json.perk_curse_const.perk_1088.AdditionDamage:P]::[keyword#110]:]"
+      }
+    },
+    "percurselocalize#key:Perk1088_name": {
+      "table": "percurselocalize",
+      "key": "Perk1088_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1088_name",
+      "cells": {
+        "format": "[passive_format#Perk1088_name]"
+      }
+    },
+    "percurselocalize#key:Perk1089_des": {
+      "table": "percurselocalize",
+      "key": "Perk1089_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1089_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1089_des]::[keyword#103]::[json.perk_curse_const.perk_1089.AdditionDamage:P]::[keyword#323]:]"
+      }
+    },
+    "percurselocalize#key:Perk1089_name": {
+      "table": "percurselocalize",
+      "key": "Perk1089_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1089_name",
+      "cells": {
+        "format": "[passive_format#Perk1089_name]"
+      }
+    },
+    "percurselocalize#key:Perk1090_des": {
+      "table": "percurselocalize",
+      "key": "Perk1090_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1090_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1090_des]::[json.perk_curse_const.perk_1090.ItemTransformAmount]::[item#1160]:]"
+      }
+    },
+    "percurselocalize#key:Perk1090_name": {
+      "table": "percurselocalize",
+      "key": "Perk1090_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1090_name",
+      "cells": {
+        "format": "[passive_format#Perk1090_name]"
+      }
+    },
+    "percurselocalize#key:Perk1091_des": {
+      "table": "percurselocalize",
+      "key": "Perk1091_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1091_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.perk_curse_const.perk_1091.AmountGain]::[item#1008]:]\r\n[:[passive_format#Perk1091_des]::[icon#attack]::[keyword#505]::[json.perk_curse_const.perk_1091.PassiveInflict.Stack]::[keyword#303]:]"
+      }
+    },
+    "percurselocalize#key:Perk1091_name": {
+      "table": "percurselocalize",
+      "key": "Perk1091_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1091_name",
+      "cells": {
+        "format": "[passive_format#Perk1091_name]"
+      }
+    },
+    "percurselocalize#key:Perk1092_des": {
+      "table": "percurselocalize",
+      "key": "Perk1092_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1092_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1092_des]::[keyword#303]::[json.perk_curse_const.perk_1092.GrabberAmount]:]"
+      }
+    },
+    "percurselocalize#key:Perk1092_name": {
+      "table": "percurselocalize",
+      "key": "Perk1092_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1092_name",
+      "cells": {
+        "format": "[passive_format#Perk1092_name]"
+      }
+    },
+    "percurselocalize#key:Perk1093_des": {
+      "table": "percurselocalize",
+      "key": "Perk1093_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1093_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1093_des]::[json.perk_curse_const.perk_1093.ItemAmount]::[icon#organic]::[json.perk_curse_const.perk_1093.PassiveGain.Stack]::[keyword#206]:]"
+      }
+    },
+    "percurselocalize#key:Perk1093_name": {
+      "table": "percurselocalize",
+      "key": "Perk1093_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1093_name",
+      "cells": {
+        "format": "[passive_format#Perk1093_name]"
+      }
+    },
+    "percurselocalize#key:Perk1094_des": {
+      "table": "percurselocalize",
+      "key": "Perk1094_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1094_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1094_des]::[keyword#205]::[keyword#313]::[keyword#205]::[keyword#313]:]"
+      }
+    },
+    "percurselocalize#key:Perk1094_name": {
+      "table": "percurselocalize",
+      "key": "Perk1094_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1094_name",
+      "cells": {
+        "format": "[passive_format#Perk1094_name]"
+      }
+    },
+    "percurselocalize#key:Perk1095_des": {
+      "table": "percurselocalize",
+      "key": "Perk1095_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1095_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1095_des]::[json.perk_curse_const.perk_1095.MaxHpPercent:P]::[keyword#110]::[icon#maxhealth]:]"
+      }
+    },
+    "percurselocalize#key:Perk1095_name": {
+      "table": "percurselocalize",
+      "key": "Perk1095_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1095_name",
+      "cells": {
+        "format": "[passive_format#Perk1095_name]"
+      }
+    },
+    "percurselocalize#key:Perk1096_des": {
+      "table": "percurselocalize",
+      "key": "Perk1096_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1096_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1096_des]::[icon#currenthealth]::[keyword#110]:]"
+      }
+    },
+    "percurselocalize#key:Perk1096_name": {
+      "table": "percurselocalize",
+      "key": "Perk1096_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1096_name",
+      "cells": {
+        "format": "[passive_format#Perk1096_name]"
+      }
+    },
+    "percurselocalize#key:Perk1097_des": {
+      "table": "percurselocalize",
+      "key": "Perk1097_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1097_des",
+      "cells": {
+        "format": "[:[passive_format#startb_gain_effect]::[json.perk_curse_const.perk_1097.StackGain]::[keyword#205]:]"
+      }
+    },
+    "percurselocalize#key:Perk1097_name": {
+      "table": "percurselocalize",
+      "key": "Perk1097_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1097_name",
+      "cells": {
+        "format": "[passive_format#Perk1097_name]"
+      }
+    },
+    "percurselocalize#key:Perk1098_des": {
+      "table": "percurselocalize",
+      "key": "Perk1098_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1098_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1098_des]::[json.perk_curse_const.perk_1098.ShadowHealthPercent:P]::[keyword#111]:]"
+      }
+    },
+    "percurselocalize#key:Perk1098_name": {
+      "table": "percurselocalize",
+      "key": "Perk1098_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1098_name",
+      "cells": {
+        "format": "[passive_format#Perk1098_name]"
+      }
+    },
+    "percurselocalize#key:Perk1099_des": {
+      "table": "percurselocalize",
+      "key": "Perk1099_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1099_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1099_des]::[json.perk_curse_const.perk_1099.PassiveInflict.Stack]::[keyword#310]:]"
+      }
+    },
+    "percurselocalize#key:Perk1099_name": {
+      "table": "percurselocalize",
+      "key": "Perk1099_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1099_name",
+      "cells": {
+        "format": "[passive_format#Perk1099_name]"
+      }
+    },
+    "percurselocalize#key:Perk1100_des": {
+      "table": "percurselocalize",
+      "key": "Perk1100_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1100_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1100_des]::[keyword#111]::[icon#currenthealth]::[keyword#256]::[keyword#310]:]"
+      }
+    },
+    "percurselocalize#key:Perk1100_name": {
+      "table": "percurselocalize",
+      "key": "Perk1100_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1100_name",
+      "cells": {
+        "format": "[passive_format#Perk1100_name]"
+      }
+    },
+    "percurselocalize#key:Perk1101_des": {
+      "table": "percurselocalize",
+      "key": "Perk1101_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1101_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1101_des]::[keyword#319]:]"
+      }
+    },
+    "percurselocalize#key:Perk1101_name": {
+      "table": "percurselocalize",
+      "key": "Perk1101_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1101_name",
+      "cells": {
+        "format": "[passive_format#Perk1101_name]"
+      }
+    },
+    "percurselocalize#key:Perk1102_des": {
+      "table": "percurselocalize",
+      "key": "Perk1102_des",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1102_des",
+      "cells": {
+        "format": "[:[passive_format#Perk1102_des]::[keyword#111]::[icon#maxhealth]::[json.perk_curse_const.perk_1102.StatPercent:P]:]"
+      }
+    },
+    "percurselocalize#key:Perk1102_name": {
+      "table": "percurselocalize",
+      "key": "Perk1102_name",
+      "id": "",
+      "entry_uid": "percurselocalize#key:Perk1102_name",
+      "cells": {
+        "format": "[passive_format#Perk1102_name]"
+      }
+    }
+  }
+}

@@ -1,0 +1,1628 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "intenttranslator",
+  "table_hash": "2b3a93adc30799f1338b91679a9a389d3b383a6aee78b48b16bf8a59eebc2ba2",
+  "rows": {
+    "intenttranslator#key:intent_101_des": {
+      "table": "intenttranslator",
+      "key": "intent_101_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_101_des",
+      "cells": {
+        "format": "[:[intent_format#deal_you]::[json.intent_const.intent_101.ATKPercent:P]:]"
+      }
+    },
+    "intenttranslator#key:intent_101_name": {
+      "table": "intenttranslator",
+      "key": "intent_101_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_101_name",
+      "cells": {
+        "format": "[intent_format#intent_strike]"
+      }
+    },
+    "intenttranslator#key:intent_102_des": {
+      "table": "intenttranslator",
+      "key": "intent_102_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_102_des",
+      "cells": {
+        "format": "[:[intent_format#deal_you]::[json.intent_const.intent_102.ATKPercent:P]:]"
+      }
+    },
+    "intenttranslator#key:intent_102_name": {
+      "table": "intenttranslator",
+      "key": "intent_102_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_102_name",
+      "cells": {
+        "format": "[:[intent_format#intent_strike]:]"
+      }
+    },
+    "intenttranslator#key:intent_103_des": {
+      "table": "intenttranslator",
+      "key": "intent_103_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_103_des",
+      "cells": {
+        "format": "[:[intent_format#deal_you]::[json.intent_const.intent_103.ATKPercent:P]:]"
+      }
+    },
+    "intenttranslator#key:intent_103_name": {
+      "table": "intenttranslator",
+      "key": "intent_103_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_103_name",
+      "cells": {
+        "format": "[intent_format#intent_strike]"
+      }
+    },
+    "intenttranslator#key:intent_104_des": {
+      "table": "intenttranslator",
+      "key": "intent_104_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_104_des",
+      "cells": {
+        "format": "[:[intent_format#deal_pierce_you]::[json.intent_const.intent_104.ATKPercent:P]::[keyword#103]:]"
+      }
+    },
+    "intenttranslator#key:intent_104_name": {
+      "table": "intenttranslator",
+      "key": "intent_104_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_104_name",
+      "cells": {
+        "format": "[intent_format#intent_pierce]"
+      }
+    },
+    "intenttranslator#key:intent_105_des": {
+      "table": "intenttranslator",
+      "key": "intent_105_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_105_des",
+      "cells": {
+        "format": "[:[intent_format#deal_pierce_you]::[json.intent_const.intent_105.ATKPercent:P]::[keyword#103]:]"
+      }
+    },
+    "intenttranslator#key:intent_105_name": {
+      "table": "intenttranslator",
+      "key": "intent_105_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_105_name",
+      "cells": {
+        "format": "[intent_format#intent_pierce]"
+      }
+    },
+    "intenttranslator#key:intent_106_des": {
+      "table": "intenttranslator",
+      "key": "intent_106_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_106_des",
+      "cells": {
+        "format": "[:[intent_format#deal_pierce_you]::[json.intent_const.intent_106.ATKPercent:P]::[keyword#103]:]"
+      }
+    },
+    "intenttranslator#key:intent_106_name": {
+      "table": "intenttranslator",
+      "key": "intent_106_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_106_name",
+      "cells": {
+        "format": "[intent_format#intent_pierce]"
+      }
+    },
+    "intenttranslator#key:intent_107_des": {
+      "table": "intenttranslator",
+      "key": "intent_107_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_107_des",
+      "cells": {
+        "format": "[:[intent_format#remove_block]::[json.intent_const.intent_107.BlockRemovePercent:P]::[keyword#102]:]"
+      }
+    },
+    "intenttranslator#key:intent_107_name": {
+      "table": "intenttranslator",
+      "key": "intent_107_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_107_name",
+      "cells": {
+        "format": "[intent_format#intent_break]"
+      }
+    },
+    "intenttranslator#key:intent_108_des": {
+      "table": "intenttranslator",
+      "key": "intent_108_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_108_des",
+      "cells": {
+        "format": "[:[intent_format#gain_block]::[json.intent_const.intent_108.DEFPercent:P]::[keyword#102]:]"
+      }
+    },
+    "intenttranslator#key:intent_108_name": {
+      "table": "intenttranslator",
+      "key": "intent_108_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_108_name",
+      "cells": {
+        "format": "[intent_format#intent_guard]"
+      }
+    },
+    "intenttranslator#key:intent_109_des": {
+      "table": "intenttranslator",
+      "key": "intent_109_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_109_des",
+      "cells": {
+        "format": "[:[intent_format#gain_block]::[json.intent_const.intent_109.DEFPercent:P]::[keyword#102]:]"
+      }
+    },
+    "intenttranslator#key:intent_109_name": {
+      "table": "intenttranslator",
+      "key": "intent_109_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_109_name",
+      "cells": {
+        "format": "[intent_format#intent_guard]"
+      }
+    },
+    "intenttranslator#key:intent_110_des": {
+      "table": "intenttranslator",
+      "key": "intent_110_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_110_des",
+      "cells": {
+        "format": "[:[intent_format#gain_block]::[json.intent_const.intent_110.DEFPercent:P]::[keyword#102]:]"
+      }
+    },
+    "intenttranslator#key:intent_110_name": {
+      "table": "intenttranslator",
+      "key": "intent_110_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_110_name",
+      "cells": {
+        "format": "[intent_format#intent_guard]"
+      }
+    },
+    "intenttranslator#key:intent_111_des": {
+      "table": "intenttranslator",
+      "key": "intent_111_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_111_des",
+      "cells": {
+        "format": "[intent_format#wait_do_nothing]"
+      }
+    },
+    "intenttranslator#key:intent_111_name": {
+      "table": "intenttranslator",
+      "key": "intent_111_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_111_name",
+      "cells": {
+        "format": "[intent_format#intent_wait]"
+      }
+    },
+    "intenttranslator#key:intent_112_des": {
+      "table": "intenttranslator",
+      "key": "intent_112_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_112_des",
+      "cells": {
+        "format": "[:[intent_format#gain_effect]::[json.intent_const.intent_112.PassiveStack]::[keyword#201]:]"
+      }
+    },
+    "intenttranslator#key:intent_112_name": {
+      "table": "intenttranslator",
+      "key": "intent_112_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_112_name",
+      "cells": {
+        "format": "[intent_format#intent_empower]"
+      }
+    },
+    "intenttranslator#key:intent_113_des": {
+      "table": "intenttranslator",
+      "key": "intent_113_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_113_des",
+      "cells": {
+        "format": "[:[intent_format#heal_allies]::[json.intent_const.intent_113.HAPercent:P]::[icon#currenthealth]:]"
+      }
+    },
+    "intenttranslator#key:intent_113_name": {
+      "table": "intenttranslator",
+      "key": "intent_113_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_113_name",
+      "cells": {
+        "format": "[intent_format#intent_heal]"
+      }
+    },
+    "intenttranslator#key:intent_114_des": {
+      "table": "intenttranslator",
+      "key": "intent_114_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_114_des",
+      "cells": {
+        "format": "[:[intent_format#heal_allies]::[json.intent_const.intent_114.HAPercent:P]::[icon#currenthealth]:]"
+      }
+    },
+    "intenttranslator#key:intent_114_name": {
+      "table": "intenttranslator",
+      "key": "intent_114_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_114_name",
+      "cells": {
+        "format": "[intent_format#intent_heal]"
+      }
+    },
+    "intenttranslator#key:intent_115_des": {
+      "table": "intenttranslator",
+      "key": "intent_115_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_115_des",
+      "cells": {
+        "format": "[:[intent_format#grant_effect]::[json.intent_const.intent_115.PassiveStack]::[keyword#201]:]"
+      }
+    },
+    "intenttranslator#key:intent_115_name": {
+      "table": "intenttranslator",
+      "key": "intent_115_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_115_name",
+      "cells": {
+        "format": "[intent_format#intent_rally]"
+      }
+    },
+    "intenttranslator#key:intent_116_des": {
+      "table": "intenttranslator",
+      "key": "intent_116_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_116_des",
+      "cells": {
+        "format": "[:[intent_format#drop_item]::[json.intent_const.intent_116.ItemAmount]::[item#1011]:]"
+      }
+    },
+    "intenttranslator#key:intent_116_name": {
+      "table": "intenttranslator",
+      "key": "intent_116_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_116_name",
+      "cells": {
+        "format": "[intent_format#intent_drop]"
+      }
+    },
+    "intenttranslator#key:intent_117_des": {
+      "table": "intenttranslator",
+      "key": "intent_117_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_117_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1001_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_117_name": {
+      "table": "intenttranslator",
+      "key": "intent_117_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_117_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_118_des": {
+      "table": "intenttranslator",
+      "key": "intent_118_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_118_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1002_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_118_name": {
+      "table": "intenttranslator",
+      "key": "intent_118_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_118_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_119_des": {
+      "table": "intenttranslator",
+      "key": "intent_119_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_119_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1006_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_119_name": {
+      "table": "intenttranslator",
+      "key": "intent_119_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_119_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_120_des": {
+      "table": "intenttranslator",
+      "key": "intent_120_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_120_des",
+      "cells": {
+        "format": "[intent_format#steal_item]"
+      }
+    },
+    "intenttranslator#key:intent_120_name": {
+      "table": "intenttranslator",
+      "key": "intent_120_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_120_name",
+      "cells": {
+        "format": "[intent_format#intent_steal]"
+      }
+    },
+    "intenttranslator#key:intent_121_des": {
+      "table": "intenttranslator",
+      "key": "intent_121_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_121_des",
+      "cells": {
+        "format": "[intent_format#leave_battle]"
+      }
+    },
+    "intenttranslator#key:intent_121_name": {
+      "table": "intenttranslator",
+      "key": "intent_121_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_121_name",
+      "cells": {
+        "format": "[intent_format#intent_run]"
+      }
+    },
+    "intenttranslator#key:intent_122_des": {
+      "table": "intenttranslator",
+      "key": "intent_122_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_122_des",
+      "cells": {
+        "format": "[:[intent_format#heal_self]::[json.intent_const.intent_122.HAPercent:P]::[icon#currenthealth]:]"
+      }
+    },
+    "intenttranslator#key:intent_122_name": {
+      "table": "intenttranslator",
+      "key": "intent_122_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_122_name",
+      "cells": {
+        "format": "[intent_format#intent_regen]"
+      }
+    },
+    "intenttranslator#key:intent_123_des": {
+      "table": "intenttranslator",
+      "key": "intent_123_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_123_des",
+      "cells": {
+        "format": "[:[intent_format#heal_self]::[json.intent_const.intent_123.HAPercent:P]::[icon#currenthealth]:]"
+      }
+    },
+    "intenttranslator#key:intent_123_name": {
+      "table": "intenttranslator",
+      "key": "intent_123_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_123_name",
+      "cells": {
+        "format": "[intent_format#intent_regen]"
+      }
+    },
+    "intenttranslator#key:intent_1241_des": {
+      "table": "intenttranslator",
+      "key": "intent_1241_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1241_des",
+      "cells": {
+        "format": "[:[intent_format#drop_item]::[json.intent_const.intent_1241.ItemAmount]::[item#1017]:]"
+      }
+    },
+    "intenttranslator#key:intent_1241_name": {
+      "table": "intenttranslator",
+      "key": "intent_1241_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1241_name",
+      "cells": {
+        "format": "[intent_format#intent_drop]"
+      }
+    },
+    "intenttranslator#key:intent_1242_des": {
+      "table": "intenttranslator",
+      "key": "intent_1242_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1242_des",
+      "cells": {
+        "format": "[:[intent_format#drop_item]::[json.intent_const.intent_1242.ItemAmount]::[item#1017]:]"
+      }
+    },
+    "intenttranslator#key:intent_1242_name": {
+      "table": "intenttranslator",
+      "key": "intent_1242_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1242_name",
+      "cells": {
+        "format": "[intent_format#intent_drop]"
+      }
+    },
+    "intenttranslator#key:intent_124_des": {
+      "table": "intenttranslator",
+      "key": "intent_124_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_124_des",
+      "cells": {
+        "format": "[:[intent_format#drop_item]::[json.intent_const.intent_124.ItemAmount]::[item#1017]:]"
+      }
+    },
+    "intenttranslator#key:intent_124_name": {
+      "table": "intenttranslator",
+      "key": "intent_124_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_124_name",
+      "cells": {
+        "format": "[intent_format#intent_drop]"
+      }
+    },
+    "intenttranslator#key:intent_125_des": {
+      "table": "intenttranslator",
+      "key": "intent_125_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_125_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1011_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_125_name": {
+      "table": "intenttranslator",
+      "key": "intent_125_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_125_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_1261_des": {
+      "table": "intenttranslator",
+      "key": "intent_1261_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1261_des",
+      "cells": {
+        "format": "[:[intent_format#item_jump]::[json.intent_const.intent_1261.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1261_name": {
+      "table": "intenttranslator",
+      "key": "intent_1261_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1261_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_1262_des": {
+      "table": "intenttranslator",
+      "key": "intent_1262_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1262_des",
+      "cells": {
+        "format": "[:[intent_format#item_jump]::[json.intent_const.intent_1262.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1262_name": {
+      "table": "intenttranslator",
+      "key": "intent_1262_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1262_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_126_des": {
+      "table": "intenttranslator",
+      "key": "intent_126_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_126_des",
+      "cells": {
+        "format": "[:[intent_format#item_jump]::[json.intent_const.intent_126.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_126_name": {
+      "table": "intenttranslator",
+      "key": "intent_126_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_126_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_1271_des": {
+      "table": "intenttranslator",
+      "key": "intent_1271_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1271_des",
+      "cells": {
+        "format": "[:[intent_format#enlarge_item]::[json.intent_const.intent_1271.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1271_name": {
+      "table": "intenttranslator",
+      "key": "intent_1271_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1271_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_1272_des": {
+      "table": "intenttranslator",
+      "key": "intent_1272_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1272_des",
+      "cells": {
+        "format": "[:[intent_format#enlarge_item]::[json.intent_const.intent_1272.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1272_name": {
+      "table": "intenttranslator",
+      "key": "intent_1272_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1272_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_127_des": {
+      "table": "intenttranslator",
+      "key": "intent_127_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_127_des",
+      "cells": {
+        "format": "[:[intent_format#enlarge_item]::[json.intent_const.intent_127.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_127_name": {
+      "table": "intenttranslator",
+      "key": "intent_127_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_127_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_1281_des": {
+      "table": "intenttranslator",
+      "key": "intent_1281_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1281_des",
+      "cells": {
+        "format": "[:[intent_format#drop_item]::[json.intent_const.intent_1281.ItemAmount]::[item#1018]:]"
+      }
+    },
+    "intenttranslator#key:intent_1281_name": {
+      "table": "intenttranslator",
+      "key": "intent_1281_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1281_name",
+      "cells": {
+        "format": "[intent_format#intent_drop]"
+      }
+    },
+    "intenttranslator#key:intent_1282_des": {
+      "table": "intenttranslator",
+      "key": "intent_1282_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1282_des",
+      "cells": {
+        "format": "[:[intent_format#drop_item]::[json.intent_const.intent_1282.ItemAmount]::[item#1018]:]"
+      }
+    },
+    "intenttranslator#key:intent_1282_name": {
+      "table": "intenttranslator",
+      "key": "intent_1282_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1282_name",
+      "cells": {
+        "format": "[intent_format#intent_drop]"
+      }
+    },
+    "intenttranslator#key:intent_128_des": {
+      "table": "intenttranslator",
+      "key": "intent_128_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_128_des",
+      "cells": {
+        "format": "[:[intent_format#drop_item]::[json.intent_const.intent_128.ItemAmount]::[item#1018]:]"
+      }
+    },
+    "intenttranslator#key:intent_128_name": {
+      "table": "intenttranslator",
+      "key": "intent_128_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_128_name",
+      "cells": {
+        "format": "[intent_format#intent_drop]"
+      }
+    },
+    "intenttranslator#key:intent_1291_des": {
+      "table": "intenttranslator",
+      "key": "intent_1291_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1291_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_1291.PassiveStack]::[keyword#307]:]"
+      }
+    },
+    "intenttranslator#key:intent_1291_name": {
+      "table": "intenttranslator",
+      "key": "intent_1291_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1291_name",
+      "cells": {
+        "format": "[intent_format#intent_lacerate]"
+      }
+    },
+    "intenttranslator#key:intent_1292_des": {
+      "table": "intenttranslator",
+      "key": "intent_1292_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1292_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_1292.PassiveStack]::[keyword#307]:]"
+      }
+    },
+    "intenttranslator#key:intent_1292_name": {
+      "table": "intenttranslator",
+      "key": "intent_1292_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1292_name",
+      "cells": {
+        "format": "[intent_format#intent_lacerate]"
+      }
+    },
+    "intenttranslator#key:intent_129_des": {
+      "table": "intenttranslator",
+      "key": "intent_129_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_129_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_129.PassiveStack]::[keyword#307]:]"
+      }
+    },
+    "intenttranslator#key:intent_129_name": {
+      "table": "intenttranslator",
+      "key": "intent_129_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_129_name",
+      "cells": {
+        "format": "[intent_format#intent_lacerate]"
+      }
+    },
+    "intenttranslator#key:intent_1301_des": {
+      "table": "intenttranslator",
+      "key": "intent_1301_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1301_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_1301.PassiveStack]::[keyword#301]:]"
+      }
+    },
+    "intenttranslator#key:intent_1301_name": {
+      "table": "intenttranslator",
+      "key": "intent_1301_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1301_name",
+      "cells": {
+        "format": "[intent_format#intent_poison]"
+      }
+    },
+    "intenttranslator#key:intent_1302_des": {
+      "table": "intenttranslator",
+      "key": "intent_1302_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1302_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_1302.PassiveStack]::[keyword#301]:]"
+      }
+    },
+    "intenttranslator#key:intent_1302_name": {
+      "table": "intenttranslator",
+      "key": "intent_1302_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1302_name",
+      "cells": {
+        "format": "[intent_format#intent_poison]"
+      }
+    },
+    "intenttranslator#key:intent_130_des": {
+      "table": "intenttranslator",
+      "key": "intent_130_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_130_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_130.PassiveStack]::[keyword#301]:]"
+      }
+    },
+    "intenttranslator#key:intent_130_name": {
+      "table": "intenttranslator",
+      "key": "intent_130_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_130_name",
+      "cells": {
+        "format": "[intent_format#intent_poison]"
+      }
+    },
+    "intenttranslator#key:intent_1311_des": {
+      "table": "intenttranslator",
+      "key": "intent_1311_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1311_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_1311.PassiveStack]::[keyword#302]:]"
+      }
+    },
+    "intenttranslator#key:intent_1311_name": {
+      "table": "intenttranslator",
+      "key": "intent_1311_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1311_name",
+      "cells": {
+        "format": "[intent_format#intent_fire]"
+      }
+    },
+    "intenttranslator#key:intent_1312_des": {
+      "table": "intenttranslator",
+      "key": "intent_1312_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1312_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_1312.PassiveStack]::[keyword#302]:]"
+      }
+    },
+    "intenttranslator#key:intent_1312_name": {
+      "table": "intenttranslator",
+      "key": "intent_1312_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1312_name",
+      "cells": {
+        "format": "[intent_format#intent_fire]"
+      }
+    },
+    "intenttranslator#key:intent_131_des": {
+      "table": "intenttranslator",
+      "key": "intent_131_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_131_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_131.PassiveStack]::[keyword#302]:]"
+      }
+    },
+    "intenttranslator#key:intent_131_name": {
+      "table": "intenttranslator",
+      "key": "intent_131_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_131_name",
+      "cells": {
+        "format": "[intent_format#intent_fire]"
+      }
+    },
+    "intenttranslator#key:intent_1321_des": {
+      "table": "intenttranslator",
+      "key": "intent_1321_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1321_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_1321.PassiveStack]::[keyword#303]:]"
+      }
+    },
+    "intenttranslator#key:intent_1321_name": {
+      "table": "intenttranslator",
+      "key": "intent_1321_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1321_name",
+      "cells": {
+        "format": "[intent_format#intent_freeze]"
+      }
+    },
+    "intenttranslator#key:intent_1322_des": {
+      "table": "intenttranslator",
+      "key": "intent_1322_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1322_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_1322.PassiveStack]::[keyword#303]:]"
+      }
+    },
+    "intenttranslator#key:intent_1322_name": {
+      "table": "intenttranslator",
+      "key": "intent_1322_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1322_name",
+      "cells": {
+        "format": "[intent_format#intent_freeze]"
+      }
+    },
+    "intenttranslator#key:intent_132_des": {
+      "table": "intenttranslator",
+      "key": "intent_132_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_132_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_132.PassiveStack]::[keyword#303]:]"
+      }
+    },
+    "intenttranslator#key:intent_132_name": {
+      "table": "intenttranslator",
+      "key": "intent_132_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_132_name",
+      "cells": {
+        "format": "[intent_format#intent_freeze]"
+      }
+    },
+    "intenttranslator#key:intent_133_des": {
+      "table": "intenttranslator",
+      "key": "intent_133_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_133_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_you]::[json.intent_const.intent_133.PassiveStack]::[keyword#504]:]"
+      }
+    },
+    "intenttranslator#key:intent_133_name": {
+      "table": "intenttranslator",
+      "key": "intent_133_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_133_name",
+      "cells": {
+        "format": "[intent_format#intent_thunder]"
+      }
+    },
+    "intenttranslator#key:intent_134_des": {
+      "table": "intenttranslator",
+      "key": "intent_134_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_134_des",
+      "cells": {
+        "format": "[:[intent_format#taunt]::[json.intent_const.intent_134.TurnCount]:]"
+      }
+    },
+    "intenttranslator#key:intent_134_name": {
+      "table": "intenttranslator",
+      "key": "intent_134_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_134_name",
+      "cells": {
+        "format": "[intent_format#intent_taunt]"
+      }
+    },
+    "intenttranslator#key:intent_135_des": {
+      "table": "intenttranslator",
+      "key": "intent_135_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_135_des",
+      "cells": {
+        "format": "[:[intent_format#gain_effect]::[json.intent_const.intent_135.PassiveStack]::[keyword#220]:]"
+      }
+    },
+    "intenttranslator#key:intent_135_name": {
+      "table": "intenttranslator",
+      "key": "intent_135_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_135_name",
+      "cells": {
+        "format": "[intent_format#intent_rest]"
+      }
+    },
+    "intenttranslator#key:intent_136_des": {
+      "table": "intenttranslator",
+      "key": "intent_136_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_136_des",
+      "cells": {
+        "format": "[intent_format#remove_effect]"
+      }
+    },
+    "intenttranslator#key:intent_136_name": {
+      "table": "intenttranslator",
+      "key": "intent_136_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_136_name",
+      "cells": {
+        "format": "[intent_format#intent_cleanse]"
+      }
+    },
+    "intenttranslator#key:intent_1371_des": {
+      "table": "intenttranslator",
+      "key": "intent_1371_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1371_des",
+      "cells": {
+        "format": "[:[intent_format#gain_effect]::[json.intent_const.intent_1371.PassiveStack]::[keyword#204]:]"
+      }
+    },
+    "intenttranslator#key:intent_1371_name": {
+      "table": "intenttranslator",
+      "key": "intent_1371_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1371_name",
+      "cells": {
+        "format": "[intent_format#intent_accelerate]"
+      }
+    },
+    "intenttranslator#key:intent_1372_des": {
+      "table": "intenttranslator",
+      "key": "intent_1372_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1372_des",
+      "cells": {
+        "format": "[:[intent_format#gain_effect]::[json.intent_const.intent_1372.PassiveStack]::[keyword#204]:]"
+      }
+    },
+    "intenttranslator#key:intent_1372_name": {
+      "table": "intenttranslator",
+      "key": "intent_1372_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1372_name",
+      "cells": {
+        "format": "[intent_format#intent_accelerate]"
+      }
+    },
+    "intenttranslator#key:intent_137_des": {
+      "table": "intenttranslator",
+      "key": "intent_137_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_137_des",
+      "cells": {
+        "format": "[:[intent_format#gain_effect]::[json.intent_const.intent_137.PassiveStack]::[keyword#204]:]"
+      }
+    },
+    "intenttranslator#key:intent_137_name": {
+      "table": "intenttranslator",
+      "key": "intent_137_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_137_name",
+      "cells": {
+        "format": "[intent_format#intent_accelerate]"
+      }
+    },
+    "intenttranslator#key:intent_138_des": {
+      "table": "intenttranslator",
+      "key": "intent_138_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_138_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1015_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_138_name": {
+      "table": "intenttranslator",
+      "key": "intent_138_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_138_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_139_des": {
+      "table": "intenttranslator",
+      "key": "intent_139_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_139_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1016_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_139_name": {
+      "table": "intenttranslator",
+      "key": "intent_139_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_139_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_140_des": {
+      "table": "intenttranslator",
+      "key": "intent_140_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_140_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1017_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_140_name": {
+      "table": "intenttranslator",
+      "key": "intent_140_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_140_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_141_des": {
+      "table": "intenttranslator",
+      "key": "intent_141_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_141_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1018_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_141_name": {
+      "table": "intenttranslator",
+      "key": "intent_141_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_141_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_142_des": {
+      "table": "intenttranslator",
+      "key": "intent_142_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_142_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1019_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_142_name": {
+      "table": "intenttranslator",
+      "key": "intent_142_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_142_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_143_des": {
+      "table": "intenttranslator",
+      "key": "intent_143_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_143_des",
+      "cells": {
+        "format": "[intent_format#create_obstacle]"
+      }
+    },
+    "intenttranslator#key:intent_143_name": {
+      "table": "intenttranslator",
+      "key": "intent_143_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_143_name",
+      "cells": {
+        "format": "[intent_format#intent_scramble]"
+      }
+    },
+    "intenttranslator#key:intent_144_des": {
+      "table": "intenttranslator",
+      "key": "intent_144_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_144_des",
+      "cells": {
+        "format": "[:[intent_format#goblin_chief_flag]::[json.intent_const.intent_144.ATKPercent:P]:]"
+      }
+    },
+    "intenttranslator#key:intent_144_name": {
+      "table": "intenttranslator",
+      "key": "intent_144_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_144_name",
+      "cells": {
+        "format": "[intent_format#intent_flag]"
+      }
+    },
+    "intenttranslator#key:intent_145_des": {
+      "table": "intenttranslator",
+      "key": "intent_145_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_145_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1005_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_145_name": {
+      "table": "intenttranslator",
+      "key": "intent_145_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_145_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_146_des": {
+      "table": "intenttranslator",
+      "key": "intent_146_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_146_des",
+      "cells": {
+        "format": "[intent_format#fuse_slime]"
+      }
+    },
+    "intenttranslator#key:intent_146_name": {
+      "table": "intenttranslator",
+      "key": "intent_146_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_146_name",
+      "cells": {
+        "format": "[intent_format#intent_fusion]"
+      }
+    },
+    "intenttranslator#key:intent_147_des": {
+      "table": "intenttranslator",
+      "key": "intent_147_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_147_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1053_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_147_name": {
+      "table": "intenttranslator",
+      "key": "intent_147_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_147_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_148_des": {
+      "table": "intenttranslator",
+      "key": "intent_148_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_148_des",
+      "cells": {
+        "format": "[:[intent_format#drop_item]::[json.intent_const.intent_148.ItemAmount]::[item#1126]:]"
+      }
+    },
+    "intenttranslator#key:intent_148_name": {
+      "table": "intenttranslator",
+      "key": "intent_148_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_148_name",
+      "cells": {
+        "format": "[intent_format#intent_drop]"
+      }
+    },
+    "intenttranslator#key:intent_149_des": {
+      "table": "intenttranslator",
+      "key": "intent_149_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_149_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1007_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_149_name": {
+      "table": "intenttranslator",
+      "key": "intent_149_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_149_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_1501_des": {
+      "table": "intenttranslator",
+      "key": "intent_1501_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1501_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_1501.PassiveStack]::[keyword#503]::[json.intent_const.intent_1501.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1501_name": {
+      "table": "intenttranslator",
+      "key": "intent_1501_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1501_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_1502_des": {
+      "table": "intenttranslator",
+      "key": "intent_1502_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1502_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_1502.PassiveStack]::[keyword#503]::[json.intent_const.intent_1502.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1502_name": {
+      "table": "intenttranslator",
+      "key": "intent_1502_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1502_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_150_des": {
+      "table": "intenttranslator",
+      "key": "intent_150_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_150_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_150.PassiveStack]::[keyword#503]::[json.intent_const.intent_150.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_150_name": {
+      "table": "intenttranslator",
+      "key": "intent_150_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_150_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_1511_des": {
+      "table": "intenttranslator",
+      "key": "intent_1511_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1511_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_1511.PassiveStack]::[keyword#502]::[json.intent_const.intent_1511.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1511_name": {
+      "table": "intenttranslator",
+      "key": "intent_1511_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1511_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_1512_des": {
+      "table": "intenttranslator",
+      "key": "intent_1512_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1512_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_1512.PassiveStack]::[keyword#502]::[json.intent_const.intent_1512.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1512_name": {
+      "table": "intenttranslator",
+      "key": "intent_1512_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1512_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_151_des": {
+      "table": "intenttranslator",
+      "key": "intent_151_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_151_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_151.PassiveStack]::[keyword#502]::[json.intent_const.intent_151.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_151_name": {
+      "table": "intenttranslator",
+      "key": "intent_151_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_151_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_1521_des": {
+      "table": "intenttranslator",
+      "key": "intent_1521_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1521_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_1521.PassiveStack]::[keyword#504]::[json.intent_const.intent_1521.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1521_name": {
+      "table": "intenttranslator",
+      "key": "intent_1521_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1521_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_1522_des": {
+      "table": "intenttranslator",
+      "key": "intent_1522_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1522_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_1522.PassiveStack]::[keyword#504]::[json.intent_const.intent_1522.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1522_name": {
+      "table": "intenttranslator",
+      "key": "intent_1522_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1522_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_152_des": {
+      "table": "intenttranslator",
+      "key": "intent_152_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_152_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_152.PassiveStack]::[keyword#504]::[json.intent_const.intent_152.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_152_name": {
+      "table": "intenttranslator",
+      "key": "intent_152_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_152_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_1531_des": {
+      "table": "intenttranslator",
+      "key": "intent_1531_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1531_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_1531.PassiveStack]::[keyword#505]::[json.intent_const.intent_1531.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1531_name": {
+      "table": "intenttranslator",
+      "key": "intent_1531_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1531_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_1532_des": {
+      "table": "intenttranslator",
+      "key": "intent_1532_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1532_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_1532.PassiveStack]::[keyword#505]::[json.intent_const.intent_1532.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_1532_name": {
+      "table": "intenttranslator",
+      "key": "intent_1532_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_1532_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_153_des": {
+      "table": "intenttranslator",
+      "key": "intent_153_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_153_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.intent_const.intent_153.PassiveStack]::[keyword#505]::[json.intent_const.intent_153.ItemAmount]:]"
+      }
+    },
+    "intenttranslator#key:intent_153_name": {
+      "table": "intenttranslator",
+      "key": "intent_153_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_153_name",
+      "cells": {
+        "format": "[intent_format#intent_enchant]"
+      }
+    },
+    "intenttranslator#key:intent_154_des": {
+      "table": "intenttranslator",
+      "key": "intent_154_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_154_des",
+      "cells": {
+        "format": "[:[intent_format#drop_item]::[json.intent_const.intent_148.ItemAmount]::[item#1128]:]"
+      }
+    },
+    "intenttranslator#key:intent_154_name": {
+      "table": "intenttranslator",
+      "key": "intent_154_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_154_name",
+      "cells": {
+        "format": "[intent_format#intent_drop]"
+      }
+    },
+    "intenttranslator#key:intent_155_des": {
+      "table": "intenttranslator",
+      "key": "intent_155_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_155_des",
+      "cells": {
+        "format": "[:[intent_format#drop_item]::[json.intent_const.intent_148.ItemAmount]::[item#1127]:]"
+      }
+    },
+    "intenttranslator#key:intent_155_name": {
+      "table": "intenttranslator",
+      "key": "intent_155_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_155_name",
+      "cells": {
+        "format": "[intent_format#intent_drop]"
+      }
+    },
+    "intenttranslator#key:intent_156_des": {
+      "table": "intenttranslator",
+      "key": "intent_156_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_156_des",
+      "cells": {
+        "format": "[:[intent_format#summon_enemy]::[othername#character_1025_name]:]"
+      }
+    },
+    "intenttranslator#key:intent_156_name": {
+      "table": "intenttranslator",
+      "key": "intent_156_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_156_name",
+      "cells": {
+        "format": "[intent_format#intent_summon]"
+      }
+    },
+    "intenttranslator#key:intent_157_des": {
+      "table": "intenttranslator",
+      "key": "intent_157_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_157_des",
+      "cells": {
+        "format": "[intent_format#icy_roof]"
+      }
+    },
+    "intenttranslator#key:intent_157_name": {
+      "table": "intenttranslator",
+      "key": "intent_157_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_157_name",
+      "cells": {
+        "format": "[intent_format#intent_accelerate]"
+      }
+    },
+    "intenttranslator#key:intent_158_des": {
+      "table": "intenttranslator",
+      "key": "intent_158_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_158_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_item_all]::[json.intent_const.intent_158.PassiveStack]::[keyword#502]:]"
+      }
+    },
+    "intenttranslator#key:intent_158_name": {
+      "table": "intenttranslator",
+      "key": "intent_158_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_158_name",
+      "cells": {
+        "format": "[intent_format#intent_fire]"
+      }
+    },
+    "intenttranslator#key:intent_159_des": {
+      "table": "intenttranslator",
+      "key": "intent_159_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_159_des",
+      "cells": {
+        "format": "[intent_format#tornado_create]"
+      }
+    },
+    "intenttranslator#key:intent_159_name": {
+      "table": "intenttranslator",
+      "key": "intent_159_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_159_name",
+      "cells": {
+        "format": "[intent_format#intent_scramble]"
+      }
+    },
+    "intenttranslator#key:intent_160_des": {
+      "table": "intenttranslator",
+      "key": "intent_160_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_160_des",
+      "cells": {
+        "format": "[intent_format#summon_clone]"
+      }
+    },
+    "intenttranslator#key:intent_160_name": {
+      "table": "intenttranslator",
+      "key": "intent_160_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_160_name",
+      "cells": {
+        "format": "[intent_format#intent_clone]"
+      }
+    },
+    "intenttranslator#key:intent_161_des": {
+      "table": "intenttranslator",
+      "key": "intent_161_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_161_des",
+      "cells": {
+        "format": "[:[intent_format#eat_ally]::[json.intent_const.intent_161.PercentHP:P]::[icon#currenthealth]::[json.intent_const.intent_161.PassiveStack]::[keyword#245]:]"
+      }
+    },
+    "intenttranslator#key:intent_161_name": {
+      "table": "intenttranslator",
+      "key": "intent_161_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_161_name",
+      "cells": {
+        "format": "[intent_format#intent_devourally]"
+      }
+    },
+    "intenttranslator#key:intent_162_des": {
+      "table": "intenttranslator",
+      "key": "intent_162_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_162_des",
+      "cells": {
+        "format": "[:[intent_format#eat_item]::[json.intent_const.intent_162.ItemAmount]::[json.intent_const.intent_162.PercentHP:P]::[icon#currenthealth]::[json.intent_const.intent_162.PassiveStack]::[keyword#245]:]"
+      }
+    },
+    "intenttranslator#key:intent_162_name": {
+      "table": "intenttranslator",
+      "key": "intent_162_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_162_name",
+      "cells": {
+        "format": "[intent_format#intent_devouritem]"
+      }
+    },
+    "intenttranslator#key:intent_163_des": {
+      "table": "intenttranslator",
+      "key": "intent_163_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_163_des",
+      "cells": {
+        "format": "[:[intent_format#turn_cocoon]::[json.intent_const.intent_148.ItemAmount]::[item#1144]:]"
+      }
+    },
+    "intenttranslator#key:intent_163_name": {
+      "table": "intenttranslator",
+      "key": "intent_163_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_163_name",
+      "cells": {
+        "format": "[intent_format#intent_silkbound]"
+      }
+    },
+    "intenttranslator#key:intent_164_des": {
+      "table": "intenttranslator",
+      "key": "intent_164_des",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_164_des",
+      "cells": {
+        "format": "[intent_format#create_obstacle]"
+      }
+    },
+    "intenttranslator#key:intent_164_name": {
+      "table": "intenttranslator",
+      "key": "intent_164_name",
+      "id": "",
+      "entry_uid": "intenttranslator#key:intent_164_name",
+      "cells": {
+        "format": "[intent_format#intent_scramble]"
+      }
+    }
+  }
+}

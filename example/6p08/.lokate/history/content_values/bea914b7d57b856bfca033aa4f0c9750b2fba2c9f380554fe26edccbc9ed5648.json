@@ -1,0 +1,3424 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "stageevent_format",
+  "table_hash": "bea914b7d57b856bfca033aa4f0c9750b2fba2c9f380554fe26edccbc9ed5648",
+  "rows": {
+    "stageevent_format#id:40644832569327616": {
+      "table": "stageevent_format",
+      "key": "Alchemist",
+      "id": "40644832569327616",
+      "entry_uid": "stageevent_format#id:40644832569327616",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "炼金术士",
+        "Chinese (Traditional)(zh-Hant)": "煉金術士",
+        "English(en)": "Alchemist",
+        "French(fr)": "Alchimiste",
+        "Japanese(ja)": "錬金術師",
+        "Vietnamese (Vietnam)(vi-VN)": "Giả kim"
+      }
+    },
+    "stageevent_format#id:40644832737099776": {
+      "table": "stageevent_format",
+      "key": "ancientbracelet",
+      "id": "40644832737099776",
+      "entry_uid": "stageevent_format#id:40644832737099776",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "远古手镯",
+        "Chinese (Traditional)(zh-Hant)": "遠古手環",
+        "English(en)": "Ancient Bracelet",
+        "French(fr)": "Bracelet ancien",
+        "Japanese(ja)": "古代の腕輪",
+        "Vietnamese (Vietnam)(vi-VN)": "Vòng tay cổ đại"
+      }
+    },
+    "stageevent_format#id:40644832896483328": {
+      "table": "stageevent_format",
+      "key": "key-text-loss",
+      "id": "40644832896483328",
+      "entry_uid": "stageevent_format#id:40644832896483328",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "损失",
+        "Chinese (Traditional)(zh-Hant)": "損失",
+        "English(en)": "Loss",
+        "French(fr)": "Perte",
+        "Japanese(ja)": "敗北",
+        "Vietnamese (Vietnam)(vi-VN)": "Mất"
+      }
+    },
+    "stageevent_format#id:40644832900677632": {
+      "table": "stageevent_format",
+      "key": "key-text-heal",
+      "id": "40644832900677632",
+      "entry_uid": "stageevent_format#id:40644832900677632",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "治疗",
+        "Chinese (Traditional)(zh-Hant)": "治療",
+        "English(en)": "Heal",
+        "French(fr)": "Guérir",
+        "Japanese(ja)": "体力",
+        "Vietnamese (Vietnam)(vi-VN)": "Hồi máu"
+      }
+    },
+    "stageevent_format#id:40644832909066240": {
+      "table": "stageevent_format",
+      "key": "key-text-reward",
+      "id": "40644832909066240",
+      "entry_uid": "stageevent_format#id:40644832909066240",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "奖励",
+        "Chinese (Traditional)(zh-Hant)": "獎勵",
+        "English(en)": "Reward",
+        "French(fr)": "Récompense",
+        "Japanese(ja)": "報酬",
+        "Vietnamese (Vietnam)(vi-VN)": "Phần thưởng"
+      }
+    },
+    "stageevent_format#id:40644832925843456": {
+      "table": "stageevent_format",
+      "key": "key-text-copy",
+      "id": "40644832925843456",
+      "entry_uid": "stageevent_format#id:40644832925843456",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "复制",
+        "Chinese (Traditional)(zh-Hant)": "複製",
+        "English(en)": "Clone it",
+        "French(fr)": "Le cloner",
+        "Japanese(ja)": "複製する",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhân bản"
+      }
+    },
+    "stageevent_format#id:40644832934232064": {
+      "table": "stageevent_format",
+      "key": "key-text-lost-it",
+      "id": "40644832934232064",
+      "entry_uid": "stageevent_format#id:40644832934232064",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "失去它",
+        "Chinese (Traditional)(zh-Hant)": "失去它",
+        "English(en)": "Lost it",
+        "French(fr)": "Perdu",
+        "Japanese(ja)": "失った",
+        "Vietnamese (Vietnam)(vi-VN)": "Mất nó"
+      }
+    },
+    "stageevent_format#id:40644832946814976": {
+      "table": "stageevent_format",
+      "key": "key-text-gain-perk",
+      "id": "40644832946814976",
+      "entry_uid": "stageevent_format#id:40644832946814976",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "获得{number}个天赋",
+        "Chinese (Traditional)(zh-Hant)": "獲得{number}個天賦",
+        "English(en)": "Gain {number} Perk",
+        "French(fr)": "Obtenir l'atout {number}",
+        "Japanese(ja)": "特性を{number}個獲得する",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận được {number} Phước lành"
+      }
+    },
+    "stageevent_format#id:40644832955203584": {
+      "table": "stageevent_format",
+      "key": "key-text-gain-item",
+      "id": "40644832955203584",
+      "entry_uid": "stageevent_format#id:40644832955203584",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "获得{number}个道具",
+        "Chinese (Traditional)(zh-Hant)": "獲得{number}個道具",
+        "English(en)": "Gain {number} Item",
+        "French(fr)": "Gain {number} Objet",
+        "Japanese(ja)": "アイテムを{number}個獲得する",
+        "Vietnamese (Vietnam)(vi-VN)": "Đạt được {number} Vật phẩm"
+      }
+    },
+    "stageevent_format#id:40644832963592192": {
+      "table": "stageevent_format",
+      "key": "key-text-gain-curse",
+      "id": "40644832963592192",
+      "entry_uid": "stageevent_format#id:40644832963592192",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "承受{number}个诅咒",
+        "Chinese (Traditional)(zh-Hant)": "承受{number}個詛咒",
+        "English(en)": "Suffer {number} Curse",
+        "French(fr)": "Subir {number} Malédiction",
+        "Japanese(ja)": "呪いを{number}つ被る",
+        "Vietnamese (Vietnam)(vi-VN)": "Chịu {number} Lời nguyền"
+      }
+    },
+    "stageevent_format#id:40644832967786496": {
+      "table": "stageevent_format",
+      "key": "key-text-remove-curse",
+      "id": "40644832967786496",
+      "entry_uid": "stageevent_format#id:40644832967786496",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "移除{number}个诅咒",
+        "Chinese (Traditional)(zh-Hant)": "移除{number}個詛咒",
+        "English(en)": "Remove {number} Curse",
+        "French(fr)": "Enlever la Malédiction {number}",
+        "Japanese(ja)": "呪いを{number}つ解除する",
+        "Vietnamese (Vietnam)(vi-VN)": "Loại bỏ {number} Lời nguyền"
+      }
+    },
+    "stageevent_format#id:40644832980369408": {
+      "table": "stageevent_format",
+      "key": "key-text-maxhp",
+      "id": "40644832980369408",
+      "entry_uid": "stageevent_format#id:40644832980369408",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "最大生命值",
+        "Chinese (Traditional)(zh-Hant)": "最大生命值",
+        "English(en)": "Max HP",
+        "French(fr)": "Max HP",
+        "Japanese(ja)": "最大体力",
+        "Vietnamese (Vietnam)(vi-VN)": "HP tối đa"
+      }
+    },
+    "stageevent_format#id:40644832997146624": {
+      "table": "stageevent_format",
+      "key": "key-text-atk",
+      "id": "40644832997146624",
+      "entry_uid": "stageevent_format#id:40644832997146624",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "攻击",
+        "Chinese (Traditional)(zh-Hant)": "攻擊",
+        "English(en)": "ATK",
+        "French(fr)": "ATK",
+        "Japanese(ja)": "攻撃する",
+        "Vietnamese (Vietnam)(vi-VN)": "ATK"
+      }
+    },
+    "stageevent_format#id:40644833001340928": {
+      "table": "stageevent_format",
+      "key": "key-text-def",
+      "id": "40644833001340928",
+      "entry_uid": "stageevent_format#id:40644833001340928",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "防御",
+        "Chinese (Traditional)(zh-Hant)": "防禦",
+        "English(en)": "DEF",
+        "French(fr)": "DEF",
+        "Japanese(ja)": "防御力",
+        "Vietnamese (Vietnam)(vi-VN)": "DEF"
+      }
+    },
+    "stageevent_format#id:40644833013923840": {
+      "table": "stageevent_format",
+      "key": "key-text-crit",
+      "id": "40644833013923840",
+      "entry_uid": "stageevent_format#id:40644833013923840",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "暴击",
+        "Chinese (Traditional)(zh-Hant)": "暴擊",
+        "English(en)": "CRIT",
+        "French(fr)": "CRIT",
+        "Japanese(ja)": "クリティカル",
+        "Vietnamese (Vietnam)(vi-VN)": "CRIT"
+      }
+    },
+    "stageevent_format#id:40644833022312448": {
+      "table": "stageevent_format",
+      "key": "key-text-ha",
+      "id": "40644833022312448",
+      "entry_uid": "stageevent_format#id:40644833022312448",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "HA",
+        "Chinese (Traditional)(zh-Hant)": "HA",
+        "English(en)": "HA",
+        "French(fr)": "HA",
+        "Japanese(ja)": "行動力",
+        "Vietnamese (Vietnam)(vi-VN)": "HA"
+      }
+    },
+    "stageevent_format#id:40644833026506752": {
+      "table": "stageevent_format",
+      "key": "key-text-rarity-crit-dmg",
+      "id": "40644833026506752",
+      "entry_uid": "stageevent_format#id:40644833026506752",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "暴击伤害",
+        "Chinese (Traditional)(zh-Hant)": "暴擊傷害",
+        "English(en)": "CRIT DMG",
+        "French(fr)": "CRIT DMG",
+        "Japanese(ja)": "会心ダメージ",
+        "Vietnamese (Vietnam)(vi-VN)": "CRIT DMG"
+      }
+    },
+    "stageevent_format#id:40644833039089664": {
+      "table": "stageevent_format",
+      "key": "begin-run-storytelling-start-1",
+      "id": "40644833039089664",
+      "entry_uid": "stageevent_format#id:40644833039089664",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "手持钢刃，勇气燃烧，<style.stage_event_1>你踏入了一片只有勇者才能立足的土地</style>。",
+        "Chinese (Traditional)(zh-Hant)": "手持鋼刃，勇氣燃燒，<style.stage_event_1>你踏入了一片只有勇者才能立足的土地</style>。",
+        "English(en)": "With steel in hand and courage alight, <style.stage_event_1>you journey into a land where only the bold endure</style>.",
+        "French(fr)": "L'acier à la main et le courage en éveil, <style.stage_event_1>vous voyagez dans un pays où seuls les audacieux perdurent</style>.",
+        "Japanese(ja)": "武器を手に、勇気を胸に、<style.stage_event_1>強き者のみが生き残る地へと踏み出す</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "Với sức mạnh thép trong tay và lòng dũng cảm, <style.stage_event_1>bạn sẽ bước vào vùng đất mà chỉ những người dũng cảm mới có thể tồn tại</style>."
+      }
+    },
+    "stageevent_format#id:40644833047478272": {
+      "table": "stageevent_format",
+      "key": "begin-run-storytelling-start-2",
+      "id": "40644833047478272",
+      "entry_uid": "stageevent_format#id:40644833047478272",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你踏入这片荒蕪之地，武器在握，心如止水，<style.stage_event_1>每一口气都是考验，每一片阴影都是威胁</style>。",
+        "Chinese (Traditional)(zh-Hant)": "你踏入這片荒蕪之地，武器在握，心如止水，<style.stage_event_1>每一口氣都是考驗，每一片陰影都是威脅</style>。",
+        "English(en)": "You enter a forsaken land, weapon ready and heart steady, <style.stage_event_1>every breath a test, every shadow a threat</style>.",
+        "French(fr)": "Vous entrez dans une terre abandonnée, l'arme prête et le cœur ferme, <style.stage_event_1>chaque souffle est une épreuve, chaque ombre une menace</style>.",
+        "Japanese(ja)": "荒廃した地に足を踏み入れる。武器を構え、心を整え――<style.stage_event_1>一息ごとに試練、影のすべてが脅威となる</style>。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn bước vào một vùng đất bị bỏ hoang, vũ khí sẵn sàng và trái tim vững vàng, <style.stage_event_1>mỗi hơi thở là một thử thách, mỗi bóng tối là một mối đe dọa</style>."
+      }
+    },
+    "stageevent_format#id:40644833060061184": {
+      "table": "stageevent_format",
+      "key": "begin-run-storytelling-start-3",
+      "id": "40644833060061184",
+      "entry_uid": "stageevent_format#id:40644833060061184",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "寒风呼啸，你迈出第一步，<style.stage_event_1>通往未知的旅途就此开始</style>。",
+        "Chinese (Traditional)(zh-Hant)": "寒風呼嘯，你邁出第一步，<style.stage_event_1>通往未知的旅途就此展開</style>。",
+        "English(en)": "The wind howls as you take your first step, <style.stage_event_1>a journey into the unknown begins</style>.",
+        "French(fr)": "Le vent hurle lorsque vous faites votre premier pas, <style.stage_event_1>un voyage vers l'inconnu commence</style>.",
+        "Japanese(ja)": "風が唸る中、一歩を踏み出す――<style.stage_event_1>未知への旅が始まる</style>。",
+        "Vietnamese (Vietnam)(vi-VN)": "Gió hú khi bạn bước những bước đầu tiên, <style.stage_event_1>một hành trình vào vùng đất chưa biết bắt đầu</style>."
+      }
+    },
+    "stageevent_format#id:40644833064255488": {
+      "table": "stageevent_format",
+      "key": "begin-run-storytelling-start-4",
+      "id": "40644833064255488",
+      "entry_uid": "stageevent_format#id:40644833064255488",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "已无退路。前方的道路蜿蜒穿越<style.stage_event_1>废墟、荣耀与命运的低语</style>。",
+        "Chinese (Traditional)(zh-Hant)": "已無退路。前方的道路蜿蜒穿越<style.stage_event_1>廢墟、榮耀與命運的低語</style>。",
+        "English(en)": "No turning back now. The road winds forward through <style.stage_event_1>ruin, glory, and the whispers of destiny</style>.",
+        "French(fr)": "Il n'est plus possible de faire demi-tour. La route serpente à travers <style.stage_event_1>ruine, gloire, et les murmures du destin</style>.",
+        "Japanese(ja)": "もう後戻りはできない。道は<style.stage_event_1>滅びと栄光、そして運命の囁き</style>の中へと続いている。",
+        "Vietnamese (Vietnam)(vi-VN)": "Giờ không còn đường lui nữa. Con đường quanh co tiến về phía trước, xuyên qua <style.stage_event_1>hoang tàn, vinh quang, và tiếng thì thầm của số phận</style>."
+      }
+    },
+    "stageevent_format#id:40644833097809920": {
+      "table": "stageevent_format",
+      "key": "normal-battle-storytelling-start-1",
+      "id": "40644833097809920",
+      "entry_uid": "stageevent_format#id:40644833097809920",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你遭遇了<style.stage_event_2>一群怪物。</style><style.stage_event_3>准备战斗</style>！",
+        "Chinese (Traditional)(zh-Hant)": "你遭遇了<style.stage_event_2>一群怪物。</style><style.stage_event_3>準備戰鬥</style>！",
+        "English(en)": "You encounter <style.stage_event_2>a group of monsters.</style> <style.stage_event_3>Ready for battle</style>!",
+        "French(fr)": "Vous rencontrez <style.stage_event_2>un groupe de monstres.</style> <style.stage_event_3>Préts pour la bataille</style> !",
+        "Japanese(ja)": "<style.stage_event_2>魔物の群れ</style>に遭遇。<style.stage_event_3>戦闘準備</style>！",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn chạm trán <style.stage_event_2>một nhóm quái vật.</style> <style.stage_event_3>Sẵn sàng chiến đấu</style>!"
+      }
+    },
+    "stageevent_format#id:40644833110392832": {
+      "table": "stageevent_format",
+      "key": "normal-battle-storytelling-start-2",
+      "id": "40644833110392832",
+      "entry_uid": "stageevent_format#id:40644833110392832",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "路上突然传来动静，<style.stage_event_2>一只潜伏的怪物</style>现身。<style.stage_event_3>准备战斗</style>！",
+        "Chinese (Traditional)(zh-Hant)": "路上突然傳來動靜，<style.stage_event_2>一隻潛伏的怪物</style>現身。<style.stage_event_3>準備戰鬥</style>！",
+        "English(en)": "A sudden rustle reveals <style.stage_event_2>a lurking monster</style> on the path. <style.stage_event_3>Ready for battle</style>!",
+        "French(fr)": "Un bruissement soudain révèle <style.stage_event_2>un monstre tapi</style> sur le chemin. <style.stage_event_3>Prêts pour la bataille</style> !",
+        "Japanese(ja)": "物音がした瞬間、<style.stage_event_2>潜んでいた魔物</style>が現れる。<style.stage_event_3>戦闘準備</style>！",
+        "Vietnamese (Vietnam)(vi-VN)": "Tiếng xào xạc đột ngột, <style.stage_event_2>quái vật đang ẩn núp</style> trên đường. <style.stage_event_3>Sẵn sàng chiến đấu</style>!"
+      }
+    },
+    "stageevent_format#id:40644833118781440": {
+      "table": "stageevent_format",
+      "key": "battle-button-title",
+      "id": "40644833118781440",
+      "entry_uid": "stageevent_format#id:40644833118781440",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "战斗",
+        "Chinese (Traditional)(zh-Hant)": "戰鬥",
+        "English(en)": "Battle",
+        "French(fr)": "Bataille",
+        "Japanese(ja)": "戦闘する",
+        "Vietnamese (Vietnam)(vi-VN)": "Chiến đấu"
+      }
+    },
+    "stageevent_format#id:40644833131364352": {
+      "table": "stageevent_format",
+      "key": "next-day-button-title",
+      "id": "40644833131364352",
+      "entry_uid": "stageevent_format#id:40644833131364352",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "下一天",
+        "Chinese (Traditional)(zh-Hant)": "下一天",
+        "English(en)": "Next Day",
+        "French(fr)": "Jour suivant",
+        "Japanese(ja)": "翌日",
+        "Vietnamese (Vietnam)(vi-VN)": "Hôm sau"
+      }
+    },
+    "stageevent_format#id:40644833139752960": {
+      "table": "stageevent_format",
+      "key": "battle-storytelling-end-1",
+      "id": "40644833139752960",
+      "entry_uid": "stageevent_format#id:40644833139752960",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "恭喜，这是你的<style.green_highlight>奖励</style>！",
+        "Chinese (Traditional)(zh-Hant)": "恭喜，這是你的<style.green_highlight>獎勵</style>！",
+        "English(en)": "Congratulations here is your <style.green_highlight>reward</style>!",
+        "French(fr)": "Félicitations voici votre <style.green_highlight>récompense</style> !",
+        "Japanese(ja)": "おめでとう！<style.green_highlight>報酬</style>を獲得！",
+        "Vietnamese (Vietnam)(vi-VN)": "Xin chúc mừng, đây là <style.green_highlight>phần thưởng</style> của bạn!"
+      }
+    },
+    "stageevent_format#id:40644833156530176": {
+      "table": "stageevent_format",
+      "key": "elite-battle-storytelling-start-1",
+      "id": "40644833156530176",
+      "entry_uid": "stageevent_format#id:40644833156530176",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在黑暗走廊中，<style.stage_event_2>一群生物</style>从阴影中涌出。<style.stage_event_3>准备战斗</style>！",
+        "Chinese (Traditional)(zh-Hant)": "在黑暗走廊中，<style.stage_event_2>一群生物</style>從陰影中湧出。<style.stage_event_3>準備戰鬥</style>！",
+        "English(en)": "In a dark corridor, <style.stage_event_2>a group of creatures</style> emerges from the shadows. <style.stage_event_3>Prepare for combat</style>!",
+        "French(fr)": "Dans un couloir sombre, <style.stage_event_2>un groupe de créatures</style> sort de l'ombre. <style.stage_event_3>Préparez-vous au combat</style> !",
+        "Japanese(ja)": "暗い通路で、<style.stage_event_2>複数の魔物</style>が影から現れる。<style.stage_event_3>戦闘準備</style>！",
+        "Vietnamese (Vietnam)(vi-VN)": "Trong một góc tăm tối, <style.stage_event_2>một nhóm sinh vật</style> xuất hiện. <style.stage_event_3>Chuẩn bị chiến đấu</style>!"
+      }
+    },
+    "stageevent_format#id:40644833164918784": {
+      "table": "stageevent_format",
+      "key": "elite-battle-storytelling-start-2",
+      "id": "40644833164918784",
+      "entry_uid": "stageevent_format#id:40644833164918784",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.stage_event_2>几只强力怪物</style>挡住了去路。<style.stage_event_3>准备战斗</style>！",
+        "Chinese (Traditional)(zh-Hant)": "<style.stage_event_2>幾隻強力怪物</style>擋住了去路。<style.stage_event_3>準備戰鬥</style>！",
+        "English(en)": "<style.stage_event_2>Some strong monsters</style> blocked the path ahead. <style.stage_event_3>Prepare for combat</style>!",
+        "French(fr)": "<style.stage_event_2>Des monstres puissants</style> ont bloqué le chemin devant eux. <style.stage_event_3>Préparez-vous au combat</style> !",
+        "Japanese(ja)": "行く手を<style.stage_event_2>強力な魔物</style>が阻む。<style.stage_event_3>戦闘準備</style>！",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.stage_event_2>Một số quái vật mạnh</style> đã chặn đường phía trước. <style.stage_event_3>Chuẩn bị chiến đấu</style>!"
+      }
+    },
+    "stageevent_format#id:40644833169113088": {
+      "table": "stageevent_format",
+      "key": "boss-battle-storytelling-start-1",
+      "id": "40644833169113088",
+      "entry_uid": "stageevent_format#id:40644833169113088",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "小心！<style.stage_event_3>前方有危险战斗</style>。",
+        "Chinese (Traditional)(zh-Hant)": "小心！<style.stage_event_3>前方有危險戰鬥</style>。",
+        "English(en)": "Beware! <style.stage_event_3>dangerous battle ahead</style>.",
+        "French(fr)": "Attention ! <style.stage_event_3>combat dangereux en perspective</style>.",
+        "Japanese(ja)": "注意！<style.stage_event_3>危険な戦闘が待ち受けている</style>。",
+        "Vietnamese (Vietnam)(vi-VN)": "Hãy cẩn thận! <style.stage_event_3>trận chiến nguy hiểm phía trước</style>."
+      }
+    },
+    "stageevent_format#id:40644833177501696": {
+      "table": "stageevent_format",
+      "key": "campfire-storytelling-start-1",
+      "id": "40644833177501696",
+      "entry_uid": "stageevent_format#id:40644833177501696",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你发现了一个理想的地点，搭起了<style.stage_event_1>篝火</style>。",
+        "Chinese (Traditional)(zh-Hant)": "你發現了一個理想的地點，升起了<style.stage_event_1>篝火</style>。",
+        "English(en)": "You spot an ideal location to build a <style.stage_event_1>campfire</style>.",
+        "French(fr)": "Vous avez repéré un endroit idéal pour faire un <style.stage_event_1>feu de camp</style>.",
+        "Japanese(ja)": "<style.stage_event_1>キャンプファイア</style>に最適な場所を見つけた。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn phát hiện ra một vị trí lý tưởng để dựng <style.stage_event_1>lửa trại</style>."
+      }
+    },
+    "stageevent_format#id:40644833190084608": {
+      "table": "stageevent_format",
+      "key": "campfire-button-title-1",
+      "id": "40644833190084608",
+      "entry_uid": "stageevent_format#id:40644833190084608",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "休息",
+        "Chinese (Traditional)(zh-Hant)": "休息",
+        "English(en)": "Rest",
+        "French(fr)": "Repos",
+        "Japanese(ja)": "休む",
+        "Vietnamese (Vietnam)(vi-VN)": "Nghỉ ngơi"
+      }
+    },
+    "stageevent_format#id:40644833194278912": {
+      "table": "stageevent_format",
+      "key": "campfire-button-title-2",
+      "id": "40644833194278912",
+      "entry_uid": "stageevent_format#id:40644833194278912",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "练习",
+        "Chinese (Traditional)(zh-Hant)": "練習",
+        "English(en)": "Practice",
+        "French(fr)": "Pratique",
+        "Japanese(ja)": "訓練する",
+        "Vietnamese (Vietnam)(vi-VN)": "Luyện tập"
+      }
+    },
+    "stageevent_format#id:40644833206861824": {
+      "table": "stageevent_format",
+      "key": "campfire-storytelling-end-1",
+      "id": "40644833206861824",
+      "entry_uid": "stageevent_format#id:40644833206861824",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你的身体放松，伤口开始<style.green_highlight>愈合</style>。",
+        "Chinese (Traditional)(zh-Hant)": "你的身體放鬆，傷口開始<style.green_highlight>癒合</style>。",
+        "English(en)": "Your body relaxes, and your wounds begin to <style.green_highlight>heal</style>.",
+        "French(fr)": "Votre corps se détend et vos blessures commencent à <style.green_highlight>cicatriser</style>.",
+        "Japanese(ja)": "体が軽くなり、傷が<style.green_highlight>回復</style>していく。",
+        "Vietnamese (Vietnam)(vi-VN)": "Cơ thể bạn được thư giãn và vết thương của bạn bắt đầu <style.green_highlight>lành lại</style>."
+      }
+    },
+    "stageevent_format#id:40644833215250432": {
+      "table": "stageevent_format",
+      "key": "campfire-storytelling-end-2",
+      "id": "40644833215250432",
+      "entry_uid": "stageevent_format#id:40644833215250432",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你花了一些时间磨砺自己的<style.green_highlight>能力</style>。",
+        "Chinese (Traditional)(zh-Hant)": "你花了一些時間磨練自己的<style.green_highlight>能力</style>。",
+        "English(en)": "You spend some time sharpening your <style.green_highlight>abilities</style>.",
+        "French(fr)": "Vous passez du temps à aiguiser vos <style.green_highlight>capacités</style>.",
+        "Japanese(ja)": "<style.green_highlight>能力</style>を鍛える時間を過ごした。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn dành thời gian để rèn luyện <style.green_highlight>khả năng</style> của mình."
+      }
+    },
+    "stageevent_format#id:40644833223639040": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-start-1",
+      "id": "40644833223639040",
+      "entry_uid": "stageevent_format#id:40644833223639040",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "欢迎，冒险者！有什么想<style.stage_event_1>购买</style>的吗？",
+        "Chinese (Traditional)(zh-Hant)": "歡迎，冒險者！有什麼想<style.stage_event_1>購買</style>的嗎？",
+        "English(en)": "Welcome, adventurer! Is there anything you wish to <style.stage_event_1>buy</style>?",
+        "French(fr)": "Bienvenue, aventurier ! Souhaitez-vous <style.stage_event_1>acheter</style> quelque chose ?",
+        "Japanese(ja)": "ようこそ、冒険者。何か<style.stage_event_1>購入</style>するか。",
+        "Vietnamese (Vietnam)(vi-VN)": "Chào mừng nhà thám hiểm! Bạn có muốn <style.stage_event_1>mua</style> thứ gì không?"
+      }
+    },
+    "stageevent_format#id:40644833232027648": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-start-2",
+      "id": "40644833232027648",
+      "entry_uid": "stageevent_format#id:40644833232027648",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "啊，顾客！在找<style.stage_event_1>特别的东西</style>吗？",
+        "Chinese (Traditional)(zh-Hant)": "啊，有客人！在找<style.stage_event_1>特別的東西</style>嗎？",
+        "English(en)": "Ah, a customer! Looking for <style.stage_event_1>something special</style>?",
+        "French(fr)": "Ah, un client ! Vous cherchez <style.stage_event_1>quelque chose de spécial</style> ?",
+        "Japanese(ja)": "客か。<style.stage_event_1>特別な品</style>を探しているのか。",
+        "Vietnamese (Vietnam)(vi-VN)": "À, một khách hàng! Bạn đang tìm kiếm <style.stage_event_1>thứ gì đó đặc biệt</style> phải không?"
+      }
+    },
+    "stageevent_format#id:40644833236221952": {
+      "table": "stageevent_format",
+      "key": "merchant-button-title-1",
+      "id": "40644833236221952",
+      "entry_uid": "stageevent_format#id:40644833236221952",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "商店",
+        "Chinese (Traditional)(zh-Hant)": "商店",
+        "English(en)": "Store",
+        "French(fr)": "Magasin",
+        "Japanese(ja)": "ストア",
+        "Vietnamese (Vietnam)(vi-VN)": "Cửa hàng"
+      }
+    },
+    "stageevent_format#id:40644833244610560": {
+      "table": "stageevent_format",
+      "key": "leave-button-title",
+      "id": "40644833244610560",
+      "entry_uid": "stageevent_format#id:40644833244610560",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "离开",
+        "Chinese (Traditional)(zh-Hant)": "離開",
+        "English(en)": "Leave",
+        "French(fr)": "Laisser",
+        "Japanese(ja)": "退却する",
+        "Vietnamese (Vietnam)(vi-VN)": "Rời đi"
+      }
+    },
+    "stageevent_format#id:40644833252999168": {
+      "table": "stageevent_format",
+      "key": "leave-button-description",
+      "id": "40644833252999168",
+      "entry_uid": "stageevent_format#id:40644833252999168",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "继续旅途",
+        "Chinese (Traditional)(zh-Hant)": "繼續旅途",
+        "English(en)": "Continue your Journey",
+        "French(fr)": "Poursuivez votre voyage",
+        "Japanese(ja)": "冒険を続ける",
+        "Vietnamese (Vietnam)(vi-VN)": "Tiếp tục hành trình của bạn"
+      }
+    },
+    "stageevent_format#id:40644833261387776": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-end-1",
+      "id": "40644833261387776",
+      "entry_uid": "stageevent_format#id:40644833261387776",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "感谢购买！愿它对你有所助益！",
+        "Chinese (Traditional)(zh-Hant)": "感謝購買！願它對你有所助益！",
+        "English(en)": "Thank you for your purchase! May it serve you well!",
+        "French(fr)": "Merci pour votre achat ! Qu'il vous serve bien !",
+        "Japanese(ja)": "ご購入に感謝する。その力が貴殿を導くであろう。",
+        "Vietnamese (Vietnam)(vi-VN)": "Cảm ơn bạn đã mua hàng! Tôi tin nó sẽ vô cùng hữu dụng cho bạn!"
+      }
+    },
+    "stageevent_format#id:40644833269776384": {
+      "table": "stageevent_format",
+      "key": "merchant-actor-chat-1",
+      "id": "40644833269776384",
+      "entry_uid": "stageevent_format#id:40644833269776384",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "选择你想要升级的道具。",
+        "Chinese (Traditional)(zh-Hant)": "請選擇你想要升級的道具。",
+        "English(en)": "Choose an item you would like to upgrade.",
+        "French(fr)": "Choisissez un objet que vous souhaitez améliorer.",
+        "Japanese(ja)": "強化するアイテムを選択してください",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một vật phẩm bạn muốn nâng cấp."
+      }
+    },
+    "stageevent_format#id:40644833282359296": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-end-2",
+      "id": "40644833282359296",
+      "entry_uid": "stageevent_format#id:40644833282359296",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "明智之选！相信你会好好利用它！",
+        "Chinese (Traditional)(zh-Hant)": "明智之選！相信你會好好善用它！",
+        "English(en)": "A wise buy! I'm sure you'll make good use of it!",
+        "French(fr)": "Un achat judicieux ! Je suis sûr que vous en ferez bon usage !",
+        "Japanese(ja)": "賢明な判断だ。その力、存分に活かすがよい。",
+        "Vietnamese (Vietnam)(vi-VN)": "Thật là một quyết định sáng suốt! Tôi chắc chắn bạn sẽ sử dụng nó hiệu quả!"
+      }
+    },
+    "stageevent_format#id:40644833290747904": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-end-3",
+      "id": "40644833290747904",
+      "entry_uid": "stageevent_format#id:40644833290747904",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.stage_event_2>空手而归</style>？也许下次！",
+        "Chinese (Traditional)(zh-Hant)": "<style.stage_event_2>空手而歸</style>？也許下次吧！",
+        "English(en)": "Leaving <style.stage_event_2>empty-handed</style>? Maybe next time!",
+        "French(fr)": "Laisser <style.stage_event_2> les mains vides</style> ? Peut-être la prochaine fois !",
+        "Japanese(ja)": "<style.stage_event_2>何も持たずに</style>去るのか。次は良き収穫を願う。",
+        "Vietnamese (Vietnam)(vi-VN)": "Rời đi <style.stage_event_2>tay không</style> ư? Có lẽ lần sau vậy!"
+      }
+    },
+    "stageevent_format#id:40644833299136512": {
+      "table": "stageevent_format",
+      "key": "blacksmith-dialogue-start-1",
+      "id": "40644833299136512",
+      "entry_uid": "stageevent_format#id:40644833299136512",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "欢迎，冒险者！需要<style.stage_event_1>升级</style>什么吗？",
+        "Chinese (Traditional)(zh-Hant)": "歡迎，冒險者！需要<style.stage_event_1>升級</style>什麼嗎？",
+        "English(en)": "Welcome, adventurer! Need something <style.stage_event_1>upgrade</style>?",
+        "French(fr)": "Bienvenue, aventurier ! Besoin de quelque chose <style.stage_event_1>améliorer</style> ?",
+        "Japanese(ja)": "ようこそ、冒険者よ！<style.stage_event_1>強化</style>は必要か？",
+        "Vietnamese (Vietnam)(vi-VN)": "Chào mừng, nhà thám hiểm! Bạn cần <style.stage_event_1>nâng cấp</style> không?"
+      }
+    },
+    "stageevent_format#id:40644833303330816": {
+      "table": "stageevent_format",
+      "key": "blacksmith-dialogue-start-2",
+      "id": "40644833303330816",
+      "entry_uid": "stageevent_format#id:40644833303330816",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你这副模样像个战士。我给你<style.stage_event_1>升级</style>什么？",
+        "Chinese (Traditional)(zh-Hant)": "你這副模樣像個戰士。要幫你<style.stage_event_1>升級</style>什麼？",
+        "English(en)": "You've got the look of a fighter. What can I <style.stage_event_1>upgrade</style> for you?",
+        "French(fr)": "Vous avez l'allure d'un combattant. Que puis-je <style.stage_event_1>améliorer</style> pour vous ?",
+        "Japanese(ja)": "戦う者の面構えだな。どの装備を<style.stage_event_1>強化</style>するか？",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn có vẻ ngoài của một chiến binh đấy. Tôi có thể <style.stage_event_1>nâng cấp</style> gì cho bạn nào?"
+      }
+    },
+    "stageevent_format#id:40644833324302336": {
+      "table": "stageevent_format",
+      "key": "blacksmith-dialogue-end-1",
+      "id": "40644833324302336",
+      "entry_uid": "stageevent_format#id:40644833324302336",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "保重，愿你的护甲坚不可摧！",
+        "Chinese (Traditional)(zh-Hant)": "保重，願你的護甲堅不可摧！",
+        "English(en)": "Stay safe, and may your armor hold strong!",
+        "French(fr)": "Restez en sécurité, et que votre armure soit solide !",
+        "Japanese(ja)": "無事であれ。鎧はしっかり整えておけ！",
+        "Vietnamese (Vietnam)(vi-VN)": "Hãy giữ an toàn và hy vọng bộ giáp của bạn sẽ bền chắc!"
+      }
+    },
+    "stageevent_format#id:40644833328496640": {
+      "table": "stageevent_format",
+      "key": "blacksmith-dialogue-end-2",
+      "id": "40644833328496640",
+      "entry_uid": "stageevent_format#id:40644833328496640",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "用力挥吧，但别弄坏我的作品！",
+        "Chinese (Traditional)(zh-Hant)": "使勁揮吧，但別弄壞我的心血！",
+        "English(en)": "Swing true, and don't break my work!",
+        "French(fr)": "Swing true, and don't break my work !",
+        "Japanese(ja)": "正確に振るえ。我が作を壊すな！",
+        "Vietnamese (Vietnam)(vi-VN)": "Đánh chuẩn vào và đừng làm hỏng vật phẩm của tôi!"
+      }
+    },
+    "stageevent_format#id:40644833336885248": {
+      "table": "stageevent_format",
+      "key": "blacksmith-dialogue-end-3",
+      "id": "40644833336885248",
+      "entry_uid": "stageevent_format#id:40644833336885248",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.stage_event_2>今天没生意</style>？随你。刀钝了别怪我。",
+        "Chinese (Traditional)(zh-Hant)": "<style.stage_event_2>今天沒生意</style>？隨你。刀鈍了別怪我。",
+        "English(en)": "<style.stage_event_2>No business</style> today? Fine. Just don't blame me if your blade dulls",
+        "French(fr)": "<style.stage_event_2>Pas d'affaires</style> aujourd'hui ? Très bien. Ne m'en voulez pas si votre lame s'émousse",
+        "Japanese(ja)": "本日は<style.stage_event_2>用はない</style>か。構わんが、刃が鈍っても知らん",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.stage_event_2>Hôm nay không cần gì</style> à? Được thôi, lưỡi dao cùn thì đừng trách tôi nhé."
+      }
+    },
+    "stageevent_format#id:40644833341079552": {
+      "table": "stageevent_format",
+      "key": "alchemist-storytelling-end-1",
+      "id": "40644833341079552",
+      "entry_uid": "stageevent_format#id:40644833341079552",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你已合成一件新道具。",
+        "Chinese (Traditional)(zh-Hant)": "你已合成一件新道具。",
+        "English(en)": "You have created a new item.",
+        "French(fr)": "Vous avez créé un nouvel objet.",
+        "Japanese(ja)": " 新しいアイテムを作成しました。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn đã tạo một vật phẩm mới."
+      }
+    },
+    "stageevent_format#id:40644833353662464": {
+      "table": "stageevent_format",
+      "key": "alchemist-dialogue",
+      "id": "40644833353662464",
+      "entry_uid": "stageevent_format#id:40644833353662464",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "嗯，我该<style.stage_event_1>合成</style>什么呢？",
+        "Chinese (Traditional)(zh-Hant)": "嗯，我該<style.stage_event_1>合成</style>什麼好呢？",
+        "English(en)": "Hmm, what should I <style.stage_event_1>craft</style>?",
+        "French(fr)": "Hmm, que devrais-je <style.stage_event_1> fabriquer</style> ?",
+        "Japanese(ja)": "さて…何を<style.stage_event_1>作る</style>か",
+        "Vietnamese (Vietnam)(vi-VN)": "Hừm, tôi nên <style.stage_event_1>chế tạo</style> cái gì đây?"
+      }
+    },
+    "stageevent_format#id:40644833362051072": {
+      "table": "stageevent_format",
+      "key": "collector-dialogue-start-1",
+      "id": "40644833362051072",
+      "entry_uid": "stageevent_format#id:40644833362051072",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哦，另一位<style.stage_event_1>珍寶獵人</style>！你有什麼好貨？",
+        "Chinese (Traditional)(zh-Hant)": "哦，又一位<style.stage_event_1>珍寶獵人</style>！有什麼好貨嗎？",
+        "English(en)": "Ah, a fellow seeker of <style.stage_event_1>rare treasures</style>! Have something for me?",
+        "French(fr)": "Ah, un autre chercheur de <style.stage_event_1>trésors rares</style> ! Vous avez quelque chose pour moi ?",
+        "Japanese(ja)": "お、<style.stage_event_1>レア狙い</style>か。何か持ってるんだろ？",
+        "Vietnamese (Vietnam)(vi-VN)": "À, một người bạn đang tìm nhận <style.stage_event_1>kho báu quý hiếm</style>! Có gì dành cho tôi không?"
+      }
+    },
+    "stageevent_format#id:40644833370439680": {
+      "table": "stageevent_format",
+      "key": "collector-dialogue-start-2",
+      "id": "40644833370439680",
+      "entry_uid": "stageevent_format#id:40644833370439680",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "欢迎，冒险者！你带来了<style.stage_event_1>什么值得收藏</style>的东西吗？",
+        "Chinese (Traditional)(zh-Hant)": "歡迎，冒險者！你帶來了<style.stage_event_1>什麼值得收藏</style>的東西嗎？",
+        "English(en)": "Welcome, adventurer! Do you bring <style.stage_event_1>anything worthy</style> of my collection?",
+        "French(fr)": "Bienvenue, aventurier ! Avez-vous apporté <style.stage_event_1>quelque chose de digne</style> de ma collection ?",
+        "Japanese(ja)": "ようこそ、冒険者よ！<style.stage_event_1>俺の目にかなう品</style>はあるのか。",
+        "Vietnamese (Vietnam)(vi-VN)": "Chào mừng, nhà thám hiểm! Bạn có mang theo <style.stage_event_1>thứ gì xứng đáng</style> vào bộ sưu tập của tôi không?"
+      }
+    },
+    "stageevent_format#id:40644833387216896": {
+      "table": "stageevent_format",
+      "key": "collector-actor-chat-1",
+      "id": "40644833387216896",
+      "entry_uid": "stageevent_format#id:40644833387216896",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "选择你想要交易的道具。",
+        "Chinese (Traditional)(zh-Hant)": "請選擇你想要交易的道具。",
+        "English(en)": "Choose an item you would like to trade.",
+        "French(fr)": "Choisissez un objet que vous souhaitez échanger.",
+        "Japanese(ja)": "取引するアイテムを選択してください",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một mặt hàng bạn muốn giao dịch."
+      }
+    },
+    "stageevent_format#id:40644833399799808": {
+      "table": "stageevent_format",
+      "key": "collector-dialogue-end-2",
+      "id": "40644833399799808",
+      "entry_uid": "stageevent_format#id:40644833399799808",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "每件神器都有故事。下次带个好故事来！",
+        "Chinese (Traditional)(zh-Hant)": "每件神器都有故事。下次帶個好故事來吧！",
+        "English(en)": "Every artifact has a story. Bring me a good one next time!",
+        "French(fr)": "Chaque artefact a une histoire. Apportez-m'en une bonne la prochaine fois !",
+        "Japanese(ja)": "どの品にも裏がある。次は面白いのを頼むぜ！",
+        "Vietnamese (Vietnam)(vi-VN)": "Mỗi vật phẩm đều có một câu chuyện. Lần sau nhớ mang cho tôi một câu chuyện hay nhé!"
+      }
+    },
+    "stageevent_format#id:40644833403994112": {
+      "table": "stageevent_format",
+      "key": "collector-dialogue-end-3",
+      "id": "40644833403994112",
+      "entry_uid": "stageevent_format#id:40644833403994112",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.stage_event_2>今天没交易</style>？算了，寻宝之旅永不停歇！",
+        "Chinese (Traditional)(zh-Hant)": "<style.stage_event_2>今天沒交易</style>？算了，尋寶之旅永不停歇！",
+        "English(en)": "<style.stage_event_2>No trade</style> today? Ah well, the hunt for treasures never ends!",
+        "French(fr)": "<style.stage_event_2>Pas d'échange</style> aujourd'hui ? Ah bon, la chasse aux trésors ne s'arrête jamais !",
+        "Japanese(ja)": "<style.stage_event_2>取引なし</style>か。まあいい、宝探しに終わりはない！",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.stage_event_2>Hôm nay không có giao dịch nào sao? Thôi không sao, cuộc săn tìm kho báu của tôi không bao giờ kết thúc!"
+      }
+    },
+    "stageevent_format#id:40644833416577024": {
+      "table": "stageevent_format",
+      "key": "mimic-surprise-storytelling-start-1",
+      "id": "40644833416577024",
+      "entry_uid": "stageevent_format#id:40644833416577024",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你发现一个<style.stage_event_1>神秘宝箱</style>独自矗立，不知里面装着什么。",
+        "Chinese (Traditional)(zh-Hant)": "你發現一個<style.stage_event_1>神秘寶箱</style>獨自矗立，不知裡面裝著什麼。",
+        "English(en)": "You find a <style.stage_event_1>mystery chest</style> standing alone, and you don't know what is inside.",
+        "French(fr)": "Vous trouvez un <style.stage_event_1>coffre à mystères</style> posé seul, et vous ne savez pas ce qu'il contient.",
+        "Japanese(ja)": "ぽつんと置かれた<style.stage_event_1>謎の宝箱</style>を見つけた。中身は不明だ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn tìm thấy một <style.stage_event_1>chiếc rương bí ẩn</style> đứng một mình và bạn không biết bên trong có gì."
+      }
+    },
+    "stageevent_format#id:40644833424965632": {
+      "table": "stageevent_format",
+      "key": "open-button-title",
+      "id": "40644833424965632",
+      "entry_uid": "stageevent_format#id:40644833424965632",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "开启",
+        "Chinese (Traditional)(zh-Hant)": "開啟",
+        "English(en)": "Open",
+        "French(fr)": "Ouvrir",
+        "Japanese(ja)": "開く",
+        "Vietnamese (Vietnam)(vi-VN)": "Mở"
+      }
+    },
+    "stageevent_format#id:40644833433354240": {
+      "table": "stageevent_format",
+      "key": "open-reward-storytelling",
+      "id": "40644833433354240",
+      "entry_uid": "stageevent_format#id:40644833433354240",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你发现了一个<style.stage_event_1>宝箱</style>。",
+        "Chinese (Traditional)(zh-Hant)": "你發現了一個<style.stage_event_1>寶箱</style>。",
+        "English(en)": "You discover a <style.stage_event_1>treasure chest</style>.",
+        "French(fr)": "Vous découvrez un <style.stage_event_1>coffre au trésor</style>.",
+        "Japanese(ja)": "<style.stage_event_1>宝箱</style>を発見した。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn khám phá ra một <style.stage_event_1>rương kho báu</style>."
+      }
+    },
+    "stageevent_format#id:40644833441742848": {
+      "table": "stageevent_format",
+      "key": "mimic-surprise-dialogue-end-1",
+      "id": "40644833441742848",
+      "entry_uid": "stageevent_format#id:40644833441742848",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "不错！这可值不少钱！",
+        "Chinese (Traditional)(zh-Hant)": "不錯！這可值不少錢！",
+        "English(en)": "Nice! This is worth a fortune!",
+        "French(fr)": "C'est beau ! Cela vaut une fortune !",
+        "Japanese(ja)": "素晴らしい品だ。非常に価値がある。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tuyệt vời! Cái này đáng giá đấy!"
+      }
+    },
+    "stageevent_format#id:40644833450131456": {
+      "table": "stageevent_format",
+      "key": "mimic-surprise-dialogue-end-2",
+      "id": "40644833450131456",
+      "entry_uid": "stageevent_format#id:40644833450131456",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "啊！那不是宝藏，那是<style.stage_event_3>牙齿</style>！",
+        "Chinese (Traditional)(zh-Hant)": "啊！那不是寶藏，那是<style.stage_event_3>牙齒</style>！",
+        "English(en)": "GAH! That's not treasure, that's <style.stage_event_3>TEETH</style>!",
+        "French(fr)": "GAH ! Ce n'est pas un trésor, c'est une <style.stage_event_3>DENTS</style> !",
+        "Japanese(ja)": "それは宝ではない、<style.stage_event_3>歯</style>だ！",
+        "Vietnamese (Vietnam)(vi-VN)": "Ôi trời! Đó không phải là kho báu, đó là <style.stage_event_3>RĂNG</style>!"
+      }
+    },
+    "stageevent_format#id:40644833454325760": {
+      "table": "stageevent_format",
+      "key": "mimic-surprise-dialogue-end-3",
+      "id": "40644833454325760",
+      "entry_uid": "stageevent_format#id:40644833454325760",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "不。我见过太多拟态怪了。",
+        "Chinese (Traditional)(zh-Hant)": "不。我見過太多擬態怪了。",
+        "English(en)": "Nope. I've seen too many Mimics for this.",
+        "French(fr)": "Non. J'ai vu trop de Mimics pour cela.",
+        "Japanese(ja)": "無理だな。ミミックはもう見飽きた。",
+        "Vietnamese (Vietnam)(vi-VN)": "Không. Tôi đã thấy quá nhiều Mimic rồi."
+      }
+    },
+    "stageevent_format#id:40644833462714368": {
+      "table": "stageevent_format",
+      "key": "mimic-surprise-dialogue-end-4",
+      "id": "40644833462714368",
+      "entry_uid": "stageevent_format#id:40644833462714368",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "小心点，拟态怪。",
+        "Chinese (Traditional)(zh-Hant)": "小心點，擬態怪。",
+        "English(en)": "You better watch out Mimic.",
+        "French(fr)": "Tu ferais mieux de faire attention à Mimic.",
+        "Japanese(ja)": "気をつけろよ、ミミック。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tốt hơn hết mày nên cẩn thận đấy Mimic à."
+      }
+    },
+    "stageevent_format#id:40644833471102976": {
+      "table": "stageevent_format",
+      "key": "trial-strong-storytelling-start-1",
+      "id": "40644833471102976",
+      "entry_uid": "stageevent_format#id:40644833471102976",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你遇到三名<style.stage_event_3>强大的敌人</style>守卫着一个<style.green_highlight>宝箱</style>。你会怎么做？",
+        "Chinese (Traditional)(zh-Hant)": "你遇到三名<style.stage_event_3>強大的敵人</style>守衛著一個<style.green_highlight>寶箱</style>。你會怎麼做？",
+        "English(en)": "You encounter three <style.stage_event_3>powerful enemies</style> guarding a <style.green_highlight>treasure chest</style>. What will you do?",
+        "French(fr)": "Vous rencontrez trois <style.stage_event_3> puissants ennemis</style> gardant un <style.green_highlight> coffre au trésor</style>. Qu'allez-vous faire ?",
+        "Japanese(ja)": "<style.stage_event_3>強敵3体</style>が<style.green_highlight>宝箱</style>を守っている。どうする？",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn chạm trán ba <style.stage_event_3>kẻ thù mạnh mẽ</style> đang canh giữ một <style.green_highlight>rương kho báu</style>. Bạn sẽ làm gì?"
+      }
+    },
+    "stageevent_format#id:40644833479491584": {
+      "table": "stageevent_format",
+      "key": "trial-strong-button-title-1",
+      "id": "40644833479491584",
+      "entry_uid": "stageevent_format#id:40644833479491584",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "挑战",
+        "Chinese (Traditional)(zh-Hant)": "挑戰",
+        "English(en)": "Challenge",
+        "French(fr)": "Défi",
+        "Japanese(ja)": "挑戦する",
+        "Vietnamese (Vietnam)(vi-VN)": "Thử thách"
+      }
+    },
+    "stageevent_format#id:40644833487880192": {
+      "table": "stageevent_format",
+      "key": "trial-strong-dialogue-challenge-1",
+      "id": "40644833487880192",
+      "entry_uid": "stageevent_format#id:40644833487880192",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "让开！这个現在是我的了。",
+        "Chinese (Traditional)(zh-Hant)": "讓開！這個現在是我的了。",
+        "English(en)": "Get out of my way! this is mine now",
+        "French(fr)": "Dégagez de mon chemin ! C'est à moi maintenant !",
+        "Japanese(ja)": "邪魔だ！これはもう俺のだ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tránh ra mau! Cái này bây giờ là của ta rồi."
+      }
+    },
+    "stageevent_format#id:40644833492074496": {
+      "table": "stageevent_format",
+      "key": "trial-strong-dialogue-end-1",
+      "id": "40644833492074496",
+      "entry_uid": "stageevent_format#id:40644833492074496",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "呼！真是场硬仗！",
+        "Chinese (Traditional)(zh-Hant)": "呼！真是場硬仗！",
+        "English(en)": "Phew! What a tough fight!",
+        "French(fr)": "Ouf ! Quel combat difficile !",
+        "Japanese(ja)": "ふぅ…きつい戦いだった！",
+        "Vietnamese (Vietnam)(vi-VN)": "Phù! Thật là một cuộc chiến khó khăn!"
+      }
+    },
+    "stageevent_format#id:40644833500463104": {
+      "table": "stageevent_format",
+      "key": "trial-strong-dialogue-end-2",
+      "id": "40644833500463104",
+      "entry_uid": "stageevent_format#id:40644833500463104",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "敌人太多了，我得撤了。",
+        "Chinese (Traditional)(zh-Hant)": "敵人太多了，我得撤了。",
+        "English(en)": "They're too many, I should leave",
+        "French(fr)": "Ils sont trop nombreux, je devrais partir",
+        "Japanese(ja)": "敵が多すぎる……ここは退くしかない。",
+        "Vietnamese (Vietnam)(vi-VN)": "Chúng đông quá, tôi nên rời đi"
+      }
+    },
+    "stageevent_format#id:40644833508851712": {
+      "table": "stageevent_format",
+      "key": "thieves-gang-storytelling-start-1",
+      "id": "40644833508851712",
+      "entry_uid": "stageevent_format#id:40644833508851712",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你遇到了<style.stage_event_3>三个小偷</style>在附近鬼鬼祟祟。你会怎么做？",
+        "Chinese (Traditional)(zh-Hant)": "你遇到了<style.stage_event_3>三個小偷</style>在附近鬼鬼祟祟。你會怎麼做？",
+        "English(en)": "You encounter <style.stage_event_3>three thieves</style> sneaking around. What will you do?",
+        "French(fr)": "Vous rencontrez <style.stage_event_3>trois voleurs</style> en train de se faufiler. Qu'allez-vous faire ?",
+        "Japanese(ja)": "<style.stage_event_3>3人の盗賊</style>に遭遇。どうする？",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn gặp phải <style.stage_event_3>ba tên trộm</style> đang lén lút đi lại. Bạn sẽ làm gì?"
+      }
+    },
+    "stageevent_format#id:40644833517240320": {
+      "table": "stageevent_format",
+      "key": "thieves-gang-button-title-1",
+      "id": "40644833517240320",
+      "entry_uid": "stageevent_format#id:40644833517240320",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "追上他们",
+        "Chinese (Traditional)(zh-Hant)": "追上他們",
+        "English(en)": "Catch them",
+        "French(fr)": "Les attraper",
+        "Japanese(ja)": "捕まえる",
+        "Vietnamese (Vietnam)(vi-VN)": "Bắt chúng"
+      }
+    },
+    "stageevent_format#id:40644833525628928": {
+      "table": "stageevent_format",
+      "key": "thieves-gang-dialogue-catch-1",
+      "id": "40644833525628928",
+      "entry_uid": "stageevent_format#id:40644833525628928",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你们这些小偷往哪儿跑！",
+        "Chinese (Traditional)(zh-Hant)": "你們這些小偷往哪裡跑！",
+        "English(en)": "Where are you running, you thieves?",
+        "French(fr)": "Où vous enfuyez-vous, bande de voleurs ?",
+        "Japanese(ja)": "どこ行くんだ、泥棒ども！",
+        "Vietnamese (Vietnam)(vi-VN)": "Lũ trộm kia, các ngươi chạy đi đâu thế?"
+      }
+    },
+    "stageevent_format#id:40644833534017536": {
+      "table": "stageevent_format",
+      "key": "thieves-gang-dialogue-end-1",
+      "id": "40644833534017536",
+      "entry_uid": "stageevent_format#id:40644833534017536",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "狡猾的小贼。我得时刻小心。",
+        "Chinese (Traditional)(zh-Hant)": "狡猾的小偷。我得時刻小心。",
+        "English(en)": "Clever little thieves. I've got to always be careful.",
+        "French(fr)": "Des petits voleurs malins. Je dois toujours faire attention.",
+        "Japanese(ja)": "小賢しいな…常に警戒しないと。",
+        "Vietnamese (Vietnam)(vi-VN)": "Lũ trộm rất ranh mãnh. Tôi phải luôn cẩn thận."
+      }
+    },
+    "stageevent_format#id:40644833542406144": {
+      "table": "stageevent_format",
+      "key": "thieves-gang-dialogue-end-2",
+      "id": "40644833542406144",
+      "entry_uid": "stageevent_format#id:40644833542406144",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "继续走吧，这些人不值得我浪费时间。",
+        "Chinese (Traditional)(zh-Hant)": "繼續走吧，這些人不值得我浪費時間。",
+        "English(en)": "I should keep going, these guys aren't worth it",
+        "French(fr)": "Je devrais continuer, ces types n'en valent pas la peine.",
+        "Japanese(ja)": "先に進むか…相手にする価値はない。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tôi nên tiếp tục, những bọn này không đáng để tôi làm vậy"
+      }
+    },
+    "stageevent_format#id:40644833546600448": {
+      "table": "stageevent_format",
+      "key": "mystery-mirror-storytelling-start-1",
+      "id": "40644833546600448",
+      "entry_uid": "stageevent_format#id:40644833546600448",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你发现一面<style.stage_event_1>古老镜子</style>，随着回声低语：\"<style.stage_event_2>献出一件道具。它可能会复制，也可能消失</style>。请慎重选择。\"",
+        "Chinese (Traditional)(zh-Hant)": "你發現一面<style.stage_event_1>古老鏡子</style>，隨著回聲低語：\"<style.stage_event_2>獻出一件道具。它可能會複製，也可能消失</style>。請謹慎選擇。\"",
+        "English(en)": "You find an <style.stage_event_1>ancient mirror</style> shimmering with a voice echo: \"<style.stage_event_2>Offer an item. It may duplicate or vanish</style>. Choose wisely.\"",
+        "French(fr)": "Vous trouvez un <style.stage_event_1>miroir ancien</style> qui brille avec un écho de voix : \"<style.stage_event_2>Offrez un objet. Il peut se dupliquer ou disparaître</style>. Choisissez judicieusement.\"",
+        "Japanese(ja)": "<style.stage_event_1>古代の鏡</style>を見つけた。響く声が囁く――「<style.stage_event_2>アイテムを捧げよ。複製されるか、消えるか</style>。選択は慎重に」",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn tìm thấy một <style.stage_event_1>chiếc gương cổ</style> lấp lánh với giọng nói vọng lại: \"<style.stage_event_2>Đưa ra một món đồ. Nó có thể trùng lặp hoặc biến mất</style>. Hãy lựa chọn một cách khôn ngoan.\""
+      }
+    },
+    "stageevent_format#id:40644833559183360": {
+      "table": "stageevent_format",
+      "key": "choose-item-button-title-1",
+      "id": "40644833559183360",
+      "entry_uid": "stageevent_format#id:40644833559183360",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "选择道具",
+        "Chinese (Traditional)(zh-Hant)": "選擇道具",
+        "English(en)": "Choose item",
+        "French(fr)": "Choisir un objet",
+        "Japanese(ja)": "アイテムを選択する",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn vật phẩm"
+      }
+    },
+    "stageevent_format#id:40644833563377664": {
+      "table": "stageevent_format",
+      "key": "mystery-mirror-storytelling-end-positive",
+      "id": "40644833563377664",
+      "entry_uid": "stageevent_format#id:40644833563377664",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "太棒了！又多了一个！",
+        "Chinese (Traditional)(zh-Hant)": "太棒了！又多一個！",
+        "English(en)": "Awesome! Got myself another!",
+        "French(fr)": "Génial ! Je m'en suis procuré un autre !",
+        "Japanese(ja)": "よっしゃ、もう一個ゲット！",
+        "Vietnamese (Vietnam)(vi-VN)": "Tuyệt vời! Tôi lại có thêm một cái nữa!"
+      }
+    },
+    "stageevent_format#id:40644833571766272": {
+      "table": "stageevent_format",
+      "key": "mystery-mirror-storytelling-end-negative",
+      "id": "40644833571766272",
+      "entry_uid": "stageevent_format#id:40644833571766272",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "不！我的道具。",
+        "Chinese (Traditional)(zh-Hant)": "不！我的道具。",
+        "English(en)": "Nooo! My item.",
+        "French(fr)": "Non ! Mon objet.",
+        "Japanese(ja)": "うわっ！俺のアイテム！",
+        "Vietnamese (Vietnam)(vi-VN)": "Trời ơi! Món đồ của tôi."
+      }
+    },
+    "stageevent_format#id:40644833575960576": {
+      "table": "stageevent_format",
+      "key": "mystery-mirror-storytelling-end-leave",
+      "id": "40644833575960576",
+      "entry_uid": "stageevent_format#id:40644833575960576",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "不冒险，就没有奖励，也没有遗憾！",
+        "Chinese (Traditional)(zh-Hant)": "不冒險，就沒有獎勵，也沒有遺憾！",
+        "English(en)": "No risk, no reward, and no regrets!",
+        "French(fr)": "Pas de risque, pas de récompense et pas de regrets !",
+        "Japanese(ja)": "リスクなしにリターンなし、後悔もなし！",
+        "Vietnamese (Vietnam)(vi-VN)": "Không liều, không phần thưởng và không hối tiếc!"
+      }
+    },
+    "stageevent_format#id:40644833588543488": {
+      "table": "stageevent_format",
+      "key": "curse-altar-storytelling-start-1",
+      "id": "40644833588543488",
+      "entry_uid": "stageevent_format#id:40644833588543488",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在地牢深处，你遇到了一座<style.stage_event_1>散发红光的邪恶祭坛</style>。",
+        "Chinese (Traditional)(zh-Hant)": "在地牢深處，你遇到了一座<style.stage_event_1>散發紅光的邪惡祭壇</style>。",
+        "English(en)": "Deep in the dungeon, You come across a <style.stage_event_1>sinister altar</style> that glows red.",
+        "French(fr)": "Au fond du donjon, vous tombez sur un <style.stage_event_1> autel sinistre</style> qui brille en rouge.",
+        "Japanese(ja)": "ダンジョンの奥で、赤く光る<style.stage_event_1>不気味な祭壇</style>に出会う。",
+        "Vietnamese (Vietnam)(vi-VN)": "Sâu trong ngục tối, bạn tìm thấy một <style.stage_event_1>đền thờ mờ ám</style> phát sáng màu đỏ."
+      }
+    },
+    "stageevent_format#id:40644833596932096": {
+      "table": "stageevent_format",
+      "key": "altar-button-title-1",
+      "id": "40644833596932096",
+      "entry_uid": "stageevent_format#id:40644833596932096",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "祈祷",
+        "Chinese (Traditional)(zh-Hant)": "祈禱",
+        "English(en)": "Pray",
+        "French(fr)": "Prier",
+        "Japanese(ja)": "祈る",
+        "Vietnamese (Vietnam)(vi-VN)": "Cầu nguyện"
+      }
+    },
+    "stageevent_format#id:40644833613709312": {
+      "table": "stageevent_format",
+      "key": "curse-altar-storytelling-end-1",
+      "id": "40644833613709312",
+      "entry_uid": "stageevent_format#id:40644833613709312",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你获得了一个<style.green_highlight>天赋</style>——但代价是一个<style.stage_event_3>诅咒</style>。",
+        "Chinese (Traditional)(zh-Hant)": "你獲得了一個<style.green_highlight>天賦</style>——但代價是一個<style.stage_event_3>詛咒</style>。",
+        "English(en)": "You gain a <style.green_highlight>perk</style>-but at the cost of a <style.stage_event_3>curse</style>.",
+        "French(fr)": "Vous gagnez un <style.green_highlight>perk</style>-mais au prix d'une <style.stage_event_3>curse</style>.",
+        "Japanese(ja)": "<style.green_highlight>特性</style>を獲得したが、代償として<style.stage_event_3>呪い</style>を受ける。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn nhận được <style.green_highlight>phước lành</style>, nhưng phải trả giá bằng một <style.stage_event_3>lời nguyền</style>."
+      }
+    },
+    "stageevent_format#id:40644833617903616": {
+      "table": "stageevent_format",
+      "key": "curse-altar-storytelling-end-2",
+      "id": "40644833617903616",
+      "entry_uid": "stageevent_format#id:40644833617903616",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "不了，太冒险了。",
+        "Chinese (Traditional)(zh-Hant)": "不了，太危險了。",
+        "English(en)": "Nah, it's too risky",
+        "French(fr)": "Non, c'est trop risqué",
+        "Japanese(ja)": "へえ、怖いか。無理もない。",
+        "Vietnamese (Vietnam)(vi-VN)": "Không được, nó quá mạo hiểm"
+      }
+    },
+    "stageevent_format#id:40644833630486528": {
+      "table": "stageevent_format",
+      "key": "magic-fountain-storytelling-start-1",
+      "id": "40644833630486528",
+      "entry_uid": "stageevent_format#id:40644833630486528",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "一座<style.stage_event_1>光辉喷泉</style>散发着魔力。献祭一件道具，命运将决定你是<style.green_highlight>得到</style>还是<style.stage_event_3>失去</style>。",
+        "Chinese (Traditional)(zh-Hant)": "一座<style.stage_event_1>光輝噴泉</style>散發著魔力。獻祭一件道具，命運將決定你是<style.green_highlight>得到</style>還是<style.stage_event_3>失去</style>。",
+        "English(en)": "A <style.stage_event_1>radiant fountain</style> hums with magic. Offer an item, fate will decide if you <style.green_highlight>gain</style> or <style.stage_event_3>lose</style>.",
+        "French(fr)": "Une <style.stage_event_1>fontaine rayonnante</style> bourdonne de magie. Offrez un objet, le sort décidera si vous <style.green_highlight>gagnez</style> ou <style.stage_event_3>perdez</style>.",
+        "Japanese(ja)": "<style.stage_event_1>輝く泉</style>が魔力を帯びている。アイテムを捧げれば、<style.green_highlight>得る</style>か<style.stage_event_3>失う</style>かは運次第。",
+        "Vietnamese (Vietnam)(vi-VN)": "Một <style.stage_event_1>đài phun nước rực rỡ</style> ngân nga ma thuật. Hãy dâng một món đồ, số phận sẽ quyết định bạn <style.green_highlight>được</style> hay <style.stage_event_3>mất</style>."
+      }
+    },
+    "stageevent_format#id:40644833643069440": {
+      "table": "stageevent_format",
+      "key": "magic-fountain-storytelling-end-positive",
+      "id": "40644833643069440",
+      "entry_uid": "stageevent_format#id:40644833643069440",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "太棒了！现在更厉害了！",
+        "Chinese (Traditional)(zh-Hant)": "太棒了！現在更強了！",
+        "English(en)": "Yes! It's even stronger now!",
+        "French(fr)": "Oui, il est encore plus fort maintenant !",
+        "Japanese(ja)": "よし、さらに強くなった！",
+        "Vietnamese (Vietnam)(vi-VN)": "Ngon! Giờ nó còn mạnh hơn nữa!"
+      }
+    },
+    "stageevent_format#id:40644833651458048": {
+      "table": "stageevent_format",
+      "key": "magic-fountain-storytelling-end-negative",
+      "id": "40644833651458048",
+      "entry_uid": "stageevent_format#id:40644833651458048",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "唉，运气用完了。",
+        "Chinese (Traditional)(zh-Hant)": "唉，運氣用盡了。",
+        "English(en)": "Looks like my luck ran out.",
+        "French(fr)": "On dirait que ma chance a tourné.",
+        "Japanese(ja)": "運が尽きたようだ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Có vẻ như tôi đã hết may mắn rồi."
+      }
+    },
+    "stageevent_format#id:40644833655652352": {
+      "table": "stageevent_format",
+      "key": "magic-fountain-dialogue-end-leave",
+      "id": "40644833655652352",
+      "entry_uid": "stageevent_format#id:40644833655652352",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "不用换了！我现在很满意自己的道具。",
+        "Chinese (Traditional)(zh-Hant)": "不用換了！我現在對自己的道具很滿意。",
+        "English(en)": "No need to change! I'm happy with my items now.",
+        "French(fr)": "Pas besoin de changer ! Je suis satisfaite de mes objets maintenant.",
+        "Japanese(ja)": "変更の必要はない！この装備で満足している。",
+        "Vietnamese (Vietnam)(vi-VN)": "Không cần phải thay đổi! Tôi hài lòng với những món đồ hiện tại của mình rồi."
+      }
+    },
+    "stageevent_format#id:40644833668235264": {
+      "table": "stageevent_format",
+      "key": "sanctuary-altar-storytelling-start-1",
+      "id": "40644833668235264",
+      "entry_uid": "stageevent_format#id:40644833668235264",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你发现一座<style.stage_event_1>散发着柔和光芒的神秘祭坛</style>，似乎蕴藏着<style.stage_event_2>神秘的力量</style>。",
+        "Chinese (Traditional)(zh-Hant)": "你發現一座<style.stage_event_1>散發著柔和光芒的神秘祭壇</style>，似乎蘊藏著<style.stage_event_2>神秘的力量</style>。",
+        "English(en)": "You discover a <style.stage_event_1>mysterious altar</style> radiating a soothing light. It seems to hold <style.stage_event_2>mystery power</style>.",
+        "French(fr)": "Vous découvrez un <style.stage_event_1>autel mystérieux</style> irradiant une lumière apaisante. Il semble détenir un <style.stage_event_2>pouvoir de mystère</style>.",
+        "Japanese(ja)": "柔らかな光を放つ<style.stage_event_1>謎の祭壇</style>を発見。<style.stage_event_2>未知の力</style>を秘めているようだ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn khám phá ra một <style.stage_event_1>đền thờ bí ẩn</style> tỏa ra ánh sáng dịu nhẹ. Dường như nó ẩn chứa <style.stage_event_2>sức mạnh bí ẩn</style>."
+      }
+    },
+    "stageevent_format#id:40644833672429568": {
+      "table": "stageevent_format",
+      "key": "sanctuary-altar-button-title-1",
+      "id": "40644833672429568",
+      "entry_uid": "stageevent_format#id:40644833672429568",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "乞求",
+        "Chinese (Traditional)(zh-Hant)": "乞求",
+        "English(en)": "Beg",
+        "French(fr)": "Prier",
+        "Japanese(ja)": "懇願する",
+        "Vietnamese (Vietnam)(vi-VN)": "Van xin"
+      }
+    },
+    "stageevent_format#id:40644833685012480": {
+      "table": "stageevent_format",
+      "key": "sanctuary-altar-button-title-2",
+      "id": "40644833685012480",
+      "entry_uid": "stageevent_format#id:40644833685012480",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "鞠躬",
+        "Chinese (Traditional)(zh-Hant)": "鞠躬",
+        "English(en)": "Bow",
+        "French(fr)": "S'incliner",
+        "Japanese(ja)": "お辞儀する",
+        "Vietnamese (Vietnam)(vi-VN)": "Cúi chào"
+      }
+    },
+    "stageevent_format#id:40644833689206784": {
+      "table": "stageevent_format",
+      "key": "sanctuary-altar-storytelling-end-1",
+      "id": "40644833689206784",
+      "entry_uid": "stageevent_format#id:40644833689206784",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你跪下，在<style.stage_event_1>圣所祭坛</style>前默默祈祷，作为回报，一股<style.green_highlight>隐藏的力量</style>在你内心觉醒。",
+        "Chinese (Traditional)(zh-Hant)": "你跪下，在<style.stage_event_1>聖所祭壇</style>前默默祈禱，作為回報，一股<style.green_highlight>隱藏的力量</style>在你心中覺醒。",
+        "English(en)": "You kneel and offer a silent prayer at the <style.stage_event_1>sanctuary altar</style>, in return, a <style.green_highlight>hidden power</style> awakens within you.",
+        "French(fr)": "Vous vous agenouillez et offrez une prière silencieuse à l'autel du <style.stage_event_1>sanctuaire</style>, en retour, un <style.green_highlight>pouvoir caché</style> s'éveille en vous.",
+        "Japanese(ja)": "<style.stage_event_1>聖域の祭壇</style>に祈りを捧げると、<style.green_highlight>秘めた力</style>が目覚める。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn quỳ xuống và cầu nguyện thầm lặng tại <style.stage_event_1>đền thờ</style>, đáp lại, một <style.green_highlight>sức mạnh tiềm ẩn</style> sẽ thức tỉnh bên trong bạn."
+      }
+    },
+    "stageevent_format#id:40644833697595392": {
+      "table": "stageevent_format",
+      "key": "sanctuary-altar-storytelling-end-2",
+      "id": "40644833697595392",
+      "entry_uid": "stageevent_format#id:40644833697595392",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你跌倒在地，在<style.stage_event_1>圣所祭坛</style>前哀求，在一片光芒中，<style.green_highlight>诅咒从你灵魂中消散</style>。",
+        "Chinese (Traditional)(zh-Hant)": "你跌倒在地，在<style.stage_event_1>聖所祭壇</style>前哀求，在一片光芒中，<style.green_highlight>詛咒從你靈魂中消散</style>。",
+        "English(en)": "You fall to your knees and beg before the <style.stage_event_1>sanctuary altar</style>, in a hush of light, the <style.green_highlight>curse fades</style> from your soul.",
+        "French(fr)": "Vous tombez à genoux et suppliez devant l'autel du <style.stage_event_1>sanctuaire</style>, dans un halo de lumière, la <style.green_highlight>curse s'efface</style> de votre âme.",
+        "Japanese(ja)": "<style.stage_event_1>聖域の祭壇</style>にひざまずくと、静かな光の中で魂から<style.green_highlight>呪いが消え去る</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn quỳ xuống và cầu xin trước <style.stage_event_1>đền thờ thánh</style>, trong sự tĩnh lặng của ánh sáng, <style.green_highlight>lời nguyền biến mất</style> khỏi tâm hồn bạn."
+      }
+    },
+    "stageevent_format#id:40644833714372608": {
+      "table": "stageevent_format",
+      "key": "will-of-the-wisp-button-title-1",
+      "id": "40644833714372608",
+      "entry_uid": "stageevent_format#id:40644833714372608",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "专注",
+        "Chinese (Traditional)(zh-Hant)": "專注",
+        "English(en)": "Focus",
+        "French(fr)": "Focus",
+        "Japanese(ja)": "集中する",
+        "Vietnamese (Vietnam)(vi-VN)": "Tập trung"
+      }
+    },
+    "stageevent_format#id:40644833718566912": {
+      "table": "stageevent_format",
+      "key": "will-of-the-wisp-button-title-2",
+      "id": "40644833718566912",
+      "entry_uid": "stageevent_format#id:40644833718566912",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "休憩",
+        "Chinese (Traditional)(zh-Hant)": "休憩",
+        "English(en)": "Relax",
+        "French(fr)": "Se détendre",
+        "Japanese(ja)": "休息",
+        "Vietnamese (Vietnam)(vi-VN)": "Thư giãn"
+      }
+    },
+    "stageevent_format#id:40644833735344128": {
+      "table": "stageevent_format",
+      "key": "mysterious-treasure-storytelling-start-1",
+      "id": "40644833735344128",
+      "entry_uid": "stageevent_format#id:40644833735344128",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你打开宝箱，一道耀眼的光芒射出。",
+        "Chinese (Traditional)(zh-Hant)": "你打開寶箱，一道耀眼的光芒射出。",
+        "English(en)": "You open a treasure chest and a radiant light shines forth.",
+        "French(fr)": "Vous ouvrez un coffre au trésor et une lumière rayonnante en sort.",
+        "Japanese(ja)": "宝箱を開けると、眩い光があふれ出す。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn mở rương kho báu và một luồng ánh sáng rực rỡ chiếu ra."
+      }
+    },
+    "stageevent_format#id:40644833747927040": {
+      "table": "stageevent_format",
+      "key": "spike-trap-storytelling-start-1",
+      "id": "40644833747927040",
+      "entry_uid": "stageevent_format#id:40644833747927040",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "前方的路越来越窄，地面隐隐发光，一个隐藏的<style.stage_event_1>尖刺陷阱</style>正在等待。",
+        "Chinese (Traditional)(zh-Hant)": "前方的路越來越窄，地面隱隱發光，一個隱藏的<style.stage_event_1>尖刺陷阱</style>正在等待。",
+        "English(en)": "The path ahead narrows, and the floor glints, a hidden <style.stage_event_1>spike trap</style> lies in wait.",
+        "French(fr)": "Le chemin se rétrécit et le sol brille, un <style.stage_event_1> piège à pointes</style> caché est à l'affût.",
+        "Japanese(ja)": "道は狭まり、床が光る。<style.stage_event_1>トゲ罠</style>が潜んでいる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Con đường phía trước hẹp lại, và sàn nhà lấp lánh, một <style.stage_event_1>bẫy gai</style> ẩn núp đang chờ đợi."
+      }
+    },
+    "stageevent_format#id:40644833752121344": {
+      "table": "stageevent_format",
+      "key": "spike-trap-button-title-1",
+      "id": "40644833752121344",
+      "entry_uid": "stageevent_format#id:40644833752121344",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "穿行而过",
+        "Chinese (Traditional)(zh-Hant)": "穿越而過",
+        "English(en)": "Walk Through",
+        "French(fr)": "Traverser",
+        "Japanese(ja)": "突破する",
+        "Vietnamese (Vietnam)(vi-VN)": "Đi qua"
+      }
+    },
+    "stageevent_format#id:40644833760509952": {
+      "table": "stageevent_format",
+      "key": "spike-trap-button-title-2",
+      "id": "40644833760509952",
+      "entry_uid": "stageevent_format#id:40644833760509952",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使用护甲填充",
+        "Chinese (Traditional)(zh-Hant)": "使用護甲填充",
+        "English(en)": "Use Armor Padding",
+        "French(fr)": "Utiliser rembourrage",
+        "Japanese(ja)": "鎧のパディングを使用する",
+        "Vietnamese (Vietnam)(vi-VN)": "Dùng giáp để lót"
+      }
+    },
+    "stageevent_format#id:40644833768898560": {
+      "table": "stageevent_format",
+      "key": "spike-trap-storytelling-end-1",
+      "id": "40644833768898560",
+      "entry_uid": "stageevent_format#id:40644833768898560",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你踩到一块松动的地砖，地面射出锋利的尖刺。",
+        "Chinese (Traditional)(zh-Hant)": "你踩到一塊鬆動的地磚，地面射出鋒利的尖刺。",
+        "English(en)": "You step on a loose tile, and sharp spikes shoot up from the ground.",
+        "French(fr)": "Vous marchez sur une tuile branlante et des pointes acérées jaillissent du sol.",
+        "Japanese(ja)": "緩んだ床を踏み、鋭いトゲが地面から突き出す。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn bước lên một viên gạch lỏng lẻo và những chiếc gai sắc nhọn sẽ mọc lên từ mặt đất."
+      }
+    },
+    "stageevent_format#id:40644833773092864": {
+      "table": "stageevent_format",
+      "key": "spike-trap-storytelling-end-2",
+      "id": "40644833773092864",
+      "entry_uid": "stageevent_format#id:40644833773092864",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你取下一片护甲，小心地楔入尖刺之间，安全穿越。",
+        "Chinese (Traditional)(zh-Hant)": "你取下一片護甲，小心地楔入尖刺之間，安全穿越。",
+        "English(en)": "You take a piece of your armor, carefully wedge it between the spikes, and move across safely.",
+        "French(fr)": "Vous prenez un morceau de votre armure, le coincez soigneusement entre les pointes et traversez en toute sécurité.",
+        "Japanese(ja)": "防具の一部を差し込み、トゲを抑えて安全に通過した。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn lấy một mảnh áo giáp, cẩn thận nhét nó vào giữa các gai và di chuyển qua an toàn."
+      }
+    },
+    "stageevent_format#id:40644833781481472": {
+      "table": "stageevent_format",
+      "key": "hidden-stash-storytelling-start-1",
+      "id": "40644833781481472",
+      "entry_uid": "stageevent_format#id:40644833781481472",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "大奖！在一块松动的石头后，你偶然发现了一处<style.stage_event_1>隐藏储备</style>，里面满是<style.green_highlight>金币</style>！",
+        "Chinese (Traditional)(zh-Hant)": "大獎！在一塊鬆動的石頭後，你偶然發現了一處<style.stage_event_1>隱藏儲藏</style>，裡面滿是<style.green_highlight>金幣</style>！",
+        "English(en)": "Jackpot! Behind a loose stone, you stumble upon a <style.stage_event_1>hidden stash</style> of <style.green_highlight>coins</style>!",
+        "French(fr)": "Jackpot ! Derrière une pierre branlante, vous tombez sur une <style.stage_event_1>cachette</style> de <style.green_highlight>pièces</style> !",
+        "Japanese(ja)": "大当たり！外れかけた石の裏に、<style.green_highlight>コイン</style>の<style.stage_event_1>隠された財宝</style>を発見！",
+        "Vietnamese (Vietnam)(vi-VN)": "Độc đắc rồi! Đằng sau một tảng đá, bạn tình cờ tìm thấy một <style.stage_event_1>kho báu ẩn</style> <style.green_highlight>tiền xu</style>!"
+      }
+    },
+    "stageevent_format#id:40644833794064384": {
+      "table": "stageevent_format",
+      "key": "poison-gas-storytelling-start-1",
+      "id": "40644833794064384",
+      "entry_uid": "stageevent_format#id:40644833794064384",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你触发了隐藏陷阱，释放出<style.stage_event_1>有毒迷雾</style>，使你虚弱！",
+        "Chinese (Traditional)(zh-Hant)": "你觸發了隱藏陷阱，釋放出<style.stage_event_1>有毒迷霧</style>，使你虛弱！",
+        "English(en)": "You trigger a hidden trap, releasing a <style.stage_event_1>toxic mist</style> that weakens you!",
+        "French(fr)": "Vous déclenchez un piège caché, libérant un <style.stage_event_1>brouillard toxique</style> qui vous affaiblit !",
+        "Japanese(ja)": "罠が発動！<style.stage_event_1>毒の霧</style>が放たれ、弱体化した！",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn kích hoạt một cái bẫy ẩn, giải phóng một <style.stage_event_1>sương độc</style> khiến bạn yếu đi!"
+      }
+    },
+    "stageevent_format#id:40644833802452992": {
+      "table": "stageevent_format",
+      "key": "spirit-whisper-storytelling-start-1",
+      "id": "40644833802452992",
+      "entry_uid": "stageevent_format#id:40644833802452992",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "一个<style.stage_event_1>幽灵身影</style>低语了一个古老的祝福，改变了你的力量！",
+        "Chinese (Traditional)(zh-Hant)": "一個<style.stage_event_1>幽靈身影</style>低語了一個古老的祝福，改變了你的力量！",
+        "English(en)": "A <style.stage_event_1>ghostly figure</style> whispers an ancient blessing, altering your strength!",
+        "French(fr)": "Une <style.stage_event_1>figure fantomatique</style> murmure une ancienne bénédiction, altérant votre force !",
+        "Japanese(ja)": "<style.stage_event_1>幽霊の影</style>が古の加護を囁き、力が変化する！",
+        "Vietnamese (Vietnam)(vi-VN)": "Một <style.stage_event_1>bóng ma</style> thì thầm một lời chúc phúc cổ xưa, thay đổi sức mạnh của bạn!"
+      }
+    },
+    "stageevent_format#id:40644833815035904": {
+      "table": "stageevent_format",
+      "key": "glowing-stone-storytelling-start-1",
+      "id": "40644833815035904",
+      "entry_uid": "stageevent_format#id:40644833815035904",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你捡起一块<style.stage_event_1>发光石</style>，它吸收了你体内的能量！",
+        "Chinese (Traditional)(zh-Hant)": "你撿起一塊<style.stage_event_1>發光石</style>，它吸收了你體內的能量！",
+        "English(en)": "You pick up a <style.stage_event_1>glowing stone</style>. It absorbs energy from your body!",
+        "French(fr)": "Vous ramassez une <style.stage_event_1> pierre incandescente</style>. Elle absorbe l'énergie de votre corps !",
+        "Japanese(ja)": "<style.stage_event_1>光る石</style>を拾う。体のエネルギーが吸い取られていく！",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn nhặt một viên đá phát sáng. Nó hấp thụ năng lượng từ cơ thể bạn!"
+      }
+    },
+    "stageevent_format#id:40644833823424512": {
+      "table": "stageevent_format",
+      "key": "ancient-bracelet-storytelling-start-1",
+      "id": "40644833823424512",
+      "entry_uid": "stageevent_format#id:40644833823424512",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你发现一只刻有龙纹的<style.stage_event_1>手镯</style>，力量随之涌入体内。",
+        "Chinese (Traditional)(zh-Hant)": "你發現一只刻有龍紋的<style.stage_event_1>手環</style>，力量隨之湧入體內。",
+        "English(en)": "You find a <style.stage_event_1>bracelet</style> engraved with a dragon, and power flows through you.",
+        "French(fr)": "Vous trouvez un <style.stage_event_1>bracelet</style> gravé d'un dragon, et le pouvoir vous envahit.",
+        "Japanese(ja)": "龍が刻まれた<style.stage_event_1>腕輪</style>を見つけた。力が体に流れ込む。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn tìm thấy một <style.stage_event_1>vòng tay</style> được khắc hình con rồng, và sức mạnh chảy qua bạn."
+      }
+    },
+    "stageevent_format#id:40644833831813120": {
+      "table": "stageevent_format",
+      "key": "healing-light-storytelling-start-1",
+      "id": "40644833831813120",
+      "entry_uid": "stageevent_format#id:40644833831813120",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "一道柔和的<style.stage_event_1>金色光芒</style>将你包围，治愈了你的伤势！",
+        "Chinese (Traditional)(zh-Hant)": "一道柔和的<style.stage_event_1>金色光芒</style>將你包圍，治癒了你的傷勢！",
+        "English(en)": "A soft, <style.stage_event_1>golden light</style> surrounds you, healing your wounds!",
+        "French(fr)": "Une douce <style.stage_event_1>lumière dorée</style> vous entoure, guérissant vos blessures !",
+        "Japanese(ja)": "柔らかな<style.stage_event_1>金色の光</style>に包まれ、傷が癒えていく！",
+        "Vietnamese (Vietnam)(vi-VN)": "Một <style.stage_event_1>ánh sáng vàng</style> dịu nhẹ bao quanh bạn, chữa lành vết thương cho bạn!"
+      }
+    },
+    "stageevent_format#id:40644833840201728": {
+      "table": "stageevent_format",
+      "key": "cursed-coin-storytelling-start-1",
+      "id": "40644833840201728",
+      "entry_uid": "stageevent_format#id:40644833840201728",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在路上，你带着奇怪的寒意将那枚<style.stage_event_1>闪光金币</style>收入囊中。总觉得哪里不对。",
+        "Chinese (Traditional)(zh-Hant)": "在路上，你帶著奇怪的寒意將那枚<style.stage_event_1>閃光金幣</style>收入囊中。總覺得哪裡不對。",
+        "English(en)": "You feel a strange chill as you pocket the <style.stage_event_1>gleaming gold coin</style> along the road. something feels off.",
+        "French(fr)": "Vous ressentez un étrange frisson en empochant la <style.stage_event_1>pièce d'or lumineuse</style> le long de la route. quelque chose ne va pas.",
+        "Japanese(ja)": "道中で<style.stage_event_1>輝く金貨</style>を手に入れるが、不気味な寒気を覚える。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn cảm thấy một cơn ớn lạnh kỳ lạ khi bạn bỏ túi <style.stage_event_1>một đồng tiền vàng</style> nhặt được trên đường, có điều gì đó không ổn."
+      }
+    },
+    "stageevent_format#id:40644833848590336": {
+      "table": "stageevent_format",
+      "key": "the-cross-roads-storytelling-start-1",
+      "id": "40644833848590336",
+      "entry_uid": "stageevent_format#id:40644833848590336",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在<style.stage_event_1>十字路口</style>，指示牌一目了然。\r\n你知道前方是什么，现在真正的问题是：你现在最需要什么？",
+        "Chinese (Traditional)(zh-Hant)": "在<style.stage_event_1>十字路口</style>，指示牌一目了然。\r\n你知道前方是什麼，現在真正的問題是：你現在最需要什麼？",
+        "English(en)": "At the <style.stage_event_1>crossroad</style>, the signs are clear.\r\nYou know what lies ahead, now the real question is: what do you need most right now?",
+        "French(fr)": "Au <style.stage_event_1>crossroad</style>, les signes sont clairs.\r\nVous savez ce qui vous attend, mais la vraie question est de savoir ce dont vous avez le plus besoin maintenant.",
+        "Japanese(ja)": "<style.stage_event_1>分かれ道</style>に立つ。標はすでに示されている。\r\n先に何があるかは分かっている。問題は、今お前が何を求めるかだ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tại <style.stage_event_1>ngã tư</style>, các biển báo đã rõ ràng.\r\nBạn biết điều gì đang chờ đợi phía trước, câu hỏi thực sự bây giờ là: điều bạn cần nhất lúc này là gì?"
+      }
+    },
+    "stageevent_format#id:4698837012709376": {
+      "table": "stageevent_format",
+      "key": "offer-item-description",
+      "id": "4698837012709376",
+      "entry_uid": "stageevent_format#id:4698837012709376",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "选择要献祭的道具",
+        "Chinese (Traditional)(zh-Hant)": "選擇要獻祭的道具",
+        "English(en)": "Choose an item to offer",
+        "French(fr)": "Choisissez un objet à échanger",
+        "Japanese(ja)": "捧げるアイテムを選択してください",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một vật phẩm để đề nghị"
+      }
+    },
+    "stageevent_format#id:5.6902E+16": {
+      "table": "stageevent_format",
+      "key": "change_item",
+      "id": "5.6902E+16",
+      "entry_uid": "stageevent_format#id:5.6902E+16",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "更换",
+        "Chinese (Traditional)(zh-Hant)": "更換",
+        "English(en)": "Change",
+        "French(fr)": "Changer",
+        "Japanese(ja)": "変更",
+        "Vietnamese (Vietnam)(vi-VN)": "Thay đổi"
+      }
+    },
+    "stageevent_format#id:5.79702E+16": {
+      "table": "stageevent_format",
+      "key": "mysterymirror",
+      "id": "5.79702E+16",
+      "entry_uid": "stageevent_format#id:5.79702E+16",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "神秘镜子",
+        "Chinese (Traditional)(zh-Hant)": "神秘鏡子",
+        "English(en)": "Mystery mirror",
+        "French(fr)": "Miroir mystère",
+        "Japanese(ja)": "謎の鏡",
+        "Vietnamese (Vietnam)(vi-VN)": "Gương bí ẩn"
+      }
+    },
+    "stageevent_format#id:56901976054562816": {
+      "table": "stageevent_format",
+      "key": "upgradeable_item",
+      "id": "56901976054562816",
+      "entry_uid": "stageevent_format#id:56901976054562816",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "可升级道具",
+        "Chinese (Traditional)(zh-Hant)": "可升級道具",
+        "English(en)": "Upgradable Items",
+        "French(fr)": "Objets améliorables",
+        "Japanese(ja)": "強化可能なアイテム",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm có thể nâng cấp"
+      }
+    },
+    "stageevent_format#id:56901976062951424": {
+      "table": "stageevent_format",
+      "key": "success_rate",
+      "id": "56901976062951424",
+      "entry_uid": "stageevent_format#id:56901976062951424",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "成功率",
+        "Chinese (Traditional)(zh-Hant)": "成功率",
+        "English(en)": "Success Rate",
+        "French(fr)": "Taux de réussite",
+        "Japanese(ja)": "成功率",
+        "Vietnamese (Vietnam)(vi-VN)": "Tỷ lệ thành công"
+      }
+    },
+    "stageevent_format#id:56901976071340032": {
+      "table": "stageevent_format",
+      "key": "upgrade_item",
+      "id": "56901976071340032",
+      "entry_uid": "stageevent_format#id:56901976071340032",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "升级道具",
+        "Chinese (Traditional)(zh-Hant)": "升級道具",
+        "English(en)": "Upgrade Item",
+        "French(fr)": "Améliorer l'objet",
+        "Japanese(ja)": "アイテムの強化",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng cấp vật phẩm"
+      }
+    },
+    "stageevent_format#id:56901976083922944": {
+      "table": "stageevent_format",
+      "key": "upgrading_item",
+      "id": "56901976083922944",
+      "entry_uid": "stageevent_format#id:56901976083922944",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "正在升级道具",
+        "Chinese (Traditional)(zh-Hant)": "正在升級道具",
+        "English(en)": "Upgrading Item",
+        "French(fr)": "Améliorer l'objet",
+        "Japanese(ja)": "強化中のアイテム",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng cấp vật phẩm"
+      }
+    },
+    "stageevent_format#id:56901976092311552": {
+      "table": "stageevent_format",
+      "key": "blacksmith_store",
+      "id": "56901976092311552",
+      "entry_uid": "stageevent_format#id:56901976092311552",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "铁匠铺",
+        "Chinese (Traditional)(zh-Hant)": "鐵匠鋪",
+        "English(en)": "Blacksmith's Forge",
+        "French(fr)": "Forgeron",
+        "Japanese(ja)": "鍛冶炉",
+        "Vietnamese (Vietnam)(vi-VN)": "Lò rèn của thợ rèn"
+      }
+    },
+    "stageevent_format#id:56901976104894464": {
+      "table": "stageevent_format",
+      "key": "trading-success",
+      "id": "56901976104894464",
+      "entry_uid": "stageevent_format#id:56901976104894464",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "交易成功",
+        "Chinese (Traditional)(zh-Hant)": "交易成功",
+        "English(en)": "Trade Success",
+        "French(fr)": "Succès commercial",
+        "Japanese(ja)": "取引に成功しました",
+        "Vietnamese (Vietnam)(vi-VN)": "Trao đổi thành công"
+      }
+    },
+    "stageevent_format#id:56901976117477376": {
+      "table": "stageevent_format",
+      "key": "trading_item",
+      "id": "56901976117477376",
+      "entry_uid": "stageevent_format#id:56901976117477376",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "正在交易道具",
+        "Chinese (Traditional)(zh-Hant)": "正在交易道具",
+        "English(en)": "Trading Item",
+        "French(fr)": "Un objet à échanger",
+        "Japanese(ja)": "取引中のアイテム",
+        "Vietnamese (Vietnam)(vi-VN)": "Trao đổi vật phẩm"
+      }
+    },
+    "stageevent_format#id:56901976125865984": {
+      "table": "stageevent_format",
+      "key": "choose_trading_item",
+      "id": "56901976125865984",
+      "entry_uid": "stageevent_format#id:56901976125865984",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "选择相同或更高稀有度的道具",
+        "Chinese (Traditional)(zh-Hant)": "請選擇相同或更高稀有度的道具",
+        "English(en)": "Choose an item of the same rarity or higher",
+        "French(fr)": "Choisissez un objet de la même rareté ou d'une rareté supérieure.",
+        "Japanese(ja)": "同等以上のレア度のアイテムを選択してください",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một vật phẩm có cùng độ hiếm hoặc cao hơn"
+      }
+    },
+    "stageevent_format#id:56901976134254592": {
+      "table": "stageevent_format",
+      "key": "warning_trading_item",
+      "id": "56901976134254592",
+      "entry_uid": "stageevent_format#id:56901976134254592",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你正在用高稀有度道具换低稀有度道具！",
+        "Chinese (Traditional)(zh-Hant)": "你正在用高稀有度道具換低稀有度道具！",
+        "English(en)": "You are trading an item of higher rarity for lower one!",
+        "French(fr)": "Vous échangez un objet d'une rareté supérieure contre un objet d'une rareté inférieure !",
+        "Japanese(ja)": "高レアを低レアと交換しようとしています！",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn đang trao đổi một vật phẩm có độ hiếm cao hơn để lấy một vật phẩm có độ hiếm thấp hơn!"
+      }
+    },
+    "stageevent_format#id:56901976146837504": {
+      "table": "stageevent_format",
+      "key": "trade_item",
+      "id": "56901976146837504",
+      "entry_uid": "stageevent_format#id:56901976146837504",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "交易",
+        "Chinese (Traditional)(zh-Hant)": "交易",
+        "English(en)": "Trade",
+        "French(fr)": "Commerce",
+        "Japanese(ja)": "取引",
+        "Vietnamese (Vietnam)(vi-VN)": "Trao đổi"
+      }
+    },
+    "stageevent_format#id:56901976159420416": {
+      "table": "stageevent_format",
+      "key": "add_item",
+      "id": "56901976159420416",
+      "entry_uid": "stageevent_format#id:56901976159420416",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "添加道具",
+        "Chinese (Traditional)(zh-Hant)": "新增道具",
+        "English(en)": "Add Item",
+        "French(fr)": "Ajouter objet",
+        "Japanese(ja)": "アイテムの追加",
+        "Vietnamese (Vietnam)(vi-VN)": "Thêm vật phẩm"
+      }
+    },
+    "stageevent_format#id:56901976167809024": {
+      "table": "stageevent_format",
+      "key": "crafting_item_title",
+      "id": "56901976167809024",
+      "entry_uid": "stageevent_format#id:56901976167809024",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "正在合成道具",
+        "Chinese (Traditional)(zh-Hant)": "正在合成道具",
+        "English(en)": "Crafting Item",
+        "French(fr)": "Objet d'artisanat",
+        "Japanese(ja)": "錬成中のアイテム",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm chế tạo"
+      }
+    },
+    "stageevent_format#id:56901976176197632": {
+      "table": "stageevent_format",
+      "key": "alchemist_lacking",
+      "id": "56901976176197632",
+      "entry_uid": "stageevent_format#id:56901976176197632",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "材料不足",
+        "Chinese (Traditional)(zh-Hant)": "材料不足",
+        "English(en)": "Lacking Ingredients",
+        "French(fr)": "Manque d'ingrédients",
+        "Japanese(ja)": " 素材が不足しています",
+        "Vietnamese (Vietnam)(vi-VN)": "Thiếu nguyên liệu"
+      }
+    },
+    "stageevent_format#id:56901976184586240": {
+      "table": "stageevent_format",
+      "key": "alchemist_craft",
+      "id": "56901976184586240",
+      "entry_uid": "stageevent_format#id:56901976184586240",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "合成",
+        "Chinese (Traditional)(zh-Hant)": "合成",
+        "English(en)": "Craft",
+        "French(fr)": "Artisanat",
+        "Japanese(ja)": "錬成する",
+        "Vietnamese (Vietnam)(vi-VN)": "Chế tạo"
+      }
+    },
+    "stageevent_format#id:56901976188780544": {
+      "table": "stageevent_format",
+      "key": "alchemist_recipe",
+      "id": "56901976188780544",
+      "entry_uid": "stageevent_format#id:56901976188780544",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "配方",
+        "Chinese (Traditional)(zh-Hant)": "配方",
+        "English(en)": "Recipes",
+        "French(fr)": "Recettes",
+        "Japanese(ja)": "レシピ",
+        "Vietnamese (Vietnam)(vi-VN)": "Công thức"
+      }
+    },
+    "stageevent_format#id:56901976201363456": {
+      "table": "stageevent_format",
+      "key": "btn-offer",
+      "id": "56901976201363456",
+      "entry_uid": "stageevent_format#id:56901976201363456",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "献祭",
+        "Chinese (Traditional)(zh-Hant)": "獻祭",
+        "English(en)": "Offer",
+        "French(fr)": "Offre",
+        "Japanese(ja)": "捧げる",
+        "Vietnamese (Vietnam)(vi-VN)": "Đề nghị"
+      }
+    },
+    "stageevent_format#id:56901976230723584": {
+      "table": "stageevent_format",
+      "key": "begin_run_content",
+      "id": "56901976230723584",
+      "entry_uid": "stageevent_format#id:56901976230723584",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "开始冒险",
+        "Chinese (Traditional)(zh-Hant)": "開始冒險",
+        "English(en)": "Start Adventure",
+        "French(fr)": "Commencer l'aventure",
+        "Japanese(ja)": "冒険開始",
+        "Vietnamese (Vietnam)(vi-VN)": "Bắt đầu Hành trình"
+      }
+    },
+    "stageevent_format#id:56901976243306496": {
+      "table": "stageevent_format",
+      "key": "begin_run_title",
+      "id": "56901976243306496",
+      "entry_uid": "stageevent_format#id:56901976243306496",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "冒险开始",
+        "Chinese (Traditional)(zh-Hant)": "冒險開始",
+        "English(en)": "The Adventure Begins",
+        "French(fr)": "L'aventure commence",
+        "Japanese(ja)": "冒険の始まり",
+        "Vietnamese (Vietnam)(vi-VN)": "Hành trình bắt đầu"
+      }
+    },
+    "stageevent_format#id:56901976272666624": {
+      "table": "stageevent_format",
+      "key": "items_title",
+      "id": "56901976272666624",
+      "entry_uid": "stageevent_format#id:56901976272666624",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "道具",
+        "Chinese (Traditional)(zh-Hant)": "道具",
+        "English(en)": "Item",
+        "French(fr)": "Objet",
+        "Japanese(ja)": "アイテム",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm"
+      }
+    },
+    "stageevent_format#id:56901976289443840": {
+      "table": "stageevent_format",
+      "key": "machine_item_title",
+      "id": "56901976289443840",
+      "entry_uid": "stageevent_format#id:56901976289443840",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "机器内道具",
+        "Chinese (Traditional)(zh-Hant)": "機台內道具",
+        "English(en)": "Machine Items",
+        "French(fr)": "Les objets de la Machine",
+        "Japanese(ja)": "マシンのアイテム",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm bên trong máy"
+      }
+    },
+    "stageevent_format#id:56901976297832448": {
+      "table": "stageevent_format",
+      "key": "available_items",
+      "id": "56901976297832448",
+      "entry_uid": "stageevent_format#id:56901976297832448",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "可用道具",
+        "Chinese (Traditional)(zh-Hant)": "可用道具",
+        "English(en)": "Available Items",
+        "French(fr)": "Un objet disponible",
+        "Japanese(ja)": " 所持可能アイテム",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm hiện có"
+      }
+    },
+    "stageevent_format#id:56901976306221056": {
+      "table": "stageevent_format",
+      "key": "magic-fountain-warning",
+      "id": "56901976306221056",
+      "entry_uid": "stageevent_format#id:56901976306221056",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你将失去1个道具作为献祭",
+        "Chinese (Traditional)(zh-Hant)": "你將失去1個道具作為獻祭",
+        "English(en)": "You will lose 1 item to offer",
+        "French(fr)": "Vous perdrez 1 objet à offrir",
+        "Japanese(ja)": "捧げるとアイテムを1つ失います",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn sẽ mất 1 vật phẩm để đề nghị"
+      }
+    },
+    "stageevent_format#id:56901976322998272": {
+      "table": "stageevent_format",
+      "key": "curse-title",
+      "id": "56901976322998272",
+      "entry_uid": "stageevent_format#id:56901976322998272",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "诅咒",
+        "Chinese (Traditional)(zh-Hant)": "詛咒",
+        "English(en)": "Curses",
+        "French(fr)": "Malédictions",
+        "Japanese(ja)": "呪い",
+        "Vietnamese (Vietnam)(vi-VN)": "Lời nguyền"
+      }
+    },
+    "stageevent_format#id:56901976327192576": {
+      "table": "stageevent_format",
+      "key": "perk-title",
+      "id": "56901976327192576",
+      "entry_uid": "stageevent_format#id:56901976327192576",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "天赋",
+        "Chinese (Traditional)(zh-Hant)": "天賦",
+        "English(en)": "Perks",
+        "French(fr)": "Atouts",
+        "Japanese(ja)": "特性",
+        "Vietnamese (Vietnam)(vi-VN)": "Phước lành"
+      }
+    },
+    "stageevent_format#id:56901976348164096": {
+      "table": "stageevent_format",
+      "key": "stack",
+      "id": "56901976348164096",
+      "entry_uid": "stageevent_format#id:56901976348164096",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "叠加",
+        "Chinese (Traditional)(zh-Hant)": "疊加",
+        "English(en)": "Stack",
+        "French(fr)": "Cumul",
+        "Japanese(ja)": "スタック",
+        "Vietnamese (Vietnam)(vi-VN)": "Cộng dồn"
+      }
+    },
+    "stageevent_format#id:56901976356552704": {
+      "table": "stageevent_format",
+      "key": "max-stack",
+      "id": "56901976356552704",
+      "entry_uid": "stageevent_format#id:56901976356552704",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "最大值",
+        "Chinese (Traditional)(zh-Hant)": "最大值",
+        "English(en)": "Max",
+        "French(fr)": "Max",
+        "Japanese(ja)": "最大値",
+        "Vietnamese (Vietnam)(vi-VN)": "Tối đa"
+      }
+    },
+    "stageevent_format#id:56901976364941312": {
+      "table": "stageevent_format",
+      "key": "merging-success",
+      "id": "56901976364941312",
+      "entry_uid": "stageevent_format#id:56901976364941312",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "合成成功",
+        "Chinese (Traditional)(zh-Hant)": "合成成功",
+        "English(en)": "Craft Success",
+        "French(fr)": "Succès artisanal",
+        "Japanese(ja)": "錬成成功",
+        "Vietnamese (Vietnam)(vi-VN)": "Chế tạo thành công"
+      }
+    },
+    "stageevent_format#id:56901976373329920": {
+      "table": "stageevent_format",
+      "key": "remove_thing",
+      "id": "56901976373329920",
+      "entry_uid": "stageevent_format#id:56901976373329920",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "移除",
+        "Chinese (Traditional)(zh-Hant)": "移除",
+        "English(en)": "Remove",
+        "French(fr)": "Retirer",
+        "Japanese(ja)": "消去",
+        "Vietnamese (Vietnam)(vi-VN)": "Loại bỏ"
+      }
+    },
+    "stageevent_format#id:56901976381718528": {
+      "table": "stageevent_format",
+      "key": "gain_thing",
+      "id": "56901976381718528",
+      "entry_uid": "stageevent_format#id:56901976381718528",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "接收",
+        "Chinese (Traditional)(zh-Hant)": "接收",
+        "English(en)": "Receive",
+        "French(fr)": "Recevoir",
+        "Japanese(ja)": "受け取る",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận"
+      }
+    },
+    "stageevent_format#id:56901976390107136": {
+      "table": "stageevent_format",
+      "key": "rarity",
+      "id": "56901976390107136",
+      "entry_uid": "stageevent_format#id:56901976390107136",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "稀有度",
+        "Chinese (Traditional)(zh-Hant)": "稀有度",
+        "English(en)": "Rarity",
+        "French(fr)": "Rareté",
+        "Japanese(ja)": "レア度",
+        "Vietnamese (Vietnam)(vi-VN)": "Độ hiếm"
+      }
+    },
+    "stageevent_format#id:56901976402690048": {
+      "table": "stageevent_format",
+      "key": "rarity_up",
+      "id": "56901976402690048",
+      "entry_uid": "stageevent_format#id:56901976402690048",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "稀有度提升",
+        "Chinese (Traditional)(zh-Hant)": "稀有度提升",
+        "English(en)": "Rarity Up",
+        "French(fr)": "Hausse rareté",
+        "Japanese(ja)": "レア度アップ",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng độ hiếm"
+      }
+    },
+    "stageevent_format#id:56901976411078656": {
+      "table": "stageevent_format",
+      "key": "rarity_down",
+      "id": "56901976411078656",
+      "entry_uid": "stageevent_format#id:56901976411078656",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "稀有度降低",
+        "Chinese (Traditional)(zh-Hant)": "稀有度降低",
+        "English(en)": "Rarity Down",
+        "French(fr)": "Baisse rareté",
+        "Japanese(ja)": "レア度ダウン",
+        "Vietnamese (Vietnam)(vi-VN)": "Giảm độ hiếm"
+      }
+    },
+    "stageevent_format#id:56901976415272960": {
+      "table": "stageevent_format",
+      "key": "Upgrade",
+      "id": "56901976415272960",
+      "entry_uid": "stageevent_format#id:56901976415272960",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "升级",
+        "Chinese (Traditional)(zh-Hant)": "升級",
+        "English(en)": "Upgrade",
+        "French(fr)": "Améliorer",
+        "Japanese(ja)": "強化",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng cấp"
+      }
+    },
+    "stageevent_format#id:56901976427855872": {
+      "table": "stageevent_format",
+      "key": "upgrade-successfully",
+      "id": "56901976427855872",
+      "entry_uid": "stageevent_format#id:56901976427855872",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "升级成功",
+        "Chinese (Traditional)(zh-Hant)": "升級成功",
+        "English(en)": "Upgrade Successful",
+        "French(fr)": "Améliorer avec succès",
+        "Japanese(ja)": "強化成功",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng cấp thành công"
+      }
+    },
+    "stageevent_format#id:56901976436244480": {
+      "table": "stageevent_format",
+      "key": "text_survival_day",
+      "id": "56901976436244480",
+      "entry_uid": "stageevent_format#id:56901976436244480",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "最长存活：{number}天",
+        "Chinese (Traditional)(zh-Hant)": "最長存活：{number}天",
+        "English(en)": "Longest Survived: {number} day(s)",
+        "French(fr)": "Record de survie : {number} jours",
+        "Japanese(ja)": "最長生存：{number}日間",
+        "Vietnamese (Vietnam)(vi-VN)": "Sinh tồn lâu nhất: {number} ngày"
+      }
+    },
+    "stageevent_format#id:56901976444633088": {
+      "table": "stageevent_format",
+      "key": "choose-reward-items",
+      "id": "56901976444633088",
+      "entry_uid": "stageevent_format#id:56901976444633088",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "选择1个道具",
+        "Chinese (Traditional)(zh-Hant)": "選擇1個道具",
+        "English(en)": "Choose 1 Item",
+        "French(fr)": "Choisir 1 objet",
+        "Japanese(ja)": "アイテムを1個選択してください",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn 1 Vật phẩm"
+      }
+    },
+    "stageevent_format#id:56901976453021696": {
+      "table": "stageevent_format",
+      "key": "choose-reward-perks",
+      "id": "56901976453021696",
+      "entry_uid": "stageevent_format#id:56901976453021696",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "选择1个天赋",
+        "Chinese (Traditional)(zh-Hant)": "選擇1個天賦",
+        "English(en)": "Choose 1 Perk",
+        "French(fr)": "Choisissez 1 atout",
+        "Japanese(ja)": "特性を1つ選択してください",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn 1 Phước lành"
+      }
+    },
+    "stageevent_format#id:56901976461410304": {
+      "table": "stageevent_format",
+      "key": "choose-reward-curses",
+      "id": "56901976461410304",
+      "entry_uid": "stageevent_format#id:56901976461410304",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "选择1个诅咒",
+        "Chinese (Traditional)(zh-Hant)": "選擇1個詛咒",
+        "English(en)": "Choose 1 Curse",
+        "French(fr)": "Choisissez 1 Malédiction",
+        "Japanese(ja)": "呪いを1つ選択してください",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn 1 Lời nguyền"
+      }
+    },
+    "stageevent_format#id:56901976469798912": {
+      "table": "stageevent_format",
+      "key": "return-panel-desc",
+      "id": "56901976469798912",
+      "entry_uid": "stageevent_format#id:56901976469798912",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "返还{icon_currency}",
+        "Chinese (Traditional)(zh-Hant)": "返還{icon_currency}",
+        "English(en)": "Return {icon_currency}",
+        "French(fr)": "Return {icon_currency}",
+        "Japanese(ja)": "{icon_currency}を返却",
+        "Vietnamese (Vietnam)(vi-VN)": "Hoàn lại {icon_currency}"
+      }
+    },
+    "stageevent_format#id:56901976473993216": {
+      "table": "stageevent_format",
+      "key": "merchant_not_enough",
+      "id": "56901976473993216",
+      "entry_uid": "stageevent_format#id:56901976473993216",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "货币不足",
+        "Chinese (Traditional)(zh-Hant)": "貨幣不足",
+        "English(en)": "Not Enough Currency",
+        "French(fr)": "Pas assez de monnaie",
+        "Japanese(ja)": "通貨不足です！",
+        "Vietnamese (Vietnam)(vi-VN)": "Không đủ tiền"
+      }
+    },
+    "stageevent_format#id:56901976482381824": {
+      "table": "stageevent_format",
+      "key": "merchant_maximum_level",
+      "id": "56901976482381824",
+      "entry_uid": "stageevent_format#id:56901976482381824",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "该道具已达到最高等级。",
+        "Chinese (Traditional)(zh-Hant)": "此道具已達到最高等級。",
+        "English(en)": "The item has reached the maximum level.",
+        "French(fr)": "L'objet a atteint le niveau maximum.",
+        "Japanese(ja)": "このアイテムは最大レベルに達しています。",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm đã đạt đến cấp độ tối đa."
+      }
+    },
+    "stageevent_format#id:56901976490770432": {
+      "table": "stageevent_format",
+      "key": "merchant_out_of_upgrade",
+      "id": "56901976490770432",
+      "entry_uid": "stageevent_format#id:56901976490770432",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "商人升级次数已用完",
+        "Chinese (Traditional)(zh-Hant)": "商人升級次數已用完",
+        "English(en)": "Out of upgrade times in Merchant",
+        "French(fr)": "Temps d'Améliorer en Marchand",
+        "Japanese(ja)": "商人での強化回数が上限に達しました",
+        "Vietnamese (Vietnam)(vi-VN)": "Hết lượt nâng cấp trong Thương gia"
+      }
+    },
+    "stageevent_format#id:56901976494964736": {
+      "table": "stageevent_format",
+      "key": "merchant_title",
+      "id": "56901976494964736",
+      "entry_uid": "stageevent_format#id:56901976494964736",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "商人的店铺",
+        "Chinese (Traditional)(zh-Hant)": "商人的店鋪",
+        "English(en)": "Merchant's Store",
+        "French(fr)": "Magasin Marchand",
+        "Japanese(ja)": "商人の店",
+        "Vietnamese (Vietnam)(vi-VN)": "Cửa hàng của Thương gia"
+      }
+    },
+    "stageevent_format#id:56901976507547648": {
+      "table": "stageevent_format",
+      "key": "gold-membership-title",
+      "id": "56901976507547648",
+      "entry_uid": "stageevent_format#id:56901976507547648",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "黄金会员",
+        "Chinese (Traditional)(zh-Hant)": "黃金會員",
+        "English(en)": "Gold Membership",
+        "French(fr)": "Membre Or",
+        "Japanese(ja)": "ゴールド会員",
+        "Vietnamese (Vietnam)(vi-VN)": "Hội viên Vàng"
+      }
+    },
+    "stageevent_format#id:56901976511741952": {
+      "table": "stageevent_format",
+      "key": "gold-membership-content",
+      "id": "56901976511741952",
+      "entry_uid": "stageevent_format#id:56901976511741952",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "所有商人道具价格降低50%",
+        "Chinese (Traditional)(zh-Hant)": "所有商人道具價格降低50%",
+        "English(en)": "Reduces all Merchant items' prices by 50%",
+        "French(fr)": "Réduit le prix de tous les objets Marchand de 50%.",
+        "Japanese(ja)": "商人の全商品が50%オフになります",
+        "Vietnamese (Vietnam)(vi-VN)": "Giảm giá tất cả các vật phẩm của Thương đi 50%"
+      }
+    },
+    "stageevent_format#id:57970162661326848": {
+      "table": "stageevent_format",
+      "key": "beginrun",
+      "id": "57970162661326848",
+      "entry_uid": "stageevent_format#id:57970162661326848",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "启程冒险",
+        "Chinese (Traditional)(zh-Hant)": "啟程冒險",
+        "English(en)": "Begin Adventure",
+        "French(fr)": "Commencer l'aventure",
+        "Japanese(ja)": "冒険開始",
+        "Vietnamese (Vietnam)(vi-VN)": "Bắt đầu Hành trình"
+      }
+    },
+    "stageevent_format#id:57970162694881280": {
+      "table": "stageevent_format",
+      "key": "blacksmith",
+      "id": "57970162694881280",
+      "entry_uid": "stageevent_format#id:57970162694881280",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "铁匠",
+        "Chinese (Traditional)(zh-Hant)": "鐵匠",
+        "English(en)": "Blacksmith",
+        "French(fr)": "Le Forgeron",
+        "Japanese(ja)": "鍛冶屋",
+        "Vietnamese (Vietnam)(vi-VN)": "Thợ rèn"
+      }
+    },
+    "stageevent_format#id:57970162703269888": {
+      "table": "stageevent_format",
+      "key": "bossbattle",
+      "id": "57970162703269888",
+      "entry_uid": "stageevent_format#id:57970162703269888",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "Boss战",
+        "Chinese (Traditional)(zh-Hant)": "Boss戰",
+        "English(en)": "Boss Battle",
+        "French(fr)": "Bataille de boss",
+        "Japanese(ja)": "ボス戦",
+        "Vietnamese (Vietnam)(vi-VN)": "Trận chiến trùm cuối"
+      }
+    },
+    "stageevent_format#id:57970162711658496": {
+      "table": "stageevent_format",
+      "key": "campfire",
+      "id": "57970162711658496",
+      "entry_uid": "stageevent_format#id:57970162711658496",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "篝火",
+        "Chinese (Traditional)(zh-Hant)": "篝火",
+        "English(en)": "Campfire",
+        "French(fr)": "Feu de camp",
+        "Japanese(ja)": "キャンプファイア",
+        "Vietnamese (Vietnam)(vi-VN)": "Lửa trại"
+      }
+    },
+    "stageevent_format#id:57970162720047104": {
+      "table": "stageevent_format",
+      "key": "collector",
+      "id": "57970162720047104",
+      "entry_uid": "stageevent_format#id:57970162720047104",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "收藏家",
+        "Chinese (Traditional)(zh-Hant)": "收藏家",
+        "English(en)": "Collector",
+        "French(fr)": "Collectionneur",
+        "Japanese(ja)": "コレクター",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhà sưu tập"
+      }
+    },
+    "stageevent_format#id:57970162732630016": {
+      "table": "stageevent_format",
+      "key": "cursedaltar",
+      "id": "57970162732630016",
+      "entry_uid": "stageevent_format#id:57970162732630016",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "诅咒祭坛",
+        "Chinese (Traditional)(zh-Hant)": "詛咒祭壇",
+        "English(en)": "Cursed Altar",
+        "French(fr)": "Autel maudit",
+        "Japanese(ja)": "呪いの祭壇",
+        "Vietnamese (Vietnam)(vi-VN)": "Đền thờ nguyền rủa"
+      }
+    },
+    "stageevent_format#id:57970162741018624": {
+      "table": "stageevent_format",
+      "key": "cursedcoin",
+      "id": "57970162741018624",
+      "entry_uid": "stageevent_format#id:57970162741018624",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "诅咒硬币",
+        "Chinese (Traditional)(zh-Hant)": "詛咒硬幣",
+        "English(en)": "Cursed Coin",
+        "French(fr)": "Monnaie maudite",
+        "Japanese(ja)": "呪いのコイン",
+        "Vietnamese (Vietnam)(vi-VN)": "Đồng xu nguyền rủa"
+      }
+    },
+    "stageevent_format#id:57970162749407232": {
+      "table": "stageevent_format",
+      "key": "elitebattle",
+      "id": "57970162749407232",
+      "entry_uid": "stageevent_format#id:57970162749407232",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "精英战",
+        "Chinese (Traditional)(zh-Hant)": "菁英戰",
+        "English(en)": "Elite Battle",
+        "French(fr)": "Bataille d'élite",
+        "Japanese(ja)": "エリートバトル",
+        "Vietnamese (Vietnam)(vi-VN)": "Trận chiến tinh nhuệ"
+      }
+    },
+    "stageevent_format#id:57970162757795840": {
+      "table": "stageevent_format",
+      "key": "glowingstone",
+      "id": "57970162757795840",
+      "entry_uid": "stageevent_format#id:57970162757795840",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "发光石",
+        "Chinese (Traditional)(zh-Hant)": "發光石",
+        "English(en)": "Glowing Stone",
+        "French(fr)": "Pierre incandescente",
+        "Japanese(ja)": "発光石",
+        "Vietnamese (Vietnam)(vi-VN)": "Đá phát sáng"
+      }
+    },
+    "stageevent_format#id:57970162766184448": {
+      "table": "stageevent_format",
+      "key": "healinglight",
+      "id": "57970162766184448",
+      "entry_uid": "stageevent_format#id:57970162766184448",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "治愈之光",
+        "Chinese (Traditional)(zh-Hant)": "治癒之光",
+        "English(en)": "Healing Light",
+        "French(fr)": "Lumière de guérison",
+        "Japanese(ja)": "癒しの光",
+        "Vietnamese (Vietnam)(vi-VN)": "Ánh sáng chữa lành"
+      }
+    },
+    "stageevent_format#id:57970162774573056": {
+      "table": "stageevent_format",
+      "key": "hiddenstash",
+      "id": "57970162774573056",
+      "entry_uid": "stageevent_format#id:57970162774573056",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "隐藏储备",
+        "Chinese (Traditional)(zh-Hant)": "隱藏儲藏",
+        "English(en)": "Hidden Stash",
+        "French(fr)": "Cachette cachée",
+        "Japanese(ja)": "隠し財宝",
+        "Vietnamese (Vietnam)(vi-VN)": "Kho báu ẩn giấu"
+      }
+    },
+    "stageevent_format#id:57970162782961664": {
+      "table": "stageevent_format",
+      "key": "magicfountain",
+      "id": "57970162782961664",
+      "entry_uid": "stageevent_format#id:57970162782961664",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "魔法喷泉",
+        "Chinese (Traditional)(zh-Hant)": "魔法噴泉",
+        "English(en)": "Magic Fountain",
+        "French(fr)": "Fontaine magique",
+        "Japanese(ja)": "魔法の泉",
+        "Vietnamese (Vietnam)(vi-VN)": "Đài phun nước ma thuật"
+      }
+    },
+    "stageevent_format#id:57970162791350272": {
+      "table": "stageevent_format",
+      "key": "merchant",
+      "id": "57970162791350272",
+      "entry_uid": "stageevent_format#id:57970162791350272",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "商人",
+        "Chinese (Traditional)(zh-Hant)": "商人",
+        "English(en)": "Merchant",
+        "French(fr)": "Marchand",
+        "Japanese(ja)": "商人",
+        "Vietnamese (Vietnam)(vi-VN)": "Thương gia"
+      }
+    },
+    "stageevent_format#id:57970162799738880": {
+      "table": "stageevent_format",
+      "key": "mimicsurprise",
+      "id": "57970162799738880",
+      "entry_uid": "stageevent_format#id:57970162799738880",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "拟态怪的惊喜",
+        "Chinese (Traditional)(zh-Hant)": "擬態怪的驚喜",
+        "English(en)": "Mimic's Surprise",
+        "French(fr)": "La surprise de la mimique",
+        "Japanese(ja)": "ミミックの罠",
+        "Vietnamese (Vietnam)(vi-VN)": "Phải Mimic không?"
+      }
+    },
+    "stageevent_format#id:57970162812321792": {
+      "table": "stageevent_format",
+      "key": "mysterioustreasure",
+      "id": "57970162812321792",
+      "entry_uid": "stageevent_format#id:57970162812321792",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "神秘宝藏",
+        "Chinese (Traditional)(zh-Hant)": "神秘寶藏",
+        "English(en)": "Mysterious Treasure",
+        "French(fr)": "Trésor mystérieux",
+        "Japanese(ja)": "謎の宝",
+        "Vietnamese (Vietnam)(vi-VN)": "Kho báu bí ẩn"
+      }
+    },
+    "stageevent_format#id:57970162824904704": {
+      "table": "stageevent_format",
+      "key": "normalbattle",
+      "id": "57970162824904704",
+      "entry_uid": "stageevent_format#id:57970162824904704",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "普通战斗",
+        "Chinese (Traditional)(zh-Hant)": "普通戰鬥",
+        "English(en)": "Normal Battle",
+        "French(fr)": "Bataille normale",
+        "Japanese(ja)": "通常戦闘",
+        "Vietnamese (Vietnam)(vi-VN)": "Trận chiến bình thường"
+      }
+    },
+    "stageevent_format#id:57970162833293312": {
+      "table": "stageevent_format",
+      "key": "poisongas",
+      "id": "57970162833293312",
+      "entry_uid": "stageevent_format#id:57970162833293312",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "毒气",
+        "Chinese (Traditional)(zh-Hant)": "毒氣",
+        "English(en)": "Poison Gas",
+        "French(fr)": "Gaz toxique",
+        "Japanese(ja)": "毒ガス",
+        "Vietnamese (Vietnam)(vi-VN)": "Khí độc"
+      }
+    },
+    "stageevent_format#id:57970162845876224": {
+      "table": "stageevent_format",
+      "key": "sanctuaryaltar",
+      "id": "57970162845876224",
+      "entry_uid": "stageevent_format#id:57970162845876224",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "圣所祭坛",
+        "Chinese (Traditional)(zh-Hant)": "聖所祭壇",
+        "English(en)": "Sanctuary Altar",
+        "French(fr)": "Autel du sanctuaire",
+        "Japanese(ja)": "聖域の祭壇",
+        "Vietnamese (Vietnam)(vi-VN)": "Đền thờ thánh"
+      }
+    },
+    "stageevent_format#id:57970162850070528": {
+      "table": "stageevent_format",
+      "key": "shadowblade",
+      "id": "57970162850070528",
+      "entry_uid": "stageevent_format#id:57970162850070528",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "暗影之刃",
+        "Chinese (Traditional)(zh-Hant)": "暗影之刃",
+        "English(en)": "Shadow Blade",
+        "French(fr)": "Lame d'ombre",
+        "Japanese(ja)": "影の刃",
+        "Vietnamese (Vietnam)(vi-VN)": "Lưỡi kiếm bóng tối"
+      }
+    },
+    "stageevent_format#id:57970162862653440": {
+      "table": "stageevent_format",
+      "key": "spiketrap",
+      "id": "57970162862653440",
+      "entry_uid": "stageevent_format#id:57970162862653440",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "尖刺陷阱",
+        "Chinese (Traditional)(zh-Hant)": "尖刺陷阱",
+        "English(en)": "Spike Trap",
+        "French(fr)": "Piège à pointes",
+        "Japanese(ja)": "トゲ罠",
+        "Vietnamese (Vietnam)(vi-VN)": "Bẫy gai"
+      }
+    },
+    "stageevent_format#id:57970162866847744": {
+      "table": "stageevent_format",
+      "key": "spiritwhisper",
+      "id": "57970162866847744",
+      "entry_uid": "stageevent_format#id:57970162866847744",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "灵语",
+        "Chinese (Traditional)(zh-Hant)": "靈語",
+        "English(en)": "Spirit Whisper",
+        "French(fr)": "Murmure de l'esprit",
+        "Japanese(ja)": "精霊のささやき",
+        "Vietnamese (Vietnam)(vi-VN)": "Linh hồn thì thầm"
+      }
+    },
+    "stageevent_format#id:57970162879430656": {
+      "table": "stageevent_format",
+      "key": "thecrossroads",
+      "id": "57970162879430656",
+      "entry_uid": "stageevent_format#id:57970162879430656",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "十字路口",
+        "Chinese (Traditional)(zh-Hant)": "十字路口",
+        "English(en)": "The Crossroads",
+        "French(fr)": "La croisée des chemins",
+        "Japanese(ja)": "分かれ道",
+        "Vietnamese (Vietnam)(vi-VN)": "Ngã rẽ"
+      }
+    },
+    "stageevent_format#id:57970162887819264": {
+      "table": "stageevent_format",
+      "key": "thievesgang",
+      "id": "57970162887819264",
+      "entry_uid": "stageevent_format#id:57970162887819264",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "盗贼团伙",
+        "Chinese (Traditional)(zh-Hant)": "盜賊幫派",
+        "English(en)": "Thieves gang",
+        "French(fr)": "Le gang des voleurs",
+        "Japanese(ja)": "盗賊団",
+        "Vietnamese (Vietnam)(vi-VN)": "Băng trộm"
+      }
+    },
+    "stageevent_format#id:57970162896207872": {
+      "table": "stageevent_format",
+      "key": "trialofthestrong",
+      "id": "57970162896207872",
+      "entry_uid": "stageevent_format#id:57970162896207872",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "强者试炼",
+        "Chinese (Traditional)(zh-Hant)": "強者試煉",
+        "English(en)": "Trial of the Strong",
+        "French(fr)": "L'épreuve des forts",
+        "Japanese(ja)": "強者の試練",
+        "Vietnamese (Vietnam)(vi-VN)": "Thử thách của kẻ mạnh"
+      }
+    },
+    "stageevent_format#id:58337829268226048": {
+      "table": "stageevent_format",
+      "key": "will-of-the-wisp-storytelling-end-1",
+      "id": "58337829268226048",
+      "entry_uid": "stageevent_format#id:58337829268226048",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你感受到一股<style.stage_event_1>奇异能量</style>涌入体内，温暖而强烈。",
+        "Chinese (Traditional)(zh-Hant)": "你感受到一股<style.stage_event_1>奇異能量</style>湧入體內，溫暖而強烈。",
+        "English(en)": "You feel a <style.stage_event_1>strange energy</style> flow into you, warm and overwhelming.",
+        "French(fr)": "Vous sentez une <style.stage_event_1>énergie étrange</style> couler en vous, chaude et écrasante.",
+        "Japanese(ja)": "<style.stage_event_1>奇妙な力</style>が体に流れ込み、温かく満ちていく。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn cảm thấy một <style.stage_event_1>nguồn năng lượng kỳ lạ</style> chảy vào người, ấm áp và tràn ngập."
+      }
+    },
+    "stageevent_format#id:58337829297586176": {
+      "table": "stageevent_format",
+      "key": "will-of-the-wisp-storytelling-start-1",
+      "id": "58337829297586176",
+      "entry_uid": "stageevent_format#id:58337829297586176",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "一道<style.stage_event_1>奇异蓝焰</style>飘过，让你充满了<style.stage_event_2>莫名的能量</style>。",
+        "Chinese (Traditional)(zh-Hant)": "一道<style.stage_event_1>奇異藍焰</style>飄過，讓你充滿了<style.stage_event_2>莫名的能量</style>。",
+        "English(en)": "A <style.stage_event_1>strange blue flame</style> drifts past, filling you with <style.stage_event_2>unexpected energy</style>.",
+        "French(fr)": "Une <style.stage_event_1>étrange flamme bleue</style> passe, vous remplissant d'une <style.stage_event_2>énergie inattendue</style>.",
+        "Japanese(ja)": "<style.stage_event_1>青い奇妙な炎</style>が漂い、<style.stage_event_2>不思議な力</style>が満ちてくる",
+        "Vietnamese (Vietnam)(vi-VN)": "Một <style.stage_event_1>ngọn lửa xanh kỳ lạ</style> lướt qua, trao cho bạn nguồn <style.stage_event_2>năng lượng bất ngờ</style>."
+      }
+    },
+    "stageevent_format#id:58337829305974784": {
+      "table": "stageevent_format",
+      "key": "willofthewisp",
+      "id": "58337829305974784",
+      "entry_uid": "stageevent_format#id:58337829305974784",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "鬼火",
+        "Chinese (Traditional)(zh-Hant)": "鬼火",
+        "English(en)": "Will o' the Wisp",
+        "French(fr)": "Will o' the Wisp",
+        "Japanese(ja)": "ウィル・オ・ウィスプ",
+        "Vietnamese (Vietnam)(vi-VN)": "Đốm lửa ma trơi"
+      }
+    },
+    "stageevent_format#id:61276127167107072": {
+      "table": "stageevent_format",
+      "key": "enemy-intents",
+      "id": "61276127167107072",
+      "entry_uid": "stageevent_format#id:61276127167107072",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "敌人意图",
+        "Chinese (Traditional)(zh-Hant)": "敵人意圖",
+        "English(en)": "Enemy Intents",
+        "French(fr)": "Intentions ennemies",
+        "Japanese(ja)": "敵の行動予兆",
+        "Vietnamese (Vietnam)(vi-VN)": "Ý định kẻ thù"
+      }
+    },
+    "stageevent_format#key:absorbed_item": {
+      "table": "stageevent_format",
+      "key": "absorbed_item",
+      "id": "",
+      "entry_uid": "stageevent_format#key:absorbed_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "已吸收道具（{number}）",
+        "Chinese (Traditional)(zh-Hant)": "已吸收道具（{number}）",
+        "English(en)": "Absorbed Item ({number})",
+        "French(fr)": "Objet absorbé ({number})",
+        "Japanese(ja)": "吸収アイテム（{number}）",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm hấp thụ ({number})"
+      }
+    },
+    "stageevent_format#key:boulder-rolling-button-title-1": {
+      "table": "stageevent_format",
+      "key": "boulder-rolling-button-title-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:boulder-rolling-button-title-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "猛击",
+        "Chinese (Traditional)(zh-Hant)": "猛擊",
+        "English(en)": "Punch it",
+        "French(fr)": "Poinçonner",
+        "Japanese(ja)": "ぶっ飛ばす",
+        "Vietnamese (Vietnam)(vi-VN)": "Đấm nó"
+      }
+    },
+    "stageevent_format#key:boulder-rolling-button-title-2": {
+      "table": "stageevent_format",
+      "key": "boulder-rolling-button-title-2",
+      "id": "",
+      "entry_uid": "stageevent_format#key:boulder-rolling-button-title-2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "逃跑",
+        "Chinese (Traditional)(zh-Hant)": "逃跑",
+        "English(en)": "Run away",
+        "French(fr)": "S'enfuir",
+        "Japanese(ja)": " 逃げる",
+        "Vietnamese (Vietnam)(vi-VN)": "Chạy đi"
+      }
+    },
+    "stageevent_format#key:boulder-rolling-storytelling-end": {
+      "table": "stageevent_format",
+      "key": "boulder-rolling-storytelling-end",
+      "id": "",
+      "entry_uid": "stageevent_format#key:boulder-rolling-storytelling-end",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你试图行动，但命运另有安排。<style.stage_event_3>你仍然受到了伤害。</style>",
+        "Chinese (Traditional)(zh-Hant)": "你試圖行動，但命運另有安排。<style.stage_event_3>你仍然受到了傷害。</style>",
+        "English(en)": "You tried to act but fate had other plans. <style.stage_event_3>You still take the hit.</style>",
+        "French(fr)": "Vous avez essayé d'agir mais le destin avait d'autres plans. <style.stage_event_3>Vous prenez quand même le coup.</style>",
+        "Japanese(ja)": "行動しようとしたが運命は別の道を選んだ――<style.stage_event_3>攻撃を受けてしまった</style>。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn đã cố gắng phản ứng nhưng số phận đã định. <style.stage_event_3>Bạn vẫn ngậm hành.</style>"
+      }
+    },
+    "stageevent_format#key:boulder-rolling-storytelling-start": {
+      "table": "stageevent_format",
+      "key": "boulder-rolling-storytelling-start",
+      "id": "",
+      "entry_uid": "stageevent_format#key:boulder-rolling-storytelling-start",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你听到头顶一声轰响。<style.stage_event_3>一块巨石</style>正朝你滚来！",
+        "Chinese (Traditional)(zh-Hant)": "你聽到頭頂一聲轟響。<style.stage_event_3>一塊巨石</style>正朝你滾來！",
+        "English(en)": "You hear a rumble above. <style.stage_event_3>A massive boulder</style> is rolling straight toward you!",
+        "French(fr)": "Vous entendez un grondement au-dessus de vous. <style.stage_event_3>Un énorme rocher</style> roule droit vers vous !",
+        "Japanese(ja)": "頭上から轟音が響く――<style.stage_event_3>巨大な岩</style>がこちらへ転がってくる！",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn nghe thấy tiếng ầm ầm phía trên. <style.stage_event_3>Một tảng đá khổng lồ</style> đang lăn thẳng về phía bạn!"
+      }
+    },
+    "stageevent_format#key:boulderrolling": {
+      "table": "stageevent_format",
+      "key": "boulderrolling",
+      "id": "",
+      "entry_uid": "stageevent_format#key:boulderrolling",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "滚石",
+        "Chinese (Traditional)(zh-Hant)": "滾石",
+        "English(en)": "Boulder Rolling",
+        "French(fr)": "Boulder Rolling",
+        "Japanese(ja)": "岩転がし",
+        "Vietnamese (Vietnam)(vi-VN)": "Đá Lăn"
+      }
+    },
+    "stageevent_format#key:cannot_select_epic": {
+      "table": "stageevent_format",
+      "key": "cannot_select_epic",
+      "id": "",
+      "entry_uid": "stageevent_format#key:cannot_select_epic",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "稀有度高于史诗的道具无法被选择",
+        "Chinese (Traditional)(zh-Hant)": "稀有度高於史詩的道具無法被選擇",
+        "English(en)": "Items with rarity greater than Epic cannot be selected",
+        "French(fr)": "Sélection : Épique maximum",
+        "Japanese(ja)": "エピック以上のアイテムは選択できません",
+        "Vietnamese (Vietnam)(vi-VN)": "Không được chọn vật phẩm có độ hiếm từ Sử Thi trở lên"
+      }
+    },
+    "stageevent_format#key:collector-dialogue-end-1": {
+      "table": "stageevent_format",
+      "key": "collector-dialogue-end-1",
+      "id": "4.06448E+16",
+      "entry_uid": "stageevent_format#key:collector-dialogue-end-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "等你有稀有物品再来！",
+        "Chinese (Traditional)(zh-Hant)": "等你有稀有物品再來！",
+        "English(en)": "Come back when you have something rare to trade!",
+        "French(fr)": "Revenez quand vous aurez quelque chose de rare à échanger !",
+        "Japanese(ja)": "もっとマシな物を持ってきな",
+        "Vietnamese (Vietnam)(vi-VN)": "Hãy quay lại khi bạn có thứ gì đó hiếm để trao đổi!"
+      }
+    },
+    "stageevent_format#key:crystal-store-storytelling-end-1": {
+      "table": "stageevent_format",
+      "key": "crystal-store-storytelling-end-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:crystal-store-storytelling-end-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你交出金币，换来<style.stage_event_1>一颗发光的宝石</style>，它在你手中轻轻嗡鸣。",
+        "Chinese (Traditional)(zh-Hant)": "你交出金幣，換來<style.stage_event_1>一顆發光的寶石</style>，它在你手中輕輕嗡鳴。",
+        "English(en)": "You hand over your coins and receive <style.stage_event_1>a glowing gem</style>. It hums softly in your hand.",
+        "French(fr)": "Vous remettez vos pièces et recevez <style.stage_event_1>une gemme lumineuse</style>. Elle bourdonne doucement dans votre main.",
+        "Japanese(ja)": "コインを渡し、<style.stage_event_1>輝く宝石</style>を受け取る。手の中でかすかに脈打っている。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn đưa vài đồng xu và nhận lấy <style.stage_event_1>viên đá phát sáng</style>. Nó khẽ rung lên trong tay bạn."
+      }
+    },
+    "stageevent_format#key:crystal-store-storytelling-end-2": {
+      "table": "stageevent_format",
+      "key": "crystal-store-storytelling-end-2",
+      "id": "",
+      "entry_uid": "stageevent_format#key:crystal-store-storytelling-end-2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你转身离去，<style.stage_event_2>将宝石留在原处</style>。也许下次吧。",
+        "Chinese (Traditional)(zh-Hant)": "你轉身離去，<style.stage_event_2>將寶石留在原處</style>。也許下次吧。",
+        "English(en)": "You walk away, <style.stage_event_2>leaving the gems</style> behind. Maybe next time.",
+        "French(fr)": "Vous vous éloignez, <style.stage_event_2> laissant les pierres précieuses</style> derrière vous. La prochaine fois, peut-être.",
+        "Japanese(ja)": "<style.stage_event_2>宝石を残したまま</style>立ち去る。また今度だ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn quay lưng bước đi, <style.stage_event_1>để lại những viên đá</style> phía sau. Có lẽ lần sau."
+      }
+    },
+    "stageevent_format#key:crystal-store-storytelling-start-1": {
+      "table": "stageevent_format",
+      "key": "crystal-store-storytelling-start-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:crystal-store-storytelling-start-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你走在幽静的小路上，发现黑暗中有<style.stage_event_1>一家小宝石店</style>散发着微光，看起来古老却引人入胜。",
+        "Chinese (Traditional)(zh-Hant)": "你走在幽靜的小路上，發現黑暗中有<style.stage_event_1>一家小寶石店</style>散發著微光，看起來古老卻引人入勝。",
+        "English(en)": "You walk down a quiet path and spot <style.stage_event_1>a small gem shop</style> glowing in the dark. It looks old but inviting.",
+        "French(fr)": "Vous empruntez un chemin tranquille et apercevez <style.stage_event_1>une petite boutique de pierres précieuses</style> qui brille dans l'obscurité. Elle a l'air vieille mais accueillante.",
+        "Japanese(ja)": "静かな道を進むと、闇の中で光る<style.stage_event_1>小さな宝石店</style>を見つけた。古びているが惹かれるものがある。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn bước trên lối đi yên tĩnh và thấy <style.stage_event_1>một tiệm đá quý</style> nhỏ phát sáng trong bóng tối. Nó trông cũ kỹ nhưng đầy cuốn hút."
+      }
+    },
+    "stageevent_format#key:crystalstore": {
+      "table": "stageevent_format",
+      "key": "crystalstore",
+      "id": "",
+      "entry_uid": "stageevent_format#key:crystalstore",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "水晶商店",
+        "Chinese (Traditional)(zh-Hant)": "水晶商店",
+        "English(en)": "Crystal Store",
+        "French(fr)": "Magasin de cristal",
+        "Japanese(ja)": "クリスタルショップ",
+        "Vietnamese (Vietnam)(vi-VN)": "Cửa hàng đá quý"
+      }
+    },
+    "stageevent_format#key:curse-altar-button-description": {
+      "table": "stageevent_format",
+      "key": "curse-altar-button-description",
+      "id": "4.06448E+16",
+      "entry_uid": "stageevent_format#key:curse-altar-button-description",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "获得一个天赋和一个随机诅咒",
+        "Chinese (Traditional)(zh-Hant)": "獲得一個天賦和一個隨機詛咒",
+        "English(en)": "Gain a Perk and a random Curse",
+        "French(fr)": "Gagner un atout et une Malédiction aléatoire",
+        "Japanese(ja)": "特性1つとランダム呪いを1つ獲得する",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận một Phước lành và một Lời nguyền ngẫu nhiên"
+      }
+    },
+    "stageevent_format#key:diamond-membership-content": {
+      "table": "stageevent_format",
+      "key": "diamond-membership-content",
+      "id": "",
+      "entry_uid": "stageevent_format#key:diamond-membership-content",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "所有商人道具价格降低 70%\r\n\r\n所有商人天赋价格降低 1 点 <sprite name=eco_perkgem>",
+        "Chinese (Traditional)(zh-Hant)": "所有商人商品价格降低 70%\r\n\r\n所有商人天賦價格降低 1 點 <sprite name=eco_perkgem>",
+        "English(en)": "Reduces all Merchant items' prices by 70%\r\nReduces all Merchant perks' prices by 1 <sprite name=eco_perkgem>",
+        "French(fr)": "Réduit le prix de tous les objets des Marchands de 70%.\r\nRéduit les prix de tous les atouts des Marchands de 1 <sprite name=eco_perkgem>.",
+        "Japanese(ja)": "商人のアイテムの価格が全て70%減少する\r\n商人の特性の価格が1 <sprite name=eco_perkgem>減少する",
+        "Vietnamese (Vietnam)(vi-VN)": "Giảm giá tất cả các vật phẩm đi 70%\r\nGiảm giá tất cả các chúc phúc đi 1 <sprite name=eco_perkgem> "
+      }
+    },
+    "stageevent_format#key:diamond-membership-title": {
+      "table": "stageevent_format",
+      "key": "diamond-membership-title",
+      "id": "",
+      "entry_uid": "stageevent_format#key:diamond-membership-title",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "钻石会员",
+        "Chinese (Traditional)(zh-Hant)": "鑽石會員",
+        "English(en)": "Diamond Membership",
+        "French(fr)": "Membre Diamant",
+        "Japanese(ja)": "ダイヤモンド会員",
+        "Vietnamese (Vietnam)(vi-VN)": "Thành viên Kim cương"
+      }
+    },
+    "stageevent_format#key:enchanted-fruit-button-title-1": {
+      "table": "stageevent_format",
+      "key": "enchanted-fruit-button-title-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:enchanted-fruit-button-title-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "生吃",
+        "Chinese (Traditional)(zh-Hant)": "生吃",
+        "English(en)": "Eat raw",
+        "French(fr)": "Manger cru",
+        "Japanese(ja)": "生で食べる！",
+        "Vietnamese (Vietnam)(vi-VN)": "Ăn sống"
+      }
+    },
+    "stageevent_format#key:enchanted-fruit-button-title-2": {
+      "table": "stageevent_format",
+      "key": "enchanted-fruit-button-title-2",
+      "id": "",
+      "entry_uid": "stageevent_format#key:enchanted-fruit-button-title-2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "烹饪",
+        "Chinese (Traditional)(zh-Hant)": "烹飪",
+        "English(en)": "Cook it",
+        "French(fr)": "Le cuire",
+        "Japanese(ja)": "調理する！",
+        "Vietnamese (Vietnam)(vi-VN)": "Nấu chín"
+      }
+    },
+    "stageevent_format#key:enchanted-fruit-storytelling-end": {
+      "table": "stageevent_format",
+      "key": "enchanted-fruit-storytelling-end",
+      "id": "",
+      "entry_uid": "stageevent_format#key:enchanted-fruit-storytelling-end",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你咬了一口，<style.stage_event_1>力量涌遍全身。</style>你感到比以前更强壮了。",
+        "Chinese (Traditional)(zh-Hant)": "你咬了一口，<style.stage_event_1>力量湧遍全身。</style>你感到比以前更強壯了。",
+        "English(en)": "You take a bite and <style.stage_event_1>power floods through you.</style> You feel stronger than before.",
+        "French(fr)": "Vous prenez une bouchée et <style.stage_event_1> la puissance vous envahit.</style> Vous vous sentez plus fort qu'avant.",
+        "Japanese(ja)": "ひとかじりすると、<style.stage_event_1>力が体に溢れ出す</style>。以前より強くなった気がする。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn cắn một miếng và <style.stage_event_1>năng lượng trào dâng khắp cơ thể.</style> Cảm giác mạnh hơn hẳn."
+      }
+    },
+    "stageevent_format#key:enchanted-fruit-storytelling-start": {
+      "table": "stageevent_format",
+      "key": "enchanted-fruit-storytelling-start",
+      "id": "",
+      "entry_uid": "stageevent_format#key:enchanted-fruit-storytelling-start",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你发现<style.stage_event_2>一颗发光的果实</style>悬挂在扭曲的藤蔓上，散发着<style.stage_event_1>强烈而奇异</style>的香气。",
+        "Chinese (Traditional)(zh-Hant)": "你發現<style.stage_event_2>一顆發光的果實</style>懸掛在扭曲的藤蔓上，散發著<style.stage_event_1>強烈而奇異</style>的香氣。",
+        "English(en)": "You spot <style.stage_event_2>a glowing fruit</style> hanging from a twisted vine. It smells <style.stage_event_1>powerful and oddly</style> inviting.",
+        "French(fr)": "Vous apercevez <style.stage_event_2> un fruit incandescent</style> suspendu à une vigne tordue. Il sent <style.stage_event_1> puissant et étrangement</style> invitant.",
+        "Japanese(ja)": "ねじれた蔓に実る<style.stage_event_2>光る果実</style>を見つけた。<style.stage_event_1>不思議な力</style>を感じる香りが漂っている。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn thấy <style.stage_event_2>một quả phát sáng</style> treo lủng lẳng trên dây leo uốn khúc. Nó tỏa ra mùi hương <style.stage_event_1>kỳ lạ đầy sức mạnh.</style>"
+      }
+    },
+    "stageevent_format#key:enchantedfruit": {
+      "table": "stageevent_format",
+      "key": "enchantedfruit",
+      "id": "",
+      "entry_uid": "stageevent_format#key:enchantedfruit",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "魔法果实",
+        "Chinese (Traditional)(zh-Hant)": "魔法果實",
+        "English(en)": "Enchanted Fruit",
+        "French(fr)": "Fruits enchantés",
+        "Japanese(ja)": "魔力の果実",
+        "Vietnamese (Vietnam)(vi-VN)": "Trái cường hóa"
+      }
+    },
+    "stageevent_format#key:game-master-button": {
+      "table": "stageevent_format",
+      "key": "game-master-button",
+      "id": "",
+      "entry_uid": "stageevent_format#key:game-master-button",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "游玩",
+        "Chinese (Traditional)(zh-Hant)": "遊玩",
+        "English(en)": "Play",
+        "French(fr)": "Jouer",
+        "Japanese(ja)": "プレイする",
+        "Vietnamese (Vietnam)(vi-VN)": "Chơi"
+      }
+    },
+    "stageevent_format#key:game-master-storytelling-end-1": {
+      "table": "stageevent_format",
+      "key": "game-master-storytelling-end-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:game-master-storytelling-end-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你还挺有潜力的，冒险者。<style.stage_event_2>小小奖励</style>，当之无愧！",
+        "Chinese (Traditional)(zh-Hant)": "你還挺有潛力的，冒險者。<style.stage_event_2>小小獎勵</style>，當之無愧！",
+        "English(en)": "You’ve got some spark, adventurer. <style.stage_event_2>A modest reward</style>, but well earned!",
+        "French(fr)": "Vous avez de l'étincelle, l'aventurier. <style.stage_event_2>Une récompense modeste</style>, mais bien méritée !",
+        "Japanese(ja)": "なかなかやるじゃねえか。<style.stage_event_2>ささやかな報酬</style>だ、受け取れ！",
+        "Vietnamese (Vietnam)(vi-VN)": "Ngươi có chút tài đấy, lữ khách. <style.stage_event_2>Một phần thưởng nhỏ</style>, nhưng xứng đáng!"
+      }
+    },
+    "stageevent_format#key:game-master-storytelling-end-2": {
+      "table": "stageevent_format",
+      "key": "game-master-storytelling-end-2",
+      "id": "",
+      "entry_uid": "stageevent_format#key:game-master-storytelling-end-2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "<style.stage_event_1>厉害！幸运女神</style>今天眷顾你。拿着，愿它引导你的旅途。",
+        "Chinese (Traditional)(zh-Hant)": "<style.stage_event_1>厲害！幸運女神</style>今天眷顧你。拿去吧，願它引領你的旅途。",
+        "English(en)": "<style.stage_event_1>Remarkable! Lady Luck</style> favors you today. Take this, may it guide your journey.",
+        "French(fr)": "<style.stage_event_1>Remarquable ! Lady Luck</style> vous favorise aujourd'hui. Prenez ceci, qu'il guide votre voyage.",
+        "Japanese(ja)": "<style.stage_event_1>運に愛されてるな</style>。持っていけ、役に立つはずだ。",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.stage_event_1>Tuyệt vời! Nữ thần may mắn</style> đang đứng về phía ngươi. Nhận lấy phần thưởng này, mong nó giúp ích trên hành trình."
+      }
+    },
+    "stageevent_format#key:game-master-storytelling-end-3": {
+      "table": "stageevent_format",
+      "key": "game-master-storytelling-end-3",
+      "id": "",
+      "entry_uid": "stageevent_format#key:game-master-storytelling-end-3",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "唉，<style.stage_event_3>运气不好！</style>这次没中……但如果你敢，可以再试一次。",
+        "Chinese (Traditional)(zh-Hant)": "唉，<style.stage_event_3>運氣不好！</style>這次沒中……但如果你敢，可以再試一次。",
+        "English(en)": "Ah, <style.stage_event_3>misfortune bites hard!</style> No prize this time… but you may try again, if you dare.",
+        "French(fr)": "Ah, <style.stage_event_3>la malchance mord fort !</style> Pas de prix cette fois-ci... mais vous pouvez retenter votre chance, si vous l'osez.",
+        "Japanese(ja)": "<style.stage_event_3>ツキがなかったな</style>。今回はハズレだ…もう一度やるか？",
+        "Vietnamese (Vietnam)(vi-VN)": "Ôi, <style.stage_event_3>Xui vậy ta!</style> Lần này không có thưởng rồi. nhưng ngươi có thể thử lại, nếu dám."
+      }
+    },
+    "stageevent_format#key:game-master-storytelling-start-1": {
+      "table": "stageevent_format",
+      "key": "game-master-storytelling-start-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:game-master-storytelling-start-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "嘿，勇敢的旅行者！要不要在<style.stage_event_2>小游戏</style>里试试运气？<style.stage_event_1>赢了有奖励</style>！",
+        "Chinese (Traditional)(zh-Hant)": "嘿，勇敢的旅行者！要不要在<style.stage_event_2>小遊戲</style>裡試試運氣？<style.stage_event_1>贏了有獎勵</style>！",
+        "English(en)": "You there, brave wanderer! Care to test your luck in a <style.stage_event_2>little game</style>? <style.stage_event_1>Win, and a reward</style> shall be yours!",
+        "French(fr)": "Vous êtes là, courageux vagabond ! Voulez-vous tester votre chance dans un <style.stage_event_2>petit jeu</style> ? <style.stage_event_1>Gagnez, et une récompense</style> vous attend !",
+        "Japanese(ja)": "よう、旅人！<style.stage_event_2>ちょっとした遊び</style>で運試しといこうぜ？<style.stage_event_1>勝てば報酬</style>だ！",
+        "Vietnamese (Vietnam)(vi-VN)": "Này, lữ khách dũng cảm! Có muốn thử vận may với <style.stage_event_2>một trò chơi nho nhỏ</style> không? <style.stage_event_1>Chiến thắng và phần thưởng</style> sẽ thuộc về bạn!"
+      }
+    },
+    "stageevent_format#key:game-master-storytelling-start-2": {
+      "table": "stageevent_format",
+      "key": "game-master-storytelling-start-2",
+      "id": "",
+      "entry_uid": "stageevent_format#key:game-master-storytelling-start-2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你吸引了我的注意，冒险者。来一<style.stage_event_2>局游戏</style>如何？<style.stage_event_1>赢输都好</style>，命运总有惊喜！",
+        "Chinese (Traditional)(zh-Hant)": "你吸引了我的注意，冒險者。來一<style.stage_event_2>局遊戲</style>如何？<style.stage_event_1>不管輸贏</style>，命運總有驚喜！",
+        "English(en)": "You’ve caught my eye, adventure. How about a <style.stage_event_2>quick game</style>? <style.stage_event_1>Win or lose</style>, fate always entertains!",
+        "French(fr)": "Vous m'avez tapé dans l'œil, l'aventure. Que diriez-vous d'un <style.stage_event_2>jeu rapide</style> ? <style.stage_event_1>Gagner ou perdre</style>, le sort s'acharne !",
+        "Japanese(ja)": "気に入ったぜ。<style.stage_event_2>ひと勝負</style>どうだ？<style.stage_event_1>勝っても負けても</style>楽しめる！",
+        "Vietnamese (Vietnam)(vi-VN)": "Ngươi đã lọt vào mắt ta rồi, lữ khách. <style.stage_event_2>Một trò chơi nho nhỏ chứ? <style.stage_event_1>Thắng hay thua</style>, số phận luôn thú vị"
+      }
+    },
+    "stageevent_format#key:gamemaster": {
+      "table": "stageevent_format",
+      "key": "gamemaster",
+      "id": "",
+      "entry_uid": "stageevent_format#key:gamemaster",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "游戏大师",
+        "Chinese (Traditional)(zh-Hant)": "遊戲大師",
+        "English(en)": "Game Master",
+        "French(fr)": "Animatrice",
+        "Japanese(ja)": "ゲームマスター",
+        "Vietnamese (Vietnam)(vi-VN)": "Quản Trò"
+      }
+    },
+    "stageevent_format#key:haunted-treasure-storytelling-end-1": {
+      "table": "stageevent_format",
+      "key": "haunted-treasure-storytelling-end-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:haunted-treasure-storytelling-end-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你打开盖子，面对里面的一切。",
+        "Chinese (Traditional)(zh-Hant)": "你打開蓋子，面對裡面的一切。",
+        "English(en)": "You lift the lid and face whatever lies inside.",
+        "French(fr)": "Vous soulevez le couvercle et faites face à ce qui se trouve à l'intérieur.",
+        "Japanese(ja)": "蓋を開け、中に潜むものと向き合う。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn mở nắp rương và chấp nhận bất cứ thứ gì bên trong."
+      }
+    },
+    "stageevent_format#key:haunted-treasure-storytelling-end-2": {
+      "table": "stageevent_format",
+      "key": "haunted-treasure-storytelling-end-2",
+      "id": "",
+      "entry_uid": "stageevent_format#key:haunted-treasure-storytelling-end-2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你转身离去，留下箱子和它的秘密。",
+        "Chinese (Traditional)(zh-Hant)": "你轉身離去，留下箱子和它的秘密。",
+        "English(en)": "You turn away, leaving the chest and its secrets behind.",
+        "French(fr)": "Vous vous tournez, laissant derrière vous le Coffre et ses secrets.",
+        "Japanese(ja)": "宝箱とその秘密を残し、その場を去る。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn quay lưng, bỏ lại chiếc rương cùng những bí mật chưa được hé lộ."
+      }
+    },
+    "stageevent_format#key:haunted-treasure-storytelling-start-1": {
+      "table": "stageevent_format",
+      "key": "haunted-treasure-storytelling-start-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:haunted-treasure-storytelling-start-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你在一间冰冷寂静的房间里发现了一只<style.stage_event_2>满是灰尘的箱子</style>，它隐隐发光，感觉哪里不对。",
+        "Chinese (Traditional)(zh-Hant)": "你在一間冰冷寂靜的房間裡發現了一只<style.stage_event_2>佈滿灰塵的箱子</style>，它隱隱發光，感覺哪裡不對。",
+        "English(en)": "You come across a <style.stage_event_2>dusty chest in a cold</style>, silent room. It glows faintly. and something feels wrong.",
+        "French(fr)": "Vous tombez sur un <style.stage_event_2> coffre poussiéreux dans une pièce froide</style> et silencieuse. Il brille faiblement et quelque chose ne va pas.",
+        "Japanese(ja)": "冷たく静まり返った部屋で、<style.stage_event_2>埃をかぶった宝箱</style>を見つけた。かすかに光っているが、嫌な気配がする。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn thấy <style.stage_event_2>một chiếc rương phủ bụi</style> trong căn phòng lạnh lẽo và im lặng. Nó phát sáng nhẹ. và có gì đó không ổn."
+      }
+    },
+    "stageevent_format#key:hauntedtreasure": {
+      "table": "stageevent_format",
+      "key": "hauntedtreasure",
+      "id": "",
+      "entry_uid": "stageevent_format#key:hauntedtreasure",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "鬼魅宝藏",
+        "Chinese (Traditional)(zh-Hant)": "鬼魅寶藏",
+        "English(en)": "Haunted Treasure",
+        "French(fr)": "Trésor hanté",
+        "Japanese(ja)": "呪詛宝",
+        "Vietnamese (Vietnam)(vi-VN)": "Rương nguyền rủa"
+      }
+    },
+    "stageevent_format#key:linked_item": {
+      "table": "stageevent_format",
+      "key": "linked_item",
+      "id": "",
+      "entry_uid": "stageevent_format#key:linked_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "关联道具（{number}）",
+        "Chinese (Traditional)(zh-Hant)": "關聯道具（{number}）",
+        "English(en)": "Linked Item ({number})",
+        "French(fr)": "Objet lié ({number})",
+        "Japanese(ja)": "連携アイテム（{number}）",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm liên kết ({number})"
+      }
+    },
+    "stageevent_format#key:merchant-dialogue-end-mage-1": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-end-mage-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:merchant-dialogue-end-mage-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哈！我就知道你这老头子还有一股劲儿。别让它熄灭了。",
+        "Chinese (Traditional)(zh-Hant)": "哈！我就知道你還有點儿本事，老家伙。別弄丟了這股勁兒。",
+        "English(en)": "Ha! Knew you still had some fire left, old man. Don't lose it.",
+        "French(fr)": "HA ! Je savais qu'il te restait un peu de feu, mon vieux. Ne le perdez pas.",
+        "Japanese(ja)": "はっ、まだその程度の“火”は残ってたか、爺さん。その炎、消すんじゃねぇぞ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Ha! Biết thừa ông vẫn còn chút nhiệt huyết mà, ông già. Đừng để nó tắt nhé."
+      }
+    },
+    "stageevent_format#key:merchant-dialogue-end-mage-2": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-end-mage-2",
+      "id": "",
+      "entry_uid": "stageevent_format#key:merchant-dialogue-end-mage-2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "呵呵，害怕了？看来你这把老骨头还没准备好呢。",
+        "Chinese (Traditional)(zh-Hant)": "呵呵，害怕了？看來你這把老骨頭還沒準備好。",
+        "English(en)": "Heh, scared? Guess those old bones aren’t ready after all.",
+        "French(fr)": "Heh, effrayé ? Je suppose que ces vieux os ne sont pas prêts après tout.",
+        "Japanese(ja)": "へっ、ビビったのか？やっぱりそのボロい骨じゃ、もう無理みたいだな。",
+        "Vietnamese (Vietnam)(vi-VN)": "Hừ, sợ à? Chắc là mấy cái xương đó vẫn chưa sẵn sàng rồi."
+      }
+    },
+    "stageevent_format#key:merchant-dialogue-end-rogue-1": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-end-rogue-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:merchant-dialogue-end-rogue-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哈！没想到你真做到了。去砸点东西吧，最好别砸到自己。",
+        "Chinese (Traditional)(zh-Hant)": "哈！沒想到你真做到了。去砸點東西吧，最好別砸到自己。",
+        "English(en)": "Heh! Didn’t think you had it in you. Go break something, preferably not yourself.",
+        "French(fr)": "Heh ! Je ne pensais pas que tu avais ça en toi. Va casser quelque chose, de préférence pas toi-même.",
+        "Japanese(ja)": "ほう、やるな。好きに暴れてこい、自分以外でな。",
+        "Vietnamese (Vietnam)(vi-VN)": "Heh! Không ngờ ngươi dám thật đấy. Giờ thì đi phá gì đó đi, đừng để bị thương là được."
+      }
+    },
+    "stageevent_format#key:merchant-dialogue-end-rogue-2": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-end-rogue-2",
+      "id": "",
+      "entry_uid": "stageevent_format#key:merchant-dialogue-end-rogue-2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "我就知道。躲在暗处比使用真正的力量感觉更安全吧。",
+        "Chinese (Traditional)(zh-Hant)": "我就知道。躲在陰影裡比使用真正的力量感覺更安全吧。",
+        "English(en)": "I know it. Guess sticking to shadows feels safer than using real power.",
+        "French(fr)": "Je le sais. Je suppose qu'il est plus sûr de s'en tenir à l'ombre que d'utiliser le vrai pouvoir.",
+        "Japanese(ja)": "やっぱりな。本気より影に隠れる方が楽ってわけだ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Biết ngay mà. Ở trong bóng tối chắc dễ hơn là sử dụng sức mạnh thật."
+      }
+    },
+    "stageevent_format#key:merchant-dialogue-end-warrior-1": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-end-warrior-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:merchant-dialogue-end-warrior-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哈，就知道你有眼光。好好使用，它比看起来更厉害。",
+        "Chinese (Traditional)(zh-Hant)": "哈，就知道你有眼光。好好使用，它比看起來更厲害。",
+        "English(en)": "Heh, knew you had taste. Treat it well, it's stronger than it looks.",
+        "French(fr)": "Je savais que vous aviez du goût. Traite-le bien, il est plus fort qu'il n'y paraît.",
+        "Japanese(ja)": "見る目があるな。見た目以上の価値を持つ品だ、大事に扱うといい。",
+        "Vietnamese (Vietnam)(vi-VN)": "Heh, biết ngay ngươi có gu. Giữ kỹ nhé, nhìn vậy thôi chứ mạnh lắm đấy."
+      }
+    },
+    "stageevent_format#key:merchant-dialogue-end-warrior-2": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-end-warrior-2",
+      "id": "",
+      "entry_uid": "stageevent_format#key:merchant-dialogue-end-warrior-2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哼，你的损失。总有一天你会后悔的，但那时我已不在。",
+        "Chinese (Traditional)(zh-Hant)": "哼，你的損失。總有一天你會後悔的，但那時我已不在了。",
+        "English(en)": "Tch, your loss. One day you’ll wish you had it and I won’t be around.",
+        "French(fr)": "Tch, c'est ta perte. Un jour, tu regretteras de ne pas l'avoir eu et je ne serai plus là.",
+        "Japanese(ja)": "惜しい選択だな。いずれ欲しくなるだろうが、その時には遅いかもしれん。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tch, thiệt cho ngươi thôi. Sẽ có ngày ngươi ước mình đã lấy nó mà ta thì chẳng còn ở đó đâu."
+      }
+    },
+    "stageevent_format#key:merchant-dialogue-start-mage": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-start-mage",
+      "id": "",
+      "entry_uid": "stageevent_format#key:merchant-dialogue-start-mage",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "嘿，老头子，想找回年轻的感觉 sao? 试试这个——说不定能跟上我的脚步。",
+        "Chinese (Traditional)(zh-Hant)": "嘿，老頭，想感覺年輕點吗？试试这个——说不定还能跟上我。",
+        "English(en)": "Hey old man, wanna feel younger? Try this—might even keep up with me.",
+        "French(fr)": "Hé, mon vieux, tu veux te sentir plus jeune ? Essaie ça, tu pourras peut-être même me suivre.",
+        "Japanese(ja)": "なぁ爺さん、若返りたいか？これを試してみな——もしかしたら、俺についてこれるかもな。",
+        "Vietnamese (Vietnam)(vi-VN)": "Này ông già, muốn thử cảm giác trẻ lại không? Hãy thử cái này xem – biết đâu ông còn theo kịp tôi đấy."
+      }
+    },
+    "stageevent_format#key:merchant-dialogue-start-rogue": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-start-rogue",
+      "id": "",
+      "entry_uid": "stageevent_format#key:merchant-dialogue-start-rogue",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "厌倦了躲在暗处刺人？试试这个。一击，无目击者。",
+        "Chinese (Traditional)(zh-Hant)": "厭倦了躲在暗處偷刺？試試這個。一擊，無目擊者。",
+        "English(en)": "Tired of poking from the shadows? Try using this. One hit, no witnesses.",
+        "French(fr)": "Vous en avez assez d'être dans l'ombre ? Essayez d'utiliser ceci. Un seul coup, pas de témoin.",
+        "Japanese(ja)": "コソコソするのは飽きたか？これを使え。一撃で終わる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Chán đâm lén chưa? Thử cái này xem. Một đòn là khỏi lo nhân chứng."
+      }
+    },
+    "stageevent_format#key:merchant-dialogue-start-warrior": {
+      "table": "stageevent_format",
+      "key": "merchant-dialogue-start-warrior",
+      "id": "",
+      "entry_uid": "stageevent_format#key:merchant-dialogue-start-warrior",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "嘿，大块头。我知道你只懂剑和盾。但如果有比你的剑更厉害的道具呢？",
+        "Chinese (Traditional)(zh-Hant)": "嘿，大塊頭。我知道你只懂劍和盾。但如果有比你的劍更厲害的道具呢？",
+        "English(en)": "Hey, muscles. I know, I know you only know sword and shield. But what if there is an item more powerful than your sword?",
+        "French(fr)": "Hé, les muscles. Je sais, je sais que tu ne connais que l'épée et le bouclier. Mais s'il existait un objet plus puissant que ton épée ?",
+        "Japanese(ja)": "おい戦士。剣と盾だけじゃない。それ以上の力を持つ品もあるぜ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Ê, vai u thịt bắp. Ta biết ngươi chỉ có kiếm và khiên… nhưng nếu có thứ mạnh hơn cả kiếm của ngươi thì sao?"
+      }
+    },
+    "stageevent_format#key:merchant_special_event": {
+      "table": "stageevent_format",
+      "key": "merchant_special_event",
+      "id": "",
+      "entry_uid": "stageevent_format#key:merchant_special_event",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "尽可能多积分，然后来兑换奖品！我不会待太久的。",
+        "Chinese (Traditional)(zh-Hant)": "盡量多積分，然後來兌換獎品！我不會待太久的。",
+        "English(en)": "Gather as many points as you can and come trade them for prizes! I won't be staying around for long, you know.",
+        "French(fr)": "Rassemblez autant de points que vous le pouvez et venez les échanger contre des prix ! Je ne vais pas rester longtemps dans les parages, vous savez.",
+        "Japanese(ja)": "ポイントを稼いで報酬と交換しな。長居はしない主義でね。",
+        "Vietnamese (Vietnam)(vi-VN)": "Hãy thu thập càng nhiều điểm càng tốt và đến đổi lấy phần thưởng! Tôi sẽ không ở đây lâu đâu."
+      }
+    },
+    "stageevent_format#key:not_upgrade_mythic": {
+      "table": "stageevent_format",
+      "key": "not_upgrade_mythic",
+      "id": "",
+      "entry_uid": "stageevent_format#key:not_upgrade_mythic",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "无法升级神话道具",
+        "Chinese (Traditional)(zh-Hant)": "無法升級神話物品",
+        "English(en)": "Can not upgrade Mythic item",
+        "French(fr)": "Impossible d'améliorer un objet mythique",
+        "Japanese(ja)": "神話級アイテムは強化できません",
+        "Vietnamese (Vietnam)(vi-VN)": "Không thể nâng cấp vật phẩm Thần thoại."
+      }
+    },
+    "stageevent_format#key:owned_unique_item": {
+      "table": "stageevent_format",
+      "key": "owned_unique_item",
+      "id": "",
+      "entry_uid": "stageevent_format#key:owned_unique_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "这是唯一道具，你只能拥有1个",
+        "Chinese (Traditional)(zh-Hant)": "這是唯一道具，你只能擁有1個",
+        "English(en)": "This is unique item, you can only have 1",
+        "French(fr)": "Il s'agit d'un objet unique, vous ne pouvez en avoir qu'un seul.",
+        "Japanese(ja)": "ユニークアイテムのため1つのみ所持可能です",
+        "Vietnamese (Vietnam)(vi-VN)": "Đây là vật phẩm độc nhất, bạn chỉ có thể sở hữu một món duy nhất."
+      }
+    },
+    "stageevent_format#key:random_rarity_item": {
+      "table": "stageevent_format",
+      "key": "random_rarity_item",
+      "id": "",
+      "entry_uid": "stageevent_format#key:random_rarity_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "随机{rarity}道具",
+        "Chinese (Traditional)(zh-Hant)": "隨機{rarity}道具",
+        "English(en)": "Random {rarity} Item",
+        "French(fr)": "Aléatoire {rarity} Objet",
+        "Japanese(ja)": "ランダムな{rarity}のアイテム",
+        "Vietnamese (Vietnam)(vi-VN)": "Vật phẩm {rarity} ngẫu nhiên"
+      }
+    },
+    "stageevent_format#key:remove_item": {
+      "table": "stageevent_format",
+      "key": "remove_item",
+      "id": "",
+      "entry_uid": "stageevent_format#key:remove_item",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "移除道具",
+        "Chinese (Traditional)(zh-Hant)": "移除道具",
+        "English(en)": "Remove item",
+        "French(fr)": "Enlever l'objet",
+        "Japanese(ja)": "アイテムの消去",
+        "Vietnamese (Vietnam)(vi-VN)": "Bỏ vật phẩm"
+      }
+    },
+    "stageevent_format#key:reward_not_selected": {
+      "table": "stageevent_format",
+      "key": "reward_not_selected",
+      "id": "",
+      "entry_uid": "stageevent_format#key:reward_not_selected",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "未选择奖励",
+        "Chinese (Traditional)(zh-Hant)": "尚未選擇獎勵",
+        "English(en)": "Reward not selected",
+        "French(fr)": "Récompense non sélectionnée",
+        "Japanese(ja)": "報酬が選択されていません",
+        "Vietnamese (Vietnam)(vi-VN)": "Phần thưởng chưa được chọn"
+      }
+    },
+    "stageevent_format#key:shadow-blade-storytelling-start-1": {
+      "table": "stageevent_format",
+      "key": "shadow-blade-storytelling-start-1",
+      "id": "4.06448E+16",
+      "entry_uid": "stageevent_format#key:shadow-blade-storytelling-start-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "一柄<style.stage_event_1>暗影之刃</style>从黑暗中划伤你的手臂，随即消失！",
+        "Chinese (Traditional)(zh-Hant)": "一柄<style.stage_event_1>暗影之刃</style>從黑暗中劃傷你的手臂，隨即消失！",
+        "English(en)": "A <style.stage_event_1>blade from the shadows</style> slashes your arm before vanishing!",
+        "French(fr)": "Une <style.stage_event_1>lame de l'ombre</style> vous entaille le bras avant de disparaître !",
+        "Japanese(ja)": "<style.stage_event_1>影の刃</style>が腕を斬り裂き、消え去った！",
+        "Vietnamese (Vietnam)(vi-VN)": "Một <style.stage_event_1>lưỡi kiếm từ bóng tối</style> chém vào cánh tay bạn trước khi biến mất!"
+      }
+    },
+    "stageevent_format#key:the-scavenger-button-text": {
+      "table": "stageevent_format",
+      "key": "the-scavenger-button-text",
+      "id": "",
+      "entry_uid": "stageevent_format#key:the-scavenger-button-text",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "献祭道具以获取回报",
+        "Chinese (Traditional)(zh-Hant)": "獻祭道具以換取回報",
+        "English(en)": "Offer some items to get something back",
+        "French(fr)": "Offrir des objets pour obtenir quelque chose en retour",
+        "Japanese(ja)": "アイテムを捧げて報酬を得ます",
+        "Vietnamese (Vietnam)(vi-VN)": "Đưa ra một số món đồ để đổi lấy thứ gì đó."
+      }
+    },
+    "stageevent_format#key:the-scavenger-storytelling-end-leave-1": {
+      "table": "stageevent_format",
+      "key": "the-scavenger-storytelling-end-leave-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:the-scavenger-storytelling-end-leave-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "好吧，拿去。别浪费了。",
+        "Chinese (Traditional)(zh-Hant)": "好吧，拿去。別浪費了。",
+        "English(en)": "Fine, take this. Just don’t waste it.",
+        "French(fr)": "Très bien, prenez ça. Mais ne le gaspillez pas.",
+        "Japanese(ja)": "いいよ、これやる。無駄にするなよ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Được rồi, lấy đống rác này đi. Đừng hỏi ta thấy nó ở đâu là được."
+      }
+    },
+    "stageevent_format#key:the-scavenger-storytelling-end-leave-2": {
+      "table": "stageevent_format",
+      "key": "the-scavenger-storytelling-end-leave-2",
+      "id": "",
+      "entry_uid": "stageevent_format#key:the-scavenger-storytelling-end-leave-2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "不交易。我留着自己的道具。",
+        "Chinese (Traditional)(zh-Hant)": "不交易。我要留著自己的道具。",
+        "English(en)": "No deal. I’m keeping my items.",
+        "French(fr)": "Pas d'accord. Je garde mes objets.",
+        "Japanese(ja)": "断る。これは渡さない。",
+        "Vietnamese (Vietnam)(vi-VN)": "Thôi... Với ngươi là rác, nhưng với ta mỗi món đều có câu chuyện."
+      }
+    },
+    "stageevent_format#key:the-scavenger-storytelling-start": {
+      "table": "stageevent_format",
+      "key": "the-scavenger-storytelling-start",
+      "id": "",
+      "entry_uid": "stageevent_format#key:the-scavenger-storytelling-start",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你遇到一只聪明的乌鸦，它提议<style.stage_event_2>用你的道具换取一把闪亮的硬币。</style>",
+        "Chinese (Traditional)(zh-Hant)": "你遇到一隻聰明的烏鴉，它提議<style.stage_event_2>用你的道具換取一把閃亮的硬幣。</style>",
+        "English(en)": "You encounter a clever crow offering to <style.stage_event_2>trade your items for a handful of shiny coins.</style>",
+        "French(fr)": "Vous rencontrez un corbeau malin qui vous propose de <style.stage_event_2>échanger vos objets contre une poignée de pièces brillantes.</style>.",
+        "Japanese(ja)": "狡猾なカラスが現れ、<style.stage_event_2>アイテムと引き換えにコインを差し出す</style>。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn thấy <style.stage_event_2>một dáng người lom khom</style> đang lục thùng rác. \"Bán ta mấy thứ bỏ đi – một, hai hay ba món gì đó. ta trả giá hữu nghị cho.\""
+      }
+    },
+    "stageevent_format#key:thescavenger": {
+      "table": "stageevent_format",
+      "key": "thescavenger",
+      "id": "",
+      "entry_uid": "stageevent_format#key:thescavenger",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "清道夫",
+        "Chinese (Traditional)(zh-Hant)": "清道夫",
+        "English(en)": "The Scavenger",
+        "French(fr)": "Le charognard",
+        "Japanese(ja)": "漁り屋",
+        "Vietnamese (Vietnam)(vi-VN)": "Ve chai"
+      }
+    },
+    "stageevent_format#key:theunexpectedguest": {
+      "table": "stageevent_format",
+      "key": "theunexpectedguest",
+      "id": "",
+      "entry_uid": "stageevent_format#key:theunexpectedguest",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "意外访客",
+        "Chinese (Traditional)(zh-Hant)": "意外訪客",
+        "English(en)": "The Unexpected Guest",
+        "French(fr)": "L'invité inattendu",
+        "Japanese(ja)": "予期せぬ来訪者",
+        "Vietnamese (Vietnam)(vi-VN)": "Vị Khách Bất Ngờ"
+      }
+    },
+    "stageevent_format#key:upgrade-failed": {
+      "table": "stageevent_format",
+      "key": "upgrade-failed",
+      "id": "",
+      "entry_uid": "stageevent_format#key:upgrade-failed",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "升级失败",
+        "Chinese (Traditional)(zh-Hant)": "升級失敗",
+        "English(en)": "Upgrade Failed",
+        "French(fr)": "Amélioration échouée",
+        "Japanese(ja)": "強化失敗",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng cấp thất bại"
+      }
+    },
+    "stageevent_format#key:wishing-well-dialogue-end-1": {
+      "table": "stageevent_format",
+      "key": "wishing-well-dialogue-end-1",
+      "id": "",
+      "entry_uid": "stageevent_format#key:wishing-well-dialogue-end-1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "認真的嗎？那么多东西，就这个是你救的？",
+        "Chinese (Traditional)(zh-Hant)": "認真的嗎？那麼多東西，就這個是你救的？",
+        "English(en)": "Seriously? Of all things, that’s the one you saved?",
+        "French(fr)": "Sérieusement ? De toutes les choses, c'est celle que vous avez sauvée ?",
+        "Japanese(ja)": "マジかよ…それを取っといたのか？",
+        "Vietnamese (Vietnam)(vi-VN)": "Thật đấy hả? Trong tất cả thì lại chọn cái cùi nhất à?"
+      }
+    },
+    "stageevent_format#key:wishing-well-dialogue-end-2": {
+      "table": "stageevent_format",
+      "key": "wishing-well-dialogue-end-2",
+      "id": "",
+      "entry_uid": "stageevent_format#key:wishing-well-dialogue-end-2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "这才是福气。好好利用吧。",
+        "Chinese (Traditional)(zh-Hant)": "這才叫福氣。好好利用吧。",
+        "English(en)": "Now that’s what I call a blessing. Let’s put this to use.",
+        "French(fr)": "C'est ce que j'appelle une bénédiction. Mettons cela en pratique.",
+        "Japanese(ja)": "これは当たりだな。使わせてもらう。",
+        "Vietnamese (Vietnam)(vi-VN)": "Giờ thì đúng là ban phước thật rồi. Xem ta dùng nó thế nào nhé."
+      }
+    },
+    "stageevent_format#key:wishing-well-dialogue-end-3": {
+      "table": "stageevent_format",
+      "key": "wishing-well-dialogue-end-3",
+      "id": "",
+      "entry_uid": "stageevent_format#key:wishing-well-dialogue-end-3",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哈，果然谨慎一点好。怎样都是赢。",
+        "Chinese (Traditional)(zh-Hant)": "哈，果然謹慎一點好。怎樣都是贏。",
+        "English(en)": "Heh, guess I played it safe. Win-win either way.",
+        "French(fr)": "Je crois que j'ai joué la carte de la sécurité. Dans les deux cas, c'est gagnant-gagnant.",
+        "Japanese(ja)": "まあ安全策ってやつだな。どっちにしろ得だ。",
+        "Vietnamese (Vietnam)(vi-VN)": "Heh, tính trước cả rồi. Kiểu gì cũng lời."
+      }
+    },
+    "stageevent_format#key:wishing-well-dialogue-end-leave": {
+      "table": "stageevent_format",
+      "key": "wishing-well-dialogue-end-leave",
+      "id": "",
+      "entry_uid": "stageevent_format#key:wishing-well-dialogue-end-leave",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "不值得冒险。留着我赢来的东西吧。",
+        "Chinese (Traditional)(zh-Hant)": "不值得冒險。留著我贏來的東西吧。",
+        "English(en)": "Not worth the gamble. I’ll keep what I’ve earned.",
+        "French(fr)": "Le jeu n'en vaut pas la chandelle. Je garderai ce que j'ai gagné.",
+        "Japanese(ja)": "賭ける価値はないな。今のままでいい。",
+        "Vietnamese (Vietnam)(vi-VN)": "Không đáng để đánh cược. Có không giữ mất khó tìm."
+      }
+    },
+    "stageevent_format#key:wishing-well-storytelling-start": {
+      "table": "stageevent_format",
+      "key": "wishing-well-storytelling-start",
+      "id": "",
+      "entry_uid": "stageevent_format#key:wishing-well-storytelling-start",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "你来到一口魔力<style.stage_event_1>低语的古老水井</style>旁，它要求两件道具，承诺归还其中一件，但更加强大。",
+        "Chinese (Traditional)(zh-Hant)": "你來到一口<style.stage_event_1>低語著魔力的古老水井</style>旁，它要求兩件道具，承諾歸還其中一件，但更加強大。",
+        "English(en)": "You come across an <style.stage_event_1>old well whispering</style> with magic. It asks for two items and promises to return one, stronger.",
+        "French(fr)": "Vous tombez sur un <style.stage_event_1> vieux puits murmurant</style> avec de la magie. Il demande deux objets et promet d'en rendre un, plus fort.",
+        "Japanese(ja)": "魔力を帯びて囁く<style.stage_event_1>古井戸</style>を見つけた。2つ差し出せば、より強い1つを返すという。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bạn tìm thấy <style.stage_event_1>một cái giếng cổ</style> đang thì thầm tỏa ra ma thuật. Nó đòi hai vật phẩm và hứa chỉ trả lại một nhưng mạnh hơn."
+      }
+    },
+    "stageevent_format#key:wishingwell": {
+      "table": "stageevent_format",
+      "key": "wishingwell",
+      "id": "",
+      "entry_uid": "stageevent_format#key:wishingwell",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "许愿井",
+        "Chinese (Traditional)(zh-Hant)": "許願井",
+        "English(en)": "Wishing Well",
+        "French(fr)": "Puits de Souhait",
+        "Japanese(ja)": "願いの井戸",
+        "Vietnamese (Vietnam)(vi-VN)": "Giếng Ước Nguyện"
+      }
+    },
+    "stageevent_format#key:wishsingwell_button_text": {
+      "table": "stageevent_format",
+      "key": "wishsingwell_button_text",
+      "id": "",
+      "entry_uid": "stageevent_format#key:wishsingwell_button_text",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "升级1个，失去1个（随机）",
+        "Chinese (Traditional)(zh-Hant)": "升級1個，失去1個（隨機）",
+        "English(en)": "Upgrade 1, lose 1 (random)",
+        "French(fr)": "Améliorer 1, perdre 1 (aléatoire)",
+        "Japanese(ja)": "1つ強化と1つ消失（ランダム）",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng 1, mất 1 (ngẫu nhiên)"
+      }
+    }
+  }
+}

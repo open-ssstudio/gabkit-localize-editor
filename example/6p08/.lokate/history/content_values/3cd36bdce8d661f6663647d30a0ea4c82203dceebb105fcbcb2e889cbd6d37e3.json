@@ -1,0 +1,5219 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "itemlocalize",
+  "table_hash": "3cd36bdce8d661f6663647d30a0ea4c82203dceebb105fcbcb2e889cbd6d37e3",
+  "rows": {
+    "itemlocalize#key:Item1001-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1001-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1001-1_des",
+      "cells": {
+        "format": "[:[item_format#shrink_item]::[json.item_const.item_1001.ItemCount#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1001_des": {
+      "table": "itemlocalize",
+      "key": "Item1001_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1001_des",
+      "cells": {
+        "format": "[:[item_format#shrink_item]::[json.item_const.item_1001.ItemCount#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1001_name": {
+      "table": "itemlocalize",
+      "key": "Item1001_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1001_name",
+      "cells": {
+        "format": "[item_format#1001]"
+      }
+    },
+    "itemlocalize#key:Item1002-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1002-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1002-1_des",
+      "cells": {
+        "format": "[:[item_format#add_water_fluffy]::[keyword#106]::[json.item_const.item_1002.ItemAmount]::[item#1012]:]"
+      }
+    },
+    "itemlocalize#key:Item1002_des": {
+      "table": "itemlocalize",
+      "key": "Item1002_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1002_des",
+      "cells": {
+        "format": "[:[item_format#add_water]::[keyword#106]:]"
+      }
+    },
+    "itemlocalize#key:Item1002_name": {
+      "table": "itemlocalize",
+      "key": "Item1002_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1002_name",
+      "cells": {
+        "format": "[item_format#1002]"
+      }
+    },
+    "itemlocalize#key:Item1003-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1003-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1003-1_des",
+      "cells": {
+        "format": "[:[item_format#heal_hp_each_grab]::[json.item_const.item_1003.BaseHA#Get.1:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1003_des": {
+      "table": "itemlocalize",
+      "key": "Item1003_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1003_des",
+      "cells": {
+        "format": "[:[item_format#heal_hp_each_grab]::[json.item_const.item_1003.BaseHA#Get.0:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1003_name": {
+      "table": "itemlocalize",
+      "key": "Item1003_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1003_name",
+      "cells": {
+        "format": "[item_format#1003]"
+      }
+    },
+    "itemlocalize#key:Item1004-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1004-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1004-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1004.PassiveStack1]::[keyword#207]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1004.PassiveStack2]::[keyword#208]:]"
+      }
+    },
+    "itemlocalize#key:Item1004_des": {
+      "table": "itemlocalize",
+      "key": "Item1004_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1004_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1004.PassiveStack1]::[keyword#207]:]"
+      }
+    },
+    "itemlocalize#key:Item1004_name": {
+      "table": "itemlocalize",
+      "key": "Item1004_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1004_name",
+      "cells": {
+        "format": "[item_format#1004]"
+      }
+    },
+    "itemlocalize#key:Item1005-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1005-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1005-1_des",
+      "cells": {
+        "format": "[:[item_format#transform_fluffy]::[item#1014]:]\r\n[:[item_format#apply_effect_weapon]::[keyword#503]::[json.item_const.item_1005.ItemAmount#Get.1]::[icon#attack]:]"
+      }
+    },
+    "itemlocalize#key:Item1005_des": {
+      "table": "itemlocalize",
+      "key": "Item1005_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1005_des",
+      "cells": {
+        "format": "[:[item_format#transform_fluffy]::[item#1014]:]\r\n[:[item_format#apply_effect_weapon]::[keyword#503]::[json.item_const.item_1005.ItemAmount#Get.0]::[icon#attack]:]"
+      }
+    },
+    "itemlocalize#key:Item1005_name": {
+      "table": "itemlocalize",
+      "key": "Item1005_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1005_name",
+      "cells": {
+        "format": "[item_format#1005]"
+      }
+    },
+    "itemlocalize#key:Item1006-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1006-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1006-1_des",
+      "cells": {
+        "format": "[:[item_format#transform_fluffy]::[item#1013]:]\r\n[:[item_format#apply_effect_weapon]::[keyword#502]::[json.item_const.item_1006.ItemAmount#Get.1]::[icon#attack]:]"
+      }
+    },
+    "itemlocalize#key:Item1006_des": {
+      "table": "itemlocalize",
+      "key": "Item1006_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1006_des",
+      "cells": {
+        "format": "[:[item_format#transform_fluffy]::[item#1013]:]\r\n[:[item_format#apply_effect_weapon]::[keyword#502]::[json.item_const.item_1006.ItemAmount#Get.0]::[icon#attack]:]"
+      }
+    },
+    "itemlocalize#key:Item1006_name": {
+      "table": "itemlocalize",
+      "key": "Item1006_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1006_name",
+      "cells": {
+        "format": "[item_format#1006]"
+      }
+    },
+    "itemlocalize#key:Item1007-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1007-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1007-1_des",
+      "cells": {
+        "format": "[:[item_format#transform_fluffy]::[item#1015]:]\r\n[:[item_format#apply_effect_weapon]::[keyword#504]::[json.item_const.item_1005.ItemAmount#Get.1]::[icon#attack]:]"
+      }
+    },
+    "itemlocalize#key:Item1007_des": {
+      "table": "itemlocalize",
+      "key": "Item1007_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1007_des",
+      "cells": {
+        "format": "[:[item_format#transform_fluffy]::[item#1015]:]\r\n[:[item_format#apply_effect_weapon]::[keyword#504]::[json.item_const.item_1005.ItemAmount#Get.0]::[icon#attack]:]"
+      }
+    },
+    "itemlocalize#key:Item1007_name": {
+      "table": "itemlocalize",
+      "key": "Item1007_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1007_name",
+      "cells": {
+        "format": "[item_format#1007]"
+      }
+    },
+    "itemlocalize#key:Item1008-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1008-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1008-1_des",
+      "cells": {
+        "format": "[:[item_format#transform_fluffy]::[item#1016]:]\r\n[:[item_format#apply_effect_weapon]::[keyword#505]::[json.item_const.item_1005.ItemAmount#Get.1]::[icon#attack]:]"
+      }
+    },
+    "itemlocalize#key:Item1008_des": {
+      "table": "itemlocalize",
+      "key": "Item1008_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1008_des",
+      "cells": {
+        "format": "[:[item_format#transform_fluffy]::[item#1016]:]\r\n[:[item_format#apply_effect_weapon]::[keyword#505]::[json.item_const.item_1005.ItemAmount#Get.0]::[icon#attack]:]"
+      }
+    },
+    "itemlocalize#key:Item1008_name": {
+      "table": "itemlocalize",
+      "key": "Item1008_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1008_name",
+      "cells": {
+        "format": "[item_format#1008]"
+      }
+    },
+    "itemlocalize#key:Item1009-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1009-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1009-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1009.CurrencyAmount]::[icon#coin]:]"
+      }
+    },
+    "itemlocalize#key:Item1009_des": {
+      "table": "itemlocalize",
+      "key": "Item1009_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1009_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1009.CurrencyAmount]::[icon#coin]:]"
+      }
+    },
+    "itemlocalize#key:Item1009_name": {
+      "table": "itemlocalize",
+      "key": "Item1009_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1009_name",
+      "cells": {
+        "format": "[item_format#1009]"
+      }
+    },
+    "itemlocalize#key:Item1010-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1010-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1010-1_des",
+      "cells": {
+        "format": "[item_format#do_nothing]"
+      }
+    },
+    "itemlocalize#key:Item1010_des": {
+      "table": "itemlocalize",
+      "key": "Item1010_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1010_des",
+      "cells": {
+        "format": "[item_format#do_nothing]"
+      }
+    },
+    "itemlocalize#key:Item1010_name": {
+      "table": "itemlocalize",
+      "key": "Item1010_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1010_name",
+      "cells": {
+        "format": "[item_format#1010]"
+      }
+    },
+    "itemlocalize#key:Item1011-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1011-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1011-1_des",
+      "cells": {
+        "format": "[:[item_format#lose_hp_maxhp]::[icon#currenthealth]::[json.item_const.item_1011.HealthPercent:P]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1011_des": {
+      "table": "itemlocalize",
+      "key": "Item1011_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1011_des",
+      "cells": {
+        "format": "[:[item_format#lose_hp_maxhp]::[icon#currenthealth]::[json.item_const.item_1011.HealthPercent:P]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1011_name": {
+      "table": "itemlocalize",
+      "key": "Item1011_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1011_name",
+      "cells": {
+        "format": "[item_format#1011]"
+      }
+    },
+    "itemlocalize#key:Item1012-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1012-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1012-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_nearest]::[json.item_const.item_1012.PassiveStack]::[keyword#313]:]"
+      }
+    },
+    "itemlocalize#key:Item1012_des": {
+      "table": "itemlocalize",
+      "key": "Item1012_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1012_des",
+      "cells": {
+        "format": "[:[item_format#inflict_nearest]::[json.item_const.item_1012.PassiveStack]::[keyword#313]:]"
+      }
+    },
+    "itemlocalize#key:Item1012_name": {
+      "table": "itemlocalize",
+      "key": "Item1012_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1012_name",
+      "cells": {
+        "format": "[item_format#1012]"
+      }
+    },
+    "itemlocalize#key:Item1013_des": {
+      "table": "itemlocalize",
+      "key": "Item1013_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1013_des",
+      "cells": {
+        "format": "[:[item_format#inflict_random]::[json.item_const.item_1013.PassiveStack]::[keyword#302]:]"
+      }
+    },
+    "itemlocalize#key:Item1013_name": {
+      "table": "itemlocalize",
+      "key": "Item1013_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1013_name",
+      "cells": {
+        "format": "[item_format#1013]"
+      }
+    },
+    "itemlocalize#key:Item1014-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1014-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1014-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_nearest]::[json.item_const.item_1014.PassiveStack]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1014_des": {
+      "table": "itemlocalize",
+      "key": "Item1014_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1014_des",
+      "cells": {
+        "format": "[:[item_format#inflict_random]::[json.item_const.item_1014.PassiveStack]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1014_name": {
+      "table": "itemlocalize",
+      "key": "Item1014_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1014_name",
+      "cells": {
+        "format": "[item_format#1014]"
+      }
+    },
+    "itemlocalize#key:Item1015_des": {
+      "table": "itemlocalize",
+      "key": "Item1015_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1015_des",
+      "cells": {
+        "format": "[:[item_format#inflict_random]::[json.item_const.item_1015.PassiveStack]::[keyword#311]:]"
+      }
+    },
+    "itemlocalize#key:Item1015_name": {
+      "table": "itemlocalize",
+      "key": "Item1015_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1015_name",
+      "cells": {
+        "format": "[item_format#1015]"
+      }
+    },
+    "itemlocalize#key:Item1016_des": {
+      "table": "itemlocalize",
+      "key": "Item1016_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1016_des",
+      "cells": {
+        "format": "[:[item_format#inflict_random]::[json.item_const.item_1016.PassiveStack]::[keyword#303]:]"
+      }
+    },
+    "itemlocalize#key:Item1016_name": {
+      "table": "itemlocalize",
+      "key": "Item1016_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1016_name",
+      "cells": {
+        "format": "[item_format#1016]"
+      }
+    },
+    "itemlocalize#key:Item1017-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1017-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1017-1_des",
+      "cells": {
+        "format": "[item_format#do_nothing]"
+      }
+    },
+    "itemlocalize#key:Item1017_des": {
+      "table": "itemlocalize",
+      "key": "Item1017_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1017_des",
+      "cells": {
+        "format": "[item_format#do_nothing]"
+      }
+    },
+    "itemlocalize#key:Item1017_name": {
+      "table": "itemlocalize",
+      "key": "Item1017_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1017_name",
+      "cells": {
+        "format": "[item_format#1017]"
+      }
+    },
+    "itemlocalize#key:Item1018-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1018-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1018-1_des",
+      "cells": {
+        "format": "[:[item_format#explode_defuse]::[json.item_const.item_1018.TurnCount]::[json.item_const.item_1018.BaseATK:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1018_des": {
+      "table": "itemlocalize",
+      "key": "Item1018_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1018_des",
+      "cells": {
+        "format": "[:[item_format#explode_defuse]::[json.item_const.item_1018.TurnCount]::[json.item_const.item_1018.BaseATK:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1018_name": {
+      "table": "itemlocalize",
+      "key": "Item1018_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1018_name",
+      "cells": {
+        "format": "[item_format#1018]"
+      }
+    },
+    "itemlocalize#key:Item1019-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1019-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1019-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1019.BaseDEF#Get.1:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1019_des": {
+      "table": "itemlocalize",
+      "key": "Item1019_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1019_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1019.BaseDEF#Get.0:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1019_name": {
+      "table": "itemlocalize",
+      "key": "Item1019_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1019_name",
+      "cells": {
+        "format": "[item_format#1019]"
+      }
+    },
+    "itemlocalize#key:Item1020-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1020-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1020-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1020.BaseATK#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1020_des": {
+      "table": "itemlocalize",
+      "key": "Item1020_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1020_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1020.BaseATK#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1020_name": {
+      "table": "itemlocalize",
+      "key": "Item1020_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1020_name",
+      "cells": {
+        "format": "[item_format#1020]"
+      }
+    },
+    "itemlocalize#key:Item1021-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1021-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1021-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_per_buff_nearest]::[json.item_const.item_1021.BaseATK1#Get.1:P]::[json.item_const.item_1021.BaseATK2#Get.1:P]::[keyword#201]:]"
+      }
+    },
+    "itemlocalize#key:Item1021_des": {
+      "table": "itemlocalize",
+      "key": "Item1021_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1021_des",
+      "cells": {
+        "format": "[:[item_format#deal_per_buff_nearest]::[json.item_const.item_1021.BaseATK1#Get.0:P]::[json.item_const.item_1021.BaseATK2#Get.0:P]::[keyword#201]:]"
+      }
+    },
+    "itemlocalize#key:Item1021_name": {
+      "table": "itemlocalize",
+      "key": "Item1021_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1021_name",
+      "cells": {
+        "format": "[item_format#1021]"
+      }
+    },
+    "itemlocalize#key:Item1022-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1022-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1022-1_des",
+      "cells": {
+        "format": "[:[item_format#heal_hp]::[json.item_const.item_1022.BaseHA#Get.1:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1022_des": {
+      "table": "itemlocalize",
+      "key": "Item1022_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1022_des",
+      "cells": {
+        "format": "[:[item_format#heal_hp]::[json.item_const.item_1022.BaseHA#Get.0:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1022_name": {
+      "table": "itemlocalize",
+      "key": "Item1022_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1022_name",
+      "cells": {
+        "format": "[item_format#1022]"
+      }
+    },
+    "itemlocalize#key:Item1023-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1023-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1023-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_claw_more]::[json.item_const.item_1023.TokenAmount]::[item#1023]::[json.item_const.item_1023.ChanceGain:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1023_des": {
+      "table": "itemlocalize",
+      "key": "Item1023_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1023_des",
+      "cells": {
+        "format": "[:[item_format#gain_claw]::[json.item_const.item_1023.TokenAmount]::[item#1023]:]"
+      }
+    },
+    "itemlocalize#key:Item1023_name": {
+      "table": "itemlocalize",
+      "key": "Item1023_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1023_name",
+      "cells": {
+        "format": "[item_format#1023]"
+      }
+    },
+    "itemlocalize#key:Item1024-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1024-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1024-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1024.PassiveStack#Get.1]::[keyword#201]:]"
+      }
+    },
+    "itemlocalize#key:Item1024_des": {
+      "table": "itemlocalize",
+      "key": "Item1024_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1024_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1024.PassiveStack#Get.0]::[keyword#201]:]"
+      }
+    },
+    "itemlocalize#key:Item1024_name": {
+      "table": "itemlocalize",
+      "key": "Item1024_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1024_name",
+      "cells": {
+        "format": "[item_format#1024]"
+      }
+    },
+    "itemlocalize#key:Item1025-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1025-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1025-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1025.BaseATK#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1025_des": {
+      "table": "itemlocalize",
+      "key": "Item1025_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1025_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1025.BaseATK#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1025_name": {
+      "table": "itemlocalize",
+      "key": "Item1025_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1025_name",
+      "cells": {
+        "format": "[item_format#1025]"
+      }
+    },
+    "itemlocalize#key:Item1026-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1026-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1026-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1026.BaseATK#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1026_des": {
+      "table": "itemlocalize",
+      "key": "Item1026_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1026_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1026.BaseATK#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1026_name": {
+      "table": "itemlocalize",
+      "key": "Item1026_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1026_name",
+      "cells": {
+        "format": "[item_format#1026]"
+      }
+    },
+    "itemlocalize#key:Item1027-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1027-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1027-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1027.BaseATK#Get.1:P]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1027.PassiveStack#Get.1]::[keyword#201]:]"
+      }
+    },
+    "itemlocalize#key:Item1027_des": {
+      "table": "itemlocalize",
+      "key": "Item1027_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1027_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1027.BaseATK#Get.0:P]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1027.PassiveStack#Get.0]::[keyword#201]:]"
+      }
+    },
+    "itemlocalize#key:Item1027_name": {
+      "table": "itemlocalize",
+      "key": "Item1027_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1027_name",
+      "cells": {
+        "format": "[item_format#1027]"
+      }
+    },
+    "itemlocalize#key:Item1028-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1028-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1028-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1028.PassiveStack#Get.1]::[keyword#214]:]"
+      }
+    },
+    "itemlocalize#key:Item1028_des": {
+      "table": "itemlocalize",
+      "key": "Item1028_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1028_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1028.PassiveStack#Get.0]::[keyword#214]:]"
+      }
+    },
+    "itemlocalize#key:Item1028_name": {
+      "table": "itemlocalize",
+      "key": "Item1028_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1028_name",
+      "cells": {
+        "format": "[item_format#1028]"
+      }
+    },
+    "itemlocalize#key:Item1029-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1029-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1029-1_des",
+      "cells": {
+        "format": "[:[item_format#sword_all_crit]::[json.item_const.item_1029.PassiveStack#Get.1]::[icon#sword]:]"
+      }
+    },
+    "itemlocalize#key:Item1029_des": {
+      "table": "itemlocalize",
+      "key": "Item1029_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1029_des",
+      "cells": {
+        "format": "[:[item_format#sword_all_crit]::[json.item_const.item_1029.PassiveStack#Get.0]::[icon#sword]:]"
+      }
+    },
+    "itemlocalize#key:Item1029_name": {
+      "table": "itemlocalize",
+      "key": "Item1029_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1029_name",
+      "cells": {
+        "format": "[item_format#1029]"
+      }
+    },
+    "itemlocalize#key:Item1030-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1030-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1030-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1030.PassiveStack1#Get.1]::[keyword#201]:]\r\n[:[item_format#lose_effect_end_turn]::[json.item_const.item_1030.PassiveStack1Lose]::[keyword#201]:]"
+      }
+    },
+    "itemlocalize#key:Item1030_des": {
+      "table": "itemlocalize",
+      "key": "Item1030_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1030_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1030.PassiveStack1#Get.0]::[keyword#201]:]\r\n[:[item_format#lose_effect_end_turn]::[json.item_const.item_1030.PassiveStack1Lose]::[keyword#201]:]"
+      }
+    },
+    "itemlocalize#key:Item1030_name": {
+      "table": "itemlocalize",
+      "key": "Item1030_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1030_name",
+      "cells": {
+        "format": "[item_format#1030]"
+      }
+    },
+    "itemlocalize#key:Item1031-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1031-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1031-1_des",
+      "cells": {
+        "format": "[:[item_format#double_stat]::[keyword#201]:]\r\n[:[item_format#max_stack_effect]::[json.item_const.item_1031.MaxGain#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1031_des": {
+      "table": "itemlocalize",
+      "key": "Item1031_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1031_des",
+      "cells": {
+        "format": "[:[item_format#double_stat]::[keyword#201]:]\r\n[:[item_format#max_stack_effect]::[json.item_const.item_1031.MaxGain#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1031_name": {
+      "table": "itemlocalize",
+      "key": "Item1031_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1031_name",
+      "cells": {
+        "format": "[item_format#1031]"
+      }
+    },
+    "itemlocalize#key:Item1032-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1032-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1032-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1032.BaseATK#Get.1:P]::[json.item_const.item_1032.AttackTimes]:]\r\n[:[item_format#for_many_buff_attack]::[json.item_const.item_1032.AdditionalPerStrength]::[keyword#201]:]"
+      }
+    },
+    "itemlocalize#key:Item1032_des": {
+      "table": "itemlocalize",
+      "key": "Item1032_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1032_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1032.BaseATK#Get.0:P]::[json.item_const.item_1032.AttackTimes]:]\r\n[:[item_format#for_many_buff_attack]::[json.item_const.item_1032.AdditionalPerStrength]::[keyword#201]:]"
+      }
+    },
+    "itemlocalize#key:Item1032_name": {
+      "table": "itemlocalize",
+      "key": "Item1032_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1032_name",
+      "cells": {
+        "format": "[item_format#1032]"
+      }
+    },
+    "itemlocalize#key:Item1033-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1033-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1033-1_des",
+      "cells": {
+        "format": "[:[item_format#for_buff_block]::[keyword#201]::[json.item_const.item_1033.BaseDEF#Get.1:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1033_des": {
+      "table": "itemlocalize",
+      "key": "Item1033_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1033_des",
+      "cells": {
+        "format": "[:[item_format#for_buff_block]::[keyword#201]::[json.item_const.item_1033.BaseDEF#Get.0:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1033_name": {
+      "table": "itemlocalize",
+      "key": "Item1033_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1033_name",
+      "cells": {
+        "format": "[item_format#1033]"
+      }
+    },
+    "itemlocalize#key:Item1034-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1034-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1034-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_front_item_grab]::[json.item_const.item_1034.BaseATK#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1034_des": {
+      "table": "itemlocalize",
+      "key": "Item1034_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1034_des",
+      "cells": {
+        "format": "[:[item_format#deal_front_item_grab]::[json.item_const.item_1034.BaseATK#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1034_name": {
+      "table": "itemlocalize",
+      "key": "Item1034_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1034_name",
+      "cells": {
+        "format": "[item_format#1034]"
+      }
+    },
+    "itemlocalize#key:Item1035-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1035-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1035-1_des",
+      "cells": {
+        "format": "[:[item_format#radius_sword_damage]::[icon#sword]::[json.item_const.item_1035.BaseATKBuff#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1035_des": {
+      "table": "itemlocalize",
+      "key": "Item1035_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1035_des",
+      "cells": {
+        "format": "[:[item_format#radius_sword_damage]::[icon#sword]::[json.item_const.item_1035.BaseATKBuff#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1035_name": {
+      "table": "itemlocalize",
+      "key": "Item1035_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1035_name",
+      "cells": {
+        "format": "[item_format#1035]"
+      }
+    },
+    "itemlocalize#key:Item1036-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1036-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1036-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1036.BaseATK1#Get.1:P]:]\r\n[:[item_format#more_sword_deal]::[json.item_const.item_1036.SwordRequire]::[icon#sword]::[json.item_const.item_1036.BaseATK2#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1036_des": {
+      "table": "itemlocalize",
+      "key": "Item1036_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1036_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1036.BaseATK1#Get.0:P]:]\r\n[:[item_format#more_sword_deal]::[json.item_const.item_1036.SwordRequire]::[icon#sword]::[json.item_const.item_1036.BaseATK2#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1036_name": {
+      "table": "itemlocalize",
+      "key": "Item1036_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1036_name",
+      "cells": {
+        "format": "[item_format#1036]"
+      }
+    },
+    "itemlocalize#key:Item1037-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1037-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1037-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_split_among]::[json.item_const.item_1037.BaseATK#Get.1:P]::[json.item_const.item_1037.PassiveStack#Get.1]::[keyword#306]:]"
+      }
+    },
+    "itemlocalize#key:Item1037_des": {
+      "table": "itemlocalize",
+      "key": "Item1037_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1037_des",
+      "cells": {
+        "format": "[:[item_format#deal_split_among]::[json.item_const.item_1037.BaseATK#Get.0:P]::[json.item_const.item_1037.PassiveStack#Get.0]::[keyword#306]:]"
+      }
+    },
+    "itemlocalize#key:Item1037_name": {
+      "table": "itemlocalize",
+      "key": "Item1037_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1037_name",
+      "cells": {
+        "format": "[item_format#1037]"
+      }
+    },
+    "itemlocalize#key:Item1038-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1038-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1038-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_all_each_sword]::[icon#sword]::[json.item_const.item_1038.BaseATK#Get.1:P]::[icon#sword]:]"
+      }
+    },
+    "itemlocalize#key:Item1038_des": {
+      "table": "itemlocalize",
+      "key": "Item1038_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1038_des",
+      "cells": {
+        "format": "[:[item_format#deal_all_each_sword]::[icon#sword]::[json.item_const.item_1038.BaseATK#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1038_name": {
+      "table": "itemlocalize",
+      "key": "Item1038_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1038_name",
+      "cells": {
+        "format": "[item_format#1038]"
+      }
+    },
+    "itemlocalize#key:Item1039-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1039-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1039-1_des",
+      "cells": {
+        "format": "[:[item_format#drop_item]::[json.item_const.item_1039.ItemAmount#Get.1]::[item#1026]:]"
+      }
+    },
+    "itemlocalize#key:Item1039_des": {
+      "table": "itemlocalize",
+      "key": "Item1039_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1039_des",
+      "cells": {
+        "format": "[:[item_format#drop_item]::[json.item_const.item_1039.ItemAmount#Get.0]::[item#1026]:]"
+      }
+    },
+    "itemlocalize#key:Item1039_name": {
+      "table": "itemlocalize",
+      "key": "Item1039_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1039_name",
+      "cells": {
+        "format": "[item_format#1039]"
+      }
+    },
+    "itemlocalize#key:Item1040-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1040-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1040-1_des",
+      "cells": {
+        "format": "[:[item_format#heal_hp_each_losing]::[icon#maxhealth]::[json.item_const.item_1040.BaseHA#Get.1:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1040_des": {
+      "table": "itemlocalize",
+      "key": "Item1040_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1040_des",
+      "cells": {
+        "format": "[:[item_format#heal_hp_each_losing]::[icon#maxhealth]::[json.item_const.item_1040.BaseHA#Get.0:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1040_name": {
+      "table": "itemlocalize",
+      "key": "Item1040_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1040_name",
+      "cells": {
+        "format": "[item_format#1040]"
+      }
+    },
+    "itemlocalize#key:Item1041-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1041-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1041-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1041.BaseATK#Get.1:P]:]\r\n[:[item_format#deal_double]::[json.item_const.item_1041.BaseATK2#Get.1:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1041_des": {
+      "table": "itemlocalize",
+      "key": "Item1041_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1041_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1041.BaseATK#Get.0:P]:]\r\n[:[item_format#deal_double]::[json.item_const.item_1041.BaseATK2#Get.0:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1041_name": {
+      "table": "itemlocalize",
+      "key": "Item1041_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1041_name",
+      "cells": {
+        "format": "[item_format#1041]"
+      }
+    },
+    "itemlocalize#key:Item1042-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1042-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1042-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1042.BaseATK#Get.1:P]:]\r\n[:[item_format#lose_hp_item_grab]::[icon#currenthealth]::[json.item_const.item_1042.PercentHealthLost:P]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1042_des": {
+      "table": "itemlocalize",
+      "key": "Item1042_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1042_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1042.BaseATK#Get.0:P]:]\r\n[:[item_format#lose_hp_item_grab]::[icon#currenthealth]::[json.item_const.item_1042.PercentHealthLost:P]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1042_name": {
+      "table": "itemlocalize",
+      "key": "Item1042_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1042_name",
+      "cells": {
+        "format": "[item_format#1042]"
+      }
+    },
+    "itemlocalize#key:Item1043-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1043-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1043-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1043.BaseATK#Get.1:P]:]\r\n[:[item_format#increase_damage_hp_lose]::[icon#maxhealth]::[json.item_const.item_1043.AdditionalPerPercent#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1043_des": {
+      "table": "itemlocalize",
+      "key": "Item1043_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1043_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1043.BaseATK#Get.0:P]:]\r\n[:[item_format#increase_damage_hp_lose]::[icon#maxhealth]::[json.item_const.item_1043.AdditionalPerPercent#Get.0:P]::]"
+      }
+    },
+    "itemlocalize#key:Item1043_name": {
+      "table": "itemlocalize",
+      "key": "Item1043_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1043_name",
+      "cells": {
+        "format": "[item_format#1043]"
+      }
+    },
+    "itemlocalize#key:Item1044-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1044-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1044-1_des",
+      "cells": {
+        "format": "[:[item_format#set_hp_all]::[icon#currenthealth]::[icon#currenthealth]:]\r\n[item_format#not_affect_boss]"
+      }
+    },
+    "itemlocalize#key:Item1044_des": {
+      "table": "itemlocalize",
+      "key": "Item1044_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1044_des",
+      "cells": {
+        "format": "[:[item_format#set_hp]::[icon#currenthealth]::[icon#currenthealth]:]\r\n[item_format#not_affect_boss]"
+      }
+    },
+    "itemlocalize#key:Item1044_name": {
+      "table": "itemlocalize",
+      "key": "Item1044_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1044_name",
+      "cells": {
+        "format": "[item_format#1044]"
+      }
+    },
+    "itemlocalize#key:Item1045-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1045-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1045-1_des",
+      "cells": {
+        "format": "[:[item_format#swap_hp]::[icon#currenthealth]::[json.item_const.item_1045.HealthRequire:P]::[icon#maxhealth]::[icon#currenthealth]::[icon#maxhealth]:]\r\n[:[item_format#gain_double_block_lost_hp]::[keyword#102]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1045_des": {
+      "table": "itemlocalize",
+      "key": "Item1045_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1045_des",
+      "cells": {
+        "format": "[:[item_format#swap_hp]::[icon#currenthealth]::[json.item_const.item_1045.HealthRequire:P]::[icon#maxhealth]::[icon#currenthealth]::[icon#maxhealth]:]\r\n[:[item_format#gain_block_lost_hp]::[keyword#102]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1045_name": {
+      "table": "itemlocalize",
+      "key": "Item1045_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1045_name",
+      "cells": {
+        "format": "[item_format#1045]"
+      }
+    },
+    "itemlocalize#key:Item1046-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1046-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1046-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1046.BaseATK#Get.1:P]:]\r\n[:[item_format#execute_hp_low]::[icon#currenthealth]::[json.item_const.item_1046.HealthLowerRequire#Get.1:P]::[icon#maxhealth]::[keyword#109]:]"
+      }
+    },
+    "itemlocalize#key:Item1046_des": {
+      "table": "itemlocalize",
+      "key": "Item1046_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1046_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1046.BaseATK#Get.0:P]:]\r\n[:[item_format#execute_hp_low]::[icon#currenthealth]::[json.item_const.item_1046.HealthLowerRequire#Get.0:P]::[icon#maxhealth]::[keyword#109]:]"
+      }
+    },
+    "itemlocalize#key:Item1046_name": {
+      "table": "itemlocalize",
+      "key": "Item1046_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1046_name",
+      "cells": {
+        "format": "[item_format#1046]"
+      }
+    },
+    "itemlocalize#key:Item1047-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1047-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1047-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1047.BaseATK#Get.1:P]::[json.item_const.item_1047.AttackTimes]:]\r\n[:[item_format#inflict_each_attack]::[json.item_const.item_1047.Passive.Stack#Get.1]::[keyword#318]:]"
+      }
+    },
+    "itemlocalize#key:Item1047_des": {
+      "table": "itemlocalize",
+      "key": "Item1047_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1047_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1047.BaseATK#Get.0:P]::[json.item_const.item_1047.AttackTimes]:]\r\n[:[item_format#inflict_each_attack]::[json.item_const.item_1047.Passive.Stack#Get.0]::[keyword#318]:]"
+      }
+    },
+    "itemlocalize#key:Item1047_name": {
+      "table": "itemlocalize",
+      "key": "Item1047_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1047_name",
+      "cells": {
+        "format": "[item_format#1047]"
+      }
+    },
+    "itemlocalize#key:Item1048-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1048-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1048-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1048.BaseATK#Get.1:P]:]\r\n[:[item_format#inflict_nearest_per_debuff]::[keyword#318]::[json.item_const.item_1048.PassiveStack1#Get.1]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1048_des": {
+      "table": "itemlocalize",
+      "key": "Item1048_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1048_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1048.BaseATK#Get.0:P]:]\r\n[:[item_format#inflict_nearest_per_debuff]::[keyword#318]::[json.item_const.item_1048.PassiveStack1#Get.0]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1048_name": {
+      "table": "itemlocalize",
+      "key": "Item1048_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1048_name",
+      "cells": {
+        "format": "[item_format#1048]"
+      }
+    },
+    "itemlocalize#key:Item1049-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1049-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1049-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1049.PassiveStack#Get.1]::[keyword#206]:]"
+      }
+    },
+    "itemlocalize#key:Item1049_des": {
+      "table": "itemlocalize",
+      "key": "Item1049_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1049_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1049.PassiveStack#Get.0]::[keyword#206]:]"
+      }
+    },
+    "itemlocalize#key:Item1049_name": {
+      "table": "itemlocalize",
+      "key": "Item1049_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1049_name",
+      "cells": {
+        "format": "[item_format#1049]"
+      }
+    },
+    "itemlocalize#key:Item1050-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1050-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1050-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1050.PassiveStack#Get.1]::[keyword#202]:]"
+      }
+    },
+    "itemlocalize#key:Item1050_des": {
+      "table": "itemlocalize",
+      "key": "Item1050_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1050_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1050.PassiveStack#Get.0]::[keyword#202]:]"
+      }
+    },
+    "itemlocalize#key:Item1050_name": {
+      "table": "itemlocalize",
+      "key": "Item1050_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1050_name",
+      "cells": {
+        "format": "[item_format#1050]"
+      }
+    },
+    "itemlocalize#key:Item1051-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1051-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1051-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1051.BaseATK#Get.1:P]:]\r\n[:[item_format#gain_buff_per_hit]::[json.item_const.item_1051.PassiveStack#Get.1]::[keyword#202]:]"
+      }
+    },
+    "itemlocalize#key:Item1051_des": {
+      "table": "itemlocalize",
+      "key": "Item1051_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1051_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1051.BaseATK#Get.0:P]:]\r\n[:[item_format#gain_buff_per_hit]::[json.item_const.item_1051.PassiveStack#Get.0]::[keyword#202]:]"
+      }
+    },
+    "itemlocalize#key:Item1051_name": {
+      "table": "itemlocalize",
+      "key": "Item1051_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1051_name",
+      "cells": {
+        "format": "[item_format#1051]"
+      }
+    },
+    "itemlocalize#key:Item1052-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1052-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1052-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1052.BaseATK#Get.1:P]:]\r\n[:[item_format#lose_hp_maxhp]::[icon#currenthealth]::[json.item_const.item_1052.HealthLost:P]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1052_des": {
+      "table": "itemlocalize",
+      "key": "Item1052_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1052_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1052.BaseATK#Get.0:P]:]\r\n[:[item_format#lose_hp_maxhp]::[icon#currenthealth]::[json.item_const.item_1052.HealthLost:P]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1052_name": {
+      "table": "itemlocalize",
+      "key": "Item1052_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1052_name",
+      "cells": {
+        "format": "[item_format#1052]"
+      }
+    },
+    "itemlocalize#key:Item1053-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1053-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1053-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1053.BaseATK#Get.1:P]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1053.PassiveStack#Get.1]::[keyword#202]:]\r\n[:[item_format#gain_buff_enemy_fullhp]::[icon#currenthealth]::[json.item_const.item_1053.PassiveStackInstead#Get.1]::[keyword#202]:]"
+      }
+    },
+    "itemlocalize#key:Item1053_des": {
+      "table": "itemlocalize",
+      "key": "Item1053_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1053_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1053.BaseATK#Get.0:P]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1053.PassiveStack#Get.0]::[keyword#202]:]\r\n[:[item_format#gain_buff_enemy_fullhp]::[icon#currenthealth]::[json.item_const.item_1053.PassiveStackInstead#Get.0]::[keyword#202]:]"
+      }
+    },
+    "itemlocalize#key:Item1053_name": {
+      "table": "itemlocalize",
+      "key": "Item1053_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1053_name",
+      "cells": {
+        "format": "[item_format#1053]"
+      }
+    },
+    "itemlocalize#key:Item1054-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1054-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1054-1_des",
+      "cells": {
+        "format": "[:[item_format#heal_hp_each_buff]::[keyword#201]::[json.item_const.item_1054.BaseHA#Get.1:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1054_des": {
+      "table": "itemlocalize",
+      "key": "Item1054_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1054_des",
+      "cells": {
+        "format": "[:[item_format#heal_hp_each_buff]::[keyword#201]::[json.item_const.item_1054.BaseHA#Get.0:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1054_name": {
+      "table": "itemlocalize",
+      "key": "Item1054_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1054_name",
+      "cells": {
+        "format": "[item_format#1054]"
+      }
+    },
+    "itemlocalize#key:Item1055-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1055-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1055-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_per_buff_front]::[json.item_const.item_1055.BaseATK#Get.1:P]::[json.item_const.item_1055.BaseATK#Get.1:P]::[keyword#202]::[json.item_const.item_1055.PassiveStack1#Get.1]::[keyword#202]:]\r\n[:[item_format#gain_lifesteal_when_not]::[keyword#202]::[json.item_const.item_1055.PassiveStack2#Get.1]::[keyword#202]:]"
+      }
+    },
+    "itemlocalize#key:Item1055_des": {
+      "table": "itemlocalize",
+      "key": "Item1055_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1055_des",
+      "cells": {
+        "format": "[:[item_format#deal_per_buff_front]::[json.item_const.item_1055.BaseATK#Get.0:P]::[json.item_const.item_1055.BaseATK#Get.0:P]::[keyword#202]::[json.item_const.item_1055.PassiveStack1#Get.0]::[keyword#202]:]\r\n[:[item_format#gain_lifesteal_when_not]::[keyword#202]::[json.item_const.item_1055.PassiveStack2#Get.0]::[keyword#202]:]"
+      }
+    },
+    "itemlocalize#key:Item1055_name": {
+      "table": "itemlocalize",
+      "key": "Item1055_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1055_name",
+      "cells": {
+        "format": "[item_format#1055]"
+      }
+    },
+    "itemlocalize#key:Item1056-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1056-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1056-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_nearest_times]::[json.item_const.item_1056.BaseATK#Get.1:P]::[keyword#103]::[json.item_const.item_1056.AttackTimes#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1056_des": {
+      "table": "itemlocalize",
+      "key": "Item1056_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1056_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_nearest_times]::[json.item_const.item_1056.BaseATK#Get.0:P]::[keyword#103]::[json.item_const.item_1056.AttackTimes#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1056_name": {
+      "table": "itemlocalize",
+      "key": "Item1056_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1056_name",
+      "cells": {
+        "format": "[item_format#1056]"
+      }
+    },
+    "itemlocalize#key:Item1057-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1057-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1057-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_nearest]::[json.item_const.item_1057.BaseATK#Get.1:P]::[keyword#103]:]"
+      }
+    },
+    "itemlocalize#key:Item1057_des": {
+      "table": "itemlocalize",
+      "key": "Item1057_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1057_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_nearest]::[json.item_const.item_1057.BaseATK#Get.0:P]::[keyword#103]:]"
+      }
+    },
+    "itemlocalize#key:Item1057_name": {
+      "table": "itemlocalize",
+      "key": "Item1057_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1057_name",
+      "cells": {
+        "format": "[item_format#1057]"
+      }
+    },
+    "itemlocalize#key:Item1058-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1058-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1058-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_all]::[json.item_const.item_1058.BaseATK#Get.1:P]::[keyword#103]:]"
+      }
+    },
+    "itemlocalize#key:Item1058_des": {
+      "table": "itemlocalize",
+      "key": "Item1058_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1058_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_all]::[json.item_const.item_1058.BaseATK#Get.0:P]::[keyword#103]:]"
+      }
+    },
+    "itemlocalize#key:Item1058_name": {
+      "table": "itemlocalize",
+      "key": "Item1058_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1058_name",
+      "cells": {
+        "format": "[item_format#1058]"
+      }
+    },
+    "itemlocalize#key:Item1059-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1059-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1059-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_nearest]::[json.item_const.item_1059.BaseATK#Get.1:P]::[keyword#103]:]\r\n[:[item_format#increase_damage_kill]::[json.item_const.item_1059.AdditionalATK#Get.1:P]::[keyword#103]:]"
+      }
+    },
+    "itemlocalize#key:Item1059_des": {
+      "table": "itemlocalize",
+      "key": "Item1059_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1059_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_nearest]::[json.item_const.item_1059.BaseATK#Get.0:P]::[keyword#103]:]\r\n[:[item_format#increase_damage_kill]::[json.item_const.item_1059.AdditionalATK#Get.0:P]::[keyword#103]:]"
+      }
+    },
+    "itemlocalize#key:Item1059_name": {
+      "table": "itemlocalize",
+      "key": "Item1059_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1059_name",
+      "cells": {
+        "format": "[item_format#1059]"
+      }
+    },
+    "itemlocalize#key:Item1060-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1060-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1060-1_des",
+      "cells": {
+        "format": "[:[item_format#radius_weapon_pierce]::[icon#attack]::[keyword#103]:]"
+      }
+    },
+    "itemlocalize#key:Item1060_des": {
+      "table": "itemlocalize",
+      "key": "Item1060_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1060_des",
+      "cells": {
+        "format": "[:[item_format#radius_iron_weapon_pierce]::[icon#iron]::[icon#attack]::[keyword#103]:]"
+      }
+    },
+    "itemlocalize#key:Item1060_name": {
+      "table": "itemlocalize",
+      "key": "Item1060_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1060_name",
+      "cells": {
+        "format": "[item_format#1060]"
+      }
+    },
+    "itemlocalize#key:Item1061-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1061-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1061-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_nearest_all_block]::[keyword#103]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1061_des": {
+      "table": "itemlocalize",
+      "key": "Item1061_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1061_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_nearest_block]::[keyword#103]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1061_name": {
+      "table": "itemlocalize",
+      "key": "Item1061_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1061_name",
+      "cells": {
+        "format": "[item_format#1061]"
+      }
+    },
+    "itemlocalize#key:Item1062-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1062-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1062-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block_equal_all]::[keyword#102]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1062_des": {
+      "table": "itemlocalize",
+      "key": "Item1062_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1062_des",
+      "cells": {
+        "format": "[:[item_format#gain_block_equal]::[keyword#102]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1062_name": {
+      "table": "itemlocalize",
+      "key": "Item1062_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1062_name",
+      "cells": {
+        "format": "[item_format#1062]"
+      }
+    },
+    "itemlocalize#key:Item1063-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1063-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1063-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_furthest]::[json.item_const.item_1063.BaseATK#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1063_des": {
+      "table": "itemlocalize",
+      "key": "Item1063_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1063_des",
+      "cells": {
+        "format": "[:[item_format#deal_furthest]::[json.item_const.item_1063.BaseATK#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1063_name": {
+      "table": "itemlocalize",
+      "key": "Item1063_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1063_name",
+      "cells": {
+        "format": "[item_format#1063]"
+      }
+    },
+    "itemlocalize#key:Item1064-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1064-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1064-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1064.PassiveStack#Get.1]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1064_des": {
+      "table": "itemlocalize",
+      "key": "Item1064_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1064_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1064.PassiveStack#Get.0]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1064_name": {
+      "table": "itemlocalize",
+      "key": "Item1064_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1064_name",
+      "cells": {
+        "format": "[item_format#1064]"
+      }
+    },
+    "itemlocalize#key:Item1065-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1065-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1065-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_claw_more]::[json.item_const.item_1065.TokenAmount]::[item#1065]::[json.item_const.item_1065.ChanceGain:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1065_des": {
+      "table": "itemlocalize",
+      "key": "Item1065_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1065_des",
+      "cells": {
+        "format": "[:[item_format#gain_claw]::[json.item_const.item_1065.TokenAmount]::[item#1065]:]"
+      }
+    },
+    "itemlocalize#key:Item1065_name": {
+      "table": "itemlocalize",
+      "key": "Item1065_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1065_name",
+      "cells": {
+        "format": "[item_format#1065]"
+      }
+    },
+    "itemlocalize#key:Item1066-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1066-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1066-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_furthest]::[json.item_const.item_1066.BaseATK#Get.1:P]::[keyword#103]:]"
+      }
+    },
+    "itemlocalize#key:Item1066_des": {
+      "table": "itemlocalize",
+      "key": "Item1066_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1066_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_furthest]::[json.item_const.item_1066.BaseATK#Get.0:P]::[keyword#103]:]"
+      }
+    },
+    "itemlocalize#key:Item1066_name": {
+      "table": "itemlocalize",
+      "key": "Item1066_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1066_name",
+      "cells": {
+        "format": "[item_format#1066]"
+      }
+    },
+    "itemlocalize#key:Item1067-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1067-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1067-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_back]::[json.item_const.item_1066.BaseATK#Get.1:P]:]\r\n[item_format#drop_back]\r\n[:[item_format#increase_damage_trigger]::[json.item_const.item_1067.BaseATKIncrease#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1067_des": {
+      "table": "itemlocalize",
+      "key": "Item1067_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1067_des",
+      "cells": {
+        "format": "[:[item_format#deal_back]::[json.item_const.item_1066.BaseATK#Get.0:P]:]\r\n[item_format#drop_back]\r\n[:[item_format#increase_damage_trigger]::[json.item_const.item_1067.BaseATKIncrease#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1067_name": {
+      "table": "itemlocalize",
+      "key": "Item1067_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1067_name",
+      "cells": {
+        "format": "[item_format#1067]"
+      }
+    },
+    "itemlocalize#key:Item1068-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1068-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1068-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1068.BaseATK#Get.1:P]::[json.item_const.item_1068.AttackTimes]:]\r\n[:[item_format#inflict_each_attack]::[json.item_const.item_1068.Passive.Stack#Get.1]::[keyword#321]:]"
+      }
+    },
+    "itemlocalize#key:Item1068_des": {
+      "table": "itemlocalize",
+      "key": "Item1068_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1068_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1068.BaseATK#Get.0:P]::[json.item_const.item_1068.AttackTimes]:]\r\n[:[item_format#inflict_each_attack]::[json.item_const.item_1068.Passive.Stack#Get.0]::[keyword#321]:]"
+      }
+    },
+    "itemlocalize#key:Item1068_name": {
+      "table": "itemlocalize",
+      "key": "Item1068_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1068_name",
+      "cells": {
+        "format": "[item_format#1068]"
+      }
+    },
+    "itemlocalize#key:Item1069-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1069-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1069-1_des",
+      "cells": {
+        "format": "[:[item_format#drop_item]::[json.item_const.item_1069.ItemAmount]::[item#1066]:]"
+      }
+    },
+    "itemlocalize#key:Item1069_des": {
+      "table": "itemlocalize",
+      "key": "Item1069_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1069_des",
+      "cells": {
+        "format": "[:[item_format#drop_item]::[json.item_const.item_1069.ItemAmount]::[item#1063]:]"
+      }
+    },
+    "itemlocalize#key:Item1069_name": {
+      "table": "itemlocalize",
+      "key": "Item1069_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1069_name",
+      "cells": {
+        "format": "[item_format#1069]"
+      }
+    },
+    "itemlocalize#key:Item1070-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1070-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1070-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1070.PassiveStack#Get.1]::[keyword#309]:]"
+      }
+    },
+    "itemlocalize#key:Item1070_des": {
+      "table": "itemlocalize",
+      "key": "Item1070_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1070_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1070.PassiveStack#Get.0]::[keyword#309]:]"
+      }
+    },
+    "itemlocalize#key:Item1070_name": {
+      "table": "itemlocalize",
+      "key": "Item1070_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1070_name",
+      "cells": {
+        "format": "[item_format#1070]"
+      }
+    },
+    "itemlocalize#key:Item1071-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1071-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1071-1_des",
+      "cells": {
+        "format": "Deal 50% additional damage to the enemy in the backline in 2 turns."
+      }
+    },
+    "itemlocalize#key:Item1071_des": {
+      "table": "itemlocalize",
+      "key": "Item1071_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1071_des",
+      "cells": {
+        "format": "Deal 50% additional damage to the enemy in the backline in 1 turn."
+      }
+    },
+    "itemlocalize#key:Item1071_name": {
+      "table": "itemlocalize",
+      "key": "Item1071_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1071_name",
+      "cells": {
+        "format": "[item_format#1071]"
+      }
+    },
+    "itemlocalize#key:Item1072-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1072-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1072-1_des",
+      "cells": {
+        "format": "All arrows you use trigger 1 extra times in 2 turns."
+      }
+    },
+    "itemlocalize#key:Item1072_des": {
+      "table": "itemlocalize",
+      "key": "Item1072_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1072_des",
+      "cells": {
+        "format": "All arrows you use trigger 1 extra time in 1 turn."
+      }
+    },
+    "itemlocalize#key:Item1072_name": {
+      "table": "itemlocalize",
+      "key": "Item1072_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1072_name",
+      "cells": {
+        "format": "[item_format#1072]"
+      }
+    },
+    "itemlocalize#key:Item1073-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1073-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1073-1_des",
+      "cells": {
+        "format": "[:[item_format#radius_weapon_trigger]::[icon#attack]:]"
+      }
+    },
+    "itemlocalize#key:Item1073_des": {
+      "table": "itemlocalize",
+      "key": "Item1073_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1073_des",
+      "cells": {
+        "format": "[:[item_format#radius_arrow_trigger]::[icon#arrow]:]"
+      }
+    },
+    "itemlocalize#key:Item1073_name": {
+      "table": "itemlocalize",
+      "key": "Item1073_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1073_name",
+      "cells": {
+        "format": "[item_format#1073]"
+      }
+    },
+    "itemlocalize#key:Item1074-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1074-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1074-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_bounce]::[json.item_const.item_1074.BaseATK#Get.1:P]:]\r\n[:[item_format#bonus_bounce]::[json.item_const.item_1074.RicochetIncrease#Get.1]::[json.item_const.item_1074.RicochetMaxTimes#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1074_des": {
+      "table": "itemlocalize",
+      "key": "Item1074_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1074_des",
+      "cells": {
+        "format": "[:[item_format#deal_bounce]::[json.item_const.item_1074.BaseATK#Get.0:P]:]\r\n[:[item_format#bonus_bounce]::[json.item_const.item_1074.RicochetIncrease#Get.0]::[json.item_const.item_1074.RicochetMaxTimes#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1074_name": {
+      "table": "itemlocalize",
+      "key": "Item1074_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1074_name",
+      "cells": {
+        "format": "[item_format#1074]"
+      }
+    },
+    "itemlocalize#key:Item1075-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1075-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1075-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_random]::[json.item_const.item_1075.PassiveStack#Get.1]::[keyword#308]:]\r\n[:[item_format#set_countdown]::[json.item_const.item_1075.CountDown#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1075_des": {
+      "table": "itemlocalize",
+      "key": "Item1075_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1075_des",
+      "cells": {
+        "format": "[:[item_format#inflict_random]::[json.item_const.item_1075.PassiveStack#Get.0]::[keyword#308]:]\r\n[:[item_format#set_countdown]::[json.item_const.item_1075.CountDown#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1075_name": {
+      "table": "itemlocalize",
+      "key": "Item1075_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1075_name",
+      "cells": {
+        "format": "[item_format#1075]"
+      }
+    },
+    "itemlocalize#key:Item1076-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1076-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1076-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_random]::[json.item_const.item_1076.BaseATK#Get.1:P]:]\r\n[:[item_format#inflict_all]::[json.item_const.item_1076.PassiveInflict#Get.1]::[keyword#318]:]\r\n"
+      }
+    },
+    "itemlocalize#key:Item1076_des": {
+      "table": "itemlocalize",
+      "key": "Item1076_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1076_des",
+      "cells": {
+        "format": "[:[item_format#deal_random]::[json.item_const.item_1076.BaseATK#Get.0:P]:]\r\n[:[item_format#inflict_all]::[json.item_const.item_1076.PassiveInflict#Get.0]::[keyword#318]:]"
+      }
+    },
+    "itemlocalize#key:Item1076_name": {
+      "table": "itemlocalize",
+      "key": "Item1076_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1076_name",
+      "cells": {
+        "format": "[item_format#1076]"
+      }
+    },
+    "itemlocalize#key:Item1077-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1077-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1077-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1077.BaseATK#Get.1:P]:]\r\n[:[item_format#inflict_all]::[json.item_const.item_1077.Passive.Stack#Get.1]::[keyword#318]:]"
+      }
+    },
+    "itemlocalize#key:Item1077_des": {
+      "table": "itemlocalize",
+      "key": "Item1077_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1077_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1077.BaseATK#Get.0:P]:]\r\n[:[item_format#inflict_all]::[json.item_const.item_1077.Passive.Stack#Get.0]::[keyword#318]:]"
+      }
+    },
+    "itemlocalize#key:Item1077_name": {
+      "table": "itemlocalize",
+      "key": "Item1077_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1077_name",
+      "cells": {
+        "format": "[item_format#1077]"
+      }
+    },
+    "itemlocalize#key:Item1078-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1078-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1078-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_death_blastser]::[json.item_const.item_1078.BaseATK#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1078_des": {
+      "table": "itemlocalize",
+      "key": "Item1078_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1078_des",
+      "cells": {
+        "format": "[:[item_format#deal_death_blastser]::[json.item_const.item_1078.BaseATK#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1078_name": {
+      "table": "itemlocalize",
+      "key": "Item1078_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1078_name",
+      "cells": {
+        "format": "[item_format#1078]"
+      }
+    },
+    "itemlocalize#key:Item1079-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1079-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1079-1_des",
+      "cells": {
+        "format": "[:[item_format#add_random]::[json.item_const.item_1079.ItemAmount#Get.1]::[general#epic]:]"
+      }
+    },
+    "itemlocalize#key:Item1079_des": {
+      "table": "itemlocalize",
+      "key": "Item1079_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1079_des",
+      "cells": {
+        "format": "[:[item_format#add_random]::[json.item_const.item_1079.ItemAmount#Get.0]::[general#epic]:]"
+      }
+    },
+    "itemlocalize#key:Item1079_name": {
+      "table": "itemlocalize",
+      "key": "Item1079_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1079_name",
+      "cells": {
+        "format": "[item_format#1079]"
+      }
+    },
+    "itemlocalize#key:Item1080-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1080-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1080-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1080.PassiveStack#Get.1]::[keyword#305]:]"
+      }
+    },
+    "itemlocalize#key:Item1080_des": {
+      "table": "itemlocalize",
+      "key": "Item1080_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1080_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1080.PassiveStack#Get.0]::[keyword#305]:]"
+      }
+    },
+    "itemlocalize#key:Item1080_name": {
+      "table": "itemlocalize",
+      "key": "Item1080_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1080_name",
+      "cells": {
+        "format": "[item_format#1080]"
+      }
+    },
+    "itemlocalize#key:Item1081-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1081-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1081-1_des",
+      "cells": {
+        "format": "[:[item_format#increase_crit_rate]::[json.keyword_const.buff_236.Stat.Percent:P]::[json.item_const.item_1081.Passive.Stack#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1081_des": {
+      "table": "itemlocalize",
+      "key": "Item1081_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1081_des",
+      "cells": {
+        "format": "[:[item_format#increase_crit_rate]::[json.keyword_const.buff_236.Stat.Percent:P]::[json.item_const.item_1081.Passive.Stack#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1081_name": {
+      "table": "itemlocalize",
+      "key": "Item1081_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1081_name",
+      "cells": {
+        "format": "[item_format#1081]"
+      }
+    },
+    "itemlocalize#key:Item1082-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1082-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1082-1_des",
+      "cells": {
+        "format": "[:[item_format#increase_crit_damage]::[json.item_const.item_1082.BaseCRD#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1082_des": {
+      "table": "itemlocalize",
+      "key": "Item1082_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1082_des",
+      "cells": {
+        "format": "[:[item_format#increase_crit_damage]::[json.item_const.item_1082.BaseCRD#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1082_name": {
+      "table": "itemlocalize",
+      "key": "Item1082_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1082_name",
+      "cells": {
+        "format": "[item_format#1082]"
+      }
+    },
+    "itemlocalize#key:Item1083-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1083-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1083-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_furthest]::[json.item_const.item_1083.BaseATK#Get.1:P]:]\r\n[:[item_format#inflict_furthest]::[json.item_const.item_1083.PassiveStack#Get.1]::[keyword#315]:]"
+      }
+    },
+    "itemlocalize#key:Item1083_des": {
+      "table": "itemlocalize",
+      "key": "Item1083_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1083_des",
+      "cells": {
+        "format": "[:[item_format#deal_furthest]::[json.item_const.item_1083.BaseATK#Get.0:P]:]\r\n[:[item_format#inflict_furthest]::[json.item_const.item_1083.PassiveStack#Get.0]::[keyword#315]:]"
+      }
+    },
+    "itemlocalize#key:Item1083_name": {
+      "table": "itemlocalize",
+      "key": "Item1083_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1083_name",
+      "cells": {
+        "format": "[item_format#1083]"
+      }
+    },
+    "itemlocalize#key:Item1084-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1084-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1084-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_furthest]::[json.item_const.item_1084.PassiveStack#Get.1]::[keyword#305]:]"
+      }
+    },
+    "itemlocalize#key:Item1084_des": {
+      "table": "itemlocalize",
+      "key": "Item1084_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1084_des",
+      "cells": {
+        "format": "[:[item_format#inflict_furthest]::[json.item_const.item_1084.PassiveStack#Get.0]::[keyword#305]:]"
+      }
+    },
+    "itemlocalize#key:Item1084_name": {
+      "table": "itemlocalize",
+      "key": "Item1084_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1084_name",
+      "cells": {
+        "format": "[item_format#1084]"
+      }
+    },
+    "itemlocalize#key:Item1085-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1085-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1085-1_des",
+      "cells": {
+        "format": "[:[item_format#all_skip_attack]::[json.item_const.item_1085.EnemyTurn#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1085_des": {
+      "table": "itemlocalize",
+      "key": "Item1085_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1085_des",
+      "cells": {
+        "format": "[:[item_format#all_skip_attack]::[json.item_const.item_1085.EnemyTurn#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1085_name": {
+      "table": "itemlocalize",
+      "key": "Item1085_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1085_name",
+      "cells": {
+        "format": "[item_format#1085]"
+      }
+    },
+    "itemlocalize#key:Item1086-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1086-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1086-1_des",
+      "cells": {
+        "format": "[:[item_format#heal_hp_each_buff]::[keyword#204]::[json.item_const.item_1086.HealPerStack.Stat.Percent#Get.1:P]::[icon#currenthealth]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1086.Gain.Passive.Stack#Get.1]::[keyword#206]:]"
+      }
+    },
+    "itemlocalize#key:Item1086_des": {
+      "table": "itemlocalize",
+      "key": "Item1086_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1086_des",
+      "cells": {
+        "format": "[:[item_format#heal_hp_each_buff]::[keyword#204]::[json.item_const.item_1086.HealPerStack.Stat.Percent#Get.0:P]::[icon#currenthealth]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1086.Gain.Passive.Stack#Get.0]::[keyword#206]:]"
+      }
+    },
+    "itemlocalize#key:Item1086_name": {
+      "table": "itemlocalize",
+      "key": "Item1086_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1086_name",
+      "cells": {
+        "format": "[item_format#1086]"
+      }
+    },
+    "itemlocalize#key:Item1087-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1087-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1087-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_each_attack]::[json.item_const.item_1087.PassiveStack#Get.1]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1087_des": {
+      "table": "itemlocalize",
+      "key": "Item1087_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1087_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_each_attack]::[json.item_const.item_1087.PassiveStack#Get.0]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1087_name": {
+      "table": "itemlocalize",
+      "key": "Item1087_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1087_name",
+      "cells": {
+        "format": "[item_format#1087]"
+      }
+    },
+    "itemlocalize#key:Item1088-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1088-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1088-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block_defense]::[icon#defense]::[json.item_const.item_1088.BaseDEF#Get.1:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1088_des": {
+      "table": "itemlocalize",
+      "key": "Item1088_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1088_des",
+      "cells": {
+        "format": "[:[item_format#gain_block_defense]::[icon#defense]::[json.item_const.item_1088.BaseDEF#Get.0:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1088_name": {
+      "table": "itemlocalize",
+      "key": "Item1088_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1088_name",
+      "cells": {
+        "format": "[item_format#1088]"
+      }
+    },
+    "itemlocalize#key:Item1089-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1089-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1089-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1089.PassiveStack#Get.1]::[keyword#204]:]\r\n[:[item_format#gain_evasion_no_block]::[keyword#102]::[json.item_const.item_1089.PassiveStackInstead#Get.1]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1089_des": {
+      "table": "itemlocalize",
+      "key": "Item1089_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1089_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1089.PassiveStack#Get.0]::[keyword#204]:]\r\n[:[item_format#gain_evasion_no_block]::[keyword#102]::[json.item_const.item_1089.PassiveStackInstead#Get.0]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1089_name": {
+      "table": "itemlocalize",
+      "key": "Item1089_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1089_name",
+      "cells": {
+        "format": "[item_format#1089]"
+      }
+    },
+    "itemlocalize#key:Item1090-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1090-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1090-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_lowest]::[json.item_const.item_1090.BaseATK#Get.1:P]::[keyword#103]::[icon#currenthealth]:]\r\n[:[item_format#gain_buff_when_kil]::[json.item_const.item_1090.Passive.Stack#Get.1]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1090_des": {
+      "table": "itemlocalize",
+      "key": "Item1090_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1090_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_lowest]::[json.item_const.item_1090.BaseATK#Get.0:P]::[keyword#103]::[icon#currenthealth]:]\r\n[:[item_format#gain_buff_when_kil]::[json.item_const.item_1090.Passive.Stack#Get.0]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1090_name": {
+      "table": "itemlocalize",
+      "key": "Item1090_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1090_name",
+      "cells": {
+        "format": "[item_format#1090]"
+      }
+    },
+    "itemlocalize#key:Item1091-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1091-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1091-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1091.BaseATK#Get.1:P]:]\r\n[:[item_format#inflict_nearest]::[json.item_const.item_1091.PassiveStack#Get.1]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1091_des": {
+      "table": "itemlocalize",
+      "key": "Item1091_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1091_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1091.BaseATK#Get.0:P]:]\r\n[:[item_format#inflict_nearest]::[json.item_const.item_1091.PassiveStack#Get.0]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1091_name": {
+      "table": "itemlocalize",
+      "key": "Item1091_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1091_name",
+      "cells": {
+        "format": "[item_format#1091]"
+      }
+    },
+    "itemlocalize#key:Item1092-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1092-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1092-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_furthest]::[json.item_const.item_1092.BaseATK#Get.1:P]:]\r\n[:[item_format#inflict_furthest]::[json.item_const.item_1092.PassiveStack#Get.1]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1092_des": {
+      "table": "itemlocalize",
+      "key": "Item1092_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1092_des",
+      "cells": {
+        "format": "[:[item_format#deal_furthest]::[json.item_const.item_1092.BaseATK#Get.0:P]:]\r\n[:[item_format#inflict_furthest]::[json.item_const.item_1092.PassiveStack#Get.0]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1092_name": {
+      "table": "itemlocalize",
+      "key": "Item1092_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1092_name",
+      "cells": {
+        "format": "[item_format#1092]"
+      }
+    },
+    "itemlocalize#key:Item1093-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1093-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1093-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1093.BaseATK#Get.1:P]:]\r\n[:[item_format#inflict_nearest]::[json.item_const.item_1093.Passive.Stack#Get.1]::[keyword#319]:]"
+      }
+    },
+    "itemlocalize#key:Item1093_des": {
+      "table": "itemlocalize",
+      "key": "Item1093_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1093_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1093.BaseATK#Get.0:P]:]\r\n[:[item_format#inflict_nearest]::[json.item_const.item_1093.Passive.Stack#Get.0]::[keyword#319]:]"
+      }
+    },
+    "itemlocalize#key:Item1093_name": {
+      "table": "itemlocalize",
+      "key": "Item1093_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1093_name",
+      "cells": {
+        "format": "[item_format#1093]"
+      }
+    },
+    "itemlocalize#key:Item1094-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1094-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1094-1_des",
+      "cells": {
+        "format": "[:[item_format#tripple_stat_all]::[keyword#301]:]\r\n[:[item_format#max_stack_effect]::[json.item_const.item_1094.MaxGain#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1094_des": {
+      "table": "itemlocalize",
+      "key": "Item1094_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1094_des",
+      "cells": {
+        "format": "[:[item_format#double_stat_nearest]::[keyword#301]:]\r\n[:[item_format#max_stack_effect]::[json.item_const.item_1094.MaxGain#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1094_name": {
+      "table": "itemlocalize",
+      "key": "Item1094_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1094_name",
+      "cells": {
+        "format": "[item_format#1094]"
+      }
+    },
+    "itemlocalize#key:Item1095-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1095-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1095-1_des",
+      "cells": {
+        "format": "[:[item_format#remove_buff_self]::[keyword#301]:]\r\n[:[item_format#heal_not_buff]::[keyword#301]::[json.item_const.item_1095.BaseHA#Get.1:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1095_des": {
+      "table": "itemlocalize",
+      "key": "Item1095_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1095_des",
+      "cells": {
+        "format": "[:[item_format#remove_buff_self]::[keyword#301]:]\r\n[:[item_format#heal_not_buff]::[keyword#301]::[json.item_const.item_1095.BaseHA#Get.0:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1095_name": {
+      "table": "itemlocalize",
+      "key": "Item1095_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1095_name",
+      "cells": {
+        "format": "[item_format#1095]"
+      }
+    },
+    "itemlocalize#key:Item1096-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1096-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1096-1_des",
+      "cells": {
+        "format": "[:[item_format#weapon_item_effect]::[icon#attack]::[json.item_const.item_1096.PassiveStack]::[keyword#503]:]"
+      }
+    },
+    "itemlocalize#key:Item1096_des": {
+      "table": "itemlocalize",
+      "key": "Item1096_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1096_des",
+      "cells": {
+        "format": "[:[item_format#wood_item_effect]::[icon#wood]::[icon#attack]::[json.item_const.item_1096.PassiveStack]::[keyword#503]:]"
+      }
+    },
+    "itemlocalize#key:Item1096_name": {
+      "table": "itemlocalize",
+      "key": "Item1096_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1096_name",
+      "cells": {
+        "format": "[item_format#1096]"
+      }
+    },
+    "itemlocalize#key:Item1097-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1097-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1097-1_des",
+      "cells": {
+        "format": "[:[item_format#break_block]::[json.item_const.item_1097.Stat.ReducePercent#Get.1:P]::[keyword#102]:]\r\n[:[item_format#no_block_deal_nearest]::[keyword#102]::[json.item_const.item_1097.BaseATK#Get.1:P]::[json.item_const.item_1097.Passive.Stack#Get.1]::[keyword#321]:]"
+      }
+    },
+    "itemlocalize#key:Item1097_des": {
+      "table": "itemlocalize",
+      "key": "Item1097_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1097_des",
+      "cells": {
+        "format": "[:[item_format#break_block]::[json.item_const.item_1097.Stat.ReducePercent#Get.0:P]::[keyword#102]:]\r\n[:[item_format#no_block_deal_nearest]::[keyword#102]::[json.item_const.item_1097.BaseATK#Get.0:P]::[json.item_const.item_1097.Passive.Stack#Get.0]::[keyword#321]:]"
+      }
+    },
+    "itemlocalize#key:Item1097_name": {
+      "table": "itemlocalize",
+      "key": "Item1097_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1097_name",
+      "cells": {
+        "format": "[item_format#1097]"
+      }
+    },
+    "itemlocalize#key:Item1098-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1098-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1098-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_furthest_times]::[json.item_const.item_1098.BaseATK:P]::[json.item_const.item_1098.AttackTimes#Get.1]:]\r\n[:[item_format#inflict_each_attack]::[json.item_const.item_1098.Passive.Stack#Get.1]::[keyword#321]:]\r\n[:[item_format#no_block_crit]::[keyword#102]::[json.item_const.item_1098.Effect.Stat.Amount#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1098_des": {
+      "table": "itemlocalize",
+      "key": "Item1098_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1098_des",
+      "cells": {
+        "format": "[:[item_format#deal_furthest_times]::[json.item_const.item_1098.BaseATK:P]::[json.item_const.item_1098.AttackTimes#Get.0]:]\r\n[:[item_format#inflict_each_attack]::[json.item_const.item_1098.Passive.Stack#Get.0]::[keyword#321]:]\r\n[:[item_format#no_block_crit]::[keyword#102]::[json.item_const.item_1098.Effect.Stat.Amount#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1098_name": {
+      "table": "itemlocalize",
+      "key": "Item1098_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1098_name",
+      "cells": {
+        "format": "[item_format#1098]"
+      }
+    },
+    "itemlocalize#key:Item1099-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1099-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1099-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1099.BaseATK#Get.1:P]:]\r\n[:[item_format#heal_buff_enemy]::[keyword#318]::[json.item_const.item_1099.Passive.HealPerStack.Percent#Get.1:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1099_des": {
+      "table": "itemlocalize",
+      "key": "Item1099_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1099_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1099.BaseATK#Get.0:P]:]\r\n[:[item_format#heal_buff_enemy]::[keyword#318]::[json.item_const.item_1099.Passive.HealPerStack.Percent#Get.0:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1099_name": {
+      "table": "itemlocalize",
+      "key": "Item1099_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1099_name",
+      "cells": {
+        "format": "[item_format#1099]"
+      }
+    },
+    "itemlocalize#key:Item1100-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1100-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1100-1_des",
+      "cells": {
+        "format": "[:[item_format#garrote_wire]::[icon#currenthealth]::[json.item_const.item_1100.Passive.Timer#Get.1]::[json.keyword_const.debuff_320.PercentHP:P]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1100_des": {
+      "table": "itemlocalize",
+      "key": "Item1100_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1100_des",
+      "cells": {
+        "format": "[:[item_format#garrote_wire]::[icon#currenthealth]::[json.item_const.item_1100.Passive.Timer#Get.0]::[json.keyword_const.debuff_320.PercentHP:P]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1100_name": {
+      "table": "itemlocalize",
+      "key": "Item1100_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1100_name",
+      "cells": {
+        "format": "[item_format#1100]"
+      }
+    },
+    "itemlocalize#key:Item1101-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1101-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1101-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_lowest]::[json.item_const.item_1101.BaseATK#Get.1:P]::[icon#currenthealth]:]\r\n[:[item_format#gain_use_when_kil]::[json.item_const.item_1101.AdditionalATK#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1101_des": {
+      "table": "itemlocalize",
+      "key": "Item1101_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1101_des",
+      "cells": {
+        "format": "[:[item_format#deal_lowest]::[json.item_const.item_1101.BaseATK#Get.0:P]::[icon#currenthealth]:]\r\n[:[item_format#gain_use_when_kil]::[json.item_const.item_1101.AdditionalATK#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1101_name": {
+      "table": "itemlocalize",
+      "key": "Item1101_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1101_name",
+      "cells": {
+        "format": "[item_format#1101]"
+      }
+    },
+    "itemlocalize#key:Item1102-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1102-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1102-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_nearest]::[json.item_const.item_1102.BaseATK#Get.1:P]::[keyword#103]:]\r\n[:[item_format#double_stat_its]::[keyword#318]:]"
+      }
+    },
+    "itemlocalize#key:Item1102_des": {
+      "table": "itemlocalize",
+      "key": "Item1102_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1102_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_nearest]::[json.item_const.item_1102.BaseATK#Get.0:P]::[keyword#103]:]\r\n[:[item_format#double_stat_its]::[keyword#318]:]"
+      }
+    },
+    "itemlocalize#key:Item1102_name": {
+      "table": "itemlocalize",
+      "key": "Item1102_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1102_name",
+      "cells": {
+        "format": "[item_format#1102]"
+      }
+    },
+    "itemlocalize#key:Item1103-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1103-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1103-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1103.BaseDEF#Get.1:P]::[keyword#102]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1103.PassiveStack#Get.1]::[keyword#208]:]"
+      }
+    },
+    "itemlocalize#key:Item1103_des": {
+      "table": "itemlocalize",
+      "key": "Item1103_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1103_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1103.BaseDEF#Get.0:P]::[keyword#102]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1103.PassiveStack#Get.0]::[keyword#208]:]"
+      }
+    },
+    "itemlocalize#key:Item1103_name": {
+      "table": "itemlocalize",
+      "key": "Item1103_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1103_name",
+      "cells": {
+        "format": "[item_format#1103]"
+      }
+    },
+    "itemlocalize#key:Item1104-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1104-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1104-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_nearest]::[json.item_const.item_1104.PassiveStack#Get.1]::[keyword#306]:]"
+      }
+    },
+    "itemlocalize#key:Item1104_des": {
+      "table": "itemlocalize",
+      "key": "Item1104_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1104_des",
+      "cells": {
+        "format": "[:[item_format#inflict_nearest]::[json.item_const.item_1104.PassiveStack#Get.0]::[keyword#306]:]"
+      }
+    },
+    "itemlocalize#key:Item1104_name": {
+      "table": "itemlocalize",
+      "key": "Item1104_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1104_name",
+      "cells": {
+        "format": "[item_format#1104]"
+      }
+    },
+    "itemlocalize#key:Item1105-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1105-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1105-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_claw_more]::[json.item_const.item_1105.TokenAmount]::[item#1105]::[json.item_const.item_1023.ChanceGain:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1105_des": {
+      "table": "itemlocalize",
+      "key": "Item1105_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1105_des",
+      "cells": {
+        "format": "[:[item_format#gain_claw]::[json.item_const.item_1105.TokenAmount]::[item#1105]:]"
+      }
+    },
+    "itemlocalize#key:Item1105_name": {
+      "table": "itemlocalize",
+      "key": "Item1105_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1105_name",
+      "cells": {
+        "format": "[item_format#1105]"
+      }
+    },
+    "itemlocalize#key:Item1106-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1106-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1106-1_des",
+      "cells": {
+        "format": "[:[item_format#tripple_stat]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1106_des": {
+      "table": "itemlocalize",
+      "key": "Item1106_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1106_des",
+      "cells": {
+        "format": "[:[item_format#double_stat]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1106_name": {
+      "table": "itemlocalize",
+      "key": "Item1106_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1106_name",
+      "cells": {
+        "format": "[item_format#1106]"
+      }
+    },
+    "itemlocalize#key:Item1107-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1107-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1107-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block_item_grab]::[json.item_const.item_1107.BaseDEF#Get.1:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1107_des": {
+      "table": "itemlocalize",
+      "key": "Item1107_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1107_des",
+      "cells": {
+        "format": "[:[item_format#gain_block_item_grab]::[json.item_const.item_1107.BaseDEF#Get.0:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1107_name": {
+      "table": "itemlocalize",
+      "key": "Item1107_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1107_name",
+      "cells": {
+        "format": "[item_format#1107]"
+      }
+    },
+    "itemlocalize#key:Item1108-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1108-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1108-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1108.BaseATK#Get.1:P]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1108.PassiveStack#Get.1]::[keyword#208]:]"
+      }
+    },
+    "itemlocalize#key:Item1108_des": {
+      "table": "itemlocalize",
+      "key": "Item1108_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1108_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1108.BaseATK#Get.0:P]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1108.PassiveStack#Get.0]::[keyword#208]:]"
+      }
+    },
+    "itemlocalize#key:Item1108_name": {
+      "table": "itemlocalize",
+      "key": "Item1108_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1108_name",
+      "cells": {
+        "format": "[item_format#1108]"
+      }
+    },
+    "itemlocalize#key:Item1109-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1109-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1109-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1109.BaseDEF#Get.1:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1109_des": {
+      "table": "itemlocalize",
+      "key": "Item1109_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1109_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1109.BaseDEF#Get.0:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1109_name": {
+      "table": "itemlocalize",
+      "key": "Item1109_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1109_name",
+      "cells": {
+        "format": "[item_format#1109]"
+      }
+    },
+    "itemlocalize#key:Item1110-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1110-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1110-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1110.PassiveStack#Get.1]::[keyword#203]:]"
+      }
+    },
+    "itemlocalize#key:Item1110_des": {
+      "table": "itemlocalize",
+      "key": "Item1110_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1110_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1110.PassiveStack#Get.0]::[keyword#203]:]"
+      }
+    },
+    "itemlocalize#key:Item1110_name": {
+      "table": "itemlocalize",
+      "key": "Item1110_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1110_name",
+      "cells": {
+        "format": "[item_format#1110]"
+      }
+    },
+    "itemlocalize#key:Item1111-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1111-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1111-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1111.BaseDEF#Get.1:P]::[keyword#102]:]\r\n[:[item_format#gain_effect_every_defense]::[json.item_const.item_1111.PassiveStack#Get.1]::[keyword#203]::[json.item_const.item_1111.AmountRequire]::[icon#defense]:]"
+      }
+    },
+    "itemlocalize#key:Item1111_des": {
+      "table": "itemlocalize",
+      "key": "Item1111_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1111_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1111.BaseDEF#Get.0:P]::[keyword#102]:]\r\n[:[item_format#gain_effect_every_defense]::[json.item_const.item_1111.PassiveStack#Get.0]::[keyword#203]::[json.item_const.item_1111.AmountRequire]::[icon#defense]:]"
+      }
+    },
+    "itemlocalize#key:Item1111_name": {
+      "table": "itemlocalize",
+      "key": "Item1111_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1111_name",
+      "cells": {
+        "format": "[item_format#1111]"
+      }
+    },
+    "itemlocalize#key:Item1112-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1112-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1112-1_des",
+      "cells": {
+        "format": "[:[item_format#all_skip_block]::[keyword#102]::[json.item_const.item_1112.EnemyTurn#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1112_des": {
+      "table": "itemlocalize",
+      "key": "Item1112_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1112_des",
+      "cells": {
+        "format": "[:[item_format#all_skip_block]::[keyword#102]::[json.item_const.item_1112.EnemyTurn#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1112_name": {
+      "table": "itemlocalize",
+      "key": "Item1112_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1112_name",
+      "cells": {
+        "format": "[item_format#1112]"
+      }
+    },
+    "itemlocalize#key:Item1113-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1113-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1113-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1113.BaseATK#Get.1:P]::[json.item_const.item_1113.AttackTimes]:]\r\n[:[item_format#for_many_buff_attack]::[json.item_const.item_1113.Passive.AdditionalAttackPerStack#Get.1]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1113_des": {
+      "table": "itemlocalize",
+      "key": "Item1113_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1113_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1113.BaseATK#Get.0:P]::[json.item_const.item_1113.AttackTimes]:]\r\n[:[item_format#for_many_buff_attack]::[json.item_const.item_1113.Passive.AdditionalAttackPerStack#Get.0]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1113_name": {
+      "table": "itemlocalize",
+      "key": "Item1113_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1113_name",
+      "cells": {
+        "format": "[item_format#1113]"
+      }
+    },
+    "itemlocalize#key:Item1114-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1114-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1114-1_des",
+      "cells": {
+        "format": "[:[item_format#heal_effect_deal]::[keyword#318]::[json.item_const.item_1114.BaseHA#Get.1:P]::[json.item_const.item_1114.BaseHA#Get.1:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1114_des": {
+      "table": "itemlocalize",
+      "key": "Item1114_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1114_des",
+      "cells": {
+        "format": "[:[item_format#heal_effect_deal]::[keyword#318]::[json.item_const.item_1114.BaseHA#Get.0:P]::[json.item_const.item_1114.BaseHA#Get.0:P]::[icon#currenthealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1114_name": {
+      "table": "itemlocalize",
+      "key": "Item1114_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1114_name",
+      "cells": {
+        "format": "[item_format#1114]"
+      }
+    },
+    "itemlocalize#key:Item1115-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1115-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1115-1_des",
+      "cells": {
+        "format": "[:[item_format#convert_health_block]::[json.item_const.item_1115.HealthPercentConvert#Get.1:P]::[icon#currenthealth]::[keyword#102]::[json.item_const.item_1115.Ratio1#Get.1]::[json.item_const.item_1115.Ratio2#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1115_des": {
+      "table": "itemlocalize",
+      "key": "Item1115_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1115_des",
+      "cells": {
+        "format": "[:[item_format#convert_health_block]::[json.item_const.item_1115.HealthPercentConvert#Get.0:P]::[icon#currenthealth]::[keyword#102]::[json.item_const.item_1115.Ratio1#Get.0]::[json.item_const.item_1115.Ratio2#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1115_name": {
+      "table": "itemlocalize",
+      "key": "Item1115_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1115_name",
+      "cells": {
+        "format": "[item_format#1115]"
+      }
+    },
+    "itemlocalize#key:Item1116-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1116-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1116-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1116.BaseDEF#Get.1:P]::[keyword#102]:]\r\n[:[item_format#deal_nearest_block]::[json.item_const.item_1116.DamageByBlock#Get.1:P]::[keyword#102]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1116_des": {
+      "table": "itemlocalize",
+      "key": "Item1116_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1116_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1116.BaseDEF#Get.0:P]::[keyword#102]:]\r\n[:[item_format#deal_nearest_block]::[json.item_const.item_1116.DamageByBlock#Get.0:P]::[keyword#102]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1116_name": {
+      "table": "itemlocalize",
+      "key": "Item1116_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1116_name",
+      "cells": {
+        "format": "[item_format#1116]"
+      }
+    },
+    "itemlocalize#key:Item1117-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1117-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1117-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1117.PassiveStack#Get.1]::[keyword#208]:]"
+      }
+    },
+    "itemlocalize#key:Item1117_des": {
+      "table": "itemlocalize",
+      "key": "Item1117_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1117_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1117.PassiveStack#Get.0]::[keyword#208]:]"
+      }
+    },
+    "itemlocalize#key:Item1117_name": {
+      "table": "itemlocalize",
+      "key": "Item1117_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1117_name",
+      "cells": {
+        "format": "[item_format#1117]"
+      }
+    },
+    "itemlocalize#key:Item1118-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1118-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1118-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1118.BaseATK#Get.1:P]:]\r\n[:[item_format#inflict_nearest_per_buff]::[keyword#201]::[json.item_const.item_1118.PassiveStack#Get.1]::[keyword#306]:]"
+      }
+    },
+    "itemlocalize#key:Item1118_des": {
+      "table": "itemlocalize",
+      "key": "Item1118_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1118_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1118.BaseATK#Get.0:P]:]\r\n[:[item_format#inflict_nearest_per_buff]::[keyword#201]::[json.item_const.item_1118.PassiveStack#Get.0]::[keyword#306]:]"
+      }
+    },
+    "itemlocalize#key:Item1118_name": {
+      "table": "itemlocalize",
+      "key": "Item1118_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1118_name",
+      "cells": {
+        "format": "[item_format#1118]"
+      }
+    },
+    "itemlocalize#key:Item1119-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1119-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1119-1_des",
+      "cells": {
+        "format": "[:[item_format#duplicate_item]::[json.item_const.item_1119.ItemAmount#Get.1]::[keyword#501]:]"
+      }
+    },
+    "itemlocalize#key:Item1119_des": {
+      "table": "itemlocalize",
+      "key": "Item1119_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1119_des",
+      "cells": {
+        "format": "[:[item_format#duplicate_item]::[json.item_const.item_1119.ItemAmount#Get.0]::[keyword#501]:]"
+      }
+    },
+    "itemlocalize#key:Item1119_name": {
+      "table": "itemlocalize",
+      "key": "Item1119_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1119_name",
+      "cells": {
+        "format": "[item_format#1119]"
+      }
+    },
+    "itemlocalize#key:Item1120-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1120-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1120-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_double_block_lost_hp]::[keyword#102]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1120_des": {
+      "table": "itemlocalize",
+      "key": "Item1120_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1120_des",
+      "cells": {
+        "format": "[:[item_format#gain_block_lost_hp]::[keyword#102]::[icon#maxhealth]:]"
+      }
+    },
+    "itemlocalize#key:Item1120_name": {
+      "table": "itemlocalize",
+      "key": "Item1120_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1120_name",
+      "cells": {
+        "format": "[item_format#1120]"
+      }
+    },
+    "itemlocalize#key:Item1121-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1121-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1121-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1121.BaseATK:P]:]\r\n[:[item_format#gain_atk_when_kil]::[json.item_const.item_1121.ATKPercentSteal#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1121_des": {
+      "table": "itemlocalize",
+      "key": "Item1121_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1121_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1121.BaseATK:P]:]\r\n[:[item_format#gain_atk_when_kil]::[json.item_const.item_1121.ATKPercentSteal#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1121_name": {
+      "table": "itemlocalize",
+      "key": "Item1121_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1121_name",
+      "cells": {
+        "format": "[item_format#1121]"
+      }
+    },
+    "itemlocalize#key:Item1122-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1122-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1122-1_des",
+      "cells": {
+        "format": "[:[item_format#celestial_amor]::[json.item_const.item_1122.BaseDEF#Get.1:P]::[keyword#102]::[icon#currenthealth]::[json.item_const.item_1122.HealthBelow1#Get.1:P]::[icon#maxhealth]::[json.item_const.item_1122.PassiveStack1]::[keyword#203]::[json.item_const.item_1122.HealthBelow2#Get.1:P]::[json.item_const.item_1122.PassiveStack2]::[keyword#208]::[json.item_const.item_1122.HealthBelow3#Get.1:P]::[json.item_const.item_1122.PassiveStack3]::[keyword#213]:]"
+      }
+    },
+    "itemlocalize#key:Item1122_des": {
+      "table": "itemlocalize",
+      "key": "Item1122_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1122_des",
+      "cells": {
+        "format": "[:[item_format#celestial_amor]::[json.item_const.item_1122.BaseDEF#Get.0:P]::[keyword#102]::[icon#currenthealth]::[json.item_const.item_1122.HealthBelow1#Get.0:P]::[icon#maxhealth]::[json.item_const.item_1122.PassiveStack1]::[keyword#203]::[json.item_const.item_1122.HealthBelow2#Get.0:P]::[json.item_const.item_1122.PassiveStack2]::[keyword#208]::[json.item_const.item_1122.HealthBelow3#Get.0:P]::[json.item_const.item_1122.PassiveStack3]::[keyword#213]:]"
+      }
+    },
+    "itemlocalize#key:Item1122_name": {
+      "table": "itemlocalize",
+      "key": "Item1122_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1122_name",
+      "cells": {
+        "format": "[item_format#1122]"
+      }
+    },
+    "itemlocalize#key:Item1123-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1123-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1123-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1123.BaseATK#Get.1:P]::[json.item_const.item_1123.ATKTimesDefault]:]\r\n[:[item_format#gain_attack_permanently]::[json.item_const.item_1123.ATKTimes]:]"
+      }
+    },
+    "itemlocalize#key:Item1123_des": {
+      "table": "itemlocalize",
+      "key": "Item1123_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1123_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1123.BaseATK#Get.0:P]::[json.item_const.item_1123.ATKTimesDefault]:]\r\n[:[item_format#gain_attack_permanently]::[json.item_const.item_1123.ATKTimes]:]"
+      }
+    },
+    "itemlocalize#key:Item1123_name": {
+      "table": "itemlocalize",
+      "key": "Item1123_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1123_name",
+      "cells": {
+        "format": "[item_format#1123]"
+      }
+    },
+    "itemlocalize#key:Item1124-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1124-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1124-1_des",
+      "cells": {
+        "format": "[:[item_format#auto_use_arrow]::[icon#arrow]::[json.item_const.item_1124.AttackTimes#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1124_des": {
+      "table": "itemlocalize",
+      "key": "Item1124_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1124_des",
+      "cells": {
+        "format": "[:[item_format#auto_use_arrow]::[icon#arrow]::[json.item_const.item_1124.AttackTimes#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1124_name": {
+      "table": "itemlocalize",
+      "key": "Item1124_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1124_name",
+      "cells": {
+        "format": "[item_format#1124]"
+      }
+    },
+    "itemlocalize#key:Item1125-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1125-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1125-1_des",
+      "cells": {
+        "format": "[:[item_format#add_random]::[json.item_const.item_1125.ItemAmount#Get.1]::[general#mythic]:]"
+      }
+    },
+    "itemlocalize#key:Item1125_des": {
+      "table": "itemlocalize",
+      "key": "Item1125_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1125_des",
+      "cells": {
+        "format": "[:[item_format#add_random]::[json.item_const.item_1125.ItemAmount#Get.0]::[general#mythic]:]"
+      }
+    },
+    "itemlocalize#key:Item1125_name": {
+      "table": "itemlocalize",
+      "key": "Item1125_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1125_name",
+      "cells": {
+        "format": "[item_format#1125]"
+      }
+    },
+    "itemlocalize#key:Item1126-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1126-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1126-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1126.BaseATK:P]:]\r\n[:[item_format#item_disappear]::[json.item_const.item_1126.Turn]:]"
+      }
+    },
+    "itemlocalize#key:Item1126_des": {
+      "table": "itemlocalize",
+      "key": "Item1126_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1126_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1126.BaseATK:P]:]\r\n[:[item_format#item_disappear]::[json.item_const.item_1126.Turn]:]"
+      }
+    },
+    "itemlocalize#key:Item1126_name": {
+      "table": "itemlocalize",
+      "key": "Item1126_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1126_name",
+      "cells": {
+        "format": "[item_format#1126]"
+      }
+    },
+    "itemlocalize#key:Item1127-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1127-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1127-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_yourself]::[json.item_const.item_1127.StackGain]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1127_des": {
+      "table": "itemlocalize",
+      "key": "Item1127_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1127_des",
+      "cells": {
+        "format": "[:[item_format#inflict_yourself]::[json.item_const.item_1127.StackGain]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1127_name": {
+      "table": "itemlocalize",
+      "key": "Item1127_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1127_name",
+      "cells": {
+        "format": "[item_format#1127]"
+      }
+    },
+    "itemlocalize#key:Item1128-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1128-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1128-1_des",
+      "cells": {
+        "format": "[item_format#stick_item]"
+      }
+    },
+    "itemlocalize#key:Item1128_des": {
+      "table": "itemlocalize",
+      "key": "Item1128_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1128_des",
+      "cells": {
+        "format": "[item_format#stick_item]"
+      }
+    },
+    "itemlocalize#key:Item1128_name": {
+      "table": "itemlocalize",
+      "key": "Item1128_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1128_name",
+      "cells": {
+        "format": "[item_format#1128]"
+      }
+    },
+    "itemlocalize#key:Item1129-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1129-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1129-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1129.BaseDEF#Get.1:P]::[keyword#102]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1129.Passive.Stack#Get.1]::[keyword#234]:]"
+      }
+    },
+    "itemlocalize#key:Item1129_des": {
+      "table": "itemlocalize",
+      "key": "Item1129_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1129_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1129.BaseDEF#Get.0:P]::[keyword#102]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1129.Passive.Stack#Get.0]::[keyword#234]:]"
+      }
+    },
+    "itemlocalize#key:Item1129_name": {
+      "table": "itemlocalize",
+      "key": "Item1129_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1129_name",
+      "cells": {
+        "format": "[item_format#1129]"
+      }
+    },
+    "itemlocalize#key:Item1130-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1130-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1130-1_des",
+      "cells": {
+        "format": "[:[item_format#upgrade_random]::[json.item_const.item_1130.ItemCount#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1130_des": {
+      "table": "itemlocalize",
+      "key": "Item1130_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1130_des",
+      "cells": {
+        "format": "[:[item_format#upgrade_random]::[json.item_const.item_1130.ItemCount#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1130_name": {
+      "table": "itemlocalize",
+      "key": "Item1130_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1130_name",
+      "cells": {
+        "format": "[item_format#1130]"
+      }
+    },
+    "itemlocalize#key:Item1131-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1131-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1131-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1131.BaseATK#Get.1:P]::[json.item_const.item_1131.AttackTimes]:]\r\n[:[item_format#for_debuff_enemy_attack]::[keyword#318]::[json.item_const.item_1131.Passive.AdditionalAttackPerStack]:]\r\n[:[item_format#no_debuff_inflict]::[keyword#318]::[json.item_const.item_1131.Passive.Stack#Get.1]::[keyword#318]:]"
+      }
+    },
+    "itemlocalize#key:Item1131_des": {
+      "table": "itemlocalize",
+      "key": "Item1131_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1131_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1131.BaseATK#Get.0:P]::[json.item_const.item_1131.AttackTimes]:]\r\n[:[item_format#for_debuff_enemy_attack]::[keyword#318]::[json.item_const.item_1131.Passive.AdditionalAttackPerStack]:]\r\n[:[item_format#no_debuff_inflict]::[keyword#318]::[json.item_const.item_1131.Passive.Stack#Get.0]::[keyword#318]:]"
+      }
+    },
+    "itemlocalize#key:Item1131_name": {
+      "table": "itemlocalize",
+      "key": "Item1131_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1131_name",
+      "cells": {
+        "format": "[item_format#1131]"
+      }
+    },
+    "itemlocalize#key:Item1132-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1132-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1132-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_bounce]::[json.item_const.item_1132.BaseATK#Get.1:P]::[keyword#103]:]\r\n[:[item_format#inflict_each_attack]::[json.item_const.item_1132.Passive.Stack#Get.1]::[keyword#306]:]"
+      }
+    },
+    "itemlocalize#key:Item1132_des": {
+      "table": "itemlocalize",
+      "key": "Item1132_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1132_des",
+      "cells": {
+        "format": "[:[item_format#deal_pierce_bounce]::[json.item_const.item_1132.BaseATK#Get.0:P]::[keyword#103]:]\r\n[:[item_format#inflict_each_attack]::[json.item_const.item_1132.Passive.Stack#Get.0]::[keyword#306]:]"
+      }
+    },
+    "itemlocalize#key:Item1132_name": {
+      "table": "itemlocalize",
+      "key": "Item1132_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1132_name",
+      "cells": {
+        "format": "[item_format#1132]"
+      }
+    },
+    "itemlocalize#key:Item1133-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1133-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1133-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1133.Passive.StackInflict#Get.1]::[keyword#301]:]\r\n[:[item_format#inflict_yourself]::[json.item_const.item_1133.Passive.StackSuffer#Get.1]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1133_des": {
+      "table": "itemlocalize",
+      "key": "Item1133_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1133_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1133.Passive.StackInflict#Get.0]::[keyword#301]:]\r\n[:[item_format#inflict_yourself]::[json.item_const.item_1133.Passive.StackSuffer#Get.0]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1133_name": {
+      "table": "itemlocalize",
+      "key": "Item1133_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1133_name",
+      "cells": {
+        "format": "[item_format#1133]"
+      }
+    },
+    "itemlocalize#key:Item1134-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1134-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1134-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1134.BaseATK#Get.1:P]::[json.item_const.item_1134.AttackTimes#Get.1]:]\r\n[:[item_format#for_buff_attack]::[keyword#204]:]\r\n[:[item_format#gain_buff_each_crit]::[json.item_const.item_1134.Passive.StackGainPerCrit#Get.1]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1134_des": {
+      "table": "itemlocalize",
+      "key": "Item1134_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1134_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1134.BaseATK#Get.0:P]::[json.item_const.item_1134.AttackTimes#Get.0]:]\r\n[:[item_format#for_buff_attack]::[keyword#204]:]\r\n[:[item_format#gain_buff_each_crit]::[json.item_const.item_1134.Passive.StackGainPerCrit#Get.0]::[keyword#204]:]"
+      }
+    },
+    "itemlocalize#key:Item1134_name": {
+      "table": "itemlocalize",
+      "key": "Item1134_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1134_name",
+      "cells": {
+        "format": "[item_format#1134]"
+      }
+    },
+    "itemlocalize#key:Item1135-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1135-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1135-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1135.BaseATK#Get.1:P]::[json.item_const.item_1135.AttackTimes]:]"
+      }
+    },
+    "itemlocalize#key:Item1135_des": {
+      "table": "itemlocalize",
+      "key": "Item1135_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1135_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest_times]::[json.item_const.item_1135.BaseATK#Get.0:P]::[json.item_const.item_1135.AttackTimes]:]"
+      }
+    },
+    "itemlocalize#key:Item1135_name": {
+      "table": "itemlocalize",
+      "key": "Item1135_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1135_name",
+      "cells": {
+        "format": "[item_format#1135]"
+      }
+    },
+    "itemlocalize#key:Item1136-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1136-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1136-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1136.BaseATK#Get.1:P]:]\r\n[:[item_format#no_block_deal_damage]::[keyword#102]::[json.item_const.item_1136.AdvanceATK#Get.1:P]::[json.item_const.item_1136.Passive.BonusATK#Get.1:P]::[keyword#321]:]"
+      }
+    },
+    "itemlocalize#key:Item1136_des": {
+      "table": "itemlocalize",
+      "key": "Item1136_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1136_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1136.BaseATK#Get.0:P]:]\r\n[:[item_format#no_block_deal_damage]::[keyword#102]::[json.item_const.item_1136.AdvanceATK#Get.0:P]::[json.item_const.item_1136.Passive.BonusATK#Get.0:P]::[keyword#321]:]"
+      }
+    },
+    "itemlocalize#key:Item1136_name": {
+      "table": "itemlocalize",
+      "key": "Item1136_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1136_name",
+      "cells": {
+        "format": "[item_format#1136]"
+      }
+    },
+    "itemlocalize#key:Item1137-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1137-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1137-1_des",
+      "cells": {
+        "format": "[:[item_format#build_cannon_big]::[item#1137]::[item#1137]::[item#1137]:]"
+      }
+    },
+    "itemlocalize#key:Item1137_des": {
+      "table": "itemlocalize",
+      "key": "Item1137_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1137_des",
+      "cells": {
+        "format": "[:[item_format#build_cannon_small]::[item#1137]::[item#1137]::[item#1137]:]"
+      }
+    },
+    "itemlocalize#key:Item1137_name": {
+      "table": "itemlocalize",
+      "key": "Item1137_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1137_name",
+      "cells": {
+        "format": "[item_format#1137]"
+      }
+    },
+    "itemlocalize#key:Item1138-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1138-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1138-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1138.BaseATK#Get.1:P]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1138.Passive.Stack#Get.1]::[keyword#208]:]"
+      }
+    },
+    "itemlocalize#key:Item1138_des": {
+      "table": "itemlocalize",
+      "key": "Item1138_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1138_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1138.BaseATK#Get.0:P]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1138.Passive.Stack#Get.0]::[keyword#208]:]"
+      }
+    },
+    "itemlocalize#key:Item1138_name": {
+      "table": "itemlocalize",
+      "key": "Item1138_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1138_name",
+      "cells": {
+        "format": "[item_format#1138]"
+      }
+    },
+    "itemlocalize#key:Item1139-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1139-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1139-1_des",
+      "cells": {
+        "format": "[:[item_format#drop_item_upgrade]::[json.item_const.item_1139.ItemAmount]::[item#1076]:]"
+      }
+    },
+    "itemlocalize#key:Item1139_des": {
+      "table": "itemlocalize",
+      "key": "Item1139_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1139_des",
+      "cells": {
+        "format": "[:[item_format#drop_item]::[json.item_const.item_1139.ItemAmount]::[item#1076]:]"
+      }
+    },
+    "itemlocalize#key:Item1139_name": {
+      "table": "itemlocalize",
+      "key": "Item1139_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1139_name",
+      "cells": {
+        "format": "[item_format#1139]"
+      }
+    },
+    "itemlocalize#key:Item1140-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1140-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1140-1_des",
+      "cells": {
+        "format": "[:[item_format#golden_mimic]::[json.item_const.item_1140.ItemAmount#Get.1]::[json.item_const.item_1140.InventoryCapacity#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1140_des": {
+      "table": "itemlocalize",
+      "key": "Item1140_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1140_des",
+      "cells": {
+        "format": "[:[item_format#golden_mimic]::[json.item_const.item_1140.ItemAmount#Get.0]::[json.item_const.item_1140.InventoryCapacity#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1140_name": {
+      "table": "itemlocalize",
+      "key": "Item1140_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1140_name",
+      "cells": {
+        "format": "[item_format#1140]"
+      }
+    },
+    "itemlocalize#key:Item1141-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1141-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1141-1_des",
+      "cells": {
+        "format": "[:[item_format#break_block]::[json.item_const.item_1141.BlockPercent#Get.1:P]::[keyword#102]:]\r\n[:[item_format#no_block_inflict]::[keyword#102]::[json.item_const.item_1141.Passive.Stack#Get.1]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1141_des": {
+      "table": "itemlocalize",
+      "key": "Item1141_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1141_des",
+      "cells": {
+        "format": "[:[item_format#break_block]::[json.item_const.item_1141.BlockPercent#Get.0:P]::[keyword#102]:]\r\n[:[item_format#no_block_inflict]::[keyword#102]::[json.item_const.item_1141.Passive.Stack#Get.0]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1141_name": {
+      "table": "itemlocalize",
+      "key": "Item1141_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1141_name",
+      "cells": {
+        "format": "[item_format#1141]"
+      }
+    },
+    "itemlocalize#key:Item1142-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1142-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1142-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1142.BaseATK#Get.1:P]:]\r\n[:[item_format#set_stack_all]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1142_des": {
+      "table": "itemlocalize",
+      "key": "Item1142_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1142_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1142.BaseATK#Get.0:P]:]\r\n[:[item_format#set_stack_all]::[keyword#301]:]"
+      }
+    },
+    "itemlocalize#key:Item1142_name": {
+      "table": "itemlocalize",
+      "key": "Item1142_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1142_name",
+      "cells": {
+        "format": "[item_format#1142]"
+      }
+    },
+    "itemlocalize#key:Item1143-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1143-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1143-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1143.BaseDEF#Get.1:P]::[keyword#102]:]\r\n[:[item_format#less_buff_gain_block]::[json.item_const.item_1143.Condition.Passive.Stack]::[keyword#204]::[json.item_const.item_1143.AdvanceDEF#Get.1:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1143_des": {
+      "table": "itemlocalize",
+      "key": "Item1143_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1143_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1143.BaseDEF#Get.0:P]::[keyword#102]:]\r\n[:[item_format#less_buff_gain_block]::[json.item_const.item_1143.Condition.Passive.Stack]::[keyword#204]::[json.item_const.item_1143.AdvanceDEF#Get.0:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1143_name": {
+      "table": "itemlocalize",
+      "key": "Item1143_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1143_name",
+      "cells": {
+        "format": "[item_format#1143]"
+      }
+    },
+    "itemlocalize#key:Item1144-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1144-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1144-1_des",
+      "cells": {
+        "format": "[item_format#hide_item]"
+      }
+    },
+    "itemlocalize#key:Item1144_des": {
+      "table": "itemlocalize",
+      "key": "Item1144_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1144_des",
+      "cells": {
+        "format": "[item_format#hide_item]"
+      }
+    },
+    "itemlocalize#key:Item1144_name": {
+      "table": "itemlocalize",
+      "key": "Item1144_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1144_name",
+      "cells": {
+        "format": "[item_format#1144]"
+      }
+    },
+    "itemlocalize#key:Item1146-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1146-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1146-1_des",
+      "cells": {
+        "format": "[:[item_format#start_infl_all_item_big]::[keyword#504]:]"
+      }
+    },
+    "itemlocalize#key:Item1146_des": {
+      "table": "itemlocalize",
+      "key": "Item1146_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1146_des",
+      "cells": {
+        "format": "[:[item_format#start_infl_all_item_small]::[keyword#504]:]"
+      }
+    },
+    "itemlocalize#key:Item1146_name": {
+      "table": "itemlocalize",
+      "key": "Item1146_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1146_name",
+      "cells": {
+        "format": "[item_format#1146]"
+      }
+    },
+    "itemlocalize#key:Item1147-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1147-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1147-1_des",
+      "cells": {
+        "format": "[item_format#stick_touching_item]"
+      }
+    },
+    "itemlocalize#key:Item1147_des": {
+      "table": "itemlocalize",
+      "key": "Item1147_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1147_des",
+      "cells": {
+        "format": "[item_format#stick_touching_item]"
+      }
+    },
+    "itemlocalize#key:Item1147_name": {
+      "table": "itemlocalize",
+      "key": "Item1147_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1147_name",
+      "cells": {
+        "format": "[item_format#1147]"
+      }
+    },
+    "itemlocalize#key:Item1148-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1148-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1148-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_yourself]::[json.item_const.item_1148.PassiveInflict.Stack#Get.1]::[keyword#311]:]\r\n[:[item_format#for_buff_block]::[keyword#311]::[json.item_const.item_1148.BaseDEF#Get.1:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1148_des": {
+      "table": "itemlocalize",
+      "key": "Item1148_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1148_des",
+      "cells": {
+        "format": "[:[item_format#inflict_yourself]::[json.item_const.item_1148.PassiveInflict.Stack#Get.0]::[keyword#311]:]\r\n[:[item_format#for_buff_block]::[keyword#311]::[json.item_const.item_1148.BaseDEF#Get.0:P]::[keyword#102]:]"
+      }
+    },
+    "itemlocalize#key:Item1148_name": {
+      "table": "itemlocalize",
+      "key": "Item1148_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1148_name",
+      "cells": {
+        "format": "[item_format#1148]"
+      }
+    },
+    "itemlocalize#key:Item1149-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1149-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1149-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_yourself]::[json.item_const.item_1149.PassiveInflict.Stack#Get.1]::[keyword#311]:]\r\n[:[item_format#gain_buff_every_stack]::[json.item_const.item_1149.PassiveStack]::[keyword#311]::[json.item_const.item_1149.PassiveGain.Stack#Get.1]::[keyword#211]:]"
+      }
+    },
+    "itemlocalize#key:Item1149_des": {
+      "table": "itemlocalize",
+      "key": "Item1149_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1149_des",
+      "cells": {
+        "format": "[:[item_format#inflict_yourself]::[json.item_const.item_1149.PassiveInflict.Stack#Get.1]::[keyword#311]:]\r\n[:[item_format#gain_buff_every_stack]::[json.item_const.item_1149.PassiveStack]::[keyword#311]::[json.item_const.item_1149.PassiveGain.Stack#Get.0]::[keyword#211]:]\r\n"
+      }
+    },
+    "itemlocalize#key:Item1149_name": {
+      "table": "itemlocalize",
+      "key": "Item1149_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1149_name",
+      "cells": {
+        "format": "[item_format#1149]"
+      }
+    },
+    "itemlocalize#key:Item1150-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1150-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1150-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_random]::[json.item_const.item_1150.BaseATK#Get.1:P]:]\r\n[:[item_format#aether_condition]::[json.item_const.item_1150.Aether]::[keyword#255]::[keyword#311]::[keyword#311]:]"
+      }
+    },
+    "itemlocalize#key:Item1150_des": {
+      "table": "itemlocalize",
+      "key": "Item1150_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1150_des",
+      "cells": {
+        "format": "[:[item_format#deal_random]::[json.item_const.item_1150.BaseATK#Get.0:P]:]\r\n[:[item_format#aether_condition]::[json.item_const.item_1150.Aether]::[keyword#255]::[keyword#311]::[keyword#311]:]"
+      }
+    },
+    "itemlocalize#key:Item1150_name": {
+      "table": "itemlocalize",
+      "key": "Item1150_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1150_name",
+      "cells": {
+        "format": "[item_format#1150]"
+      }
+    },
+    "itemlocalize#key:Item1151-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1151-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1151-1_des",
+      "cells": {
+        "format": "[:[item_format#lightning_rod_des]::[keyword#504]::[json.item_const.item_1151.PassiveInflict.Stack#Get.1]::[keyword#311]::[keyword#504]:]"
+      }
+    },
+    "itemlocalize#key:Item1151_des": {
+      "table": "itemlocalize",
+      "key": "Item1151_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1151_des",
+      "cells": {
+        "format": "[:[item_format#lightning_rod_des]::[keyword#504]::[json.item_const.item_1151.PassiveInflict.Stack#Get.0]::[keyword#311]::[keyword#504]:]"
+      }
+    },
+    "itemlocalize#key:Item1151_name": {
+      "table": "itemlocalize",
+      "key": "Item1151_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1151_name",
+      "cells": {
+        "format": "[item_format#1151]"
+      }
+    },
+    "itemlocalize#key:Item1152-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1152-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1152-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1152.Passive.Stack#Get.1]::[keyword#311]:]\r\n[:[item_format#zeus_thunder_bolt]::[json.item_const.item_1152.PerStackATK#Get.1:P]::[keyword#311]::[keyword#311]::[keyword#311]::[json.item_const.item_1152.OtherATK#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1152_des": {
+      "table": "itemlocalize",
+      "key": "Item1152_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1152_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1152.Passive.Stack#Get.0]::[keyword#311]:]\r\n[:[item_format#zeus_thunder_bolt]::[json.item_const.item_1152.PerStackATK#Get.0:P]::[keyword#311]::[keyword#311]::[keyword#311]::[json.item_const.item_1152.OtherATK#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1152_name": {
+      "table": "itemlocalize",
+      "key": "Item1152_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1152_name",
+      "cells": {
+        "format": "[item_format#1152]"
+      }
+    },
+    "itemlocalize#key:Item1153-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1153-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1153-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1153.Passive.Stack#Get.1]::[keyword#312]:]"
+      }
+    },
+    "itemlocalize#key:Item1153_des": {
+      "table": "itemlocalize",
+      "key": "Item1153_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1153_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1153.Passive.Stack#Get.0]::[keyword#312]:]"
+      }
+    },
+    "itemlocalize#key:Item1153_name": {
+      "table": "itemlocalize",
+      "key": "Item1153_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1153_name",
+      "cells": {
+        "format": "[item_format#1153]"
+      }
+    },
+    "itemlocalize#key:Item1154-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1154-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1154-1_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.item_const.item_1154.PassiveStack]::[keyword#502]::[json.item_const.item_1154.ItemAmount]:]\r\n[:[item_format#fire_cannot_destroy]::[keyword#502]:]"
+      }
+    },
+    "itemlocalize#key:Item1154_des": {
+      "table": "itemlocalize",
+      "key": "Item1154_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1154_des",
+      "cells": {
+        "format": "[:[intent_format#inflict_effect_item]::[json.item_const.item_1154.PassiveStack]::[keyword#502]::[json.item_const.item_1154.ItemAmount]:]\r\n[:[item_format#fire_cannot_destroy]::[keyword#502]:]\r\n"
+      }
+    },
+    "itemlocalize#key:Item1154_name": {
+      "table": "itemlocalize",
+      "key": "Item1154_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1154_name",
+      "cells": {
+        "format": "[item_format#1154]"
+      }
+    },
+    "itemlocalize#key:Item1155-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1155-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1155-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1155.PassiveStack#Get.1]::[keyword#302]:]\r\n[:[item_format#convert_effect]::[keyword#205]::[keyword#302]:]"
+      }
+    },
+    "itemlocalize#key:Item1155_des": {
+      "table": "itemlocalize",
+      "key": "Item1155_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1155_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1155.PassiveStack#Get.0]::[keyword#302]:]\r\n[:[item_format#convert_effect]::[keyword#205]::[keyword#302]:]"
+      }
+    },
+    "itemlocalize#key:Item1155_name": {
+      "table": "itemlocalize",
+      "key": "Item1155_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1155_name",
+      "cells": {
+        "format": "[item_format#1155]"
+      }
+    },
+    "itemlocalize#key:Item1156-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1156-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1156-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1156.PassiveStack#Get.1]::[keyword#250]:]"
+      }
+    },
+    "itemlocalize#key:Item1156_des": {
+      "table": "itemlocalize",
+      "key": "Item1156_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1156_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1156.PassiveStack#Get.0]::[keyword#250]:]"
+      }
+    },
+    "itemlocalize#key:Item1156_name": {
+      "table": "itemlocalize",
+      "key": "Item1156_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1156_name",
+      "cells": {
+        "format": "[item_format#1156]"
+      }
+    },
+    "itemlocalize#key:Item1157-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1157-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1157-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1157.BaseATK#Get.1:P]:]\r\n[:[item_format#aether_inflict_burn]::[json.item_const.item_1157.Aether1#Get.1]::[keyword#255]::[keyword#302]::[json.item_const.item_1157.Passive1Ratio#Get.1:P]::[keyword#302]:]\r\n[:[item_format#aether_inflict_burn]::[json.item_const.item_1157.Aether2#Get.1]::[keyword#255]::[keyword#302]::[json.item_const.item_1157.Passive2Ratio#Get.1:P]::[keyword#302]:]"
+      }
+    },
+    "itemlocalize#key:Item1157_des": {
+      "table": "itemlocalize",
+      "key": "Item1157_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1157_des",
+      "cells": {
+        "format": "[:[item_format#deal_front]::[json.item_const.item_1157.BaseATK#Get.0:P]:]\r\n[:[item_format#aether_inflict_burn]::[json.item_const.item_1157.Aether1#Get.0]::[keyword#255]::[keyword#302]::[json.item_const.item_1157.Passive1Ratio#Get.0:P]::[keyword#302]:]\r\n[:[item_format#aether_inflict_burn]::[json.item_const.item_1157.Aether2#Get.0]::[keyword#255]::[keyword#302]::[json.item_const.item_1157.Passive2Ratio#Get.0:P]::[keyword#302]:]"
+      }
+    },
+    "itemlocalize#key:Item1157_name": {
+      "table": "itemlocalize",
+      "key": "Item1157_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1157_name",
+      "cells": {
+        "format": "[item_format#1157]"
+      }
+    },
+    "itemlocalize#key:Item1158-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1158-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1158-1_des",
+      "cells": {
+        "format": "[:[item_format#summon_tornado]::[json.item_const.item_1158.Round#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1158_des": {
+      "table": "itemlocalize",
+      "key": "Item1158_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1158_des",
+      "cells": {
+        "format": "[:[item_format#summon_tornado]::[json.item_const.item_1158.Round#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1158_name": {
+      "table": "itemlocalize",
+      "key": "Item1158_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1158_name",
+      "cells": {
+        "format": "[item_format#1158]"
+      }
+    },
+    "itemlocalize#key:Item1159-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1159-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1159-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1159.Passive1Stack]::[keyword#251]:]\r\n[:[item_format#inflict_yourself]::[json.item_const.item_1159.Passive2Stack#Get.1]::[keyword#302]:]"
+      }
+    },
+    "itemlocalize#key:Item1159_des": {
+      "table": "itemlocalize",
+      "key": "Item1159_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1159_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1159.Passive1Stack]::[keyword#251]:]\r\n[:[item_format#inflict_yourself]::[json.item_const.item_1159.Passive2Stack#Get.0]::[keyword#302]:]"
+      }
+    },
+    "itemlocalize#key:Item1159_name": {
+      "table": "itemlocalize",
+      "key": "Item1159_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1159_name",
+      "cells": {
+        "format": "[item_format#1159]"
+      }
+    },
+    "itemlocalize#key:Item1160-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1160-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1160-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1160.Passive.Stack#Get.1]::[keyword#323]:]\r\n[:[item_format#drop_item_if_drop]::[json.item_const.item_1160.MaxItems]::[item#1160]::[json.item_const.item_1160.DropItems]::[item#1160]:]"
+      }
+    },
+    "itemlocalize#key:Item1160_des": {
+      "table": "itemlocalize",
+      "key": "Item1160_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1160_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1160.Passive.Stack#Get.0]::[keyword#323]:]\r\n[:[item_format#drop_item_if_drop]::[json.item_const.item_1160.MaxItems]::[item#1160]::[json.item_const.item_1160.DropItems]::[item#1160]:]"
+      }
+    },
+    "itemlocalize#key:Item1160_name": {
+      "table": "itemlocalize",
+      "key": "Item1160_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1160_name",
+      "cells": {
+        "format": "[item_format#1160]"
+      }
+    },
+    "itemlocalize#key:Item1161-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1161-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1161-1_des",
+      "cells": {
+        "format": "[:[item_format#left_side]::[json.item_const.item_1161.TurnCount]:]"
+      }
+    },
+    "itemlocalize#key:Item1161_des": {
+      "table": "itemlocalize",
+      "key": "Item1161_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1161_des",
+      "cells": {
+        "format": "[:[item_format#left_side]::[json.item_const.item_1161.TurnCount]:]"
+      }
+    },
+    "itemlocalize#key:Item1161_name": {
+      "table": "itemlocalize",
+      "key": "Item1161_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1161_name",
+      "cells": {
+        "format": "[item_format#1161]"
+      }
+    },
+    "itemlocalize#key:Item1162-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1162-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1162-1_des",
+      "cells": {
+        "format": "[:[item_format#aether_inflict_all]::[json.item_const.item_1162.Aether]::[keyword#255]::[json.item_const.item_1162.Passive.Stack]::[keyword#323]:]\r\n[:[item_format#deal_per_enemy]::[json.item_const.item_1162.BaseATK#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1162_des": {
+      "table": "itemlocalize",
+      "key": "Item1162_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1162_des",
+      "cells": {
+        "format": "[:[item_format#aether_inflict_all]::[json.item_const.item_1162.Aether]::[keyword#255]::[json.item_const.item_1162.Passive.Stack]::[keyword#323]:]\r\n[:[item_format#deal_per_enemy]::[json.item_const.item_1162.BaseATK#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1162_name": {
+      "table": "itemlocalize",
+      "key": "Item1162_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1162_name",
+      "cells": {
+        "format": "[item_format#1162]"
+      }
+    },
+    "itemlocalize#key:Item1163-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1163-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1163-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1163.BaseATK#Get.1:P]:]\r\n[:[item_format#inflict_all]::[json.item_const.item_1163.Passive.Stack#Get.1]::[keyword#303]:]\r\n[:[item_format#start_turn_combine_damage]::[item#1163]:]"
+      }
+    },
+    "itemlocalize#key:Item1163_des": {
+      "table": "itemlocalize",
+      "key": "Item1163_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1163_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1163.BaseATK#Get.0:P]:]\r\n[:[item_format#inflict_all]::[json.item_const.item_1163.Passive.Stack#Get.0]::[keyword#303]:]\r\n[:[item_format#start_turn_combine_damage]::[item#1163]:]"
+      }
+    },
+    "itemlocalize#key:Item1163_name": {
+      "table": "itemlocalize",
+      "key": "Item1163_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1163_name",
+      "cells": {
+        "format": "[item_format#1163]"
+      }
+    },
+    "itemlocalize#key:Item1164-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1164-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1164-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block_each_effect]::[json.item_const.item_1164.BaseDEF#Get.1:P]::[json.item_const.item_1164.DEF#Get.1:P]::[keyword#102]::[keyword#303]:]"
+      }
+    },
+    "itemlocalize#key:Item1164_des": {
+      "table": "itemlocalize",
+      "key": "Item1164_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1164_des",
+      "cells": {
+        "format": "[:[item_format#gain_block_each_effect]::[json.item_const.item_1164.BaseDEF#Get.0:P]::[json.item_const.item_1164.DEF#Get.0:P]::[keyword#102]::[keyword#303]:]"
+      }
+    },
+    "itemlocalize#key:Item1164_name": {
+      "table": "itemlocalize",
+      "key": "Item1164_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1164_name",
+      "cells": {
+        "format": "[item_format#1164]"
+      }
+    },
+    "itemlocalize#key:Item1165-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1165-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1165-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1165.BaseATK#Get.1:P]:]\r\n[:[item_format#freeze_gain_atk]::[keyword#303]::[json.item_const.item_1165.ATKGain#Get.1:P]:]\r\n[:[item_format#max_percent_gain]::[json.item_const.item_1165.MaxATKGain#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1165_des": {
+      "table": "itemlocalize",
+      "key": "Item1165_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1165_des",
+      "cells": {
+        "format": "[:[item_format#deal_nearest]::[json.item_const.item_1165.BaseATK#Get.0:P]:]\r\n[:[item_format#freeze_gain_atk]::[keyword#303]::[json.item_const.item_1165.ATKGain#Get.0:P]:]\r\n[:[item_format#max_percent_gain]::[json.item_const.item_1165.MaxATKGain#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1165_name": {
+      "table": "itemlocalize",
+      "key": "Item1165_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1165_name",
+      "cells": {
+        "format": "[item_format#1165]"
+      }
+    },
+    "itemlocalize#key:Item1166-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1166-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1166-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1166.Passive1.Stack#Get.1]::[keyword#303]:]\r\n[:[item_format#inflict_all]::[json.item_const.item_1166.Passive2.Stack#Get.1]::[keyword#325]:]"
+      }
+    },
+    "itemlocalize#key:Item1166_des": {
+      "table": "itemlocalize",
+      "key": "Item1166_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1166_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1166.Passive1.Stack#Get.0]::[keyword#303]:]\r\n[:[item_format#inflict_all]::[json.item_const.item_1166.Passive2.Stack#Get.0]::[keyword#325]:]"
+      }
+    },
+    "itemlocalize#key:Item1166_name": {
+      "table": "itemlocalize",
+      "key": "Item1166_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1166_name",
+      "cells": {
+        "format": "[item_format#1166]"
+      }
+    },
+    "itemlocalize#key:Item1167-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1167-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1167-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1167.Aether.Stack#Get.1]::[keyword#255]:]"
+      }
+    },
+    "itemlocalize#key:Item1167_des": {
+      "table": "itemlocalize",
+      "key": "Item1167_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1167_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1167.Aether.Stack#Get.0]::[keyword#255]:]"
+      }
+    },
+    "itemlocalize#key:Item1167_name": {
+      "table": "itemlocalize",
+      "key": "Item1167_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1167_name",
+      "cells": {
+        "format": "[item_format#1167]"
+      }
+    },
+    "itemlocalize#key:Item1168-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1168-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1168-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1168.BaseATK#Get.1:P]:]\r\n[:[item_format#aether_deal_damage_instead]::[json.item_const.item_1168.Aether1]::[keyword#255]::[json.item_const.item_1168.ATK1#Get.1:P]:]\r\n[:[item_format#aether_deal_damage_instead]::[json.item_const.item_1168.Aether2]::[keyword#255]::[json.item_const.item_1168.ATK2#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1168_des": {
+      "table": "itemlocalize",
+      "key": "Item1168_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1168_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1168.BaseATK#Get.0:P]:]\r\n[:[item_format#aether_deal_damage_instead]::[json.item_const.item_1168.Aether1]::[keyword#255]::[json.item_const.item_1168.ATK1#Get.0:P]:]\r\n[:[item_format#aether_deal_damage_instead]::[json.item_const.item_1168.Aether2]::[keyword#255]::[json.item_const.item_1168.ATK2#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1168_name": {
+      "table": "itemlocalize",
+      "key": "Item1168_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1168_name",
+      "cells": {
+        "format": "[item_format#1168]"
+      }
+    },
+    "itemlocalize#key:Item1169-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1169-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1169-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1169.BaseDEF#Get.1:P]::[keyword#102]:]\r\n[:[item_format#aether_gain_block]::[json.item_const.item_1169.Aether1]::[keyword#255]::[json.item_const.item_1169.DEF1#Get.1:P]::[keyword#102]:]\r\n[:[item_format#aether_gain_block_effect]::[json.item_const.item_1169.Aether2]::[keyword#255]::[json.item_const.item_1169.DEF1#Get.1:P]::[keyword#102]::[json.item_const.item_1169.Passive.Stack#Get.1]::[keyword#208]:]"
+      }
+    },
+    "itemlocalize#key:Item1169_des": {
+      "table": "itemlocalize",
+      "key": "Item1169_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1169_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1169.BaseDEF#Get.0:P]::[keyword#102]:]\r\n[:[item_format#aether_gain_block]::[json.item_const.item_1169.Aether1]::[keyword#255]::[json.item_const.item_1169.DEF1#Get.0:P]::[keyword#102]:]\r\n[:[item_format#aether_gain_block_effect]::[json.item_const.item_1169.Aether2]::[keyword#255]::[json.item_const.item_1169.DEF1#Get.0:P]::[keyword#102]::[json.item_const.item_1169.Passive.Stack#Get.0]::[keyword#208]:]"
+      }
+    },
+    "itemlocalize#key:Item1169_name": {
+      "table": "itemlocalize",
+      "key": "Item1169_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1169_name",
+      "cells": {
+        "format": "[item_format#1169]"
+      }
+    },
+    "itemlocalize#key:Item1170-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1170-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1170-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1170.Aether.BaseStack#Get.1]::[keyword#255]:]\r\n[:[item_format#gain_still_in]::[keyword#255]::[json.item_const.item_1170.Aether.StackPerRound#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1170_des": {
+      "table": "itemlocalize",
+      "key": "Item1170_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1170_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1170.Aether.BaseStack#Get.0]::[keyword#255]:]\r\n[:[item_format#gain_still_in]::[keyword#255]::[json.item_const.item_1170.Aether.StackPerRound#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1170_name": {
+      "table": "itemlocalize",
+      "key": "Item1170_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1170_name",
+      "cells": {
+        "format": "[item_format#1170]"
+      }
+    },
+    "itemlocalize#key:Item1171-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1171-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1171-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1171.BaseATK#Get.1:P]:]\r\n[:[item_format#power_sphere]::[icon#magic]::[json.item_const.item_1171.EnergyPoint#Get.1]::[json.item_const.item_1171.EnergyMaxPoint]::[json.item_const.item_1171.EnergyATK:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1171_des": {
+      "table": "itemlocalize",
+      "key": "Item1171_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1171_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1171.BaseATK#Get.0:P]:]\r\n[:[item_format#power_sphere]::[icon#magic]::[json.item_const.item_1171.EnergyPoint#Get.0]::[json.item_const.item_1171.EnergyMaxPoint]::[json.item_const.item_1171.EnergyATK:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1171_name": {
+      "table": "itemlocalize",
+      "key": "Item1171_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1171_name",
+      "cells": {
+        "format": "[item_format#1171]"
+      }
+    },
+    "itemlocalize#key:Item1172-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1172-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1172-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1172.Aether.Stack#Get.1]::[keyword#255]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1172.Passive.Stack#Get.1]::[keyword#252]:]"
+      }
+    },
+    "itemlocalize#key:Item1172_des": {
+      "table": "itemlocalize",
+      "key": "Item1172_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1172_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1172.Aether.Stack#Get.0]::[keyword#255]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1172.Passive.Stack#Get.0]::[keyword#252]:]"
+      }
+    },
+    "itemlocalize#key:Item1172_name": {
+      "table": "itemlocalize",
+      "key": "Item1172_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1172_name",
+      "cells": {
+        "format": "[item_format#1172]"
+      }
+    },
+    "itemlocalize#key:Item1173-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1173-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1173-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1173.BaseATK#Get.1:P]:]\r\n[:[item_format#element_staff_skill]::[keyword#302]::[keyword#311]::[keyword#303]::[keyword#205]::[keyword#310]::[json.item_const.item_1173.Aether]::[keyword#255]:]"
+      }
+    },
+    "itemlocalize#key:Item1173_des": {
+      "table": "itemlocalize",
+      "key": "Item1173_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1173_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1173.BaseATK#Get.0:P]:]\r\n[:[item_format#element_staff_skill]::[keyword#302]::[keyword#311]::[keyword#303]::[keyword#205]::[keyword#310]::[json.item_const.item_1173.Aether]::[keyword#255]:]"
+      }
+    },
+    "itemlocalize#key:Item1173_name": {
+      "table": "itemlocalize",
+      "key": "Item1173_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1173_name",
+      "cells": {
+        "format": "[item_format#1173]"
+      }
+    },
+    "itemlocalize#key:Item1174-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1174-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1174-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_claw_more]::[json.item_const.item_1174.TokenAmount]::[item#1174]::[json.item_const.item_1174.ChanceGain:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1174_des": {
+      "table": "itemlocalize",
+      "key": "Item1174_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1174_des",
+      "cells": {
+        "format": "[:[item_format#gain_claw]::[json.item_const.item_1174.TokenAmount]::[item#1174]:]"
+      }
+    },
+    "itemlocalize#key:Item1174_name": {
+      "table": "itemlocalize",
+      "key": "Item1174_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1174_name",
+      "cells": {
+        "format": "[item_format#1174]"
+      }
+    },
+    "itemlocalize#key:Item1175-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1175-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1175-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1175.Passive.Stack#Get.1]::[keyword#253]:]"
+      }
+    },
+    "itemlocalize#key:Item1175_des": {
+      "table": "itemlocalize",
+      "key": "Item1175_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1175_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1175.Passive.Stack#Get.0]::[keyword#253]:]"
+      }
+    },
+    "itemlocalize#key:Item1175_name": {
+      "table": "itemlocalize",
+      "key": "Item1175_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1175_name",
+      "cells": {
+        "format": "[item_format#1175]"
+      }
+    },
+    "itemlocalize#key:Item1176-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1176-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1176-1_des",
+      "cells": {
+        "format": "[:[item_format#aether_increase_stat]::[keyword#255]::[json.item_const.item_1176.PercentStatGain#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1176_des": {
+      "table": "itemlocalize",
+      "key": "Item1176_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1176_des",
+      "cells": {
+        "format": "[:[item_format#aether_increase_stat]::[keyword#255]::[json.item_const.item_1176.PercentStatGain#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1176_name": {
+      "table": "itemlocalize",
+      "key": "Item1176_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1176_name",
+      "cells": {
+        "format": "[item_format#1176]"
+      }
+    },
+    "itemlocalize#key:Item1177-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1177-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1177-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1177.Passive.Stack#Get.1]::[keyword#257]:]\r\n[:[item_format#magic_broom]::[item#1177]:]"
+      }
+    },
+    "itemlocalize#key:Item1177_des": {
+      "table": "itemlocalize",
+      "key": "Item1177_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1177_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1177.Passive.Stack#Get.0]::[keyword#257]:]\r\n[:[item_format#magic_broom]::[item#1177]:]"
+      }
+    },
+    "itemlocalize#key:Item1177_name": {
+      "table": "itemlocalize",
+      "key": "Item1177_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1177_name",
+      "cells": {
+        "format": "[item_format#1177]"
+      }
+    },
+    "itemlocalize#key:Item1178-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1178-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1178-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1178.Passive.Stack#Get.1]::[keyword#205]:]\r\n[:[item_format#give_effect_all_ene]::[json.item_const.item_1178.Passive.StackGive#Get.1]::[keyword#205]:]"
+      }
+    },
+    "itemlocalize#key:Item1178_des": {
+      "table": "itemlocalize",
+      "key": "Item1178_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1178_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1178.Passive.Stack#Get.0]::[keyword#205]:]\r\n[:[item_format#give_effect_all_ene]::[json.item_const.item_1178.Passive.StackGive#Get.0]::[keyword#205]:]"
+      }
+    },
+    "itemlocalize#key:Item1178_name": {
+      "table": "itemlocalize",
+      "key": "Item1178_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1178_name",
+      "cells": {
+        "format": "[item_format#1178]"
+      }
+    },
+    "itemlocalize#key:Item1179-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1179-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1179-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1179.BaseDEF#Get.1:P]::[keyword#102]:]\r\n[:[item_format#add_effect_item]::[keyword#518]::[json.item_const.item_1179.ItemAmount#Get.1]:]"
+      }
+    },
+    "itemlocalize#key:Item1179_des": {
+      "table": "itemlocalize",
+      "key": "Item1179_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1179_des",
+      "cells": {
+        "format": "[:[item_format#gain_block]::[json.item_const.item_1179.BaseDEF#Get.0:P]::[keyword#102]:]\r\n[:[item_format#add_effect_item]::[keyword#518]::[json.item_const.item_1179.ItemAmount#Get.0]:]"
+      }
+    },
+    "itemlocalize#key:Item1179_name": {
+      "table": "itemlocalize",
+      "key": "Item1179_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1179_name",
+      "cells": {
+        "format": "[item_format#1179]"
+      }
+    },
+    "itemlocalize#key:Item1180-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1180-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1180-1_des",
+      "cells": {
+        "format": "[:[item_format#duplicate_material_item]::[json.item_const.item_1180.ItemAmount]::[icon#organic]:]"
+      }
+    },
+    "itemlocalize#key:Item1180_des": {
+      "table": "itemlocalize",
+      "key": "Item1180_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1180_des",
+      "cells": {
+        "format": "[:[item_format#duplicate_material_item]::[json.item_const.item_1180.ItemAmount]::[icon#organic]:]"
+      }
+    },
+    "itemlocalize#key:Item1180_name": {
+      "table": "itemlocalize",
+      "key": "Item1180_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1180_name",
+      "cells": {
+        "format": "[item_format#1180]"
+      }
+    },
+    "itemlocalize#key:Item1181-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1181-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1181-1_des",
+      "cells": {
+        "format": "[:[item_format#effect_increast_crit]::[json.item_const.item_1181.Passive.Stack#Get.1]::[keyword#205]::[json.item_const.item_1181.CritGain:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1181_des": {
+      "table": "itemlocalize",
+      "key": "Item1181_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1181_des",
+      "cells": {
+        "format": "[:[item_format#effect_increast_crit]::[json.item_const.item_1181.Passive.Stack#Get.0]::[keyword#205]::[json.item_const.item_1181.CritGain:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1181_name": {
+      "table": "itemlocalize",
+      "key": "Item1181_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1181_name",
+      "cells": {
+        "format": "[item_format#1181]"
+      }
+    },
+    "itemlocalize#key:Item1182-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1182-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1182-1_des",
+      "cells": {
+        "format": "[:[item_format#convert_effect_value]::[keyword#110]::[keyword#102]::[json.item_const.item_1182.BlockGainMul#Get.1:P]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1182.Passive.Stack#Get.1]::[keyword#213]:]"
+      }
+    },
+    "itemlocalize#key:Item1182_des": {
+      "table": "itemlocalize",
+      "key": "Item1182_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1182_des",
+      "cells": {
+        "format": "[:[item_format#convert_effect_value]::[keyword#110]::[keyword#102]::[json.item_const.item_1182.BlockGainMul#Get.0:P]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1182.Passive.Stack#Get.0]::[keyword#213]:]"
+      }
+    },
+    "itemlocalize#key:Item1182_name": {
+      "table": "itemlocalize",
+      "key": "Item1182_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1182_name",
+      "cells": {
+        "format": "[item_format#1182]"
+      }
+    },
+    "itemlocalize#key:Item1183-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1183-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1183-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_random_effect]::[json.item_const.item_1183.PassiveAmount#Get.1]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1183.Passive1.Stack]::[keyword#201]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1183.Passive2.Stack]::[keyword#208]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1183.Passive3.Stack]::[keyword#207]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1183.Passive4.Stack]::[keyword#205]:]"
+      }
+    },
+    "itemlocalize#key:Item1183_des": {
+      "table": "itemlocalize",
+      "key": "Item1183_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1183_des",
+      "cells": {
+        "format": "[:[item_format#gain_random_effect]::[json.item_const.item_1183.PassiveAmount#Get.0]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1183.Passive1.Stack]::[keyword#201]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1183.Passive2.Stack]::[keyword#208]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1183.Passive3.Stack]::[keyword#207]:]\r\n[:[item_format#gain_buff_effect]::[json.item_const.item_1183.Passive4.Stack]::[keyword#205]:]"
+      }
+    },
+    "itemlocalize#key:Item1183_name": {
+      "table": "itemlocalize",
+      "key": "Item1183_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1183_name",
+      "cells": {
+        "format": "[item_format#1183]"
+      }
+    },
+    "itemlocalize#key:Item1184-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1184-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1184-1_des",
+      "cells": {
+        "format": "[:[item_format#healhp_and_exceed_nature]::[json.item_const.item_1184.BaseHA#Get.1:P]::[icon#currenthealth]::[keyword#110]:]"
+      }
+    },
+    "itemlocalize#key:Item1184_des": {
+      "table": "itemlocalize",
+      "key": "Item1184_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1184_des",
+      "cells": {
+        "format": "[:[item_format#healhp_and_exceed_nature]::[json.item_const.item_1184.BaseHA#Get.0:P]::[icon#currenthealth]::[keyword#110]:]"
+      }
+    },
+    "itemlocalize#key:Item1184_name": {
+      "table": "itemlocalize",
+      "key": "Item1184_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1184_name",
+      "cells": {
+        "format": "[item_format#1184]"
+      }
+    },
+    "itemlocalize#key:Item1185-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1185-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1185-1_des",
+      "cells": {
+        "format": "[:[item_format#magic_bean_des]::[json.item_const.item_1185.ItemConsume.Amount#Get.1]::[json.item_const.item_1185.ItemGrow.Amount#Get.1]::[item#1183]:]"
+      }
+    },
+    "itemlocalize#key:Item1185_des": {
+      "table": "itemlocalize",
+      "key": "Item1185_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1185_des",
+      "cells": {
+        "format": "[:[item_format#magic_bean_des]::[json.item_const.item_1185.ItemConsume.Amount#Get.0]::[json.item_const.item_1185.ItemGrow.Amount#Get.0]::[item#1183]:]"
+      }
+    },
+    "itemlocalize#key:Item1185_name": {
+      "table": "itemlocalize",
+      "key": "Item1185_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1185_name",
+      "cells": {
+        "format": "[item_format#1185]"
+      }
+    },
+    "itemlocalize#key:Item1186-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1186-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1186-1_des",
+      "cells": {
+        "format": "[:[item_format#black_hole_des_big]::[keyword#515]:]"
+      }
+    },
+    "itemlocalize#key:Item1186_des": {
+      "table": "itemlocalize",
+      "key": "Item1186_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1186_des",
+      "cells": {
+        "format": "[:[item_format#black_hole_des]::[keyword#515]:]"
+      }
+    },
+    "itemlocalize#key:Item1186_name": {
+      "table": "itemlocalize",
+      "key": "Item1186_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1186_name",
+      "cells": {
+        "format": "[item_format#1186]"
+      }
+    },
+    "itemlocalize#key:Item1187-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1187-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1187-1_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1187.PassiveGain.Stack#Get.1]::[keyword#204]:]\r\n[:[item_format#inflict_yourself]::[json.item_const.item_1187.PassiveSuffer.Stack#Get.1]::[keyword#310]:]"
+      }
+    },
+    "itemlocalize#key:Item1187_des": {
+      "table": "itemlocalize",
+      "key": "Item1187_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1187_des",
+      "cells": {
+        "format": "[:[item_format#gain_buff_effect]::[json.item_const.item_1187.PassiveGain.Stack#Get.0]::[keyword#204]:]\r\n[:[item_format#inflict_yourself]::[json.item_const.item_1187.PassiveSuffer.Stack#Get.0]::[keyword#310]:]"
+      }
+    },
+    "itemlocalize#key:Item1187_name": {
+      "table": "itemlocalize",
+      "key": "Item1187_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1187_name",
+      "cells": {
+        "format": "[item_format#1187]"
+      }
+    },
+    "itemlocalize#key:Item1188-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1188-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1188-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_yourself]::[json.item_const.item_1188.PassiveSuffer.Stack#Get.1]::[keyword#310]:]\r\n[:[item_format#elder_wand_des]::[json.item_const.item_1188.BaseATK#Get.1:P]::[keyword#310]::[json.item_const.item_1188.Aether]::[keyword#255]::[json.item_const.item_1188.AetherATK#Get.1:P]::[keyword#310]:]"
+      }
+    },
+    "itemlocalize#key:Item1188_des": {
+      "table": "itemlocalize",
+      "key": "Item1188_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1188_des",
+      "cells": {
+        "format": "[:[item_format#inflict_yourself]::[json.item_const.item_1188.PassiveSuffer.Stack#Get.0]::[keyword#310]:]\r\n[:[item_format#elder_wand_des]::[json.item_const.item_1188.BaseATK#Get.0:P]::[keyword#310]::[json.item_const.item_1188.Aether]::[keyword#255]::[json.item_const.item_1188.AetherATK#Get.0:P]::[keyword#310]:]"
+      }
+    },
+    "itemlocalize#key:Item1188_name": {
+      "table": "itemlocalize",
+      "key": "Item1188_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1188_name",
+      "cells": {
+        "format": "[item_format#1188]"
+      }
+    },
+    "itemlocalize#key:Item1189-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1189-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1189-1_des",
+      "cells": {
+        "format": "[:[item_format#transfer_effect]::[keyword#302]::[keyword#303]::[keyword#311]::[keyword#310]::[json.item_const.item_1189.Percent#Get.1:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1189_des": {
+      "table": "itemlocalize",
+      "key": "Item1189_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1189_des",
+      "cells": {
+        "format": "[:[item_format#transfer_effect]::[keyword#302]::[keyword#303]::[keyword#311]::[keyword#310]::[json.item_const.item_1189.Percent#Get.0:P]:]"
+      }
+    },
+    "itemlocalize#key:Item1189_name": {
+      "table": "itemlocalize",
+      "key": "Item1189_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1189_name",
+      "cells": {
+        "format": "[item_format#1189]"
+      }
+    },
+    "itemlocalize#key:Item1190-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1190-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1190-1_des",
+      "cells": {
+        "format": "[:[item_format#purple_gem_des]::[json.item_const.item_1190.TurnCount]:]"
+      }
+    },
+    "itemlocalize#key:Item1190_des": {
+      "table": "itemlocalize",
+      "key": "Item1190_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1190_des",
+      "cells": {
+        "format": "[:[item_format#purple_gem_des]::[json.item_const.item_1190.TurnCount]:]"
+      }
+    },
+    "itemlocalize#key:Item1190_name": {
+      "table": "itemlocalize",
+      "key": "Item1190_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1190_name",
+      "cells": {
+        "format": "[item_format#1190]"
+      }
+    },
+    "itemlocalize#key:Item1191-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1191-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1191-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1191.BaseATK#Get.1:P]:]\r\n[:[item_format#shadow_staff_des]::[keyword#255]::[json.item_const.item_1191.PassiveOddAether.Stack#Get.1]::[keyword#319]::[json.item_const.item_1191.PassiveEvenAether.Stack#Get.1]::[keyword#310]:]"
+      }
+    },
+    "itemlocalize#key:Item1191_des": {
+      "table": "itemlocalize",
+      "key": "Item1191_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1191_des",
+      "cells": {
+        "format": "[:[item_format#deal_all]::[json.item_const.item_1191.BaseATK#Get.0:P]:]\r\n[:[item_format#shadow_staff_des]::[keyword#255]::[json.item_const.item_1191.PassiveOddAether.Stack#Get.0]::[keyword#319]::[json.item_const.item_1191.PassiveEvenAether.Stack#Get.0]::[keyword#310]:]"
+      }
+    },
+    "itemlocalize#key:Item1191_name": {
+      "table": "itemlocalize",
+      "key": "Item1191_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1191_name",
+      "cells": {
+        "format": "[item_format#1191]"
+      }
+    },
+    "itemlocalize#key:Item1192-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1192-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1192-1_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1192.PassiveInflict.Stack#Get.1]::[keyword#319]:]\r\n[:[item_format#inflict_yourself]::[json.item_const.item_1192.PassiveSuffer.Stack#Get.1]::[keyword#310]:]"
+      }
+    },
+    "itemlocalize#key:Item1192_des": {
+      "table": "itemlocalize",
+      "key": "Item1192_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1192_des",
+      "cells": {
+        "format": "[:[item_format#inflict_all]::[json.item_const.item_1192.PassiveInflict.Stack#Get.0]::[keyword#319]:]\r\n[:[item_format#inflict_yourself]::[json.item_const.item_1192.PassiveSuffer.Stack#Get.0]::[keyword#310]:]"
+      }
+    },
+    "itemlocalize#key:Item1192_name": {
+      "table": "itemlocalize",
+      "key": "Item1192_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1192_name",
+      "cells": {
+        "format": "[item_format#1192]"
+      }
+    },
+    "itemlocalize#key:Item1193-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1193-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1193-1_des",
+      "cells": {
+        "format": "[:[item_format#thanos_glove]::[json.item_const.item_1193.SnapChance:P]::[keyword#109]:]"
+      }
+    },
+    "itemlocalize#key:Item1193_des": {
+      "table": "itemlocalize",
+      "key": "Item1193_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1193_des",
+      "cells": {
+        "format": "[:[item_format#thanos_glove]::[json.item_const.item_1193.SnapChance:P]::[keyword#109]:]"
+      }
+    },
+    "itemlocalize#key:Item1193_name": {
+      "table": "itemlocalize",
+      "key": "Item1193_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1193_name",
+      "cells": {
+        "format": "[item_format#1193]"
+      }
+    },
+    "itemlocalize#key:Item1194-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1194-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1194-1_des",
+      "cells": {
+        "format": "[:[item_format#deal_random_times]::[json.item_const.item_1194.BaseATK#Get.1:P]::[json.item_const.item_1194.AttackTimes]:]\r\n[item_format#hit_same_enemy]"
+      }
+    },
+    "itemlocalize#key:Item1194_des": {
+      "table": "itemlocalize",
+      "key": "Item1194_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1194_des",
+      "cells": {
+        "format": "[:[item_format#deal_random_times]::[json.item_const.item_1194.BaseATK#Get.0:P]::[json.item_const.item_1194.AttackTimes]:]\r\n[item_format#hit_same_enemy]"
+      }
+    },
+    "itemlocalize#key:Item1194_name": {
+      "table": "itemlocalize",
+      "key": "Item1194_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1194_name",
+      "cells": {
+        "format": "[item_format#1194]"
+      }
+    },
+    "itemlocalize#key:Item1199-1_des": {
+      "table": "itemlocalize",
+      "key": "Item1199-1_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1199-1_des",
+      "cells": {
+        "format": "[item_format#event_item_des]"
+      }
+    },
+    "itemlocalize#key:Item1199_des": {
+      "table": "itemlocalize",
+      "key": "Item1199_des",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1199_des",
+      "cells": {
+        "format": "[item_format#event_item_des]"
+      }
+    },
+    "itemlocalize#key:Item1199_name": {
+      "table": "itemlocalize",
+      "key": "Item1199_name",
+      "id": "",
+      "entry_uid": "itemlocalize#key:Item1199_name",
+      "cells": {
+        "format": "[general#special_event_farm_seedbag_name]"
+      }
+    }
+  }
+}

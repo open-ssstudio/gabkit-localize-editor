@@ -1,0 +1,890 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "equipmnentlocalize",
+  "table_hash": "46e39658ccf67db48010746623f8864033e54f507132cb7b31d0101f17b3c09a",
+  "rows": {
+    "equipmnentlocalize#key:asddddd": {
+      "table": "equipmnentlocalize",
+      "key": "asddddd",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:asddddd",
+      "cells": {
+        "format": "[:[item#add_random]::[json.intent_const.intent_101.ATKPercent]::10:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3001_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3001_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3001_des",
+      "cells": {
+        "format": "[:[passive_format#gain_atk]::[json.skill_const.equipment_skill_3001.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3002_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3002_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3002_des",
+      "cells": {
+        "format": "[:[passive_format#gain_hp]::[json.skill_const.equipment_skill_3002.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3003_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3003_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3003_des",
+      "cells": {
+        "format": "[:[passive_format#gain_def]::[json.skill_const.equipment_skill_3003.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3004_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3004_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3004_des",
+      "cells": {
+        "format": "[:[passive_format#gain_ha]::[json.skill_const.equipment_skill_3004.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3005_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3005_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3005_des",
+      "cells": {
+        "format": "[:[passive_format#gain_atk]::[json.skill_const.equipment_skill_3005.PercentStatGain1:P]:]\r\n[:[passive_format#gain_ha]::[json.skill_const.equipment_skill_3005.PercentStatGain2:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3006_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3006_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3006_des",
+      "cells": {
+        "format": "[:[passive_format#gain_hp]::[json.skill_const.equipment_skill_3006.PercentStatGain1:P]:]\r\n[:[passive_format#gain_def]::[json.skill_const.equipment_skill_3006.PercentStatGain2:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3007_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3007_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3007_des",
+      "cells": {
+        "format": "[:[passive_format#gain_crit_critdmg]::[json.skill_const.equipment_skill_3007.PercentStatGain1:P]::[json.skill_const.equipment_skill_3007.PercentStatGain2:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3008_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3008_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3008_des",
+      "cells": {
+        "format": "[:[passive_format#inc_claw_size]::[item#1023]::[json.skill_const.equipment_skill_3008.PercentIncrease:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3009_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3009_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3009_des",
+      "cells": {
+        "format": "[:[passive_format#battle_gain_curr]::[json.skill_const.equipment_skill_3009.PercentProfit:P]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3010_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3010_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3010_des",
+      "cells": {
+        "format": "[:[passive_format#loss_skip_battle]::[json.skill_const.equipment_skill_3010.PercentHPRemain:P]::[icon#currenthealth]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3011_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3011_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3011_des",
+      "cells": {
+        "format": "[:[passive_format#inc_rate]::[json.skill_const.equipment_skill_3011.RateIncrease:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3012_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3012_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3012_des",
+      "cells": {
+        "format": "[:[passive_format#startd_heal]::[json.skill_const.equipment_skill_3012.HAScale:P]::[icon#currenthealth]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3013_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3013_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3013_des",
+      "cells": {
+        "format": "[:[passive_format#gain_crit_critdmg]::[json.skill_const.equipment_skill_3013.PercentStatGain1:P]::[json.skill_const.equipment_skill_3013.PercentStatGain2:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3014_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3014_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3014_des",
+      "cells": {
+        "format": "[:[passive_format#starta_gain_curr]::[json.skill_const.equipment_skill_3014.GemGain]::[icon#perkgem]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3015_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3015_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3015_des",
+      "cells": {
+        "format": "[:[passive_format#gain_curr_nonboss]::[icon#coin]::[json.skill_const.equipment_skill_3015.PercentINcrease:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3016_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3016_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3016_des",
+      "cells": {
+        "format": "[:[passive_format#gain_atk_curr_owned]::[json.skill_const.equipment_skill_3016.CoinAmount]::[icon#coin]::[json.skill_const.equipment_skill_3016.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3017_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3017_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3017_des",
+      "cells": {
+        "format": "[:[passive_format#starta_gain_curr]::[json.skill_const.equipment_skill_3017.GemGain]::[icon#craftgem]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3018_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3018_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3018_des",
+      "cells": {
+        "format": "[:[passive_format#starta_gain_curr]::[json.skill_const.equipment_skill_3018.CoinGain]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3019_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3019_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3019_des",
+      "cells": {
+        "format": "[:[passive_format#grab_less_item]::[json.skill_const.equipment_skill_3019.AmountClaw]::[json.skill_const.equipment_skill_3019.AmountClaw]::[item#1023]:]\r\n[:[passive_format#up_to_battle]::[json.skill_const.equipment_skill_3019.UptoTime]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3020_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3020_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3020_des",
+      "cells": {
+        "format": "[:[passive_format#skip_extra_coin]::[json.skill_const.equipment_skill_3020.CoinGain]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3021_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3021_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3021_des",
+      "cells": {
+        "format": "[:[passive_format#refund_upgrade]::[json.skill_const.equipment_skill_3021.CoinRefund:P]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3022_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3022_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3022_des",
+      "cells": {
+        "format": "[:[passive_format#gold_member]::[json.skill_const.equipment_skill_3022.PurchasePrice]::[icon#coin]::[json.skill_const.equipment_skill_3022.PercentReduce:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3023_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3023_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3023_des",
+      "cells": {
+        "format": "[:[passive_format#succes_upgrade_coin]::[json.skill_const.equipment_skill_3023.CoinGain]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3024_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3024_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3024_des",
+      "cells": {
+        "format": "[:[passive_format#inc_capa]::[json.skill_const.equipment_skill_3024.CapacityIncrease]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3025_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3025_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3025_des",
+      "cells": {
+        "format": "[:[passive_format#item_reroll]::[json.skill_const.equipment_skill_3025.RerollTimes]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3026_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3026_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3026_des",
+      "cells": {
+        "format": "[:[passive_format#adv_gain_atk]::[json.skill_const.equipment_skill_3026.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3027_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3027_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3027_des",
+      "cells": {
+        "format": "[:[passive_format#adv_gain_maxhpequal_maxhp]::[icon#maxhealth]::[json.skill_const.equipment_skill_3027.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3028_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3028_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3028_des",
+      "cells": {
+        "format": "[:[passive_format#adv_gain_defequal_def]::[json.skill_const.equipment_skill_3028.PercentStatGain:P]::[icon#maxhealth]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3029_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3029_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3029_des",
+      "cells": {
+        "format": "[:[passive_format#adv_gain_healamp_heal]::[json.skill_const.equipment_skill_3029.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3030_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3030_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3030_des",
+      "cells": {
+        "format": "[passive_format#guarantee_succeed]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3031_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3031_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3031_des",
+      "cells": {
+        "format": "[:[passive_format#luck_bad_gain_curr]::[json.skill_const.equipment_skill_3031.CoinGain]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3032_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3032_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3032_des",
+      "cells": {
+        "format": "[:[passive_format#bad_gain_curr]::[json.skill_const.equipment_skill_3032.CoinGain]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3033_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3033_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3033_des",
+      "cells": {
+        "format": "[passive_format#gold_substitude]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3034_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3034_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3034_des",
+      "cells": {
+        "format": "[:[passive_format#adv_gain_atk_def_ha]::[json.skill_const.equipment_skill_3034.PercentStatGain:P]::[icon#maxhealth]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3035_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3035_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3035_des",
+      "cells": {
+        "format": "[:[passive_format#gain_atk]::[json.skill_const.equipment_skill_3035.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3036_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3036_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3036_des",
+      "cells": {
+        "format": "[:[passive_format#gain_hp]::[json.skill_const.equipment_skill_3036.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3037_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3037_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3037_des",
+      "cells": {
+        "format": "[:[passive_format#gain_def]::[json.skill_const.equipment_skill_3037.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3038_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3038_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3038_des",
+      "cells": {
+        "format": "[:[passive_format#gain_ha]::[json.skill_const.equipment_skill_3038.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3039_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3039_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3039_des",
+      "cells": {
+        "format": "[:[passive_format#gain_crit]::[json.skill_const.equipment_skill_3039.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3040_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3040_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3040_des",
+      "cells": {
+        "format": "[:[passive_format#gain_atk_curr_adven]::[json.skill_const.equipment_skill_3040.CoinGain]::[icon#coin]::[json.skill_const.equipment_skill_3040.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3041_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3041_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3041_des",
+      "cells": {
+        "format": "[:[passive_format#grab_th_extra_time]::[json.skill_const.equipment_skill_3041.TriggerTime]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3042_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3042_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3042_des",
+      "cells": {
+        "format": "[passive_format#double_campfire]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3043_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3043_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3043_des",
+      "cells": {
+        "format": "[passive_format#tripple_campfire]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3044_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3044_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3044_des",
+      "cells": {
+        "format": "[:[passive_format#inc_success_event]::[json.skill_const.equipment_skill_3044.SuccessRate:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3045_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3045_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3045_des",
+      "cells": {
+        "format": "[:[passive_format#adv_gain_curr]::[json.skill_const.equipment_skill_3045.Day]::[json.skill_const.equipment_skill_3045.CoinGain]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3046_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3046_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3046_des",
+      "cells": {
+        "format": "[:[passive_format#reduce_boss]::[json.skill_const.equipment_skill_3046.PercentReduce:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3047_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3047_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3047_des",
+      "cells": {
+        "format": "[:[passive_format#reduce_non_boss]::[json.skill_const.equipment_skill_3047.PercentReduce:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3048_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3048_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3048_des",
+      "cells": {
+        "format": "[:[passive_format#inc_damge_boss]::[json.skill_const.equipment_skill_3048.PercentIncrease:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3049_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3049_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3049_des",
+      "cells": {
+        "format": "[:[passive_format#own_coin]::[json.skill_const.equipment_skill_3049.CoinOwe]::[icon#coinasdsd]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3050_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3050_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3050_des",
+      "cells": {
+        "format": "[:[passive_format#grab_diff_mate]::[json.skill_const.equipment_skill_3050.AmountItem]::[json.skill_const.equipment_skill_3050.AmountClaw]::[item#1023]:]\r\n[:[passive_format#up_to_battle]::[json.skill_const.equipment_skill_3050.UptoTime]:]\r\n"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3051_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3051_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3051_des",
+      "cells": {
+        "format": "[:[passive_format#merhant_reroll]::[json.skill_const.equipment_skill_3051.RerollTime]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3052_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3052_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3052_des",
+      "cells": {
+        "format": "[:[passive_format#enemy_item_gain_curr]::[json.skill_const.equipment_skill_3052.CoinGain]::[icon#coin]::[json.skill_const.equipment_skill_3052.CoinUpto]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3053_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3053_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3053_des",
+      "cells": {
+        "format": "[:[passive_format#startt_fluffy_coin]::[item#1010]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3054_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3054_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3054_des",
+      "cells": {
+        "format": "[:[passive_format#gain_atk]::[json.skill_const.equipment_skill_3054.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3055_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3055_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3055_des",
+      "cells": {
+        "format": "[:[passive_format#gain_hp]::[json.skill_const.equipment_skill_3055.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3056_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3056_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3056_des",
+      "cells": {
+        "format": "[:[passive_format#gain_crit]::[json.skill_const.equipment_skill_3056.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3057_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3057_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3057_des",
+      "cells": {
+        "format": "[:[passive_format#gain_atk_item]::[json.skill_const.equipment_skill_3057.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3058_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3058_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3058_des",
+      "cells": {
+        "format": "[:[passive_format#day_gain_atk]::[json.skill_const.equipment_skill_3058.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3059_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3059_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3059_des",
+      "cells": {
+        "format": "[:[passive_format#day_gain_ha]::[json.skill_const.equipment_skill_3059.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3060_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3060_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3060_des",
+      "cells": {
+        "format": "[passive_format#adv_gain_critdmg_crit]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3061_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3061_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3061_des",
+      "cells": {
+        "format": "[:[passive_format#grab_gain_curr]::[json.skill_const.equipment_skill_3061.TriggerTime]:]\r\n[:[passive_format#up_to_battle]::[json.skill_const.equipment_skill_3061.UptoTime]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3062_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3062_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3062_des",
+      "cells": {
+        "format": "[:[passive_format#leav_event_gain_curr]::[json.skill_const.equipment_skill_3062.CoinGain]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3063_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3063_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3063_des",
+      "cells": {
+        "format": "[:[passive_format#adv_gain_atk_def_ha]::[json.skill_const.equipment_skill_3063.PercentStatGain:P]::[icon#maxhealth]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3064_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3064_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3064_des",
+      "cells": {
+        "format": "[:[passive_format#skip_extra_coin]::[json.skill_const.equipment_skill_3064.CoinGain]::[icon#coin]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3065_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3065_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3065_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3065_des]::[json.skill_const.equipment_skill_3065.ItemRewardUpgradeRate:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3066_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3066_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3066_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3066_des]::[json.skill_const.equipment_skill_3066.PurchasePrice]::[icon#coin]::[json.skill_const.equipment_skill_3066.PercentReduce:P]::[json.skill_const.equipment_skill_3066.PerkReduce]::[icon#perkgemasd]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3067_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3067_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3067_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3067_des]::[general#uncommon]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3068_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3068_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3068_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3068_des]::[json.skill_const.equipment_skill_3068.ItemBeginRunRewardAmount]::[json.skill_const.equipment_skill_3068.PerkBeginRunRewardAmount]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3069_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3069_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3069_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3069_des]::[json.skill_const.equipment_skill_3069.StageEventStatMultiplier:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3070_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3070_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3070_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3070_des]::[json.skill_const.equipment_skill_3070.UpgradeRate:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3071_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3071_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3071_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3071_des]::[json.skill_const.equipment_skill_3071.CoinLose]::[icon#coin]::[json.skill_const.equipment_skill_3071.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3072_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3072_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3072_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3072_des]::[json.skill_const.equipment_skill_3072.SuccessRate:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3073_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3073_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3073_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3073_des]::[json.skill_const.equipment_skill_3073.ItemAmount]::[json.skill_const.equipment_skill_3073.TriggerTimes]:]\r\n[:[passive_format#up_to_turn_battle]::[json.skill_const.equipment_skill_3073.MaxTimes]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3074_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3074_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3074_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3074_des]::[json.skill_const.equipment_skill_3074.StatIncrease:P]::[icon#maxhealth]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3075_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3075_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3075_des",
+      "cells": {
+        "format": "[passive_format#Skill3075_des]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3076_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3076_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3076_des",
+      "cells": {
+        "format": "[passive_format#Skill3076_des]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3077_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3077_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3077_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3077_des]::[icon#maxhealth]::[icon#maxhealth]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3078_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3078_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3078_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3078_des]::[json.skill_const.equipment_skill_3078.ATKIncrease:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3079_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3079_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3079_des",
+      "cells": {
+        "format": "[passive_format#Skill3079_des]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3080_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3080_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3080_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3080_des]::[icon#perkgem]::[icon#craftgem]::[json.skill_const.equipment_skill_3080.ATKIncrease:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3081_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3081_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3081_des",
+      "cells": {
+        "format": "[passive_format#Skill3081_des]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3082_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3082_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3082_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3082_des]::[icon#currenthealth]::[keyword#207]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3083_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3083_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3083_des",
+      "cells": {
+        "format": "[passive_format#Skill3083_des]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3084_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3084_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3084_des",
+      "cells": {
+        "format": "[passive_format#Skill3084_des]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3085_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3085_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3085_des",
+      "cells": {
+        "format": "[:[passive_format#after_battle_stat_des]::[json.skill_const.equipment_skill_3085.StatGain:P]::[stageevent#key-text-atk]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3086_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3086_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3086_des",
+      "cells": {
+        "format": "[passive_format#Skill3086_des]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3087_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3087_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3087_des",
+      "cells": {
+        "format": "[:[passive_format#after_battle_stat_des]::[json.skill_const.equipment_skill_3087.StatGain:P]::[stageevent#key-text-def]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3088_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3088_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3088_des",
+      "cells": {
+        "format": "[:[passive_format#after_battle_stat_des]::[json.skill_const.equipment_skill_3088.StatGain:P]::[stageevent#key-text-maxhp]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3089_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3089_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3089_des",
+      "cells": {
+        "format": "[passive_format#Skill3089_des]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3090_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3090_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3090_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3090_des]::[json.skill_const.equipment_skill_3090.PerkGemAmount]::[icon#perkgem]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3091_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3091_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3091_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3091_des]::[json.skill_const.equipment_skill_3091.PerkGemAmount]::[icon#perkgem]::[json.skill_const.equipment_skill_3091.PercentStatGain:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3092_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3092_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3092_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3092_des]::[json.skill_const.equipment_skill_3092.PercentDamage:P]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3093_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3093_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3093_des",
+      "cells": {
+        "format": "[:[passive_format#Skill3093_des]::[json.skill_const.equipment_skill_3093.StatGain:P]::[stageevent#key-text-crit]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3094_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3094_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3094_des",
+      "cells": {
+        "format": "[:[passive_format#after_battle_stat_des]::[json.skill_const.equipment_skill_3094.StatGain:P]::[stageevent#key-text-crit]:]"
+      }
+    },
+    "equipmnentlocalize#key:equipment_skill_3095_des": {
+      "table": "equipmnentlocalize",
+      "key": "equipment_skill_3095_des",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:equipment_skill_3095_des",
+      "cells": {
+        "format": "[passive_format#Skill3095_des]"
+      }
+    },
+    "equipmnentlocalize#key:new_key": {
+      "table": "equipmnentlocalize",
+      "key": "new_key",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:new_key",
+      "cells": {
+        "format": "[:[item#add_random]::[accountsystemtranslator#account_already_linked]::10:]"
+      }
+    },
+    "equipmnentlocalize#key:test_key": {
+      "table": "equipmnentlocalize",
+      "key": "test_key",
+      "id": "",
+      "entry_uid": "equipmnentlocalize#key:test_key",
+      "cells": {
+        "format": "[:[item#add_random]::123::1034:]"
+      }
+    }
+  }
+}

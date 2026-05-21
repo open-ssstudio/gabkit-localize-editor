@@ -1,0 +1,694 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "spell",
+  "table_hash": "4a5eddb565ce7c18ec3f7500d8a0796de5f9d54e107f7ba89f77e9c05047da48",
+  "rows": {
+    "spell#key:Auto": {
+      "table": "spell",
+      "key": "Auto",
+      "id": "",
+      "entry_uid": "spell#key:Auto",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "自动",
+        "Chinese (Traditional)(zh-Hant)": "自動",
+        "English(en)": "Auto",
+        "French(fr)": "Auto",
+        "Japanese(ja)": "オート",
+        "Vietnamese (Vietnam)(vi-VN)": "Tự động"
+      }
+    },
+    "spell#key:Manual": {
+      "table": "spell",
+      "key": "Manual",
+      "id": "",
+      "entry_uid": "spell#key:Manual",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "手动",
+        "Chinese (Traditional)(zh-Hant)": "手動",
+        "English(en)": "Manual",
+        "French(fr)": "Manuel",
+        "Japanese(ja)": "マニュアル",
+        "Vietnamese (Vietnam)(vi-VN)": "Thủ công"
+      }
+    },
+    "spell#key:activate-spell": {
+      "table": "spell",
+      "key": "activate-spell",
+      "id": "",
+      "entry_uid": "spell#key:activate-spell",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "使用",
+        "Chinese (Traditional)(zh-Hant)": "使用",
+        "English(en)": "Use",
+        "French(fr)": "Utilisation",
+        "Japanese(ja)": "使用",
+        "Vietnamese (Vietnam)(vi-VN)": "Sử dụng"
+      }
+    },
+    "spell#key:battle-spell": {
+      "table": "spell",
+      "key": "battle-spell",
+      "id": "",
+      "entry_uid": "spell#key:battle-spell",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "战斗法术",
+        "Chinese (Traditional)(zh-Hant)": "戰鬥法術",
+        "English(en)": "Battle Spells",
+        "French(fr)": "Sorts de bataille",
+        "Japanese(ja)": "戦闘の魔法",
+        "Vietnamese (Vietnam)(vi-VN)": "Phép Thuật Chiến Đấu"
+      }
+    },
+    "spell#key:cant_use_spell": {
+      "table": "spell",
+      "key": "cant_use_spell",
+      "id": "",
+      "entry_uid": "spell#key:cant_use_spell",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "现在无法使用法术",
+        "Chinese (Traditional)(zh-Hant)": "現在無法使用法術",
+        "English(en)": "Can't use spell now",
+        "French(fr)": "Impossible d'utiliser le sort maintenant",
+        "Japanese(ja)": "現在魔法は使用できません",
+        "Vietnamese (Vietnam)(vi-VN)": "Không thể dùng phép ngay bây giờ"
+      }
+    },
+    "spell#key:change_claw": {
+      "table": "spell",
+      "key": "change_claw",
+      "id": "",
+      "entry_uid": "spell#key:change_claw",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "将你当前的抓取器更换为{grabber_name}。",
+        "Chinese (Traditional)(zh-Hant)": "將你當前的抓取器更換為{grabber_name}。",
+        "English(en)": "Change your current grabber into {grabber_name}.",
+        "French(fr)": "Remplacez votre grabber actuel par {grabber_name}.",
+        "Japanese(ja)": "現在のグラバーを{grabber_name}に変更する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Đổi đồ gắp hiện tại của bạn thành {grabber_name}."
+      }
+    },
+    "spell#key:change_claw_not": {
+      "table": "spell",
+      "key": "change_claw_not",
+      "id": "",
+      "entry_uid": "spell#key:change_claw_not",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此抓取器会吸引非{keyword_metal}材质的道具。",
+        "Chinese (Traditional)(zh-Hant)": "此抓取器會吸引非{keyword_metal}材質的道具",
+        "English(en)": "This grabber attracts items that are not made from {keyword_metal}",
+        "French(fr)": "Cette pince attire les objets qui ne sont pas en {keyword_metal}",
+        "Japanese(ja)": "このグラバーは{keyword_metal}製以外のアイテムを引き寄せます。",
+        "Vietnamese (Vietnam)(vi-VN)": "Bộ gắp này dùng để thu hút các vật phẩm không làm từ {keyword_metal}."
+      }
+    },
+    "spell#key:choose_to_replace": {
+      "table": "spell",
+      "key": "choose_to_replace",
+      "id": "",
+      "entry_uid": "spell#key:choose_to_replace",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "选择一个法术替换",
+        "Chinese (Traditional)(zh-Hant)": "選擇一個法術替換",
+        "English(en)": "Choose one spell to replace",
+        "French(fr)": "Choisissez un sort à remplacer",
+        "Japanese(ja)": "置き換える魔法を選択してください",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một phép để đổi"
+      }
+    },
+    "spell#key:cooldown_not_finish": {
+      "table": "spell",
+      "key": "cooldown_not_finish",
+      "id": "",
+      "entry_uid": "spell#key:cooldown_not_finish",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "冷却时间尚未结束",
+        "Chinese (Traditional)(zh-Hant)": "冷卻時間尚未結束",
+        "English(en)": "Cooldown hasn't finished yet",
+        "French(fr)": "Le Temps de recharge n'est pas encore terminé",
+        "Japanese(ja)": "クールダウンが終了していません",
+        "Vietnamese (Vietnam)(vi-VN)": "Chưa hồi chiêu xong"
+      }
+    },
+    "spell#key:day_unit": {
+      "table": "spell",
+      "key": "day_unit",
+      "id": "",
+      "entry_uid": "spell#key:day_unit",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "天",
+        "Chinese (Traditional)(zh-Hant)": "天",
+        "English(en)": "day(s)",
+        "French(fr)": "jour(s)",
+        "Japanese(ja)": "日",
+        "Vietnamese (Vietnam)(vi-VN)": "ngày"
+      }
+    },
+    "spell#key:equipment-spell": {
+      "table": "spell",
+      "key": "equipment-spell",
+      "id": "",
+      "entry_uid": "spell#key:equipment-spell",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "法术",
+        "Chinese (Traditional)(zh-Hant)": "法術",
+        "English(en)": "Spell",
+        "French(fr)": "Sort",
+        "Japanese(ja)": "魔法",
+        "Vietnamese (Vietnam)(vi-VN)": "Phép"
+      }
+    },
+    "spell#key:explore-spell": {
+      "table": "spell",
+      "key": "explore-spell",
+      "id": "",
+      "entry_uid": "spell#key:explore-spell",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "探索法术",
+        "Chinese (Traditional)(zh-Hant)": "探索法術",
+        "English(en)": "Explore Spells",
+        "French(fr)": "Sorts d'exploration",
+        "Japanese(ja)": "探索の魔法",
+        "Vietnamese (Vietnam)(vi-VN)": "Phép Thuật Khám Phá"
+      }
+    },
+    "spell#key:new_spell_slot": {
+      "table": "spell",
+      "key": "new_spell_slot",
+      "id": "",
+      "entry_uid": "spell#key:new_spell_slot",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "新法术槽位",
+        "Chinese (Traditional)(zh-Hant)": "新法術槽位",
+        "English(en)": "New Spell Slot",
+        "French(fr)": "Nouvelle fente pour les sorts",
+        "Japanese(ja)": "新規の魔法スロット",
+        "Vietnamese (Vietnam)(vi-VN)": "Ô Phép Mới"
+      }
+    },
+    "spell#key:not_in_boss": {
+      "table": "spell",
+      "key": "not_in_boss",
+      "id": "",
+      "entry_uid": "spell#key:not_in_boss",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "（若下一天是Boss战则无法使用）",
+        "Chinese (Traditional)(zh-Hant)": "（若下一天是Boss戰則無法使用）",
+        "English(en)": "(Can't use if next day is a Boss Battle)",
+        "French(fr)": "(Ne peut être utilisé si le jour suivant est une bataille de boss)",
+        "Japanese(ja)": "（翌日がボス戦の場合は使用不可）",
+        "Vietnamese (Vietnam)(vi-VN)": "(Không dùng được nếu ngày hôm đó là Trận chiến Trùm)"
+      }
+    },
+    "spell#key:not_in_challenge": {
+      "table": "spell",
+      "key": "not_in_challenge",
+      "id": "",
+      "entry_uid": "spell#key:not_in_challenge",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "（挑战模式中无法使用）",
+        "Chinese (Traditional)(zh-Hant)": "（挑戰模式中無法使用）",
+        "English(en)": "(Can't use in Challenge)",
+        "French(fr)": "(Ne peut être utilisé dans le Défi)",
+        "Japanese(ja)": "（チャレンジでは使用不可）",
+        "Vietnamese (Vietnam)(vi-VN)": "(Không thể sử dụng trong thử thách)"
+      }
+    },
+    "spell#key:open_new_slot": {
+      "table": "spell",
+      "key": "open_new_slot",
+      "id": "",
+      "entry_uid": "spell#key:open_new_slot",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "为你的冒险开启新的法术槽位",
+        "Chinese (Traditional)(zh-Hant)": "為你的冒險開啟新的法術槽位",
+        "English(en)": "Open new Spell Slot for your adventure",
+        "French(fr)": "Ouvrez un nouvel emplacement de sort pour votre aventure.",
+        "Japanese(ja)": "冒険用の新しい魔法スロットを開放します",
+        "Vietnamese (Vietnam)(vi-VN)": "Mở ô phép thuật mới cho chuyến hành trình của bạn"
+      }
+    },
+    "spell#key:spell-initial-cd": {
+      "table": "spell",
+      "key": "spell-initial-cd",
+      "id": "",
+      "entry_uid": "spell#key:spell-initial-cd",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "初始冷却时间：<style.green_highlight>{number}</style> {unit}",
+        "Chinese (Traditional)(zh-Hant)": "初始冷卻時間：<style.green_highlight>{number}</style> {unit}",
+        "English(en)": "Initial Cooldown : <style.green_highlight>{number}</style> {unit}",
+        "French(fr)": "Temps de recharge initial : <style.green_highlight>{number}</style> {unit}",
+        "Japanese(ja)": "初期クールダウン：<style.green_highlight>{number}</style> {unit}",
+        "Vietnamese (Vietnam)(vi-VN)": "Thời gian hồi ban đầu: <style.green_highlight>{number}</style> {unit}"
+      }
+    },
+    "spell#key:spell-list": {
+      "table": "spell",
+      "key": "spell-list",
+      "id": "",
+      "entry_uid": "spell#key:spell-list",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "法术列表",
+        "Chinese (Traditional)(zh-Hant)": "法術列表",
+        "English(en)": "Spells List",
+        "French(fr)": "Liste des sorts",
+        "Japanese(ja)": "魔法一覧",
+        "Vietnamese (Vietnam)(vi-VN)": "Danh sách phép thuật"
+      }
+    },
+    "spell#key:spell-locked": {
+      "table": "spell",
+      "key": "spell-locked",
+      "id": "",
+      "entry_uid": "spell#key:spell-locked",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "法术已锁定",
+        "Chinese (Traditional)(zh-Hant)": "法術已鎖定",
+        "English(en)": "Spell is locked",
+        "French(fr)": "Le sort est verrouillé",
+        "Japanese(ja)": "魔法は未解放です",
+        "Vietnamese (Vietnam)(vi-VN)": "Phép bị khóa"
+      }
+    },
+    "spell#key:spell_cooldown": {
+      "table": "spell",
+      "key": "spell_cooldown",
+      "id": "",
+      "entry_uid": "spell#key:spell_cooldown",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "冷却时间：<style.green_highlight>{number}</style> {unit}",
+        "Chinese (Traditional)(zh-Hant)": "冷卻時間：<style.green_highlight>{number}</style> {unit}",
+        "English(en)": "Cooldown: <style.green_highlight>{number}</style> {unit}",
+        "French(fr)": "Temps de recharge : <style.green_highlight>{number}</style> {unit}",
+        "Japanese(ja)": "クールダウン：<style.green_highlight>{number}</style> {unit}",
+        "Vietnamese (Vietnam)(vi-VN)": "Thời gian hồi: <style.green_highlight>{number}</style> {unit}"
+      }
+    },
+    "spell#key:spell_des_1": {
+      "table": "spell",
+      "key": "spell_des_1",
+      "id": "",
+      "entry_uid": "spell#key:spell_des_1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "随机打乱你机器中所有道具的位置。",
+        "Chinese (Traditional)(zh-Hant)": "隨機打亂你機台中所有道具的位置。",
+        "English(en)": "Shuffle all items in your machine.",
+        "French(fr)": "Mélangez tous les objets présents dans La Machine.",
+        "Japanese(ja)": "マシン内のすべてのアイテムをシャッフルする。",
+        "Vietnamese (Vietnam)(vi-VN)": "Trộn tất cả các mục trong máy của bạn."
+      }
+    },
+    "spell#key:spell_des_10": {
+      "table": "spell",
+      "key": "spell_des_10",
+      "id": "",
+      "entry_uid": "spell#key:spell_des_10",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "移除一个随机诅咒。",
+        "Chinese (Traditional)(zh-Hant)": "移除一個隨機詛咒。",
+        "English(en)": "Remove a random Curse.",
+        "French(fr)": "Supprimer une Malédiction aléatoire.",
+        "Japanese(ja)": "ランダムな呪いを1つ解除する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Xóa bỏ một Lời nguyền ngẫu nhiên."
+      }
+    },
+    "spell#key:spell_des_11": {
+      "table": "spell",
+      "key": "spell_des_11",
+      "id": "",
+      "entry_uid": "spell#key:spell_des_11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "由你自行向机器中投入{number}个{item}。",
+        "Chinese (Traditional)(zh-Hant)": "由你自行向機台中投入{number}個{item}。",
+        "English(en)": "Drop {number} {item} into the machine by yourself",
+        "French(fr)": "Déposez {number} {item} dans la Machine par vous-même.",
+        "Japanese(ja)": "自身でマシンに{item}を{number}個ドロップさせる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Tự mình thả {number} {item} vào máy"
+      }
+    },
+    "spell#key:spell_des_14": {
+      "table": "spell",
+      "key": "spell_des_14",
+      "id": "",
+      "entry_uid": "spell#key:spell_des_14",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在下一回合阻止元素伤害（{effect1}、{effect2}、{effect3}）。然后移除效果的{percent}层。",
+        "Chinese (Traditional)(zh-Hant)": "在下一回合阻止元素傷害（{effect1}、{effect2}、{effect3}）。然後移除效果的{percent}層。",
+        "English(en)": "Prevent elemental damage in the next turn ({effect1}, {effect2}, {effect3}). Then remove {percent} stack of the effect",
+        "French(fr)": "Prévenir les dégâts élémentaires au prochain tour ({effect1}, {effect2}, {effect3}). Puis supprimer {percent} de la pile de l'effet.",
+        "Japanese(ja)": "次のターンに属性ダメージ（{effect1}、{effect2}、{effect3}）を無効化する。その後、その効果のスタックを{percent}分減少させる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Ngăn chặn sát thương nguyên tố ở lượt tiếp theo ({effect1}, {effect2}, {effect3}). Sau đó, loại bỏ {percent} hiệu ứng cộng dồn."
+      }
+    },
+    "spell#key:spell_des_15": {
+      "table": "spell",
+      "key": "spell_des_15",
+      "id": "",
+      "entry_uid": "spell#key:spell_des_15",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "从机器中的3个随机道具中选择1个，将另外3个随机道具转化为所选道具。",
+        "Chinese (Traditional)(zh-Hant)": "從機器中隨機 3 件物品中挑選 1 件，並將另外 3 件隨機物品轉化為該物品。",
+        "English(en)": "Choose 1 of 3 randoms item in your machine, transform 3 other random items in the machine into the item you choose ",
+        "French(fr)": "Choisissez 1 objet parmi 3 dans la machine và transformez 3 autres objets en celui-ci.",
+        "Japanese(ja)": "マシン内の3つのランダムアイテムから1つを選択。その後、別の3つのアイテムを選択したものと同じアイテムに変換します。",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn ngẫu nhiên 1 trong 3 vật phẩm trong máy của bạn, biến đổi 3 vật phẩm ngẫu nhiên khác bên trong máy thành vật phẩm bạn đã chọn."
+      }
+    },
+    "spell#key:spell_des_16": {
+      "table": "spell",
+      "key": "spell_des_16",
+      "id": "",
+      "entry_uid": "spell#key:spell_des_16",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "第二天遇见其他职业",
+        "Chinese (Traditional)(zh-Hant)": "第二天與其他職業會合。",
+        "English(en)": "Meet other Class on the next day.",
+        "French(fr)": "Retrouvez les autres élèves le lendemain.",
+        "Japanese(ja)": "翌日、他のクラス（職業）と出会う",
+        "Vietnamese (Vietnam)(vi-VN)": "Gặp gỡ Chức nghiệp vào ngày hôm sau."
+      }
+    },
+    "spell#key:spell_des_2": {
+      "table": "spell",
+      "key": "spell_des_2",
+      "id": "",
+      "entry_uid": "spell#key:spell_des_2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "恢复{percent}{icon_maxhp}。",
+        "Chinese (Traditional)(zh-Hant)": "恢復{percent}{icon_maxhp}。",
+        "English(en)": "Heal {percent} {icon_maxhp}",
+        "French(fr)": "Guérir {percent} {icon_maxhp}",
+        "Japanese(ja)": "{icon_maxhp}を{percent}回復する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Hồi {percent} {icon_maxhp}"
+      }
+    },
+    "spell#key:spell_des_4": {
+      "table": "spell",
+      "key": "spell_des_4",
+      "id": "",
+      "entry_uid": "spell#key:spell_des_4",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "将倒霉日变为幸运日。",
+        "Chinese (Traditional)(zh-Hant)": "將倒霉日變為幸運日。",
+        "English(en)": "Turn Bad Day into a Lucky Day.",
+        "French(fr)": "Tournez le mauvais jour en un jour de chance.",
+        "Japanese(ja)": "不運の日を幸運の日に変換する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Biến ngày xui xẻo thành ngày may mắn. sdsdfsdfsdf"
+      }
+    },
+    "spell#key:spell_des_5": {
+      "table": "spell",
+      "key": "spell_des_5",
+      "id": "",
+      "entry_uid": "spell#key:spell_des_5",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "此抓取器会吸引由{keyword_metal}制成的道具。",
+        "Chinese (Traditional)(zh-Hant)": "此抓取器會吸引由{keyword_metal}製成的道具。",
+        "English(en)": "This grabber attracts items that are made from {keyword_metal}",
+        "French(fr)": "Ce grappin attire les objets fabriqués en {keyword_metal}.",
+        "Japanese(ja)": "このグラバーは{keyword_metal}製のアイテムを引き寄せる。",
+        "Vietnamese (Vietnam)(vi-VN)": "Cần gắp này hút các vật phẩm {keyword_metal} trong bán kính nhỏ"
+      }
+    },
+    "spell#key:spell_des_6": {
+      "table": "spell",
+      "key": "spell_des_6",
+      "id": "",
+      "entry_uid": "spell#key:spell_des_6",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "重新随机机器中所有道具。",
+        "Chinese (Traditional)(zh-Hant)": "重新隨機機台中所有道具。",
+        "English(en)": "Reroll all items in your machine.",
+        "French(fr)": "Relancez tous les objets de La Machine.",
+        "Japanese(ja)": "マシン内のすべてのアイテムをリロールする。",
+        "Vietnamese (Vietnam)(vi-VN)": "Đổi lại tất cả các vật phẩm trong máy của bạn."
+      }
+    },
+    "spell#key:spell_meet": {
+      "table": "spell",
+      "key": "spell_meet",
+      "id": "",
+      "entry_uid": "spell#key:spell_meet",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "在下一天与{character_name}相遇。",
+        "Chinese (Traditional)(zh-Hant)": "在下一天與{character_name}相遇。",
+        "English(en)": "Meet {character_name} on the next day.",
+        "French(fr)": "Rendez-vous le lendemain avec {character_name}.",
+        "Japanese(ja)": "翌日、{character_name}と遭遇する。",
+        "Vietnamese (Vietnam)(vi-VN)": "Gặp {character_name} vào ngày hôm sau."
+      }
+    },
+    "spell#key:spell_name_1": {
+      "table": "spell",
+      "key": "spell_name_1",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "洗牌",
+        "Chinese (Traditional)(zh-Hant)": "洗牌",
+        "English(en)": "Shuffle",
+        "French(fr)": "Aléatoire",
+        "Japanese(ja)": "シャッフル",
+        "Vietnamese (Vietnam)(vi-VN)": "Xáo trộn"
+      }
+    },
+    "spell#key:spell_name_10": {
+      "table": "spell",
+      "key": "spell_name_10",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_10",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "净化",
+        "Chinese (Traditional)(zh-Hant)": "淨化",
+        "English(en)": "Purify",
+        "French(fr)": "Purifier",
+        "Japanese(ja)": "浄化",
+        "Vietnamese (Vietnam)(vi-VN)": "Thanh tẩy"
+      }
+    },
+    "spell#key:spell_name_11": {
+      "table": "spell",
+      "key": "spell_name_11",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "黏性时刻",
+        "Chinese (Traditional)(zh-Hant)": "黏性時刻",
+        "English(en)": "Sticky Time",
+        "French(fr)": "Temps collant",
+        "Japanese(ja)": "スティッキータイム",
+        "Vietnamese (Vietnam)(vi-VN)": "Tới lúc dính rồi"
+      }
+    },
+    "spell#key:spell_name_12": {
+      "table": "spell",
+      "key": "spell_name_12",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_12",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "真空",
+        "Chinese (Traditional)(zh-Hant)": "真空",
+        "English(en)": "Vaccum",
+        "French(fr)": "Vaccum",
+        "Japanese(ja)": "バキューム",
+        "Vietnamese (Vietnam)(vi-VN)": "Máy hút"
+      }
+    },
+    "spell#key:spell_name_13": {
+      "table": "spell",
+      "key": "spell_name_13",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_13",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "游戏大师会面",
+        "Chinese (Traditional)(zh-Hant)": "遊戲大師會面",
+        "English(en)": "Game Master Meeting",
+        "French(fr)": "Réunion des Animatrices",
+        "Japanese(ja)": "ゲームマスターとの出会い",
+        "Vietnamese (Vietnam)(vi-VN)": "Gặp gỡ Quản trò"
+      }
+    },
+    "spell#key:spell_name_14": {
+      "table": "spell",
+      "key": "spell_name_14",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_14",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "元素抗性",
+        "Chinese (Traditional)(zh-Hant)": "元素抗性",
+        "English(en)": "Elemental Resistance",
+        "French(fr)": "Résistance aux éléments",
+        "Japanese(ja)": "属性耐性",
+        "Vietnamese (Vietnam)(vi-VN)": "Kháng nguyên tố"
+      }
+    },
+    "spell#key:spell_name_15": {
+      "table": "spell",
+      "key": "spell_name_15",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_15",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "转化",
+        "Chinese (Traditional)(zh-Hant)": "轉化",
+        "English(en)": "Transmutation",
+        "French(fr)": "Transmutation",
+        "Japanese(ja)": "錬成",
+        "Vietnamese (Vietnam)(vi-VN)": "Biến đổi"
+      }
+    },
+    "spell#key:spell_name_2": {
+      "table": "spell",
+      "key": "spell_name_2",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "治疗",
+        "Chinese (Traditional)(zh-Hant)": "治療",
+        "English(en)": "Heal",
+        "French(fr)": "Guérir",
+        "Japanese(ja)": "回復",
+        "Vietnamese (Vietnam)(vi-VN)": "Chữa lành"
+      }
+    },
+    "spell#key:spell_name_3": {
+      "table": "spell",
+      "key": "spell_name_3",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_3",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "再来一次",
+        "Chinese (Traditional)(zh-Hant)": "再來一次",
+        "English(en)": "Another One",
+        "French(fr)": "Une autre",
+        "Japanese(ja)": "もう一つ",
+        "Vietnamese (Vietnam)(vi-VN)": "Thêm một lần nữa"
+      }
+    },
+    "spell#key:spell_name_4": {
+      "table": "spell",
+      "key": "spell_name_4",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_4",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "命运逆转",
+        "Chinese (Traditional)(zh-Hant)": "命運逆轉",
+        "English(en)": "Fortune Reversal",
+        "French(fr)": "Renversement de fortune",
+        "Japanese(ja)": "運命反転",
+        "Vietnamese (Vietnam)(vi-VN)": "Đảo ngược vận may"
+      }
+    },
+    "spell#key:spell_name_5": {
+      "table": "spell",
+      "key": "spell_name_5",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_5",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "磁化",
+        "Chinese (Traditional)(zh-Hant)": "磁化",
+        "English(en)": "Magnetize",
+        "French(fr)": "Magnétiser",
+        "Japanese(ja)": "磁力付与",
+        "Vietnamese (Vietnam)(vi-VN)": "Nam châm"
+      }
+    },
+    "spell#key:spell_name_6": {
+      "table": "spell",
+      "key": "spell_name_6",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_6",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "重抽",
+        "Chinese (Traditional)(zh-Hant)": "重抽",
+        "English(en)": "Reroll",
+        "French(fr)": "Reroll",
+        "Japanese(ja)": "リロール",
+        "Vietnamese (Vietnam)(vi-VN)": "Đổi lại"
+      }
+    },
+    "spell#key:spell_name_7": {
+      "table": "spell",
+      "key": "spell_name_7",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_7",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "铁匠会面",
+        "Chinese (Traditional)(zh-Hant)": "鐵匠會面",
+        "English(en)": "Blacksmith Meeting",
+        "French(fr)": "Rendez-vous du Forgeron",
+        "Japanese(ja)": "鍛冶屋との出会い",
+        "Vietnamese (Vietnam)(vi-VN)": "Gặp gỡ Thợ rèn"
+      }
+    },
+    "spell#key:spell_name_8": {
+      "table": "spell",
+      "key": "spell_name_8",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_8",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "商人会面",
+        "Chinese (Traditional)(zh-Hant)": "商人會面",
+        "English(en)": "Merchant Meeting",
+        "French(fr)": "Rendez-vous du Marchand",
+        "Japanese(ja)": "商人との出会い",
+        "Vietnamese (Vietnam)(vi-VN)": "Gặp gỡ Thương gia"
+      }
+    },
+    "spell#key:spell_name_9": {
+      "table": "spell",
+      "key": "spell_name_9",
+      "id": "",
+      "entry_uid": "spell#key:spell_name_9",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "收藏家会面",
+        "Chinese (Traditional)(zh-Hant)": "收藏家會面",
+        "English(en)": "Collector Meeting",
+        "French(fr)": "Rendez-vous du Collectionneur",
+        "Japanese(ja)": "コレクターとの出会い",
+        "Vietnamese (Vietnam)(vi-VN)": "Gặp gỡ Nhà sưu tập"
+      }
+    },
+    "spell#key:spell_trigger": {
+      "table": "spell",
+      "key": "spell_trigger",
+      "id": "",
+      "entry_uid": "spell#key:spell_trigger",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "触发次数：<style.green_highlight>{number}</style>",
+        "Chinese (Traditional)(zh-Hant)": "觸發次數：<style.green_highlight>{number}</style>",
+        "English(en)": "Trigger: <style.green_highlight>{number}</style>",
+        "French(fr)": "Déclencheur : <style.green_highlight>{number}</style>",
+        "Japanese(ja)": "発動条件：<style.green_highlight>{number}</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "Kích hoạt: <style.green_highlight>{number}</style>"
+      }
+    },
+    "spell#key:turn_unit": {
+      "table": "spell",
+      "key": "turn_unit",
+      "id": "",
+      "entry_uid": "spell#key:turn_unit",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "回合",
+        "Chinese (Traditional)(zh-Hant)": "回合",
+        "English(en)": "turn(s)",
+        "French(fr)": "tour(s)",
+        "Japanese(ja)": "ターン",
+        "Vietnamese (Vietnam)(vi-VN)": "lượt"
+      }
+    },
+    "spell#key:vaccum_name": {
+      "table": "spell",
+      "key": "vaccum_name",
+      "id": "",
+      "entry_uid": "spell#key:vaccum_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "真空抓取器",
+        "Chinese (Traditional)(zh-Hant)": "真空吸取器",
+        "English(en)": "Vaccum Grabber",
+        "French(fr)": "Pince à vide",
+        "Japanese(ja)": "バキュームグラバー",
+        "Vietnamese (Vietnam)(vi-VN)": "Máy hút"
+      }
+    }
+  }
+}

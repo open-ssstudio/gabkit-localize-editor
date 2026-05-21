@@ -1,0 +1,1632 @@
+{
+  "schema_version": 1,
+  "baseline_id": "edb47e22-2c9c-473c-9ab8-645a5750c100",
+  "table": "othername",
+  "table_hash": "b0e8da819cb5cfff64d64ba35a2a8da5f85a18b31e52a3a48610c4c768d7c993",
+  "rows": {
+    "othername#key:chapter_name_0": {
+      "table": "othername",
+      "key": "chapter_name_0",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_0",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "训练场",
+        "Chinese (Traditional)(zh-Hant)": "訓練場",
+        "English(en)": "Training Ground",
+        "French(fr)": "Terrain d'entraînement",
+        "Japanese(ja)": "訓練場",
+        "Vietnamese (Vietnam)(vi-VN)": "Sân tập luyện"
+      }
+    },
+    "othername#key:chapter_name_1": {
+      "table": "othername",
+      "key": "chapter_name_1",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_1",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "宁静树林",
+        "Chinese (Traditional)(zh-Hant)": "寧靜樹林",
+        "English(en)": "Tranquil Grove",
+        "French(fr)": "Tranquil Grove",
+        "Japanese(ja)": "静寂の林",
+        "Vietnamese (Vietnam)(vi-VN)": "Khu rừng yên tĩnh"
+      }
+    },
+    "othername#key:chapter_name_10": {
+      "table": "othername",
+      "key": "chapter_name_10",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_10",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "霜冷山谷",
+        "Chinese (Traditional)(zh-Hant)": "霜冷山谷",
+        "English(en)": "Frosty Hollow",
+        "French(fr)": "Creux givré",
+        "Japanese(ja)": "霜の谷",
+        "Vietnamese (Vietnam)(vi-VN)": "Thung Lũng Băng Giá"
+      }
+    },
+    "othername#key:chapter_name_11": {
+      "table": "othername",
+      "key": "chapter_name_11",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_11",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "龙之金巢",
+        "Chinese (Traditional)(zh-Hant)": "龍之金巢",
+        "English(en)": "Dragon's Gold Nest",
+        "French(fr)": "Nid d'or du dragon",
+        "Japanese(ja)": "竜の黄金の巣",
+        "Vietnamese (Vietnam)(vi-VN)": "Động Hỏa Long"
+      }
+    },
+    "othername#key:chapter_name_12": {
+      "table": "othername",
+      "key": "chapter_name_12",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_12",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "雷霆圣所",
+        "Chinese (Traditional)(zh-Hant)": "雷霆聖所",
+        "English(en)": "Shrine of Thunder",
+        "French(fr)": "Sanctuaire du tonnerre",
+        "Japanese(ja)": "雷の神殿",
+        "Vietnamese (Vietnam)(vi-VN)": "Đền Sấm Sét"
+      }
+    },
+    "othername#key:chapter_name_13": {
+      "table": "othername",
+      "key": "chapter_name_13",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_13",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "冰宫",
+        "Chinese (Traditional)(zh-Hant)": "冰宮",
+        "English(en)": "Ice Palace",
+        "French(fr)": "Palais des glaces",
+        "Japanese(ja)": "氷の宮殿",
+        "Vietnamese (Vietnam)(vi-VN)": "Cung Điện Băng"
+      }
+    },
+    "othername#key:chapter_name_14": {
+      "table": "othername",
+      "key": "chapter_name_14",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_14",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "腐朽墓地",
+        "Chinese (Traditional)(zh-Hant)": "腐朽墓地",
+        "English(en)": "The Grave Rot",
+        "French(fr)": "La pourriture de la tombe",
+        "Japanese(ja)": "墓の腐敗",
+        "Vietnamese (Vietnam)(vi-VN)": "Nghĩa địa mục rữa"
+      }
+    },
+    "othername#key:chapter_name_15": {
+      "table": "othername",
+      "key": "chapter_name_15",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_15",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "金矿",
+        "Chinese (Traditional)(zh-Hant)": "金礦",
+        "English(en)": "Gold Mine",
+        "French(fr)": "Mine d'or",
+        "Japanese(ja)": "金鉱",
+        "Vietnamese (Vietnam)(vi-VN)": "Mỏ vàng"
+      }
+    },
+    "othername#key:chapter_name_16": {
+      "table": "othername",
+      "key": "chapter_name_16",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_16",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "炽焰冰川",
+        "Chinese (Traditional)(zh-Hant)": "熾焰冰川",
+        "English(en)": "Blazing Glacier",
+        "French(fr)": "Glacier ardent",
+        "Japanese(ja)": "燃える氷河",
+        "Vietnamese (Vietnam)(vi-VN)": "Sông băng rực lửa"
+      }
+    },
+    "othername#key:chapter_name_17": {
+      "table": "othername",
+      "key": "chapter_name_17",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_17",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "枯萎工坊",
+        "Chinese (Traditional)(zh-Hant)": "枯萎工坊",
+        "English(en)": "Blight Workshop",
+        "French(fr)": "Atelier sur le blanchiment d'argent",
+        "Japanese(ja)": "疫病工房",
+        "Vietnamese (Vietnam)(vi-VN)": "Xưởng độc dược"
+      }
+    },
+    "othername#key:chapter_name_18": {
+      "table": "othername",
+      "key": "chapter_name_18",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_18",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "灰烬沙丘",
+        "Chinese (Traditional)(zh-Hant)": "灰燼沙丘",
+        "English(en)": "Ashen Dunes",
+        "French(fr)": "Dunes cendrées",
+        "Japanese(ja)": "灰の砂丘",
+        "Vietnamese (Vietnam)(vi-VN)": "Cồn cát tro"
+      }
+    },
+    "othername#key:chapter_name_19": {
+      "table": "othername",
+      "key": "chapter_name_19",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_19",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "翠玉洞窟",
+        "Chinese (Traditional)(zh-Hant)": "翠玉洞窟",
+        "English(en)": "Emerald Carvern",
+        "French(fr)": "Emeraude Carvern",
+        "Japanese(ja)": "エメラルド洞窟",
+        "Vietnamese (Vietnam)(vi-VN)": "Hang Lục Bảo"
+      }
+    },
+    "othername#key:chapter_name_2": {
+      "table": "othername",
+      "key": "chapter_name_2",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_2",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哥布林洞穴",
+        "Chinese (Traditional)(zh-Hant)": "哥布林洞穴",
+        "English(en)": "Goblin Cave",
+        "French(fr)": "Grotte des Gobelins",
+        "Japanese(ja)": "ゴブリンの洞窟",
+        "Vietnamese (Vietnam)(vi-VN)": "Hang Yêu Tinh"
+      }
+    },
+    "othername#key:chapter_name_20": {
+      "table": "othername",
+      "key": "chapter_name_20",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_20",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "腐化地穴",
+        "Chinese (Traditional)(zh-Hant)": "腐化地穴",
+        "English(en)": "Blighted Crypt",
+        "French(fr)": "La crypte des morts",
+        "Japanese(ja)": "疫病の地下墓地",
+        "Vietnamese (Vietnam)(vi-VN)": "Hầm mộ đổ nát"
+      }
+    },
+    "othername#key:chapter_name_21": {
+      "table": "othername",
+      "key": "chapter_name_21",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_21",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "灼热冻原",
+        "Chinese (Traditional)(zh-Hant)": "灼熱凍原",
+        "English(en)": "Searing Tundra",
+        "French(fr)": "Toundra brûlante",
+        "Japanese(ja)": "灼熱のツンドラ",
+        "Vietnamese (Vietnam)(vi-VN)": "Lãnh nguyên nóng bỏng"
+      }
+    },
+    "othername#key:chapter_name_22": {
+      "table": "othername",
+      "key": "chapter_name_22",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_22",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "闪耀宝库",
+        "Chinese (Traditional)(zh-Hant)": "閃耀寶庫",
+        "English(en)": "Sparkling Treasury",
+        "French(fr)": "Trésor pétillant",
+        "Japanese(ja)": "輝く宝物庫",
+        "Vietnamese (Vietnam)(vi-VN)": "Hang Kho báu"
+      }
+    },
+    "othername#key:chapter_name_23": {
+      "table": "othername",
+      "key": "chapter_name_23",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_23",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "炭烬旷野",
+        "Chinese (Traditional)(zh-Hant)": "炭燼曠野",
+        "English(en)": "Cinder Expanse",
+        "French(fr)": "Étendue de cendres",
+        "Japanese(ja)": "灰の広野",
+        "Vietnamese (Vietnam)(vi-VN)": "Vùng đất tro tàn"
+      }
+    },
+    "othername#key:chapter_name_24": {
+      "table": "othername",
+      "key": "chapter_name_24",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_24",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "水晶霜境",
+        "Chinese (Traditional)(zh-Hant)": "水晶霜境",
+        "English(en)": "Crystal Frost",
+        "French(fr)": "Cristal Frost",
+        "Japanese(ja)": "クリスタルフロスト",
+        "Vietnamese (Vietnam)(vi-VN)": "Sương giá tinh thể"
+      }
+    },
+    "othername#key:chapter_name_25": {
+      "table": "othername",
+      "key": "chapter_name_25",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_25",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "毒素熔炉",
+        "Chinese (Traditional)(zh-Hant)": "毒素熔爐",
+        "English(en)": "Toxic Foundry",
+        "French(fr)": "Fonderie toxique",
+        "Japanese(ja)": "毒の鋳造所",
+        "Vietnamese (Vietnam)(vi-VN)": "Xưởng đúc độc hại"
+      }
+    },
+    "othername#key:chapter_name_3": {
+      "table": "othername",
+      "key": "chapter_name_3",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_3",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "远古遗迹",
+        "Chinese (Traditional)(zh-Hant)": "遠古遺跡",
+        "English(en)": "Ancient Ruin",
+        "French(fr)": "Ruine antique",
+        "Japanese(ja)": "古代遺跡",
+        "Vietnamese (Vietnam)(vi-VN)": "Di Tích Cổ Đại"
+      }
+    },
+    "othername#key:chapter_name_4": {
+      "table": "othername",
+      "key": "chapter_name_4",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_4",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "蘑菇森林",
+        "Chinese (Traditional)(zh-Hant)": "蘑菇森林",
+        "English(en)": "Mushroom Forest",
+        "French(fr)": "Forêt de champignons",
+        "Japanese(ja)": "キノコの森",
+        "Vietnamese (Vietnam)(vi-VN)": "Rừng Nấm Độc"
+      }
+    },
+    "othername#key:chapter_name_5": {
+      "table": "othername",
+      "key": "chapter_name_5",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_5",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哥布林部落",
+        "Chinese (Traditional)(zh-Hant)": "哥布林部落",
+        "English(en)": "The Goblin Tribe",
+        "French(fr)": "La tribu des gobelins",
+        "Japanese(ja)": "ゴブリン族",
+        "Vietnamese (Vietnam)(vi-VN)": "Làng Yêu Tinh"
+      }
+    },
+    "othername#key:chapter_name_6": {
+      "table": "othername",
+      "key": "chapter_name_6",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_6",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "骨骼城堡",
+        "Chinese (Traditional)(zh-Hant)": "骨骼城堡",
+        "English(en)": "Bone Castle",
+        "French(fr)": "Château d'os",
+        "Japanese(ja)": "骨の城",
+        "Vietnamese (Vietnam)(vi-VN)": "Lâu Đài Xương"
+      }
+    },
+    "othername#key:chapter_name_7": {
+      "table": "othername",
+      "key": "chapter_name_7",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_7",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "火山",
+        "Chinese (Traditional)(zh-Hant)": "火山",
+        "English(en)": "The Volcano",
+        "French(fr)": "Le volcan",
+        "Japanese(ja)": "火山",
+        "Vietnamese (Vietnam)(vi-VN)": "Miệng Núi Lửa"
+      }
+    },
+    "othername#key:chapter_name_8": {
+      "table": "othername",
+      "key": "chapter_name_8",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_8",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "雷霆山",
+        "Chinese (Traditional)(zh-Hant)": "雷霆山",
+        "English(en)": "Thunder Mountain",
+        "French(fr)": "Montagne du tonnerre",
+        "Japanese(ja)": "雷山",
+        "Vietnamese (Vietnam)(vi-VN)": "Núi Sấm Sét"
+      }
+    },
+    "othername#key:chapter_name_9": {
+      "table": "othername",
+      "key": "chapter_name_9",
+      "id": "",
+      "entry_uid": "othername#key:chapter_name_9",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "毒素虫群",
+        "Chinese (Traditional)(zh-Hant)": "毒素蟲群",
+        "English(en)": "Poison Swarm",
+        "French(fr)": "Marais empoisonné",
+        "Japanese(ja)": "毒の群れ",
+        "Vietnamese (Vietnam)(vi-VN)": "Đầm lầy độc"
+      }
+    },
+    "othername#key:character_1001_name": {
+      "table": "othername",
+      "key": "character_1001_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1001_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哥布林士兵",
+        "Chinese (Traditional)(zh-Hant)": "哥布林士兵",
+        "English(en)": "Goblin Grunt",
+        "French(fr)": "Grondeur de gobelin",
+        "Japanese(ja)": "ゴブリンの兵士",
+        "Vietnamese (Vietnam)(vi-VN)": "Yêu tinh con"
+      }
+    },
+    "othername#key:character_1002_name": {
+      "table": "othername",
+      "key": "character_1002_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1002_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哥布林狂战士",
+        "Chinese (Traditional)(zh-Hant)": "哥布林狂戰士",
+        "English(en)": "Goblin Berserker",
+        "French(fr)": "Berserker gobelin",
+        "Japanese(ja)": "ゴブリンのバーサーカー",
+        "Vietnamese (Vietnam)(vi-VN)": "Yêu tinh hung hăng"
+      }
+    },
+    "othername#key:character_1003_name": {
+      "table": "othername",
+      "key": "character_1003_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1003_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哥布林蛮牛",
+        "Chinese (Traditional)(zh-Hant)": "哥布林蠻牛",
+        "English(en)": "Goblin Brute",
+        "French(fr)": "Brute de gobelin",
+        "Japanese(ja)": "ゴブリンのブルート",
+        "Vietnamese (Vietnam)(vi-VN)": "Yêu tinh to lớn"
+      }
+    },
+    "othername#key:character_1004_name": {
+      "table": "othername",
+      "key": "character_1004_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1004_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哥布林首领",
+        "Chinese (Traditional)(zh-Hant)": "哥布林首領",
+        "English(en)": "Goblin Chief",
+        "French(fr)": "Chef des gobelins",
+        "Japanese(ja)": "ゴブリンの族長",
+        "Vietnamese (Vietnam)(vi-VN)": "Tù trưởng yêu tinh"
+      }
+    },
+    "othername#key:character_1005_name": {
+      "table": "othername",
+      "key": "character_1005_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1005_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "骷髅战士",
+        "Chinese (Traditional)(zh-Hant)": "骷髏戰士",
+        "English(en)": "Skeleton Warior",
+        "French(fr)": "Squelette Warior",
+        "Japanese(ja)": "スケルトンの戦士",
+        "Vietnamese (Vietnam)(vi-VN)": "Chiến binh xương"
+      }
+    },
+    "othername#key:character_1006_name": {
+      "table": "othername",
+      "key": "character_1006_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1006_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "骷髅弓手",
+        "Chinese (Traditional)(zh-Hant)": "骷髏弓手",
+        "English(en)": "Skeleton Archer",
+        "French(fr)": "Archer squelette",
+        "Japanese(ja)": "スケルトンの弓兵",
+        "Vietnamese (Vietnam)(vi-VN)": "Cung thủ xương"
+      }
+    },
+    "othername#key:character_1007_name": {
+      "table": "othername",
+      "key": "character_1007_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1007_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "重甲骷髅",
+        "Chinese (Traditional)(zh-Hant)": "重甲骷髏",
+        "English(en)": "Armored Skeleton",
+        "French(fr)": "Squelette blindé",
+        "Japanese(ja)": "鎧骨戦士",
+        "Vietnamese (Vietnam)(vi-VN)": "Đấu sĩ xương"
+      }
+    },
+    "othername#key:character_1008_name": {
+      "table": "othername",
+      "key": "character_1008_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1008_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "石头傀儡",
+        "Chinese (Traditional)(zh-Hant)": "石頭傀儡",
+        "English(en)": "Stone Golem",
+        "French(fr)": "Golem de pierre",
+        "Japanese(ja)": "ストーンゴーレム",
+        "Vietnamese (Vietnam)(vi-VN)": "Người Khổng Lồ Đá"
+      }
+    },
+    "othername#key:character_1009_name": {
+      "table": "othername",
+      "key": "character_1009_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1009_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "重甲守卫",
+        "Chinese (Traditional)(zh-Hant)": "重甲守衛",
+        "English(en)": "Armored Guardian",
+        "French(fr)": "Gardien blindé",
+        "Japanese(ja)": "装甲守護者",
+        "Vietnamese (Vietnam)(vi-VN)": "Hộ vệ bọc thép"
+      }
+    },
+    "othername#key:character_1010_name": {
+      "table": "othername",
+      "key": "character_1010_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1010_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "小偷",
+        "Chinese (Traditional)(zh-Hant)": "小偷",
+        "English(en)": "Thief",
+        "French(fr)": "Voleur",
+        "Japanese(ja)": "盗賊",
+        "Vietnamese (Vietnam)(vi-VN)": "Kẻ trộm"
+      }
+    },
+    "othername#key:character_1011_name": {
+      "table": "othername",
+      "key": "character_1011_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1011_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "僵尸",
+        "Chinese (Traditional)(zh-Hant)": "殭屍",
+        "English(en)": "Zombie",
+        "French(fr)": "Zombie",
+        "Japanese(ja)": "ゾンビ",
+        "Vietnamese (Vietnam)(vi-VN)": "Thây ma"
+      }
+    },
+    "othername#key:character_1012_name": {
+      "table": "othername",
+      "key": "character_1012_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1012_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "邪教徒",
+        "Chinese (Traditional)(zh-Hant)": "邪教徒",
+        "English(en)": "Cultist",
+        "French(fr)": "Cultiste",
+        "Japanese(ja)": "カルト信者",
+        "Vietnamese (Vietnam)(vi-VN)": "Kẻ sùng bái"
+      }
+    },
+    "othername#key:character_1013_name": {
+      "table": "othername",
+      "key": "character_1013_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1013_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "拟态怪",
+        "Chinese (Traditional)(zh-Hant)": "擬態怪",
+        "English(en)": "Mimic",
+        "French(fr)": "Mimique",
+        "Japanese(ja)": "ミミック",
+        "Vietnamese (Vietnam)(vi-VN)": "Mimic"
+      }
+    },
+    "othername#key:character_1014_name": {
+      "table": "othername",
+      "key": "character_1014_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1014_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "炸弹",
+        "Chinese (Traditional)(zh-Hant)": "炸彈",
+        "English(en)": "Bomb",
+        "French(fr)": "Bombe",
+        "Japanese(ja)": "爆弾",
+        "Vietnamese (Vietnam)(vi-VN)": "Quái vật bom"
+      }
+    },
+    "othername#key:character_1015_name": {
+      "table": "othername",
+      "key": "character_1015_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1015_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "普通史莱姆",
+        "Chinese (Traditional)(zh-Hant)": "普通史萊姆",
+        "English(en)": "Basic Slime",
+        "French(fr)": "Slime de base",
+        "Japanese(ja)": "原初スライム",
+        "Vietnamese (Vietnam)(vi-VN)": "Chất nhờn cơ bản"
+      }
+    },
+    "othername#key:character_1016_name": {
+      "table": "othername",
+      "key": "character_1016_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1016_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "毒素史莱姆",
+        "Chinese (Traditional)(zh-Hant)": "毒素史萊姆",
+        "English(en)": "Poison Slime",
+        "French(fr)": "Slime empoisonnée",
+        "Japanese(ja)": "毒スライム",
+        "Vietnamese (Vietnam)(vi-VN)": "Quái Nhờn"
+      }
+    },
+    "othername#key:character_1017_name": {
+      "table": "othername",
+      "key": "character_1017_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1017_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "火焰史莱姆",
+        "Chinese (Traditional)(zh-Hant)": "火焰史萊姆",
+        "English(en)": "Fire Slime",
+        "French(fr)": "Slime de feu",
+        "Japanese(ja)": "火スライム",
+        "Vietnamese (Vietnam)(vi-VN)": "Quái nhờn lửa"
+      }
+    },
+    "othername#key:character_1018_name": {
+      "table": "othername",
+      "key": "character_1018_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1018_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "冰霜史莱姆",
+        "Chinese (Traditional)(zh-Hant)": "冰霜史萊姆",
+        "English(en)": "Ice Slime",
+        "French(fr)": "Slime de glace",
+        "Japanese(ja)": "氷スライム",
+        "Vietnamese (Vietnam)(vi-VN)": "Quái nhờn băng"
+      }
+    },
+    "othername#key:character_1019_name": {
+      "table": "othername",
+      "key": "character_1019_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1019_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "电击史莱姆",
+        "Chinese (Traditional)(zh-Hant)": "電擊史萊姆",
+        "English(en)": "Electric Slime",
+        "French(fr)": "Slime électrique",
+        "Japanese(ja)": "電気スライム",
+        "Vietnamese (Vietnam)(vi-VN)": "Quái nhờn điện"
+      }
+    },
+    "othername#key:character_1020_name": {
+      "table": "othername",
+      "key": "character_1020_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1020_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "巨型史莱姆",
+        "Chinese (Traditional)(zh-Hant)": "巨型史萊姆",
+        "English(en)": "Giant Slime",
+        "French(fr)": "Slime géante",
+        "Japanese(ja)": "巨大スライム",
+        "Vietnamese (Vietnam)(vi-VN)": "Quái nhờn khổng lồ"
+      }
+    },
+    "othername#key:character_1021_name": {
+      "table": "othername",
+      "key": "character_1021_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1021_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "巨型毒素史莱姆",
+        "Chinese (Traditional)(zh-Hant)": "巨型毒素史萊姆",
+        "English(en)": "Giant Poison Slime",
+        "French(fr)": "Slime géante empoisonnée",
+        "Japanese(ja)": "巨大毒スライム",
+        "Vietnamese (Vietnam)(vi-VN)": "Quái nhờn độc khổng lồ"
+      }
+    },
+    "othername#key:character_1022_name": {
+      "table": "othername",
+      "key": "character_1022_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1022_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "巨型火焰史莱姆",
+        "Chinese (Traditional)(zh-Hant)": "巨型火焰史萊姆",
+        "English(en)": "Giant Fire Slime",
+        "French(fr)": "Slime de feu géante",
+        "Japanese(ja)": "巨大火スライム",
+        "Vietnamese (Vietnam)(vi-VN)": "Quái nhờn khổng lồ"
+      }
+    },
+    "othername#key:character_1023_name": {
+      "table": "othername",
+      "key": "character_1023_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1023_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "巨型冰霜史莱姆",
+        "Chinese (Traditional)(zh-Hant)": "巨型冰霜史萊姆",
+        "English(en)": "Giant Ice Slime",
+        "French(fr)": "Slime de glace géante",
+        "Japanese(ja)": "巨大氷スライム",
+        "Vietnamese (Vietnam)(vi-VN)": "Quái nhờn băng khổng lồ"
+      }
+    },
+    "othername#key:character_1024_name": {
+      "table": "othername",
+      "key": "character_1024_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1024_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "巨型电击史莱姆",
+        "Chinese (Traditional)(zh-Hant)": "巨型電擊史萊姆",
+        "English(en)": "Giant Electric Slime",
+        "French(fr)": "Slime électrique géante",
+        "Japanese(ja)": "巨大電気スライム",
+        "Vietnamese (Vietnam)(vi-VN)": "Quái nhờn khổng lồ"
+      }
+    },
+    "othername#key:character_1025_name": {
+      "table": "othername",
+      "key": "character_1025_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1025_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "蜘蛛",
+        "Chinese (Traditional)(zh-Hant)": "蜘蛛",
+        "English(en)": "Spider",
+        "French(fr)": "Araignée",
+        "Japanese(ja)": "スパイダー",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhện"
+      }
+    },
+    "othername#key:character_1026_name": {
+      "table": "othername",
+      "key": "character_1026_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1026_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "死亡飞蛾",
+        "Chinese (Traditional)(zh-Hant)": "死亡飛蛾",
+        "English(en)": "Death Moth",
+        "French(fr)": "Le papillon de nuit",
+        "Japanese(ja)": "デスマウス",
+        "Vietnamese (Vietnam)(vi-VN)": "Bướm đêm tử thần"
+      }
+    },
+    "othername#key:character_1027_name": {
+      "table": "othername",
+      "key": "character_1027_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1027_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "纳迦下毒者",
+        "Chinese (Traditional)(zh-Hant)": "納迦下毒者",
+        "English(en)": "Naga Poisoner",
+        "French(fr)": "Empoisonneur Naga",
+        "Japanese(ja)": "ナーガ毒使い",
+        "Vietnamese (Vietnam)(vi-VN)": "Rắn độc đột biến"
+      }
+    },
+    "othername#key:character_1028_name": {
+      "table": "othername",
+      "key": "character_1028_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1028_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "火焰猎犬",
+        "Chinese (Traditional)(zh-Hant)": "火焰獵犬",
+        "English(en)": "Fire Hound",
+        "French(fr)": "Chien de feu",
+        "Japanese(ja)": "ファイアハウンド",
+        "Vietnamese (Vietnam)(vi-VN)": "Chó săn lửa"
+      }
+    },
+    "othername#key:character_1029_name": {
+      "table": "othername",
+      "key": "character_1029_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1029_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "火焰元素",
+        "Chinese (Traditional)(zh-Hant)": "火焰元素",
+        "English(en)": "Fire Elemental",
+        "French(fr)": "Élémentaire de feu",
+        "Japanese(ja)": "火の精霊",
+        "Vietnamese (Vietnam)(vi-VN)": "Tinh linh lửa"
+      }
+    },
+    "othername#key:character_1030_name": {
+      "table": "othername",
+      "key": "character_1030_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1030_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "地狱火龙",
+        "Chinese (Traditional)(zh-Hant)": "地獄火龍",
+        "English(en)": "Inferno Dragon",
+        "French(fr)": "Dragon infernal",
+        "Japanese(ja)": "獄炎竜",
+        "Vietnamese (Vietnam)(vi-VN)": "Rồng Địa Ngục"
+      }
+    },
+    "othername#key:character_1031_name": {
+      "table": "othername",
+      "key": "character_1031_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1031_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "霜狼",
+        "Chinese (Traditional)(zh-Hant)": "霜狼",
+        "English(en)": "Frost Wolf",
+        "French(fr)": "Loup de givre",
+        "Japanese(ja)": "凍狼",
+        "Vietnamese (Vietnam)(vi-VN)": "Sói băng giá"
+      }
+    },
+    "othername#key:character_1032_name": {
+      "table": "othername",
+      "key": "character_1032_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1032_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "雪人",
+        "Chinese (Traditional)(zh-Hant)": "雪人",
+        "English(en)": "Yeti",
+        "French(fr)": "Le Yéti",
+        "Japanese(ja)": "雪怪",
+        "Vietnamese (Vietnam)(vi-VN)": "Người tuyết"
+      }
+    },
+    "othername#key:character_1033_name": {
+      "table": "othername",
+      "key": "character_1033_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1033_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "极地熊王",
+        "Chinese (Traditional)(zh-Hant)": "極地熊王",
+        "English(en)": "Polar Bear King",
+        "French(fr)": "Le roi des ours polaires",
+        "Japanese(ja)": "ホッキョクグマ王",
+        "Vietnamese (Vietnam)(vi-VN)": "Vua Gấu Bắc Cực"
+      }
+    },
+    "othername#key:character_1034_name": {
+      "table": "othername",
+      "key": "character_1034_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1034_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "雷霆鹰",
+        "Chinese (Traditional)(zh-Hant)": "雷霆鷹",
+        "English(en)": "Thunder Hawk",
+        "French(fr)": "Faucon tonnerre",
+        "Japanese(ja)": "サンダーホーク",
+        "Vietnamese (Vietnam)(vi-VN)": "Chim ưng sấm sét"
+      }
+    },
+    "othername#key:character_1035_name": {
+      "table": "othername",
+      "key": "character_1035_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1035_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "电击元素",
+        "Chinese (Traditional)(zh-Hant)": "電擊元素",
+        "English(en)": "Electric Elemental",
+        "French(fr)": "Élémentaire électrique",
+        "Japanese(ja)": "電気の精霊",
+        "Vietnamese (Vietnam)(vi-VN)": "Tinh linh điện"
+      }
+    },
+    "othername#key:character_1036_name": {
+      "table": "othername",
+      "key": "character_1036_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1036_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "雷霆萨满",
+        "Chinese (Traditional)(zh-Hant)": "雷霆薩滿",
+        "English(en)": "Thunder Shaman",
+        "French(fr)": "Chaman du tonnerre",
+        "Japanese(ja)": "サンダーシャーマン",
+        "Vietnamese (Vietnam)(vi-VN)": "Pháp sư sấm sét"
+      }
+    },
+    "othername#key:character_1037_name": {
+      "table": "othername",
+      "key": "character_1037_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1037_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "苔藓精",
+        "Chinese (Traditional)(zh-Hant)": "苔蘚精",
+        "English(en)": "Mossling",
+        "French(fr)": "Mossling",
+        "Japanese(ja)": "モスリング",
+        "Vietnamese (Vietnam)(vi-VN)": "Bụi cây biết nói"
+      }
+    },
+    "othername#key:character_1038_name": {
+      "table": "othername",
+      "key": "character_1038_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1038_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "树人",
+        "Chinese (Traditional)(zh-Hant)": "樹人",
+        "English(en)": "Treant",
+        "French(fr)": "Tréant",
+        "Japanese(ja)": "トレント",
+        "Vietnamese (Vietnam)(vi-VN)": "Thụ Quái"
+      }
+    },
+    "othername#key:character_1039_name": {
+      "table": "othername",
+      "key": "character_1039_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1039_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "精灵",
+        "Chinese (Traditional)(zh-Hant)": "精靈",
+        "English(en)": "Pixie",
+        "French(fr)": "Pixie",
+        "Japanese(ja)": "ピクシー",
+        "Vietnamese (Vietnam)(vi-VN)": "Tiểu tinh linh"
+      }
+    },
+    "othername#key:character_1040_name": {
+      "table": "othername",
+      "key": "character_1040_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1040_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "哥布林刺客",
+        "Chinese (Traditional)(zh-Hant)": "哥布林刺客",
+        "English(en)": "Goblin Assasin",
+        "French(fr)": "Assassin gobelin",
+        "Japanese(ja)": "ゴブリンのアサシン",
+        "Vietnamese (Vietnam)(vi-VN)": "yêu tinh sát thủ"
+      }
+    },
+    "othername#key:character_1041_name": {
+      "table": "othername",
+      "key": "character_1041_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1041_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "毒蘑菇",
+        "Chinese (Traditional)(zh-Hant)": "毒蘑菇",
+        "English(en)": "Poison Mushroom",
+        "French(fr)": "Champignon vénéneux",
+        "Japanese(ja)": "毒キノコ",
+        "Vietnamese (Vietnam)(vi-VN)": "Nấm độc"
+      }
+    },
+    "othername#key:character_1042_name": {
+      "table": "othername",
+      "key": "character_1042_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1042_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "骷髅犬",
+        "Chinese (Traditional)(zh-Hant)": "骷髏犬",
+        "English(en)": "Skeleton Dog",
+        "French(fr)": "Chien squelette",
+        "Japanese(ja)": "スケルトンの犬",
+        "Vietnamese (Vietnam)(vi-VN)": "Bộ xương chó"
+      }
+    },
+    "othername#key:character_1043_name": {
+      "table": "othername",
+      "key": "character_1043_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1043_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "亡灵骷髅",
+        "Chinese (Traditional)(zh-Hant)": "亡靈骷髏",
+        "English(en)": "Necro Skeleton",
+        "French(fr)": "Squelette nécro",
+        "Japanese(ja)": "ネクロスケルトン",
+        "Vietnamese (Vietnam)(vi-VN)": "Pháp sư xương"
+      }
+    },
+    "othername#key:character_1045_name": {
+      "table": "othername",
+      "key": "character_1045_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1045_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "剧毒之花",
+        "Chinese (Traditional)(zh-Hant)": "劇毒之花",
+        "English(en)": "Venomous Bloom",
+        "French(fr)": "La floraison vénéneuse",
+        "Japanese(ja)": "毒の開花",
+        "Vietnamese (Vietnam)(vi-VN)": "Hoa độc ăn thịt người"
+      }
+    },
+    "othername#key:character_1046_name": {
+      "table": "othername",
+      "key": "character_1046_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1046_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "火焰精灵",
+        "Chinese (Traditional)(zh-Hant)": "火焰精靈",
+        "English(en)": "Fire Spirit",
+        "French(fr)": "Esprit de feu",
+        "Japanese(ja)": "火の精霊",
+        "Vietnamese (Vietnam)(vi-VN)": "Linh hồn lửa"
+      }
+    },
+    "othername#key:character_1047_name": {
+      "table": "othername",
+      "key": "character_1047_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1047_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "熔岩傀儡",
+        "Chinese (Traditional)(zh-Hant)": "熔岩傀儡",
+        "English(en)": "Magma Golem",
+        "French(fr)": "Golem de Magma",
+        "Japanese(ja)": "マグマゴーレム",
+        "Vietnamese (Vietnam)(vi-VN)": "Người đá lửa"
+      }
+    },
+    "othername#key:character_1048_name": {
+      "table": "othername",
+      "key": "character_1048_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1048_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "电刺猬",
+        "Chinese (Traditional)(zh-Hant)": "電刺蝟",
+        "English(en)": "Volt Hedgehog",
+        "French(fr)": "Hérisson de Volt",
+        "Japanese(ja)": "ボルトハリネズミ",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhím điện"
+      }
+    },
+    "othername#key:character_1049_name": {
+      "table": "othername",
+      "key": "character_1049_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1049_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "电击蛇",
+        "Chinese (Traditional)(zh-Hant)": "電擊蛇",
+        "English(en)": "Volt Snake",
+        "French(fr)": "Serpent de Volt",
+        "Japanese(ja)": "ボルトスネーク",
+        "Vietnamese (Vietnam)(vi-VN)": "Rắn điện"
+      }
+    },
+    "othername#key:character_1050_name": {
+      "table": "othername",
+      "key": "character_1050_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1050_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "雪花绒球",
+        "Chinese (Traditional)(zh-Hant)": "雪花絨球",
+        "English(en)": "Snugflake",
+        "French(fr)": "Flocon de neige",
+        "Japanese(ja)": "スナグフレーク",
+        "Vietnamese (Vietnam)(vi-VN)": "Bông tuyết"
+      }
+    },
+    "othername#key:character_1051_name": {
+      "table": "othername",
+      "key": "character_1051_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1051_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "冰鹿",
+        "Chinese (Traditional)(zh-Hant)": "冰鹿",
+        "English(en)": "Ice Deer",
+        "French(fr)": "Cerf de glace",
+        "Japanese(ja)": "氷鹿",
+        "Vietnamese (Vietnam)(vi-VN)": "Nai Băng"
+      }
+    },
+    "othername#key:character_1052_name": {
+      "table": "othername",
+      "key": "character_1052_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1052_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "蛹",
+        "Chinese (Traditional)(zh-Hant)": "蛹",
+        "English(en)": "Cocoon",
+        "French(fr)": "Cocon",
+        "Japanese(ja)": "繭",
+        "Vietnamese (Vietnam)(vi-VN)": "Kén"
+      }
+    },
+    "othername#key:character_1053_name": {
+      "table": "othername",
+      "key": "character_1053_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1053_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "头颅",
+        "Chinese (Traditional)(zh-Hant)": "頭顱",
+        "English(en)": "The Head",
+        "French(fr)": "La tête",
+        "Japanese(ja)": "ヘッド",
+        "Vietnamese (Vietnam)(vi-VN)": "Cái đầu"
+      }
+    },
+    "othername#key:character_1054_name": {
+      "table": "othername",
+      "key": "character_1054_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1054_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "躯体",
+        "Chinese (Traditional)(zh-Hant)": "軀體",
+        "English(en)": "The Body",
+        "French(fr)": "Le corps",
+        "Japanese(ja)": "ボディ",
+        "Vietnamese (Vietnam)(vi-VN)": "Cái thân"
+      }
+    },
+    "othername#key:character_1_name": {
+      "table": "othername",
+      "key": "character_1_name",
+      "id": "",
+      "entry_uid": "othername#key:character_1_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "战士",
+        "Chinese (Traditional)(zh-Hant)": "戰士",
+        "English(en)": "Warrior",
+        "French(fr)": "Guerrier",
+        "Japanese(ja)": "戦士",
+        "Vietnamese (Vietnam)(vi-VN)": "Chiến binh"
+      }
+    },
+    "othername#key:character_2_name": {
+      "table": "othername",
+      "key": "character_2_name",
+      "id": "",
+      "entry_uid": "othername#key:character_2_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "盗贼",
+        "Chinese (Traditional)(zh-Hant)": "盜賊",
+        "English(en)": "Rogue",
+        "French(fr)": "Voleur",
+        "Japanese(ja)": "ローグ",
+        "Vietnamese (Vietnam)(vi-VN)": "Thích khách"
+      }
+    },
+    "othername#key:character_3_name": {
+      "table": "othername",
+      "key": "character_3_name",
+      "id": "",
+      "entry_uid": "othername#key:character_3_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "法师",
+        "Chinese (Traditional)(zh-Hant)": "法師",
+        "English(en)": "Mage",
+        "French(fr)": "Mage",
+        "Japanese(ja)": "魔法使い",
+        "Vietnamese (Vietnam)(vi-VN)": "Pháp sư"
+      }
+    },
+    "othername#key:character_500_name": {
+      "table": "othername",
+      "key": "character_500_name",
+      "id": "",
+      "entry_uid": "othername#key:character_500_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "商人",
+        "Chinese (Traditional)(zh-Hant)": "商人",
+        "English(en)": "Merchant",
+        "French(fr)": "Marchand",
+        "Japanese(ja)": "商人",
+        "Vietnamese (Vietnam)(vi-VN)": "Thương gia"
+      }
+    },
+    "othername#key:character_501_name": {
+      "table": "othername",
+      "key": "character_501_name",
+      "id": "",
+      "entry_uid": "othername#key:character_501_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "铁匠",
+        "Chinese (Traditional)(zh-Hant)": "鐵匠",
+        "English(en)": "Blacksmith",
+        "French(fr)": "Le Forgeron",
+        "Japanese(ja)": "鍛冶屋",
+        "Vietnamese (Vietnam)(vi-VN)": "Thợ rèn"
+      }
+    },
+    "othername#key:character_502_name": {
+      "table": "othername",
+      "key": "character_502_name",
+      "id": "",
+      "entry_uid": "othername#key:character_502_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "收藏家",
+        "Chinese (Traditional)(zh-Hant)": "收藏家",
+        "English(en)": "Collector",
+        "French(fr)": "Collectionneur",
+        "Japanese(ja)": "コレクター",
+        "Vietnamese (Vietnam)(vi-VN)": "Người sưu tầm"
+      }
+    },
+    "othername#key:character_503_name": {
+      "table": "othername",
+      "key": "character_503_name",
+      "id": "",
+      "entry_uid": "othername#key:character_503_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "游戏大师",
+        "Chinese (Traditional)(zh-Hant)": "遊戲大師",
+        "English(en)": "Game Master",
+        "French(fr)": "Animatrice",
+        "Japanese(ja)": "ゲームマスター",
+        "Vietnamese (Vietnam)(vi-VN)": "Quản Trò"
+      }
+    },
+    "othername#key:equipment_10_name": {
+      "table": "othername",
+      "key": "equipment_10_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_10_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "铁牙之剑",
+        "Chinese (Traditional)(zh-Hant)": "鐵牙之劍",
+        "English(en)": "Ironfang Sword",
+        "French(fr)": "L'épée Ironfang",
+        "Japanese(ja)": "鉄牙剣",
+        "Vietnamese (Vietnam)(vi-VN)": "Kiếm Nanh Sói"
+      }
+    },
+    "othername#key:equipment_110_name": {
+      "table": "othername",
+      "key": "equipment_110_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_110_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "战牙斧",
+        "Chinese (Traditional)(zh-Hant)": "戰牙斧",
+        "English(en)": "Warfang Axe",
+        "French(fr)": "Hache Warfang",
+        "Japanese(ja)": "戦牙斧",
+        "Vietnamese (Vietnam)(vi-VN)": "Rìu Nanh Chiến"
+      }
+    },
+    "othername#key:equipment_111_name": {
+      "table": "othername",
+      "key": "equipment_111_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_111_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "暮色之冠",
+        "Chinese (Traditional)(zh-Hant)": "暮色之冠",
+        "English(en)": "Crown of Dusk",
+        "French(fr)": "Couronne du crépuscule",
+        "Japanese(ja)": "黄昏の王冠",
+        "Vietnamese (Vietnam)(vi-VN)": "Vương Miện Hoàng Hôn"
+      }
+    },
+    "othername#key:equipment_112_name": {
+      "table": "othername",
+      "key": "equipment_112_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_112_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "龙鳞护甲",
+        "Chinese (Traditional)(zh-Hant)": "龍鱗護甲",
+        "English(en)": "Dragonscale Armor",
+        "French(fr)": "Armure en écailles de dragon",
+        "Japanese(ja)": "竜鱗甲冑",
+        "Vietnamese (Vietnam)(vi-VN)": "Giáp Vảy Rồng"
+      }
+    },
+    "othername#key:equipment_113_name": {
+      "table": "othername",
+      "key": "equipment_113_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_113_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "暗步靴",
+        "Chinese (Traditional)(zh-Hant)": "暗步靴",
+        "English(en)": "Nightstep",
+        "French(fr)": "Le pas de la nuit",
+        "Japanese(ja)": "ナイトステップ",
+        "Vietnamese (Vietnam)(vi-VN)": "Giày Dạ Hành"
+      }
+    },
+    "othername#key:equipment_114_name": {
+      "table": "othername",
+      "key": "equipment_114_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_114_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "正义戒指",
+        "Chinese (Traditional)(zh-Hant)": "正義戒指",
+        "English(en)": "Ring of Justice",
+        "French(fr)": "Anneau de justice",
+        "Japanese(ja)": "正義の指輪",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhẫn Công Lý"
+      }
+    },
+    "othername#key:equipment_115_name": {
+      "table": "othername",
+      "key": "equipment_115_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_115_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "迈达斯护符",
+        "Chinese (Traditional)(zh-Hant)": "邁達斯護符",
+        "English(en)": "Midas Amulet",
+        "French(fr)": "Amulette de Midas",
+        "Japanese(ja)": "ミダスのアミュレット",
+        "Vietnamese (Vietnam)(vi-VN)": "Bùa Hộ Mệnh Midas"
+      }
+    },
+    "othername#key:equipment_11_name": {
+      "table": "othername",
+      "key": "equipment_11_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_11_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "流浪者兜帽",
+        "Chinese (Traditional)(zh-Hant)": "流浪者兜帽",
+        "English(en)": "Wanderer Hood",
+        "French(fr)": "Capuchon du vagabond",
+        "Japanese(ja)": "ワンダラーのフード",
+        "Vietnamese (Vietnam)(vi-VN)": "Mũ Lang Bạc"
+      }
+    },
+    "othername#key:equipment_120_name": {
+      "table": "othername",
+      "key": "equipment_120_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_120_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "黄金长矛",
+        "Chinese (Traditional)(zh-Hant)": "黃金長矛",
+        "English(en)": "Golden Spear",
+        "French(fr)": "Lance d'or",
+        "Japanese(ja)": "黄金の槍",
+        "Vietnamese (Vietnam)(vi-VN)": "Ngọn Giáo Hoàng Kim"
+      }
+    },
+    "othername#key:equipment_121_name": {
+      "table": "othername",
+      "key": "equipment_121_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_121_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "黑曜石头盔",
+        "Chinese (Traditional)(zh-Hant)": "黑曜石頭盔",
+        "English(en)": "Obsidian Helm",
+        "French(fr)": "Casque d'obsidienne",
+        "Japanese(ja)": "黒曜石の兜",
+        "Vietnamese (Vietnam)(vi-VN)": "Mũ Hắc Thạch"
+      }
+    },
+    "othername#key:equipment_122_name": {
+      "table": "othername",
+      "key": "equipment_122_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_122_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "帝国神盾",
+        "Chinese (Traditional)(zh-Hant)": "帝國神盾",
+        "English(en)": "Imperial Aegis",
+        "French(fr)": "Égide impériale",
+        "Japanese(ja)": "帝国の盾",
+        "Vietnamese (Vietnam)(vi-VN)": "Giáp Hoàng Gia"
+      }
+    },
+    "othername#key:equipment_123_name": {
+      "table": "othername",
+      "key": "equipment_123_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_123_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "云步靴",
+        "Chinese (Traditional)(zh-Hant)": "雲步靴",
+        "English(en)": "Cloudstride Boots",
+        "French(fr)": "Bottes Cloudstride",
+        "Japanese(ja)": "雲踏の靴",
+        "Vietnamese (Vietnam)(vi-VN)": "Giày Phi Vân"
+      }
+    },
+    "othername#key:equipment_124_name": {
+      "table": "othername",
+      "key": "equipment_124_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_124_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "日蚀戒指",
+        "Chinese (Traditional)(zh-Hant)": "日蝕戒指",
+        "English(en)": "Eclipsed Ring",
+        "French(fr)": "Anneau éclipsé",
+        "Japanese(ja)": "蝕まれし指輪",
+        "Vietnamese (Vietnam)(vi-VN)": "Vòng Nhật Thực"
+      }
+    },
+    "othername#key:equipment_125_name": {
+      "table": "othername",
+      "key": "equipment_125_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_125_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "极光护符",
+        "Chinese (Traditional)(zh-Hant)": "極光護符",
+        "English(en)": "Aurora Charm",
+        "French(fr)": "Charme Aurora",
+        "Japanese(ja)": "オーロラチャーム",
+        "Vietnamese (Vietnam)(vi-VN)": "Bùa Cực Quang"
+      }
+    },
+    "othername#key:equipment_12_name": {
+      "table": "othername",
+      "key": "equipment_12_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_12_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "斥候上衣",
+        "Chinese (Traditional)(zh-Hant)": "斥候上衣",
+        "English(en)": "Scout’s Tunic",
+        "French(fr)": "Tunique d'éclaireur",
+        "Japanese(ja)": "偵察者の外衣",
+        "Vietnamese (Vietnam)(vi-VN)": "Áo Thám Thính"
+      }
+    },
+    "othername#key:equipment_13_name": {
+      "table": "othername",
+      "key": "equipment_13_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_13_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "旅者之靴",
+        "Chinese (Traditional)(zh-Hant)": "旅者之靴",
+        "English(en)": "Traveler’s Boots",
+        "French(fr)": "Bottes de voyage",
+        "Japanese(ja)": "旅人の靴",
+        "Vietnamese (Vietnam)(vi-VN)": "Giày Lữ Hành"
+      }
+    },
+    "othername#key:equipment_14_name": {
+      "table": "othername",
+      "key": "equipment_14_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_14_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "橡木戒指",
+        "Chinese (Traditional)(zh-Hant)": "橡木戒指",
+        "English(en)": "Oaken Ring",
+        "French(fr)": "Anneau de chêne",
+        "Japanese(ja)": "オークの指輪",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhẫn Gỗ Sồi"
+      }
+    },
+    "othername#key:equipment_15_name": {
+      "table": "othername",
+      "key": "equipment_15_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_15_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "麻绳吊坠",
+        "Chinese (Traditional)(zh-Hant)": "麻繩吊墜",
+        "English(en)": "Twine Pendant",
+        "French(fr)": "Pendentif Twine",
+        "Japanese(ja)": "ツワインのペンダント",
+        "Vietnamese (Vietnam)(vi-VN)": "Dây Chuyền Đan"
+      }
+    },
+    "othername#key:equipment_20_name": {
+      "table": "othername",
+      "key": "equipment_20_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_20_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "锻造巨锤",
+        "Chinese (Traditional)(zh-Hant)": "鍛造巨錘",
+        "English(en)": "Forgehammer",
+        "French(fr)": "Marteau-pilon",
+        "Japanese(ja)": "鍛冶ハンマー",
+        "Vietnamese (Vietnam)(vi-VN)": "Búa Rèn"
+      }
+    },
+    "othername#key:equipment_21_name": {
+      "table": "othername",
+      "key": "equipment_21_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_21_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "齿轮护目镜",
+        "Chinese (Traditional)(zh-Hant)": "齒輪護目鏡",
+        "English(en)": "Gearscope Goggles",
+        "French(fr)": "Lunettes de protection Gearscope",
+        "Japanese(ja)": "ギアスコープゴーグル",
+        "Vietnamese (Vietnam)(vi-VN)": "Kính Thám Hiểm"
+      }
+    },
+    "othername#key:equipment_22_name": {
+      "table": "othername",
+      "key": "equipment_22_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_22_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "强化护甲",
+        "Chinese (Traditional)(zh-Hant)": "強化護甲",
+        "English(en)": "Reinforced Armor",
+        "French(fr)": "Armure renforcée",
+        "Japanese(ja)": "強化鎧",
+        "Vietnamese (Vietnam)(vi-VN)": "Giáp Gia Cố"
+      }
+    },
+    "othername#key:equipment_23_name": {
+      "table": "othername",
+      "key": "equipment_23_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_23_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "钢步靴",
+        "Chinese (Traditional)(zh-Hant)": "鋼步靴",
+        "English(en)": "Steelstep Boots",
+        "French(fr)": "Bottes Steelstep",
+        "Japanese(ja)": "鋼踏の靴",
+        "Vietnamese (Vietnam)(vi-VN)": "Giày Bốt Sắt"
+      }
+    },
+    "othername#key:equipment_24_name": {
+      "table": "othername",
+      "key": "equipment_24_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_24_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "石锻戒指",
+        "Chinese (Traditional)(zh-Hant)": "石鍛戒指",
+        "English(en)": "Stoneforge Ring",
+        "French(fr)": "Anneau Stoneforge",
+        "Japanese(ja)": "岩鍛の指輪",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhẫn Đá Rèn"
+      }
+    },
+    "othername#key:equipment_25_name": {
+      "table": "othername",
+      "key": "equipment_25_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_25_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "核心水晶",
+        "Chinese (Traditional)(zh-Hant)": "核心水晶",
+        "English(en)": "Core Crystal",
+        "French(fr)": "Cristal de roche",
+        "Japanese(ja)": "コアクリスタル",
+        "Vietnamese (Vietnam)(vi-VN)": "Lõi Tinh Thể"
+      }
+    },
+    "othername#key:equipment_30_name": {
+      "table": "othername",
+      "key": "equipment_30_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_30_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "天界法杖",
+        "Chinese (Traditional)(zh-Hant)": "天界法杖",
+        "English(en)": "Celestial Staff",
+        "French(fr)": "Personnel céleste",
+        "Japanese(ja)": "天界の杖",
+        "Vietnamese (Vietnam)(vi-VN)": "Gậy Thiên Thể"
+      }
+    },
+    "othername#key:equipment_31_name": {
+      "table": "othername",
+      "key": "equipment_31_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_31_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "智慧帽",
+        "Chinese (Traditional)(zh-Hant)": "智慧帽",
+        "English(en)": "Wisdom Hat",
+        "French(fr)": "Chapeau de sagesse",
+        "Japanese(ja)": "知恵の帽子",
+        "Vietnamese (Vietnam)(vi-VN)": "Mũ Trí Tuệ"
+      }
+    },
+    "othername#key:equipment_32_name": {
+      "table": "othername",
+      "key": "equipment_32_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_32_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "奥术师长袍",
+        "Chinese (Traditional)(zh-Hant)": "奧術師長袍",
+        "English(en)": "Arcanist Robe",
+        "French(fr)": "Robe d'arcaniste",
+        "Japanese(ja)": "アーケニストローブ",
+        "Vietnamese (Vietnam)(vi-VN)": "Áo Pháp Thuật"
+      }
+    },
+    "othername#key:equipment_33_name": {
+      "table": "othername",
+      "key": "equipment_33_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_33_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "贤者凉鞋",
+        "Chinese (Traditional)(zh-Hant)": "賢者涼鞋",
+        "English(en)": "Sage’s Sandals",
+        "French(fr)": "Sandales de Sage",
+        "Japanese(ja)": "賢者の足具",
+        "Vietnamese (Vietnam)(vi-VN)": "Giày Hiền Giả"
+      }
+    },
+    "othername#key:equipment_34_name": {
+      "table": "othername",
+      "key": "equipment_34_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_34_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "蓝宝石戒指",
+        "Chinese (Traditional)(zh-Hant)": "藍寶石戒指",
+        "English(en)": "Sapphire Ring",
+        "French(fr)": "Bague en saphir",
+        "Japanese(ja)": "サファイアリング",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhẫn Lam Ngọc"
+      }
+    },
+    "othername#key:equipment_35_name": {
+      "table": "othername",
+      "key": "equipment_35_name",
+      "id": "",
+      "entry_uid": "othername#key:equipment_35_name",
+      "cells": {
+        "Chinese (Simplified)(zh-Hans)": "先知吊坠",
+        "Chinese (Traditional)(zh-Hant)": "先知吊墜",
+        "English(en)": "Seer’s Pendant",
+        "French(fr)": "Pendentif du voyant",
+        "Japanese(ja)": "シーアのペンダント",
+        "Vietnamese (Vietnam)(vi-VN)": "Dây Chuyền Tiên Tri"
+      }
+    }
+  }
+}
