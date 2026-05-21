@@ -1,3 +1,4 @@
+use crate::changes::ensure_content_baseline;
 use crate::workspace::{atomic_write, Result, StringEntry, StringTable, Workspace, WorkspaceError};
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
@@ -106,6 +107,7 @@ pub fn init_history(workspace: &Workspace) -> Result<HistoryInitResult> {
     let events_path = history_events_path(&workspace.root);
     if state_path.exists() {
         let state = read_history_state(&workspace.root)?;
+        let _ = ensure_content_baseline(workspace)?;
         return Ok(HistoryInitResult {
             existed: true,
             state_path: state_path.display().to_string(),
@@ -121,6 +123,7 @@ pub fn init_history(workspace: &Workspace) -> Result<HistoryInitResult> {
 
     let state = build_history_state(workspace, "baseline");
     write_history_state(&workspace.root, &state)?;
+    let _ = ensure_content_baseline(workspace)?;
     append_history_event(
         &workspace.root,
         HistoryEvent::new("history_initialized").with_note(format!(
