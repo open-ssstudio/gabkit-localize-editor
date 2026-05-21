@@ -78,9 +78,11 @@ jobs:
         run: echo "C:\msys64\mingw64\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
       - name: Setup Rust GNU toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: x86_64-pc-windows-gnu
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+          rustup default stable-x86_64-pc-windows-gnu
+          rustup target add x86_64-pc-windows-gnu --toolchain stable-x86_64-pc-windows-gnu
+          rustc -vV
 
       - name: Cache Rust build
         uses: Swatinem/rust-cache@v2
@@ -104,10 +106,27 @@ jobs:
 
       - name: Package release artifact
         run: |
-          $artifactDir = Join-Path $env:RUNNER_TEMP "lokate-release"
-          New-Item -ItemType Directory -Force -Path $artifactDir | Out-Null
-          Copy-Item -LiteralPath "target\x86_64-pc-windows-gnu\release\lokate-desktop.exe" -Destination (Join-Path $artifactDir "lokate-desktop.exe")
-          Compress-Archive -LiteralPath (Join-Path $artifactDir "lokate-desktop.exe") -DestinationPath "target\lokate-desktop-windows-${{ github.sha }}.zip" -Force
+          $artifactRoot = Join-Path $env:RUNNER_TEMP "lokate-release"
+          $packageDir = Join-Path $artifactRoot "Lokate"
+          New-Item -ItemType Directory -Force -Path $packageDir | Out-Null
+
+          Copy-Item -LiteralPath "target\x86_64-pc-windows-gnu\release\lokate-desktop.exe" -Destination (Join-Path $packageDir "lokate-desktop.exe")
+
+          $loaderDll = Get-ChildItem -Path "target\x86_64-pc-windows-gnu\release\build" -Recurse -Filter "WebView2Loader.dll" |
+            Where-Object { $_.FullName -match '\\out\\x64\\WebView2Loader\.dll$' } |
+            Select-Object -First 1
+          if ($null -eq $loaderDll) {
+            throw "WebView2Loader.dll was not found in the x64 WebView2 build output."
+          }
+          Copy-Item -LiteralPath $loaderDll.FullName -Destination (Join-Path $packageDir "WebView2Loader.dll")
+
+          Copy-Item -LiteralPath "example" -Destination (Join-Path $packageDir "example") -Recurse
+
+          $archivePath = "target\lokate-desktop-windows-${{ github.sha }}.zip"
+          Compress-Archive -LiteralPath $packageDir -DestinationPath $archivePath -Force
+
+          $archiveSizeMb = [math]::Round((Get-Item -LiteralPath $archivePath).Length / 1MB, 2)
+          Write-Host "Packaged $archivePath ($archiveSizeMb MB). Discord Nitro upload limit is 500 MB."
 
       - name: Upload release artifact
         uses: actions/upload-artifact@v4
