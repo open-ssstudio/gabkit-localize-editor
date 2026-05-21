@@ -1,3 +1,4 @@
+use crate::generation::resolve_reference_key_with_tokens;
 use crate::parser::{parse_text, Token};
 use crate::token_cache::{TextTokenCache, TokenAnalysis, TokenLocation};
 use crate::workspace::Workspace;
@@ -75,8 +76,13 @@ pub fn build_reference_report_with_tokens(
                     &TokenLocation::language(&table.key, &entry.key, language),
                     value,
                 );
-                for edge in analyze_value_references_from_analysis(
-                    workspace, &table.key, &entry.key, language, &analysis,
+                for edge in analyze_value_references_from_analysis_with_tokens(
+                    workspace,
+                    &table.key,
+                    &entry.key,
+                    language,
+                    &analysis,
+                    token_cache,
                 ) {
                     if matches!(edge.to, ReferenceTarget::Csv { .. }) && edge.status == "ok" {
                         if let ReferenceTarget::Csv { table, key } = &edge.to {
@@ -94,8 +100,13 @@ pub fn build_reference_report_with_tokens(
                     &TokenLocation::format(&table.key, &entry.key),
                     format,
                 );
-                for edge in analyze_value_references_from_analysis(
-                    workspace, &table.key, &entry.key, "", &analysis,
+                for edge in analyze_value_references_from_analysis_with_tokens(
+                    workspace,
+                    &table.key,
+                    &entry.key,
+                    "",
+                    &analysis,
+                    token_cache,
                 ) {
                     if edge.status != "ok" {
                         report.broken.push(edge.clone());
@@ -194,6 +205,25 @@ pub fn analyze_value_references_from_analysis(
     language: &str,
     analysis: &TokenAnalysis,
 ) -> Vec<ReferenceEdge> {
+    let mut token_cache = TextTokenCache::new();
+    analyze_value_references_from_analysis_with_tokens(
+        workspace,
+        table,
+        key,
+        language,
+        analysis,
+        &mut token_cache,
+    )
+}
+
+pub fn analyze_value_references_from_analysis_with_tokens(
+    workspace: &Workspace,
+    table: &str,
+    key: &str,
+    language: &str,
+    analysis: &TokenAnalysis,
+    token_cache: &mut TextTokenCache,
+) -> Vec<ReferenceEdge> {
     let from = EntryId {
         table: table.to_string(),
         key: key.to_string(),
@@ -203,14 +233,32 @@ pub fn analyze_value_references_from_analysis(
     for token in &analysis.tokens {
         match token {
             Token::CsvReference {
-                table,
-                key,
+                table: target_table,
+                key: target_key,
                 raw,
                 span,
             } => {
-                let status = match workspace.table(&table) {
+                if contains_nested_syntax(target_key) {
+                    let nested_analysis = token_cache.analysis_for_text(target_key);
+                    edges.extend(analyze_value_references_from_analysis_with_tokens(
+                        workspace,
+                        table,
+                        key,
+                        language,
+                        &nested_analysis,
+                        token_cache,
+                    ));
+                }
+                let resolved_key = resolve_reference_key_with_tokens(
+                    workspace,
+                    token_cache,
+                    table,
+                    target_key,
+                    language,
+                );
+                let status = match workspace.table(target_table) {
                     None => "missing_table",
-                    Some(target_table) if !target_table.entries.contains_key(key.as_str()) => {
+                    Some(table) if !table.entries.contains_key(resolved_key.as_str()) => {
                         "missing_key"
                     }
                     Some(_) => "ok",
@@ -218,8 +266,8 @@ pub fn analyze_value_references_from_analysis(
                 edges.push(ReferenceEdge {
                     from: from.clone(),
                     to: ReferenceTarget::Csv {
-                        table: table.clone(),
-                        key: key.clone(),
+                        table: target_table.clone(),
+                        key: resolved_key,
                     },
                     kind: "csv".to_string(),
                     raw_text: raw.clone(),
@@ -290,6 +338,10 @@ pub fn analyze_value_references_from_analysis(
         }
     }
     edges
+}
+
+fn contains_nested_syntax(value: &str) -> bool {
+    value.contains('[') || value.contains('{') || value.contains('<')
 }
 
 pub fn json_path<'a>(value: &'a Value, path: &[String]) -> Option<&'a Value> {
@@ -438,6 +490,32 @@ mod tests {
         }));
     }
 
+    #[test]
+    fn dynamic_csv_key_resolves_nested_json_and_reports_inner_reference() {
+        let workspace = dynamic_json_reference_workspace();
+        let report = build_reference_report(&workspace);
+
+        assert!(!report
+            .broken
+            .iter()
+            .any(|edge| edge.status == "missing_key"));
+        assert!(report.edges.iter().any(|edge| {
+            matches!(
+                &edge.to,
+                ReferenceTarget::Csv { table, key }
+                    if table == "spell_translator" && key == "s_00017_name"
+            ) && edge.status == "ok"
+        }));
+        assert!(report.edges.iter().any(|edge| {
+            matches!(
+                &edge.to,
+                ReferenceTarget::Json { file, path }
+                    if file == "const_minion"
+                        && path == &vec!["M04017".to_string(), "PillID".to_string()]
+            ) && edge.status == "ok"
+        }));
+    }
+
     fn stylized_reference_workspace() -> Workspace {
         let mut keyword_values = BTreeMap::new();
         keyword_values.insert("English(en)".to_string(), "Water".to_string());
@@ -519,6 +597,82 @@ mod tests {
                         style: Some("info".to_string()),
                         languages: vec!["English(en)".to_string()],
                         entries: format_entries,
+                        order: vec!["line".to_string()],
+                    },
+                ),
+            ]),
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        }
+    }
+
+    fn dynamic_json_reference_workspace() -> Workspace {
+        let mut spell_values = BTreeMap::new();
+        spell_values.insert("English(en)".to_string(), "Fire Pill".to_string());
+        let spell_entry = StringEntry {
+            key: "s_00017_name".to_string(),
+            id: String::new(),
+            values: spell_values,
+            format: None,
+        };
+
+        let mut line_values = BTreeMap::new();
+        line_values.insert(
+            "English(en)".to_string(),
+            "[spell_translator#s_[json.const_minion.M04017.PillID:D5]_name]".to_string(),
+        );
+        let line_entry = StringEntry {
+            key: "line".to_string(),
+            id: String::new(),
+            values: line_values,
+            format: None,
+        };
+
+        Workspace {
+            root: std::env::temp_dir(),
+            languages: vec!["English(en)".to_string()],
+            source_language: "English(en)".to_string(),
+            locs: Vec::<FileMetadata>::new(),
+            refs: Vec::<FileMetadata>::new(),
+            styles: BTreeMap::new(),
+            json_sources: BTreeMap::from([(
+                "const_minion".to_string(),
+                serde_json::json!({
+                    "M04017": {
+                        "PillID": 17
+                    }
+                }),
+            )]),
+            tables: BTreeMap::from([
+                (
+                    "spell_translator".to_string(),
+                    StringTable {
+                        key: "spell_translator".to_string(),
+                        path: None,
+                        output: None,
+                        keyword: None,
+                        is_translator: true,
+                        is_resource: false,
+                        stylize: false,
+                        style: None,
+                        languages: vec!["English(en)".to_string()],
+                        entries: BTreeMap::from([(spell_entry.key.clone(), spell_entry)]),
+                        order: vec!["s_00017_name".to_string()],
+                    },
+                ),
+                (
+                    "minionlocalize".to_string(),
+                    StringTable {
+                        key: "minionlocalize".to_string(),
+                        path: None,
+                        output: Some("final/MinionLocalize.csv".to_string()),
+                        keyword: None,
+                        is_translator: false,
+                        is_resource: false,
+                        stylize: false,
+                        style: None,
+                        languages: vec!["English(en)".to_string()],
+                        entries: BTreeMap::from([(line_entry.key.clone(), line_entry)]),
                         order: vec!["line".to_string()],
                     },
                 ),
