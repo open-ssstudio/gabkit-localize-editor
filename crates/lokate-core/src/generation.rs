@@ -1,4 +1,4 @@
-use crate::diagnostics::Severity;
+use crate::diagnostics::{DiagnosticReport, Severity};
 use crate::parser::Token;
 use crate::references::json_path;
 use crate::token_cache::TextTokenCache;
@@ -36,6 +36,15 @@ pub fn generate_workspace_with_tokens(
     token_cache: &mut TextTokenCache,
 ) -> crate::workspace::Result<GenerateResult> {
     let report = validate_workspace_with_tokens(workspace, token_cache);
+    generate_workspace_with_validation_report(workspace, ignore_errors, token_cache, &report)
+}
+
+pub fn generate_workspace_with_validation_report(
+    workspace: &Workspace,
+    ignore_errors: bool,
+    token_cache: &mut TextTokenCache,
+    report: &DiagnosticReport,
+) -> crate::workspace::Result<GenerateResult> {
     if report
         .diagnostics
         .iter()

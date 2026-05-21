@@ -1,8 +1,7 @@
 use crate::diagnostics::{Diagnostic, DiagnosticReport, Severity};
 use crate::glossary::{glossary_diagnostics, load_glossary};
 use crate::history::{ai_dir, source_text};
-use crate::references::build_reference_report_with_tokens;
-use crate::staleness::stale_report;
+use crate::references::{build_reference_report_with_tokens, ReferenceReport};
 use crate::token_cache::{
     placeholder_set_from_analysis, TextTokenCache, TokenAnalysis, TokenLocation,
 };
@@ -37,12 +36,20 @@ pub fn validate_workspace_with_tokens(
     workspace: &Workspace,
     token_cache: &mut TextTokenCache,
 ) -> DiagnosticReport {
+    let refs = build_reference_report_with_tokens(workspace, token_cache);
+    validate_workspace_with_reference_report(workspace, token_cache, &refs)
+}
+
+pub fn validate_workspace_with_reference_report(
+    workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
+    refs: &ReferenceReport,
+) -> DiagnosticReport {
     let mut report = workspace.load_report.clone();
     validate_syntax(workspace, &mut report, token_cache);
     validate_sprites(workspace, &mut report);
     validate_placeholders(workspace, &mut report, token_cache);
-    validate_references(workspace, &mut report, token_cache);
-    validate_stale_translations(workspace, &mut report);
+    validate_references_from_report(refs, &mut report);
     validate_glossary_terms(workspace, &mut report);
     report
 }
@@ -411,13 +418,8 @@ fn levenshtein(a: &str, b: &str) -> usize {
     costs[b.chars().count()]
 }
 
-fn validate_references(
-    workspace: &Workspace,
-    report: &mut DiagnosticReport,
-    token_cache: &mut TextTokenCache,
-) {
-    let refs = build_reference_report_with_tokens(workspace, token_cache);
-    for edge in refs.broken {
+fn validate_references_from_report(refs: &ReferenceReport, report: &mut DiagnosticReport) {
+    for edge in &refs.broken {
         let severity = match edge.status.as_str() {
             "malformed" => Severity::Error,
             _ => Severity::Error,
@@ -427,41 +429,11 @@ fn validate_references(
             code: edge.status.clone(),
             message: format!("Broken {} reference {}", edge.kind, edge.raw_text),
             file: None,
-            table: Some(edge.from.table),
-            key: Some(edge.from.key),
-            language: Some(edge.from.language),
+            table: Some(edge.from.table.clone()),
+            key: Some(edge.from.key.clone()),
+            language: Some(edge.from.language.clone()),
             span: Some(edge.span),
         });
-    }
-    for unused in refs.unused {
-        report.push(
-            Diagnostic::warning(
-                "unused_key",
-                format!(
-                    "{}#{} is not referenced by another row",
-                    unused.table, unused.key
-                ),
-            )
-            .at_entry(&unused.table, &unused.key, None),
-        );
-    }
-}
-
-fn validate_stale_translations(workspace: &Workspace, report: &mut DiagnosticReport) {
-    let Ok(stale) = stale_report(workspace) else {
-        return;
-    };
-    if !stale.initialized {
-        return;
-    }
-    for cell in stale.stale {
-        report.push(
-            Diagnostic::warning(
-                "stale_translation",
-                "Translation was made against an older source revision",
-            )
-            .at_entry(&cell.table, &cell.key, Some(&cell.language)),
-        );
     }
 }
 

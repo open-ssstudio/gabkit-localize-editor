@@ -5,10 +5,10 @@ use lokate_core::{
     create_release as core_create_release, create_translator_row as core_create_translator_row,
     delete_row as core_delete_row, duplicate_row as core_duplicate_row, entry_uid_for_table,
     export_package as core_export_package, fingerprint_files,
-    generate_workspace_with_tokens as core_generate_workspace_with_tokens,
+    generate_workspace_with_validation_report as core_generate_workspace_with_validation_report,
     import_package as core_import_package, import_preview as core_import_preview,
     init_history as core_init_history, key_history as core_key_history,
-    key_reference_report_with_tokens, list_ai_drafts as core_list_ai_drafts,
+    key_reference_report_from_report, list_ai_drafts as core_list_ai_drafts,
     list_releases as core_list_releases, load_glossary as core_load_glossary,
     preview_row_with_tokens as core_preview_row_with_tokens, read_history_state,
     reject_ai_draft as core_reject_ai_draft, release_diff as core_release_diff,
@@ -16,10 +16,10 @@ use lokate_core::{
     save_glossary as core_save_glossary, source_revision_for_entry,
     store_ai_draft as core_store_ai_draft, update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
-    validate_workspace_with_tokens as core_validate_workspace_with_tokens, AiAcceptResult,
-    AiContextPacket, AiDraft, AiDraftList, AiTokenUsage, CacheDependency, CacheKey, CacheStore,
-    DiagnosticReport, ExportResult, FileMetadata, GenerateResult, Glossary, GlossaryTerm,
-    HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, PreviewResult,
+    validate_workspace_with_reference_report as core_validate_workspace_with_reference_report,
+    AiAcceptResult, AiContextPacket, AiDraft, AiDraftList, AiTokenUsage, CacheDependency, CacheKey,
+    CacheStore, DiagnosticReport, ExportResult, FileMetadata, GenerateResult, Glossary,
+    GlossaryTerm, HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, PreviewResult,
     ReferenceReport, ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary,
     StaleCell, StaleReport, StyleEntry, TableSummary, TextTokenCache, Workspace,
     WorkspaceFingerprint,
@@ -44,6 +44,28 @@ struct OpenWorkspaceResult {
     tables: Vec<TableSummary>,
     styles: BTreeMap<String, BTreeMap<String, StyleEntry>>,
     validation: DiagnosticReport,
+}
+
+#[derive(Debug, Serialize)]
+struct InspectRowResult {
+    row: RowDetail,
+    workflow: RowWorkflow,
+    preview: PreviewResult,
+    refs: KeyReferenceReport,
+}
+
+#[derive(Debug, Deserialize)]
+struct RowLookup {
+    table: String,
+    key: String,
+}
+
+#[derive(Debug, Serialize)]
+struct RowLookupResult {
+    table: String,
+    key: String,
+    row: Option<RowDetail>,
+    error: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -301,7 +323,7 @@ fn load_workspace_session(
     let workspace = Workspace::load(&root).map_err(|err| err.to_string())?;
     perf_log("workspace.load.cold", start);
     let token_start = Instant::now();
-    let token_cache = TextTokenCache::from_workspace(&workspace);
+    let token_cache = TextTokenCache::new();
     perf_log("tokens.index", token_start);
     perf_log_token_stats(&token_cache);
     Ok(WorkspaceSession::new(
@@ -429,42 +451,50 @@ fn session_validation(session: &mut WorkspaceSession) -> DiagnosticReport {
         return report.clone();
     }
     let start = Instant::now();
-    let report = core_validate_workspace_with_tokens(&session.workspace, &mut session.token_cache);
+    let reference_report = session_reference_report(session);
+    let report = core_validate_workspace_with_reference_report(
+        &session.workspace,
+        &mut session.token_cache,
+        &reference_report,
+    );
     perf_log("validation.full", start);
     perf_log_token_stats(&session.token_cache);
     session.validation = Some(report.clone());
     report
 }
 
-fn session_completion_index(session: &mut WorkspaceSession) -> Vec<CompletionItem> {
-    if let Some(items) = &session.completion_index {
-        return items.clone();
+fn session_completion_index(session: &mut WorkspaceSession) -> &Vec<CompletionItem> {
+    if session.completion_index.is_none() {
+        let items = match workspace_content_fingerprint(session) {
+            Ok(fingerprint) => {
+                let cache = CacheStore::new(session.root.clone());
+                let key = CacheKey::new("completion_index", &fingerprint);
+                let read_start = Instant::now();
+                if let Some(items) = cache.read::<Vec<CompletionItem>>(&key).unwrap_or(None) {
+                    perf_log("cache.read", read_start);
+                    items
+                } else {
+                    perf_log("cache.read", read_start);
+                    let start = Instant::now();
+                    let items = build_completion_index(&session.workspace);
+                    perf_log("completion.index", start);
+                    let write_start = Instant::now();
+                    let _ = cache.write(&key, &items);
+                    perf_log("cache.write", write_start);
+                    items
+                }
+            }
+            Err(err) => {
+                eprintln!("lokate cache fingerprint error: {err}");
+                build_completion_index(&session.workspace)
+            }
+        };
+        session.completion_index = Some(items);
     }
-    let fingerprint = match workspace_content_fingerprint(session) {
-        Ok(fingerprint) => fingerprint,
-        Err(err) => {
-            eprintln!("lokate cache fingerprint error: {err}");
-            return build_completion_index(&session.workspace);
-        }
-    };
-    let cache = CacheStore::new(session.root.clone());
-    let key = CacheKey::new("completion_index", &fingerprint);
-    let read_start = Instant::now();
-    if let Some(items) = cache.read::<Vec<CompletionItem>>(&key).unwrap_or(None) {
-        perf_log("cache.read", read_start);
-        session.completion_index = Some(items.clone());
-        return items;
-    }
-    perf_log("cache.read", read_start);
-
-    let start = Instant::now();
-    let items = build_completion_index(&session.workspace);
-    perf_log("completion.index", start);
-    let write_start = Instant::now();
-    let _ = cache.write(&key, &items);
-    perf_log("cache.write", write_start);
-    session.completion_index = Some(items.clone());
-    items
+    session
+        .completion_index
+        .as_ref()
+        .expect("completion index initialized")
 }
 
 fn session_json_path_index(session: &mut WorkspaceSession) -> JsonPathIndex {
@@ -873,20 +903,24 @@ fn build_completion_index(ws: &Workspace) -> Vec<CompletionItem> {
 }
 
 fn filter_completion_items(
-    items: Vec<CompletionItem>,
-    query: Option<String>,
+    items: &[CompletionItem],
+    query: Option<&str>,
+    limit: Option<usize>,
 ) -> Vec<CompletionItem> {
     let query = query.unwrap_or_default().to_lowercase();
+    let limit = limit.unwrap_or(usize::MAX);
     if query.is_empty() {
-        return items;
+        return items.iter().take(limit).cloned().collect();
     }
     items
-        .into_iter()
+        .iter()
         .filter(|item| {
             item.value.to_lowercase().contains(&query)
                 || item.label.to_lowercase().contains(&query)
                 || item.preview.to_lowercase().contains(&query)
         })
+        .take(limit)
+        .cloned()
         .collect()
 }
 
@@ -991,14 +1025,13 @@ fn open_workspace(
             .init_metadata_dirs()
             .map_err(|err| err.to_string())?;
         LokateDb::open(&session.root).map_err(|err| err.to_string())?;
-        let validation = session_validation(session);
         Ok(OpenWorkspaceResult {
             path: session.root.display().to_string(),
             languages: session.workspace.languages.clone(),
             source_language: session.workspace.source_language.clone(),
             tables: session.workspace.list_tables(),
             styles: session.workspace.styles.clone(),
-            validation,
+            validation: session.workspace.load_report.clone(),
         })
     })
 }
@@ -1038,6 +1071,88 @@ fn get_row(
             .workspace
             .get_row(&table, &key)
             .map_err(|err| err.to_string())
+    })
+}
+
+#[tauri::command]
+fn get_rows(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    items: Vec<RowLookup>,
+) -> Result<Vec<RowLookupResult>, String> {
+    with_workspace(&state, &path, |session| {
+        Ok(items
+            .into_iter()
+            .map(
+                |item| match session.workspace.get_row(&item.table, &item.key) {
+                    Ok(row) => RowLookupResult {
+                        table: item.table,
+                        key: item.key,
+                        row: Some(row),
+                        error: None,
+                    },
+                    Err(err) => RowLookupResult {
+                        table: item.table,
+                        key: item.key,
+                        row: None,
+                        error: Some(err.to_string()),
+                    },
+                },
+            )
+            .collect())
+    })
+}
+
+#[tauri::command]
+fn inspect_row(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+    key: String,
+    language: String,
+    workflow_language: String,
+    preview_table: Option<String>,
+    draft: Option<String>,
+) -> Result<InspectRowResult, String> {
+    with_workspace(&state, &path, |session| {
+        let row = session
+            .workspace
+            .get_row(&table, &key)
+            .map_err(|err| err.to_string())?;
+        let preview_table = preview_table.unwrap_or_else(|| table.clone());
+        let preview = match core_preview_row_with_tokens(
+            &session.workspace,
+            &mut session.token_cache,
+            &preview_table,
+            &key,
+            &language,
+            draft.as_deref(),
+        ) {
+            Ok(preview) => preview,
+            Err(err) if preview_table != table => core_preview_row_with_tokens(
+                &session.workspace,
+                &mut session.token_cache,
+                &table,
+                &key,
+                &language,
+                draft.as_deref(),
+            )
+            .map_err(|fallback_err| format!("{err}; fallback failed: {fallback_err}"))?,
+            Err(err) => return Err(err.to_string()),
+        };
+        let reference_report = session_reference_report(session);
+        let refs = key_reference_report_from_report(&reference_report, &table, &key);
+        let workflow = LokateDb::open(&session.root)
+            .map_err(|err| err.to_string())?
+            .get_row_workflow(&table, &key, &workflow_language)
+            .map_err(|err| err.to_string())?;
+        perf_log_token_stats(&session.token_cache);
+        Ok(InspectRowResult {
+            row,
+            workflow,
+            preview,
+            refs,
+        })
     })
 }
 
@@ -1104,14 +1219,12 @@ fn key_refs(
     key: String,
 ) -> Result<KeyReferenceReport, String> {
     with_workspace(&state, &path, |session| {
-        let report = key_reference_report_with_tokens(
-            &session.workspace,
+        let reference_report = session_reference_report(session);
+        Ok(key_reference_report_from_report(
+            &reference_report,
             &table,
             &key,
-            &mut session.token_cache,
-        );
-        perf_log_token_stats(&session.token_cache);
-        Ok(report)
+        ))
     })
 }
 
@@ -1188,12 +1301,11 @@ fn completion_items(
     state: State<'_, WorkspaceSessionStore>,
     path: String,
     query: Option<String>,
+    limit: Option<usize>,
 ) -> Result<Vec<CompletionItem>, String> {
     with_workspace(&state, &path, |session| {
-        Ok(filter_completion_items(
-            session_completion_index(session),
-            query,
-        ))
+        let items = session_completion_index(session);
+        Ok(filter_completion_items(items, query.as_deref(), limit))
     })
 }
 
@@ -1209,10 +1321,12 @@ fn generate_workspace(
     ignore_errors: Option<bool>,
 ) -> Result<GenerateResult, String> {
     with_workspace(&state, &path, |session| {
-        let result = core_generate_workspace_with_tokens(
+        let validation = session_validation(session);
+        let result = core_generate_workspace_with_validation_report(
             &session.workspace,
             ignore_errors.unwrap_or(false),
             &mut session.token_cache,
+            &validation,
         )
         .map_err(|err| err.to_string());
         perf_log_token_stats(&session.token_cache);
@@ -2011,6 +2125,8 @@ pub fn run() {
             validate_workspace,
             list_rows,
             get_row,
+            get_rows,
+            inspect_row,
             preview_row,
             resolve_preview,
             analyze_refs,

@@ -5331,6 +5331,26 @@ select {
   min-height: var(--density-row-height);
 }
 
+.grid .row,
+.issue-row,
+.sprite-card,
+.style-card {
+  content-visibility: auto;
+}
+
+.grid .row,
+.issue-row {
+  contain-intrinsic-size: auto var(--density-row-height);
+}
+
+.sprite-card {
+  contain-intrinsic-size: auto 112px;
+}
+
+.style-card {
+  contain-intrinsic-size: auto 250px;
+}
+
 .table-main,
 .command-palette-label {
   gap: 2px;

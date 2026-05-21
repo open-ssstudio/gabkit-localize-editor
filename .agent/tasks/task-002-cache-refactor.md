@@ -56,9 +56,10 @@ backend/frontend boundaries without changing canonical workspace storage.
 - Added lightweight session freshness snapshots using relative path, existence,
   file length, and modified time. Full content fingerprints are now computed
   only when persistent derived caches need them.
-- Added session-only `TextTokenCache`, built once after workspace load and
+- Added session-only `TextTokenCache`, now populated lazily from hot paths and
   reused by validation, reference graph generation, preview/resolve,
-  generation, and AI context creation.
+  generation, and AI context creation. Profiling showed eager full-workspace
+  token indexing added substantial open-time cost on the sample workspace.
 - Added persistent cache entries for `completion_index`, `reference_graph`,
   `json_path_index`, `sprite_catalog`, `history_index`, and `stale_report`.
 - Added conservative refresh scopes for mutating desktop commands. The current
@@ -76,6 +77,9 @@ backend/frontend boundaries without changing canonical workspace storage.
   and making the Nucleo matcher lazy with a JS fallback.
 - Verified `npm.cmd run tauri -- build` passes and launched the rebuilt release
   executable; it stayed running after startup.
+- Recent performance pass moved validation, completion, and JSON loading off
+  the blocking workspace-open path; command-palette completion queries are now
+  bounded; row inspection and Changes row details use batched backend commands.
 - Remaining large phases: full frontend component/store extraction,
   command/state store extraction, and deeper in-app performance measurement
   with `LOKATE_PERF_LOG=1`.

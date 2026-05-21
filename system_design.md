@@ -50,9 +50,11 @@ contracts, or syntax rules.
 - Do not persist the entire loaded `Workspace`. Cold session load reads
   canonical files directly; persistent caches are only for derived indexes whose
   rebuild cost is worth the extra fingerprint/read/deserialize work.
-- Parsed Lokate syntax tokens are session memory only. Build the token index
-  once after `Workspace::load`, deduplicate by raw text hash, and reuse it from
+- Parsed Lokate syntax tokens are session memory only. Desktop sessions build
+  the token cache lazily, deduplicate by raw text hash, and reuse it from
   validation, reference analysis, preview/generation, and AI context commands.
+  Do not pre-tokenize the whole workspace on open unless profiling shows that
+  prewarming is faster for the active workflow.
 
 ## Backend Session Model
 
