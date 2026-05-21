@@ -97,6 +97,9 @@ pub struct TableSummary {
     pub key: String,
     pub path: Option<String>,
     pub output: Option<String>,
+    pub keyword: Option<String>,
+    pub stylize: bool,
+    pub style: Option<String>,
     pub is_translator: bool,
     pub is_format: bool,
     pub rows: usize,
@@ -146,11 +149,7 @@ impl Workspace {
         load_resource_tables(&root, &languages, &mut tables, &mut load_report)?;
         for loc in &locs {
             let key = loc.key.to_lowercase();
-            let source_path_key = format!(
-                "{}:{}",
-                loc.is_translator,
-                normalize_metadata_path(&loc.path)
-            );
+            let source_path_key = table_alias_signature(loc);
             if let Some(canonical) = source_paths.get(&source_path_key) {
                 aliases.insert(key, canonical.clone());
                 continue;
@@ -235,6 +234,9 @@ impl Workspace {
                 key: table.key.clone(),
                 path: table.path.clone(),
                 output: table.output.clone(),
+                keyword: table.keyword.clone(),
+                stylize: table.stylize,
+                style: table.style.clone(),
                 is_translator: table.is_translator,
                 is_format: !table.is_translator,
                 rows: table.entries.len(),
@@ -361,6 +363,18 @@ fn load_configured_table(
 
 fn normalize_metadata_path(path: &str) -> String {
     path.replace('\\', "/").to_lowercase()
+}
+
+fn table_alias_signature(metadata: &FileMetadata) -> String {
+    [
+        normalize_metadata_path(&metadata.path),
+        metadata.is_translator.to_string(),
+        normalize_metadata_path(&metadata.output),
+        normalize_metadata_path(&metadata.keyword),
+        metadata.style.to_lowercase(),
+        metadata.stylize.to_string(),
+    ]
+    .join("|")
 }
 
 fn load_language_table(
@@ -965,7 +979,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn duplicate_translator_paths_become_aliases_without_stylize_rewrite() {
+    fn same_path_tables_with_different_stylize_are_distinct() {
         let dir = tempfile::tempdir().unwrap();
         fs::write(
             dir.path().join("language.json"),
@@ -990,18 +1004,85 @@ mod tests {
         .unwrap();
 
         let workspace = Workspace::load(dir.path()).unwrap();
-        assert_eq!(workspace.tables.len(), 1);
-        assert_eq!(
-            workspace.aliases.get("item").map(String::as_str),
-            Some("item_format")
-        );
-        assert!(workspace.table("item").is_some());
+        assert_eq!(workspace.tables.len(), 2);
+        assert!(workspace.aliases.is_empty());
+        assert!(!workspace.table("item_format").unwrap().stylize);
+        assert!(workspace.table("item").unwrap().stylize);
         assert_eq!(
             workspace
                 .entry("item", "potion")
                 .and_then(|entry| entry.values.get("English(en)"))
                 .map(String::as_str),
             Some("Potion")
+        );
+    }
+
+    #[test]
+    fn same_path_tables_with_different_output_are_distinct() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(dir.path().join("language.json"), r#"["English(en)"]"#).unwrap();
+        fs::write(dir.path().join("ref.json"), "[]").unwrap();
+        fs::write(dir.path().join("style.json"), "{}").unwrap();
+        fs::create_dir_all(dir.path().join("translator")).unwrap();
+        fs::write(
+            dir.path().join("translator/UITranslator.csv"),
+            "Key,Id,English(en)\nplay,1,Play\n",
+        )
+        .unwrap();
+        fs::write(
+            dir.path().join("loc.json"),
+            r#"[
+                {"key":"general","path":"translator/UITranslator.csv","istranslator":true},
+                {"key":"UITranslator","path":"translator/UITranslator.csv","output":"final/UILocalize.csv","istranslator":true}
+            ]"#,
+        )
+        .unwrap();
+
+        let workspace = Workspace::load(dir.path()).unwrap();
+        assert_eq!(workspace.tables.len(), 2);
+        assert!(workspace.aliases.is_empty());
+        assert!(workspace.table("general").is_some());
+        assert_eq!(
+            workspace
+                .table("uitranslator")
+                .and_then(|table| table.output.as_deref()),
+            Some("final/UILocalize.csv")
+        );
+    }
+
+    #[test]
+    fn same_path_tables_with_identical_metadata_can_alias() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(dir.path().join("language.json"), r#"["English(en)"]"#).unwrap();
+        fs::write(dir.path().join("ref.json"), "[]").unwrap();
+        fs::write(dir.path().join("style.json"), "{}").unwrap();
+        fs::create_dir_all(dir.path().join("translator")).unwrap();
+        fs::write(
+            dir.path().join("translator/KeywordTranslator.csv"),
+            "Key,Id,English(en)\n106,1,Water\n",
+        )
+        .unwrap();
+        fs::write(
+            dir.path().join("loc.json"),
+            r#"[
+                {"key":"keyword_a","path":"translator/KeywordTranslator.csv","istranslator":true},
+                {"key":"keyword_b","path":"translator/KeywordTranslator.csv","istranslator":true}
+            ]"#,
+        )
+        .unwrap();
+
+        let workspace = Workspace::load(dir.path()).unwrap();
+        assert_eq!(workspace.tables.len(), 1);
+        assert_eq!(
+            workspace.aliases.get("keyword_b").map(String::as_str),
+            Some("keyword_a")
+        );
+        assert_eq!(
+            workspace
+                .entry("keyword_b", "106")
+                .and_then(|entry| entry.values.get("English(en)"))
+                .map(String::as_str),
+            Some("Water")
         );
     }
 }

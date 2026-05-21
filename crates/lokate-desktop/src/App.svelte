@@ -65,6 +65,7 @@
   let preferredLanguage = ''
   let renderLanguage = ''
   let rows = []
+  let rowsTable = ''
   let selectedRow = null
   let draftKey = ''
   let draftId = ''
@@ -206,6 +207,8 @@
   let draftSelectionDrag = null
   let recentWorkspaces = Array.isArray(storedRecentWorkspaces) ? storedRecentWorkspaces.filter((item) => typeof item === 'string') : []
   let recentCommandIds = Array.isArray(storedRecentCommands) ? storedRecentCommands.filter((item) => typeof item === 'string') : []
+  let stylizedPreviewEnabled = false
+  let stylizedPreviewBaseTable = ''
 
   $: rowSearchItems = rows.map((row) => ({
     item: row,
@@ -224,6 +227,15 @@
   $: visibleTables = fuzzyFilter(tableSearchItems, tableQuery, 600)
   $: tableCategories = groupTablesByCategory(visibleTables)
   $: activeTable = tables.find((table) => table.key === selectedTable)
+  $: stylizePreviewPair = findStylizeVariantPair(activeTable)
+  $: {
+    const activeKey = activeTable?.key || ''
+    if (activeKey !== stylizedPreviewBaseTable) {
+      stylizedPreviewBaseTable = activeKey
+      stylizedPreviewEnabled = !!activeTable?.stylize
+    }
+  }
+  $: stylizePreviewTable = previewTableKeyForStylize(stylizedPreviewEnabled, activeTable)
   $: languages = activeTable?.languages || state?.languages || []
   $: sourceLanguage = state?.source_language || languages[0] || ''
   $: canEditStructure = role === 'developer'
@@ -554,12 +566,17 @@
 
   async function loadRows(options = {}) {
     if (!workspace || !selectedTable) return
+    const requestTable = selectedTable
     const previousKey = options.keepSelection ? selectedRow?.key : ''
-    rows = await invoke('list_rows', {
+    rows = []
+    rowsTable = requestTable
+    const nextRows = await invoke('list_rows', {
       path: workspace,
-      table: selectedTable,
+      table: requestTable,
       targetLanguage: selectedLanguage
     })
+    if (selectedTable !== requestTable) return
+    rows = nextRows
     if (previousKey && rows.some((row) => row.key === previousKey)) {
       await chooseRow({ key: previousKey }, { record: false })
       return
@@ -574,6 +591,7 @@
   }
 
   async function chooseRow(row, options = {}) {
+    if (rowsTable && rowsTable !== selectedTable) return
     selectedRow = await invoke('get_row', { path: workspace, table: selectedTable, key: row.key })
     draftKey = selectedRow.key
     draftId = selectedRow.id || ''
@@ -625,6 +643,7 @@
       renderLanguage = first?.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
       selectedRow = null
       rows = []
+      rowsTable = selectedTable
       if (selectedTable) await loadRows()
     }
     if (options.record !== false) recordNavigationHistory(currentNavigationLocation())
@@ -634,6 +653,8 @@
     selectedTable = table.key
     selectedLanguage = preferredTableLanguage(table)
     renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
+    rows = []
+    rowsTable = selectedTable
     await loadRows()
     if (options.record !== false) recordNavigationHistory(currentNavigationLocation())
   }
@@ -643,6 +664,40 @@
     if (preferredLanguage && table.languages?.includes(preferredLanguage)) return preferredLanguage
     if (selectedLanguage && table.languages?.includes(selectedLanguage)) return selectedLanguage
     return table.languages?.find((language) => language !== state?.source_language) || table.languages?.[0] || state?.source_language || ''
+  }
+
+  function metadataPathKey(value) {
+    return (value || '').replaceAll('\\', '/').toLowerCase()
+  }
+
+  function sameStylizeVariantGroup(left, right) {
+    if (!left || !right || left.key === right.key) return false
+    return metadataPathKey(left.path) === metadataPathKey(right.path)
+      && !!left.is_translator === !!right.is_translator
+      && metadataPathKey(left.output) === metadataPathKey(right.output)
+      && metadataPathKey(left.keyword) === metadataPathKey(right.keyword)
+      && (left.style || '').toLowerCase() === (right.style || '').toLowerCase()
+  }
+
+  function findStylizeVariantPair(table) {
+    if (!table?.path) return null
+    const sibling = tables.find((candidate) => sameStylizeVariantGroup(table, candidate) && !!candidate.stylize !== !!table.stylize)
+    if (!sibling) return null
+    const plain = table.stylize ? sibling : table
+    const styled = table.stylize ? table : sibling
+    return plain && styled ? { plain, styled } : null
+  }
+
+  function previewTableKeyForStylize(enabled = stylizedPreviewEnabled, table = activeTable) {
+    const pair = findStylizeVariantPair(table)
+    if (!pair) return selectedTable
+    return enabled ? pair.styled.key : pair.plain.key
+  }
+
+  async function setStylizedPreview(enabled) {
+    stylizedPreviewEnabled = enabled
+    await tick()
+    await refreshPreview()
   }
 
   async function openReferenceInInspector(ref) {
@@ -842,6 +897,7 @@
       table: selectedTable,
       targetLanguage: selectedLanguage
     })
+    rowsTable = selectedTable
     if (!ref.key) {
       selectedRow = null
       draftKey = ''
@@ -1767,13 +1823,21 @@
 
   async function refreshPreview(language = activeRenderLanguage) {
     if (!selectedRow) return
-    preview = await invoke('preview_row', {
+    const active = tables.find((table) => table.key === selectedTable)
+    const tableForPreview = previewTableKeyForStylize(stylizedPreviewEnabled, active) || selectedTable
+    const request = {
       path: workspace,
-      table: selectedTable,
+      table: tableForPreview,
       key: selectedRow.key,
       language,
       draft: isFormatTable || language === selectedLanguage ? draftValue : null
-    })
+    }
+    try {
+      preview = await invoke('preview_row', request)
+    } catch (err) {
+      if (tableForPreview === selectedTable) throw err
+      preview = await invoke('preview_row', { ...request, table: selectedTable })
+    }
   }
 
   async function setRenderLanguage(language) {
@@ -3007,11 +3071,14 @@
     draftValue = ''
     preview = null
     rowRefs = null
+    rows = []
+    rowsTable = selectedTable
     rows = await invoke('list_rows', {
       path: workspace,
       table: selectedTable,
       targetLanguage: selectedLanguage
     })
+    rowsTable = selectedTable
   }
 
   function filteredCreateTargetTables(queryText = createTableQuery) {
@@ -5274,10 +5341,18 @@
 
           <div class="field-label label-row">
             <span>Rendered</span>
-            <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-              {#each renderLanguages as language}
-                <button data-arrow-item class:active={activeRenderLanguage === language} title={language} on:click={() => setRenderLanguage(language)}>{languageShortName(language)}</button>
-              {/each}
+            <div class="rendered-controls">
+              {#if stylizePreviewPair}
+                <div class="language-pills stylize-preview-toggle" role="toolbar" aria-label="Stylized preview" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+                  <button data-arrow-item class:active={!stylizedPreviewEnabled} title={`Preview as ${stylizePreviewPair.plain.key}`} on:click={() => setStylizedPreview(false)}>Plain</button>
+                  <button data-arrow-item class:active={stylizedPreviewEnabled} title={`Preview as ${stylizePreviewPair.styled.key}`} on:click={() => setStylizedPreview(true)}>Stylized</button>
+                </div>
+              {/if}
+              <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+                {#each renderLanguages as language}
+                  <button data-arrow-item class:active={activeRenderLanguage === language} title={language} on:click={() => setRenderLanguage(language)}>{languageShortName(language)}</button>
+                {/each}
+              </div>
             </div>
           </div>
           <div class="rendered rich-text">
