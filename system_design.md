@@ -7,6 +7,12 @@ contracts, or syntax rules.
 ## Product Invariants
 
 - Workspace CSV/JSON files are the canonical localization data.
+- Generated `.json` link-manifest files are derived, versioned relationship
+  manifests. They are regenerated beside localization outputs and are never
+  canonical inputs.
+- Generated `final/LokateLinks.g.cs` is a derived aggregate of those manifests.
+  It exposes static readonly data through allocation-free span APIs and is
+  never a canonical input.
 - `.lokate/history`, `.lokate/releases`, and `.lokate/ai` are tracked project
   metadata.
 - `.lokate/cache`, `.lokate/snapshots`, `.lokate/imports`, `.lokate/exports`,
@@ -20,7 +26,8 @@ contracts, or syntax rules.
 ## Crate Boundaries
 
 - `lokate-core`: pure workspace logic: loading, parsing, generation,
-  validation, references, releases, history, cache keys, and reusable indexes.
+  validation, references, normalized link manifests, aggregate C# link
+  generation, releases, history, cache keys, and reusable indexes.
 - `lokate-ai`: OpenAI request and response shaping only. It should not own
   workspace mutation or UI policy.
 - `lokate-db`: local SQLite workflow metadata only. It is not canonical

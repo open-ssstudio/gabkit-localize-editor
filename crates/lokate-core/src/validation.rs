@@ -1,6 +1,8 @@
 use crate::diagnostics::{Diagnostic, DiagnosticReport, Severity};
 use crate::glossary::{glossary_diagnostics, load_glossary};
 use crate::history::{ai_dir, source_text};
+use crate::link_csharp::build_link_csharp_report;
+use crate::link_manifest::build_link_manifest_report;
 use crate::references::{build_reference_report_with_tokens, ReferenceReport};
 use crate::token_cache::{
     placeholder_set_from_analysis, TextTokenCache, TokenAnalysis, TokenLocation,
@@ -50,6 +52,10 @@ pub fn validate_workspace_with_reference_report(
     validate_sprites(workspace, &mut report);
     validate_placeholders(workspace, &mut report, token_cache);
     validate_references_from_report(refs, &mut report);
+    let link_report = build_link_manifest_report(workspace, token_cache);
+    let link_csharp_report = build_link_csharp_report(workspace, &link_report);
+    report.diagnostics.extend(link_report.diagnostics);
+    report.diagnostics.extend(link_csharp_report.diagnostics);
     validate_glossary_terms(workspace, &mut report);
     report
 }

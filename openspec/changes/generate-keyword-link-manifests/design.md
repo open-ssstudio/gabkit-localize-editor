@@ -2,17 +2,27 @@
 
 Lokate already parses CSV references such as `[keyword#106]` and `[item#1012]` from configured format tables. `FileMetadata.keyword` and `StringTable.keyword` also preserve an optional output path from `loc.json`, but generation does not currently read or write that path.
 
-The `example/6p08` workspace demonstrates the intended downstream shape with hand-maintained files such as `keyword/ItemLinkedKeyword.csv`:
+The `example/6p08` workspace has hand-maintained wide CSV link data, but the new
+runtime contract is a normalized model:
 
-```csv
-id,keyword,item
-1002,106,
-1002-1,106,1012
+```json
+{
+  "source": { "type": "item", "id": "1001" },
+  "targets": [
+    { "type": "item", "id": "1002" },
+    { "type": "buff", "id": "201" }
+  ]
+}
 ```
 
-Those files are project-specific: another project may expose `buff`, `quest`, or `character` link types, and format-row key conventions vary (`Item1002_des`, `spell_des_14`, `intent_104_name`). The design therefore needs explicit project metadata rather than hard-coded table names or ID parsing.
+Another project may expose `buff`, `quest`, or `character` link types, and
+format-row key conventions vary (`Item1002_des`, `spell_des_14`,
+`intent_104_name`). The design therefore needs explicit project metadata
+rather than hard-coded table names or ID parsing.
 
-Workspace CSV/JSON files remain canonical. Link CSVs are generated artifacts, use the existing snapshot and atomic-write behavior, and do not change Lokate Syntax v1.
+Workspace CSV/JSON files remain canonical. `.json` link companions are generated
+artifacts, use the existing snapshot and atomic-write behavior, and do not
+change Lokate Syntax v1.
 
 ## Goals / Non-Goals
 
@@ -21,9 +31,11 @@ Workspace CSV/JSON files remain canonical. Link CSVs are generated artifacts, us
 - Let each project declare arbitrary link types and the table aliases that expose them.
 - Extract an owning source ID from project-specific format-row keys.
 - Discover direct, typed CSV references across every configured format table.
-- Produce the existing wide-CSV shape deterministically, including source elements with no links.
+- Produce normalized `.json` manifests deterministically, including source elements with no links.
+- Produce one deterministic aggregate `LokateLinks.g.cs` with optimized
+  type-and-integer source lookup.
 - Integrate link generation and diagnostics into the existing Generate action.
-- Avoid overwriting a hand-maintained link file unless its source table has complete link configuration.
+- Keep existing hand-maintained `keyword/*.csv` files untouched.
 
 **Non-Goals:**
 
@@ -48,28 +60,25 @@ An alias that is allowed to appear as a relationship target gains `linkable` met
   "stylize": true,
   "linkable": {
     "type": "keyword",
-    "idSource": "key",
-    "order": 10
+    "idSource": "key"
   }
 }
 ```
 
-- `type` is the project-defined output column name and stable relationship namespace.
+- `type` is the project-defined stable relationship namespace.
 - `idSource` is `key` or `id`; it defaults to `key`. A reference always resolves the row by key, then emits either that key or the row's `Id`.
-- `order` is optional. Columns sort by ascending order and then type name.
-- Multiple aliases may expose the same type, but they must agree on ID-source and order settings.
+- Multiple aliases may expose the same type, but they must agree on ID-source settings.
 
-A format table that owns source elements gains `linkSource` metadata and uses its existing `keyword` value as the output path:
+A format table that owns source elements gains `linkSource` metadata:
 
 ```json
 {
   "key": "ItemLocalize",
   "path": "format/ItemFormat.csv",
   "output": "final/ItemLocalize.csv",
-  "keyword": "keyword/ItemLinkedKeyword.csv",
   "linkSource": {
     "type": "item",
-    "idPattern": "^Item(?P<id>[0-9]+(?:-[0-9]+)?)_(?:name|des)$"
+    "idPattern": "^Item(?P<id>[0-9]+)(?:-[0-9]+)?_(?:name|des)$"
   }
 }
 ```
@@ -78,13 +87,23 @@ A format table that owns source elements gains `linkSource` metadata and uses it
 
 `lokate-core` uses the Rust `regex` crate to compile these patterns once per loaded workspace/index build.
 
-The existing `stylize` field is not reused as a link marker because presentation and gameplay-link semantics are independent. The existing `keyword` field remains the manifest path for compatibility, but a `keyword` path without `linkSource` is treated as legacy/unconfigured and is not overwritten.
+Explicit metadata is preferred because presentation and gameplay-link semantics
+are independent. For backward compatibility, however, a non-translator format
+entry with a legacy `keyword` CSV path is inferred as a link source and a
+`stylize: true` alias is inferred as a linkable target. Source IDs are read from
+the legacy CSV's first column and matched longest-first against format-row keys;
+if the CSV is missing or empty, the first numeric ID in the row key is used.
+Explicit `linkable` and `linkSource` settings override inference. Legacy CSV
+files are never overwritten.
 
 Alternatives considered:
 
 - Hard-code `keyword`, `item`, and `buff`: rejected because the requested model is project-defined.
 - Infer source IDs from digits in row keys: rejected because keys can contain several numbers and use different layouts.
-- Put all settings in a new root configuration file: rejected because source/output metadata already belongs to the corresponding `loc.json` table entries.
+- Put all settings in a new root configuration file: rejected because source metadata already belongs to the corresponding `loc.json` table entries.
+
+Numeric inference is retained only as a compatibility fallback when neither an
+explicit pattern nor legacy ID list is available.
 
 ### 2. Build a direct-reference link index from parsed format rows
 
@@ -110,26 +129,42 @@ A linkable reference in a row not matched by `idPattern` produces an `unowned_li
 
 Only direct references are collected. Recursive traversal through referenced template text could attach shared-template dependencies to every consumer and would be difficult for content authors to predict.
 
-### 3. Emit one deterministic wide CSV per configured source table
+### 3. Emit one deterministic normalized JSON companion per configured source table
 
-The generated schema is:
+For an output at `final/ItemLocalize.csv`, generation writes
+`final/ItemLocalize.json` with this schema:
 
-```csv
-id,<link-type-1>,<link-type-2>,...
-<source-id>,<semicolon-separated-target-ids>,...
+```json
+{
+  "version": 1,
+  "entries": [
+    {
+      "source": { "type": "item", "id": "1001" },
+      "targets": [
+        { "type": "item", "id": "1002" },
+        { "type": "buff", "id": "201" }
+      ]
+    }
+  ]
+}
 ```
 
 Rules:
 
-- `id` is always the first header.
-- Every globally configured link type gets a column, even when the current source table has no edge of that type. This gives all generated manifests in a workspace a stable schema.
-- Link-type columns follow configured `order`, then type name.
-- Source rows follow the first matching format-row occurrence.
-- Target IDs are unique and follow their first direct-reference occurrence.
-- Multiple target IDs in one cell are joined with `;`; empty sets produce empty cells.
-- CSV escaping is delegated to the existing `csv` writer.
+- `version` is `1`.
+- `entries` follow the first matching format-row occurrence.
+- Every entry repeats its source type so entries remain independently usable.
+- Targets are unique and follow their first direct-reference occurrence.
+- An element without links has an empty `targets` array.
+- JSON is pretty-printed with a trailing newline for readable, stable diffs.
+- The `.json` path replaces the localization output's final extension while
+  preserving its base name. A table without an `output` does not produce a
+  companion file.
 
-This shape matches the current sample files and is easy for game runtimes to consume. A normalized edge-list CSV was considered, but it would break the existing `id,keyword,item` consumers and make empty source elements disappear unless represented specially.
+Normalized JSON was chosen over a wide CSV because arbitrary project types do
+not require schema columns and every relationship is represented by the same
+source/target structure. Existing hand-maintained wide CSVs are not migrated or
+overwritten.
 
 ### 4. Treat configuration and target-integrity problems as validation diagnostics
 
@@ -138,15 +173,14 @@ Blocking errors include:
 - invalid `linkable.type` or reserved type `id`;
 - invalid or missing `idPattern`/`id` capture;
 - conflicting definitions for the same link type or alias;
-- duplicate source IDs within different source tables that write the same manifest;
+- duplicate derived `.json` output paths;
 - a link reference whose target table or row cannot be resolved;
 - `idSource: "id"` resolving to an empty ID;
-- an absolute, escaping, or duplicate link output path.
+- a derived link output path that collides with a configured source or localization output.
 
 Warnings include:
 
-- `keyword` output path present without `linkSource`;
-- `linkSource` present without a `keyword` output path;
+- `linkSource` present without a localization `output` path;
 - a linkable reference on a row that is not owned by the source pattern;
 - an exact self-reference that is omitted.
 
@@ -154,7 +188,7 @@ Normal generation is blocked by errors, consistent with current validation. When
 
 ### 5. Integrate manifests into the existing generation transaction boundary
 
-`lokate-core::generation` generates localization CSV bytes and link-manifest bytes from the same loaded workspace and validation report. Each link file is snapshotted if present and written atomically using existing helpers. `GenerateResult.generated_files` is extended with a file kind (for example, `localization` or `keyword_links`) so callers can distinguish output classes without parsing paths.
+`lokate-core::generation` generates localization CSV bytes and link-manifest bytes from the same loaded workspace and validation report. Each `.json` link-manifest file is snapshotted if present and written atomically using existing helpers. `GenerateResult.generated_files` is extended with a file kind (for example, `localization` or `keyword_links`) so callers can distinguish output classes without parsing paths.
 
 The desktop backend continues to expose one Generate command. Its response lists both output kinds, and the UI notification reports localization-file and link-manifest counts separately. Session invalidation remains scoped to generated outputs; generated link files are not canonical workspace inputs unless separately listed in configuration.
 
@@ -162,26 +196,64 @@ The desktop backend continues to expose one Generate command. Its response lists
 
 The index is pure derived data based on `loc.json` and configured format/target CSVs. Initial implementation may build it during validation/generation using `TextTokenCache`. If profiling justifies persistence later, it can become a schema-versioned derived cache with the same content fingerprints; the manifest itself is not a cache.
 
+### 7. Generate one optimized C# aggregate
+
+Generation also writes `final/LokateLinks.g.cs` from every valid in-memory
+manifest. It does not read the generated JSON back from disk. The generated
+file contains:
+
+- a project-derived `LinkType` enum;
+- one private `LinkEntry` per valid integer source;
+- one private static readonly target-ID array per project link type;
+- one `Range` per entry and target type; and
+- direct methods such as
+  `ReadOnlySpan<string> GetKeywordTargets(LinkType sourceType, int sourceId)`.
+
+The implementation uses generated enum and integer switches rather than
+dictionaries, LINQ, public source lookup, or runtime JSON parsing. `LinkEntry`
+and its ranges are private implementation details. Target arrays are separated
+by type, so `GetKeywordTargets` returns IDs such as `106` and
+`vaccum_name` without repeating the `keyword:` prefix. It resolves the source
+through generated enum/integer switches and returns
+`KeywordTargets.AsSpan()[entry.KeywordTargets]`, which is a zero-copy range
+slice. Source IDs that parse as signed 32-bit integers become lookup keys.
+Sources that cannot be converted are omitted with warnings while valid sources
+continue to generate. Duplicate source/type pairs merge and deduplicate
+targets.
+
+C# arrays cannot be `const`; private `static readonly` arrays plus public
+read-only spans provide immutable consumer access without lookup allocations.
+Enum-name collisions after converting types such as `perk-curse` to
+`PerkCurse` and collisions at `final/LokateLinks.g.cs` are blocking
+diagnostics. Non-integer source IDs are non-blocking skip warnings. Generate
+Despite Errors skips the aggregate rather than replacing a previously valid
+generated file only when blocking C# diagnostics remain.
+
 ## Risks / Trade-offs
 
 - [Regex configuration can be difficult to author] → Validate patterns at workspace load, document examples for existing key styles, and include table/key context in diagnostics.
 - [A broad pattern can group unrelated rows under an element] → Make source IDs and collected edges visible in tests and future inspection APIs; do not infer IDs outside the configured pattern.
 - [Direct-only scanning can miss links hidden in nested templates] → Document direct-reference semantics and require the linkable reference in the owning format row when a gameplay link is intended.
-- [Wide CSVs require all consumers to share global columns] → Use deterministic global columns so schema changes are explicit in source control; project owners control the set and order.
+- [Downstream consumers must parse a new JSON contract] → Include an explicit version and stable normalized source/target fields.
 - [Generate Despite Errors could produce inconsistent output sets] → Never overwrite an affected manifest when link validation has errors, and report every skip.
-- [The name `keyword` is overloaded as an output path] → Preserve it for compatibility in this change and document that it means “linked-keyword manifest path”; a future config migration may rename it with backward compatibility.
+- [Two link systems may temporarily coexist] → Never overwrite legacy `keyword/*.csv`; projects can migrate consumers to generated `.json` manifests independently.
 
 ## Migration Plan
 
 1. Add optional serde-defaulted metadata so current `loc.json` files continue loading.
 2. Add the `regex` dependency and validate all configured source patterns before scanning rows.
 3. Add `linkable` declarations to aliases intended as target types.
-4. Add `linkSource` declarations to format tables that already have `keyword` paths.
-5. Run validation and compare generated files with the existing hand-maintained link CSVs before accepting replacements.
-6. Keep snapshots of overwritten link CSVs through the existing snapshot mechanism.
+4. Add `linkSource` declarations to format tables with localization outputs.
+5. Generate `.json` companions and migrate downstream consumers independently
+   from legacy wide CSV files.
+6. Keep snapshots of overwritten `.json` link-manifest files through the existing snapshot
+   mechanism.
 
-Rollback consists of removing `linkable`/`linkSource` metadata and restoring snapshotted or version-controlled link CSVs. Localization generation remains unaffected.
+Rollback consists of removing `linkable`/`linkSource` metadata and deleting or
+restoring generated `.json` companions. Localization generation and legacy
+keyword CSVs remain unaffected.
 
 ## Open Questions
 
-None required for the initial proposal. The design assumes the current wide CSV is a compatibility constraint and that only direct references in configured format tables represent gameplay links.
+None required for implementation. Only direct references in configured format
+tables represent gameplay links.

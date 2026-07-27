@@ -19,6 +19,8 @@ Lokate currently reads a compatibility-first workspace containing:
 - configured translator and format CSV files
 - configured JSON reference files
 - generated `final/*.csv` outputs
+- optional generated `final/*.json` normalized relationship manifests
+- optional generated `final/LokateLinks.g.cs` compiled relationship data
 - `.lokate/lokate.db` and `.lokate/snapshots/` after initialization or edits
 
 The first language in `language.json` is treated as the source language.
@@ -37,6 +39,10 @@ The first language in `language.json` is treated as the source language.
 - Validates malformed syntax, missing translations, placeholder mismatches,
   broken CSV/JSON/style references, unused keys, and reference cycles.
 - Generates final translator CSV files from configured outputs.
+- Scans configured format tables for project-defined linkable references and
+  generates normalized `.json` companions.
+- Aggregates all link manifests into `final/LokateLinks.g.cs` for allocation-free
+  C# access by source type and integer source ID.
 - Creates snapshots before overwriting generated or edited CSV files.
 - Exports one translator table/language as a package with `translate.csv` and
   `manifest.json`.
@@ -52,6 +58,87 @@ The first language in `language.json` is treated as the source language.
   editing translations, previewing rendered values, checking references,
   validating issues, exporting/importing packages, merging packages, reviewing
   changes, generating AI drafts, and generating outputs.
+
+## Normalized Link Manifests
+
+Projects can mark translator aliases as relationship targets and format tables
+as relationship sources in `loc.json`:
+
+```json
+{
+  "key": "item",
+  "path": "translator/ItemTranslator.csv",
+  "istranslator": true,
+  "linkable": {
+    "type": "item",
+    "idSource": "key"
+  }
+}
+```
+
+Existing projects do not have to add these fields immediately. For backward
+compatibility, a non-translator format entry with a `keyword` CSV path is
+treated as a link source, and `stylize: true` aliases are treated as linkable
+targets. Source IDs are inferred from the legacy keyword CSV's first column,
+falling back to numeric IDs in format-row keys. Explicit `linkable` and
+`linkSource` settings override this inference.
+
+```json
+{
+  "key": "ItemLocalize",
+  "path": "format/ItemFormat.csv",
+  "output": "final/ItemLocalize.csv",
+  "linkSource": {
+    "type": "item",
+    "idPattern": "^Item(?P<id>[0-9]+)(?:-[0-9]+)?_(?:name|des)$"
+  }
+}
+```
+
+When Generate runs, `final/ItemLocalize.csv` gets a
+`final/ItemLocalize.json` companion. The localization output's base name is
+preserved and only its extension is changed:
+
+```json
+{
+  "version": 1,
+  "entries": [
+    {
+      "source": { "type": "item", "id": "1001" },
+      "targets": [
+        { "type": "item", "id": "1002" },
+        { "type": "buff", "id": "201" }
+      ]
+    }
+  ]
+}
+```
+
+Only direct references in the owning format row are collected. References
+inside that row's format-expression arguments count as direct; links hidden
+inside a separately referenced shared template do not. Existing `keyword` CSV
+paths are legacy project data and are not overwritten.
+
+The same Generate action also writes `final/LokateLinks.g.cs`. It contains a
+project-derived `LinkType` enum, internal source entries, and a separate target
+array for every project link type. Consumers request one target type directly
+without retrieving a source entry or loading JSON:
+
+```csharp
+ReadOnlySpan<string> keywords =
+    LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
+
+ReadOnlySpan<string> linkedItems =
+    LokateLinks.GetItemTargets(LinkType.Item, 1001);
+```
+
+The generated lookup uses enum and integer switches to find a private
+`LinkEntry`, then slices the requested type-specific target array through its
+generated `Range`. The span slice does not copy or allocate. Sources whose IDs
+do not fit a C# `int` are skipped with a validation warning; valid sources
+still generate normally. Target IDs remain strings, allowing project-defined
+nonnumeric keys. C# arrays cannot be `const`, so generated arrays are
+`private static readonly` and only read-only spans are exposed.
 
 ## Desktop App
 

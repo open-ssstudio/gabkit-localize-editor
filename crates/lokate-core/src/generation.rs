@@ -1,4 +1,6 @@
 use crate::diagnostics::{DiagnosticReport, Severity};
+use crate::link_csharp::build_link_csharp_report;
+use crate::link_manifest::{build_link_manifest_report, serialize_link_manifest};
 use crate::parser::Token;
 use crate::references::json_path;
 use crate::token_cache::TextTokenCache;
@@ -14,6 +16,12 @@ use std::fs;
 pub struct GeneratedFile {
     pub key: String,
     pub path: String,
+    #[serde(default = "default_generated_file_kind")]
+    pub kind: String,
+}
+
+fn default_generated_file_kind() -> String {
+    "localization".to_string()
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -125,6 +133,68 @@ pub fn generate_workspace_with_validation_report(
         result.generated_files.push(GeneratedFile {
             key: table.key.clone(),
             path: full_path.display().to_string(),
+            kind: "localization".to_string(),
+        });
+    }
+
+    let link_report = build_link_manifest_report(workspace, token_cache);
+    let link_csharp_report = build_link_csharp_report(workspace, &link_report);
+    if !ignore_errors {
+        result.warnings.extend(
+            link_csharp_report
+                .diagnostics
+                .iter()
+                .filter(|diagnostic| diagnostic.severity == Severity::Warning)
+                .map(|diagnostic| {
+                    let location = diagnostic
+                        .table
+                        .as_ref()
+                        .map(|table| format!(" ({table})"))
+                        .unwrap_or_default();
+                    format!("{}: {}{}", diagnostic.code, diagnostic.message, location)
+                }),
+        );
+    }
+    for artifact in link_report.artifacts {
+        if artifact.has_errors || artifact.manifest.is_none() {
+            result.warnings.push(format!(
+                "link_manifest_skipped: {} ({})",
+                artifact.table, artifact.relative_path
+            ));
+            continue;
+        }
+        let manifest = artifact
+            .manifest
+            .as_ref()
+            .expect("checked link manifest presence");
+        let bytes = serialize_link_manifest(manifest)?;
+        let full_path = workspace.root.join(&artifact.relative_path);
+        if full_path.exists() {
+            snapshot_file(workspace, &full_path)?;
+        }
+        atomic_write(&full_path, &bytes)?;
+        result.generated_files.push(GeneratedFile {
+            key: artifact.table,
+            path: full_path.display().to_string(),
+            kind: "link_manifest".to_string(),
+        });
+    }
+    if let Some(artifact) = link_csharp_report.artifact {
+        let Some(bytes) = artifact.bytes.filter(|_| !artifact.has_errors) else {
+            result
+                .warnings
+                .push(format!("link_csharp_skipped: {}", artifact.relative_path));
+            return Ok(result);
+        };
+        let full_path = workspace.root.join(&artifact.relative_path);
+        if full_path.exists() {
+            snapshot_file(workspace, &full_path)?;
+        }
+        atomic_write(&full_path, &bytes)?;
+        result.generated_files.push(GeneratedFile {
+            key: "lokate_links".to_string(),
+            path: full_path.display().to_string(),
+            kind: "link_csharp".to_string(),
         });
     }
     Ok(result)

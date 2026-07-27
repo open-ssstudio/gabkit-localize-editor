@@ -11,10 +11,12 @@ under `.agent/tasks/`.
 | 003 | Done | Codex | `codex/visual-refactor-high-contrast` | `.agent/tasks/task-003-visual-system-refactor.md` | See `.agent/handoffs/2026-05-20-task-003-visual-system-refactor.md`. |
 | 004 | Done | Codex | current workspace | `.agent/tasks/task-004-ci-windows-gnu-resource.md` | See `.agent/handoffs/2026-05-20-task-004-ci-windows-gnu-resource.md`. |
 | 005 | Done | Codex | `codex/changes-content-hashing` | `.agent/tasks/task-005-changes-content-baseline.md` | See `.agent/handoffs/2026-05-21-task-005-changes-content-baseline.md`. |
+| 006 | Done | Codex | current workspace | `.agent/tasks/task-006-normalized-link-manifests.md` | See `.agent/handoffs/2026-07-24-task-006-normalized-link-manifests.md`. |
+| 007 | Done | Codex | current workspace | `.agent/tasks/task-007-link-csharp-codegen.md` | See `.agent/handoffs/2026-07-27-task-007-link-csharp-codegen.md`. |
 
 ## Next Task Number
 
-Use `006` for the next real task.
+Use `008` for the next real task.
 
 ## Update Rules
 
