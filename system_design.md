@@ -7,7 +7,7 @@ contracts, or syntax rules.
 ## Product Invariants
 
 - Workspace CSV/JSON files are the canonical localization data.
-- Generated `.json` link-manifest files are derived, versioned relationship
+- Generated `.link.json` manifest files are derived, versioned relationship
   manifests. They are regenerated beside localization outputs and are never
   canonical inputs.
 - Generated `final/LokateLinks.g.cs` is a derived aggregate of those manifests.

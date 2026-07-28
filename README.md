@@ -7,6 +7,10 @@ preview, reference analysis, generation, translator package exchange, workflow
 metadata, AI draft localization, release history, and a Tauri/Svelte desktop
 app.
 
+For installation, workspace setup, development, production builds, and the
+complete operating model, see the
+[Lokate System Guide](docs/LOKATE_SYSTEM_GUIDE.md).
+
 ## Workspace Layout
 
 Lokate currently reads a compatibility-first workspace containing:
@@ -19,7 +23,7 @@ Lokate currently reads a compatibility-first workspace containing:
 - configured translator and format CSV files
 - configured JSON reference files
 - generated `final/*.csv` outputs
-- optional generated `final/*.json` normalized relationship manifests
+- optional generated `final/*.link.json` normalized relationship manifests
 - optional generated `final/LokateLinks.g.cs` compiled relationship data
 - `.lokate/lokate.db` and `.lokate/snapshots/` after initialization or edits
 

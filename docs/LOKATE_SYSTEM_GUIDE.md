@@ -1,0 +1,744 @@
+# Lokate System Guide
+
+## 1. What Lokate Is
+
+Lokate is a desktop localization workspace manager for game and application
+projects that keep localization data in CSV and JSON files. It adds editing,
+validation, preview, reference analysis, generation, translator package
+exchange, history, releases, AI-assisted drafts, and project-defined link data
+without replacing the source files owned by the project.
+
+The desktop application is built with:
+
+- Rust for workspace processing and the desktop backend.
+- Tauri 2 for the native desktop shell.
+- Svelte 5 and Vite 6 for the user interface.
+- SQLite for machine-local workflow metadata.
+
+CSV and JSON workspace files remain the canonical localization source. A
+database or generated file must never become the only copy of a translation.
+
+## 2. System Overview
+
+```mermaid
+flowchart LR
+    W["Workspace CSV and JSON files"] --> C["lokate-core"]
+    C --> V["Validation, preview, references, generation"]
+    C --> G["Generated CSV, .link.json, and C# files"]
+    C --> H["History, releases, glossary, and AI context"]
+    D["lokate-db"] --> B["Tauri backend"]
+    A["lokate-ai"] --> B
+    C --> B
+    B <--> U["Svelte desktop UI"]
+```
+
+The main components are:
+
+| Component | Responsibility |
+| --- | --- |
+| `lokate-core` | Workspace loading, parsing, validation, references, preview, generation, history, releases, staleness, caches, link manifests, and C# link generation |
+| `lokate-ai` | OpenAI request and response shaping for reviewable localization drafts |
+| `lokate-db` | Machine-local SQLite workflow metadata |
+| `lokate-desktop/src-tauri` | Tauri commands, workspace sessions, filesystem orchestration, and local settings |
+| `lokate-desktop/src` | Svelte UI, editor views, command palette, settings, notifications, and frontend state |
+
+## 3. Repository Layout
+
+```text
+lokate/
+├─ crates/
+│  ├─ lokate-core/
+│  ├─ lokate-ai/
+│  ├─ lokate-db/
+│  └─ lokate-desktop/
+│     ├─ src/                 Svelte frontend
+│     └─ src-tauri/           Tauri Rust backend
+├─ docs/                      User and developer guides
+├─ example/6p08/              Example localization workspace
+├─ openspec/                  Feature proposals and specifications
+├─ task/                      Design notes and implementation plans
+├─ Cargo.toml                 Rust workspace
+└─ README.md                  Project summary
+```
+
+## 4. Supported Development Environment
+
+The maintained release path is Windows x64 using the Rust GNU ABI and MinGW.
+The CI build uses Node.js 22 and the
+`stable-x86_64-pc-windows-gnu` Rust toolchain.
+
+### Required software
+
+Install:
+
+1. Git.
+2. Node.js 22 with npm.
+3. Rust through `rustup`.
+4. MSYS2 with the MinGW x64 GCC and `pkg-config` packages.
+5. Microsoft Edge WebView2 Runtime.
+
+Tauri uses WebView2 to render the desktop UI on Windows. WebView2 is normally
+already available on current Windows installations. See the official
+[Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) if it is
+missing.
+
+Rust should be installed through
+[rustup](https://rust-lang.github.io/rustup/installation/). Lokate uses the GNU
+toolchain because its Windows release pipeline is based on MinGW.
+
+### Configure MSYS2
+
+Open the **MSYS2 MinGW x64** shell and install the required packages:
+
+```sh
+pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-pkg-config
+```
+
+Make sure the following directory is available on `PATH` when running Cargo
+from PowerShell:
+
+```text
+C:\msys64\mingw64\bin
+```
+
+### Configure Rust for this repository
+
+From the repository root:
+
+```powershell
+rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+rustup override set stable-x86_64-pc-windows-gnu
+rustup target add x86_64-pc-windows-gnu --toolchain stable-x86_64-pc-windows-gnu
+rustc -vV
+```
+
+The `host` line printed by `rustc -vV` should contain:
+
+```text
+x86_64-pc-windows-gnu
+```
+
+The repository-scoped override avoids changing the Rust toolchain used by
+unrelated projects.
+
+## 5. Get the Application Running
+
+### Install dependencies
+
+From the repository root:
+
+```powershell
+cd crates/lokate-desktop
+npm ci
+```
+
+Use `npm.cmd` instead of `npm` if PowerShell blocks the `npm.ps1` wrapper:
+
+```powershell
+npm.cmd ci
+```
+
+### Run the full desktop application
+
+```powershell
+cd crates/lokate-desktop
+npm run tauri -- dev
+```
+
+Tauri starts the Vite frontend at `http://localhost:1420` and opens the native
+desktop window.
+
+### Run only the browser frontend
+
+```powershell
+cd crates/lokate-desktop
+npm run dev -- --host 127.0.0.1
+```
+
+Browser-only mode is useful for UI work, but operations that depend on Tauri
+commands require the full desktop application.
+
+### Open the example workspace
+
+In Lokate, choose the workspace folder:
+
+```text
+example/6p08
+```
+
+The selected folder must contain `language.json`, `loc.json`, `ref.json`, and
+`style.json` at its root.
+
+## 6. Build Lokate
+
+### Build the frontend only
+
+```powershell
+cd crates/lokate-desktop
+npm run build
+```
+
+The frontend output is written to:
+
+```text
+crates/lokate-desktop/dist/
+```
+
+### Check the Rust desktop backend
+
+From the repository root:
+
+```powershell
+cargo check -p lokate-desktop
+```
+
+### Build the release executable
+
+```powershell
+cd crates/lokate-desktop
+npm run tauri -- build --target x86_64-pc-windows-gnu
+```
+
+The executable is produced at:
+
+```text
+target/x86_64-pc-windows-gnu/release/lokate-desktop.exe
+```
+
+`bundle.active` is currently `false` in `tauri.conf.json`, so this build
+produces the application executable rather than an MSI or installer bundle.
+
+The packaged CI artifact also includes `WebView2Loader.dll` and the `example`
+folder.
+
+### Important Windows build constraints
+
+The Tauri Rust library must remain:
+
+```toml
+[lib]
+name = "lokate_desktop_lib"
+crate-type = ["rlib"]
+```
+
+Adding `cdylib` can make the MinGW link fail with an
+`export ordinal too large` error.
+
+The icon below is required by Windows resource generation:
+
+```text
+crates/lokate-desktop/src-tauri/icons/icon.ico
+```
+
+Use a GNU **host toolchain**, not only a GNU target added to an MSVC host. The
+Tauri build script creates Windows resources using the host toolchain; an MSVC
+host can emit `resource.lib`, which the MinGW linker cannot use.
+
+## 7. Verify a Change
+
+Run the narrowest relevant command first:
+
+```powershell
+cargo test -p lokate-core
+cargo test -p lokate-ai
+cargo test -p lokate-db
+cargo check -p lokate-desktop
+```
+
+Verify the frontend:
+
+```powershell
+cd crates/lokate-desktop
+npm run build
+```
+
+Before a release or a change shared across the application, also run:
+
+```powershell
+cd crates/lokate-desktop
+npm run tauri -- build --target x86_64-pc-windows-gnu
+```
+
+## 8. Create a Localization Workspace
+
+The fastest starting point is to copy `example/6p08` and replace its project
+data. A minimal workspace has:
+
+```text
+my-workspace/
+├─ language.json
+├─ loc.json
+├─ ref.json
+├─ style.json
+├─ translator/
+│  └─ UITranslator.csv
+├─ format/                    Optional
+├─ json/                      Optional
+├─ resource/                  Optional
+├─ sprites/                   Optional
+└─ final/                     Generated outputs
+```
+
+All configured paths are relative to the workspace root. Do not use absolute
+paths or paths that leave the workspace.
+
+### `language.json`
+
+This file is an ordered JSON array of CSV language column names:
+
+```json
+[
+  "English(en)",
+  "Vietnamese (Vietnam)(vi-VN)",
+  "Japanese(ja)"
+]
+```
+
+The first entry is the source language. Every translator CSV should use the
+same language column names.
+
+### Translator CSV files
+
+A translator table stores source and target language values:
+
+```csv
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Japanese(ja)
+menu_play,,Play,Chơi,プレイ
+menu_exit,,Exit,Thoát,終了
+```
+
+`Key` identifies a row. `Id` is optional project data. Language columns follow
+the names in `language.json`.
+
+### Format CSV files
+
+A format table defines generated localization rows:
+
+```csv
+Key,English(en)
+Item1001_name,[item#1001]
+Item1001_des,[:[item_format#description]::[keyword#106]:]
+```
+
+Format rows can contain literals, placeholders, CSV references, JSON
+references, format expressions, and style tags.
+
+### `loc.json`
+
+`loc.json` registers translator and format tables:
+
+```json
+[
+  {
+    "key": "general",
+    "path": "translator/UITranslator.csv",
+    "istranslator": true
+  },
+  {
+    "key": "UITranslator",
+    "path": "translator/UITranslator.csv",
+    "output": "final/UILocalize.csv",
+    "istranslator": true
+  },
+  {
+    "key": "ItemLocalize",
+    "path": "format/ItemFormat.csv",
+    "output": "final/ItemLocalize.csv",
+    "style": "info"
+  }
+]
+```
+
+Supported fields are:
+
+| Field | Meaning |
+| --- | --- |
+| `key` | Case-insensitive table alias used by references |
+| `path` | Workspace-relative input CSV path |
+| `output` | Optional generated localization CSV path |
+| `istranslator` | `true` for language-column translator tables |
+| `stylize` | Enables legacy stylized-reference behavior |
+| `style` | Style group used for generated rich-text output |
+| `keyword` | Legacy linked-keyword CSV path |
+| `linkable` | Explicit normalized link-target configuration |
+| `linkSource` | Explicit normalized link-source configuration |
+
+Multiple aliases may point at the same CSV when their metadata differs by
+reference role. Lokate keeps one canonical table and maps the other entries as
+aliases.
+
+### `ref.json`
+
+`ref.json` registers JSON data that localization expressions may reference:
+
+```json
+[
+  {
+    "key": "item_const",
+    "path": "json/ItemConst.json"
+  },
+  {
+    "key": "spell_const",
+    "path": "json/SpellConst.json"
+  }
+]
+```
+
+### `style.json`
+
+Styles are grouped dictionaries of named rich-text rules:
+
+```json
+{
+  "default_highlight": {
+    "info": {
+      "color": "#40800c"
+    },
+    "example": {
+      "color": "#9ce357",
+      "style": "bold,italic",
+      "size": "120"
+    }
+  }
+}
+```
+
+Style entries may define `color`, `style`, `size`, `start`, and `end`.
+
+### Optional resources and sprites
+
+- CSV files under `resource/` are loaded as resource tables.
+- JSON files are loaded through `ref.json`.
+- Sprite sheets can be discovered from project sprite data such as
+  `.tpsheet` files and their associated images.
+
+## 9. Lokate Syntax v1
+
+Canonical inline syntax remains stored in CSV cells:
+
+| Syntax | Purpose |
+| --- | --- |
+| `{name}` | Placeholder |
+| `{table#key}` | CSV reference |
+| `[json.file.path]` | JSON reference |
+| `[j.file.path]` | Short JSON reference |
+| `:P` | JSON format operation |
+| `:D<number>` | JSON format operation |
+| `:O<number>` | JSON format operation |
+| `[:format::{0}:]` | Format expression |
+| `<style>` | Open default style |
+| `<style.name>` | Open named style |
+| `</style>` | Close style |
+
+The chip editor is an editing aid. Saving writes canonical inline syntax back
+to the CSV files.
+
+## 10. Normal Desktop Workflow
+
+An expected project workflow is:
+
+1. Open a workspace folder.
+2. Browse translator or format tables.
+3. Edit source or target-language cells.
+4. Preview the fully resolved value.
+5. Run validation and fix blocking diagnostics.
+6. Inspect incoming and outgoing references when changing shared keys.
+7. Generate final localization and link outputs.
+8. Review stale translations and optional AI drafts.
+9. Publish a release snapshot when the localization state is ready.
+
+Lokate creates snapshots before overwriting generated or edited CSV files.
+Machine-local workflow state is stored under `.lokate`.
+
+Useful application shortcuts include:
+
+- `Ctrl/Cmd+K`: Open the command palette.
+- `Ctrl/Cmd+F`: Focus search in the active view or modal.
+- `Escape`: Close the active popup or modal.
+
+## 11. Validation
+
+Validation covers:
+
+- Malformed Lokate syntax.
+- Missing translations.
+- Placeholder mismatches between source and targets.
+- Broken CSV, JSON, style, and sprite references.
+- Reference cycles.
+- Unused keys.
+- Invalid link configuration and unresolved link targets.
+- Stale target translations.
+- AI draft structure and locked glossary terms.
+
+Generation normally stops when blocking errors are present. The explicit
+Generate Despite Errors flow skips affected link artifacts rather than
+overwriting an existing valid file with incomplete data.
+
+## 12. Generated Outputs
+
+Generate can produce:
+
+```text
+final/
+├─ ItemLocalize.csv
+├─ ItemLocalize.link.json
+├─ SpellLocalize.csv
+├─ SpellLocalize.link.json
+└─ LokateLinks.g.cs
+```
+
+Output roles are:
+
+| Output | Role |
+| --- | --- |
+| `*.csv` | Final generated localization tables |
+| `*.link.json` | Normalized source-to-target link manifest for one output table |
+| `LokateLinks.g.cs` | Aggregate type-safe C# runtime data for all valid manifests |
+
+Generated link files are derived data. Edit the format and translator inputs,
+then regenerate instead of modifying these files manually.
+
+For the complete keyword/link configuration, normalized schema, validation
+rules, and C# API, see
+[Keyword and Link System Design](../task/KEYWORD_LINK_SYSTEM.md).
+
+## 13. Keyword and Link Quick Setup
+
+Mark a translator alias as linkable:
+
+```json
+{
+  "key": "keyword",
+  "path": "translator/KeywordTranslator.csv",
+  "istranslator": true,
+  "linkable": {
+    "type": "keyword",
+    "idSource": "key"
+  }
+}
+```
+
+Mark a format table as a source:
+
+```json
+{
+  "key": "ItemLocalize",
+  "path": "format/ItemFormat.csv",
+  "output": "final/ItemLocalize.csv",
+  "linkSource": {
+    "type": "item",
+    "idPattern": "^Item(?P<id>[0-9]+)(?:-[0-9]+)?_(?:name|des)$"
+  }
+}
+```
+
+The `idPattern` must contain a named `id` capture. Generate scans direct
+linkable references in matching rows and writes
+`final/ItemLocalize.link.json`.
+
+Game code can read generated C# data without parsing JSON:
+
+```csharp
+using Lokate.Generated;
+
+ReadOnlySpan<string> keywords =
+    LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
+```
+
+The C# API requires an integer source ID. Sources that cannot convert to a
+32-bit integer remain in JSON but are skipped from C# with a warning. Target
+IDs remain strings.
+
+## 14. Translator Packages
+
+Lokate can export one translator table and target language as an exchange
+package containing:
+
+```text
+translate.csv
+manifest.json
+```
+
+The import flow checks:
+
+- Whether source text changed after export.
+- Whether the local target changed and conflicts with the package.
+- Whether the package belongs to the expected workspace/table/language.
+
+Use import preview before applying a package. A stale source or target conflict
+is not silently overwritten.
+
+## 15. History, Releases, and Staleness
+
+Lokate records Git-friendly project metadata under:
+
+```text
+.lokate/history/
+.lokate/releases/
+.lokate/ai/
+```
+
+History stores source and target edits, row changes, AI draft decisions, and
+release events. Staleness compares the current source revision with the source
+revision associated with each target cell.
+
+Publishing creates a release snapshot that can be compared with the current
+workspace.
+
+## 16. AI-Assisted Localization
+
+AI localization is draft-first:
+
+1. A source edit makes affected target cells stale.
+2. The Changes view shows stale or missing target cells.
+3. The user requests AI updates.
+4. Lokate creates reviewable drafts.
+5. Only explicitly accepted drafts are written to canonical CSV files.
+
+Configure AI in:
+
+```text
+Settings → AI
+```
+
+The API key, base URL, and model are stored locally in:
+
+```text
+.lokate/ai/local_settings.json
+```
+
+That file is ignored by Git. Game context and glossary data under `.lokate/ai`
+can be tracked with the project.
+
+AI requests are batched and intentionally anonymous. They contain localization
+content and project language context, but do not send internal table names,
+keys, IDs, references, or file paths.
+
+## 17. Canonical, Tracked, Generated, and Local Data
+
+| Category | Examples | Policy |
+| --- | --- | --- |
+| Canonical project data | `language.json`, `loc.json`, translator/format CSV, referenced JSON, styles | Track in source control |
+| Tracked Lokate metadata | `.lokate/history`, `.lokate/releases`, AI context and glossary | Track when useful to the team |
+| Generated output | `final/*.csv`, `final/*.link.json`, `final/LokateLinks.g.cs` | Regenerate from canonical data; track according to project release policy |
+| Machine-local state | database, cache, snapshots, imports, exports, credentials | Ignored by Git |
+
+Machine-local paths include:
+
+```text
+.lokate/lokate.db
+.lokate/cache/
+.lokate/snapshots/
+.lokate/imports/
+.lokate/exports/
+.lokate/ai/local_settings.json
+.lokate/ai/secrets.json
+```
+
+Cache files are disposable. Missing, stale, corrupt, or old-schema cache files
+must rebuild without changing canonical data.
+
+## 18. Performance and Diagnostics
+
+The desktop backend retains a workspace session so read-heavy commands do not
+reload all files on every request. Parsed syntax tokens are deduplicated and
+cached in memory for validation, references, preview, generation, and AI
+context building.
+
+Set this environment variable before starting the app to print backend timing
+logs:
+
+```powershell
+$env:LOKATE_PERF_LOG = "1"
+npm run tauri -- dev
+```
+
+Useful timing labels include `workspace.load.cold`, `tokens.hit`,
+`tokens.miss`, `references.graph`, `validation.full`, `stale.report`, and
+`ai.context`.
+
+## 19. CI and Release Builds
+
+`.github/workflows/release-build.yml` runs on pushes to `main` and manual
+dispatch. It:
+
+1. Builds a commit changelog.
+2. Installs Node.js 22.
+3. Installs MSYS2 MinGW packages.
+4. installs the stable Windows GNU Rust host toolchain.
+5. Runs the Rust test suites.
+6. Builds the Tauri release executable.
+7. Packages the executable, `WebView2Loader.dll`, and the example workspace.
+8. Uploads the zip as a GitHub Actions artifact.
+9. Posts the result to Discord when `DISCORD_WEBHOOK` is configured.
+
+The Discord webhook is optional. Without the repository secret, notification
+is skipped while the build still runs.
+
+## 20. Troubleshooting
+
+### `npm` is blocked by PowerShell execution policy
+
+Use the executable wrapper:
+
+```powershell
+npm.cmd ci
+npm.cmd run tauri -- dev
+```
+
+### Cargo cannot find `gcc`, `dlltool`, or MinGW libraries
+
+Confirm MSYS2 MinGW packages are installed and that this directory is on
+`PATH`:
+
+```text
+C:\msys64\mingw64\bin
+```
+
+Then confirm `rustc -vV` reports the GNU host.
+
+### The linker rejects `resource.lib`
+
+The Rust host is probably MSVC while only the compilation target is GNU. Use
+the repository-scoped GNU host override described in the setup section.
+
+### `export ordinal too large`
+
+Confirm `crates/lokate-desktop/src-tauri/Cargo.toml` uses only:
+
+```toml
+crate-type = ["rlib"]
+```
+
+### Windows resource generation cannot find the icon
+
+Confirm this file exists:
+
+```text
+crates/lokate-desktop/src-tauri/icons/icon.ico
+```
+
+### The app opens but the UI is blank
+
+Check that WebView2 Runtime is installed. For development, also confirm the
+Vite server is running at `http://localhost:1420`.
+
+### Generation does not write a link manifest
+
+Check that:
+
+- The table has a nonempty `output`.
+- It is configured or inferred as a link source.
+- `linkSource.idPattern` matches the format-row key and contains `(?P<id>...)`.
+- Referenced target aliases are configured as `linkable`.
+- Validation has no blocking link errors.
+
+The expected companion name is `<localization-base>.link.json`.
+
+## 21. Further Design Documents
+
+- [Keyword and Link System Design](../task/KEYWORD_LINK_SYSTEM.md)
+- [AI Localization Workflow](../task/AI_LOCALIZATION_WORKFLOW.md)
+- [System Architecture Invariants](../system_design.md)
+- [OpenSpec Keyword Link Proposal](../openspec/changes/generate-keyword-link-manifests/proposal.md)
+
