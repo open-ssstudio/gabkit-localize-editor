@@ -7,7 +7,7 @@ Lokate can resolve cross-table references while generating localized output, but
 - Add project-level link metadata that declares which configured table aliases represent linkable element types and how format-row keys map to owning element IDs.
 - Scan every configured localization format table and collect references to linkable elements, including links between elements of the same type.
 - Generate deterministic normalized JSON containing source elements and typed target elements.
-- Generate a `.json` companion as part of the existing Generate action for each format table configured as a link source, preserving the localization output's base name (for example, `final/ItemLocalize.csv` becomes `final/ItemLocalize.json`).
+- Generate a `.link.json` companion as part of the existing Generate action for each format table configured as a link source, preserving the localization output's base name (for example, `final/ItemLocalize.csv` becomes `final/ItemLocalize.link.json`).
 - Aggregate every valid manifest into `final/LokateLinks.g.cs`, exposing direct type-specific methods such as `GetKeywordTargets(LinkType.Item, 1001)` over internal `LinkEntry` range slices without runtime JSON parsing.
 - Validate malformed link configuration, source IDs that cannot be extracted, unresolved link targets, ambiguous aliases, and unsafe output paths before writing generated files.
 - Report generated manifest paths and link-generation warnings through the same backend result and desktop notification flow as localized CSV outputs.

@@ -100,7 +100,7 @@ The system SHALL write a normalized `.json` companion for each configured link-s
 
 #### Scenario: Link companion path is derived
 - **WHEN** a link-source table generates `final/ItemLocalize.csv`
-- **THEN** the system writes its normalized manifest to `final/ItemLocalize.json`, preserving the localization output's base name
+- **THEN** the system writes its normalized manifest to `final/ItemLocalize.link.json`, preserving the localization output's base name and identifying it as a link manifest
 
 ### Requirement: Link configuration and targets are validated before writing
 The system SHALL report blocking diagnostics for conflicting link definitions, colliding derived output paths, unresolved link targets, and empty configured target IDs.

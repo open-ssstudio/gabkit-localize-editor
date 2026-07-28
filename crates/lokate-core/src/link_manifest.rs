@@ -379,7 +379,7 @@ fn build_source_definitions<'a>(
             diagnostics.push(
                 Diagnostic::warning(
                     "link_source_without_output",
-                    "Link source has no localization output; no .json companion will be generated",
+                    "Link source has no localization output; no .link.json companion will be generated",
                 )
                 .at_entry(&metadata.key, "", None),
             );
@@ -529,7 +529,7 @@ fn derived_link_path(output: &str) -> Option<String> {
         return None;
     }
     let mut path = Path::new(output).to_path_buf();
-    path.set_extension("json");
+    path.set_extension("link.json");
     Some(path.to_string_lossy().replace('\\', "/"))
 }
 
@@ -630,7 +630,7 @@ mod tests {
             report.diagnostics
         );
         let artifact = &report.artifacts[0];
-        assert_eq!(artifact.relative_path, "final/ItemLocalize.json");
+        assert_eq!(artifact.relative_path, "final/ItemLocalize.link.json");
         assert_eq!(
             artifact.manifest.as_ref().unwrap(),
             &LinkManifest {
@@ -755,7 +755,8 @@ mod tests {
                 .count(),
             1
         );
-        let link_text = fs::read_to_string(root.path().join("final/ItemLocalize.json")).unwrap();
+        let link_text =
+            fs::read_to_string(root.path().join("final/ItemLocalize.link.json")).unwrap();
         assert!(link_text.contains("\"type\": \"buff\""));
         let csharp_text = fs::read_to_string(root.path().join("final/LokateLinks.g.cs")).unwrap();
         assert!(csharp_text.contains("GetBuffTargets(LinkType sourceType, int sourceId)"));
@@ -772,7 +773,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(
-            fs::read_to_string(root.path().join("final/ItemLocalize.json")).unwrap(),
+            fs::read_to_string(root.path().join("final/ItemLocalize.link.json")).unwrap(),
             link_text
         );
         assert!(fs::read_dir(root.path().join(".lokate/snapshots"))
@@ -781,7 +782,7 @@ mod tests {
             .any(|entry| entry
                 .file_name()
                 .to_string_lossy()
-                .ends_with("ItemLocalize.json")));
+                .ends_with("ItemLocalize.link.json")));
         assert!(fs::read_dir(root.path().join(".lokate/snapshots"))
             .unwrap()
             .filter_map(Result::ok)
@@ -812,11 +813,11 @@ mod tests {
                 .map(|artifact| artifact.relative_path.as_str())
                 .collect::<Vec<_>>(),
             vec![
-                "final/ItemLocalize.json",
-                "final/SpellLocalize.json",
-                "final/PerkCurseLocalize.json",
-                "final/IntentLocalize.json",
-                "final/KeywordLocalize.json",
+                "final/ItemLocalize.link.json",
+                "final/SpellLocalize.link.json",
+                "final/PerkCurseLocalize.link.json",
+                "final/IntentLocalize.link.json",
+                "final/KeywordLocalize.link.json",
             ]
         );
     }
@@ -843,7 +844,7 @@ mod tests {
         let item_manifest = report
             .artifacts
             .iter()
-            .find(|artifact| artifact.relative_path == "final/ItemLocalize.json")
+            .find(|artifact| artifact.relative_path == "final/ItemLocalize.link.json")
             .and_then(|artifact| artifact.manifest.as_ref())
             .unwrap();
         let item_1002 = item_manifest

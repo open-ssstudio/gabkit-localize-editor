@@ -132,7 +132,7 @@ Only direct references are collected. Recursive traversal through referenced tem
 ### 3. Emit one deterministic normalized JSON companion per configured source table
 
 For an output at `final/ItemLocalize.csv`, generation writes
-`final/ItemLocalize.json` with this schema:
+`final/ItemLocalize.link.json` with this schema:
 
 ```json
 {

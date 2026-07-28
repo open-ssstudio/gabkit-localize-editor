@@ -64,6 +64,10 @@ The first language in `language.json` is treated as the source language.
 Projects can mark translator aliases as relationship targets and format tables
 as relationship sources in `loc.json`:
 
+For the complete configuration, normalization, output, runtime API, and
+performance design, see
+[Keyword and Link System Design](task/KEYWORD_LINK_SYSTEM.md).
+
 ```json
 {
   "key": "item",
@@ -96,8 +100,9 @@ falling back to numeric IDs in format-row keys. Explicit `linkable` and
 ```
 
 When Generate runs, `final/ItemLocalize.csv` gets a
-`final/ItemLocalize.json` companion. The localization output's base name is
-preserved and only its extension is changed:
+`final/ItemLocalize.link.json` companion. The localization output's base name
+is preserved and the `.link.json` suffix identifies the file as a link
+manifest:
 
 ```json
 {
