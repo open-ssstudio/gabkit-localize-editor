@@ -3749,6 +3749,150 @@ mark {
   pointer-events: none;
 }
 
+.ai-operation-backdrop {
+  position: fixed;
+  z-index: 12000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 42%),
+    color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(9px);
+}
+
+.ai-operation-dialog {
+  display: grid;
+  justify-items: center;
+  gap: 15px;
+  width: min(480px, 100%);
+  padding: 30px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: var(--raised-shadow);
+  color: var(--text);
+  text-align: center;
+  outline: none;
+}
+
+.ai-operation-orbit {
+  position: relative;
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel-2));
+}
+
+.ai-operation-orbit span {
+  position: absolute;
+  inset: 0;
+  border: 2px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  border-top-color: var(--accent);
+  border-radius: inherit;
+  animation: ai-operation-spin 0.9s linear infinite;
+}
+
+.ai-operation-orbit b {
+  color: var(--accent);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.ai-operation-copy {
+  display: grid;
+  gap: 7px;
+}
+
+.ai-operation-copy small {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: var(--weight-badge);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ai-operation-copy h2,
+.ai-operation-copy p,
+.ai-operation-lock-note {
+  margin: 0;
+}
+
+.ai-operation-copy h2 {
+  font-size: 20px;
+}
+
+.ai-operation-copy p,
+.ai-operation-lock-note {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.ai-operation-progress {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--panel-2);
+}
+
+.ai-operation-progress span {
+  position: absolute;
+  inset-block: 0;
+  left: -35%;
+  width: 35%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: ai-operation-progress 1.25s ease-in-out infinite;
+}
+
+.ai-operation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.ai-operation-meta span {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ai-operation-lock-note {
+  font-size: 11px;
+}
+
+@keyframes ai-operation-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ai-operation-progress {
+  0% {
+    left: -35%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-operation-orbit span,
+  .ai-operation-progress span {
+    animation-duration: 2.5s;
+  }
+}
+
 .toast {
   display: grid;
   gap: 4px;

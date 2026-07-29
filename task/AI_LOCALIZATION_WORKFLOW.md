@@ -39,8 +39,15 @@ The desktop app is now the focus; CLI work was removed from the active workflow.
 Implemented app-facing features:
 
 - Settings view with categories for AI settings, glossary, game context, appearance, and styles.
-- AI API key and base URL stored in ignored local settings.
-- Model selection is a dropdown instead of free text.
+- AI provider selection between a workspace-local OpenAI API key and a ChatGPT
+  subscription authenticated through Codex App Server.
+- ChatGPT sign-in, account status, sign-out, and dynamic subscription model
+  discovery are available in Settings.
+- API key, base URL, provider, and provider-specific model choices are stored in
+  ignored local settings. ChatGPT credentials are stored separately in Lokate's
+  local app data.
+- Model selection is a dropdown instead of free text. Subscription options come
+  from `model/list`; a saved unavailable model remains visible until changed.
 - Helper link/button for opening the OpenAI API key page.
 - Glossary and game context management from the app.
 - Changes view with a compact grid instead of log-only output.
@@ -49,13 +56,18 @@ Implemented app-facing features:
 - Release selector and release diff support.
 - Preview of every language for each changed key.
 - AI update action for out-of-date cells in changed keys.
+- Network-backed AI generation actions show a modal progress screen that blocks
+  pointer and keyboard actions until the request succeeds or fails.
 - Draft review controls that allow keeping selected cells, all cells for a key, or everything.
 - Click and drag selection for draft cells.
 - Generated drafts are auto-selected so the user can keep all quickly.
 
 ## AI Request Design
 
-AI calls use the `lokate-ai` crate and the OpenAI Responses API with structured JSON output.
+AI calls reuse the same prompt and strict JSON-schema contracts from the
+`lokate-ai` crate. The API-key provider sends them through the OpenAI Responses
+API. The ChatGPT provider sends them through ephemeral, read-only Codex App
+Server threads and parses the same structured output.
 
 The request was changed from per-cell calls to compact batched requests. Retries were removed to avoid unexpected quota usage after rate limits.
 
