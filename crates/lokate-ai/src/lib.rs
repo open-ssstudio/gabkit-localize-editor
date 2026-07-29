@@ -66,6 +66,13 @@ pub struct OpenAiTextResponse {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AiStructuredRequest {
+    pub instructions: String,
+    pub input: String,
+    pub output_schema: Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct OpenAiBatchSuggestion {
     pub request_key: String,
     pub target_language: String,
@@ -165,6 +172,73 @@ impl From<OpenAiBatchSuggestionPayload> for OpenAiBatchSuggestion {
             suggestion: payload.suggestion.into(),
         }
     }
+}
+
+pub fn suggestion_request(context: &AiContextPacket) -> Result<AiStructuredRequest> {
+    structured_request_from_body(request_body(default_model().as_str(), context))
+}
+
+pub fn batch_suggestion_request(
+    contexts: &[(String, AiContextPacket)],
+) -> Result<AiStructuredRequest> {
+    structured_request_from_body(batch_request_body(default_model().as_str(), contexts))
+}
+
+pub fn glossary_request(
+    input: &AiKnowledgeInput,
+    translate_only: bool,
+) -> Result<AiStructuredRequest> {
+    structured_request_from_body(glossary_request_body(
+        default_model().as_str(),
+        input,
+        translate_only,
+    ))
+}
+
+pub fn game_context_request(input: &AiKnowledgeInput) -> Result<AiStructuredRequest> {
+    structured_request_from_body(game_context_request_body(default_model().as_str(), input))
+}
+
+pub fn parse_suggestion_output(output: &str) -> Result<AiSuggestion> {
+    let payload: OpenAiSuggestionPayload = serde_json::from_str(output)?;
+    Ok(payload.into())
+}
+
+pub fn parse_batch_suggestion_output(output: &str) -> Result<Vec<OpenAiBatchSuggestion>> {
+    let payload: OpenAiBatchPayload = serde_json::from_str(output)?;
+    Ok(payload.d.into_iter().map(Into::into).collect())
+}
+
+pub fn parse_glossary_output(output: &str) -> Result<Glossary> {
+    let payload: OpenAiGlossaryPayload = serde_json::from_str(output)?;
+    Ok(glossary_payload_to_glossary(payload))
+}
+
+pub fn parse_game_context_output(output: &str) -> Result<String> {
+    let payload: OpenAiGameContextPayload = serde_json::from_str(output)?;
+    Ok(payload.game_context)
+}
+
+fn structured_request_from_body(body: Value) -> Result<AiStructuredRequest> {
+    let instructions = body
+        .pointer("/input/0/content/0/text")
+        .and_then(Value::as_str)
+        .ok_or_else(|| AiError::Message("AI request is missing instructions".to_string()))?
+        .to_string();
+    let input = body
+        .pointer("/input/1/content/0/text")
+        .and_then(Value::as_str)
+        .ok_or_else(|| AiError::Message("AI request is missing input".to_string()))?
+        .to_string();
+    let output_schema = body
+        .pointer("/text/format/schema")
+        .cloned()
+        .ok_or_else(|| AiError::Message("AI request is missing an output schema".to_string()))?;
+    Ok(AiStructuredRequest {
+        instructions,
+        input,
+        output_schema,
+    })
 }
 
 pub fn suggest_with_openai(
@@ -987,5 +1061,41 @@ mod tests {
         assert!(!text.contains("\"table\""));
         assert!(!text.contains("\"key\""));
         assert!(!text.contains("\"id\""));
+    }
+
+    #[test]
+    fn subscription_request_reuses_api_prompt_and_schema() {
+        let context = AiContextPacket {
+            table: "ui".to_string(),
+            key: "hello".to_string(),
+            id: "1".to_string(),
+            entry_uid: "ui#id:1".to_string(),
+            source_language: "English(en)".to_string(),
+            target_language: "French(fr)".to_string(),
+            source_text: "Hello".to_string(),
+            current_target: String::new(),
+            source_revision: "rev".to_string(),
+            syntax_tokens: vec![],
+            placeholders: vec![],
+            glossary: vec![],
+            game_context: String::new(),
+            context_files: vec![],
+            references: vec![],
+        };
+        let request = suggestion_request(&context).unwrap();
+        assert!(request.instructions.contains("senior game translator"));
+        assert!(request.input.contains("\"src\""));
+        assert_eq!(request.output_schema["required"][0].as_str(), Some("t"));
+    }
+
+    #[test]
+    fn subscription_output_parser_maps_compact_suggestion() {
+        let suggestion = parse_suggestion_output(
+            r#"{"t":"Bonjour","n":"Greeting","g":[],"w":[],"c":0.9,"p":[]}"#,
+        )
+        .unwrap();
+        assert_eq!(suggestion.translated_text, "Bonjour");
+        assert_eq!(suggestion.notes, "Greeting");
+        assert_eq!(suggestion.confidence, 0.9);
     }
 }
