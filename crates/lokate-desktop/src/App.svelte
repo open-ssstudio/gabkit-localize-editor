@@ -557,6 +557,18 @@
     }
   }
 
+  function workspaceName(path = workspace) {
+    return (path || '').split(/[\\/]/).filter(Boolean).pop() || 'Workspace'
+  }
+
+  function editorNavLabel() {
+    return role === 'translator' ? 'Translate' : 'Strings'
+  }
+
+  function workspaceRoleLabel() {
+    return role === 'translator' ? 'Translator workspace' : 'Developer workspace'
+  }
+
   function toggleTheme() {
     const index = themeOptions.findIndex((item) => item.id === theme)
     theme = themeOptions[(index + 1) % themeOptions.length].id
@@ -6215,36 +6227,61 @@
       <span class="brand-mark">L</span>
       <strong>Lokate</strong>
     </div>
-    <div class="workspace-picker">
-      <input class="workspace" placeholder="/path/to/resources" bind:value={workspace} />
-      <button on:click={chooseWorkspace}>Browse</button>
-      <button on:click={openWorkspace}>Open</button>
-    </div>
-    <div class="seg">
-          <button class:active={role === 'developer'} on:click={() => { role = 'developer'; selectedRow = null; switchTab(tab) }}>Developer</button>
-          <button class:active={role === 'translator'} on:click={() => { role = 'translator'; selectedRow = null; switchTab('editor') }}>Translator</button>
-    </div>
-    {#if role === 'developer'}
-      <button on:click={validate} disabled={!workspace}>Validate</button>
-      <button on:click={analyzeRefs} disabled={!workspace}>Refs</button>
-      <button on:click={importLanguagePackage} disabled={!workspace}>Import</button>
-      <button on:click={mergeAllPackages} disabled={!workspace}>Merge all</button>
-      <button on:click={openPublishModal} disabled={!workspace}>Publish</button>
-      <button class="primary" on:click={() => generate(false)} disabled={!workspace}>Generate</button>
-      {#if issueSummary.error}
-        <button class="danger" title={`${issueSummary.error} validation error(s) will be included in generated output.`} on:click={() => generate(true)} disabled={!workspace}>
-          Generate anyway
-        </button>
-      {/if}
+    {#if state}
+      <button class="workspace-identity" on:click={() => switchTab('home')} title={workspace}>
+        <span>{workspaceName()}</span>
+        <small>{workspaceRoleLabel()}</small>
+      </button>
     {:else}
-      <button class="primary" on:click={exportLanguagePackage} disabled={!workspace || !activeTable?.is_translator}>Export my language</button>
+      <span class="workspace-empty-label">No workspace open</span>
     {/if}
-    {#if busy}<span class="chip">working</span>{/if}
-    <select class="theme-picker" bind:value={theme} aria-label="Theme">
-      {#each themeOptions as option}
-        <option value={option.id}>{option.label}</option>
-      {/each}
-    </select>
+    <div class="header-spacer"></div>
+    <button class="command-trigger" on:click={openCommandPalette} aria-label="Open command palette">
+      <span>Search or run a command</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    {#if state}
+      <div class="seg role-switcher" aria-label="Workspace role">
+        <button class:active={role === 'developer'} on:click={() => { role = 'developer'; selectedRow = null; switchTab(tab) }}>Developer</button>
+        <button class:active={role === 'translator'} on:click={() => { role = 'translator'; selectedRow = null; switchTab('editor') }}>Translator</button>
+      </div>
+
+      {#if tab === 'editor' || tab === 'formats'}
+        <button class="primary contextual-action" on:click={startCreateKey} disabled={!workspace || !selectedTable}>
+          {tab === 'formats' ? 'New format' : 'New string'}
+        </button>
+      {:else if tab === 'changes' && role === 'developer'}
+        <button class="primary contextual-action" on:click={openPublishModal} disabled={!workspace}>Publish release</button>
+      {:else if tab === 'issues'}
+        <button class="primary contextual-action" on:click={validate} disabled={!workspace}>Run validation</button>
+      {:else if tab === 'home'}
+        <button class="primary contextual-action" on:click={() => switchTab('editor')}>Continue editing</button>
+      {/if}
+
+      <details class="workspace-actions">
+        <summary aria-label="Workspace actions">Workspace</summary>
+        <div class="workspace-actions-menu">
+          <button on:click={validate}>Validate workspace</button>
+          <button on:click={analyzeRefs}>Inspect references</button>
+          {#if role === 'developer'}
+            <button on:click={importLanguagePackage}>Import package</button>
+            <button on:click={mergeAllPackages}>Merge all packages</button>
+            <button on:click={() => generate(false)}>Generate outputs</button>
+            {#if issueSummary.error}
+              <button class="danger" title={`${issueSummary.error} validation error(s) will be included in generated output.`} on:click={() => generate(true)}>
+                Generate despite errors
+              </button>
+            {/if}
+          {:else}
+            <button on:click={exportLanguagePackage} disabled={!activeTable?.is_translator}>Export my language</button>
+          {/if}
+          <button on:click={chooseWorkspace}>Open another workspace</button>
+        </div>
+      </details>
+    {:else}
+      <button class="primary contextual-action" on:click={chooseWorkspace}>Open workspace</button>
+    {/if}
+    {#if busy}<span class="chip busy-chip">working</span>{/if}
   </header>
 
   <nav>
@@ -6254,70 +6291,196 @@
       <button data-arrow-item aria-label="Undo" title={undoSummaryLabel(undoState.undo) || 'Undo'} on:click={() => performUndoRedo('undo')} disabled={!undoState.can_undo}>↶</button>
       <button data-arrow-item aria-label="Redo" title={undoSummaryLabel(undoState.redo) || 'Redo'} on:click={() => performUndoRedo('redo')} disabled={!undoState.can_redo}>↷</button>
     </div>
-    <button data-arrow-item class:active={tab === 'home'} on:click={() => switchTab('home')}>Home</button>
-    <button data-arrow-item class:active={tab === 'editor'} on:click={() => switchTab('editor')}>Editor</button>
-    {#if role === 'developer'}
-      <button data-arrow-item class:active={tab === 'formats'} on:click={() => switchTab('formats')}>Formats</button>
-    {/if}
-    <button data-arrow-item class:active={tab === 'references'} on:click={analyzeRefs}>References</button>
-    <button data-arrow-item class:active={tab === 'json'} on:click={() => switchTab('json')}>JSON</button>
-    <button data-arrow-item class:active={tab === 'sprites'} on:click={() => switchTab('sprites')}>Sprites</button>
-    <button data-arrow-item class:active={tab === 'issues'} class:has-badge={issueSummary.all} on:click={() => switchTab('issues')}>
-      <span>Issues</span>
-      {#if issueSummary.all}
-        <b class:error={issueSummary.error}>{issueSummary.all}</b>
-      {/if}
-    </button>
-    <button data-arrow-item class:active={tab === 'changes'} class:has-badge={staleState?.stale?.length} on:click={refreshChanges}>
-      <span>Changes</span>
-      {#if staleState?.stale?.length}
-        <b>{staleState.stale.length}</b>
-      {/if}
-    </button>
-    <button data-arrow-item class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Settings</button>
+    <div class="nav-core" aria-label="Primary workflow">
+      <button data-arrow-item class:active={tab === 'home'} on:click={() => switchTab('home')}>Overview</button>
+      <button data-arrow-item class:active={tab === 'editor'} on:click={() => switchTab('editor')}>{editorNavLabel()}</button>
+      <button data-arrow-item class:active={tab === 'changes'} class:has-badge={staleState?.stale?.length} on:click={refreshChanges}>
+        <span>Review</span>
+        {#if staleState?.stale?.length}
+          <b>{staleState.stale.length}</b>
+        {/if}
+      </button>
+      <button data-arrow-item class:active={tab === 'issues'} class:has-badge={issueSummary.all} on:click={() => switchTab('issues')}>
+        <span>Quality</span>
+        {#if issueSummary.all}
+          <b class:error={issueSummary.error}>{issueSummary.all}</b>
+        {/if}
+      </button>
+    </div>
+
+    <details class="nav-tools" open={['formats', 'references', 'json', 'sprites'].includes(tab)}>
+      <summary class:active={['formats', 'references', 'json', 'sprites'].includes(tab)}>
+        <span>Tools</span>
+        <small>References, data & assets</small>
+      </summary>
+      <div class="nav-tools-menu">
+        <div class="nav-tools-heading">
+          <strong>Workspace tools</strong>
+          <span>Specialist editing and inspection</span>
+        </div>
+        {#if role === 'developer'}
+          <button data-arrow-item class:active={tab === 'formats'} on:click={() => switchTab('formats')}>
+            <strong>Formats</strong><small>Reusable string templates</small>
+          </button>
+        {/if}
+        <button data-arrow-item class:active={tab === 'references'} on:click={analyzeRefs}>
+          <strong>References</strong><small>Dependencies and broken links</small>
+        </button>
+        <button data-arrow-item class:active={tab === 'json'} on:click={() => switchTab('json')}>
+          <strong>JSON data</strong><small>Reference files and values</small>
+        </button>
+        <button data-arrow-item class:active={tab === 'sprites'} on:click={() => switchTab('sprites')}>
+          <strong>Sprites</strong><small>Image sheets and inline assets</small>
+        </button>
+      </div>
+    </details>
+
+    <div class="nav-utility">
+      <button data-arrow-item class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Settings</button>
+    </div>
   </nav>
 
   {#if tab === 'home'}
     <section class="page-panel home-panel">
-      <div class="home-hero">
-        <div>
-          <h1>Lokate</h1>
-          <p>Open a localization workspace or resume one of your recent projects.</p>
-        </div>
-        <button class="primary" on:click={chooseWorkspace}>Browse workspace</button>
-      </div>
-
-      <div class="home-grid">
-        <section>
-          <h2>Open Workspace</h2>
-          <div class="home-open-row">
-            <input class="workspace" placeholder="D:\WS\lokate\example\6p08" bind:value={workspace} />
-            <button class="primary" on:click={() => openWorkspace()} disabled={!workspace}>Open</button>
+      {#if state}
+        <div class="home-hero workspace-hero">
+          <div>
+            <span class="eyebrow">Workspace overview</span>
+            <h1>{workspaceName()}</h1>
+            <p>Keep translations moving, resolve quality issues, and publish with confidence.</p>
           </div>
-        </section>
+          <div class="hero-actions">
+            <button class="primary" on:click={() => switchTab('editor')}>Continue {role === 'translator' ? 'translating' : 'editing'}</button>
+            <button on:click={refreshChanges}>Review changes</button>
+          </div>
+        </div>
 
-        <section>
-          <h2>Recent Workspaces</h2>
-          {#if recentWorkspaces.length}
-            <div class="recent-workspace-list">
-              {#each recentWorkspaces as recent}
-                <div class="recent-workspace-row">
-                  <button on:click={() => openWorkspace(recent)}>
-                    <strong>{recent.split(/[\\/]/).filter(Boolean).pop() || recent}</strong>
-                    <span>{recent}</span>
-                  </button>
-                  <button title="Remove from recent workspaces" on:click={() => forgetRecentWorkspace(recent)}>Remove</button>
-                </div>
-              {/each}
+        <div class="workspace-health" aria-label="Workspace status">
+          <button on:click={() => switchTab('editor')}>
+            <span>Languages</span>
+            <strong>{state.languages?.length || 0}</strong>
+            <small>{state.source_language || 'No source'} is the source</small>
+          </button>
+          <button on:click={() => switchTab('editor')}>
+            <span>String tables</span>
+            <strong>{sourceTables.length}</strong>
+            <small>{tables.reduce((total, table) => total + Number(table.rows || 0), 0)} total keys</small>
+          </button>
+          <button class:attention={issueSummary.all} on:click={() => switchTab('issues')}>
+            <span>Quality</span>
+            <strong>{issueSummary.all || 0}</strong>
+            <small>{issueSummary.all ? `${issueSummary.error || 0} errors need attention` : 'No known issues'}</small>
+          </button>
+          <button class:attention={staleState?.stale?.length} on:click={refreshChanges}>
+            <span>Review queue</span>
+            <strong>{staleState?.stale?.length || 0}</strong>
+            <small>{staleState ? 'stale translations' : 'Open review to scan'}</small>
+          </button>
+        </div>
+
+        <div class="home-grid workspace-home-grid">
+          <section class="next-steps">
+            <div class="section-heading">
+              <span class="eyebrow">Recommended workflow</span>
+              <h2>What would you like to do?</h2>
             </div>
-          {:else}
-            <div class="empty-state compact">
-              <strong>No recent workspaces</strong>
-              <p>Open a workspace once and it will appear here.</p>
+            <button class="goal-row primary-goal" on:click={() => switchTab('editor')}>
+              <span class="goal-number">1</span>
+              <span><strong>{role === 'translator' ? 'Translate strings' : 'Edit source strings'}</strong><small>Find a table, choose a key, and work in context.</small></span>
+              <b>Open</b>
+            </button>
+            <button class="goal-row" on:click={() => switchTab('issues')}>
+              <span class="goal-number">2</span>
+              <span><strong>Resolve quality issues</strong><small>Fix placeholders, missing values, and broken references.</small></span>
+              <b>{issueSummary.all || 'Check'}</b>
+            </button>
+            <button class="goal-row" on:click={refreshChanges}>
+              <span class="goal-number">3</span>
+              <span><strong>Review changes</strong><small>Compare edits, review AI drafts, and prepare a release.</small></span>
+              <b>{staleState?.stale?.length || 'Review'}</b>
+            </button>
+            {#if role === 'developer'}
+              <button class="goal-row" on:click={openPublishModal}>
+                <span class="goal-number">4</span>
+                <span><strong>Publish a release</strong><small>Create a versioned snapshot when the workspace is ready.</small></span>
+                <b>Publish</b>
+              </button>
+            {/if}
+          </section>
+
+          <section class="workspace-details">
+            <div class="section-heading">
+              <span class="eyebrow">Workspace</span>
+              <h2>Current project</h2>
             </div>
-          {/if}
-        </section>
-      </div>
+            <dl>
+              <div><dt>Location</dt><dd title={workspace}>{workspace}</dd></div>
+              <div><dt>Mode</dt><dd>{workspaceRoleLabel()}</dd></div>
+              <div><dt>Source language</dt><dd>{state.source_language || 'Not set'}</dd></div>
+            </dl>
+            <div class="workspace-detail-actions">
+              <button on:click={openCommandPalette}>Find anything</button>
+              <button on:click={() => switchTab('settings')}>Workspace settings</button>
+              <button on:click={chooseWorkspace}>Switch workspace</button>
+            </div>
+          </section>
+        </div>
+      {:else}
+        <div class="home-hero welcome-hero">
+          <div>
+            <span class="eyebrow">Localization workspace</span>
+            <h1>Ship every language with confidence.</h1>
+            <p>Open a Lokate workspace to edit strings, check quality, review changes, and publish releases.</p>
+          </div>
+          <button class="primary" on:click={chooseWorkspace}>Open a workspace</button>
+        </div>
+
+        <div class="getting-started-flow" aria-label="Lokate workflow">
+          <div><span>1</span><strong>Open</strong><small>Choose your localization workspace.</small></div>
+          <div><span>2</span><strong>Edit</strong><small>Translate strings with source context.</small></div>
+          <div><span>3</span><strong>Review</strong><small>Check issues and changed content.</small></div>
+          <div><span>4</span><strong>Publish</strong><small>Generate outputs and version a release.</small></div>
+        </div>
+
+        <div class="home-grid welcome-grid">
+          <section>
+            <div class="section-heading">
+              <span class="eyebrow">Open by path</span>
+              <h2>Workspace location</h2>
+            </div>
+            <div class="home-open-row">
+              <input class="workspace" placeholder="D:\Projects\game\localization" bind:value={workspace} />
+              <button class="primary" on:click={() => openWorkspace()} disabled={!workspace}>Open</button>
+            </div>
+            <p class="supporting-copy">Choose a folder containing <code>language.json</code> and <code>loc.json</code>.</p>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <span class="eyebrow">Pick up where you left off</span>
+              <h2>Recent workspaces</h2>
+            </div>
+            {#if recentWorkspaces.length}
+              <div class="recent-workspace-list">
+                {#each recentWorkspaces as recent}
+                  <div class="recent-workspace-row">
+                    <button on:click={() => openWorkspace(recent)}>
+                      <strong>{recent.split(/[\\/]/).filter(Boolean).pop() || recent}</strong>
+                      <span>{recent}</span>
+                    </button>
+                    <button title="Remove from recent workspaces" on:click={() => forgetRecentWorkspace(recent)}>Remove</button>
+                  </div>
+                {/each}
+              </div>
+            {:else}
+              <div class="empty-state compact">
+                <strong>No recent workspaces yet</strong>
+                <p>Your recently opened projects will appear here.</p>
+              </div>
+            {/if}
+          </section>
+        </div>
+      {/if}
     </section>
   {:else if tab === 'editor' || tab === 'formats'}
     <section class="layout" style={layoutStyle}>
@@ -6368,7 +6531,7 @@
             {/each}
           </div>
           <span class="count">{filteredRows.length}/{rows.length}</span>
-          <button on:click={startCreateKey} disabled={!workspace || !selectedTable}>New</button>
+          <button on:click={startCreateKey} disabled={!workspace || !selectedTable}>{tab === 'formats' ? 'New format' : 'New string'}</button>
         </div>
         <div class="grid" role="listbox" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
           {#each filteredRows as row}
@@ -6571,21 +6734,29 @@
             {/if}
           {/if}
 
-          <div class="field-label">Status</div>
-          <select bind:value={status}>
-            <option>Todo</option>
-            <option>In Progress</option>
-            <option>Done</option>
-            <option>Needs Context</option>
-            <option>Blocked</option>
-          </select>
-          <div class="field-label">Comment</div>
-          <textarea bind:value={comment}></textarea>
-          <div class="field-label">Context</div>
-          <textarea bind:value={context}></textarea>
+          <details class="inspector-details">
+            <summary>
+              <span>Workflow details</span>
+              <small>{status}</small>
+            </summary>
+            <div class="inspector-details-body">
+              <div class="field-label">Status</div>
+              <select bind:value={status}>
+                <option>Todo</option>
+                <option>In Progress</option>
+                <option>Done</option>
+                <option>Needs Context</option>
+                <option>Blocked</option>
+              </select>
+              <div class="field-label">Comment</div>
+              <textarea bind:value={comment}></textarea>
+              <div class="field-label">Context</div>
+              <textarea bind:value={context}></textarea>
+              <button on:click={saveWorkflow}>Save status and notes</button>
+            </div>
+          </details>
           <div class="actions">
             <button class="primary" on:click={saveTranslation}>Save translation</button>
-            <button on:click={saveWorkflow}>Save status/comments</button>
           </div>
         {:else}
           <div class="empty-state">
@@ -6599,7 +6770,11 @@
     <section class="page-panel changes-panel">
       <div class="changes-toolbar">
         <div class="changes-titleline">
-          <h1>Changes</h1>
+          <div>
+            <span class="eyebrow">Review and release</span>
+            <h1>Changes</h1>
+            <p>Focus on content that needs a decision, then publish when it is ready.</p>
+          </div>
           <div class="metric-strip">
             <span><b>{staleState?.initialized ? 'ready' : 'new'}</b> history</span>
             <span><b>{releaseDiffResult?.rows_changed || changeGridRows.length}</b> keys</span>
@@ -6619,12 +6794,17 @@
               {/each}
             </select>
           </label>
-          <button on:click={initHistory} disabled={!workspace}>Initialize</button>
-          <button on:click={updateScannedBaseline} disabled={!workspace || busy || !(changesSummary?.external_edits || changesSummary?.rows_changed)}>Update all baseline</button>
-          <button on:click={markSelectedCurrent} disabled={!workspace || busy || !selectedBaselineCells.length}>Update selected baseline {selectedBaselineCells.length || ''}</button>
-          <button on:click={generateAiForChangedStale} disabled={!workspace || busy || !staleChangedCells.length}>AI update {staleChangedCells.length || ''}</button>
-          <button on:click={generateAiForSelectedCells} disabled={!workspace || busy || !selectedAiCells.length}>AI selected {selectedAiCells.length || ''}</button>
           <button class="primary" on:click={refreshChanges} disabled={!workspace}>Refresh</button>
+          <details class="batch-actions">
+            <summary>Batch actions</summary>
+            <div>
+              <button on:click={initHistory} disabled={!workspace}>Initialize history</button>
+              <button on:click={updateScannedBaseline} disabled={!workspace || busy || !(changesSummary?.external_edits || changesSummary?.rows_changed)}>Update all baseline</button>
+              <button on:click={markSelectedCurrent} disabled={!workspace || busy || !selectedBaselineCells.length}>Update selected baseline {selectedBaselineCells.length || ''}</button>
+              <button on:click={generateAiForChangedStale} disabled={!workspace || busy || !staleChangedCells.length}>AI update {staleChangedCells.length || ''}</button>
+              <button on:click={generateAiForSelectedCells} disabled={!workspace || busy || !selectedAiCells.length}>AI selected {selectedAiCells.length || ''}</button>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -6828,8 +7008,9 @@
     <section class="panel asset-panel">
       <div class="panel-header">
         <div>
-          <h2>JSON</h2>
-          <p>Edit JSON reference files from `ref.json` with explicit save and backups.</p>
+          <span class="eyebrow">Advanced tool</span>
+          <h2>JSON data</h2>
+          <p>Edit structured reference data used by localized strings.</p>
         </div>
         <div class="row-actions">
           <button on:click={revertJsonDraft} disabled={!jsonDirty}>Revert</button>
@@ -6898,8 +7079,9 @@
     <section class="panel asset-panel">
       <div class="panel-header">
         <div>
+          <span class="eyebrow">Advanced tool</span>
           <h2>Sprites</h2>
-          <p>Browse every rendered sprite with its name and size.</p>
+          <p>Search configured sprite sheets and inspect inline game assets.</p>
         </div>
       </div>
       <div class="sprite-browser">
@@ -6948,8 +7130,9 @@
     <section class="panel">
       <div class="panel-header">
         <div>
+          <span class="eyebrow">Advanced tool</span>
           <h2>References</h2>
-          <p>Inspect one key at a time: direct links, reverse links, recursive links, and broken references.</p>
+          <p>Trace dependencies for a key and find broken or recursive links.</p>
         </div>
         <div class="row-actions">
           <button on:click={() => selectedRow && loadReferenceDetails({ table: selectedTable, key: selectedRow.key })} disabled={!selectedRow}>Use current key</button>
@@ -7046,8 +7229,9 @@
     <section class="panel">
       <div class="panel-header">
         <div>
-          <h2>Issues</h2>
-          <p>Validation issues grouped by the context you care about. Unused keys are ignored.</p>
+          <span class="eyebrow">Quality</span>
+          <h2>Issues to resolve</h2>
+          <p>Fix problems that can block a clean localization build. Unused keys are ignored.</p>
         </div>
         <div class="row-actions">
           <button on:click={() => previewIssueQuickFixSelection()} disabled={!selectedQuickFixableIssues.length}>Quick fix selected {selectedQuickFixableIssues.length || ''}</button>
@@ -7151,8 +7335,9 @@
     <section class="panel settings-panel">
       <div class="panel-header">
         <div>
+          <span class="eyebrow">Workspace preferences</span>
           <h2>Settings</h2>
-          <p>Configure workspace-local AI credentials, app preferences, and localization styles.</p>
+          <p>Configure assistance, workspace conventions, and the interface.</p>
         </div>
         <div class="row-actions">
           <button on:click={loadAppSettings} disabled={!workspace}>Reload</button>
@@ -7162,6 +7347,7 @@
 
       <div class="settings-layout">
         <aside class="settings-sidebar">
+          <span class="settings-group-label">AI assistance</span>
           <button class:active={settingsCategory === 'ai'} on:click={() => settingsCategory = 'ai'}>
             <strong>AI</strong>
             <small>OpenAI key, model, endpoint</small>
@@ -7174,17 +7360,19 @@
             <strong>Game Context</strong>
             <small>Tone, lore, rules for AI</small>
           </button>
+          <span class="settings-group-label">Workspace conventions</span>
           <button class:active={settingsCategory === 'aliases'} on:click={() => settingsCategory = 'aliases'}>
             <strong>Aliases</strong>
             <small>Fast reference shortcuts</small>
           </button>
-          <button class:active={settingsCategory === 'appearance'} on:click={() => settingsCategory = 'appearance'}>
-            <strong>Appearance</strong>
-            <small>Theme and local UI options</small>
-          </button>
           <button class:active={settingsCategory === 'styles'} on:click={() => settingsCategory = 'styles'}>
             <strong>Styles</strong>
             <small>Game rich-text style definitions</small>
+          </button>
+          <span class="settings-group-label">Interface</span>
+          <button class:active={settingsCategory === 'appearance'} on:click={() => settingsCategory = 'appearance'}>
+            <strong>Appearance</strong>
+            <small>Theme and local UI options</small>
           </button>
         </aside>
 
