@@ -16,6 +16,7 @@
   const CHANGE_GRID_ROW_HEIGHT = 112
   const CHANGE_GRID_OVERSCAN = 8
   const themeOptions = [
+    { id: 'lokate-studio', label: 'Lokate Studio' },
     { id: 'catppuccin', label: 'Catppuccin Mocha' },
     { id: 'catppuccin-macchiato', label: 'Catppuccin Macchiato' },
     { id: 'catppuccin-frappe', label: 'Catppuccin Frappe' },
@@ -64,7 +65,7 @@
   const storedRecentWorkspaces = readRecentWorkspaces()
   const storedRecentCommands = readRecentCommands()
   let workspace = ''
-  let theme = themeOptions.some((item) => item.id === storedTheme) ? storedTheme : 'catppuccin'
+  let theme = themeOptions.some((item) => item.id === storedTheme) ? storedTheme : 'lokate-studio'
   let role = 'developer'
   let tab = 'home'
   let state = null

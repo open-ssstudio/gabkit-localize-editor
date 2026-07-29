@@ -13,10 +13,11 @@ under `.agent/tasks/`.
 | 005 | Done | Codex | `codex/changes-content-hashing` | `.agent/tasks/task-005-changes-content-baseline.md` | See `.agent/handoffs/2026-05-21-task-005-changes-content-baseline.md`. |
 | 006 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-006-progressive-mastery-redesign.md` | See `.agent/handoffs/2026-07-29-task-006-progressive-mastery-redesign.md`. |
 | 007 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-007-tool-tab-redesign.md` | See `.agent/handoffs/2026-07-29-task-007-tool-tab-redesign.md`. |
+| 008 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-008-studio-theme-polish.md` | See `.agent/handoffs/2026-07-29-task-008-studio-theme-polish.md`. |
 
 ## Next Task Number
 
-Use `008` for the next real task.
+Use `009` for the next real task.
 
 ## Update Rules
 

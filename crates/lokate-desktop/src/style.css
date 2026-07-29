@@ -96,6 +96,96 @@
   font-family: Aptos, "Aptos Display", "Segoe UI Variable Text", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+:root[data-theme='lokate-studio'] {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --bg-2: #0e1528;
+  --panel: #141c30;
+  --panel-2: #19233a;
+  --panel-3: #22304b;
+  --line: #293653;
+  --line-strong: #3d4d70;
+  --text: #eef2ff;
+  --muted: #aab5cf;
+  --faint: #74819e;
+  --accent: #8b7cf6;
+  --accent-2: #45c6e8;
+  --accent-soft: #292750;
+  --accent-contrast: #ffffff;
+  --danger: #ff718b;
+  --danger-soft: #40233a;
+  --ok: #5fd6a1;
+  --ok-soft: #1d3d38;
+  --warning: #f4bf62;
+  --warning-soft: #44351f;
+  --shadow: 0 3px 0 var(--edge), 0 12px 28px rgba(2, 5, 14, 0.3);
+  --edge: #070b16;
+  --edge-soft: #0a1020;
+  --edge-strong: #04070e;
+  --body-bg: #090e1c;
+  --button-bg: #1d2942;
+  --button-hover-bg: #263655;
+  --button-text: #dce4fb;
+  --button-hover-text: #ffffff;
+  --field-bg: #0c1325;
+  --chrome-bg: #11192b;
+  --seg-bg: #19233a;
+  --pill-bg: #1b2740;
+  --nav-active-bg: #2b2857;
+  --layout-bg: #0d1425;
+  --splitter-bg: #121b2e;
+  --splitter-line: #344563;
+  --inspector-bg: #121a2c;
+  --title-bg: #172137;
+  --title-text: #f5f7ff;
+  --row-line: #23314b;
+  --soft-bg: #182238;
+  --subtle-bg: #111a2d;
+  --tree-line-color: #2b3956;
+  --code: #e4e9fb;
+  --output: #72d9ee;
+  --label: #c4cde3;
+  --panel-heading: #f6f8ff;
+  --syntax-format-text: #75e3ae;
+  --syntax-ref-text: #74d8ee;
+  --syntax-json-text: #f3c56f;
+  --syntax-placeholder-text: #ffad76;
+  --syntax-style-text: #e49fe2;
+  --syntax-format-bg: #21453b;
+  --syntax-placeholder-bg: #4a351f;
+  --syntax-depth-1-bg: #1d4052;
+  --syntax-depth-1-text: #7ce1f4;
+  --syntax-depth-2-bg: #4a351f;
+  --syntax-depth-2-text: #f6cc78;
+  --syntax-depth-3-bg: #49304b;
+  --syntax-depth-3-text: #eda8e7;
+  --syntax-depth-4-bg: #352e62;
+  --syntax-depth-4-text: #bcb1ff;
+  --syntax-depth-5-bg: #4c302c;
+  --syntax-depth-5-text: #ffab91;
+  --json-key: #c8a8ff;
+  --json-string: #77dba4;
+  --json-number: #ffad76;
+  --json-boolean: #7db5ff;
+  --json-null: #ff718b;
+  --json-punctuation: #aab5cf;
+  --selection-bg: #263655;
+  --token-ref-bg: #285c48;
+  --token-ref-text: #effff7;
+  --token-ref-edge: #14392b;
+  --token-json-bg: #755424;
+  --token-json-text: #fff4db;
+  --token-json-edge: #422e11;
+  --token-sprite-bg: #245673;
+  --token-sprite-text: #effbff;
+  --token-sprite-edge: #12364c;
+  --token-style-bg: #63456d;
+  --token-style-text: #fff2ff;
+  --token-style-edge: #3b2842;
+  --token-text: #78ddf2;
+  --panel-page-bg: #121a2c;
+}
+
 :root[data-theme='light'] {
   color-scheme: light;
   --bg: #f3f8fb;
@@ -844,10 +934,10 @@
 /* Shared visual system: each theme keeps its palette but flows through the same
    high-contrast strokes, surfaces, focus rings, and fake-3D depth. */
 :root {
-  --radius-tight: 4px;
-  --radius-control: 6px;
-  --radius-panel: 8px;
-  --control-border-width: 2px;
+  --radius-tight: 5px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --control-border-width: 1px;
   --panel-border-width: 1px;
   --density-gap: 6px;
   --density-gap-tight: 4px;
@@ -862,9 +952,9 @@
   --weight-strong: 610;
   --weight-heading: 650;
   --weight-badge: 600;
-  --stroke-muted: color-mix(in srgb, var(--line) 70%, var(--text) 30%);
-  --stroke: color-mix(in srgb, var(--line-strong) 64%, var(--text) 36%);
-  --stroke-strong: color-mix(in srgb, var(--line-strong) 42%, var(--text) 58%);
+  --stroke-muted: color-mix(in srgb, var(--line) 82%, var(--text) 18%);
+  --stroke: color-mix(in srgb, var(--line-strong) 72%, var(--text) 28%);
+  --stroke-strong: color-mix(in srgb, var(--line-strong) 52%, var(--text) 48%);
   --stroke-heavy: color-mix(in srgb, var(--edge) 78%, var(--text) 22%);
   --border: var(--stroke-muted);
   --input-bg: var(--field-bg);
@@ -872,7 +962,7 @@
   --success-soft: var(--ok-soft);
   --shadow-strong: var(--edge-strong);
   --focus: color-mix(in srgb, var(--accent) 74%, var(--text) 26%);
-  --focus-ring: 0 0 0 2px var(--body-bg), 0 0 0 5px var(--focus);
+  --focus-ring: 0 0 0 2px var(--body-bg), 0 0 0 4px var(--focus);
   --action-border: var(--stroke);
   --action-border-hover: var(--stroke-strong);
   --action-border-active: var(--accent);
@@ -882,14 +972,14 @@
   --danger-action-bg: color-mix(in srgb, var(--danger-soft) 86%, var(--panel) 14%);
   --warning-action-bg: color-mix(in srgb, var(--warning-soft) 84%, var(--panel) 16%);
   --ok-action-bg: color-mix(in srgb, var(--ok-soft) 84%, var(--panel) 16%);
-  --lift-hover: translate(2px, -2px);
-  --press-active: translate(0, 2px);
-  --raised-shadow: 0 2px 0 var(--edge), 0 5px 0 var(--edge-soft), 0 0 0 1px var(--stroke-heavy);
-  --raised-shadow-hover: 0 4px 0 var(--edge), 0 8px 0 var(--edge-soft), 0 0 0 1px var(--stroke-strong);
-  --raised-shadow-active: 0 1px 0 var(--edge), 0 0 0 1px var(--stroke-heavy);
-  --selected-shadow: inset 3px 0 0 var(--accent), 0 2px 0 var(--edge), 0 5px 0 var(--accent-soft);
-  --cell-selected-shadow: inset 0 0 0 2px var(--accent), 0 2px 0 var(--edge), 0 5px 0 var(--accent-soft);
-  --cell-warning-shadow: inset 0 0 0 2px var(--warning), 0 2px 0 var(--edge), 0 5px 0 var(--warning-soft);
+  --lift-hover: translate(0, -1px);
+  --press-active: translate(0, 1px);
+  --raised-shadow: 0 2px 0 var(--edge), 0 5px 12px color-mix(in srgb, var(--edge) 30%, transparent), 0 0 0 1px var(--stroke-muted);
+  --raised-shadow-hover: 0 3px 0 var(--edge), 0 9px 20px color-mix(in srgb, var(--edge) 38%, transparent), 0 0 0 1px var(--stroke-strong);
+  --raised-shadow-active: 0 1px 0 var(--edge), 0 2px 6px color-mix(in srgb, var(--edge) 30%, transparent), 0 0 0 1px var(--stroke);
+  --selected-shadow: inset 0 0 0 1px var(--accent), 0 2px 0 var(--edge), 0 8px 18px color-mix(in srgb, var(--accent-soft) 70%, transparent);
+  --cell-selected-shadow: inset 0 0 0 2px var(--accent), 0 2px 0 var(--edge), 0 8px 16px color-mix(in srgb, var(--accent-soft) 70%, transparent);
+  --cell-warning-shadow: inset 0 0 0 2px var(--warning), 0 2px 0 var(--edge), 0 8px 16px color-mix(in srgb, var(--warning-soft) 70%, transparent);
 }
 
 * { box-sizing: border-box; }
@@ -7010,4 +7100,276 @@ nav {
   .tool-search-bar {
     grid-template-columns: 1fr auto;
   }
+}
+
+/* Lokate Studio
+   A calmer product theme with quieter supporting surfaces, luminous primary
+   actions, and compact tactile depth. Existing themes continue to inherit the
+   refined shared interaction tokens above. */
+
+:root[data-theme='lokate-studio'] body {
+  background:
+    radial-gradient(circle at 18% -10%, rgba(139, 124, 246, 0.14), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(69, 198, 232, 0.08), transparent 26%),
+    var(--body-bg);
+}
+
+:root[data-theme='lokate-studio'] main {
+  background: transparent;
+}
+
+:root[data-theme='lokate-studio'] header,
+:root[data-theme='lokate-studio'] nav,
+:root[data-theme='lokate-studio'] footer {
+  border-color: rgba(123, 143, 184, 0.24);
+  background: linear-gradient(180deg, rgba(24, 34, 57, 0.96), rgba(15, 23, 40, 0.96));
+  box-shadow: 0 8px 26px rgba(2, 5, 14, 0.16);
+}
+
+:root[data-theme='lokate-studio'] header {
+  border-radius: 12px 12px 0 0;
+}
+
+:root[data-theme='lokate-studio'] footer {
+  border-radius: 0 0 12px 12px;
+}
+
+:root[data-theme='lokate-studio'] .brand-mark {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(145deg, #9b8cff, #7264e8 58%, #5b4dcc);
+  color: #ffffff;
+  box-shadow: 0 2px 0 #42379f, 0 7px 16px rgba(85, 70, 194, 0.28);
+}
+
+:root[data-theme='lokate-studio'] button {
+  border-color: rgba(105, 124, 163, 0.44);
+  background: linear-gradient(180deg, rgba(35, 48, 77, 0.98), rgba(25, 36, 59, 0.98));
+}
+
+:root[data-theme='lokate-studio'] button:hover:not(:disabled) {
+  border-color: rgba(145, 159, 200, 0.72);
+  background: linear-gradient(180deg, rgba(44, 59, 93, 0.98), rgba(31, 45, 72, 0.98));
+}
+
+:root[data-theme='lokate-studio'] button.primary,
+:root[data-theme='lokate-studio'] .button-link.primary {
+  border-color: #aa9fff;
+  background: linear-gradient(145deg, #988afb, #796bea 58%, #6758d8);
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(32, 23, 90, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 0 #453aa5,
+    0 9px 20px rgba(77, 62, 183, 0.25);
+}
+
+:root[data-theme='lokate-studio'] button.primary:hover:not(:disabled),
+:root[data-theme='lokate-studio'] .button-link.primary:hover {
+  border-color: #c0b8ff;
+  background: linear-gradient(145deg, #a99dff, #887af0 58%, #7264df);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 3px 0 #453aa5,
+    0 12px 26px rgba(77, 62, 183, 0.32);
+}
+
+:root[data-theme='lokate-studio'] button.active {
+  border-color: rgba(155, 140, 255, 0.62);
+  background: linear-gradient(180deg, rgba(56, 51, 108, 0.94), rgba(40, 38, 82, 0.94));
+  color: #f5f3ff;
+  text-shadow: none;
+  box-shadow: inset 3px 0 0 #9b8cff, 0 2px 0 #080d19, 0 7px 16px rgba(30, 23, 86, 0.18);
+}
+
+:root[data-theme='lokate-studio'] button.active:hover:not(:disabled) {
+  border-color: rgba(181, 170, 255, 0.75);
+  background: linear-gradient(180deg, rgba(66, 59, 124, 0.96), rgba(47, 43, 94, 0.96));
+}
+
+:root[data-theme='lokate-studio'] button.danger {
+  border-color: rgba(255, 113, 139, 0.64);
+  background: linear-gradient(180deg, rgba(75, 38, 60, 0.96), rgba(55, 28, 45, 0.96));
+  color: #ff9aae;
+}
+
+:root[data-theme='lokate-studio'] input,
+:root[data-theme='lokate-studio'] select,
+:root[data-theme='lokate-studio'] textarea {
+  border-color: rgba(91, 110, 148, 0.62);
+  background-color: rgba(9, 15, 30, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025), 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+:root[data-theme='lokate-studio'] input:hover,
+:root[data-theme='lokate-studio'] select:hover,
+:root[data-theme='lokate-studio'] textarea:hover {
+  border-color: rgba(123, 143, 184, 0.78);
+}
+
+:root[data-theme='lokate-studio'] input:focus,
+:root[data-theme='lokate-studio'] select:focus,
+:root[data-theme='lokate-studio'] textarea:focus {
+  border-color: #9b8cff;
+  background-color: #0b1326;
+}
+
+:root[data-theme='lokate-studio'] .panel,
+:root[data-theme='lokate-studio'] .page-panel,
+:root[data-theme='lokate-studio'] .layout {
+  border-color: rgba(78, 96, 134, 0.34);
+  background-color: rgba(15, 22, 39, 0.88);
+}
+
+:root[data-theme='lokate-studio'] .home-hero {
+  border-color: rgba(131, 118, 227, 0.42);
+  background:
+    radial-gradient(circle at 88% 22%, rgba(69, 198, 232, 0.09), transparent 32%),
+    linear-gradient(135deg, rgba(37, 35, 76, 0.94), rgba(19, 28, 48, 0.98) 54%, rgba(15, 24, 42, 0.98));
+  box-shadow: 0 2px 0 #080d19, 0 16px 34px rgba(4, 7, 17, 0.25);
+}
+
+:root[data-theme='lokate-studio'] .home-grid > section,
+:root[data-theme='lokate-studio'] .getting-started-flow,
+:root[data-theme='lokate-studio'] .workspace-health > button,
+:root[data-theme='lokate-studio'] .tool-query-card,
+:root[data-theme='lokate-studio'] .tool-search-bar,
+:root[data-theme='lokate-studio'] .dashboard-grid section,
+:root[data-theme='lokate-studio'] .settings-note,
+:root[data-theme='lokate-studio'] .settings-help-card {
+  border-color: rgba(78, 96, 134, 0.36);
+  background: linear-gradient(180deg, rgba(22, 31, 52, 0.94), rgba(17, 25, 43, 0.94));
+  box-shadow: 0 2px 0 #080d19, 0 10px 24px rgba(3, 6, 15, 0.16);
+}
+
+:root[data-theme='lokate-studio'] .tool-header {
+  border-color: rgba(100, 116, 161, 0.3);
+  background:
+    radial-gradient(circle at 82% -40%, rgba(69, 198, 232, 0.1), transparent 36%),
+    linear-gradient(120deg, rgba(40, 37, 80, 0.86), rgba(22, 31, 53, 0.96) 48%, rgba(17, 26, 45, 0.96));
+}
+
+:root[data-theme='lokate-studio'] .eyebrow,
+:root[data-theme='lokate-studio'] .settings-group-label {
+  color: #a99dff;
+}
+
+:root[data-theme='lokate-studio'] nav button {
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-theme='lokate-studio'] nav button:hover:not(:disabled) {
+  border-color: rgba(106, 124, 164, 0.34);
+  background: rgba(35, 48, 77, 0.7);
+  box-shadow: none;
+}
+
+:root[data-theme='lokate-studio'] nav button.active,
+:root[data-theme='lokate-studio'] .nav-core button.active {
+  border-color: rgba(155, 140, 255, 0.52);
+  background: linear-gradient(180deg, rgba(61, 55, 117, 0.92), rgba(43, 40, 87, 0.92));
+  color: #ffffff;
+  text-shadow: none;
+  box-shadow: inset 0 -2px 0 #9b8cff, 0 5px 14px rgba(45, 36, 118, 0.18);
+}
+
+:root[data-theme='lokate-studio'] .nav-tools > summary,
+:root[data-theme='lokate-studio'] .workspace-actions > summary,
+:root[data-theme='lokate-studio'] .batch-actions > summary,
+:root[data-theme='lokate-studio'] .command-trigger {
+  border-color: rgba(105, 124, 163, 0.45);
+  background: linear-gradient(180deg, rgba(31, 43, 69, 0.98), rgba(23, 33, 55, 0.98));
+  box-shadow: 0 2px 0 #080d19, 0 7px 16px rgba(3, 6, 15, 0.18);
+}
+
+:root[data-theme='lokate-studio'] .nav-tools-menu,
+:root[data-theme='lokate-studio'] .workspace-actions-menu,
+:root[data-theme='lokate-studio'] .batch-actions > div,
+:root[data-theme='lokate-studio'] .tool-overflow > div,
+:root[data-theme='lokate-studio'] .combo-menu,
+:root[data-theme='lokate-studio'] .context-menu,
+:root[data-theme='lokate-studio'] .command-palette {
+  border-color: rgba(103, 121, 163, 0.56);
+  background: rgba(17, 25, 43, 0.98);
+  box-shadow: 0 2px 0 #080d19, 0 20px 50px rgba(2, 5, 14, 0.48);
+}
+
+:root[data-theme='lokate-studio'] .table,
+:root[data-theme='lokate-studio'] .row,
+:root[data-theme='lokate-studio'] .asset-list button,
+:root[data-theme='lokate-studio'] .sprite-card,
+:root[data-theme='lokate-studio'] .goal-row {
+  border-color: transparent;
+  background: rgba(22, 31, 52, 0.66);
+  box-shadow: none;
+}
+
+:root[data-theme='lokate-studio'] .table:hover,
+:root[data-theme='lokate-studio'] .row:hover,
+:root[data-theme='lokate-studio'] .asset-list button:hover,
+:root[data-theme='lokate-studio'] .sprite-card:hover,
+:root[data-theme='lokate-studio'] .goal-row:hover {
+  border-color: rgba(119, 136, 178, 0.48);
+  background: rgba(31, 43, 70, 0.92);
+  box-shadow: 0 7px 16px rgba(3, 6, 15, 0.16);
+}
+
+:root[data-theme='lokate-studio'] .table.active,
+:root[data-theme='lokate-studio'] .row.active,
+:root[data-theme='lokate-studio'] .asset-list button.active,
+:root[data-theme='lokate-studio'] .sprite-card.active {
+  border-color: rgba(155, 140, 255, 0.62);
+  background: linear-gradient(90deg, rgba(52, 46, 105, 0.9), rgba(30, 41, 70, 0.92));
+  box-shadow: inset 3px 0 0 #9b8cff, 0 7px 18px rgba(28, 22, 79, 0.2);
+}
+
+:root[data-theme='lokate-studio'] .command-palette-item {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-theme='lokate-studio'] .command-palette-item:hover:not(:disabled) {
+  border-color: rgba(111, 129, 170, 0.34);
+  background: rgba(31, 43, 70, 0.76);
+  box-shadow: none;
+}
+
+:root[data-theme='lokate-studio'] .command-palette-item.active {
+  border-color: rgba(155, 140, 255, 0.58);
+  background: linear-gradient(90deg, rgba(58, 51, 116, 0.9), rgba(30, 42, 70, 0.84));
+  box-shadow: inset 3px 0 0 #9b8cff;
+}
+
+:root[data-theme='lokate-studio'] .settings-sidebar button {
+  border-color: transparent;
+  background: rgba(24, 34, 57, 0.5);
+  box-shadow: none;
+}
+
+:root[data-theme='lokate-studio'] .settings-sidebar button:hover:not(:disabled) {
+  border-color: rgba(111, 129, 170, 0.34);
+  background: rgba(31, 43, 70, 0.78);
+  box-shadow: none;
+}
+
+:root[data-theme='lokate-studio'] .settings-sidebar button.active {
+  border-color: rgba(155, 140, 255, 0.52);
+  background: linear-gradient(90deg, rgba(54, 48, 106, 0.88), rgba(29, 40, 67, 0.84));
+  box-shadow: inset 3px 0 0 #9b8cff;
+}
+
+:root[data-theme='lokate-studio'] .empty-state {
+  color: var(--text);
+}
+
+:root[data-theme='lokate-studio'] .empty-state strong {
+  color: #f5f7ff;
+}
+
+:root[data-theme='lokate-studio'] .toast {
+  border-color: rgba(113, 132, 175, 0.54);
+  background: linear-gradient(180deg, rgba(28, 39, 64, 0.98), rgba(18, 27, 47, 0.98));
+  box-shadow: 0 2px 0 #080d19, 0 14px 34px rgba(2, 5, 14, 0.42);
 }
