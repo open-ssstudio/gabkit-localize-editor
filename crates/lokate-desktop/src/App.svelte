@@ -190,6 +190,7 @@
   let commandPaletteCompletionQuery = ''
   let commandPaletteCompletionTimer = null
   let commandPaletteCompletionToken = 0
+  let navTools = null
   let leftWidth = 300
   let rightWidth = 430
   let navigationHistory = []
@@ -1257,6 +1258,15 @@
       if (selectedTable) await loadRows()
     }
     if (options.record !== false) recordNavigationHistory(currentNavigationLocation())
+  }
+
+  async function openToolTab(nextTab) {
+    try {
+      if (nextTab === 'references') await analyzeRefs()
+      else await switchTab(nextTab)
+    } finally {
+      navTools?.removeAttribute('open')
+    }
   }
 
   async function chooseTable(table, options = {}) {
@@ -6246,9 +6256,9 @@
         <button class:active={role === 'translator'} on:click={() => { role = 'translator'; selectedRow = null; switchTab('editor') }}>Translator</button>
       </div>
 
-      {#if tab === 'editor' || tab === 'formats'}
+      {#if tab === 'editor'}
         <button class="primary contextual-action" on:click={startCreateKey} disabled={!workspace || !selectedTable}>
-          {tab === 'formats' ? 'New format' : 'New string'}
+          New string
         </button>
       {:else if tab === 'changes' && role === 'developer'}
         <button class="primary contextual-action" on:click={openPublishModal} disabled={!workspace}>Publish release</button>
@@ -6308,7 +6318,7 @@
       </button>
     </div>
 
-    <details class="nav-tools" open={['formats', 'references', 'json', 'sprites'].includes(tab)}>
+    <details class="nav-tools" bind:this={navTools}>
       <summary class:active={['formats', 'references', 'json', 'sprites'].includes(tab)}>
         <span>Tools</span>
         <small>References, data & assets</small>
@@ -6319,17 +6329,17 @@
           <span>Specialist editing and inspection</span>
         </div>
         {#if role === 'developer'}
-          <button data-arrow-item class:active={tab === 'formats'} on:click={() => switchTab('formats')}>
+          <button data-arrow-item class:active={tab === 'formats'} on:click={() => openToolTab('formats')}>
             <strong>Formats</strong><small>Reusable string templates</small>
           </button>
         {/if}
-        <button data-arrow-item class:active={tab === 'references'} on:click={analyzeRefs}>
+        <button data-arrow-item class:active={tab === 'references'} on:click={() => openToolTab('references')}>
           <strong>References</strong><small>Dependencies and broken links</small>
         </button>
-        <button data-arrow-item class:active={tab === 'json'} on:click={() => switchTab('json')}>
+        <button data-arrow-item class:active={tab === 'json'} on:click={() => openToolTab('json')}>
           <strong>JSON data</strong><small>Reference files and values</small>
         </button>
-        <button data-arrow-item class:active={tab === 'sprites'} on:click={() => switchTab('sprites')}>
+        <button data-arrow-item class:active={tab === 'sprites'} on:click={() => openToolTab('sprites')}>
           <strong>Sprites</strong><small>Image sheets and inline assets</small>
         </button>
       </div>
@@ -6483,14 +6493,24 @@
       {/if}
     </section>
   {:else if tab === 'editor' || tab === 'formats'}
-    <section class="layout" style={layoutStyle}>
+    <section class="layout" class:formats-layout={tab === 'formats'} style={layoutStyle}>
+      {#if tab === 'formats'}
+        <div class="tool-header formats-tool-header">
+          <div>
+            <span class="eyebrow">Workspace tool</span>
+            <h1>Build reusable formats</h1>
+            <p>Create templates once, test their arguments, and reuse them across localized strings.</p>
+          </div>
+          <button class="primary" on:click={startCreateKey} disabled={!workspace || !selectedTable}>New format</button>
+        </div>
+      {/if}
       <aside>
         <div class="pane-title">
-          <span>{tab === 'formats' ? 'Format files' : 'Tables'}</span>
+          <span>{tab === 'formats' ? 'Format groups' : 'Tables'}</span>
           <em>{visibleTables.length}</em>
         </div>
         <div class="table-search">
-          <input bind:this={tableSearchInput} placeholder={tab === 'formats' ? 'Search format files, generators, output' : 'Search tables, source, output'} bind:value={tableQuery} />
+          <input bind:this={tableSearchInput} placeholder={tab === 'formats' ? 'Find a format group' : 'Search tables, source, output'} bind:value={tableQuery} />
         </div>
         {#each tableCategories as group}
           <button class="category-title" on:click={() => toggleCategory(group.category)}>
@@ -6524,14 +6544,16 @@
 
       <section class="grid-pane">
         <div class="toolbar">
-          <input bind:this={rowSearchInput} placeholder="Search rows" bind:value={query} />
+          <input bind:this={rowSearchInput} placeholder={tab === 'formats' ? 'Find a format' : 'Search rows'} bind:value={query} />
           <div class="language-pills language-picker" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
             {#each languages as language}
               <button data-arrow-item class:active={selectedLanguage === language} title={language} on:click={() => setSelectedLanguage(language)}>{languageShortName(language)}</button>
             {/each}
           </div>
           <span class="count">{filteredRows.length}/{rows.length}</span>
-          <button on:click={startCreateKey} disabled={!workspace || !selectedTable}>{tab === 'formats' ? 'New format' : 'New string'}</button>
+          {#if tab !== 'formats'}
+            <button on:click={startCreateKey} disabled={!workspace || !selectedTable}>New string</button>
+          {/if}
         </div>
         <div class="grid" role="listbox" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
           {#each filteredRows as row}
@@ -6551,12 +6573,14 @@
 
       <aside class="inspector">
         <div class="pane-title">
-          <span>Inspector</span>
+          <span>{tab === 'formats' ? 'Format details' : 'Translation details'}</span>
           {#if selectedRow}
             <div class="row-actions">
               <em>{isFormatTable ? 'format' : languageShortName(selectedLanguage)}</em>
               <button on:click={startEditRow} disabled={!canEditText}>Edit</button>
-              <button class="danger" on:click={deleteSelectedRow} disabled={!canEditStructure}>Delete</button>
+              {#if !isFormatTable}
+                <button class="danger" on:click={deleteSelectedRow} disabled={!canEditStructure}>Delete</button>
+              {/if}
             </div>
           {/if}
         </div>
@@ -6574,16 +6598,33 @@
               </label>
             {/if}
           </div>
-          <div class="table-info" role="button" tabindex="0" aria-label="Source file actions" on:click={(event) => activeTable && openTableContextMenu(event, activeTable)} on:keydown={handleTableInfoKeydown} on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
-            <span>{activeTable?.is_translator ? 'Source file' : 'Format file'}</span>
-            <code>{activeTable?.path || '-'}</code>
-            {#if activeTable?.output}
-              <span>Final output</span>
-              <code>{activeTable.output}</code>
-            {/if}
-          </div>
+          {#if isFormatTable}
+            <details class="inspector-details compact-details">
+              <summary><span>File and maintenance</span><small>Advanced</small></summary>
+              <div class="inspector-details-body">
+                <div class="table-info" role="button" tabindex="0" aria-label="Format file actions" on:click={(event) => activeTable && openTableContextMenu(event, activeTable)} on:keydown={handleTableInfoKeydown} on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
+                  <span>Format file</span>
+                  <code>{activeTable?.path || '-'}</code>
+                  {#if activeTable?.output}
+                    <span>Generated output</span>
+                    <code>{activeTable.output}</code>
+                  {/if}
+                </div>
+                <button class="danger" on:click={deleteSelectedRow} disabled={!canEditStructure}>Delete format</button>
+              </div>
+            </details>
+          {:else}
+            <div class="table-info" role="button" tabindex="0" aria-label="Source file actions" on:click={(event) => activeTable && openTableContextMenu(event, activeTable)} on:keydown={handleTableInfoKeydown} on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
+              <span>Source file</span>
+              <code>{activeTable?.path || '-'}</code>
+              {#if activeTable?.output}
+                <span>Final output</span>
+                <code>{activeTable.output}</code>
+              {/if}
+            </div>
+          {/if}
           <div class="field-label label-row">
-            <span>Source</span>
+            <span>{isFormatTable ? 'Template' : 'Source'}</span>
             {#if sourceHasReferences}
               <button on:click={startEditRow} disabled={!canEditText}>Edit source</button>
             {/if}
@@ -6596,7 +6637,7 @@
           </div>
 
           <div class="field-label label-row">
-            <span>Rendered</span>
+            <span>{isFormatTable ? 'Preview' : 'Rendered'}</span>
             <div class="rendered-controls">
               {#if stylizePreviewPair}
                 <div class="language-pills stylize-preview-toggle" role="toolbar" aria-label="Stylized preview" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
@@ -6621,7 +6662,7 @@
             {/each}
           </div>
 
-          <div class="field-label">Format</div>
+          <div class="field-label">{isFormatTable ? 'Test arguments' : 'Format'}</div>
           {#if isFormatTable || formatArgNames.length}
             <div class="format-panel">
               {#if formatArgNames.length}
@@ -6756,12 +6797,12 @@
             </div>
           </details>
           <div class="actions">
-            <button class="primary" on:click={saveTranslation}>Save translation</button>
+            <button class="primary" on:click={saveTranslation}>{isFormatTable ? 'Save format' : 'Save translation'}</button>
           </div>
         {:else}
           <div class="empty-state">
-            <strong>No row selected</strong>
-            <p>Select a row to edit translations, preview compiled output, and inspect references.</p>
+            <strong>{tab === 'formats' ? 'Choose a format to begin' : 'No string selected'}</strong>
+            <p>{tab === 'formats' ? 'Select a format from the middle list, or create a new reusable format.' : 'Select a string to edit its translation, preview the result, and inspect references.'}</p>
           </div>
         {/if}
       </aside>
@@ -7005,21 +7046,29 @@
       </details>
     </section>
   {:else if tab === 'json'}
-    <section class="panel asset-panel">
-      <div class="panel-header">
+    <section class="panel asset-panel tool-panel">
+      <div class="tool-header">
         <div>
-          <span class="eyebrow">Advanced tool</span>
-          <h2>JSON data</h2>
-          <p>Edit structured reference data used by localized strings.</p>
+          <span class="eyebrow">Workspace tool</span>
+          <h1>Edit reference data</h1>
+          <p>Update structured values that localized strings reuse.</p>
         </div>
-        <div class="row-actions">
-          <button on:click={revertJsonDraft} disabled={!jsonDirty}>Revert</button>
-          <button class="primary" on:click={saveJsonDraft} disabled={!jsonDirty || !selectedJsonKey || !jsonParseResult.ok}>Save</button>
+        <div class="tool-primary-actions">
+          {#if selectedJsonKey}
+            <span class="tool-status" class:warning={jsonDirty && jsonParseResult.ok} class:error={!jsonParseResult.ok}>
+              {jsonParseResult.ok ? (jsonDirty ? 'Unsaved changes' : 'Saved') : 'Fix JSON errors'}
+            </span>
+          {/if}
+          <button class="primary" on:click={saveJsonDraft} disabled={!jsonDirty || !selectedJsonKey || !jsonParseResult.ok}>Save changes</button>
         </div>
       </div>
       <div class="asset-layout">
         <aside class="asset-sidebar">
-          <input bind:this={jsonFileSearchInput} placeholder="Search JSON files" bind:value={jsonSearch} />
+          <div class="tool-section-heading">
+            <div><strong>Reference files</strong><small>Choose a file to edit</small></div>
+            <span>{filteredJsonFiles.length}</span>
+          </div>
+          <input bind:this={jsonFileSearchInput} placeholder="Find a reference file" bind:value={jsonSearch} />
           <div class="asset-list" role="listbox" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
             {#each filteredJsonFiles as file}
               <button data-arrow-item class:active={selectedJsonKey === file.key} on:click={() => selectJsonFile(file, [], true)}>
@@ -7027,22 +7076,35 @@
                 <small>{file.path}</small>
               </button>
             {:else}
-              <div class="empty-row">No JSON files.</div>
+              <div class="empty-row">{jsonSearch ? 'No reference files match this search.' : 'This workspace has no reference files.'}</div>
             {/each}
           </div>
         </aside>
         <section class="asset-main">
           {#if selectedJsonFile}
+            <div class="tool-work-heading">
+              <div>
+                <span class="eyebrow">Editing file</span>
+                <strong>{selectedJsonFile.key}</strong>
+                <small>{selectedJsonFile.path}</small>
+              </div>
+              <details class="tool-overflow">
+                <summary>Advanced</summary>
+                <div>
+                  <button on:click={revertJsonDraft} disabled={!jsonDirty}>Discard unsaved changes</button>
+                </div>
+              </details>
+            </div>
             <div class="asset-toolbar json-search-toolbar" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-              <input bind:this={jsonTextSearchInput} placeholder="Search in JSON" value={jsonPathSearch} on:input={handleJsonSearchInput} on:keydown={(event) => { if (event.key === 'Enter') { event.preventDefault(); goJsonSearch(event.shiftKey ? -1 : 1) } }} />
-              <button data-arrow-item on:click={() => goJsonSearch(-1)} disabled={!jsonSearchMatches.length}>Prev</button>
+              <input bind:this={jsonTextSearchInput} placeholder="Find text or a data path" value={jsonPathSearch} on:input={handleJsonSearchInput} on:keydown={(event) => { if (event.key === 'Enter') { event.preventDefault(); goJsonSearch(event.shiftKey ? -1 : 1) } }} />
+              <button data-arrow-item on:click={() => goJsonSearch(-1)} disabled={!jsonSearchMatches.length}>Previous</button>
               <button data-arrow-item on:click={() => goJsonSearch(1)} disabled={!jsonSearchMatches.length}>Next</button>
-              <span class:dirty={jsonDirty} class:error={!jsonParseResult.ok}>{jsonParseResult.ok ? (jsonDirty ? 'dirty' : 'saved') : 'invalid json'}</span>
+              <span>{jsonSearchMatches.length ? `${jsonSearchMatchIndex + 1} of ${jsonSearchMatches.length}` : 'No matches'}</span>
             </div>
             <div class="json-document" aria-label="JSON document editor">
               <div class="json-document-title">
                 <code>{selectedJsonFile.key}</code>
-                <span>{selectedJsonFile.path} · {jsonLineCount} line{jsonLineCount === 1 ? '' : 's'}</span>
+                <span>{jsonLineCount} line{jsonLineCount === 1 ? '' : 's'}</span>
               </div>
               <div class="json-code-editor">
                 <div class="json-line-numbers" aria-hidden="true">
@@ -7068,26 +7130,30 @@
             {/if}
           {:else}
             <div class="empty-state">
-              <strong>No JSON file selected</strong>
-              <p>Open a workspace with `ref.json` entries.</p>
+              <strong>Choose a reference file</strong>
+              <p>Select a file from the left to view and edit its structured values.</p>
             </div>
           {/if}
         </section>
       </div>
     </section>
   {:else if tab === 'sprites'}
-    <section class="panel asset-panel">
-      <div class="panel-header">
+    <section class="panel asset-panel tool-panel">
+      <div class="tool-header">
         <div>
-          <span class="eyebrow">Advanced tool</span>
-          <h2>Sprites</h2>
-          <p>Search configured sprite sheets and inspect inline game assets.</p>
+          <span class="eyebrow">Workspace tool</span>
+          <h1>Find an inline sprite</h1>
+          <p>Preview an asset, then copy its tag into a localized string.</p>
         </div>
+        <button class="primary" on:click={() => copyTextFromMenu(`<sprite name="${selectedSprite?.name}">`, `Copied sprite tag for ${selectedSprite?.name}`)} disabled={!selectedSprite}>Copy sprite tag</button>
       </div>
       <div class="sprite-browser">
-        <div class="asset-toolbar" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-          <input bind:this={spriteSearchInput} placeholder="Search sprites" bind:value={spriteSearch} />
-          <span>{filteredSprites.length} sprite{filteredSprites.length === 1 ? '' : 's'}</span>
+        <div class="tool-search-bar" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+          <label>
+            <span>Sprite name</span>
+            <input bind:this={spriteSearchInput} placeholder="Find a sprite by name" bind:value={spriteSearch} />
+          </label>
+          <span>{filteredSprites.length} result{filteredSprites.length === 1 ? '' : 's'}</span>
         </div>
         <div class="sprite-layout">
           <div class="sprite-grid" role="listbox" tabindex="-1" aria-label="Sprites grid" on:keydown={handleArrowScopeKeydown}>
@@ -7099,27 +7165,38 @@
               </button>
             {:else}
               <div class="empty-state">
-                <strong>No sprites found</strong>
-                <p>Try a different search term.</p>
+                <strong>{spriteSearch ? 'No matching sprites' : 'No sprites configured'}</strong>
+                <p>{spriteSearch ? 'Try a shorter name or clear the search.' : 'Add a sprite sheet to this workspace to browse inline assets here.'}</p>
               </div>
             {/each}
           </div>
           <aside class="sprite-inspector">
           {#if selectedSprite}
             <div class="sprite-detail">
-              <div class="sprite-large" style={spritePreviewStyle(selectedSprite, 180)}></div>
-              <div class="table-info">
-                <span>Name</span><code>{selectedSprite.name}</code>
-                <span>Sheet</span><code>{selectedSprite.sheet_path}</code>
-                <span>Image</span><code>{selectedSprite.image_path}</code>
-                <span>Rect</span><code>x {selectedSprite.x}, y {selectedSprite.y}, w {selectedSprite.width}, h {selectedSprite.height}</code>
-                <span>Sheet size</span><code>{selectedSprite.sheet_width} x {selectedSprite.sheet_height}</code>
+              <div class="tool-work-heading">
+                <div>
+                  <span class="eyebrow">Selected sprite</span>
+                  <strong>{selectedSprite.name}</strong>
+                  <small>{selectedSprite.width} × {selectedSprite.height} pixels</small>
+                </div>
               </div>
+              <div class="sprite-large" style={spritePreviewStyle(selectedSprite, 180)}></div>
+              <code class="sprite-tag-preview">{`<sprite name="${selectedSprite.name}">`}</code>
+              <details class="tool-advanced-block">
+                <summary>Technical details</summary>
+                <div class="table-info">
+                  <span>Sprite sheet</span><code>{selectedSprite.sheet_path}</code>
+                  <span>Image file</span><code>{selectedSprite.image_path}</code>
+                  <span>Position</span><code>x {selectedSprite.x}, y {selectedSprite.y}</code>
+                  <span>Sprite size</span><code>{selectedSprite.width} × {selectedSprite.height}</code>
+                  <span>Sheet size</span><code>{selectedSprite.sheet_width} × {selectedSprite.sheet_height}</code>
+                </div>
+              </details>
             </div>
           {:else}
             <div class="empty-state">
-              <strong>No sprite selected</strong>
-              <p>Select a sprite from the sheet list.</p>
+              <strong>Choose a sprite to preview</strong>
+              <p>Select a card to see the full asset and copy its inline tag.</p>
             </div>
           {/if}
           </aside>
@@ -7127,46 +7204,58 @@
       </div>
     </section>
   {:else if tab === 'references'}
-    <section class="panel">
-      <div class="panel-header">
+    <section class="panel tool-panel references-tool-panel">
+      <div class="tool-header">
         <div>
-          <span class="eyebrow">Advanced tool</span>
-          <h2>References</h2>
-          <p>Trace dependencies for a key and find broken or recursive links.</p>
-        </div>
-        <div class="row-actions">
-          <button on:click={() => selectedRow && loadReferenceDetails({ table: selectedTable, key: selectedRow.key })} disabled={!selectedRow}>Use current key</button>
-          <button class="primary" on:click={analyzeRefs} disabled={!workspace}>Refresh</button>
+          <span class="eyebrow">Workspace tool</span>
+          <h1>Trace a string’s connections</h1>
+          <p>See what a string uses, where it is reused, and whether any link is broken.</p>
         </div>
       </div>
-      <div class="reference-picker">
-        <div class="combo" data-input-layer={referenceKeyOpen ? 'referenceKey' : 'app'} role="presentation" on:keydown={handleReferenceKeyKeydown} on:click|stopPropagation>
-          <input bind:this={referenceSearchInput} bind:value={referenceKeyInput} on:focus={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} on:input={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} placeholder="table#key" />
-          {#if referenceKeyOpen}
-            <div class="combo-menu">
-              {#each referenceKeyOptions as item, index}
-                <button class:active={index === referenceKeyIndex} on:mouseenter={() => (referenceKeyIndex = index)} on:click={() => chooseReferenceKeyOption(item)}>
-                  <strong>{item.label}</strong>
-                  <span>{comboPreviewValue(item)}</span>
-                </button>
-              {:else}
-                <div class="combo-empty">No keys found</div>
-              {/each}
-            </div>
-          {/if}
+      <div class="tool-query-card">
+        <label for="reference-key-input">
+          <span>String to inspect</span>
+          <small>Search by table or key</small>
+        </label>
+        <div class="reference-picker">
+          <div class="combo" data-input-layer={referenceKeyOpen ? 'referenceKey' : 'app'} role="presentation" on:keydown={handleReferenceKeyKeydown} on:click|stopPropagation>
+            <input id="reference-key-input" bind:this={referenceSearchInput} bind:value={referenceKeyInput} on:focus={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} on:input={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} placeholder="Find a string, for example menu#start" />
+            {#if referenceKeyOpen}
+              <div class="combo-menu">
+                {#each referenceKeyOptions as item, index}
+                  <button class:active={index === referenceKeyIndex} on:mouseenter={() => (referenceKeyIndex = index)} on:click={() => chooseReferenceKeyOption(item)}>
+                    <strong>{item.label}</strong>
+                    <span>{comboPreviewValue(item)}</span>
+                  </button>
+                {:else}
+                  <div class="combo-empty">No matching strings</div>
+                {/each}
+              </div>
+            {/if}
+          </div>
+          <button on:click={() => selectedRow && loadReferenceDetails({ table: selectedTable, key: selectedRow.key })} disabled={!selectedRow}>Use current string</button>
+          <button class="primary" on:click={() => loadReferenceDetails(parseSourceRef(referenceKeyInput))} disabled={!workspace || !referenceKeyInput.trim()}>Inspect connections</button>
         </div>
-        <button on:click={() => loadReferenceDetails(parseSourceRef(referenceKeyInput))} disabled={!workspace || !referenceKeyInput.trim()}>Inspect</button>
+        <details class="tool-advanced-inline">
+          <summary>Advanced</summary>
+          <button on:click={analyzeRefs} disabled={!workspace}>Refresh reference index</button>
+        </details>
       </div>
       {#if rowRefs}
-        <div class="dashboard-cards">
-          <div><strong>{rowRefs.outgoing.length}</strong><span>References</span></div>
-          <div><strong>{rowRefs.incoming.length}</strong><span>Referenced by</span></div>
-          <div><strong>{rowRefs.transitive_outgoing.length}</strong><span>Recursive out</span></div>
-          <div><strong>{rowRefs.broken.length}</strong><span>Broken</span></div>
+        <div class="reference-result-heading">
+          <div>
+            <span class="eyebrow">Connection summary</span>
+            <h2>{rowRefs.key}</h2>
+          </div>
+          <div class="reference-summary">
+            <span><b>{rowRefs.outgoing.length}</b> uses</span>
+            <span><b>{rowRefs.incoming.length}</b> used by</span>
+            <span class:bad={rowRefs.broken.length}><b>{rowRefs.broken.length}</b> broken</span>
+          </div>
         </div>
         <div class="dashboard-grid reference-grid">
           <section>
-            <h3>References</h3>
+            <h3>Uses <span>{rowRefs.outgoing.length}</span></h3>
             {#each rowRefs.outgoing as edge}
               <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'outgoing')} disabled={!edgeTargetRef(edge)}>
                 <code>{edgeLabel(edge)}</code>
@@ -7178,7 +7267,7 @@
             {/each}
           </section>
           <section>
-            <h3>Referenced by</h3>
+            <h3>Used by <span>{rowRefs.incoming.length}</span></h3>
             {#each rowRefs.incoming as edge}
               <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'incoming')}>
                 <code>{edgeFromLabel(edge)}</code>
@@ -7189,39 +7278,44 @@
               <div class="empty-row">No keys reference this key.</div>
             {/each}
           </section>
-          <section>
-            <h3>Recursive references</h3>
-            {#each rowRefs.transitive_outgoing as edge}
-              <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'outgoing')} disabled={!edgeTargetRef(edge)}>
-                <code>{edgeLabel(edge)}</code>
-                <span>{edgeFromLabel(edge)}</span>
-                <em>{edge.status}</em>
-              </button>
-            {:else}
-              <div class="empty-row">No recursive outgoing CSV references.</div>
-            {/each}
-          </section>
-          <section>
-            <h3>Recursive referenced by</h3>
-            {#each rowRefs.transitive_incoming as edge}
-              <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'incoming')}>
-                <code>{edgeFromLabel(edge)}</code>
-                <span>{edge.raw_text}</span>
-                <em>{edge.status}</em>
-              </button>
-            {:else}
-              <div class="empty-row">No recursive incoming CSV references.</div>
-            {/each}
-          </section>
         </div>
-        <div class="field-label">Open in editor</div>
         <div class="reference-open-actions">
-          <button on:click={() => openNavigationLocation(referenceFocus, true)} disabled={!referenceFocus}>Open selected key</button>
+          <button on:click={() => openNavigationLocation(referenceFocus, true)} disabled={!referenceFocus}>Open selected string</button>
         </div>
+        <details class="tool-advanced-block reference-recursive-details">
+          <summary>Recursive paths <span>{rowRefs.transitive_outgoing.length + rowRefs.transitive_incoming.length}</span></summary>
+          <p>Explore indirect connections across multiple strings.</p>
+          <div class="dashboard-grid reference-grid">
+            <section>
+              <h3>Indirectly uses <span>{rowRefs.transitive_outgoing.length}</span></h3>
+              {#each rowRefs.transitive_outgoing as edge}
+                <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'outgoing')} disabled={!edgeTargetRef(edge)}>
+                  <code>{edgeLabel(edge)}</code>
+                  <span>{edgeFromLabel(edge)}</span>
+                  <em>{edge.status}</em>
+                </button>
+              {:else}
+                <div class="empty-row">No indirect outgoing connections.</div>
+              {/each}
+            </section>
+            <section>
+              <h3>Indirectly used by <span>{rowRefs.transitive_incoming.length}</span></h3>
+              {#each rowRefs.transitive_incoming as edge}
+                <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'incoming')}>
+                  <code>{edgeFromLabel(edge)}</code>
+                  <span>{edge.raw_text}</span>
+                  <em>{edge.status}</em>
+                </button>
+              {:else}
+                <div class="empty-row">No indirect incoming connections.</div>
+              {/each}
+            </section>
+          </div>
+        </details>
       {:else}
         <div class="empty-state">
-          <strong>No key selected</strong>
-          <p>Select a key above or use the current editor key.</p>
+          <strong>Choose a string to inspect</strong>
+          <p>Search above or use the string currently selected in the editor.</p>
         </div>
       {/if}
     </section>

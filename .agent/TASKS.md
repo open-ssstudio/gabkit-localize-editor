@@ -12,10 +12,11 @@ under `.agent/tasks/`.
 | 004 | Done | Codex | current workspace | `.agent/tasks/task-004-ci-windows-gnu-resource.md` | See `.agent/handoffs/2026-05-20-task-004-ci-windows-gnu-resource.md`. |
 | 005 | Done | Codex | `codex/changes-content-hashing` | `.agent/tasks/task-005-changes-content-baseline.md` | See `.agent/handoffs/2026-05-21-task-005-changes-content-baseline.md`. |
 | 006 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-006-progressive-mastery-redesign.md` | See `.agent/handoffs/2026-07-29-task-006-progressive-mastery-redesign.md`. |
+| 007 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-007-tool-tab-redesign.md` | See `.agent/handoffs/2026-07-29-task-007-tool-tab-redesign.md`. |
 
 ## Next Task Number
 
-Use `007` for the next real task.
+Use `008` for the next real task.
 
 ## Update Rules
 
