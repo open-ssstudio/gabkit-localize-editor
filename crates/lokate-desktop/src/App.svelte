@@ -132,6 +132,9 @@
   let loadedSourceTable = ''
   let newArgValues = {}
   let argRenderedValues = {}
+  let formatGroups = []
+  let nextFormatGroupId = 1
+  let activeFormatGroupId = null
   let useManualOverride = false
   let composerRenderedText = '-'
   let composerRenderToken = 0
@@ -479,12 +482,21 @@
     )
     : []
   $: clampReferenceKeyIndex(referenceKeyOptions.length)
-  $: filteredSourceRefs = creatingKey && sourceRefOpen ? filterSourceRefs(completionItems, newSourceRef) : []
+  $: activeFormatGroup = formatGroups.find((group) => group.id === activeFormatGroupId)
+  $: activeSourceRefQuery = activeFormatGroup?.sourceRef ?? newSourceRef
+  $: filteredSourceRefs = creatingKey && sourceRefOpen ? filterSourceRefs(completionItems, activeSourceRefQuery) : []
+  $: groupedSourceRefOptions = filteredSourceRefs.filter((item) => {
+    if (item.kind === 'reference') return true
+    if (item.kind !== 'alias') return false
+    return !!parseSingleCsvReference(item.value)
+  })
   $: sourceRefOptions = creatingKey
-    ? [
+    ? formatGroups.length && !useManualOverride
+      ? groupedSourceRefOptions
+      : [
       { kind: 'source-string', label: 'Source string', value: 'Use the text area below' },
       ...filteredSourceRefs
-    ]
+      ]
     : []
   $: clampSourceRefIndex(sourceRefOptions.length)
   $: selectedSourceRow = newSourceTable && newSourceKey ? newSourceRows.find((row) => row.key === newSourceKey.trim()) : null
@@ -502,6 +514,7 @@
     composerMode,
     newArgNames,
     newArgValues,
+    formatGroups,
     buildNewFormatValue()
   )
   $: composerPreviewValue = (
@@ -512,12 +525,13 @@
     composerMode,
     newArgNames,
     newArgValues,
+    formatGroups,
     valueToCreate()
   )
   $: refreshComposerPreview(composerPreviewValue, selectedTable, activeRenderLanguage, workspace, creatingKey)
   $: refreshArgPreviews(newArgNames, newArgValues, selectedTable, activeRenderLanguage, workspace, creatingKey)
   $: newPreviewParts = productionTextParts(composerRenderedText || '-')
-  $: newIssueReport = (composerPreviewValue, newArgValues, buildNewIssueReport())
+  $: newIssueReport = (composerPreviewValue, newArgValues, formatGroups, buildNewIssueReport())
   $: createTableOptions = createTablePickerOpen ? (tables, canEditStructure, createTableQuery, filteredCreateTargetTables(createTableQuery)) : []
   $: clampCreateTableIndex(createTableOptions.length)
   $: activeInputLayer = contextMenu
@@ -4159,24 +4173,34 @@
     loadedSourceTable = ''
     newArgValues = {}
     argRenderedValues = {}
+    formatGroups = []
+    activeFormatGroupId = null
     useManualOverride = false
     composerRenderedText = value || '-'
-    const parsed = parseFormatCall(value)
-    if (parsed) {
-      await updateSourceRef(`${parsed.table}#${parsed.key}`)
-      const sourceRow = newSourceRows.find((row) => row.key === parsed.key)
-      const names = formatArgumentNames(newSourceValue || sourceRow?.source || sourceRow?.target || '')
-      const next = {}
-      parsed.args.forEach((argValue, index) => {
-        next[names[index] || String(index)] = argValue
-      })
-      newArgValues = next
-    } else if (parseSingleCsvReference(value)) {
-      const ref = parseSingleCsvReference(value)
-      await updateSourceRef(`${ref.table}#${ref.key}`)
+    const parsedGroups = parseFormatGroups(value)
+    if (parsedGroups.length) {
+      formatGroups = parsedGroups.map((parsed) => createFormatGroup(parsed))
+      activeFormatGroupId = formatGroups[0]?.id ?? null
+      await Promise.all(formatGroups.map((group) => hydrateFormatGroupSource(group.id)))
     } else {
-      newValue = value
+      const parsed = parseFormatCall(value)
+      if (parsed) {
+        await updateSourceRef(`${parsed.table}#${parsed.key}`)
+        const sourceRow = newSourceRows.find((row) => row.key === parsed.key)
+        const names = formatArgumentNames(newSourceValue || sourceRow?.source || sourceRow?.target || '')
+        const next = {}
+        parsed.args.forEach((argValue, index) => {
+          next[names[index] || String(index)] = argValue
+        })
+        newArgValues = next
+      } else if (parseSingleCsvReference(value)) {
+        const ref = parseSingleCsvReference(value)
+        await updateSourceRef(`${ref.table}#${ref.key}`)
+      } else {
+        newValue = value
+      }
     }
+    if (isFormatTable && !value && !formatGroups.length) addFormatGroup()
   }
 
   async function loadNewSourceRows() {
@@ -4468,6 +4492,12 @@
       loadedTable: loadedSourceTable,
       argValues: { ...newArgValues },
       argRenderedValues: { ...argRenderedValues },
+      formatGroups: formatGroups.map((group) => ({
+        ...group,
+        argNames: [...group.argNames],
+        argValues: { ...group.argValues }
+      })),
+      activeFormatGroupId,
       manualOverride: useManualOverride
     }
   }
@@ -4486,6 +4516,8 @@
     loadedSourceTable = snapshot.loadedTable
     newArgValues = snapshot.argValues
     argRenderedValues = snapshot.argRenderedValues || {}
+    formatGroups = snapshot.formatGroups || []
+    activeFormatGroupId = snapshot.activeFormatGroupId ?? formatGroups[0]?.id ?? null
     useManualOverride = snapshot.manualOverride
     closeFloatingPanels()
   }
@@ -4907,6 +4939,10 @@
   }
 
   async function chooseSourceOption(option) {
+    if (formatGroups.length && !useManualOverride && activeFormatGroupId) {
+      await chooseFormatGroupSource(option)
+      return
+    }
     if (option?.kind === 'source-string') {
       updateSourceRef('')
       useManualOverride = true
@@ -4939,6 +4975,7 @@
   function setTextMode(enabled) {
     useManualOverride = enabled
     if (enabled) sourceRefOpen = false
+    if (!enabled && !formatGroups.length) addFormatGroup()
   }
 
   function handleSourceRefKeydown(event) {
@@ -5080,6 +5117,135 @@
     }
   }
 
+  function parseFormatGroups(value) {
+    const text = (value || '').trim()
+    if (!text) return []
+    const groups = []
+    let index = 0
+    while (index < text.length) {
+      while (index < text.length && /\s/.test(text[index])) index += 1
+      if (index >= text.length) break
+      if (!text.startsWith('[:', index)) return []
+      const end = findTopLevelFormatEnd(text, index)
+      if (end < 0) return []
+      const parsed = parseFormatCall(text.slice(index, end + 2))
+      if (!parsed) return []
+      groups.push(parsed)
+      index = end + 2
+    }
+    return groups
+  }
+
+  function findTopLevelFormatEnd(value, start) {
+    let depth = 0
+    for (let index = start; index < value.length - 1; index += 1) {
+      if (value.startsWith('[:', index)) {
+        depth += 1
+        index += 1
+      } else if (value.startsWith(':]', index)) {
+        depth -= 1
+        if (depth === 0) return index
+        index += 1
+      }
+    }
+    return -1
+  }
+
+  function createFormatGroup(parsed = null) {
+    const args = parsed?.args || []
+    return {
+      id: nextFormatGroupId++,
+      sourceRef: parsed ? `${parsed.table}#${parsed.key}` : '',
+      sourceValue: '',
+      argNames: args.map((_, index) => String(index)),
+      argValues: Object.fromEntries(args.map((arg, index) => [String(index), arg]))
+    }
+  }
+
+  function addFormatGroup() {
+    const group = createFormatGroup()
+    formatGroups = [...formatGroups, group]
+    activeFormatGroupId = group.id
+    sourceRefOpen = false
+  }
+
+  function removeFormatGroup(id) {
+    formatGroups = formatGroups.filter((group) => group.id !== id)
+    if (activeFormatGroupId === id) {
+      activeFormatGroupId = formatGroups[0]?.id ?? null
+      sourceRefOpen = false
+    }
+  }
+
+  async function updateFormatGroupSource(id, value) {
+    formatGroups = formatGroups.map((group) => group.id === id
+      ? { ...group, sourceRef: value, sourceValue: '' }
+      : group)
+    await hydrateFormatGroupSource(id)
+  }
+
+  async function hydrateFormatGroupSource(id) {
+    const group = formatGroups.find((item) => item.id === id)
+    const source = parseSourceRef(group?.sourceRef)
+    if (!group || !source.table || !source.key) {
+      updateFormatGroupDetails(id, '')
+      return
+    }
+    let sourceValue = ''
+    try {
+      const row = await invoke('get_row', {
+        path: workspace,
+        table: source.table,
+        key: source.key
+      })
+      sourceValue = rowValueForRender(row)
+    } catch (_error) {
+      const completion = completionItemLookup.get(`reference:${source.table}#${source.key}`)
+      sourceValue = completion?.preview || completion?.value || ''
+    }
+    const current = formatGroups.find((item) => item.id === id)
+    if (current?.sourceRef === group.sourceRef) updateFormatGroupDetails(id, sourceValue)
+  }
+
+  function updateFormatGroupDetails(id, sourceValue) {
+    formatGroups = formatGroups.map((group) => {
+      if (group.id !== id) return group
+      if (!sourceValue) return { ...group, sourceValue: '' }
+      const argNames = formatArgumentNames(sourceValue)
+      const previousValues = Object.values(group.argValues)
+      const argValues = {}
+      argNames.forEach((name, index) => {
+        argValues[name] = group.argValues[name] ?? previousValues[index] ?? defaultSampleValue(name)
+      })
+      return { ...group, sourceValue, argNames, argValues }
+    })
+  }
+
+  function updateFormatGroupArg(id, name, value) {
+    formatGroups = formatGroups.map((group) => group.id === id
+      ? { ...group, argValues: { ...group.argValues, [name]: value } }
+      : group)
+  }
+
+  async function chooseFormatGroupSource(option) {
+    const id = activeFormatGroupId
+    if (!id || !option) return
+    if (option.kind === 'alias') {
+      const ref = parseSingleCsvReference(option.value)
+      if (ref) await updateFormatGroupSource(id, `${ref.table}#${ref.key}`)
+    } else {
+      await updateFormatGroupSource(id, option.label || normalizeSourceRef(option.value))
+    }
+    sourceRefOpen = false
+  }
+
+  function formatGroupValue(group) {
+    const source = parseSourceRef(group.sourceRef)
+    if (!source.table || !source.key) return ''
+    const args = group.argNames.map((name) => group.argValues[name] || '')
+    return `[:[${source.table}#${source.key}]${args.length ? `::${args.join('::')}` : ''}:]`
+  }
+
   function splitFormatArgs(value) {
     if (!value) return []
     const args = []
@@ -5176,6 +5342,9 @@
 
   function buildNewFormatValue() {
     if (!isFormatTable) return newValue
+    if (!useManualOverride && formatGroups.length) {
+      return formatGroups.map(formatGroupValue).filter(Boolean).join('\n')
+    }
     const source = parseSourceRef(newSourceRef)
     if (source.table && source.key && !useManualOverride) {
       if (composerMode === 'arg' && !newArgNames.length) {
@@ -5195,6 +5364,11 @@
     const text = value || ''
     if (!text) return 'empty'
     return text.length > 80 ? `${text.slice(0, 77)}...` : text
+  }
+
+  function renderedBoxStyle(value) {
+    const lineCount = Math.max(1, String(value || '').split(/\r\n|\r|\n/).length)
+    return `--render-line-count: ${lineCount}`
   }
 
   function comboPreviewValue(item) {
@@ -7609,59 +7783,7 @@
             </div>
           {/if}
 
-          {#if isFormatTable}
-            <label class="check-row">
-              <input type="checkbox" checked={useManualOverride} on:change={(event) => setTextMode(event.currentTarget.checked)} />
-              <span>Text mode</span>
-            </label>
-            <label>
-              <span>Source</span>
-              <div class:disabled={useManualOverride} class="combo" data-input-layer={sourceRefOpen ? 'sourceRef' : 'composer'} role="presentation" on:keydown={handleSourceRefKeydown} on:click|stopPropagation>
-                <input value={newSourceRef} disabled={useManualOverride} on:focus={() => { if (!useManualOverride) { sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems() } }} on:input={(event) => { sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems(); updateSourceRef(event.currentTarget.value) }} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateSourceRef(normalizeSourceRef(value)))} placeholder="table#key or @alias" />
-                {#if sourceRefOpen && !useManualOverride}
-                  <div class="combo-menu">
-                    {#each sourceRefOptions as item, index}
-                      <button class:active={index === sourceRefIndex} on:mouseenter={() => (sourceRefIndex = index)} on:click={() => chooseSourceOption(item)}>
-                        <strong>{item.label}</strong>
-                        <span>{comboPreviewValue(item)}</span>
-                      </button>
-                    {:else}
-                      <div class="combo-empty">No source refs</div>
-                    {/each}
-                  </div>
-                {/if}
-              </div>
-            </label>
-            <div class:disabled={useManualOverride} class="source rich-text">
-              {#each sourcePreviewParts as part}
-                {#if part.kind === 'sprite'}
-                  <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
-                {:else}
-                  <span class={part.classes} style={part.style}>{part.text}</span>
-                {/if}
-              {/each}
-            </div>
-            {#if newArgNames.length}
-              <div class="field-label inline">Args</div>
-              <div class="arg-builder">
-                {#each newArgNames as arg}
-                  <div class="arg-row" class:nested={nestedArgNames(newArgValues[arg]).length}>
-                    <span>{arg}</span>
-                    <input value={newArgValues[arg] || ''} on:input={(event) => updateNewArg(arg, event.currentTarget.value)} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateNewArg(arg, value))} placeholder="Sample, raw arg, or @alias" />
-                    <code>{compactArgValue(argPreviewValue(arg))}</code>
-                    <div class="mini-actions">
-                      <button on:click={() => startEditArg(arg)}>Edit</button>
-                    </div>
-                  </div>
-                {/each}
-              </div>
-            {/if}
-            {#if useManualOverride || !newSourceRef}
-              <label>
-                <span>Text</span>
-                <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the raw source string here. Use @alias then Space to expand."></textarea>
-              </label>
-            {/if}
+          <div class="composer-render-sticky">
             <div class="field-label inline label-row">
               <span>Rendered</span>
               <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
@@ -7670,7 +7792,7 @@
                 {/each}
               </div>
             </div>
-            <div class="rendered rich-text">
+            <div class="rendered rich-text composer-rendered" style={renderedBoxStyle(composerRenderedText)}>
               {#each newPreviewParts as part}
                 {#if part.kind === 'sprite'}
                   <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
@@ -7679,6 +7801,90 @@
                 {/if}
               {/each}
             </div>
+          </div>
+
+          {#if isFormatTable}
+            <label class="check-row">
+              <input type="checkbox" checked={useManualOverride} on:change={(event) => setTextMode(event.currentTarget.checked)} />
+              <span>Text mode</span>
+            </label>
+            {#if !useManualOverride && formatGroups.length}
+              <div class="format-groups-heading">
+                <div>
+                  <span>Source groups</span>
+                  <small>Each source keeps its own arguments.</small>
+                </div>
+                <button type="button" on:click={addFormatGroup}>Add group</button>
+              </div>
+              <div class="format-groups">
+                {#each formatGroups as group, groupIndex (group.id)}
+                  <section class="format-group">
+                    <div class="format-group-header">
+                      <strong>Group {groupIndex + 1}</strong>
+                      <button type="button" on:click={() => removeFormatGroup(group.id)}>Remove</button>
+                    </div>
+                    <label>
+                      <span>Source</span>
+                      <div class="combo" data-input-layer={sourceRefOpen && activeFormatGroupId === group.id ? 'sourceRef' : 'composer'} role="presentation" on:keydown={handleSourceRefKeydown} on:click|stopPropagation>
+                        <input
+                          value={group.sourceRef}
+                          on:focus={() => { activeFormatGroupId = group.id; sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems() }}
+                          on:input={(event) => { activeFormatGroupId = group.id; sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems(); updateFormatGroupSource(group.id, event.currentTarget.value) }}
+                          on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateFormatGroupSource(group.id, normalizeSourceRef(value)))}
+                          placeholder="table#key or @alias"
+                        />
+                        {#if sourceRefOpen && activeFormatGroupId === group.id}
+                          <div class="combo-menu">
+                            {#each sourceRefOptions as item, index}
+                              <button class:active={index === sourceRefIndex} on:mouseenter={() => (sourceRefIndex = index)} on:click={() => chooseFormatGroupSource(item)}>
+                                <strong>{item.label}</strong>
+                                <span>{comboPreviewValue(item)}</span>
+                              </button>
+                            {:else}
+                              <div class="combo-empty">No format source refs</div>
+                            {/each}
+                          </div>
+                        {/if}
+                      </div>
+                    </label>
+                    <div class="source rich-text">
+                      {#each productionTextParts(group.sourceValue || 'Choose a format source.') as part}
+                        {#if part.kind === 'sprite'}
+                          <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
+                        {:else}
+                          <span class={part.classes} style={part.style}>{part.text}</span>
+                        {/if}
+                      {/each}
+                    </div>
+                    {#if group.argNames.length}
+                      <div class="field-label inline">Args</div>
+                      <div class="arg-builder">
+                        {#each group.argNames as arg}
+                          <div class="arg-row">
+                            <span>{arg}</span>
+                            <input value={group.argValues[arg] || ''} on:input={(event) => updateFormatGroupArg(group.id, arg, event.currentTarget.value)} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateFormatGroupArg(group.id, arg, value))} placeholder="Sample, raw arg, or @alias" />
+                            <code>{compactArgValue(group.argValues[arg] || '')}</code>
+                          </div>
+                        {/each}
+                      </div>
+                    {:else}
+                      <div class="format-group-empty">This source has no arguments.</div>
+                    {/if}
+                  </section>
+                {/each}
+              </div>
+            {:else if !useManualOverride}
+              <div class="format-groups-heading">
+                <span>No source groups detected.</span>
+                <button type="button" on:click={addFormatGroup}>Add group</button>
+              </div>
+            {/if}
+            {#if useManualOverride || (!formatGroups.length && !!newValue)}
+              <label>
+                <span>Text</span>
+                <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the raw source string here. Use @alias then Space to expand."></textarea>
+              </label>
+            {/if}
             <div class="field-label inline">Issue report</div>
             {#if newIssueReport.length}
               <div class="new-issue-report">
@@ -7691,23 +7897,6 @@
             {/if}
           {:else}
             <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the source string for this key. Use @alias then Space to expand."></textarea>
-            <div class="field-label inline label-row">
-              <span>Rendered</span>
-              <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-                {#each renderLanguages as language}
-                  <button data-arrow-item class:active={activeRenderLanguage === language} title={language} on:click={() => setRenderLanguage(language)}>{languageShortName(language)}</button>
-                {/each}
-              </div>
-            </div>
-            <div class="rendered rich-text">
-              {#each newPreviewParts as part}
-                {#if part.kind === 'sprite'}
-                  <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
-                {:else}
-                  <span class={part.classes} style={part.style}>{part.text}</span>
-                {/if}
-              {/each}
-            </div>
             <div class="field-label inline">Issue report</div>
             {#if newIssueReport.length}
               <div class="new-issue-report">

@@ -2445,11 +2445,76 @@ mark {
   box-shadow: 0 2px 0 var(--edge-soft);
 }
 
+.format-groups-heading,
+.format-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.format-groups-heading > div {
+  display: grid;
+  gap: 2px;
+}
+
+.format-groups-heading span,
+.format-group-header strong {
+  color: var(--text);
+  font-size: 12px;
+}
+
+.format-groups-heading small,
+.format-group-empty {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.format-groups {
+  display: grid;
+  gap: 10px;
+}
+
+.format-group {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--panel-bg);
+  padding: 9px;
+  box-shadow: 0 2px 0 var(--edge-soft);
+}
+
+.format-group-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 7px;
+}
+
+.format-group-header button,
+.format-groups-heading button {
+  min-height: 28px;
+  padding: 4px 9px;
+}
+
+.format-group .source {
+  min-height: 38px;
+}
+
+.format-group-empty {
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  padding: 7px 8px;
+}
+
 .arg-builder > div {
   grid-template-columns: 78px minmax(120px, 0.7fr) minmax(0, 1fr) auto;
   align-items: center;
   gap: 6px;
   padding: 4px;
+}
+
+.format-group .arg-builder > div {
+  grid-template-columns: 78px minmax(140px, 0.8fr) minmax(0, 1fr);
 }
 
 .arg-builder > div.nested {
@@ -2649,6 +2714,27 @@ mark {
 
 .rendered {
   color: var(--text);
+}
+
+.composer-rendered {
+  box-sizing: border-box;
+  height: auto;
+  min-height: calc((var(--render-line-count, 1) * 1.55em) + 20px);
+  overflow: visible;
+  align-self: start;
+}
+
+.composer-render-sticky {
+  position: sticky;
+  z-index: 12;
+  top: -14px;
+  display: grid;
+  gap: 6px;
+  margin: -14px -14px 2px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--inspector-bg);
+  padding: 10px 14px;
+  box-shadow: 0 4px 8px color-mix(in srgb, var(--edge) 18%, transparent);
 }
 
 .mode {
