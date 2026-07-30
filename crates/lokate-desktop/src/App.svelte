@@ -16,6 +16,7 @@
   const CHANGE_GRID_ROW_HEIGHT = 112
   const CHANGE_GRID_OVERSCAN = 8
   const themeOptions = [
+    { id: 'lokate-studio', label: 'Lokate Studio' },
     { id: 'catppuccin', label: 'Catppuccin Mocha' },
     { id: 'catppuccin-macchiato', label: 'Catppuccin Macchiato' },
     { id: 'catppuccin-frappe', label: 'Catppuccin Frappe' },
@@ -65,7 +66,7 @@
   const storedRecentWorkspaces = readRecentWorkspaces()
   const storedRecentCommands = readRecentCommands()
   let workspace = ''
-  let theme = themeOptions.some((item) => item.id === storedTheme) ? storedTheme : 'catppuccin'
+  let theme = themeOptions.some((item) => item.id === storedTheme) ? storedTheme : 'lokate-studio'
   let role = 'developer'
   let tab = 'home'
   let state = null
@@ -196,6 +197,7 @@
   let commandPaletteCompletionQuery = ''
   let commandPaletteCompletionTimer = null
   let commandPaletteCompletionToken = 0
+  let navTools = null
   let leftWidth = 300
   let rightWidth = 430
   let navigationHistory = []
@@ -426,6 +428,9 @@
   $: selectedAiDrafts = changedPendingAiDrafts.filter((draft) => selectedAiDraftIds[draft.draft_id])
   $: selectedAiCells = staleChangedCells.filter((cell) => selectedAiCellIds[cellKey(cell.table, cell.key, cell.language)])
   $: selectedBaselineCells = changesActive ? buildSelectedBaselineCells(rawChangeGridRows, selectedBaselineCellIds) : []
+  $: hasReviewSelection = !!(selectedAiDrafts.length || selectedAiCells.length || selectedBaselineCells.length)
+  $: reviewCanUpdateAll = !!(changesSummary?.external_edits || changesSummary?.rows_changed)
+  $: reviewHasMoreActions = !!(!staleState?.initialized || reviewCanUpdateAll || staleChangedCells.length)
   $: if (changesActive) scheduleChangeRowHydration(visibleChangeRows)
   $: if (log && log !== lastNotifiedLog) {
     lastNotifiedLog = log
@@ -587,6 +592,18 @@
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem('lokate-theme', nextTheme)
     }
+  }
+
+  function workspaceName(path = workspace) {
+    return (path || '').split(/[\\/]/).filter(Boolean).pop() || 'Workspace'
+  }
+
+  function editorNavLabel() {
+    return role === 'translator' ? 'Translate' : 'Strings'
+  }
+
+  function workspaceRoleLabel() {
+    return role === 'translator' ? 'Translator workspace' : 'Developer workspace'
   }
 
   function toggleTheme() {
@@ -1296,6 +1313,15 @@
     if (options.record !== false) recordNavigationHistory(currentNavigationLocation())
   }
 
+  async function openToolTab(nextTab) {
+    try {
+      if (nextTab === 'references') await analyzeRefs()
+      else await switchTab(nextTab)
+    } finally {
+      navTools?.removeAttribute('open')
+    }
+  }
+
   async function chooseTable(table, options = {}) {
     selectedTable = table.key
     selectedLanguage = preferredTableLanguage(table)
@@ -1625,6 +1651,21 @@
 
   function closeContextMenu() {
     contextMenu = null
+  }
+
+  function handleWindowClick(event) {
+    closeContextMenu()
+    for (const details of document.querySelectorAll('details[data-dropdown][open]')) {
+      if (!details.contains(event.target)) details.removeAttribute('open')
+    }
+  }
+
+  function handleDropdownToggle(event) {
+    const current = event.currentTarget
+    if (!current.open) return
+    for (const details of document.querySelectorAll('details[data-dropdown][open]')) {
+      if (details !== current) details.removeAttribute('open')
+    }
   }
 
   function handleContextMenuKeydown(event) {
@@ -2901,7 +2942,8 @@
       changeRowValues = {}
       lastHydratedChangeKey = ''
       scheduleChangeRowHydration(visibleChangeRows)
-      if (selectedRow) await refreshKeyHistory()
+      if (selectedDiffRow) await refreshKeyHistoryFor(selectedDiffRow.table, selectedDiffRow.key)
+      else keyHistoryState = null
       await refreshUndoState()
       if (options.record !== false) recordNavigationHistory({ tab: 'changes' })
       log = `Changes: ${changesSummary.stale || 0} stale, ${changesSummary.missing || 0} missing`
@@ -3015,6 +3057,7 @@
 
   async function selectRelease(version) {
     selectedRelease = version
+    if (!version && changesMode === 'release') changesMode = 'attention'
     if (!workspace) return
     await run(async () => {
       changesSummary = await invoke('changes_summary', {
@@ -3034,6 +3077,8 @@
       changeRowValues = {}
       lastHydratedChangeKey = ''
       scheduleChangeRowHydration(visibleChangeRows)
+      if (selectedDiffRow) await refreshKeyHistoryFor(selectedDiffRow.table, selectedDiffRow.key)
+      else keyHistoryState = null
       log = version
         ? `Diff ${version}: ${changesSummary.rows_changed} row(s).`
         : `Changes: ${changesSummary.rows_changed} row(s).`
@@ -3069,6 +3114,13 @@
   async function refreshKeyHistoryFor(table, key) {
     if (!workspace || !table || !key) return
     keyHistoryState = await invoke('key_history', { path: workspace, table, key })
+  }
+
+  async function refreshReviewActivity() {
+    await Promise.all([
+      refreshUndoState(),
+      activeDiffRow ? refreshKeyHistoryFor(activeDiffRow.table, activeDiffRow.key) : Promise.resolve()
+    ])
   }
 
   async function generateAiDraft() {
@@ -5072,6 +5124,9 @@
     sourceRefOpen = false
     referenceKeyOpen = false
     closeAliasExpandPicker()
+    for (const details of document.querySelectorAll('details[data-dropdown][open]')) {
+      details.removeAttribute('open')
+    }
   }
 
   function clampSourceRefIndex(length) {
@@ -6481,7 +6536,7 @@
   on:keydown|capture={handleInputLayerEventCapture}
   on:pointerdown|capture={handleInputLayerEventCapture}
   on:wheel|capture={handleInputLayerEventCapture}
-  on:click={closeContextMenu}
+  on:click={handleWindowClick}
   on:keydown={handleGlobalKeydown}
 />
 
@@ -6604,119 +6659,284 @@
       <span class="brand-mark">L</span>
       <strong>Lokate</strong>
     </div>
-    <div class="workspace-picker">
-      <input class="workspace" placeholder="/path/to/resources" bind:value={workspace} />
-      <button on:click={chooseWorkspace}>Browse</button>
-      <button on:click={openWorkspace}>Open</button>
-    </div>
-    <div class="seg">
-          <button class:active={role === 'developer'} on:click={() => { role = 'developer'; selectedRow = null; switchTab(tab) }}>Developer</button>
-          <button class:active={role === 'translator'} on:click={() => { role = 'translator'; selectedRow = null; switchTab('editor') }}>Translator</button>
-    </div>
-    {#if role === 'developer'}
-      <button on:click={validate} disabled={!workspace}>Validate</button>
-      <button on:click={analyzeRefs} disabled={!workspace}>Refs</button>
-      <button on:click={importLanguagePackage} disabled={!workspace}>Import</button>
-      <button on:click={mergeAllPackages} disabled={!workspace}>Merge all</button>
-      <button on:click={openPublishModal} disabled={!workspace}>Publish</button>
-      <button class="primary" on:click={() => generate(false)} disabled={!workspace}>Generate</button>
-      {#if issueSummary.error}
-        <button class="danger" title={`${issueSummary.error} validation error(s) will be included in generated output.`} on:click={() => generate(true)} disabled={!workspace}>
-          Generate anyway
-        </button>
-      {/if}
+    {#if state}
+      <button class="workspace-identity" on:click={() => switchTab('home')} title={workspace}>
+        <span>{workspaceName()}</span>
+        <small>{workspaceRoleLabel()}</small>
+      </button>
     {:else}
-      <button class="primary" on:click={exportLanguagePackage} disabled={!workspace || !activeTable?.is_translator}>Export my language</button>
+      <span class="workspace-empty-label">No workspace open</span>
     {/if}
-    {#if busy}<span class="chip">working</span>{/if}
-    <select class="theme-picker" bind:value={theme} aria-label="Theme">
-      {#each themeOptions as option}
-        <option value={option.id}>{option.label}</option>
-      {/each}
-    </select>
+    <div class="header-spacer"></div>
+    <button class="command-trigger" on:click={openCommandPalette} aria-label="Open command palette">
+      <span>Search or run a command</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    {#if state}
+      <div class="seg role-switcher" aria-label="Workspace role">
+        <button class:active={role === 'developer'} on:click={() => { role = 'developer'; selectedRow = null; switchTab(tab) }}>Developer</button>
+        <button class:active={role === 'translator'} on:click={() => { role = 'translator'; selectedRow = null; switchTab('editor') }}>Translator</button>
+      </div>
+
+      {#if tab === 'editor'}
+        <button class="primary contextual-action" on:click={startCreateKey} disabled={!workspace || !selectedTable}>
+          New string
+        </button>
+      {:else if tab === 'changes' && role === 'developer'}
+        <button class="primary contextual-action" on:click={openPublishModal} disabled={!workspace}>Publish release</button>
+      {:else if tab === 'issues'}
+        <button class="primary contextual-action" on:click={validate} disabled={!workspace}>Run validation</button>
+      {:else if tab === 'home'}
+        <button class="primary contextual-action" on:click={() => switchTab('editor')}>Continue editing</button>
+      {/if}
+
+      <details class="workspace-actions" data-dropdown on:toggle={handleDropdownToggle}>
+        <summary aria-label="Workspace actions">Workspace</summary>
+        <div class="workspace-actions-menu">
+          <button on:click={validate}>Validate workspace</button>
+          <button on:click={analyzeRefs}>Inspect references</button>
+          {#if role === 'developer'}
+            <button on:click={importLanguagePackage}>Import package</button>
+            <button on:click={mergeAllPackages}>Merge all packages</button>
+            <button on:click={() => generate(false)}>Generate outputs</button>
+            {#if issueSummary.error}
+              <button class="danger" title={`${issueSummary.error} validation error(s) will be included in generated output.`} on:click={() => generate(true)}>
+                Generate despite errors
+              </button>
+            {/if}
+          {:else}
+            <button on:click={exportLanguagePackage} disabled={!activeTable?.is_translator}>Export my language</button>
+          {/if}
+          <button on:click={chooseWorkspace}>Open another workspace</button>
+        </div>
+      </details>
+    {:else}
+      <button class="primary contextual-action" on:click={chooseWorkspace}>Open workspace</button>
+    {/if}
+    {#if busy}<span class="chip busy-chip" role="status" aria-live="polite">Working…</span>{/if}
   </header>
 
   <nav>
-    <div class="nav-history">
+    <div class="nav-core" aria-label="Primary workflow">
+      <button data-arrow-item class:active={tab === 'home'} on:click={() => switchTab('home')}>Overview</button>
+      <button data-arrow-item class:active={tab === 'editor'} on:click={() => switchTab('editor')}>{editorNavLabel()}</button>
+      <button data-arrow-item class:active={tab === 'changes'} class:has-badge={staleState?.stale?.length} on:click={refreshChanges}>
+        <span>Review</span>
+        {#if staleState?.stale?.length}
+          <b>{staleState.stale.length}</b>
+        {/if}
+      </button>
+      <button data-arrow-item class:active={tab === 'issues'} class:has-badge={issueSummary.all} on:click={() => switchTab('issues')}>
+        <span>Quality</span>
+        {#if issueSummary.all}
+          <b class:error={issueSummary.error}>{issueSummary.all}</b>
+        {/if}
+      </button>
+    </div>
+
+    <details class="nav-tools" data-dropdown bind:this={navTools} on:toggle={handleDropdownToggle}>
+      <summary class:active={['formats', 'references', 'json', 'sprites'].includes(tab)}>
+        <span>Tools</span>
+        <small>References, data & assets</small>
+      </summary>
+      <div class="nav-tools-menu">
+        <div class="nav-tools-heading">
+          <strong>Workspace tools</strong>
+          <span>Specialist editing and inspection</span>
+        </div>
+        {#if role === 'developer'}
+          <button data-arrow-item class:active={tab === 'formats'} on:click={() => openToolTab('formats')}>
+            <strong>Formats</strong><small>Reusable string templates</small>
+          </button>
+        {/if}
+        <button data-arrow-item class:active={tab === 'references'} on:click={() => openToolTab('references')}>
+          <strong>References</strong><small>Dependencies and broken links</small>
+        </button>
+        <button data-arrow-item class:active={tab === 'json'} on:click={() => openToolTab('json')}>
+          <strong>JSON data</strong><small>Reference files and values</small>
+        </button>
+        <button data-arrow-item class:active={tab === 'sprites'} on:click={() => openToolTab('sprites')}>
+          <strong>Sprites</strong><small>Image sheets and inline assets</small>
+        </button>
+      </div>
+    </details>
+
+    <div class="nav-utility">
+      <button data-arrow-item class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Settings</button>
+    </div>
+    <div class="nav-history" aria-label="Navigation and edit history">
       <button data-arrow-item aria-label="Back" title="Back" on:click={() => goNavigationHistory(-1)} disabled={!canNavigateBack}>‹</button>
       <button data-arrow-item aria-label="Forward" title="Forward" on:click={() => goNavigationHistory(1)} disabled={!canNavigateForward}>›</button>
-      <button data-arrow-item aria-label="Undo" title={undoSummaryLabel(undoState.undo) || 'Undo'} on:click={() => performUndoRedo('undo')} disabled={!undoState.can_undo}>↶</button>
-      <button data-arrow-item aria-label="Redo" title={undoSummaryLabel(undoState.redo) || 'Redo'} on:click={() => performUndoRedo('redo')} disabled={!undoState.can_redo}>↷</button>
+      {#if undoState.can_undo}
+        <button data-arrow-item aria-label="Undo" title={undoSummaryLabel(undoState.undo) || 'Undo'} on:click={() => performUndoRedo('undo')}>↶</button>
+      {/if}
+      {#if undoState.can_redo}
+        <button data-arrow-item aria-label="Redo" title={undoSummaryLabel(undoState.redo) || 'Redo'} on:click={() => performUndoRedo('redo')}>↷</button>
+      {/if}
     </div>
-    <button data-arrow-item class:active={tab === 'home'} on:click={() => switchTab('home')}>Home</button>
-    <button data-arrow-item class:active={tab === 'editor'} on:click={() => switchTab('editor')}>Editor</button>
-    {#if role === 'developer'}
-      <button data-arrow-item class:active={tab === 'formats'} on:click={() => switchTab('formats')}>Formats</button>
-    {/if}
-    <button data-arrow-item class:active={tab === 'references'} on:click={analyzeRefs}>References</button>
-    <button data-arrow-item class:active={tab === 'json'} on:click={() => switchTab('json')}>JSON</button>
-    <button data-arrow-item class:active={tab === 'sprites'} on:click={() => switchTab('sprites')}>Sprites</button>
-    <button data-arrow-item class:active={tab === 'issues'} class:has-badge={issueSummary.all} on:click={() => switchTab('issues')}>
-      <span>Issues</span>
-      {#if issueSummary.all}
-        <b class:error={issueSummary.error}>{issueSummary.all}</b>
-      {/if}
-    </button>
-    <button data-arrow-item class:active={tab === 'changes'} class:has-badge={staleState?.stale?.length} on:click={refreshChanges}>
-      <span>Changes</span>
-      {#if staleState?.stale?.length}
-        <b>{staleState.stale.length}</b>
-      {/if}
-    </button>
-    <button data-arrow-item class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Settings</button>
   </nav>
 
   {#if tab === 'home'}
     <section class="page-panel home-panel">
-      <div class="home-hero">
-        <div>
-          <h1>Lokate</h1>
-          <p>Open a localization workspace or resume one of your recent projects.</p>
-        </div>
-        <button class="primary" on:click={chooseWorkspace}>Browse workspace</button>
-      </div>
-
-      <div class="home-grid">
-        <section>
-          <h2>Open Workspace</h2>
-          <div class="home-open-row">
-            <input class="workspace" placeholder="D:\WS\lokate\example\6p08" bind:value={workspace} />
-            <button class="primary" on:click={() => openWorkspace()} disabled={!workspace}>Open</button>
+      {#if state}
+        <div class="home-hero workspace-hero">
+          <div>
+            <span class="eyebrow">Workspace overview</span>
+            <h1>{workspaceName()}</h1>
+            <p>Keep translations moving, resolve quality issues, and publish with confidence.</p>
           </div>
-        </section>
+          <div class="hero-actions">
+            <button class="primary" on:click={() => switchTab('editor')}>Continue {role === 'translator' ? 'translating' : 'editing'}</button>
+            <button on:click={refreshChanges}>Review changes</button>
+          </div>
+        </div>
 
-        <section>
-          <h2>Recent Workspaces</h2>
-          {#if recentWorkspaces.length}
-            <div class="recent-workspace-list">
-              {#each recentWorkspaces as recent}
-                <div class="recent-workspace-row">
-                  <button on:click={() => openWorkspace(recent)}>
-                    <strong>{recent.split(/[\\/]/).filter(Boolean).pop() || recent}</strong>
-                    <span>{recent}</span>
-                  </button>
-                  <button title="Remove from recent workspaces" on:click={() => forgetRecentWorkspace(recent)}>Remove</button>
-                </div>
-              {/each}
+        <div class="workspace-health" aria-label="Workspace status">
+          <button on:click={() => switchTab('editor')}>
+            <span>Languages</span>
+            <strong>{state.languages?.length || 0}</strong>
+            <small>{state.source_language || 'No source'} is the source</small>
+          </button>
+          <button on:click={() => switchTab('editor')}>
+            <span>String tables</span>
+            <strong>{sourceTables.length}</strong>
+            <small>{tables.reduce((total, table) => total + Number(table.rows || 0), 0)} total keys</small>
+          </button>
+          <button class:attention={issueSummary.all} on:click={() => switchTab('issues')}>
+            <span>Quality</span>
+            <strong>{issueSummary.all || 0}</strong>
+            <small>{issueSummary.all ? `${issueSummary.error || 0} errors need attention` : 'No known issues'}</small>
+          </button>
+          <button class:attention={staleState?.stale?.length} on:click={refreshChanges}>
+            <span>Review queue</span>
+            <strong>{staleState?.stale?.length || 0}</strong>
+            <small>{staleState ? 'stale translations' : 'Open review to scan'}</small>
+          </button>
+        </div>
+
+        <div class="home-grid workspace-home-grid">
+          <section class="next-steps">
+            <div class="section-heading">
+              <span class="eyebrow">Recommended workflow</span>
+              <h2>What would you like to do?</h2>
             </div>
-          {:else}
-            <div class="empty-state compact">
-              <strong>No recent workspaces</strong>
-              <p>Open a workspace once and it will appear here.</p>
+            <button class="goal-row primary-goal" on:click={() => switchTab('editor')}>
+              <span class="goal-number">1</span>
+              <span><strong>{role === 'translator' ? 'Translate strings' : 'Edit source strings'}</strong><small>Find a table, choose a key, and work in context.</small></span>
+              <b>Open</b>
+            </button>
+            <button class="goal-row" on:click={() => switchTab('issues')}>
+              <span class="goal-number">2</span>
+              <span><strong>Resolve quality issues</strong><small>Fix placeholders, missing values, and broken references.</small></span>
+              <b>{issueSummary.all || 'Check'}</b>
+            </button>
+            <button class="goal-row" on:click={refreshChanges}>
+              <span class="goal-number">3</span>
+              <span><strong>Review changes</strong><small>Compare edits, review AI drafts, and prepare a release.</small></span>
+              <b>{staleState?.stale?.length || 'Review'}</b>
+            </button>
+            {#if role === 'developer'}
+              <button class="goal-row" on:click={openPublishModal}>
+                <span class="goal-number">4</span>
+                <span><strong>Publish a release</strong><small>Create a versioned snapshot when the workspace is ready.</small></span>
+                <b>Publish</b>
+              </button>
+            {/if}
+          </section>
+
+          <section class="workspace-details">
+            <div class="section-heading">
+              <span class="eyebrow">Workspace</span>
+              <h2>Current project</h2>
             </div>
-          {/if}
-        </section>
-      </div>
+            <dl>
+              <div><dt>Location</dt><dd title={workspace}>{workspace}</dd></div>
+              <div><dt>Mode</dt><dd>{workspaceRoleLabel()}</dd></div>
+              <div><dt>Source language</dt><dd>{state.source_language || 'Not set'}</dd></div>
+            </dl>
+            <div class="workspace-detail-actions">
+              <button on:click={openCommandPalette}>Find anything</button>
+              <button on:click={() => switchTab('settings')}>Workspace settings</button>
+              <button on:click={chooseWorkspace}>Switch workspace</button>
+            </div>
+          </section>
+        </div>
+      {:else}
+        <div class="home-hero welcome-hero">
+          <div>
+            <span class="eyebrow">Localization workspace</span>
+            <h1>Ship every language with confidence.</h1>
+            <p>Open a Lokate workspace to edit strings, check quality, review changes, and publish releases.</p>
+          </div>
+          <button class="primary" on:click={chooseWorkspace}>Open a workspace</button>
+        </div>
+
+        <div class="getting-started-flow" aria-label="Lokate workflow">
+          <div><span>1</span><strong>Open</strong><small>Choose your localization workspace.</small></div>
+          <div><span>2</span><strong>Edit</strong><small>Translate strings with source context.</small></div>
+          <div><span>3</span><strong>Review</strong><small>Check issues and changed content.</small></div>
+          <div><span>4</span><strong>Publish</strong><small>Generate outputs and version a release.</small></div>
+        </div>
+
+        <div class="home-grid welcome-grid">
+          <section>
+            <div class="section-heading">
+              <span class="eyebrow">Open by path</span>
+              <h2>Workspace location</h2>
+            </div>
+            <div class="home-open-row">
+              <input class="workspace" aria-label="Workspace path" placeholder="D:\Projects\game\localization" bind:value={workspace} />
+              <button class="primary" on:click={() => openWorkspace()} disabled={!workspace}>Open</button>
+            </div>
+            <p class="supporting-copy">Choose a folder containing <code>language.json</code> and <code>loc.json</code>.</p>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <span class="eyebrow">Pick up where you left off</span>
+              <h2>Recent workspaces</h2>
+            </div>
+            {#if recentWorkspaces.length}
+              <div class="recent-workspace-list">
+                {#each recentWorkspaces as recent}
+                  <div class="recent-workspace-row">
+                    <button on:click={() => openWorkspace(recent)}>
+                      <strong>{recent.split(/[\\/]/).filter(Boolean).pop() || recent}</strong>
+                      <span>{recent}</span>
+                    </button>
+                    <button aria-label={`Remove ${recent.split(/[\\/]/).filter(Boolean).pop() || recent} from recent workspaces`} on:click={() => forgetRecentWorkspace(recent)}>Remove</button>
+                  </div>
+                {/each}
+              </div>
+            {:else}
+              <div class="empty-state compact">
+                <strong>No recent workspaces yet</strong>
+                <p>Your recently opened projects will appear here.</p>
+              </div>
+            {/if}
+          </section>
+        </div>
+      {/if}
     </section>
   {:else if tab === 'editor' || tab === 'formats'}
-    <section class="layout" style={layoutStyle}>
+    <section class="layout" class:formats-layout={tab === 'formats'} style={layoutStyle}>
+      {#if tab === 'formats'}
+        <div class="tool-header formats-tool-header">
+          <div>
+            <span class="eyebrow">Workspace tool</span>
+            <h1>Build reusable formats</h1>
+            <p>Create templates once, test their arguments, and reuse them across localized strings.</p>
+          </div>
+          <button class="primary" on:click={startCreateKey} disabled={!workspace || !selectedTable}>New format</button>
+        </div>
+      {/if}
       <aside>
         <div class="pane-title">
-          <span>{tab === 'formats' ? 'Format files' : 'Tables'}</span>
+          <span>{tab === 'formats' ? 'Format groups' : 'Tables'}</span>
           <em>{visibleTables.length}</em>
         </div>
         <div class="table-search">
-          <input bind:this={tableSearchInput} placeholder={tab === 'formats' ? 'Search format files, generators, output' : 'Search tables, source, output'} bind:value={tableQuery} />
+          <input bind:this={tableSearchInput} aria-label={tab === 'formats' ? 'Search format groups' : 'Search string tables'} placeholder={tab === 'formats' ? 'Find a format group' : 'Search tables, source, output'} bind:value={tableQuery} />
         </div>
         {#each tableCategories as group}
           <button class="category-title" on:click={() => toggleCategory(group.category)}>
@@ -6743,6 +6963,11 @@
               {/each}
             </div>
           {/if}
+        {:else}
+          <div class="empty-state compact pane-empty-state">
+            <strong>{tableQuery ? 'No matching tables' : tab === 'formats' ? 'No format groups yet' : 'No string tables yet'}</strong>
+            <p>{tableQuery ? 'Try a broader search.' : 'Open a workspace to browse its localization tables.'}</p>
+          </div>
         {/each}
       </aside>
 
@@ -6750,14 +6975,16 @@
 
       <section class="grid-pane">
         <div class="toolbar">
-          <input bind:this={rowSearchInput} placeholder="Search rows" bind:value={query} />
+          <input bind:this={rowSearchInput} aria-label={tab === 'formats' ? 'Search formats' : 'Search strings'} placeholder={tab === 'formats' ? 'Find a format' : 'Search rows'} bind:value={query} />
           <div class="language-pills language-picker" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
             {#each languages as language}
               <button data-arrow-item class:active={selectedLanguage === language} title={language} on:click={() => setSelectedLanguage(language)}>{languageShortName(language)}</button>
             {/each}
           </div>
           <span class="count">{filteredRows.length}/{rows.length}</span>
-          <button on:click={startCreateKey} disabled={!workspace || !selectedTable}>New</button>
+          {#if tab !== 'formats'}
+            <button on:click={startCreateKey} disabled={!workspace || !selectedTable}>New string</button>
+          {/if}
         </div>
         <div class="grid" role="listbox" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
           {#each filteredRows as row}
@@ -6769,6 +6996,11 @@
                 {/each}
               </span>
             </button>
+          {:else}
+            <div class="empty-state compact pane-empty-state">
+              <strong>{query ? 'No matching strings' : tab === 'formats' ? 'No formats to show' : 'No strings to show'}</strong>
+              <p>{query ? 'Try a different search term.' : selectedTable ? 'Create the first entry for this table.' : 'Choose a table to browse its strings.'}</p>
+            </div>
           {/each}
         </div>
       </section>
@@ -6777,12 +7009,14 @@
 
       <aside class="inspector">
         <div class="pane-title">
-          <span>Inspector</span>
+          <span>{tab === 'formats' ? 'Format details' : 'Translation details'}</span>
           {#if selectedRow}
             <div class="row-actions">
               <em>{isFormatTable ? 'format' : languageShortName(selectedLanguage)}</em>
               <button on:click={startEditRow} disabled={!canEditText}>Edit</button>
-              <button class="danger" on:click={deleteSelectedRow} disabled={!canEditStructure}>Delete</button>
+              {#if !isFormatTable}
+                <button class="danger" on:click={deleteSelectedRow} disabled={!canEditStructure}>Delete</button>
+              {/if}
             </div>
           {/if}
         </div>
@@ -6800,16 +7034,33 @@
               </label>
             {/if}
           </div>
-          <div class="table-info" role="button" tabindex="0" aria-label="Source file actions" on:click={(event) => activeTable && openTableContextMenu(event, activeTable)} on:keydown={handleTableInfoKeydown} on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
-            <span>{activeTable?.is_translator ? 'Source file' : 'Format file'}</span>
-            <code>{activeTable?.path || '-'}</code>
-            {#if activeTable?.output}
-              <span>Final output</span>
-              <code>{activeTable.output}</code>
-            {/if}
-          </div>
+          {#if isFormatTable}
+            <details class="inspector-details compact-details">
+              <summary><span>File and maintenance</span><small>Advanced</small></summary>
+              <div class="inspector-details-body">
+                <div class="table-info" role="button" tabindex="0" aria-label="Format file actions" on:click={(event) => activeTable && openTableContextMenu(event, activeTable)} on:keydown={handleTableInfoKeydown} on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
+                  <span>Format file</span>
+                  <code>{activeTable?.path || '-'}</code>
+                  {#if activeTable?.output}
+                    <span>Generated output</span>
+                    <code>{activeTable.output}</code>
+                  {/if}
+                </div>
+                <button class="danger" on:click={deleteSelectedRow} disabled={!canEditStructure}>Delete format</button>
+              </div>
+            </details>
+          {:else}
+            <div class="table-info" role="button" tabindex="0" aria-label="Source file actions" on:click={(event) => activeTable && openTableContextMenu(event, activeTable)} on:keydown={handleTableInfoKeydown} on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
+              <span>Source file</span>
+              <code>{activeTable?.path || '-'}</code>
+              {#if activeTable?.output}
+                <span>Final output</span>
+                <code>{activeTable.output}</code>
+              {/if}
+            </div>
+          {/if}
           <div class="field-label label-row">
-            <span>Source</span>
+            <span>{isFormatTable ? 'Template' : 'Source'}</span>
             {#if sourceHasReferences}
               <button on:click={startEditRow} disabled={!canEditText}>Edit source</button>
             {/if}
@@ -6822,7 +7073,7 @@
           </div>
 
           <div class="field-label label-row">
-            <span>Rendered</span>
+            <span>{isFormatTable ? 'Preview' : 'Rendered'}</span>
             <div class="rendered-controls">
               {#if stylizePreviewPair}
                 <div class="language-pills stylize-preview-toggle" role="toolbar" aria-label="Stylized preview" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
@@ -6847,7 +7098,7 @@
             {/each}
           </div>
 
-          <div class="field-label">Format</div>
+          <div class="field-label">{isFormatTable ? 'Test arguments' : 'Format'}</div>
           {#if isFormatTable || formatArgNames.length}
             <div class="format-panel">
               {#if formatArgNames.length}
@@ -6960,26 +7211,34 @@
             {/if}
           {/if}
 
-          <div class="field-label">Status</div>
-          <select bind:value={status}>
-            <option>Todo</option>
-            <option>In Progress</option>
-            <option>Done</option>
-            <option>Needs Context</option>
-            <option>Blocked</option>
-          </select>
-          <div class="field-label">Comment</div>
-          <textarea bind:value={comment}></textarea>
-          <div class="field-label">Context</div>
-          <textarea bind:value={context}></textarea>
+          <details class="inspector-details">
+            <summary>
+              <span>Workflow details</span>
+              <small>{status}</small>
+            </summary>
+            <div class="inspector-details-body">
+              <div class="field-label">Status</div>
+              <select bind:value={status}>
+                <option>Todo</option>
+                <option>In Progress</option>
+                <option>Done</option>
+                <option>Needs Context</option>
+                <option>Blocked</option>
+              </select>
+              <div class="field-label">Comment</div>
+              <textarea bind:value={comment}></textarea>
+              <div class="field-label">Context</div>
+              <textarea bind:value={context}></textarea>
+              <button on:click={saveWorkflow}>Save status and notes</button>
+            </div>
+          </details>
           <div class="actions">
-            <button class="primary" on:click={saveTranslation}>Save translation</button>
-            <button on:click={saveWorkflow}>Save status/comments</button>
+            <button class="primary" on:click={saveTranslation}>{isFormatTable ? 'Save format' : 'Save translation'}</button>
           </div>
         {:else}
           <div class="empty-state">
-            <strong>No row selected</strong>
-            <p>Select a row to edit translations, preview compiled output, and inspect references.</p>
+            <strong>{tab === 'formats' ? 'Choose a format to begin' : 'No string selected'}</strong>
+            <p>{tab === 'formats' ? 'Select a format from the middle list, or create a new reusable format.' : 'Select a string to edit its translation, preview the result, and inspect references.'}</p>
           </div>
         {/if}
       </aside>
@@ -6988,32 +7247,130 @@
     <section class="page-panel changes-panel">
       <div class="changes-toolbar">
         <div class="changes-titleline">
-          <h1>Changes</h1>
-          <div class="metric-strip">
-            <span><b>{staleState?.initialized ? 'ready' : 'new'}</b> history</span>
-            <span><b>{releaseDiffResult?.rows_changed || changeGridRows.length}</b> keys</span>
-            <span><b>{releaseDiffResult?.cells_changed || staleChangedCells.length}</b> cells</span>
-            <span><b>{staleState?.stale?.length || 0}</b> stale</span>
-            <span><b>{staleState?.missing?.length || 0}</b> missing</span>
-            <span><b>{changedPendingAiDrafts.length}</b> drafts</span>
+          <div>
+            <span class="eyebrow">Review and release</span>
+            <h1>Review</h1>
+            <p>Focus on content that needs a decision, then publish when it is ready.</p>
+          </div>
+          <div class="review-summary" aria-label="Review status">
+            <span class="review-state" class:ready={staleState?.initialized}>
+              <i aria-hidden="true"></i>
+              {staleState?.initialized ? 'History ready' : 'History setup needed'}
+            </span>
+            <span class="review-volume">
+              <strong>{releaseDiffResult?.rows_changed ?? changeGridRows.length}</strong> keys
+              <i aria-hidden="true">·</i>
+              <strong>{releaseDiffResult?.cells_changed ?? staleChangedCells.length}</strong> cells
+            </span>
+            {#if staleState?.stale?.length}
+              <span class="review-signal warning">{staleState.stale.length} stale</span>
+            {/if}
+            {#if staleState?.missing?.length}
+              <span class="review-signal warning">{staleState.missing.length} missing</span>
+            {/if}
+            {#if changedPendingAiDrafts.length}
+              <span class="review-signal">{changedPendingAiDrafts.length} draft{changedPendingAiDrafts.length === 1 ? '' : 's'}</span>
+            {/if}
           </div>
         </div>
         <div class="changes-actions">
-          <label class="release-picker">
-            <span>Release</span>
-            <select bind:value={selectedRelease} on:change={(event) => selectRelease(event.currentTarget.value)}>
-              <option value="">Working scan</option>
-              {#each releases as release}
-                <option value={release.version}>{release.version}</option>
-              {/each}
-            </select>
-          </label>
-          <button on:click={initHistory} disabled={!workspace}>Initialize</button>
-          <button on:click={updateScannedBaseline} disabled={!workspace || busy || !(changesSummary?.external_edits || changesSummary?.rows_changed)}>Update all baseline</button>
-          <button on:click={markSelectedCurrent} disabled={!workspace || busy || !selectedBaselineCells.length}>Update selected baseline {selectedBaselineCells.length || ''}</button>
-          <button on:click={generateAiForChangedStale} disabled={!workspace || busy || !staleChangedCells.length}>AI update {staleChangedCells.length || ''}</button>
-          <button on:click={generateAiForSelectedCells} disabled={!workspace || busy || !selectedAiCells.length}>AI selected {selectedAiCells.length || ''}</button>
-          <button class="primary" on:click={refreshChanges} disabled={!workspace}>Refresh</button>
+          {#if releases.length}
+            <label class="release-picker">
+              <span>Compare</span>
+              <select bind:value={selectedRelease} on:change={(event) => selectRelease(event.currentTarget.value)}>
+                <option value="">Working scan</option>
+                {#each releases as release}
+                  <option value={release.version}>{release.version}</option>
+                {/each}
+              </select>
+            </label>
+          {/if}
+          <button on:click={refreshChanges} disabled={!workspace}>Refresh</button>
+          <details class="review-activity" data-dropdown on:toggle={handleDropdownToggle}>
+            <summary>
+              Activity
+              {#if undoHistoryItems.length || keyHistoryState?.events?.length}
+                <span>{undoHistoryItems.length + (keyHistoryState?.events?.length || 0)}</span>
+              {/if}
+            </summary>
+            <div class="review-activity-panel">
+              <div class="review-activity-header">
+                <div>
+                  <strong>Review activity</strong>
+                  <span>Key history and reversible session edits</span>
+                </div>
+                <button on:click={refreshReviewActivity} disabled={!workspace}>Refresh</button>
+              </div>
+              <section>
+                <div class="review-activity-section-title">
+                  <div>
+                    <strong>Selected key</strong>
+                    <span>{activeDiffRow ? `${activeDiffRow.table}#${activeDiffRow.key}` : 'Choose a row to inspect its history'}</span>
+                  </div>
+                  {#if keyHistoryState?.events?.length}
+                    <b>{keyHistoryState.events.length}</b>
+                  {/if}
+                </div>
+                <div class="review-activity-list">
+                  {#each (keyHistoryState?.events || []).slice().reverse() as event}
+                    <div class="history-event">
+                      <strong>{event.event_type}</strong>
+                      <span>{event.occurred_at}</span>
+                      {#if event.language}<code>{event.language}</code>{/if}
+                      {#if event.note}<p>{event.note}</p>{/if}
+                    </div>
+                  {:else}
+                    <div class="empty-row">No key history to show yet.</div>
+                  {/each}
+                </div>
+              </section>
+              <section>
+                <div class="review-activity-section-title">
+                  <div>
+                    <strong>Session changes</strong>
+                    <span>{undoHistoryItems.length ? `${undoHistoryItems.length} reversible edit${undoHistoryItems.length === 1 ? '' : 's'}` : 'No edits in this session'}</span>
+                  </div>
+                  <div class="row-actions">
+                    {#if undoState.can_undo}
+                      <button on:click={() => performUndoRedo('undo')}>Undo</button>
+                    {/if}
+                    {#if undoState.can_redo}
+                      <button on:click={() => performUndoRedo('redo')}>Redo</button>
+                    {/if}
+                  </div>
+                </div>
+                <div class="review-activity-list">
+                  {#each undoHistoryItems as item}
+                    <div class="history-event session-history-event" class:redoable={item.state === 'redoable'}>
+                      <strong>{item.transaction.label}</strong>
+                      <span>{item.state === 'redoable' ? 'redo' : 'undo'} · {item.transaction.occurred_at}</span>
+                      {#if item.transaction.affected?.length}
+                        <p>{item.transaction.affected.slice(0, 4).map((affected) => affected.label).join(', ')}{item.transaction.affected.length > 4 ? ' …' : ''}</p>
+                      {/if}
+                    </div>
+                  {:else}
+                    <div class="empty-row">Your edits will appear here.</div>
+                  {/each}
+                </div>
+              </section>
+            </div>
+          </details>
+          {#if reviewHasMoreActions}
+            <details class="batch-actions" data-dropdown on:toggle={handleDropdownToggle}>
+              <summary>More</summary>
+              <div>
+                {#if !staleState?.initialized}
+                  <button on:click={initHistory} disabled={!workspace}>Initialize history</button>
+                {/if}
+                {#if reviewCanUpdateAll}
+                  <button on:click={updateScannedBaseline} disabled={!workspace || busy}>Update all baseline</button>
+                {/if}
+                {#if staleChangedCells.length}
+                  <button on:click={generateAiForChangedStale} disabled={!workspace || busy}>Request {staleChangedCells.length} AI update{staleChangedCells.length === 1 ? '' : 's'}</button>
+                {/if}
+              </div>
+            </details>
+          {/if}
         </div>
       </div>
 
@@ -7023,20 +7380,47 @@
             <strong>{selectedRelease ? `Diff vs ${selectedRelease}` : 'Working changes'}</strong>
             <span>{changeGridRows.length} key{changeGridRows.length === 1 ? '' : 's'} · {changeGridLanguages.length} language column{changeGridLanguages.length === 1 ? '' : 's'}</span>
           </div>
-          <div class="segmented compact-segmented" role="tablist" aria-label="Change mode">
-            <button class:active={changesMode === 'attention'} on:click={() => { changesMode = 'attention'; changeGridScrollTop = 0 }}>Needs attention</button>
-            <button class:active={changesMode === 'changed'} on:click={() => { changesMode = 'changed'; changeGridScrollTop = 0 }}>Changed content</button>
-            <button class:active={changesMode === 'release'} on:click={() => { changesMode = 'release'; changeGridScrollTop = 0 }} disabled={!selectedRelease}>Release diff</button>
-          </div>
-          <div class="row-actions">
-            <button on:click={clearChangeSelections} disabled={!selectedAiDrafts.length && !selectedAiCells.length && !selectedBaselineCells.length}>Clear</button>
-            <button on:click={generateAiForSelectedCells} disabled={busy || !selectedAiCells.length}>Request selected {selectedAiCells.length || ''}</button>
-            <button on:click={markSelectedCurrent} disabled={busy || !selectedBaselineCells.length}>Update selected baseline {selectedBaselineCells.length || ''}</button>
-            <button class="danger" on:click={() => rejectAiDrafts(selectedAiDrafts)} disabled={!selectedAiDrafts.length}>Discard selected {selectedAiDrafts.length || ''}</button>
-            <button on:click={() => keepAiDrafts(selectedAiDrafts)} disabled={!selectedAiDrafts.length}>Keep selected {selectedAiDrafts.length || ''}</button>
-            <button class="primary" on:click={() => keepAiDrafts(changedPendingAiDrafts)} disabled={!changedPendingAiDrafts.length}>Keep everything</button>
-          </div>
+          <label class="review-view-picker">
+            <span>View</span>
+            <select bind:value={changesMode} on:change={() => { changeGridScrollTop = 0 }}>
+              <option value="attention">Needs attention</option>
+              <option value="changed">Changed content</option>
+              <option value="release" disabled={!selectedRelease}>Release diff</option>
+            </select>
+          </label>
         </div>
+
+        {#if hasReviewSelection || changedPendingAiDrafts.length}
+          <div class="review-selection-bar">
+            <div class="review-selection-summary">
+              {#if hasReviewSelection}
+                <strong>Selected</strong>
+                {#if selectedAiDrafts.length}<span>{selectedAiDrafts.length} draft{selectedAiDrafts.length === 1 ? '' : 's'}</span>{/if}
+                {#if selectedAiCells.length}<span>{selectedAiCells.length} AI request{selectedAiCells.length === 1 ? '' : 's'}</span>{/if}
+                {#if selectedBaselineCells.length}<span>{selectedBaselineCells.length} baseline update{selectedBaselineCells.length === 1 ? '' : 's'}</span>{/if}
+              {:else}
+                <strong>{changedPendingAiDrafts.length} pending AI draft{changedPendingAiDrafts.length === 1 ? '' : 's'}</strong>
+              {/if}
+            </div>
+            <div class="row-actions">
+              {#if selectedAiCells.length}
+                <button class="primary" on:click={generateAiForSelectedCells}>Request selected</button>
+              {/if}
+              {#if selectedBaselineCells.length}
+                <button class="primary" on:click={markSelectedCurrent} disabled={busy}>Update selected baseline</button>
+              {/if}
+              {#if selectedAiDrafts.length}
+                <button class="primary" on:click={() => keepAiDrafts(selectedAiDrafts)}>Keep selected</button>
+                <button class="danger" on:click={() => rejectAiDrafts(selectedAiDrafts)}>Discard selected</button>
+              {:else if changedPendingAiDrafts.length}
+                <button class="primary" on:click={() => keepAiDrafts(changedPendingAiDrafts)}>Keep all drafts</button>
+              {/if}
+              {#if hasReviewSelection}
+                <button on:click={clearChangeSelections}>Clear selection</button>
+              {/if}
+            </div>
+          </div>
+        {/if}
 
         {#if !releases.length && !selectedRelease}
           <div class="compact-notice">No release snapshot yet. Publish creates the baseline; this grid is showing stale and missing cells for now.</div>
@@ -7085,8 +7469,10 @@
                     <span>{row.status} · {(row.cells || []).filter((cell) => cell.changed).length}/{changeGridLanguages.length} changed</span>
                     <div class="change-key-actions">
                       <button on:click|stopPropagation={() => openNavigationLocation({ table: row.table, key: row.key, language: sourceLanguage }, true)}>Open</button>
-                      <button on:click|stopPropagation={() => keepAiDrafts(draftsForRow(row))} disabled={!draftsForRow(row).length}>Keep row</button>
-                      <button class="danger" on:click|stopPropagation={() => rejectAiDrafts(draftsForRow(row))} disabled={!draftsForRow(row).length}>Discard row</button>
+                      {#if draftsForRow(row).length}
+                        <button on:click|stopPropagation={() => keepAiDrafts(draftsForRow(row))}>Keep row</button>
+                        <button class="danger" on:click|stopPropagation={() => rejectAiDrafts(draftsForRow(row))}>Discard row</button>
+                      {/if}
                     </div>
                   </div>
 
@@ -7171,63 +7557,31 @@
         </div>
       </div>
 
-      <details class="changes-details">
-        <summary>Selected key history <span>{keyHistoryState?.events?.length || 0}</span></summary>
-        {#if activeDiffRow}
-          <div class="row-actions history-actions">
-            <button on:click={() => refreshKeyHistoryFor(activeDiffRow.table, activeDiffRow.key)}>Refresh {activeDiffRow.table}#{activeDiffRow.key}</button>
-          </div>
-        {/if}
-        <div class="asset-list compact-list">
-          {#each (keyHistoryState?.events || []).slice().reverse() as event}
-            <div class="history-event">
-              <strong>{event.event_type}</strong>
-              <span>{event.occurred_at}</span>
-              {#if event.language}<code>{event.language}</code>{/if}
-              {#if event.note}<p>{event.note}</p>{/if}
-            </div>
-          {:else}
-            <div class="empty-row">Select a grid row to inspect its history.</div>
-          {/each}
-        </div>
-      </details>
-      <details class="changes-details session-history" open>
-        <summary>Session undo history <span>{undoHistoryItems.length}</span></summary>
-        <div class="row-actions history-actions">
-          <button on:click={() => performUndoRedo('undo')} disabled={!undoState.can_undo}>Undo</button>
-          <button on:click={() => performUndoRedo('redo')} disabled={!undoState.can_redo}>Redo</button>
-          <button on:click={refreshUndoState} disabled={!workspace}>Refresh</button>
-        </div>
-        <div class="asset-list compact-list">
-          {#each undoHistoryItems as item}
-            <div class="history-event session-history-event" class:redoable={item.state === 'redoable'}>
-              <strong>{item.transaction.label}</strong>
-              <span>{item.state === 'redoable' ? 'redo' : 'undo'} · {item.transaction.occurred_at}</span>
-              {#if item.transaction.affected?.length}
-                <p>{item.transaction.affected.slice(0, 4).map((affected) => affected.label).join(', ')}{item.transaction.affected.length > 4 ? ' ...' : ''}</p>
-              {/if}
-            </div>
-          {:else}
-            <div class="empty-row">No edits in this app session yet.</div>
-          {/each}
-        </div>
-      </details>
     </section>
   {:else if tab === 'json'}
-    <section class="panel asset-panel">
-      <div class="panel-header">
+    <section class="panel asset-panel tool-panel">
+      <div class="tool-header">
         <div>
-          <h2>JSON</h2>
-          <p>Edit JSON reference files from `ref.json` with explicit save and backups.</p>
+          <span class="eyebrow">Workspace tool</span>
+          <h1>Edit reference data</h1>
+          <p>Update structured values that localized strings reuse.</p>
         </div>
-        <div class="row-actions">
-          <button on:click={revertJsonDraft} disabled={!jsonDirty}>Revert</button>
-          <button class="primary" on:click={saveJsonDraft} disabled={!jsonDirty || !selectedJsonKey || !jsonParseResult.ok}>Save</button>
+        <div class="tool-primary-actions">
+          {#if selectedJsonKey}
+            <span class="tool-status" class:warning={jsonDirty && jsonParseResult.ok} class:error={!jsonParseResult.ok}>
+              {jsonParseResult.ok ? (jsonDirty ? 'Unsaved changes' : 'Saved') : 'Fix JSON errors'}
+            </span>
+          {/if}
+          <button class="primary" on:click={saveJsonDraft} disabled={!jsonDirty || !selectedJsonKey || !jsonParseResult.ok}>Save changes</button>
         </div>
       </div>
       <div class="asset-layout">
         <aside class="asset-sidebar">
-          <input bind:this={jsonFileSearchInput} placeholder="Search JSON files" bind:value={jsonSearch} />
+          <div class="tool-section-heading">
+            <div><strong>Reference files</strong><small>Choose a file to edit</small></div>
+            <span>{filteredJsonFiles.length}</span>
+          </div>
+          <input bind:this={jsonFileSearchInput} placeholder="Find a reference file" bind:value={jsonSearch} />
           <div class="asset-list" role="listbox" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
             {#each filteredJsonFiles as file}
               <button data-arrow-item class:active={selectedJsonKey === file.key} on:click={() => selectJsonFile(file, [], true)}>
@@ -7235,22 +7589,35 @@
                 <small>{file.path}</small>
               </button>
             {:else}
-              <div class="empty-row">No JSON files.</div>
+              <div class="empty-row">{jsonSearch ? 'No reference files match this search.' : 'This workspace has no reference files.'}</div>
             {/each}
           </div>
         </aside>
         <section class="asset-main">
           {#if selectedJsonFile}
+            <div class="tool-work-heading">
+              <div>
+                <span class="eyebrow">Editing file</span>
+                <strong>{selectedJsonFile.key}</strong>
+                <small>{selectedJsonFile.path}</small>
+              </div>
+              <details class="tool-overflow" data-dropdown on:toggle={handleDropdownToggle}>
+                <summary>Advanced</summary>
+                <div>
+                  <button on:click={revertJsonDraft} disabled={!jsonDirty}>Discard unsaved changes</button>
+                </div>
+              </details>
+            </div>
             <div class="asset-toolbar json-search-toolbar" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-              <input bind:this={jsonTextSearchInput} placeholder="Search in JSON" value={jsonPathSearch} on:input={handleJsonSearchInput} on:keydown={(event) => { if (event.key === 'Enter') { event.preventDefault(); goJsonSearch(event.shiftKey ? -1 : 1) } }} />
-              <button data-arrow-item on:click={() => goJsonSearch(-1)} disabled={!jsonSearchMatches.length}>Prev</button>
+              <input bind:this={jsonTextSearchInput} placeholder="Find text or a data path" value={jsonPathSearch} on:input={handleJsonSearchInput} on:keydown={(event) => { if (event.key === 'Enter') { event.preventDefault(); goJsonSearch(event.shiftKey ? -1 : 1) } }} />
+              <button data-arrow-item on:click={() => goJsonSearch(-1)} disabled={!jsonSearchMatches.length}>Previous</button>
               <button data-arrow-item on:click={() => goJsonSearch(1)} disabled={!jsonSearchMatches.length}>Next</button>
-              <span class:dirty={jsonDirty} class:error={!jsonParseResult.ok}>{jsonParseResult.ok ? (jsonDirty ? 'dirty' : 'saved') : 'invalid json'}</span>
+              <span>{jsonSearchMatches.length ? `${jsonSearchMatchIndex + 1} of ${jsonSearchMatches.length}` : 'No matches'}</span>
             </div>
             <div class="json-document" aria-label="JSON document editor">
               <div class="json-document-title">
                 <code>{selectedJsonFile.key}</code>
-                <span>{selectedJsonFile.path} · {jsonLineCount} line{jsonLineCount === 1 ? '' : 's'}</span>
+                <span>{jsonLineCount} line{jsonLineCount === 1 ? '' : 's'}</span>
               </div>
               <div class="json-code-editor">
                 <div class="json-line-numbers" aria-hidden="true">
@@ -7276,25 +7643,30 @@
             {/if}
           {:else}
             <div class="empty-state">
-              <strong>No JSON file selected</strong>
-              <p>Open a workspace with `ref.json` entries.</p>
+              <strong>Choose a reference file</strong>
+              <p>Select a file from the left to view and edit its structured values.</p>
             </div>
           {/if}
         </section>
       </div>
     </section>
   {:else if tab === 'sprites'}
-    <section class="panel asset-panel">
-      <div class="panel-header">
+    <section class="panel asset-panel tool-panel">
+      <div class="tool-header">
         <div>
-          <h2>Sprites</h2>
-          <p>Browse every rendered sprite with its name and size.</p>
+          <span class="eyebrow">Workspace tool</span>
+          <h1>Find an inline sprite</h1>
+          <p>Preview an asset, then copy its tag into a localized string.</p>
         </div>
+        <button class="primary" on:click={() => copyTextFromMenu(`<sprite name="${selectedSprite?.name}">`, `Copied sprite tag for ${selectedSprite?.name}`)} disabled={!selectedSprite}>Copy sprite tag</button>
       </div>
       <div class="sprite-browser">
-        <div class="asset-toolbar" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-          <input bind:this={spriteSearchInput} placeholder="Search sprites" bind:value={spriteSearch} />
-          <span>{filteredSprites.length} sprite{filteredSprites.length === 1 ? '' : 's'}</span>
+        <div class="tool-search-bar" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+          <label>
+            <span>Sprite name</span>
+            <input bind:this={spriteSearchInput} placeholder="Find a sprite by name" bind:value={spriteSearch} />
+          </label>
+          <span>{filteredSprites.length} result{filteredSprites.length === 1 ? '' : 's'}</span>
         </div>
         <div class="sprite-layout">
           <div class="sprite-grid" role="listbox" tabindex="-1" aria-label="Sprites grid" on:keydown={handleArrowScopeKeydown}>
@@ -7306,27 +7678,38 @@
               </button>
             {:else}
               <div class="empty-state">
-                <strong>No sprites found</strong>
-                <p>Try a different search term.</p>
+                <strong>{spriteSearch ? 'No matching sprites' : 'No sprites configured'}</strong>
+                <p>{spriteSearch ? 'Try a shorter name or clear the search.' : 'Add a sprite sheet to this workspace to browse inline assets here.'}</p>
               </div>
             {/each}
           </div>
           <aside class="sprite-inspector">
           {#if selectedSprite}
             <div class="sprite-detail">
-              <div class="sprite-large" style={spritePreviewStyle(selectedSprite, 180)}></div>
-              <div class="table-info">
-                <span>Name</span><code>{selectedSprite.name}</code>
-                <span>Sheet</span><code>{selectedSprite.sheet_path}</code>
-                <span>Image</span><code>{selectedSprite.image_path}</code>
-                <span>Rect</span><code>x {selectedSprite.x}, y {selectedSprite.y}, w {selectedSprite.width}, h {selectedSprite.height}</code>
-                <span>Sheet size</span><code>{selectedSprite.sheet_width} x {selectedSprite.sheet_height}</code>
+              <div class="tool-work-heading">
+                <div>
+                  <span class="eyebrow">Selected sprite</span>
+                  <strong>{selectedSprite.name}</strong>
+                  <small>{selectedSprite.width} × {selectedSprite.height} pixels</small>
+                </div>
               </div>
+              <div class="sprite-large" style={spritePreviewStyle(selectedSprite, 180)}></div>
+              <code class="sprite-tag-preview">{`<sprite name="${selectedSprite.name}">`}</code>
+              <details class="tool-advanced-block">
+                <summary>Technical details</summary>
+                <div class="table-info">
+                  <span>Sprite sheet</span><code>{selectedSprite.sheet_path}</code>
+                  <span>Image file</span><code>{selectedSprite.image_path}</code>
+                  <span>Position</span><code>x {selectedSprite.x}, y {selectedSprite.y}</code>
+                  <span>Sprite size</span><code>{selectedSprite.width} × {selectedSprite.height}</code>
+                  <span>Sheet size</span><code>{selectedSprite.sheet_width} × {selectedSprite.sheet_height}</code>
+                </div>
+              </details>
             </div>
           {:else}
             <div class="empty-state">
-              <strong>No sprite selected</strong>
-              <p>Select a sprite from the sheet list.</p>
+              <strong>Choose a sprite to preview</strong>
+              <p>Select a card to see the full asset and copy its inline tag.</p>
             </div>
           {/if}
           </aside>
@@ -7334,45 +7717,58 @@
       </div>
     </section>
   {:else if tab === 'references'}
-    <section class="panel">
-      <div class="panel-header">
+    <section class="panel tool-panel references-tool-panel">
+      <div class="tool-header">
         <div>
-          <h2>References</h2>
-          <p>Inspect one key at a time: direct links, reverse links, recursive links, and broken references.</p>
-        </div>
-        <div class="row-actions">
-          <button on:click={() => selectedRow && loadReferenceDetails({ table: selectedTable, key: selectedRow.key })} disabled={!selectedRow}>Use current key</button>
-          <button class="primary" on:click={analyzeRefs} disabled={!workspace}>Refresh</button>
+          <span class="eyebrow">Workspace tool</span>
+          <h1>Trace a string’s connections</h1>
+          <p>See what a string uses, where it is reused, and whether any link is broken.</p>
         </div>
       </div>
-      <div class="reference-picker">
-        <div class="combo" data-input-layer={referenceKeyOpen ? 'referenceKey' : 'app'} role="presentation" on:keydown={handleReferenceKeyKeydown} on:click|stopPropagation>
-          <input bind:this={referenceSearchInput} bind:value={referenceKeyInput} on:focus={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} on:input={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} placeholder="table#key" />
-          {#if referenceKeyOpen}
-            <div class="combo-menu">
-              {#each referenceKeyOptions as item, index}
-                <button class:active={index === referenceKeyIndex} on:mouseenter={() => (referenceKeyIndex = index)} on:click={() => chooseReferenceKeyOption(item)}>
-                  <strong>{item.label}</strong>
-                  <span>{comboPreviewValue(item)}</span>
-                </button>
-              {:else}
-                <div class="combo-empty">No keys found</div>
-              {/each}
-            </div>
-          {/if}
+      <div class="tool-query-card">
+        <label for="reference-key-input">
+          <span>String to inspect</span>
+          <small>Search by table or key</small>
+        </label>
+        <div class="reference-picker">
+          <div class="combo" data-input-layer={referenceKeyOpen ? 'referenceKey' : 'app'} role="presentation" on:keydown={handleReferenceKeyKeydown} on:click|stopPropagation>
+            <input id="reference-key-input" bind:this={referenceSearchInput} bind:value={referenceKeyInput} on:focus={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} on:input={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} placeholder="Find a string, for example menu#start" />
+            {#if referenceKeyOpen}
+              <div class="combo-menu">
+                {#each referenceKeyOptions as item, index}
+                  <button class:active={index === referenceKeyIndex} on:mouseenter={() => (referenceKeyIndex = index)} on:click={() => chooseReferenceKeyOption(item)}>
+                    <strong>{item.label}</strong>
+                    <span>{comboPreviewValue(item)}</span>
+                  </button>
+                {:else}
+                  <div class="combo-empty">No matching strings</div>
+                {/each}
+              </div>
+            {/if}
+          </div>
+          <button on:click={() => selectedRow && loadReferenceDetails({ table: selectedTable, key: selectedRow.key })} disabled={!selectedRow}>Use current string</button>
+          <button class="primary" on:click={() => loadReferenceDetails(parseSourceRef(referenceKeyInput))} disabled={!workspace || !referenceKeyInput.trim()}>Inspect connections</button>
         </div>
-        <button on:click={() => loadReferenceDetails(parseSourceRef(referenceKeyInput))} disabled={!workspace || !referenceKeyInput.trim()}>Inspect</button>
+        <details class="tool-advanced-inline">
+          <summary>Advanced</summary>
+          <button on:click={analyzeRefs} disabled={!workspace}>Refresh reference index</button>
+        </details>
       </div>
       {#if rowRefs}
-        <div class="dashboard-cards">
-          <div><strong>{rowRefs.outgoing.length}</strong><span>References</span></div>
-          <div><strong>{rowRefs.incoming.length}</strong><span>Referenced by</span></div>
-          <div><strong>{rowRefs.transitive_outgoing.length}</strong><span>Recursive out</span></div>
-          <div><strong>{rowRefs.broken.length}</strong><span>Broken</span></div>
+        <div class="reference-result-heading">
+          <div>
+            <span class="eyebrow">Connection summary</span>
+            <h2>{rowRefs.key}</h2>
+          </div>
+          <div class="reference-summary">
+            <span><b>{rowRefs.outgoing.length}</b> uses</span>
+            <span><b>{rowRefs.incoming.length}</b> used by</span>
+            <span class:bad={rowRefs.broken.length}><b>{rowRefs.broken.length}</b> broken</span>
+          </div>
         </div>
         <div class="dashboard-grid reference-grid">
           <section>
-            <h3>References</h3>
+            <h3>Uses <span>{rowRefs.outgoing.length}</span></h3>
             {#each rowRefs.outgoing as edge}
               <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'outgoing')} disabled={!edgeTargetRef(edge)}>
                 <code>{edgeLabel(edge)}</code>
@@ -7384,7 +7780,7 @@
             {/each}
           </section>
           <section>
-            <h3>Referenced by</h3>
+            <h3>Used by <span>{rowRefs.incoming.length}</span></h3>
             {#each rowRefs.incoming as edge}
               <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'incoming')}>
                 <code>{edgeFromLabel(edge)}</code>
@@ -7395,39 +7791,44 @@
               <div class="empty-row">No keys reference this key.</div>
             {/each}
           </section>
-          <section>
-            <h3>Recursive references</h3>
-            {#each rowRefs.transitive_outgoing as edge}
-              <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'outgoing')} disabled={!edgeTargetRef(edge)}>
-                <code>{edgeLabel(edge)}</code>
-                <span>{edgeFromLabel(edge)}</span>
-                <em>{edge.status}</em>
-              </button>
-            {:else}
-              <div class="empty-row">No recursive outgoing CSV references.</div>
-            {/each}
-          </section>
-          <section>
-            <h3>Recursive referenced by</h3>
-            {#each rowRefs.transitive_incoming as edge}
-              <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'incoming')}>
-                <code>{edgeFromLabel(edge)}</code>
-                <span>{edge.raw_text}</span>
-                <em>{edge.status}</em>
-              </button>
-            {:else}
-              <div class="empty-row">No recursive incoming CSV references.</div>
-            {/each}
-          </section>
         </div>
-        <div class="field-label">Open in editor</div>
         <div class="reference-open-actions">
-          <button on:click={() => openNavigationLocation(referenceFocus, true)} disabled={!referenceFocus}>Open selected key</button>
+          <button on:click={() => openNavigationLocation(referenceFocus, true)} disabled={!referenceFocus}>Open selected string</button>
         </div>
+        <details class="tool-advanced-block reference-recursive-details">
+          <summary>Recursive paths <span>{rowRefs.transitive_outgoing.length + rowRefs.transitive_incoming.length}</span></summary>
+          <p>Explore indirect connections across multiple strings.</p>
+          <div class="dashboard-grid reference-grid">
+            <section>
+              <h3>Indirectly uses <span>{rowRefs.transitive_outgoing.length}</span></h3>
+              {#each rowRefs.transitive_outgoing as edge}
+                <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'outgoing')} disabled={!edgeTargetRef(edge)}>
+                  <code>{edgeLabel(edge)}</code>
+                  <span>{edgeFromLabel(edge)}</span>
+                  <em>{edge.status}</em>
+                </button>
+              {:else}
+                <div class="empty-row">No indirect outgoing connections.</div>
+              {/each}
+            </section>
+            <section>
+              <h3>Indirectly used by <span>{rowRefs.transitive_incoming.length}</span></h3>
+              {#each rowRefs.transitive_incoming as edge}
+                <button class="dashboard-row reference-row" class:bad={edge.status !== 'ok'} on:click={() => inspectReferenceEdge(edge, 'incoming')}>
+                  <code>{edgeFromLabel(edge)}</code>
+                  <span>{edge.raw_text}</span>
+                  <em>{edge.status}</em>
+                </button>
+              {:else}
+                <div class="empty-row">No indirect incoming connections.</div>
+              {/each}
+            </section>
+          </div>
+        </details>
       {:else}
         <div class="empty-state">
-          <strong>No key selected</strong>
-          <p>Select a key above or use the current editor key.</p>
+          <strong>Choose a string to inspect</strong>
+          <p>Search above or use the string currently selected in the editor.</p>
         </div>
       {/if}
     </section>
@@ -7435,8 +7836,9 @@
     <section class="panel">
       <div class="panel-header">
         <div>
-          <h2>Issues</h2>
-          <p>Validation issues grouped by the context you care about. Unused keys are ignored.</p>
+          <span class="eyebrow">Quality</span>
+          <h1>Issues to resolve</h1>
+          <p>Fix problems that can block a clean localization build. Unused keys are ignored.</p>
         </div>
         <div class="row-actions">
           <button on:click={() => previewIssueQuickFixSelection()} disabled={!selectedQuickFixableIssues.length}>Quick fix selected {selectedQuickFixableIssues.length || ''}</button>
@@ -7462,14 +7864,14 @@
         </div>
       </div>
       <div class="issue-toolbar">
-        <input bind:this={issueSearchInput} placeholder="Search code, message, table, key, language, file" bind:value={issueSearch} />
-        <select bind:value={issueGroupBy}>
+        <input bind:this={issueSearchInput} aria-label="Search quality issues" placeholder="Search code, message, table, key, language, file" bind:value={issueSearch} />
+        <select aria-label="Group quality issues" bind:value={issueGroupBy}>
           <option value="severity">Group by severity</option>
           <option value="code">Group by code</option>
           <option value="location">Group by file/table</option>
           <option value="language">Group by language</option>
         </select>
-        <select bind:value={issueSort}>
+        <select aria-label="Sort quality issues" bind:value={issueSort}>
           <option value="severity">Sort severity</option>
           <option value="code">Sort code</option>
           <option value="table">Sort table</option>
@@ -7540,8 +7942,9 @@
     <section class="panel settings-panel">
       <div class="panel-header">
         <div>
-          <h2>Settings</h2>
-          <p>Configure workspace-local AI credentials, app preferences, and localization styles.</p>
+          <span class="eyebrow">Workspace preferences</span>
+          <h1>Settings</h1>
+          <p>Configure assistance, workspace conventions, and the interface.</p>
         </div>
         <div class="row-actions">
           <button on:click={loadAppSettings} disabled={!workspace}>Reload</button>
@@ -7551,6 +7954,7 @@
 
       <div class="settings-layout">
         <aside class="settings-sidebar">
+          <span class="settings-group-label">AI assistance</span>
           <button class:active={settingsCategory === 'ai'} on:click={() => settingsCategory = 'ai'}>
             <strong>AI</strong>
             <small>Provider, sign-in, model</small>
@@ -7563,17 +7967,19 @@
             <strong>Game Context</strong>
             <small>Tone, lore, rules for AI</small>
           </button>
+          <span class="settings-group-label">Workspace conventions</span>
           <button class:active={settingsCategory === 'aliases'} on:click={() => settingsCategory = 'aliases'}>
             <strong>Aliases</strong>
             <small>Fast reference shortcuts</small>
           </button>
-          <button class:active={settingsCategory === 'appearance'} on:click={() => settingsCategory = 'appearance'}>
-            <strong>Appearance</strong>
-            <small>Theme and local UI options</small>
-          </button>
           <button class:active={settingsCategory === 'styles'} on:click={() => settingsCategory = 'styles'}>
             <strong>Styles</strong>
             <small>Game rich-text style definitions</small>
+          </button>
+          <span class="settings-group-label">Interface</span>
+          <button class:active={settingsCategory === 'appearance'} on:click={() => settingsCategory = 'appearance'}>
+            <strong>Appearance</strong>
+            <small>Theme and local UI options</small>
           </button>
         </aside>
 

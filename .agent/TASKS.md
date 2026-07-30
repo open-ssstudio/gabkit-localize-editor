@@ -14,10 +14,16 @@ under `.agent/tasks/`.
 | 006 | Done | Codex | `feature/add-ai-sign-in` | `.agent/tasks/task-006-chatgpt-subscription-provider.md` | See `.agent/handoffs/2026-07-29-task-006-chatgpt-subscription-provider.md`. |
 | 007 | Done | Codex | `feature/add-ai-sign-in` | `.agent/tasks/task-007-ai-operation-overlay.md` | See `.agent/handoffs/2026-07-29-task-007-ai-operation-overlay.md`. |
 | 008 | Done | Codex | current workspace | `.agent/tasks/task-008-format-value-groups.md` | See `.agent/handoffs/2026-07-29-task-008-format-value-groups.md`. |
+| 009 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-009-progressive-mastery-redesign.md` | See `.agent/handoffs/2026-07-29-task-009-progressive-mastery-redesign.md`. |
+| 010 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-010-tool-tab-redesign.md` | See `.agent/handoffs/2026-07-29-task-010-tool-tab-redesign.md`. |
+| 011 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-011-studio-theme-polish.md` | See `.agent/handoffs/2026-07-29-task-011-studio-theme-polish.md`. |
+| 012 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-012-production-ui-refinement.md` | See `.agent/handoffs/2026-07-30-task-012-production-ui-refinement.md`. |
+| 013 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-013-review-workspace-refinement.md` | See `.agent/handoffs/2026-07-30-task-013-review-workspace-refinement.md`. |
+| 014 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-014-lower-primary-navigation.md` | See `.agent/handoffs/2026-07-30-task-014-lower-primary-navigation.md`. |
 
 ## Next Task Number
 
-Use `009` for the next real task.
+Use `015` for the next real task.
 
 ## Update Rules
 
