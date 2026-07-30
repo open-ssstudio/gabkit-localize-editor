@@ -38,6 +38,30 @@ pub struct FileMetadata {
     pub style: String,
     #[serde(default, rename = "istranslator")]
     pub is_translator: bool,
+    #[serde(default)]
+    pub linkable: Option<LinkableMetadata>,
+    #[serde(default, rename = "linkSource")]
+    pub link_source: Option<LinkSourceMetadata>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct LinkableMetadata {
+    #[serde(rename = "type")]
+    pub element_type: String,
+    #[serde(default = "default_link_id_source", rename = "idSource")]
+    pub id_source: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct LinkSourceMetadata {
+    #[serde(rename = "type")]
+    pub element_type: String,
+    #[serde(rename = "idPattern")]
+    pub id_pattern: String,
+}
+
+fn default_link_id_source() -> String {
+    "key".to_string()
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -366,6 +390,8 @@ fn normalize_metadata_path(path: &str) -> String {
 }
 
 fn table_alias_signature(metadata: &FileMetadata) -> String {
+    let linkable = serde_json::to_string(&metadata.linkable).unwrap_or_default();
+    let link_source = serde_json::to_string(&metadata.link_source).unwrap_or_default();
     [
         normalize_metadata_path(&metadata.path),
         metadata.is_translator.to_string(),
@@ -373,6 +399,8 @@ fn table_alias_signature(metadata: &FileMetadata) -> String {
         normalize_metadata_path(&metadata.keyword),
         metadata.style.to_lowercase(),
         metadata.stylize.to_string(),
+        linkable,
+        link_source,
     ]
     .join("|")
 }

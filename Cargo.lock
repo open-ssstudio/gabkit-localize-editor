@@ -2080,6 +2080,7 @@ dependencies = [
  "anyhow",
  "chrono",
  "csv",
+ "regex",
  "serde",
  "serde_json",
  "sha2",

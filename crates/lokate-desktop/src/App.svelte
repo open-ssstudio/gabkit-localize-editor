@@ -2785,8 +2785,12 @@
     const shouldIgnoreErrors = ignoreErrors === true
     await run(async () => {
       const result = await invoke('generate_workspace', { path: workspace, ignoreErrors: shouldIgnoreErrors })
-      const warningText = result.warnings?.length ? ` ${result.warnings.length} validation warning(s) ignored.` : ''
-      log = `Generated ${result.generated_files.length} file(s).${warningText}`
+      const generatedFiles = result.generated_files || []
+      const linkCount = generatedFiles.filter((file) => file.kind === 'link_manifest').length
+      const csharpCount = generatedFiles.filter((file) => file.kind === 'link_csharp').length
+      const localizationCount = generatedFiles.filter((file) => file.kind === 'localization').length
+      const warningText = result.warnings?.length ? ` ${result.warnings.length} warning(s).` : ''
+      log = `Generated ${localizationCount} localization file(s), ${linkCount} link manifest(s), and ${csharpCount} C# link file(s).${warningText}`
       if (shouldIgnoreErrors) {
         const report = await invoke('validate_workspace', { path: workspace })
         state = { ...state, validation: report }

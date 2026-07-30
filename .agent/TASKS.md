@@ -11,6 +11,8 @@ under `.agent/tasks/`.
 | 003 | Done | Codex | `codex/visual-refactor-high-contrast` | `.agent/tasks/task-003-visual-system-refactor.md` | See `.agent/handoffs/2026-05-20-task-003-visual-system-refactor.md`. |
 | 004 | Done | Codex | current workspace | `.agent/tasks/task-004-ci-windows-gnu-resource.md` | See `.agent/handoffs/2026-05-20-task-004-ci-windows-gnu-resource.md`. |
 | 005 | Done | Codex | `codex/changes-content-hashing` | `.agent/tasks/task-005-changes-content-baseline.md` | See `.agent/handoffs/2026-05-21-task-005-changes-content-baseline.md`. |
+
+
 | 006 | Done | Codex | `feature/add-ai-sign-in` | `.agent/tasks/task-006-chatgpt-subscription-provider.md` | See `.agent/handoffs/2026-07-29-task-006-chatgpt-subscription-provider.md`. |
 | 007 | Done | Codex | `feature/add-ai-sign-in` | `.agent/tasks/task-007-ai-operation-overlay.md` | See `.agent/handoffs/2026-07-29-task-007-ai-operation-overlay.md`. |
 | 008 | Done | Codex | current workspace | `.agent/tasks/task-008-format-value-groups.md` | See `.agent/handoffs/2026-07-29-task-008-format-value-groups.md`. |
@@ -20,10 +22,12 @@ under `.agent/tasks/`.
 | 012 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-012-production-ui-refinement.md` | See `.agent/handoffs/2026-07-30-task-012-production-ui-refinement.md`. |
 | 013 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-013-review-workspace-refinement.md` | See `.agent/handoffs/2026-07-30-task-013-review-workspace-refinement.md`. |
 | 014 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-014-lower-primary-navigation.md` | See `.agent/handoffs/2026-07-30-task-014-lower-primary-navigation.md`. |
+| 015 | Done | Codex | current workspace | `.agent/tasks/task-015-normalized-link-manifests.md` | See `.agent/handoffs/2026-07-24-task-015-normalized-link-manifests.md`. |
+| 016 | Done | Codex | current workspace | `.agent/tasks/task-016-link-csharp-codegen.md` | See `.agent/handoffs/2026-07-27-task-016-link-csharp-codegen.md`. |
 
 ## Next Task Number
 
-Use `015` for the next real task.
+Use `017` for the next real task.
 
 ## Update Rules
 

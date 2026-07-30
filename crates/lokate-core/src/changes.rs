@@ -288,7 +288,11 @@ pub fn build_changes_summary(
             .flat_map(|table| table.rows.values())
             .any(|row| row.cells.contains_key("format"))
     {
-        if !summary.languages.iter().any(|language| language == "format") {
+        if !summary
+            .languages
+            .iter()
+            .any(|language| language == "format")
+        {
             summary.languages.push("format".to_string());
         }
     }
@@ -441,7 +445,9 @@ pub fn reconcile_changes(
                     entry,
                     &language,
                     &current_row.source_revision,
-                    current_cell.map(|cell| cell.value_hash.clone()).unwrap_or_default(),
+                    current_cell
+                        .map(|cell| cell.value_hash.clone())
+                        .unwrap_or_default(),
                     if mode == "all_current" {
                         "external_mark_current"
                     } else if ambiguous {
@@ -492,7 +498,9 @@ pub fn reconcile_changes(
 }
 
 pub fn content_index_path(root: &Path) -> PathBuf {
-    root.join(".lokate").join("history").join("content_index.json")
+    root.join(".lokate")
+        .join("history")
+        .join("content_index.json")
 }
 
 pub fn content_values_dir(root: &Path) -> PathBuf {
@@ -690,30 +698,37 @@ fn write_partial_content_baseline(
             .get(&table_key)
             .map(|table| table.table_hash.clone())
             .unwrap_or_else(|| current_table_hash.clone());
-        let baseline_table = next
-            .tables
-            .entry(table_key.clone())
-            .or_insert_with(|| TableContentIndex {
-                table: table_key.clone(),
-                path: current.tables.get(&table_key).and_then(|table| table.path.clone()),
-                table_hash: String::new(),
-                rows: BTreeMap::new(),
-            });
+        let baseline_table =
+            next.tables
+                .entry(table_key.clone())
+                .or_insert_with(|| TableContentIndex {
+                    table: table_key.clone(),
+                    path: current
+                        .tables
+                        .get(&table_key)
+                        .and_then(|table| table.path.clone()),
+                    table_hash: String::new(),
+                    rows: BTreeMap::new(),
+                });
         baseline_table.table = table_key.clone();
-        baseline_table.path = current.tables.get(&table_key).and_then(|table| table.path.clone());
-        let baseline_row = baseline_table
-            .rows
-            .entry(uid.clone())
-            .or_insert_with(|| RowContentIndex {
-                table: current_row.table.clone(),
-                key: current_row.key.clone(),
-                id: current_row.id.clone(),
-                entry_uid: current_row.entry_uid.clone(),
-                source_revision: current_row.source_revision.clone(),
-                source_hash: current_row.source_hash.clone(),
-                row_hash: String::new(),
-                cells: BTreeMap::new(),
-            });
+        baseline_table.path = current
+            .tables
+            .get(&table_key)
+            .and_then(|table| table.path.clone());
+        let baseline_row =
+            baseline_table
+                .rows
+                .entry(uid.clone())
+                .or_insert_with(|| RowContentIndex {
+                    table: current_row.table.clone(),
+                    key: current_row.key.clone(),
+                    id: current_row.id.clone(),
+                    entry_uid: current_row.entry_uid.clone(),
+                    source_revision: current_row.source_revision.clone(),
+                    source_hash: current_row.source_hash.clone(),
+                    row_hash: String::new(),
+                    cells: BTreeMap::new(),
+                });
 
         baseline_row.table = current_row.table.clone();
         baseline_row.key = current_row.key.clone();
@@ -748,11 +763,13 @@ fn write_partial_content_baseline(
         );
 
         let current_value_row = current_values.get(&uid);
-        let shard = shard_cache.entry(old_table_hash.clone()).or_insert_with(|| {
-            read_content_value_shard(&workspace.root, &old_table_hash)
-                .ok()
-                .flatten()
-        });
+        let shard = shard_cache
+            .entry(old_table_hash.clone())
+            .or_insert_with(|| {
+                read_content_value_shard(&workspace.root, &old_table_hash)
+                    .ok()
+                    .flatten()
+            });
         let shard = shard.get_or_insert_with(|| ContentValueShard {
             schema_version: CONTENT_INDEX_SCHEMA_VERSION,
             baseline_id: next.baseline_id.clone(),
@@ -1183,7 +1200,10 @@ fn resolve_requested_uid(
         return Some(requested.entry_uid.clone());
     }
     find_uid_by_table_key(current, &requested.table, &requested.key)
-        .or_else(|| baseline.and_then(|index| find_uid_by_table_key(index, &requested.table, &requested.key)))
+        .or_else(|| {
+            baseline
+                .and_then(|index| find_uid_by_table_key(index, &requested.table, &requested.key))
+        })
         .or_else(|| {
             release.and_then(|snapshot| {
                 snapshot
@@ -1252,7 +1272,9 @@ fn upsert_history_entry(
     let index = state
         .entries
         .iter()
-        .position(|tracked| tracked.entry_uid == uid || (tracked.table == table.key && tracked.key == entry.key))
+        .position(|tracked| {
+            tracked.entry_uid == uid || (tracked.table == table.key && tracked.key == entry.key)
+        })
         .unwrap_or_else(|| {
             state
                 .entries
@@ -1284,10 +1306,7 @@ fn index_uids(index: &WorkspaceContentIndex) -> Vec<String> {
         .collect()
 }
 
-fn find_index_row<'a>(
-    index: &'a WorkspaceContentIndex,
-    uid: &str,
-) -> Option<&'a RowContentIndex> {
+fn find_index_row<'a>(index: &'a WorkspaceContentIndex, uid: &str) -> Option<&'a RowContentIndex> {
     index.tables.values().find_map(|table| table.rows.get(uid))
 }
 
@@ -1295,10 +1314,12 @@ fn find_index_table_row<'a>(
     index: &'a WorkspaceContentIndex,
     uid: &str,
 ) -> Option<(String, &'a RowContentIndex)> {
-    index
-        .tables
-        .values()
-        .find_map(|table| table.rows.get(uid).map(|row| (table.table_hash.clone(), row)))
+    index.tables.values().find_map(|table| {
+        table
+            .rows
+            .get(uid)
+            .map(|row| (table.table_hash.clone(), row))
+    })
 }
 
 fn find_uid_by_table_key(index: &WorkspaceContentIndex, table: &str, key: &str) -> Option<String> {
@@ -1497,7 +1518,8 @@ mod tests {
         let after = workspace_with_rows(vec![("a", "New", "Ancien")]);
         let history = build_history_state(&before, "baseline");
         let current = build_content_index(&after);
-        let summary = build_changes_summary(&after, &current, Some(&baseline), Some(&history), None);
+        let summary =
+            build_changes_summary(&after, &current, Some(&baseline), Some(&history), None);
         assert_eq!(summary.stale, 1);
         assert_eq!(summary.ai_candidate_cells.len(), 1);
     }
@@ -1509,7 +1531,8 @@ mod tests {
         let after = workspace_with_rows(vec![("a", "Play", "Lancer")]);
         let history = build_history_state(&before, "baseline");
         let current = build_content_index(&after);
-        let summary = build_changes_summary(&after, &current, Some(&baseline), Some(&history), None);
+        let summary =
+            build_changes_summary(&after, &current, Some(&baseline), Some(&history), None);
         assert_eq!(summary.stale, 0);
         assert_eq!(summary.ai_candidate_cells.len(), 0);
         assert_eq!(summary.external_edits, 1);
@@ -1522,7 +1545,8 @@ mod tests {
         let after = workspace_with_rows(vec![("a", "New", "Nouveau")]);
         let history = build_history_state(&before, "baseline");
         let current = build_content_index(&after);
-        let summary = build_changes_summary(&after, &current, Some(&baseline), Some(&history), None);
+        let summary =
+            build_changes_summary(&after, &current, Some(&baseline), Some(&history), None);
         assert_eq!(summary.ambiguous, 1);
         assert_eq!(summary.ai_candidate_cells.len(), 1);
     }
@@ -1649,7 +1673,10 @@ mod tests {
             }],
         )
         .unwrap();
-        assert!(values.rows[0].cells.iter().any(|cell| cell.old_value.is_empty()));
+        assert!(values.rows[0]
+            .cells
+            .iter()
+            .any(|cell| cell.old_value.is_empty()));
     }
 
     #[test]
@@ -1666,6 +1693,9 @@ mod tests {
             .language_revisions
             .get("French(fr)")
             .unwrap();
-        assert_eq!(revision.translated_from_source_revision, state.entries[0].source_revision);
+        assert_eq!(
+            revision.translated_from_source_revision,
+            state.entries[0].source_revision
+        );
     }
 }
