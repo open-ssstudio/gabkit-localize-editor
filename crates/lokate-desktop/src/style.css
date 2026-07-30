@@ -9047,11 +9047,37 @@ nav {
   gap: 2px;
 }
 
+.review-grid-controls {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(210px, 280px) minmax(140px, 170px) minmax(160px, 190px);
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.review-grid-controls > label {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  color: var(--muted);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-label);
+}
+
+.review-grid-controls input,
+.review-grid-controls select {
+  width: 100%;
+  min-width: 0;
+  height: var(--density-control-height);
+  min-height: var(--density-control-height);
+}
+
 .review-view-picker {
   display: grid;
-  grid-template-columns: auto minmax(160px, 190px);
-  align-items: center;
-  gap: var(--space-2);
+  grid-template-columns: 1fr;
+  align-items: end;
+  gap: 3px;
   color: var(--muted);
   font-size: var(--type-caption);
   font-weight: var(--weight-label);
@@ -9097,6 +9123,16 @@ nav {
 }
 
 @media (max-width: 1100px) {
+  .changes-grid-bar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .review-grid-controls {
+    width: 100%;
+    grid-template-columns: minmax(220px, 1fr) minmax(140px, 180px) minmax(160px, 200px);
+  }
+
   .changes-toolbar {
     gap: var(--space-3);
   }
@@ -9161,12 +9197,24 @@ nav {
     align-items: stretch;
   }
 
-  .review-view-picker {
-    grid-template-columns: auto minmax(0, 1fr);
+  .review-grid-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .review-key-filter {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 520px) {
+  .review-grid-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .review-key-filter {
+    grid-column: auto;
+  }
+
   .changes-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

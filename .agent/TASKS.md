@@ -27,10 +27,12 @@ under `.agent/tasks/`.
 | 017 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-017-interface-appeal-pass.md` | See `.agent/handoffs/2026-07-30-task-017-interface-appeal-pass.md`. |
 | 018 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-018-shell-seam-modal-layering.md` | See `.agent/handoffs/2026-07-30-task-018-shell-seam-modal-layering.md`. |
 | 019 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-019-create-key-fields.md` | See `.agent/handoffs/2026-07-30-task-019-create-key-fields.md`. |
+| 020 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-020-review-key-status-filters.md` | See `.agent/handoffs/2026-07-30-task-020-review-key-status-filters.md`. |
+| 021 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-021-reconcile-metadata-stale.md` | See `.agent/handoffs/2026-07-30-task-021-reconcile-metadata-stale.md`. |
 
 ## Next Task Number
 
-Use `020` for the next real task.
+Use `022` for the next real task.
 
 ## Update Rules
 
