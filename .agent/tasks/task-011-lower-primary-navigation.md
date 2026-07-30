@@ -10,7 +10,7 @@ Codex
 
 ## Status
 
-In Progress
+Done
 
 ## Goal
 
@@ -26,4 +26,7 @@ separation from the app header that the header edge and shadow cannot cover it.
 
 ## Verification
 
-- Pending.
+- `npm.cmd run build` - passed without warnings.
+- `git diff --check` - passed.
+- Browser measurements at `1280x720` and `390x844` confirmed an 8px gap
+  between the header and navigation with no horizontal page overflow.

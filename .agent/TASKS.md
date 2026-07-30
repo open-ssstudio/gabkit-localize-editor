@@ -16,7 +16,7 @@ under `.agent/tasks/`.
 | 008 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-008-studio-theme-polish.md` | See `.agent/handoffs/2026-07-29-task-008-studio-theme-polish.md`. |
 | 009 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-009-production-ui-refinement.md` | See `.agent/handoffs/2026-07-30-task-009-production-ui-refinement.md`. |
 | 010 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-010-review-workspace-refinement.md` | See `.agent/handoffs/2026-07-30-task-010-review-workspace-refinement.md`. |
-| 011 | In Progress | Codex | `feature/improve-frontend` | `.agent/tasks/task-011-lower-primary-navigation.md` | Add clear vertical separation below the app header. |
+| 011 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-011-lower-primary-navigation.md` | See `.agent/handoffs/2026-07-30-task-011-lower-primary-navigation.md`. |
 
 ## Next Task Number
 
