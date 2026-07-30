@@ -1,4 +1,4 @@
-# Task 007: Tool Tab Redesign
+# Task 010: Tool Tab Redesign
 
 ## Owner
 
@@ -39,7 +39,7 @@ clear primary action while preserving their full specialist functionality.
 
 ## Notes
 
-- This task builds on the progressive-mastery shell from task 006.
+- This task builds on the progressive-mastery shell from task 009.
 - No localization data format or backend behavior should change.
 - Browser-only QA cannot render loaded workspace data; selected-file,
   selected-format, reference-results, and selected-sprite states should receive

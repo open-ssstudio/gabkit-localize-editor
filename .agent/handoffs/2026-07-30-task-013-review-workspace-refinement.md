@@ -1,4 +1,4 @@
-# Task 010 Handoff: Review Workspace Refinement
+# Task 013 Handoff: Review Workspace Refinement
 
 ## Branch
 
@@ -26,8 +26,8 @@
 ## Files touched
 
 - `.agent/TASKS.md`
-- `.agent/tasks/task-010-review-workspace-refinement.md`
-- `.agent/handoffs/2026-07-30-task-010-review-workspace-refinement.md`
+- `.agent/tasks/task-013-review-workspace-refinement.md`
+- `.agent/handoffs/2026-07-30-task-013-review-workspace-refinement.md`
 - `crates/lokate-desktop/src/App.svelte`
 - `crates/lokate-desktop/src/style.css`
 
@@ -48,6 +48,6 @@
 
 ## Existing work preserved
 
-- Task 009's uncommitted production UI refinement remains intact.
+- Task 012's uncommitted production UI refinement remains intact.
 - No backend commands, localization data, AI request behavior, release logic,
   undo semantics, or unrelated task files were changed.

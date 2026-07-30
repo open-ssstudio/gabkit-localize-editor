@@ -1,4 +1,4 @@
-# Task 007 Handoff: Tool Tab Redesign
+# Task 010 Handoff: Tool Tab Redesign
 
 ## Branch / Worktree
 
@@ -28,7 +28,7 @@
 - `crates/lokate-desktop/src/App.svelte`
 - `crates/lokate-desktop/src/style.css`
 - `task/TOOL_TAB_UI_REDESIGN.md`
-- `.agent/tasks/task-007-tool-tab-redesign.md`
+- `.agent/tasks/task-010-tool-tab-redesign.md`
 - `.agent/TASKS.md`
 
 ## Verification

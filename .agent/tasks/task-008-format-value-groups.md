@@ -1,4 +1,4 @@
-# Task 006: Grouped Format Value Editing
+# Task 008: Grouped Format Value Editing
 
 ## Owner
 

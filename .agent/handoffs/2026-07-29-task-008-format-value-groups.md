@@ -1,4 +1,4 @@
-# Task 006 Handoff: Grouped Format Value Editing
+# Task 008 Handoff: Grouped Format Value Editing
 
 ## Branch / Worktree
 
@@ -26,8 +26,8 @@
 - `crates/lokate-desktop/src/App.svelte`
 - `crates/lokate-desktop/src/style.css`
 - `.agent/TASKS.md`
-- `.agent/tasks/task-006-format-value-groups.md`
-- `.agent/handoffs/2026-07-29-task-006-format-value-groups.md`
+- `.agent/tasks/task-008-format-value-groups.md`
+- `.agent/handoffs/2026-07-29-task-008-format-value-groups.md`
 
 ## Verification
 

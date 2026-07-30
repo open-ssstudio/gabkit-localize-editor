@@ -1,4 +1,4 @@
-# Task 008 Handoff: Studio Theme and UI Polish
+# Task 011 Handoff: Studio Theme and UI Polish
 
 ## Branch
 
@@ -19,8 +19,8 @@
 ## Files touched
 
 - `.agent/TASKS.md`
-- `.agent/tasks/task-008-studio-theme-polish.md`
-- `.agent/handoffs/2026-07-29-task-008-studio-theme-polish.md`
+- `.agent/tasks/task-011-studio-theme-polish.md`
+- `.agent/handoffs/2026-07-29-task-011-studio-theme-polish.md`
 - `crates/lokate-desktop/src/App.svelte`
 - `crates/lokate-desktop/src/style.css`
 - `task/STUDIO_THEME_VISUAL_SYSTEM.md`

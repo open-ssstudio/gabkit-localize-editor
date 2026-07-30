@@ -1,4 +1,4 @@
-# Task 009: Production UI/UX Refinement
+# Task 012: Production UI/UX Refinement
 
 ## Owner
 
@@ -41,7 +41,7 @@ experience without changing product workflows or backend behavior.
 
 ## Notes
 
-- Builds on tasks 006-008 and keeps the Lokate Studio theme as the default.
+- Builds on tasks 009-011 and keeps the Lokate Studio theme as the default.
 - Changes should remain frontend-only unless a verified accessibility defect
   requires a narrow interaction adjustment.
 - Existing cache-refactor work and sample workspace output changes must not be

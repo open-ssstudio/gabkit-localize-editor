@@ -1,4 +1,4 @@
-# Task 006 Handoff: Normalized Link Manifests
+# Task 015 Handoff: Normalized Link Manifests
 
 ## Branch / Worktree
 

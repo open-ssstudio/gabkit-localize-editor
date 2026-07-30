@@ -1,4 +1,4 @@
-# Task 009 Handoff: Production UI/UX Refinement
+# Task 012 Handoff: Production UI/UX Refinement
 
 ## Branch
 
@@ -27,8 +27,8 @@
 ## Files touched
 
 - `.agent/TASKS.md`
-- `.agent/tasks/task-009-production-ui-refinement.md`
-- `.agent/handoffs/2026-07-30-task-009-production-ui-refinement.md`
+- `.agent/tasks/task-012-production-ui-refinement.md`
+- `.agent/handoffs/2026-07-30-task-012-production-ui-refinement.md`
 - `crates/lokate-desktop/src/App.svelte`
 - `crates/lokate-desktop/src/lib/components/NotificationStack.svelte`
 - `crates/lokate-desktop/src/style.css`

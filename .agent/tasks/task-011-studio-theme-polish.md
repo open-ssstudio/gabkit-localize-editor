@@ -1,4 +1,4 @@
-# Task 008: Studio Theme and UI Polish
+# Task 011: Studio Theme and UI Polish
 
 ## Owner
 
