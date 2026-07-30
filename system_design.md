@@ -26,12 +26,17 @@ contracts, or syntax rules.
 ## Crate Boundaries
 
 - `lokate-core`: pure workspace logic: loading, parsing, generation,
-  validation, references, normalized link manifests, aggregate C# link
-  generation, releases, history, cache keys, and reusable indexes.
-- `lokate-ai`: OpenAI request and response shaping only. It should not own
-  workspace mutation or UI policy.
+  validation, references, releases, history, cache keys, reusable indexes, normalized link manifests, aggregate C# link.
+- `lokate-ai`: provider-neutral prompt, structured-schema, and response shaping,
+  plus the direct OpenAI Responses API transport. It should not own workspace
+  mutation, authentication state, or UI policy.
 - `lokate-db`: local SQLite workflow metadata only. It is not canonical
   translation storage.
+- `lokate-desktop`: owns AI provider selection and transport orchestration. API
+  key requests call `lokate-ai` directly. ChatGPT subscription requests use a
+  process-scoped Codex App Server client with an isolated `CODEX_HOME`, ephemeral
+  read-only threads, network-disabled turns, and dynamically fetched
+  `model/list` results.
 - `lokate-desktop/src-tauri`: Tauri command surface, workspace session cache,
   local app settings, filesystem orchestration, and command response shaping.
 - `lokate-desktop/src`: UI shell, feature views, state stores, command palette,
