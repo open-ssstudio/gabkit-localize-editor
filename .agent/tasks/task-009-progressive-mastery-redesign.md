@@ -1,4 +1,4 @@
-# Task 006: Progressive Mastery Product Redesign
+# Task 009: Progressive Mastery Product Redesign
 
 ## Owner
 

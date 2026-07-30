@@ -1,4 +1,4 @@
-# Task 006 Handoff: Progressive Mastery Product Redesign
+# Task 009 Handoff: Progressive Mastery Product Redesign
 
 ## Branch / Worktree
 
@@ -31,7 +31,7 @@
 - `crates/lokate-desktop/src/App.svelte`
 - `crates/lokate-desktop/src/style.css`
 - `task/PROGRESSIVE_MASTERY_REDESIGN.md`
-- `.agent/tasks/task-006-progressive-mastery-redesign.md`
+- `.agent/tasks/task-009-progressive-mastery-redesign.md`
 - `.agent/TASKS.md`
 
 ## Verification

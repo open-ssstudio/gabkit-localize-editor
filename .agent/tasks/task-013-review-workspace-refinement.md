@@ -1,4 +1,4 @@
-# Task 010: Review Workspace Refinement
+# Task 013: Review Workspace Refinement
 
 ## Owner
 
@@ -37,7 +37,7 @@ selection, release, AI, history, and undo capabilities intact.
 
 ## Notes
 
-- Builds directly on task 009 and must preserve its uncommitted frontend work.
+- Builds directly on task 012 and must preserve its uncommitted frontend work.
 - Browser-only QA cannot populate a real workspace because native Tauri
   commands are unavailable; the live Review grid should receive a final Tauri
   smoke test with representative localization data.

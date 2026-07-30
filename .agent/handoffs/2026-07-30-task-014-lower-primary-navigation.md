@@ -1,4 +1,4 @@
-# Task 011 Handoff: Lower Primary Navigation
+# Task 014 Handoff: Lower Primary Navigation
 
 ## Branch
 
@@ -16,8 +16,8 @@
 ## Files touched
 
 - `.agent/TASKS.md`
-- `.agent/tasks/task-011-lower-primary-navigation.md`
-- `.agent/handoffs/2026-07-30-task-011-lower-primary-navigation.md`
+- `.agent/tasks/task-014-lower-primary-navigation.md`
+- `.agent/handoffs/2026-07-30-task-014-lower-primary-navigation.md`
 - `crates/lokate-desktop/src/style.css`
 
 ## Verification
@@ -29,6 +29,6 @@
 
 ## Existing work preserved
 
-- The task 009 and task 010 frontend refinements remain intact.
+- The task 012 and task 013 frontend refinements remain intact.
 - No component behavior, backend commands, localization data, or unrelated
   task files were changed.
