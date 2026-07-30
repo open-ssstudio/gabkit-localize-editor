@@ -46,8 +46,9 @@ The first language in `language.json` is treated as the source language.
 - Stores Git-friendly localization history, release snapshots, AI context,
   glossary files, and AI draft metadata under tracked `.lokate/` folders.
 - Detects target-language cells that are stale against the current source text.
-- Creates OpenAI-backed translation drafts that must be reviewed before they
-  are accepted into the canonical CSV files.
+- Creates AI-backed translation drafts through either an OpenAI API key or a
+  signed-in ChatGPT subscription. Drafts must be reviewed before they are
+  accepted into the canonical CSV files.
 - Provides a desktop editor for opening workspaces, browsing tables and rows,
   editing translations, previewing rendered values, checking references,
   validating issues, exporting/importing packages, merging packages, reviewing
@@ -72,10 +73,25 @@ npm run dev -- --host 127.0.0.1
 
 Tauri uses `http://localhost:1420` as its dev URL.
 
-AI suggestions use the OpenAI Responses API. In the desktop app, open
-`Settings -> AI` to save a workspace-local API key, model, and base URL in the
-ignored `.lokate/ai/local_settings.json` file. The default model is
-`gpt-5.4-mini`.
+Open `Settings -> AI` to choose an AI provider:
+
+- `OpenAI API key` uses the OpenAI Responses API and stores the workspace-local
+  key, model, and base URL in ignored `.lokate/ai/local_settings.json`.
+- `ChatGPT subscription` signs in through an isolated Codex App Server profile,
+  fetches the models available to that account, and uses the selected
+  subscription model for drafts, batch updates, glossary work, and game-context
+  generation. This option requires the Codex CLI to be installed and available
+  as `codex`, or configured through `LOKATE_CODEX_BIN`.
+
+ChatGPT authentication is stored outside the workspace in Lokate's local app
+data. It does not reuse or modify the user's normal Codex CLI profile.
+
+On Windows, Lokate prefers the native executable from an npm-installed
+`@openai/codex` package, then `codex.cmd`, then a Codex executable available on
+`PATH`. If automatic discovery selects the wrong installation, set
+`LOKATE_CODEX_BIN` to the full path of the desired `codex.exe` or `codex.cmd`.
+Startup errors include the resolved command, process exit status, and recent
+Codex diagnostics.
 
 ## Windows Build Notes
 

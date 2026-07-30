@@ -27,12 +27,13 @@
     { id: 'dark', label: 'Modern dark' },
     { id: 'light', label: 'Modern light' }
   ]
-  const aiModelOptions = [
+  const fallbackAiModelOptions = [
     { id: 'gpt-5.4-mini', label: 'GPT-5.4 Mini' },
     { id: 'gpt-5.4', label: 'GPT-5.4' },
     { id: 'gpt-5.3-codex', label: 'GPT-5.3 Codex' },
     { id: 'gpt-5.2', label: 'GPT-5.2' }
   ]
+  let aiModelOptions = [...fallbackAiModelOptions]
   const openAiApiKeysUrl = 'https://platform.openai.com/api-keys'
   const recentWorkspacesKey = 'lokate-recent-workspaces'
   const recentCommandPaletteKey = 'lokate-recent-command-palette'
@@ -103,6 +104,8 @@
   let nextNotificationId = 1
   let tokenUsageLog = []
   let busy = false
+  let aiOperation = null
+  let aiOperationDialog = null
   let collapsedCategories = {}
   let collapsedIssueGroups = {}
   let selectedIssueIds = {}
@@ -133,6 +136,9 @@
   let loadedSourceTable = ''
   let newArgValues = {}
   let argRenderedValues = {}
+  let formatGroups = []
+  let nextFormatGroupId = 1
+  let activeFormatGroupId = null
   let useManualOverride = false
   let composerRenderedText = '-'
   let composerRenderToken = 0
@@ -223,12 +229,25 @@
   let changeRowDetails = {}
   let settingsCategory = 'ai'
   let appSettings = {
+    ai_provider: 'openai_api',
     openai_api_key: '',
     openai_model: 'gpt-5.4-mini',
-    openai_base_url: 'https://api.openai.com/v1'
+    openai_base_url: 'https://api.openai.com/v1',
+    chatgpt_model: ''
   }
   let appSettingsDirty = false
   let showApiKey = false
+  let chatgptAccount = {
+    signed_in: false,
+    auth_mode: null,
+    email: null,
+    plan_type: null,
+    requires_openai_auth: false
+  }
+  let chatgptStatusError = ''
+  let chatgptLoginPending = false
+  let chatgptLoginPollAttempt = 0
+  let aiModelsLoading = false
   let glossaryState = { terms: [] }
   let glossaryDirty = false
   let selectedGlossaryTermIds = {}
@@ -484,12 +503,21 @@
     )
     : []
   $: clampReferenceKeyIndex(referenceKeyOptions.length)
-  $: filteredSourceRefs = creatingKey && sourceRefOpen ? filterSourceRefs(completionItems, newSourceRef) : []
+  $: activeFormatGroup = formatGroups.find((group) => group.id === activeFormatGroupId)
+  $: activeSourceRefQuery = activeFormatGroup?.sourceRef ?? newSourceRef
+  $: filteredSourceRefs = creatingKey && sourceRefOpen ? filterSourceRefs(completionItems, activeSourceRefQuery) : []
+  $: groupedSourceRefOptions = filteredSourceRefs.filter((item) => {
+    if (item.kind === 'reference') return true
+    if (item.kind !== 'alias') return false
+    return !!parseSingleCsvReference(item.value)
+  })
   $: sourceRefOptions = creatingKey
-    ? [
+    ? formatGroups.length && !useManualOverride
+      ? groupedSourceRefOptions
+      : [
       { kind: 'source-string', label: 'Source string', value: 'Use the text area below' },
       ...filteredSourceRefs
-    ]
+      ]
     : []
   $: clampSourceRefIndex(sourceRefOptions.length)
   $: selectedSourceRow = newSourceTable && newSourceKey ? newSourceRows.find((row) => row.key === newSourceKey.trim()) : null
@@ -507,6 +535,7 @@
     composerMode,
     newArgNames,
     newArgValues,
+    formatGroups,
     buildNewFormatValue()
   )
   $: composerPreviewValue = (
@@ -517,17 +546,20 @@
     composerMode,
     newArgNames,
     newArgValues,
+    formatGroups,
     valueToCreate()
   )
   $: refreshComposerPreview(composerPreviewValue, selectedTable, activeRenderLanguage, workspace, creatingKey)
   $: refreshArgPreviews(newArgNames, newArgValues, selectedTable, activeRenderLanguage, workspace, creatingKey)
   $: newPreviewParts = productionTextParts(composerRenderedText || '-')
-  $: newIssueReport = (composerPreviewValue, newArgValues, buildNewIssueReport())
+  $: newIssueReport = (composerPreviewValue, newArgValues, formatGroups, buildNewIssueReport())
   $: createTableOptions = createTablePickerOpen ? (tables, canEditStructure, createTableQuery, filteredCreateTargetTables(createTableQuery)) : []
   $: clampCreateTableIndex(createTableOptions.length)
-  $: activeInputLayer = contextMenu
-    ? 'contextMenu'
-    : commandPaletteOpen
+  $: activeInputLayer = aiOperation
+    ? 'aiOperation'
+    : contextMenu
+      ? 'contextMenu'
+      : commandPaletteOpen
       ? 'commandPalette'
       : quickFixModalOpen
         ? 'quickFix'
@@ -986,6 +1018,23 @@
       pushNotification(log, 'error')
     } finally {
       busy = false
+    }
+  }
+
+  async function runAi(title, detail, action) {
+    if (aiOperation) return
+    aiOperation = {
+      title,
+      detail,
+      model: effectiveAiModel(),
+      provider: appSettings.ai_provider === 'chatgpt_subscription' ? 'ChatGPT subscription' : 'OpenAI API'
+    }
+    await tick()
+    aiOperationDialog?.focus()
+    try {
+      await run(action)
+    } finally {
+      aiOperation = null
     }
   }
 
@@ -1669,6 +1718,11 @@
   }
 
   async function handleGlobalKeydown(event) {
+    if (activeInputLayer === 'aiOperation') {
+      event.preventDefault()
+      event.stopPropagation()
+      return
+    }
     if (await handleGenericReferenceAliasShortcut(event)) return
     if (activeInputLayer !== 'app' && activeInputLayer !== 'commandPalette') {
       if (event.key === 'Escape') {
@@ -3071,19 +3125,23 @@
 
   async function generateAiDraft() {
     if (!workspace || !selectedRow || isFormatTable) return
-    await run(async () => {
-      const draft = await invoke('ai_suggest', {
-        path: workspace,
-        table: selectedTable,
-        key: selectedRow.key,
-        language: selectedLanguage,
-        model: effectiveAiModel()
-      })
-      activeAiDraft = draft
-      recordTokenUsage(`AI draft ${selectedRow.key}`, draft.model, draft.token_usage)
-      await refreshChanges({ record: false })
-      log = `AI draft created for ${selectedRow.key}.`
-    })
+    await runAi(
+      `Generating a draft for ${selectedRow.key}`,
+      `Lokate is translating ${selectedLanguage} and validating the structured response.`,
+      async () => {
+        const draft = await invoke('ai_suggest', {
+          path: workspace,
+          table: selectedTable,
+          key: selectedRow.key,
+          language: selectedLanguage,
+          model: effectiveAiModel()
+        })
+        activeAiDraft = draft
+        recordTokenUsage(`AI draft ${selectedRow.key}`, draft.model, draft.token_usage)
+        await refreshChanges({ record: false })
+        log = `AI draft created for ${selectedRow.key}.`
+      }
+    )
   }
 
   async function generateAiForChangedStale() {
@@ -3102,28 +3160,38 @@
       log = `No ${label} grid cells need AI drafts.`
       return
     }
-    await run(async () => {
-      log = `Requesting ${cells.length} ${label} AI draft(s) with ${effectiveAiModel()}.`
-      const result = await invoke('ai_suggest_batch', {
-        path: workspace,
-        cells: cells.map((cell) => ({
-          table: cell.table,
-          key: cell.key,
-          language: cell.language
-        })),
-        model: effectiveAiModel()
-      })
-      const drafts = result?.drafts || []
-      recordTokenUsages(`${label} AI drafts (${drafts.length})`, effectiveAiModel(), result?.token_usages || [])
-      await refreshChanges({ record: false })
-      selectedAiCellIds = {}
-      selectedAiDraftIds = Object.fromEntries((drafts || []).map((draft) => [draft.draft_id, true]))
-      log = `Created ${drafts.length} AI draft(s). Review the selected cells, then keep selected or keep everything.`
-    })
+    await runAi(
+      `Generating ${cells.length} AI draft${cells.length === 1 ? '' : 's'}`,
+      `Lokate is processing the ${label} localization cells in batches. Larger selections can take a little longer.`,
+      async () => {
+        log = `Requesting ${cells.length} ${label} AI draft(s) with ${effectiveAiModel()}.`
+        const result = await invoke('ai_suggest_batch', {
+          path: workspace,
+          cells: cells.map((cell) => ({
+            table: cell.table,
+            key: cell.key,
+            language: cell.language
+          })),
+          model: effectiveAiModel()
+        })
+        const drafts = result?.drafts || []
+        recordTokenUsages(`${label} AI drafts (${drafts.length})`, effectiveAiModel(), result?.token_usages || [])
+        await refreshChanges({ record: false })
+        selectedAiCellIds = {}
+        selectedAiDraftIds = Object.fromEntries((drafts || []).map((draft) => [draft.draft_id, true]))
+        log = `Created ${drafts.length} AI draft(s). Review the selected cells, then keep selected or keep everything.`
+      }
+    )
   }
 
   function effectiveAiModel() {
-    return aiModel || appSettings.openai_model || 'gpt-5.4-mini'
+    return aiModel || selectedProviderModel() || 'gpt-5.4-mini'
+  }
+
+  function selectedProviderModel() {
+    return appSettings.ai_provider === 'chatgpt_subscription'
+      ? appSettings.chatgpt_model
+      : appSettings.openai_model
   }
 
   function formatTokenCount(value) {
@@ -3635,8 +3703,9 @@
   async function loadAppSettings() {
     if (!workspace) return
     appSettings = await invoke('get_app_settings', { path: workspace })
-    aiModel = appSettings.openai_model || 'gpt-5.4-mini'
+    aiModel = selectedProviderModel() || 'gpt-5.4-mini'
     appSettingsDirty = false
+    await refreshAiProviderState()
   }
 
   async function loadAiKnowledge() {
@@ -3650,8 +3719,124 @@
 
   function updateAppSettings(patch) {
     appSettings = { ...appSettings, ...patch }
-    if (patch.openai_model !== undefined) aiModel = patch.openai_model
+    if (patch.openai_model !== undefined && appSettings.ai_provider === 'openai_api') {
+      aiModel = patch.openai_model
+    }
+    if (patch.chatgpt_model !== undefined && appSettings.ai_provider === 'chatgpt_subscription') {
+      aiModel = patch.chatgpt_model
+    }
     appSettingsDirty = true
+  }
+
+  async function selectAiProvider(provider) {
+    updateAppSettings({ ai_provider: provider })
+    aiModel = selectedProviderModel() || ''
+    await refreshAiProviderState()
+  }
+
+  async function refreshAiProviderState() {
+    if (!workspace) return
+    if (appSettings.ai_provider === 'chatgpt_subscription') {
+      await refreshChatGptAccount()
+      if (!chatgptAccount.signed_in) {
+        aiModelOptions = appSettings.chatgpt_model
+          ? [{ id: appSettings.chatgpt_model, label: `${appSettings.chatgpt_model} (saved)` }]
+          : []
+        return
+      }
+    }
+    await refreshAiModels()
+  }
+
+  async function refreshChatGptAccount() {
+    chatgptStatusError = ''
+    try {
+      chatgptAccount = await invoke('chatgpt_account_status')
+    } catch (error) {
+      chatgptAccount = { ...chatgptAccount, signed_in: false }
+      chatgptStatusError = String(error)
+    }
+  }
+
+  async function refreshAiModels() {
+    if (!workspace || aiModelsLoading) return
+    aiModelsLoading = true
+    if (appSettings.ai_provider === 'chatgpt_subscription') chatgptStatusError = ''
+    try {
+      const catalog = await invoke('list_ai_models', {
+        path: workspace,
+        provider: appSettings.ai_provider
+      })
+      const models = (catalog?.models || []).map((model) => ({
+        id: model.id,
+        label: model.display_name || model.id,
+        description: model.description || '',
+        isDefault: !!model.is_default
+      }))
+      const savedModel = selectedProviderModel()
+      if (savedModel && !models.some((model) => model.id === savedModel)) {
+        models.unshift({ id: savedModel, label: `${savedModel} (saved; unavailable)`, description: '', isDefault: false })
+      }
+      aiModelOptions = models.length ? models : [...fallbackAiModelOptions]
+      if (!savedModel) {
+        const preferred = models.find((model) => model.isDefault) || models[0]
+        if (preferred) {
+          const field = appSettings.ai_provider === 'chatgpt_subscription' ? 'chatgpt_model' : 'openai_model'
+          updateAppSettings({ [field]: preferred.id })
+        }
+      }
+      aiModel = selectedProviderModel() || aiModelOptions[0]?.id || ''
+    } catch (error) {
+      chatgptStatusError = String(error)
+      const savedModel = selectedProviderModel()
+      aiModelOptions = savedModel
+        ? [{ id: savedModel, label: `${savedModel} (saved)` }]
+        : [...fallbackAiModelOptions]
+    } finally {
+      aiModelsLoading = false
+    }
+  }
+
+  async function startChatGptLogin() {
+    chatgptStatusError = ''
+    await run(async () => {
+      await invoke('chatgpt_login_start')
+      chatgptLoginPending = true
+      chatgptLoginPollAttempt = 0
+      log = 'ChatGPT sign-in opened in your browser. Lokate will detect completion automatically.'
+      window.setTimeout(pollChatGptLogin, 1500)
+    })
+  }
+
+  async function pollChatGptLogin() {
+    if (!chatgptLoginPending) return
+    chatgptLoginPollAttempt += 1
+    await refreshChatGptAccount()
+    if (chatgptAccount.signed_in) {
+      chatgptLoginPending = false
+      await refreshAiModels()
+      log = `Signed in to ChatGPT${chatgptAccount.email ? ` as ${chatgptAccount.email}` : ''}.`
+      pushNotification(log, 'info')
+      return
+    }
+    if (chatgptLoginPollAttempt >= 120) {
+      chatgptLoginPending = false
+      chatgptStatusError ||= 'Sign-in was not detected. You can refresh the account status or try again.'
+      return
+    }
+    window.setTimeout(pollChatGptLogin, 1500)
+  }
+
+  async function signOutChatGpt() {
+    await run(async () => {
+      chatgptLoginPending = false
+      await invoke('chatgpt_logout')
+      await refreshChatGptAccount()
+      aiModelOptions = appSettings.chatgpt_model
+        ? [{ id: appSettings.chatgpt_model, label: `${appSettings.chatgpt_model} (saved)` }]
+        : []
+      log = 'Signed out of ChatGPT for Lokate.'
+    })
   }
 
   async function saveAppSettings() {
@@ -3767,19 +3952,23 @@
 
   async function aiCreateGlossary() {
     if (!workspace) return
-    await run(async () => {
-      log = `Asking AI to build glossary with ${effectiveAiModel()}.`
-      const result = await invoke('ai_generate_glossary', {
-        path: workspace,
-        glossary: glossaryState,
-        model: effectiveAiModel()
-      })
-      glossaryState = result?.glossary || { terms: [] }
-      recordTokenUsage('AI glossary create', effectiveAiModel(), result?.token_usage)
-      selectedGlossaryTermIds = {}
-      glossaryDirty = true
-      log = `AI glossary draft has ${(glossaryState.terms || []).length} term(s). Review, then save glossary.`
-    })
+    await runAi(
+      'Building the localization glossary',
+      'Lokate is analyzing workspace terminology and preparing a reviewable glossary draft.',
+      async () => {
+        log = `Asking AI to build glossary with ${effectiveAiModel()}.`
+        const result = await invoke('ai_generate_glossary', {
+          path: workspace,
+          glossary: glossaryState,
+          model: effectiveAiModel()
+        })
+        glossaryState = result?.glossary || { terms: [] }
+        recordTokenUsage('AI glossary create', effectiveAiModel(), result?.token_usage)
+        selectedGlossaryTermIds = {}
+        glossaryDirty = true
+        log = `AI glossary draft has ${(glossaryState.terms || []).length} term(s). Review, then save glossary.`
+      }
+    )
   }
 
   async function aiTranslateGlossary(termIndexes = null) {
@@ -3789,21 +3978,25 @@
       ? { terms: (glossaryState.terms || []).filter((_, index) => selectedSet.has(index)) }
       : glossaryState
     if (!(requestGlossary.terms || []).length) return
-    await run(async () => {
-      const scopeLabel = selectedSet ? `${requestGlossary.terms.length} selected term(s)` : 'all glossary terms'
-      log = `Asking AI to translate ${scopeLabel} with ${effectiveAiModel()}.`
-      const result = await invoke('ai_translate_glossary', {
-        path: workspace,
-        glossary: requestGlossary,
-        model: effectiveAiModel()
-      })
-      const translatedGlossary = result?.glossary || { terms: [] }
-      glossaryState = selectedSet ? mergeGlossaryTerms(glossaryState, translatedGlossary) : translatedGlossary
-      recordTokenUsage(`AI glossary translate ${scopeLabel}`, effectiveAiModel(), result?.token_usage)
-      selectedGlossaryTermIds = {}
-      glossaryDirty = true
-      log = `AI filled translations for ${scopeLabel}. Review, then save glossary.`
-    })
+    const scopeLabel = selectedSet ? `${requestGlossary.terms.length} selected term(s)` : 'all glossary terms'
+    await runAi(
+      `Translating ${scopeLabel}`,
+      'Lokate is translating terminology across the configured workspace languages.',
+      async () => {
+        log = `Asking AI to translate ${scopeLabel} with ${effectiveAiModel()}.`
+        const result = await invoke('ai_translate_glossary', {
+          path: workspace,
+          glossary: requestGlossary,
+          model: effectiveAiModel()
+        })
+        const translatedGlossary = result?.glossary || { terms: [] }
+        glossaryState = selectedSet ? mergeGlossaryTerms(glossaryState, translatedGlossary) : translatedGlossary
+        recordTokenUsage(`AI glossary translate ${scopeLabel}`, effectiveAiModel(), result?.token_usage)
+        selectedGlossaryTermIds = {}
+        glossaryDirty = true
+        log = `AI filled translations for ${scopeLabel}. Review, then save glossary.`
+      }
+    )
   }
 
   async function saveGameContext() {
@@ -3818,19 +4011,23 @@
 
   async function aiGenerateGameContext() {
     if (!workspace) return
-    await run(async () => {
-      log = `Asking AI to draft game context with ${effectiveAiModel()}.`
-      const result = await invoke('ai_generate_game_context', {
-        path: workspace,
-        glossary: glossaryState,
-        currentContext: gameContextText,
-        model: effectiveAiModel()
-      })
-      gameContextText = result?.text || ''
-      recordTokenUsage('AI game context', effectiveAiModel(), result?.token_usage)
-      gameContextDirty = true
-      log = 'AI drafted game context. Review, then save context.'
-    })
+    await runAi(
+      'Generating game context',
+      'Lokate is synthesizing the workspace glossary and current context into a reviewable AI draft.',
+      async () => {
+        log = `Asking AI to draft game context with ${effectiveAiModel()}.`
+        const result = await invoke('ai_generate_game_context', {
+          path: workspace,
+          glossary: glossaryState,
+          currentContext: gameContextText,
+          model: effectiveAiModel()
+        })
+        gameContextText = result?.text || ''
+        recordTokenUsage('AI game context', effectiveAiModel(), result?.token_usage)
+        gameContextDirty = true
+        log = 'AI drafted game context. Review, then save context.'
+      }
+    )
   }
 
   function updateGameContext(value) {
@@ -4211,24 +4408,34 @@
     loadedSourceTable = ''
     newArgValues = {}
     argRenderedValues = {}
+    formatGroups = []
+    activeFormatGroupId = null
     useManualOverride = false
     composerRenderedText = value || '-'
-    const parsed = parseFormatCall(value)
-    if (parsed) {
-      await updateSourceRef(`${parsed.table}#${parsed.key}`)
-      const sourceRow = newSourceRows.find((row) => row.key === parsed.key)
-      const names = formatArgumentNames(newSourceValue || sourceRow?.source || sourceRow?.target || '')
-      const next = {}
-      parsed.args.forEach((argValue, index) => {
-        next[names[index] || String(index)] = argValue
-      })
-      newArgValues = next
-    } else if (parseSingleCsvReference(value)) {
-      const ref = parseSingleCsvReference(value)
-      await updateSourceRef(`${ref.table}#${ref.key}`)
+    const parsedGroups = parseFormatGroups(value)
+    if (parsedGroups.length) {
+      formatGroups = parsedGroups.map((parsed) => createFormatGroup(parsed))
+      activeFormatGroupId = formatGroups[0]?.id ?? null
+      await Promise.all(formatGroups.map((group) => hydrateFormatGroupSource(group.id)))
     } else {
-      newValue = value
+      const parsed = parseFormatCall(value)
+      if (parsed) {
+        await updateSourceRef(`${parsed.table}#${parsed.key}`)
+        const sourceRow = newSourceRows.find((row) => row.key === parsed.key)
+        const names = formatArgumentNames(newSourceValue || sourceRow?.source || sourceRow?.target || '')
+        const next = {}
+        parsed.args.forEach((argValue, index) => {
+          next[names[index] || String(index)] = argValue
+        })
+        newArgValues = next
+      } else if (parseSingleCsvReference(value)) {
+        const ref = parseSingleCsvReference(value)
+        await updateSourceRef(`${ref.table}#${ref.key}`)
+      } else {
+        newValue = value
+      }
     }
+    if (isFormatTable && !value && !formatGroups.length) addFormatGroup()
   }
 
   async function loadNewSourceRows() {
@@ -4520,6 +4727,12 @@
       loadedTable: loadedSourceTable,
       argValues: { ...newArgValues },
       argRenderedValues: { ...argRenderedValues },
+      formatGroups: formatGroups.map((group) => ({
+        ...group,
+        argNames: [...group.argNames],
+        argValues: { ...group.argValues }
+      })),
+      activeFormatGroupId,
       manualOverride: useManualOverride
     }
   }
@@ -4538,6 +4751,8 @@
     loadedSourceTable = snapshot.loadedTable
     newArgValues = snapshot.argValues
     argRenderedValues = snapshot.argRenderedValues || {}
+    formatGroups = snapshot.formatGroups || []
+    activeFormatGroupId = snapshot.activeFormatGroupId ?? formatGroups[0]?.id ?? null
     useManualOverride = snapshot.manualOverride
     closeFloatingPanels()
   }
@@ -4962,6 +5177,10 @@
   }
 
   async function chooseSourceOption(option) {
+    if (formatGroups.length && !useManualOverride && activeFormatGroupId) {
+      await chooseFormatGroupSource(option)
+      return
+    }
     if (option?.kind === 'source-string') {
       updateSourceRef('')
       useManualOverride = true
@@ -4994,6 +5213,7 @@
   function setTextMode(enabled) {
     useManualOverride = enabled
     if (enabled) sourceRefOpen = false
+    if (!enabled && !formatGroups.length) addFormatGroup()
   }
 
   function handleSourceRefKeydown(event) {
@@ -5135,6 +5355,135 @@
     }
   }
 
+  function parseFormatGroups(value) {
+    const text = (value || '').trim()
+    if (!text) return []
+    const groups = []
+    let index = 0
+    while (index < text.length) {
+      while (index < text.length && /\s/.test(text[index])) index += 1
+      if (index >= text.length) break
+      if (!text.startsWith('[:', index)) return []
+      const end = findTopLevelFormatEnd(text, index)
+      if (end < 0) return []
+      const parsed = parseFormatCall(text.slice(index, end + 2))
+      if (!parsed) return []
+      groups.push(parsed)
+      index = end + 2
+    }
+    return groups
+  }
+
+  function findTopLevelFormatEnd(value, start) {
+    let depth = 0
+    for (let index = start; index < value.length - 1; index += 1) {
+      if (value.startsWith('[:', index)) {
+        depth += 1
+        index += 1
+      } else if (value.startsWith(':]', index)) {
+        depth -= 1
+        if (depth === 0) return index
+        index += 1
+      }
+    }
+    return -1
+  }
+
+  function createFormatGroup(parsed = null) {
+    const args = parsed?.args || []
+    return {
+      id: nextFormatGroupId++,
+      sourceRef: parsed ? `${parsed.table}#${parsed.key}` : '',
+      sourceValue: '',
+      argNames: args.map((_, index) => String(index)),
+      argValues: Object.fromEntries(args.map((arg, index) => [String(index), arg]))
+    }
+  }
+
+  function addFormatGroup() {
+    const group = createFormatGroup()
+    formatGroups = [...formatGroups, group]
+    activeFormatGroupId = group.id
+    sourceRefOpen = false
+  }
+
+  function removeFormatGroup(id) {
+    formatGroups = formatGroups.filter((group) => group.id !== id)
+    if (activeFormatGroupId === id) {
+      activeFormatGroupId = formatGroups[0]?.id ?? null
+      sourceRefOpen = false
+    }
+  }
+
+  async function updateFormatGroupSource(id, value) {
+    formatGroups = formatGroups.map((group) => group.id === id
+      ? { ...group, sourceRef: value, sourceValue: '' }
+      : group)
+    await hydrateFormatGroupSource(id)
+  }
+
+  async function hydrateFormatGroupSource(id) {
+    const group = formatGroups.find((item) => item.id === id)
+    const source = parseSourceRef(group?.sourceRef)
+    if (!group || !source.table || !source.key) {
+      updateFormatGroupDetails(id, '')
+      return
+    }
+    let sourceValue = ''
+    try {
+      const row = await invoke('get_row', {
+        path: workspace,
+        table: source.table,
+        key: source.key
+      })
+      sourceValue = rowValueForRender(row)
+    } catch (_error) {
+      const completion = completionItemLookup.get(`reference:${source.table}#${source.key}`)
+      sourceValue = completion?.preview || completion?.value || ''
+    }
+    const current = formatGroups.find((item) => item.id === id)
+    if (current?.sourceRef === group.sourceRef) updateFormatGroupDetails(id, sourceValue)
+  }
+
+  function updateFormatGroupDetails(id, sourceValue) {
+    formatGroups = formatGroups.map((group) => {
+      if (group.id !== id) return group
+      if (!sourceValue) return { ...group, sourceValue: '' }
+      const argNames = formatArgumentNames(sourceValue)
+      const previousValues = Object.values(group.argValues)
+      const argValues = {}
+      argNames.forEach((name, index) => {
+        argValues[name] = group.argValues[name] ?? previousValues[index] ?? defaultSampleValue(name)
+      })
+      return { ...group, sourceValue, argNames, argValues }
+    })
+  }
+
+  function updateFormatGroupArg(id, name, value) {
+    formatGroups = formatGroups.map((group) => group.id === id
+      ? { ...group, argValues: { ...group.argValues, [name]: value } }
+      : group)
+  }
+
+  async function chooseFormatGroupSource(option) {
+    const id = activeFormatGroupId
+    if (!id || !option) return
+    if (option.kind === 'alias') {
+      const ref = parseSingleCsvReference(option.value)
+      if (ref) await updateFormatGroupSource(id, `${ref.table}#${ref.key}`)
+    } else {
+      await updateFormatGroupSource(id, option.label || normalizeSourceRef(option.value))
+    }
+    sourceRefOpen = false
+  }
+
+  function formatGroupValue(group) {
+    const source = parseSourceRef(group.sourceRef)
+    if (!source.table || !source.key) return ''
+    const args = group.argNames.map((name) => group.argValues[name] || '')
+    return `[:[${source.table}#${source.key}]${args.length ? `::${args.join('::')}` : ''}:]`
+  }
+
   function splitFormatArgs(value) {
     if (!value) return []
     const args = []
@@ -5231,6 +5580,9 @@
 
   function buildNewFormatValue() {
     if (!isFormatTable) return newValue
+    if (!useManualOverride && formatGroups.length) {
+      return formatGroups.map(formatGroupValue).filter(Boolean).join('\n')
+    }
     const source = parseSourceRef(newSourceRef)
     if (source.table && source.key && !useManualOverride) {
       if (composerMode === 'arg' && !newArgNames.length) {
@@ -5250,6 +5602,11 @@
     const text = value || ''
     if (!text) return 'empty'
     return text.length > 80 ? `${text.slice(0, 77)}...` : text
+  }
+
+  function renderedBoxStyle(value) {
+    const lineCount = Math.max(1, String(value || '').split(/\r\n|\r|\n/).length)
+    return `--render-line-count: ${lineCount}`
   }
 
   function comboPreviewValue(item) {
@@ -6185,6 +6542,38 @@
 
 <NotificationStack {notifications} on:remove={(event) => removeNotification(event.detail)} />
 
+{#if aiOperation}
+  <div class="ai-operation-backdrop" data-input-layer="aiOperation" role="presentation">
+    <div
+      class="ai-operation-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ai-operation-title"
+      aria-describedby="ai-operation-detail"
+      tabindex="-1"
+      bind:this={aiOperationDialog}
+    >
+      <div class="ai-operation-orbit" aria-hidden="true">
+        <span></span>
+        <b>AI</b>
+      </div>
+      <div class="ai-operation-copy">
+        <small>AI action in progress</small>
+        <h2 id="ai-operation-title">{aiOperation.title}</h2>
+        <p id="ai-operation-detail">{aiOperation.detail}</p>
+      </div>
+      <div class="ai-operation-progress" role="progressbar" aria-label="AI request progress">
+        <span></span>
+      </div>
+      <div class="ai-operation-meta">
+        <span>{aiOperation.provider}</span>
+        <span>{aiOperation.model}</span>
+      </div>
+      <p class="ai-operation-lock-note">Other actions are temporarily locked. Keep Lokate open until this request finishes.</p>
+    </div>
+  </div>
+{/if}
+
 <main class:translator={role === 'translator'} data-input-layer="app">
   {#if commandPaletteOpen}
     <div class="modal-backdrop command-palette-backdrop" data-input-layer="commandPalette" role="presentation" on:pointerdown={closeCommandPalette}>
@@ -6773,7 +7162,7 @@
                   {/each}
                 </select>
                 <button on:click={showAiContext}>Context</button>
-                <button class="primary" on:click={generateAiDraft} disabled={!canEditText}>Generate draft</button>
+                <button class="primary" on:click={generateAiDraft} disabled={!canEditText || busy}>Generate draft</button>
               </div>
             </div>
             {#if pendingCurrentDrafts.length}
@@ -7568,7 +7957,7 @@
           <span class="settings-group-label">AI assistance</span>
           <button class:active={settingsCategory === 'ai'} on:click={() => settingsCategory = 'ai'}>
             <strong>AI</strong>
-            <small>OpenAI key, model, endpoint</small>
+            <small>Provider, sign-in, model</small>
           </button>
           <button class:active={settingsCategory === 'glossary'} on:click={() => settingsCategory = 'glossary'}>
             <strong>Glossary</strong>
@@ -7598,53 +7987,115 @@
           {#if settingsCategory === 'ai'}
             <div class="settings-section">
               <div>
-                <h3>OpenAI</h3>
-                <p>Saved to <code>.lokate/ai/local_settings.json</code>. This file is ignored by Git.</p>
+                <h3>AI provider</h3>
+                <p>Choose an API key or your ChatGPT subscription. Workspace choices are saved to <code>.lokate/ai/local_settings.json</code>, which is ignored by Git.</p>
               </div>
               <label>
-                <span>API key</span>
-                <div class="secret-row">
-                  <input
-                    type={showApiKey ? 'text' : 'password'}
-                    value={appSettings.openai_api_key}
-                    placeholder="sk-..."
-                    autocomplete="off"
-                    on:input={(event) => updateAppSettings({ openai_api_key: event.currentTarget.value })}
-                  />
-                  <button on:click={() => showApiKey = !showApiKey}>{showApiKey ? 'Hide' : 'Show'}</button>
-                </div>
-              </label>
-              <label>
-                <span>Model</span>
-                <select value={appSettings.openai_model} on:change={(event) => updateAppSettings({ openai_model: event.currentTarget.value })}>
-                  {#each aiModelOptions as option}
-                    <option value={option.id}>{option.label}</option>
-                  {/each}
+                <span>Provider</span>
+                <select value={appSettings.ai_provider} on:change={(event) => selectAiProvider(event.currentTarget.value)}>
+                  <option value="openai_api">OpenAI API key</option>
+                  <option value="chatgpt_subscription">ChatGPT subscription</option>
                 </select>
               </label>
-              <label>
-                <span>Base URL</span>
-                <input
-                  value={appSettings.openai_base_url}
-                  placeholder="https://api.openai.com/v1"
-                  on:input={(event) => updateAppSettings({ openai_base_url: event.currentTarget.value })}
-                />
-              </label>
-              <div class="settings-note">
-                <strong>{appSettings.openai_api_key ? 'API key configured' : 'API key missing'}</strong>
-                <span>AI draft generation also falls back to `OPENAI_API_KEY` when this field is empty.</span>
-              </div>
-              <div class="settings-help-card">
-                <div>
-                  <strong>Need an OpenAI API key?</strong>
-                  <span>Create a project key, paste it here, then save settings. Keep it private; this local settings file is ignored by Git.</span>
-                  <code>{openAiApiKeysUrl}</code>
+
+              {#if appSettings.ai_provider === 'chatgpt_subscription'}
+                <div class="settings-note">
+                  <strong>{chatgptAccount.signed_in ? 'ChatGPT connected' : chatgptLoginPending ? 'Waiting for sign-in' : 'ChatGPT not connected'}</strong>
+                  <span>
+                    {#if chatgptAccount.signed_in}
+                      {chatgptAccount.email || 'Signed-in account'}{chatgptAccount.plan_type ? ` · ${chatgptAccount.plan_type}` : ''}
+                    {:else}
+                      Sign in in your browser to use the models available to your ChatGPT plan.
+                    {/if}
+                  </span>
                 </div>
-                <button class="button-link primary" on:click={openOpenAiApiKeys}>Get API key</button>
-              </div>
+                {#if chatgptStatusError}
+                  <div class="issue error">{chatgptStatusError}</div>
+                {/if}
+                <div class="settings-help-card">
+                  <div>
+                    <strong>ChatGPT subscription authentication</strong>
+                    <span>Lokate runs an isolated Codex App Server session for sign-in, model discovery, and structured AI requests. It does not reuse or alter your normal Codex CLI login.</span>
+                  </div>
+                  <div class="row-actions">
+                    <button on:click={refreshChatGptAccount} disabled={busy}>Refresh status</button>
+                    {#if chatgptAccount.signed_in}
+                      <button class="danger" on:click={signOutChatGpt} disabled={busy}>Sign out</button>
+                    {:else}
+                      <button class="primary" on:click={startChatGptLogin} disabled={busy || chatgptLoginPending}>
+                        {chatgptLoginPending ? 'Waiting…' : 'Sign in with ChatGPT'}
+                      </button>
+                    {/if}
+                  </div>
+                </div>
+                <label>
+                  <span>Subscription model</span>
+                  <div class="secret-row">
+                    <select
+                      value={appSettings.chatgpt_model}
+                      disabled={!chatgptAccount.signed_in || aiModelsLoading}
+                      on:change={(event) => updateAppSettings({ chatgpt_model: event.currentTarget.value })}
+                    >
+                      {#each aiModelOptions as option}
+                        <option value={option.id}>{option.label}</option>
+                      {/each}
+                    </select>
+                    <button on:click={refreshAiModels} disabled={!chatgptAccount.signed_in || aiModelsLoading}>
+                      {aiModelsLoading ? 'Loading…' : 'Refresh models'}
+                    </button>
+                  </div>
+                </label>
+                <div class="settings-note">
+                  <strong>Subscription scope</strong>
+                  <span>All Lokate AI features use this provider after you save settings. Availability and limits follow the signed-in ChatGPT plan.</span>
+                </div>
+              {:else}
+                <label>
+                  <span>API key</span>
+                  <div class="secret-row">
+                    <input
+                      type={showApiKey ? 'text' : 'password'}
+                      value={appSettings.openai_api_key}
+                      placeholder="sk-..."
+                      autocomplete="off"
+                      on:input={(event) => updateAppSettings({ openai_api_key: event.currentTarget.value })}
+                    />
+                    <button on:click={() => showApiKey = !showApiKey}>{showApiKey ? 'Hide' : 'Show'}</button>
+                  </div>
+                </label>
+                <label>
+                  <span>Model</span>
+                  <select value={appSettings.openai_model} on:change={(event) => updateAppSettings({ openai_model: event.currentTarget.value })}>
+                    {#each aiModelOptions as option}
+                      <option value={option.id}>{option.label}</option>
+                    {/each}
+                  </select>
+                </label>
+                <label>
+                  <span>Base URL</span>
+                  <input
+                    value={appSettings.openai_base_url}
+                    placeholder="https://api.openai.com/v1"
+                    on:input={(event) => updateAppSettings({ openai_base_url: event.currentTarget.value })}
+                  />
+                </label>
+                <div class="settings-note">
+                  <strong>{appSettings.openai_api_key ? 'API key configured' : 'API key missing'}</strong>
+                  <span>AI generation also falls back to <code>OPENAI_API_KEY</code> when this field is empty.</span>
+                </div>
+                <div class="settings-help-card">
+                  <div>
+                    <strong>Need an OpenAI API key?</strong>
+                    <span>Create a project key, paste it here, then save settings. Keep it private; this local settings file is ignored by Git.</span>
+                    <code>{openAiApiKeysUrl}</code>
+                  </div>
+                  <button class="button-link primary" on:click={openOpenAiApiKeys}>Get API key</button>
+                </div>
+              {/if}
+
               <div class="settings-note">
-                <strong>Token usage log</strong>
-                <span>Recent OpenAI API usage from this session. Batch rows show total request tokens, not per-cell guesses.</span>
+                <strong>API token usage log</strong>
+                <span>Recent metered API usage from this session. ChatGPT subscription requests do not expose API billing token data here.</span>
               </div>
               <div class="token-usage-log">
                 {#each tokenUsageLog as entry}
@@ -8015,59 +8466,7 @@
             </div>
           {/if}
 
-          {#if isFormatTable}
-            <label class="check-row">
-              <input type="checkbox" checked={useManualOverride} on:change={(event) => setTextMode(event.currentTarget.checked)} />
-              <span>Text mode</span>
-            </label>
-            <label>
-              <span>Source</span>
-              <div class:disabled={useManualOverride} class="combo" data-input-layer={sourceRefOpen ? 'sourceRef' : 'composer'} role="presentation" on:keydown={handleSourceRefKeydown} on:click|stopPropagation>
-                <input value={newSourceRef} disabled={useManualOverride} on:focus={() => { if (!useManualOverride) { sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems() } }} on:input={(event) => { sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems(); updateSourceRef(event.currentTarget.value) }} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateSourceRef(normalizeSourceRef(value)))} placeholder="table#key or @alias" />
-                {#if sourceRefOpen && !useManualOverride}
-                  <div class="combo-menu">
-                    {#each sourceRefOptions as item, index}
-                      <button class:active={index === sourceRefIndex} on:mouseenter={() => (sourceRefIndex = index)} on:click={() => chooseSourceOption(item)}>
-                        <strong>{item.label}</strong>
-                        <span>{comboPreviewValue(item)}</span>
-                      </button>
-                    {:else}
-                      <div class="combo-empty">No source refs</div>
-                    {/each}
-                  </div>
-                {/if}
-              </div>
-            </label>
-            <div class:disabled={useManualOverride} class="source rich-text">
-              {#each sourcePreviewParts as part}
-                {#if part.kind === 'sprite'}
-                  <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
-                {:else}
-                  <span class={part.classes} style={part.style}>{part.text}</span>
-                {/if}
-              {/each}
-            </div>
-            {#if newArgNames.length}
-              <div class="field-label inline">Args</div>
-              <div class="arg-builder">
-                {#each newArgNames as arg}
-                  <div class="arg-row" class:nested={nestedArgNames(newArgValues[arg]).length}>
-                    <span>{arg}</span>
-                    <input value={newArgValues[arg] || ''} on:input={(event) => updateNewArg(arg, event.currentTarget.value)} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateNewArg(arg, value))} placeholder="Sample, raw arg, or @alias" />
-                    <code>{compactArgValue(argPreviewValue(arg))}</code>
-                    <div class="mini-actions">
-                      <button on:click={() => startEditArg(arg)}>Edit</button>
-                    </div>
-                  </div>
-                {/each}
-              </div>
-            {/if}
-            {#if useManualOverride || !newSourceRef}
-              <label>
-                <span>Text</span>
-                <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the raw source string here. Use @alias then Space to expand."></textarea>
-              </label>
-            {/if}
+          <div class="composer-render-sticky">
             <div class="field-label inline label-row">
               <span>Rendered</span>
               <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
@@ -8076,7 +8475,7 @@
                 {/each}
               </div>
             </div>
-            <div class="rendered rich-text">
+            <div class="rendered rich-text composer-rendered" style={renderedBoxStyle(composerRenderedText)}>
               {#each newPreviewParts as part}
                 {#if part.kind === 'sprite'}
                   <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
@@ -8085,6 +8484,90 @@
                 {/if}
               {/each}
             </div>
+          </div>
+
+          {#if isFormatTable}
+            <label class="check-row">
+              <input type="checkbox" checked={useManualOverride} on:change={(event) => setTextMode(event.currentTarget.checked)} />
+              <span>Text mode</span>
+            </label>
+            {#if !useManualOverride && formatGroups.length}
+              <div class="format-groups-heading">
+                <div>
+                  <span>Source groups</span>
+                  <small>Each source keeps its own arguments.</small>
+                </div>
+                <button type="button" on:click={addFormatGroup}>Add group</button>
+              </div>
+              <div class="format-groups">
+                {#each formatGroups as group, groupIndex (group.id)}
+                  <section class="format-group">
+                    <div class="format-group-header">
+                      <strong>Group {groupIndex + 1}</strong>
+                      <button type="button" on:click={() => removeFormatGroup(group.id)}>Remove</button>
+                    </div>
+                    <label>
+                      <span>Source</span>
+                      <div class="combo" data-input-layer={sourceRefOpen && activeFormatGroupId === group.id ? 'sourceRef' : 'composer'} role="presentation" on:keydown={handleSourceRefKeydown} on:click|stopPropagation>
+                        <input
+                          value={group.sourceRef}
+                          on:focus={() => { activeFormatGroupId = group.id; sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems() }}
+                          on:input={(event) => { activeFormatGroupId = group.id; sourceRefOpen = true; sourceRefIndex = 0; void ensureCompletionItems(); updateFormatGroupSource(group.id, event.currentTarget.value) }}
+                          on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateFormatGroupSource(group.id, normalizeSourceRef(value)))}
+                          placeholder="table#key or @alias"
+                        />
+                        {#if sourceRefOpen && activeFormatGroupId === group.id}
+                          <div class="combo-menu">
+                            {#each sourceRefOptions as item, index}
+                              <button class:active={index === sourceRefIndex} on:mouseenter={() => (sourceRefIndex = index)} on:click={() => chooseFormatGroupSource(item)}>
+                                <strong>{item.label}</strong>
+                                <span>{comboPreviewValue(item)}</span>
+                              </button>
+                            {:else}
+                              <div class="combo-empty">No format source refs</div>
+                            {/each}
+                          </div>
+                        {/if}
+                      </div>
+                    </label>
+                    <div class="source rich-text">
+                      {#each productionTextParts(group.sourceValue || 'Choose a format source.') as part}
+                        {#if part.kind === 'sprite'}
+                          <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
+                        {:else}
+                          <span class={part.classes} style={part.style}>{part.text}</span>
+                        {/if}
+                      {/each}
+                    </div>
+                    {#if group.argNames.length}
+                      <div class="field-label inline">Args</div>
+                      <div class="arg-builder">
+                        {#each group.argNames as arg}
+                          <div class="arg-row">
+                            <span>{arg}</span>
+                            <input value={group.argValues[arg] || ''} on:input={(event) => updateFormatGroupArg(group.id, arg, event.currentTarget.value)} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateFormatGroupArg(group.id, arg, value))} placeholder="Sample, raw arg, or @alias" />
+                            <code>{compactArgValue(group.argValues[arg] || '')}</code>
+                          </div>
+                        {/each}
+                      </div>
+                    {:else}
+                      <div class="format-group-empty">This source has no arguments.</div>
+                    {/if}
+                  </section>
+                {/each}
+              </div>
+            {:else if !useManualOverride}
+              <div class="format-groups-heading">
+                <span>No source groups detected.</span>
+                <button type="button" on:click={addFormatGroup}>Add group</button>
+              </div>
+            {/if}
+            {#if useManualOverride || (!formatGroups.length && !!newValue)}
+              <label>
+                <span>Text</span>
+                <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the raw source string here. Use @alias then Space to expand."></textarea>
+              </label>
+            {/if}
             <div class="field-label inline">Issue report</div>
             {#if newIssueReport.length}
               <div class="new-issue-report">
@@ -8097,23 +8580,6 @@
             {/if}
           {:else}
             <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the source string for this key. Use @alias then Space to expand."></textarea>
-            <div class="field-label inline label-row">
-              <span>Rendered</span>
-              <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-                {#each renderLanguages as language}
-                  <button data-arrow-item class:active={activeRenderLanguage === language} title={language} on:click={() => setRenderLanguage(language)}>{languageShortName(language)}</button>
-                {/each}
-              </div>
-            </div>
-            <div class="rendered rich-text">
-              {#each newPreviewParts as part}
-                {#if part.kind === 'sprite'}
-                  <span class={`rich-sprite ${part.classes}`} style={part.style} title={part.name} role="button" tabindex="0" on:dblclick={() => openSpriteReference(part.name)} on:keydown={(event) => handleSpriteReferenceKeydown(event, part.name)}>{part.sprite ? '' : `:${part.name}:`}</span>
-                {:else}
-                  <span class={part.classes} style={part.style}>{part.text}</span>
-                {/if}
-              {/each}
-            </div>
             <div class="field-label inline">Issue report</div>
             {#if newIssueReport.length}
               <div class="new-issue-report">

@@ -2,20 +2,20 @@ use lokate_core::{
     accept_ai_draft as core_accept_ai_draft, ai_prompt_text, atomic_write,
     build_ai_context_with_tokens as core_build_ai_context_with_tokens, build_changes_summary,
     build_content_index, build_reference_report_with_tokens, content_index_path,
-    create_format_row as core_create_format_row,
-    create_release as core_create_release, create_translator_row as core_create_translator_row,
-    delete_row as core_delete_row, duplicate_row as core_duplicate_row, ensure_content_baseline,
-    entry_uid_for_table, export_package as core_export_package, fingerprint_files,
+    create_format_row as core_create_format_row, create_release as core_create_release,
+    create_translator_row as core_create_translator_row, delete_row as core_delete_row,
+    duplicate_row as core_duplicate_row, ensure_content_baseline, entry_uid_for_table,
+    export_package as core_export_package, fingerprint_files,
     generate_workspace_with_validation_report as core_generate_workspace_with_validation_report,
     hydrate_change_row_values as core_hydrate_change_row_values,
     import_package as core_import_package, import_preview as core_import_preview,
     init_history as core_init_history, key_history as core_key_history,
     key_reference_report_from_report, list_ai_drafts as core_list_ai_drafts,
     list_releases as core_list_releases, load_glossary as core_load_glossary,
-    preview_row_with_tokens as core_preview_row_with_tokens, read_content_index, read_history_state,
-    read_release as core_read_release, reconcile_changes as core_reconcile_changes,
-    reject_ai_draft as core_reject_ai_draft, release_diff as core_release_diff,
-    resolve_value_with_tokens as core_resolve_value_with_tokens,
+    preview_row_with_tokens as core_preview_row_with_tokens, read_content_index,
+    read_history_state, read_release as core_read_release,
+    reconcile_changes as core_reconcile_changes, reject_ai_draft as core_reject_ai_draft,
+    release_diff as core_release_diff, resolve_value_with_tokens as core_resolve_value_with_tokens,
     save_glossary as core_save_glossary, source_revision_for_entry,
     store_ai_draft as core_store_ai_draft, update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
@@ -296,11 +296,35 @@ enum RefreshScope {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct AppSettings {
     #[serde(default)]
+    ai_provider: AiProviderKind,
+    #[serde(default)]
     openai_api_key: String,
     #[serde(default = "default_openai_model")]
     openai_model: String,
     #[serde(default = "default_openai_base_url")]
     openai_base_url: String,
+    #[serde(default)]
+    chatgpt_model: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+enum AiProviderKind {
+    #[serde(rename = "openai_api")]
+    OpenAiApi,
+    #[serde(rename = "chatgpt_subscription")]
+    ChatGptSubscription,
+}
+
+impl Default for AiProviderKind {
+    fn default() -> Self {
+        Self::OpenAiApi
+    }
+}
+
+#[derive(Debug, Serialize)]
+struct AiModelCatalog {
+    provider: AiProviderKind,
+    models: Vec<AiModelDescriptor>,
 }
 
 #[derive(Debug, Serialize)]
@@ -346,9 +370,11 @@ struct ReferenceAlias {
 impl Default for AppSettings {
     fn default() -> Self {
         Self {
+            ai_provider: AiProviderKind::OpenAiApi,
             openai_api_key: String::new(),
             openai_model: default_openai_model(),
             openai_base_url: default_openai_base_url(),
+            chatgpt_model: String::new(),
         }
     }
 }
@@ -2756,6 +2782,7 @@ fn ai_context_prompt(
 #[tauri::command]
 fn ai_suggest(
     state: State<'_, WorkspaceSessionStore>,
+    codex: State<'_, CodexAppServerState>,
     path: String,
     table: String,
     key: String,
@@ -2782,16 +2809,39 @@ fn ai_suggest(
             context.table, context.key, context.source_language
         ));
     }
-    let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
-    let response =
-        lokate_ai::suggest_with_openai(config, &context).map_err(|err| err.to_string())?;
+    let settings = read_app_settings(Path::new(&path)).map_err(|err| err.to_string())?;
+    let (suggestion, response_model, token_usage, provider) = match settings.ai_provider {
+        AiProviderKind::OpenAiApi => {
+            let config =
+                openai_config_for_settings(settings, model).map_err(|err| err.to_string())?;
+            let response =
+                lokate_ai::suggest_with_openai(config, &context).map_err(|err| err.to_string())?;
+            (
+                response.suggestion,
+                response.model,
+                response.token_usage,
+                "openai",
+            )
+        }
+        AiProviderKind::ChatGptSubscription => {
+            let selected_model = chatgpt_model_for_settings(&codex, &settings, model)?;
+            let request = lokate_ai::suggestion_request(&context).map_err(|err| err.to_string())?;
+            let output = codex.generate(&selected_model, &request)?;
+            (
+                lokate_ai::parse_suggestion_output(&output).map_err(|err| err.to_string())?,
+                selected_model,
+                None,
+                "chatgpt-subscription",
+            )
+        }
+    };
     core_store_ai_draft(
         &workspace,
         context,
-        response.suggestion,
-        "openai",
-        &response.model,
-        response.token_usage,
+        suggestion,
+        provider,
+        &response_model,
+        token_usage,
     )
     .map_err(|err| err.to_string())
 }
@@ -2799,6 +2849,7 @@ fn ai_suggest(
 #[tauri::command]
 fn ai_suggest_batch(
     state: State<'_, WorkspaceSessionStore>,
+    codex: State<'_, CodexAppServerState>,
     path: String,
     cells: Vec<AiSuggestBatchCell>,
     model: Option<String>,
@@ -2838,30 +2889,56 @@ fn ai_suggest_batch(
         perf_log_token_stats(&session.token_cache);
         Ok((session.workspace.clone(), contexts))
     })?;
-    let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
+    let settings = read_app_settings(Path::new(&path)).map_err(|err| err.to_string())?;
+    let selected_provider = settings.ai_provider;
+    let selected_model = match selected_provider {
+        AiProviderKind::OpenAiApi => model
+            .clone()
+            .filter(|value| !value.trim().is_empty())
+            .unwrap_or_else(|| settings.openai_model.clone()),
+        AiProviderKind::ChatGptSubscription => {
+            chatgpt_model_for_settings(&codex, &settings, model.clone())?
+        }
+    };
     let mut suggestions = Vec::new();
     let mut token_usages = Vec::new();
-    let mut response_model = config.model.clone();
+    let mut response_model = selected_model.clone();
     for chunk in contexts.chunks(AI_BATCH_CHUNK_SIZE) {
-        let response = lokate_ai::suggest_batch_with_openai(config.clone(), chunk)
-            .map_err(|err| err.to_string())?;
-        if response.suggestions.len() != chunk.len() {
+        let (chunk_suggestions, response_token_usage) = match selected_provider {
+            AiProviderKind::OpenAiApi => {
+                let config =
+                    openai_config_for_settings(settings.clone(), Some(selected_model.clone()))
+                        .map_err(|err| err.to_string())?;
+                let response = lokate_ai::suggest_batch_with_openai(config, chunk)
+                    .map_err(|err| err.to_string())?;
+                response_model = response.model;
+                (response.suggestions, response.token_usage)
+            }
+            AiProviderKind::ChatGptSubscription => {
+                let request =
+                    lokate_ai::batch_suggestion_request(chunk).map_err(|err| err.to_string())?;
+                let output = codex.generate(&selected_model, &request)?;
+                (
+                    lokate_ai::parse_batch_suggestion_output(&output)
+                        .map_err(|err| err.to_string())?,
+                    None,
+                )
+            }
+        };
+        if chunk_suggestions.len() != chunk.len() {
             return Err(format!(
                 "AI returned {} draft(s), expected {}",
-                response.suggestions.len(),
+                chunk_suggestions.len(),
                 chunk.len()
             ));
         }
-        response_model = response.model;
-        let token_usage = response.token_usage;
-        if let Some(usage) = token_usage.clone() {
+        if let Some(usage) = response_token_usage.clone() {
             token_usages.push(usage);
         }
         suggestions.extend(
-            response
-                .suggestions
+            chunk_suggestions
                 .into_iter()
-                .map(|suggestion| (suggestion, token_usage.clone())),
+                .map(|suggestion| (suggestion, response_token_usage.clone())),
         );
     }
     let context_by_id = contexts
@@ -2898,7 +2975,10 @@ fn ai_suggest_batch(
             &workspace,
             context,
             suggestion.suggestion,
-            "openai",
+            match selected_provider {
+                AiProviderKind::OpenAiApi => "openai",
+                AiProviderKind::ChatGptSubscription => "chatgpt-subscription",
+            },
             &response_model,
             token_usage,
         )
@@ -3067,6 +3147,7 @@ fn save_game_context(
 #[tauri::command]
 fn ai_generate_glossary(
     state: State<'_, WorkspaceSessionStore>,
+    codex: State<'_, CodexAppServerState>,
     path: String,
     glossary: Glossary,
     model: Option<String>,
@@ -3074,18 +3155,36 @@ fn ai_generate_glossary(
     let input = with_workspace(&state, &path, |session| {
         Ok(ai_knowledge_input(&session.workspace, glossary))
     })?;
-    let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
-    let response =
-        lokate_ai::generate_glossary_with_openai(config, &input).map_err(|err| err.to_string())?;
+    let settings = read_app_settings(Path::new(&path)).map_err(|err| err.to_string())?;
+    let (glossary, token_usage) = match settings.ai_provider {
+        AiProviderKind::OpenAiApi => {
+            let config =
+                openai_config_for_settings(settings, model).map_err(|err| err.to_string())?;
+            let response = lokate_ai::generate_glossary_with_openai(config, &input)
+                .map_err(|err| err.to_string())?;
+            (response.glossary, response.token_usage)
+        }
+        AiProviderKind::ChatGptSubscription => {
+            let selected_model = chatgpt_model_for_settings(&codex, &settings, model)?;
+            let request =
+                lokate_ai::glossary_request(&input, false).map_err(|err| err.to_string())?;
+            let output = codex.generate(&selected_model, &request)?;
+            (
+                lokate_ai::parse_glossary_output(&output).map_err(|err| err.to_string())?,
+                None,
+            )
+        }
+    };
     Ok(AiGlossaryCommandResult {
-        glossary: merge_glossary_fill(input.existing_glossary, response.glossary),
-        token_usage: response.token_usage,
+        glossary: merge_glossary_fill(input.existing_glossary, glossary),
+        token_usage,
     })
 }
 
 #[tauri::command]
 fn ai_translate_glossary(
     state: State<'_, WorkspaceSessionStore>,
+    codex: State<'_, CodexAppServerState>,
     path: String,
     glossary: Glossary,
     model: Option<String>,
@@ -3093,18 +3192,36 @@ fn ai_translate_glossary(
     let input = with_workspace(&state, &path, |session| {
         Ok(ai_knowledge_input(&session.workspace, glossary))
     })?;
-    let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
-    let response =
-        lokate_ai::translate_glossary_with_openai(config, &input).map_err(|err| err.to_string())?;
+    let settings = read_app_settings(Path::new(&path)).map_err(|err| err.to_string())?;
+    let (glossary, token_usage) = match settings.ai_provider {
+        AiProviderKind::OpenAiApi => {
+            let config =
+                openai_config_for_settings(settings, model).map_err(|err| err.to_string())?;
+            let response = lokate_ai::translate_glossary_with_openai(config, &input)
+                .map_err(|err| err.to_string())?;
+            (response.glossary, response.token_usage)
+        }
+        AiProviderKind::ChatGptSubscription => {
+            let selected_model = chatgpt_model_for_settings(&codex, &settings, model)?;
+            let request =
+                lokate_ai::glossary_request(&input, true).map_err(|err| err.to_string())?;
+            let output = codex.generate(&selected_model, &request)?;
+            (
+                lokate_ai::parse_glossary_output(&output).map_err(|err| err.to_string())?,
+                None,
+            )
+        }
+    };
     Ok(AiGlossaryCommandResult {
-        glossary: merge_glossary_overlay(input.existing_glossary, response.glossary),
-        token_usage: response.token_usage,
+        glossary: merge_glossary_overlay(input.existing_glossary, glossary),
+        token_usage,
     })
 }
 
 #[tauri::command]
 fn ai_generate_game_context(
     state: State<'_, WorkspaceSessionStore>,
+    codex: State<'_, CodexAppServerState>,
     path: String,
     glossary: Glossary,
     current_context: String,
@@ -3114,13 +3231,61 @@ fn ai_generate_game_context(
         Ok(ai_knowledge_input(&session.workspace, glossary))
     })?;
     input.existing_game_context = current_context;
-    let config = openai_config_for_workspace(&path, model).map_err(|err| err.to_string())?;
-    let response = lokate_ai::generate_game_context_with_openai(config, &input)
-        .map_err(|err| err.to_string())?;
-    Ok(AiTextCommandResult {
-        text: response.text,
-        token_usage: response.token_usage,
-    })
+    let settings = read_app_settings(Path::new(&path)).map_err(|err| err.to_string())?;
+    let (text, token_usage) = match settings.ai_provider {
+        AiProviderKind::OpenAiApi => {
+            let config =
+                openai_config_for_settings(settings, model).map_err(|err| err.to_string())?;
+            let response = lokate_ai::generate_game_context_with_openai(config, &input)
+                .map_err(|err| err.to_string())?;
+            (response.text, response.token_usage)
+        }
+        AiProviderKind::ChatGptSubscription => {
+            let model = chatgpt_model_for_settings(&codex, &settings, model)?;
+            let request = lokate_ai::game_context_request(&input).map_err(|err| err.to_string())?;
+            let output = codex.generate(&model, &request)?;
+            (
+                lokate_ai::parse_game_context_output(&output).map_err(|err| err.to_string())?,
+                None,
+            )
+        }
+    };
+    Ok(AiTextCommandResult { text, token_usage })
+}
+
+#[tauri::command]
+fn chatgpt_account_status(
+    codex: State<'_, CodexAppServerState>,
+) -> Result<ChatGptAccountStatus, String> {
+    codex.account_status()
+}
+
+#[tauri::command]
+fn chatgpt_login_start(codex: State<'_, CodexAppServerState>) -> Result<ChatGptLoginStart, String> {
+    let login = codex.login_start()?;
+    tauri_plugin_opener::open_url(&login.auth_url, None::<&str>)
+        .map_err(|err| format!("Could not open the ChatGPT sign-in page: {err}"))?;
+    Ok(login)
+}
+
+#[tauri::command]
+fn chatgpt_logout(codex: State<'_, CodexAppServerState>) -> Result<(), String> {
+    codex.logout()
+}
+
+#[tauri::command]
+fn list_ai_models(
+    codex: State<'_, CodexAppServerState>,
+    path: String,
+    provider: Option<AiProviderKind>,
+) -> Result<AiModelCatalog, String> {
+    let settings = read_app_settings(Path::new(&path)).map_err(|err| err.to_string())?;
+    let provider = provider.unwrap_or(settings.ai_provider);
+    let models = match provider {
+        AiProviderKind::OpenAiApi => default_api_models(),
+        AiProviderKind::ChatGptSubscription => codex.list_models()?,
+    };
+    Ok(AiModelCatalog { provider, models })
 }
 
 #[tauri::command]
@@ -3133,6 +3298,7 @@ fn save_app_settings(path: String, settings: AppSettings) -> Result<(), String> 
     let root = PathBuf::from(path);
     std::fs::create_dir_all(root.join(".lokate").join("ai")).map_err(|err| err.to_string())?;
     let normalized = AppSettings {
+        ai_provider: settings.ai_provider,
         openai_model: if settings.openai_model.trim().is_empty() {
             default_openai_model()
         } else {
@@ -3148,6 +3314,7 @@ fn save_app_settings(path: String, settings: AppSettings) -> Result<(), String> 
                 .to_string()
         },
         openai_api_key: settings.openai_api_key.trim().to_string(),
+        chatgpt_model: settings.chatgpt_model.trim().to_string(),
     };
     let bytes = serde_json::to_vec_pretty(&normalized).map_err(|err| err.to_string())?;
     atomic_write(&app_settings_path(&root), &bytes).map_err(|err| err.to_string())
@@ -3286,6 +3453,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(WorkspaceSessionStore::default())
+        .manage(CodexAppServerState::default())
         .invoke_handler(tauri::generate_handler![
             open_workspace,
             validate_workspace,
@@ -3347,6 +3515,10 @@ pub fn run() {
             ai_generate_glossary,
             ai_translate_glossary,
             ai_generate_game_context,
+            chatgpt_account_status,
+            chatgpt_login_start,
+            chatgpt_logout,
+            list_ai_models,
             get_app_settings,
             save_app_settings
         ])
@@ -3357,6 +3529,26 @@ pub fn run() {
 #[cfg(test)]
 mod undo_tests {
     use super::*;
+
+    #[test]
+    fn ai_provider_settings_use_stable_wire_names() {
+        assert_eq!(
+            serde_json::to_string(&AiProviderKind::OpenAiApi).unwrap(),
+            "\"openai_api\""
+        );
+        assert_eq!(
+            serde_json::to_string(&AiProviderKind::ChatGptSubscription).unwrap(),
+            "\"chatgpt_subscription\""
+        );
+        let legacy: AppSettings = serde_json::from_value(serde_json::json!({
+            "openai_api_key": "secret",
+            "openai_model": "gpt-test",
+            "openai_base_url": "https://example.test/v1"
+        }))
+        .unwrap();
+        assert_eq!(legacy.ai_provider, AiProviderKind::OpenAiApi);
+        assert!(legacy.chatgpt_model.is_empty());
+    }
 
     fn test_workspace() -> Workspace {
         let mut values = BTreeMap::new();
@@ -3471,12 +3663,10 @@ fn read_app_settings(root: &Path) -> std::io::Result<AppSettings> {
     Ok(settings)
 }
 
-fn openai_config_for_workspace(
-    path: &str,
+fn openai_config_for_settings(
+    settings: AppSettings,
     model_override: Option<String>,
 ) -> Result<lokate_ai::OpenAiConfig, lokate_ai::AiError> {
-    let settings = read_app_settings(Path::new(path))
-        .map_err(|err| lokate_ai::AiError::Message(err.to_string()))?;
     let api_key = if settings.openai_api_key.trim().is_empty() {
         std::env::var("OPENAI_API_KEY").map_err(|_| lokate_ai::AiError::MissingApiKey)?
     } else {
@@ -3489,6 +3679,46 @@ fn openai_config_for_workspace(
             .unwrap_or(settings.openai_model),
         base_url: settings.openai_base_url,
     })
+}
+
+fn chatgpt_model_for_settings(
+    codex: &CodexAppServerState,
+    settings: &AppSettings,
+    model_override: Option<String>,
+) -> Result<String, String> {
+    if let Some(model) = model_override.filter(|value| !value.trim().is_empty()) {
+        return Ok(model);
+    }
+    if !settings.chatgpt_model.trim().is_empty() {
+        return Ok(settings.chatgpt_model.trim().to_string());
+    }
+    let models = codex.list_models()?;
+    models
+        .iter()
+        .find(|model| model.is_default)
+        .or_else(|| models.first())
+        .map(|model| model.id.clone())
+        .ok_or_else(|| "The signed-in ChatGPT account has no available Codex models.".to_string())
+}
+
+fn default_api_models() -> Vec<AiModelDescriptor> {
+    [
+        ("gpt-5.4-mini", "GPT-5.4 Mini"),
+        ("gpt-5.4", "GPT-5.4"),
+        ("gpt-5.3-codex", "GPT-5.3 Codex"),
+        ("gpt-5.2", "GPT-5.2"),
+    ]
+    .into_iter()
+    .map(|(id, display_name)| AiModelDescriptor {
+        id: id.to_string(),
+        display_name: display_name.to_string(),
+        description: "OpenAI Responses API model".to_string(),
+        is_default: id == default_openai_model(),
+        input_modalities: vec!["text".to_string()],
+        reasoning_efforts: Vec::new(),
+        default_reasoning_effort: None,
+    })
+    .collect()
 }
 
 fn app_settings_path(root: &Path) -> PathBuf {
@@ -3725,3 +3955,8 @@ fn parse_tpsheet(
     }
     Ok(())
 }
+mod codex_app_server;
+
+use codex_app_server::{
+    AiModelDescriptor, ChatGptAccountStatus, ChatGptLoginStart, CodexAppServerState,
+};
