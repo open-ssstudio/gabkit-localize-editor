@@ -6722,15 +6722,15 @@
 
   <nav>
     <div class="nav-core" aria-label="Primary workflow">
-      <button data-arrow-item class:active={tab === 'home'} on:click={() => switchTab('home')}>Overview</button>
-      <button data-arrow-item class:active={tab === 'editor'} on:click={() => switchTab('editor')}>{editorNavLabel()}</button>
-      <button data-arrow-item class:active={tab === 'changes'} class:has-badge={staleState?.stale?.length} on:click={refreshChanges}>
+      <button data-arrow-item data-nav="overview" aria-current={tab === 'home' ? 'page' : undefined} class:active={tab === 'home'} on:click={() => switchTab('home')}>Overview</button>
+      <button data-arrow-item data-nav="strings" aria-current={tab === 'editor' ? 'page' : undefined} class:active={tab === 'editor'} on:click={() => switchTab('editor')}>{editorNavLabel()}</button>
+      <button data-arrow-item data-nav="review" aria-current={tab === 'changes' ? 'page' : undefined} class:active={tab === 'changes'} class:has-badge={staleState?.stale?.length} on:click={refreshChanges}>
         <span>Review</span>
         {#if staleState?.stale?.length}
           <b>{staleState.stale.length}</b>
         {/if}
       </button>
-      <button data-arrow-item class:active={tab === 'issues'} class:has-badge={issueSummary.all} on:click={() => switchTab('issues')}>
+      <button data-arrow-item data-nav="quality" aria-current={tab === 'issues' ? 'page' : undefined} class:active={tab === 'issues'} class:has-badge={issueSummary.all} on:click={() => switchTab('issues')}>
         <span>Quality</span>
         {#if issueSummary.all}
           <b class:error={issueSummary.error}>{issueSummary.all}</b>
@@ -6766,7 +6766,7 @@
     </details>
 
     <div class="nav-utility">
-      <button data-arrow-item class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Settings</button>
+      <button data-arrow-item data-nav="settings" aria-current={tab === 'settings' ? 'page' : undefined} class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Settings</button>
     </div>
     <div class="nav-history" aria-label="Navigation and edit history">
       <button data-arrow-item aria-label="Back" title="Back" on:click={() => goNavigationHistory(-1)} disabled={!canNavigateBack}>‹</button>
@@ -6788,6 +6788,10 @@
             <span class="eyebrow">Workspace overview</span>
             <h1>{workspaceName()}</h1>
             <p>Keep translations moving, resolve quality issues, and publish with confidence.</p>
+            <span class:attention={issueSummary.error} class="workspace-readiness">
+              <i aria-hidden="true"></i>
+              {issueSummary.error ? `${issueSummary.error} blocking ${issueSummary.error === 1 ? 'issue' : 'issues'}` : 'Workspace ready for your next edit'}
+            </span>
           </div>
           <div class="hero-actions">
             <button class="primary" on:click={() => switchTab('editor')}>Continue {role === 'translator' ? 'translating' : 'editing'}</button>
@@ -6871,6 +6875,7 @@
             <span class="eyebrow">Localization workspace</span>
             <h1>Ship every language with confidence.</h1>
             <p>Open a Lokate workspace to edit strings, check quality, review changes, and publish releases.</p>
+            <span class="workspace-readiness"><i aria-hidden="true"></i>Local-first workflow for your project files</span>
           </div>
           <button class="primary" on:click={chooseWorkspace}>Open a workspace</button>
         </div>

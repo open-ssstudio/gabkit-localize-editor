@@ -9188,3 +9188,440 @@ nav {
     width: 100%;
   }
 }
+
+/* Interface appeal pass
+   Give the dense production workspace a clearer studio frame, stronger
+   wayfinding, and more expressive overview surfaces without changing density
+   or introducing theme-specific colors. */
+
+body {
+  background:
+    radial-gradient(circle at 12% -10%, color-mix(in srgb, var(--accent) 11%, transparent) 0, transparent 34%),
+    radial-gradient(circle at 92% 110%, color-mix(in srgb, var(--ok) 6%, transparent) 0, transparent 30%),
+    var(--body-bg);
+}
+
+main {
+  grid-template-rows: 64px 48px minmax(0, 1fr) 30px;
+  isolation: isolate;
+}
+
+header,
+nav,
+footer {
+  backdrop-filter: blur(18px) saturate(1.08);
+}
+
+header {
+  position: relative;
+  overflow: visible;
+  border: 1px solid var(--stroke-muted);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--accent-soft) 36%, transparent), transparent 34%),
+    color-mix(in srgb, var(--chrome-bg) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text) 7%, transparent),
+    0 4px 14px color-mix(in srgb, var(--edge) 20%, transparent);
+}
+
+header::after {
+  position: absolute;
+  right: 18%;
+  bottom: -1px;
+  left: 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 60%, transparent), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.brand-mark {
+  position: relative;
+  border-color: color-mix(in srgb, var(--accent) 54%, var(--stroke-strong));
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--accent) 88%, white 12%), color-mix(in srgb, var(--accent) 72%, black 28%));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 32%, transparent),
+    0 5px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+  color: white;
+}
+
+.brand-mark::after {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 7px;
+  height: 7px;
+  border: 2px solid var(--chrome-bg);
+  border-radius: 50%;
+  background: var(--ok);
+  content: "";
+}
+
+.workspace-identity {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.workspace-identity:hover,
+.workspace-identity:focus-visible {
+  border-color: var(--action-border);
+  background: var(--action-bg-hover);
+  box-shadow: var(--raised-shadow);
+}
+
+.command-trigger {
+  border-color: color-mix(in srgb, var(--stroke-strong) 72%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--panel-2) 94%, transparent), color-mix(in srgb, var(--panel) 94%, transparent));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent),
+    0 6px 18px color-mix(in srgb, var(--edge) 18%, transparent);
+}
+
+nav {
+  height: 48px;
+  align-self: stretch;
+  margin: 0;
+  border: 1px solid var(--stroke-muted);
+  border-top: 0;
+  background: color-mix(in srgb, var(--chrome-bg) 94%, transparent);
+  box-shadow:
+    inset 0 -1px 0 color-mix(in srgb, var(--edge) 22%, transparent),
+    0 10px 24px color-mix(in srgb, var(--edge) 16%, transparent);
+  padding-block: 5px;
+}
+
+.modal-backdrop {
+  z-index: 100;
+}
+
+.command-palette-backdrop {
+  z-index: 110;
+}
+
+.nested-backdrop {
+  z-index: 120;
+}
+
+.nav-core {
+  align-items: center;
+  gap: 3px;
+  border: 1px solid var(--stroke-muted);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--panel-page-bg) 76%, transparent);
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--edge) 28%, transparent);
+  padding: 3px;
+}
+
+.nav-core button,
+.nav-utility button {
+  position: relative;
+  gap: 7px;
+  overflow: hidden;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.nav-core button::before,
+.nav-utility button::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--muted) 70%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 22%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
+  content: "";
+}
+
+.nav-core button[data-nav='strings']::before {
+  border-radius: 2px;
+}
+
+.nav-core button[data-nav='review']::before {
+  background: color-mix(in srgb, var(--warning) 26%, transparent);
+}
+
+.nav-core button[data-nav='quality']::before {
+  background: color-mix(in srgb, var(--ok) 24%, transparent);
+}
+
+.nav-core button:hover:not(:disabled),
+.nav-utility button:hover:not(:disabled) {
+  border-color: var(--action-border);
+  background: var(--action-bg-hover);
+  box-shadow: var(--raised-shadow);
+}
+
+.nav-core button.active,
+.nav-utility button.active {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--stroke-strong));
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 88%, var(--panel-2)), color-mix(in srgb, var(--accent-soft) 58%, var(--panel)));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text) 9%, transparent),
+    0 4px 12px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.nav-core button.active::before,
+.nav-utility button.active::before {
+  border-color: color-mix(in srgb, var(--accent) 70%, white 12%);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.nav-tools > summary {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--action-bg) 96%, transparent), color-mix(in srgb, var(--panel) 92%, transparent));
+}
+
+.page-panel,
+.layout,
+.panel {
+  border-color: color-mix(in srgb, var(--stroke-strong) 76%, transparent);
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--panel-2) 34%, transparent), transparent 28%),
+    var(--panel-page-bg);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text) 4%, transparent),
+    0 16px 36px color-mix(in srgb, var(--edge) 18%, transparent);
+}
+
+.home-panel {
+  background:
+    radial-gradient(circle at 82% 10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 28%),
+    linear-gradient(155deg, color-mix(in srgb, var(--panel-2) 38%, transparent), transparent 30%),
+    var(--panel-page-bg);
+}
+
+.home-hero,
+.getting-started-flow,
+.home-grid {
+  flex: 0 0 auto;
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--stroke-muted));
+  background:
+    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 24%),
+    linear-gradient(120deg, color-mix(in srgb, var(--accent-soft) 64%, var(--panel-2)), var(--panel) 64%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent),
+    0 16px 36px color-mix(in srgb, var(--edge) 18%, transparent);
+}
+
+.home-hero::before,
+.home-hero::after {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--accent) 17%, transparent);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.home-hero::before {
+  top: -112px;
+  right: -52px;
+  width: 250px;
+  height: 250px;
+}
+
+.home-hero::after {
+  top: -58px;
+  right: 5px;
+  width: 142px;
+  height: 142px;
+}
+
+.home-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero .eyebrow {
+  color: color-mix(in srgb, var(--accent) 78%, var(--text));
+}
+
+.workspace-readiness {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  min-height: 26px;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--ok) 30%, var(--stroke-muted));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ok-soft) 56%, transparent);
+  color: color-mix(in srgb, var(--ok) 78%, var(--text));
+  font-size: var(--type-caption);
+  font-weight: var(--weight-label);
+  padding: 3px 10px;
+}
+
+.workspace-readiness i {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 16%, transparent);
+}
+
+.workspace-readiness.attention {
+  border-color: color-mix(in srgb, var(--danger) 34%, var(--stroke-muted));
+  background: color-mix(in srgb, var(--danger-soft) 56%, transparent);
+  color: var(--danger);
+}
+
+.workspace-readiness.attention i {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 16%, transparent);
+}
+
+.workspace-health > button {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--stroke-muted);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--panel-2) 92%, transparent), color-mix(in srgb, var(--panel) 96%, transparent));
+}
+
+.workspace-health > button::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent 72%);
+  content: "";
+  opacity: 0.68;
+}
+
+.workspace-health > button:nth-child(3)::after {
+  background: linear-gradient(90deg, var(--ok), transparent 72%);
+}
+
+.workspace-health > button.attention::after,
+.workspace-health > button:nth-child(4)::after {
+  background: linear-gradient(90deg, var(--warning), transparent 72%);
+}
+
+.workspace-health > button:hover:not(:disabled) {
+  border-color: var(--stroke-strong);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--accent-soft) 42%, var(--panel-2)), var(--panel));
+}
+
+.home-grid > section {
+  border-color: var(--stroke-muted);
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--panel-2) 86%, transparent), color-mix(in srgb, var(--panel) 94%, transparent));
+}
+
+.goal-row {
+  border-color: var(--stroke-muted);
+  background: color-mix(in srgb, var(--action-bg) 72%, transparent);
+}
+
+.goal-row:hover:not(:disabled) {
+  border-color: var(--stroke-strong);
+  background: color-mix(in srgb, var(--action-bg-hover) 90%, transparent);
+}
+
+.pane-title,
+.toolbar,
+.changes-grid-bar,
+.tool-header {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--panel-2) 84%, transparent), color-mix(in srgb, var(--panel) 88%, transparent));
+  box-shadow: inset 0 -1px 0 var(--stroke-muted);
+}
+
+.table,
+.row,
+.asset-list button,
+.settings-sidebar button {
+  border-color: color-mix(in srgb, var(--stroke-muted) 82%, transparent);
+  background: color-mix(in srgb, var(--action-bg) 74%, transparent);
+}
+
+.table:hover,
+.row:hover,
+.asset-list button:hover,
+.settings-sidebar button:hover:not(:disabled) {
+  border-color: var(--stroke-strong);
+  background: var(--action-bg-hover);
+}
+
+footer {
+  border: 1px solid var(--stroke-muted);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
+  background: color-mix(in srgb, var(--chrome-bg) 92%, transparent);
+}
+
+* {
+  scrollbar-color: color-mix(in srgb, var(--accent) 35%, var(--stroke-strong)) transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 34%, var(--stroke-strong));
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--accent) 58%, var(--stroke-strong));
+  background-clip: padding-box;
+}
+
+@media (max-width: 760px) {
+  main {
+    grid-template-rows: 56px 46px minmax(0, 1fr) 30px;
+  }
+
+  nav {
+    height: 46px;
+    padding-block: 4px;
+  }
+
+  .nav-core {
+    flex: 0 0 auto;
+  }
+
+  .nav-core button::before,
+  .nav-utility button::before {
+    display: none;
+  }
+
+  .home-hero::before {
+    right: -118px;
+  }
+
+  .home-hero::after {
+    right: -56px;
+  }
+}
+
+@media (max-width: 520px) {
+  .workspace-readiness {
+    width: 100%;
+  }
+
+  .workspace-health > button {
+    min-height: 96px;
+  }
+}
