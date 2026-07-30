@@ -1630,6 +1630,10 @@ code,
   margin-bottom: 10px;
 }
 
+.create-key-fields > label {
+  grid-column: 1 / -1;
+}
+
 .row-fields label {
   display: grid;
   gap: 5px;

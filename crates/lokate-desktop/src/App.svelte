@@ -8431,7 +8431,7 @@
         </div>
         <div class="create-panel">
           {#if composerMode === 'create'}
-            <div class="row-fields">
+            <div class="row-fields create-key-fields">
               <label>
                 <span>Table</span>
                 <div class="combo create-table-picker" data-input-layer={createTablePickerOpen ? 'createTablePicker' : 'composer'} role="presentation" on:keydown={handleCreateTableKeydown} on:click|stopPropagation>
@@ -8459,12 +8459,6 @@
                 <span>Key</span>
                 <input bind:value={newKey} placeholder="new_key" />
               </label>
-              {#if !isFormatTable}
-                <label>
-                  <span>Id</span>
-                  <input bind:value={newId} placeholder="optional" />
-                </label>
-              {/if}
             </div>
           {:else if !isFormatTable && composerMode === 'row'}
             <div class="row-fields">

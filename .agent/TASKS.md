@@ -26,10 +26,11 @@ under `.agent/tasks/`.
 | 016 | Done | Codex | current workspace | `.agent/tasks/task-016-link-csharp-codegen.md` | See `.agent/handoffs/2026-07-27-task-016-link-csharp-codegen.md`. |
 | 017 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-017-interface-appeal-pass.md` | See `.agent/handoffs/2026-07-30-task-017-interface-appeal-pass.md`. |
 | 018 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-018-shell-seam-modal-layering.md` | See `.agent/handoffs/2026-07-30-task-018-shell-seam-modal-layering.md`. |
+| 019 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-019-create-key-fields.md` | See `.agent/handoffs/2026-07-30-task-019-create-key-fields.md`. |
 
 ## Next Task Number
 
-Use `019` for the next real task.
+Use `020` for the next real task.
 
 ## Update Rules
 
