@@ -14,10 +14,13 @@ under `.agent/tasks/`.
 | 006 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-006-progressive-mastery-redesign.md` | See `.agent/handoffs/2026-07-29-task-006-progressive-mastery-redesign.md`. |
 | 007 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-007-tool-tab-redesign.md` | See `.agent/handoffs/2026-07-29-task-007-tool-tab-redesign.md`. |
 | 008 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-008-studio-theme-polish.md` | See `.agent/handoffs/2026-07-29-task-008-studio-theme-polish.md`. |
+| 009 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-009-production-ui-refinement.md` | See `.agent/handoffs/2026-07-30-task-009-production-ui-refinement.md`. |
+| 010 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-010-review-workspace-refinement.md` | See `.agent/handoffs/2026-07-30-task-010-review-workspace-refinement.md`. |
+| 011 | In Progress | Codex | `feature/improve-frontend` | `.agent/tasks/task-011-lower-primary-navigation.md` | Add clear vertical separation below the app header. |
 
 ## Next Task Number
 
-Use `009` for the next real task.
+Use `012` for the next real task.
 
 ## Update Rules
 
