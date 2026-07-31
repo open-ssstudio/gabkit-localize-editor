@@ -25,10 +25,11 @@ under `.agent/tasks/`.
 | 015 | Done | Codex | current workspace | `.agent/tasks/task-015-normalized-link-manifests.md` | See `.agent/handoffs/2026-07-24-task-015-normalized-link-manifests.md`. |
 | 016 | Done | Codex | current workspace | `.agent/tasks/task-016-link-csharp-codegen.md` | See `.agent/handoffs/2026-07-27-task-016-link-csharp-codegen.md`. |
 | 017 | Done | Codex | current workspace | `.agent/tasks/task-017-json-path-autocomplete.md` | See `.agent/handoffs/2026-07-31-task-017-json-path-autocomplete.md`. |
+| 018 | Done | Codex | `feature/generate-character-set` | `.agent/tasks/task-018-generate-character-sets.md` | See `.agent/handoffs/2026-07-31-task-018-generate-character-sets.md`. |
 
 ## Next Task Number
 
-Use `018` for the next real task.
+Use `019` for the next real task.
 
 ## Update Rules
 
