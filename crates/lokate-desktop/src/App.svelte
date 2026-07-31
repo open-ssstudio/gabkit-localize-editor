@@ -101,6 +101,7 @@
   let tableQuery = ''
   let tableSearchInput = null
   let rowSearchInput = null
+  let reviewKeySearchInput = null
   let referenceSearchInput = null
   let issueSearchInput = null
   let packagePath = ''
@@ -220,6 +221,8 @@
   let releaseDiffResult = null
   let changesSummary = null
   let changesMode = 'attention'
+  let reviewKeyFilter = ''
+  let reviewCellStatus = 'all'
   let updateScanAfterPublish = true
   let changeGridScrollTop = 0
   let changeGridHeight = 520
@@ -419,7 +422,12 @@
   $: pendingCurrentDrafts = currentRowDrafts.filter((draft) => draft.status === 'pending')
   $: pendingAiDrafts = aiDrafts.filter((draft) => draft.status === 'pending')
   $: rawChangeGridRows = changesActive ? (changesSummary?.rows || buildChangeGridRows(releaseDiffResult, staleState, changeRowDetails, state?.languages || [])) : []
-  $: changeGridRows = changesActive ? filterChangeRows(rawChangeGridRows, changesMode, !!selectedRelease) : []
+  $: staleCellByKey = changesActive ? buildStaleCellMap(staleState) : {}
+  $: pendingDraftByCell = changesActive ? buildDraftByCellMap(pendingAiDrafts) : {}
+  $: modeChangeGridRows = changesActive ? filterChangeRows(rawChangeGridRows, changesMode, !!selectedRelease) : []
+  $: changeGridRows = changesActive
+    ? filterReviewChangeRows(modeChangeGridRows, reviewKeyFilter, reviewCellStatus, staleCellByKey, pendingDraftByCell)
+    : []
   $: changeVirtualWindow = virtualWindow({
     total: changeGridRows.length,
     itemHeight: CHANGE_GRID_ROW_HEIGHT,
@@ -429,17 +437,17 @@
     fallbackHeight: 520
   })
   $: visibleChangeRows = changeGridRows.slice(changeVirtualWindow.start, changeVirtualWindow.end)
-  $: activeDiffRow = selectedDiffRow || changeGridRows[0] || null
+  $: activeDiffRow = selectedDiffRow && changeGridRows.some((row) => changeKeyId(row) === changeKeyId(selectedDiffRow))
+    ? selectedDiffRow
+    : changeGridRows[0] || null
   $: changedKeyIds = changesActive ? new Set(rawChangeGridRows.map((row) => changeKeyId(row))) : new Set()
   $: changeGridKeyIds = new Set(changeGridRows.map((row) => changeKeyId(row)))
   $: staleChangedCells = changesActive ? buildSummaryAiCandidateCells(changesSummary, changeGridKeyIds, sourceLanguage) : []
   $: changeGridLanguages = changeGridLanguageColumns(changeGridRows, state?.languages || [])
-  $: pendingDraftByCell = changesActive ? buildDraftByCellMap(pendingAiDrafts) : {}
-  $: staleCellByKey = changesActive ? buildStaleCellMap(staleState) : {}
   $: changedPendingAiDrafts = changesActive ? pendingAiDrafts.filter((draft) => changeGridKeyIds.has(changeKeyId(draft))) : []
   $: selectedAiDrafts = changedPendingAiDrafts.filter((draft) => selectedAiDraftIds[draft.draft_id])
   $: selectedAiCells = staleChangedCells.filter((cell) => selectedAiCellIds[cellKey(cell.table, cell.key, cell.language)])
-  $: selectedBaselineCells = changesActive ? buildSelectedBaselineCells(rawChangeGridRows, selectedBaselineCellIds) : []
+  $: selectedBaselineCells = changesActive ? buildSelectedBaselineCells(changeGridRows, selectedBaselineCellIds) : []
   $: hasReviewSelection = !!(selectedAiDrafts.length || selectedAiCells.length || selectedBaselineCells.length)
   $: reviewCanUpdateAll = !!(changesSummary?.external_edits || changesSummary?.rows_changed)
   $: reviewHasMoreActions = !!(!staleState?.initialized || reviewCanUpdateAll || staleChangedCells.length)
@@ -1845,6 +1853,7 @@
 
   function searchInputForCurrentView() {
     if (tab === 'editor' || tab === 'formats') return rowSearchInput || tableSearchInput
+    if (tab === 'changes') return reviewKeySearchInput
     if (tab === 'references') return referenceSearchInput
     if (tab === 'issues') return issueSearchInput
     if (tab === 'json') return jsonTextSearchInput || jsonFileSearchInput
@@ -3393,6 +3402,30 @@
       return list.filter((row) => (row.cells || []).some((cell) => cell.changed || cell.external))
     }
     return list.filter((row) => (row.cells || []).some((cell) => cell.ai_candidate || cell.stale || cell.missing || cell.ambiguous))
+  }
+
+  function filterReviewChangeRows(rows, keyQuery, status, staleMap, draftMap) {
+    const queryValue = keyQuery.trim().toLowerCase()
+    return (rows || []).filter((row) => {
+      if (queryValue && !`${row.table || ''}#${row.key || ''} ${row.key || ''}`.toLowerCase().includes(queryValue)) {
+        return false
+      }
+      if (status === 'all') return true
+      return (row.cells || []).some((cell) => reviewCellMatchesStatus(row, cell, status, staleMap, draftMap))
+    })
+  }
+
+  function reviewCellMatchesStatus(row, cell, status, staleMap, draftMap) {
+    const id = cellKey(row?.table, row?.key, cell?.language)
+    const staleCell = staleMap?.[id]
+    if (status === 'missing') return staleCell?.reason === 'missing_translation' || !!cell?.missing
+    if (status === 'stale') return (!!staleCell && staleCell.reason !== 'missing_translation') || (!!cell?.stale && !cell?.missing)
+    if (status === 'changed') return !!cell?.changed
+    if (status === 'external') return !!cell?.external
+    if (status === 'review') return !!cell?.ambiguous
+    if (status === 'ai_candidate') return !!cell?.ai_candidate
+    if (status === 'ai_draft') return !!draftMap?.[id]
+    return true
   }
 
   function hydratedCell(row, cell) {
@@ -6890,15 +6923,15 @@
 
   <nav>
     <div class="nav-core" aria-label="Primary workflow">
-      <button data-arrow-item class:active={tab === 'home'} on:click={() => switchTab('home')}>Overview</button>
-      <button data-arrow-item class:active={tab === 'editor'} on:click={() => switchTab('editor')}>{editorNavLabel()}</button>
-      <button data-arrow-item class:active={tab === 'changes'} class:has-badge={staleState?.stale?.length} on:click={refreshChanges}>
+      <button data-arrow-item data-nav="overview" aria-current={tab === 'home' ? 'page' : undefined} class:active={tab === 'home'} on:click={() => switchTab('home')}>Overview</button>
+      <button data-arrow-item data-nav="strings" aria-current={tab === 'editor' ? 'page' : undefined} class:active={tab === 'editor'} on:click={() => switchTab('editor')}>{editorNavLabel()}</button>
+      <button data-arrow-item data-nav="review" aria-current={tab === 'changes' ? 'page' : undefined} class:active={tab === 'changes'} class:has-badge={staleState?.stale?.length} on:click={refreshChanges}>
         <span>Review</span>
         {#if staleState?.stale?.length}
           <b>{staleState.stale.length}</b>
         {/if}
       </button>
-      <button data-arrow-item class:active={tab === 'issues'} class:has-badge={issueSummary.all} on:click={() => switchTab('issues')}>
+      <button data-arrow-item data-nav="quality" aria-current={tab === 'issues' ? 'page' : undefined} class:active={tab === 'issues'} class:has-badge={issueSummary.all} on:click={() => switchTab('issues')}>
         <span>Quality</span>
         {#if issueSummary.all}
           <b class:error={issueSummary.error}>{issueSummary.all}</b>
@@ -6934,7 +6967,7 @@
     </details>
 
     <div class="nav-utility">
-      <button data-arrow-item class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Settings</button>
+      <button data-arrow-item data-nav="settings" aria-current={tab === 'settings' ? 'page' : undefined} class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Settings</button>
     </div>
     <div class="nav-history" aria-label="Navigation and edit history">
       <button data-arrow-item aria-label="Back" title="Back" on:click={() => goNavigationHistory(-1)} disabled={!canNavigateBack}>‹</button>
@@ -6956,6 +6989,10 @@
             <span class="eyebrow">Workspace overview</span>
             <h1>{workspaceName()}</h1>
             <p>Keep translations moving, resolve quality issues, and publish with confidence.</p>
+            <span class:attention={issueSummary.error} class="workspace-readiness">
+              <i aria-hidden="true"></i>
+              {issueSummary.error ? `${issueSummary.error} blocking ${issueSummary.error === 1 ? 'issue' : 'issues'}` : 'Workspace ready for your next edit'}
+            </span>
           </div>
           <div class="hero-actions">
             <button class="primary" on:click={() => switchTab('editor')}>Continue {role === 'translator' ? 'translating' : 'editing'}</button>
@@ -7039,6 +7076,7 @@
             <span class="eyebrow">Localization workspace</span>
             <h1>Ship every language with confidence.</h1>
             <p>Open a Lokate workspace to edit strings, check quality, review changes, and publish releases.</p>
+            <span class="workspace-readiness"><i aria-hidden="true"></i>Local-first workflow for your project files</span>
           </div>
           <button class="primary" on:click={chooseWorkspace}>Open a workspace</button>
         </div>
@@ -7550,16 +7588,45 @@
         <div class="changes-grid-bar">
           <div>
             <strong>{selectedRelease ? `Diff vs ${selectedRelease}` : 'Working changes'}</strong>
-            <span>{changeGridRows.length} key{changeGridRows.length === 1 ? '' : 's'} · {changeGridLanguages.length} language column{changeGridLanguages.length === 1 ? '' : 's'}</span>
+            <span>
+              {changeGridRows.length} key{changeGridRows.length === 1 ? '' : 's'}
+              {#if changeGridRows.length !== modeChangeGridRows.length} of {modeChangeGridRows.length}{/if}
+              · {changeGridLanguages.length} language column{changeGridLanguages.length === 1 ? '' : 's'}
+            </span>
           </div>
-          <label class="review-view-picker">
-            <span>View</span>
-            <select bind:value={changesMode} on:change={() => { changeGridScrollTop = 0 }}>
-              <option value="attention">Needs attention</option>
-              <option value="changed">Changed content</option>
-              <option value="release" disabled={!selectedRelease}>Release diff</option>
-            </select>
-          </label>
+          <div class="review-grid-controls">
+            <label class="review-key-filter">
+              <span>String key</span>
+              <input
+                bind:this={reviewKeySearchInput}
+                bind:value={reviewKeyFilter}
+                placeholder="Filter table or key"
+                aria-label="Filter Review by string key"
+                on:input={() => { changeGridScrollTop = 0 }}
+              />
+            </label>
+            <label>
+              <span>Cell status</span>
+              <select bind:value={reviewCellStatus} on:change={() => { changeGridScrollTop = 0 }}>
+                <option value="all">All statuses</option>
+                <option value="stale">Stale</option>
+                <option value="missing">Missing</option>
+                <option value="changed">Changed</option>
+                <option value="external">External edit</option>
+                <option value="review">Needs review</option>
+                <option value="ai_candidate">AI candidate</option>
+                <option value="ai_draft">AI draft</option>
+              </select>
+            </label>
+            <label class="review-view-picker">
+              <span>View</span>
+              <select bind:value={changesMode} on:change={() => { changeGridScrollTop = 0 }}>
+                <option value="attention">Needs attention</option>
+                <option value="changed">Changed content</option>
+                <option value="release" disabled={!selectedRelease}>Release diff</option>
+              </select>
+            </label>
+          </div>
         </div>
 
         {#if hasReviewSelection || changedPendingAiDrafts.length}
@@ -7724,7 +7791,11 @@
             </div>
           </div>
           {:else}
-            <div class="change-grid-empty">No changed or stale keys to show. Create a release baseline, then edit source text to build a diff.</div>
+            <div class="change-grid-empty">
+              {reviewKeyFilter || reviewCellStatus !== 'all'
+                ? 'No review cells match the current filters.'
+                : 'No changed or stale keys to show. Create a release baseline, then edit source text to build a diff.'}
+            </div>
           {/if}
         </div>
       </div>
@@ -8594,7 +8665,7 @@
         </div>
         <div class="create-panel">
           {#if composerMode === 'create'}
-            <div class="row-fields">
+            <div class="row-fields create-key-fields">
               <label>
                 <span>Table</span>
                 <div class="combo create-table-picker" data-input-layer={createTablePickerOpen ? 'createTablePicker' : 'composer'} role="presentation" on:keydown={handleCreateTableKeydown} on:click|stopPropagation>
@@ -8622,12 +8693,6 @@
                 <span>Key</span>
                 <input bind:value={newKey} placeholder="new_key" />
               </label>
-              {#if !isFormatTable}
-                <label>
-                  <span>Id</span>
-                  <input bind:value={newId} placeholder="optional" />
-                </label>
-              {/if}
             </div>
           {:else if !isFormatTable && composerMode === 'row'}
             <div class="row-fields">

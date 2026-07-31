@@ -33,27 +33,6 @@ high-contrast, and tactile.
 - For fixed-format grids, define stable widths/heights and update any matching
   virtualization constants when row height changes.
 
-## Interaction States
-
-- Every actionable element needs default, hover, active/pressed, disabled, and
-  focus-visible states.
-- Active/selected states must remain visually distinct after hover. Preserve
-  semantic status colors for warning, danger, stale, AI-selected, draft, and
-  selected cells.
-- Keyboard focus must be obvious. Use the shared focus ring; do not rely on
-  color-only changes.
-- Passive mouse hover must not change keyboard active selection behavior in
-  scrollable lists or modal result panes.
-
-## Content And Components
-
-- Prefer existing Svelte/CSS patterns before introducing new component styles.
-- Keep copy short and operational. This is an app surface, not a landing page.
-- Use cards only for repeated items, modals, or framed tools. Do not nest cards
-  inside cards.
-- Make dense data views scannable with clear column widths, sticky headers when
-  useful, and enough spacing between repeated rows or cells.
-
 ## Verification
 
 - Run `npm.cmd run build` after visual changes.

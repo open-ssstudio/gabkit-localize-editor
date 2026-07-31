@@ -24,12 +24,17 @@ under `.agent/tasks/`.
 | 014 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-014-lower-primary-navigation.md` | See `.agent/handoffs/2026-07-30-task-014-lower-primary-navigation.md`. |
 | 015 | Done | Codex | current workspace | `.agent/tasks/task-015-normalized-link-manifests.md` | See `.agent/handoffs/2026-07-24-task-015-normalized-link-manifests.md`. |
 | 016 | Done | Codex | current workspace | `.agent/tasks/task-016-link-csharp-codegen.md` | See `.agent/handoffs/2026-07-27-task-016-link-csharp-codegen.md`. |
-| 017 | Done | Codex | current workspace | `.agent/tasks/task-017-json-path-autocomplete.md` | See `.agent/handoffs/2026-07-31-task-017-json-path-autocomplete.md`. |
-| 018 | Done | Codex | `feature/generate-character-set` | `.agent/tasks/task-018-generate-character-sets.md` | See `.agent/handoffs/2026-07-31-task-018-generate-character-sets.md`. |
+| 017 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-017-interface-appeal-pass.md` | See `.agent/handoffs/2026-07-30-task-017-interface-appeal-pass.md`. |
+| 018 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-018-shell-seam-modal-layering.md` | See `.agent/handoffs/2026-07-30-task-018-shell-seam-modal-layering.md`. |
+| 019 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-019-create-key-fields.md` | See `.agent/handoffs/2026-07-30-task-019-create-key-fields.md`. |
+| 020 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-020-review-key-status-filters.md` | See `.agent/handoffs/2026-07-30-task-020-review-key-status-filters.md`. |
+| 021 | Done | Codex | `feature/improve-ui` | `.agent/tasks/task-021-reconcile-metadata-stale.md` | See `.agent/handoffs/2026-07-30-task-021-reconcile-metadata-stale.md`. |
+| 022 | Done | Codex | current workspace | `.agent/tasks/task-017-json-path-autocomplete.md` | See `.agent/handoffs/2026-07-31-task-017-json-path-autocomplete.md`. |
+| 023 | Done | Codex | `feature/generate-character-set` | `.agent/tasks/task-018-generate-character-sets.md` | See `.agent/handoffs/2026-07-31-task-018-generate-character-sets.md`. |
 
 ## Next Task Number
 
-Use `019` for the next real task.
+Use `024` for the next real task.
 
 ## Update Rules
 
