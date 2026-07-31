@@ -482,12 +482,16 @@ overwriting an existing valid file with incomplete data.
 Generate can produce:
 
 ```text
-final/
-├─ ItemLocalize.csv
-├─ ItemLocalize.link.json
-├─ SpellLocalize.csv
-├─ SpellLocalize.link.json
-└─ LokateLinks.g.cs
+workspace/
+├─ final/
+│  ├─ ItemLocalize.csv
+│  ├─ ItemLocalize.link.json
+│  ├─ SpellLocalize.csv
+│  ├─ SpellLocalize.link.json
+│  └─ LokateLinks.g.cs
+└─ character-set/
+   ├─ en.txt
+   └─ vi-VN.txt
 ```
 
 Output roles are:
@@ -495,11 +499,15 @@ Output roles are:
 | Output | Role |
 | --- | --- |
 | `*.csv` | Final generated localization tables |
+| `character-set/*.txt` | Sorted unique visible characters for each language |
 | `*.link.json` | Normalized source-to-target link manifest for one output table |
 | `LokateLinks.g.cs` | Aggregate type-safe C# runtime data for all valid manifests |
 
-Generated link files are derived data. Edit the format and translator inputs,
-then regenerate instead of modifying these files manually.
+All character-set and link files are derived data. Character sets use the final
+parenthesized language code for their filename, collect fully resolved output
+text across every generated localization table, and omit rich-text markup and
+control characters. Edit the format and translator inputs, then regenerate
+instead of modifying these files manually.
 
 For the complete keyword/link configuration, normalized schema, validation
 rules, and C# API, see
@@ -623,7 +631,7 @@ keys, IDs, references, or file paths.
 | --- | --- | --- |
 | Canonical project data | `language.json`, `loc.json`, translator/format CSV, referenced JSON, styles | Track in source control |
 | Tracked Lokate metadata | `.lokate/history`, `.lokate/releases`, AI context and glossary | Track when useful to the team |
-| Generated output | `final/*.csv`, `final/*.link.json`, `final/LokateLinks.g.cs` | Regenerate from canonical data; track according to project release policy |
+| Generated output | `final/*.csv`, `character-set/*.txt`, `final/*.link.json`, `final/LokateLinks.g.cs` | Regenerate from canonical data; track according to project release policy |
 | Machine-local state | database, cache, snapshots, imports, exports, credentials | Ignored by Git |
 
 Machine-local paths include:

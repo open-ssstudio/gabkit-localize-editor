@@ -13,6 +13,9 @@ contracts, or syntax rules.
 - Generated `final/LokateLinks.g.cs` is a derived aggregate of those manifests.
   It exposes static readonly data through allocation-free span APIs and is
   never a canonical input.
+- Generated `character-set/*.txt` files are derived, per-language Unicode
+  character sets collected from resolved localization outputs. Rich-text
+  markup and control characters are excluded.
 - `.lokate/history`, `.lokate/releases`, and `.lokate/ai` are tracked project
   metadata.
 - `.lokate/cache`, `.lokate/snapshots`, `.lokate/imports`, `.lokate/exports`,
@@ -26,7 +29,8 @@ contracts, or syntax rules.
 ## Crate Boundaries
 
 - `lokate-core`: pure workspace logic: loading, parsing, generation,
-  validation, references, releases, history, cache keys, reusable indexes, normalized link manifests, aggregate C# link.
+  validation, references, releases, history, cache keys, reusable indexes,
+  character sets, normalized link manifests, aggregate C# link.
 - `lokate-ai`: provider-neutral prompt, structured-schema, and response shaping,
   plus the direct OpenAI Responses API transport. It should not own workspace
   mutation, authentication state, or UI policy.
