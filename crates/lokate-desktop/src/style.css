@@ -2497,6 +2497,111 @@ mark {
   margin-top: 5px;
 }
 
+.json-autocomplete-menu {
+  position: fixed;
+  z-index: 90;
+  display: grid;
+  max-height: 286px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--panel-3);
+  box-shadow: 3px 4px 0 var(--edge), 6px 8px 0 var(--edge-soft);
+}
+
+.json-autocomplete-heading,
+.json-autocomplete-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  background: var(--soft-bg);
+}
+
+.json-autocomplete-heading {
+  border-bottom: 1px solid var(--line);
+}
+
+.json-autocomplete-heading strong {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.json-autocomplete-heading span {
+  overflow: hidden;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.json-autocomplete-options {
+  display: grid;
+  min-height: 34px;
+  overflow: auto;
+}
+
+.json-autocomplete-options button {
+  display: grid;
+  gap: 3px;
+  min-height: 0;
+  border: 0;
+  border-bottom: 1px solid var(--row-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 7px 10px;
+  text-align: left;
+  transform: none;
+}
+
+.json-autocomplete-options button:hover,
+.json-autocomplete-options button.active {
+  border-color: var(--accent);
+  background: var(--nav-active-bg);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--text);
+  transform: none;
+}
+
+.json-autocomplete-options strong,
+.json-autocomplete-options span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.json-autocomplete-options strong {
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.json-autocomplete-options span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.json-autocomplete-hint {
+  justify-content: flex-start;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.json-autocomplete-hint kbd {
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 1px 4px;
+  font: inherit;
+}
+
 .create-panel label,
 .arg-builder > div {
   display: grid;

@@ -24,10 +24,11 @@ under `.agent/tasks/`.
 | 014 | Done | Codex | `feature/improve-frontend` | `.agent/tasks/task-014-lower-primary-navigation.md` | See `.agent/handoffs/2026-07-30-task-014-lower-primary-navigation.md`. |
 | 015 | Done | Codex | current workspace | `.agent/tasks/task-015-normalized-link-manifests.md` | See `.agent/handoffs/2026-07-24-task-015-normalized-link-manifests.md`. |
 | 016 | Done | Codex | current workspace | `.agent/tasks/task-016-link-csharp-codegen.md` | See `.agent/handoffs/2026-07-27-task-016-link-csharp-codegen.md`. |
+| 017 | Done | Codex | current workspace | `.agent/tasks/task-017-json-path-autocomplete.md` | See `.agent/handoffs/2026-07-31-task-017-json-path-autocomplete.md`. |
 
 ## Next Task Number
 
-Use `017` for the next real task.
+Use `018` for the next real task.
 
 ## Update Rules
 
