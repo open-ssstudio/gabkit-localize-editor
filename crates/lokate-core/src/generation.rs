@@ -9,7 +9,7 @@ use crate::workspace::{atomic_write, Workspace, WorkspaceError};
 use csv::WriterBuilder;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -82,6 +82,11 @@ pub fn generate_workspace_with_validation_report(
                 format!("{}: {}{}", diagnostic.code, diagnostic.message, location)
             }));
     }
+    let mut character_sets = workspace
+        .languages
+        .iter()
+        .map(|language| (language.clone(), BTreeSet::new()))
+        .collect::<BTreeMap<_, _>>();
     for table in workspace.tables.values().filter(|table| !table.is_resource) {
         let Some(output) = table.output_path() else {
             continue;
@@ -118,6 +123,9 @@ pub fn generate_workspace_with_validation_report(
                 let value = compile_placeholders(&value, &placeholder_map);
                 let value =
                     resolve_value_with_tokens(workspace, token_cache, &table.key, &value, language);
+                if let Some(characters) = character_sets.get_mut(language) {
+                    collect_visible_characters(&value, characters);
+                }
                 record.push(value);
             }
             writer.write_record(record)?;
@@ -136,6 +144,7 @@ pub fn generate_workspace_with_validation_report(
             kind: "localization".to_string(),
         });
     }
+    write_character_sets(workspace, character_sets, &mut result)?;
 
     let link_report = build_link_manifest_report(workspace, token_cache);
     let link_csharp_report = build_link_csharp_report(workspace, &link_report);
@@ -198,6 +207,104 @@ pub fn generate_workspace_with_validation_report(
         });
     }
     Ok(result)
+}
+
+fn collect_visible_characters(value: &str, characters: &mut BTreeSet<char>) {
+    let mut remaining = value;
+    while let Some(tag_start) = remaining.find('<') {
+        characters.extend(
+            remaining[..tag_start]
+                .chars()
+                .filter(|character| !character.is_control()),
+        );
+        let possible_tag = &remaining[tag_start + 1..];
+        let Some(tag_end) = possible_tag.find('>') else {
+            characters.extend(
+                remaining[tag_start..]
+                    .chars()
+                    .filter(|character| !character.is_control()),
+            );
+            return;
+        };
+        let tag_body = &possible_tag[..tag_end];
+        let is_rich_text_tag = tag_body
+            .trim_start_matches('/')
+            .chars()
+            .next()
+            .is_some_and(|character| character.is_ascii_alphabetic());
+        if !is_rich_text_tag {
+            characters.insert('<');
+            remaining = possible_tag;
+            continue;
+        }
+        remaining = &possible_tag[tag_end + 1..];
+    }
+    characters.extend(
+        remaining
+            .chars()
+            .filter(|character| !character.is_control()),
+    );
+}
+
+fn write_character_sets(
+    workspace: &Workspace,
+    character_sets: BTreeMap<String, BTreeSet<char>>,
+    result: &mut GenerateResult,
+) -> crate::workspace::Result<()> {
+    let output_dir = workspace.root.join("character-set");
+    let mut used_stems = BTreeSet::new();
+    for language in &workspace.languages {
+        let base_stem = language_file_stem(language);
+        let mut stem = base_stem.clone();
+        let mut suffix = 2;
+        while !used_stems.insert(stem.to_ascii_lowercase()) {
+            stem = format!("{base_stem}-{suffix}");
+            suffix += 1;
+        }
+        let full_path = output_dir.join(format!("{stem}.txt"));
+        let content = character_sets
+            .get(language)
+            .into_iter()
+            .flat_map(|characters| characters.iter())
+            .collect::<String>();
+        if full_path.exists() {
+            snapshot_file(workspace, &full_path)?;
+        }
+        atomic_write(&full_path, content.as_bytes())?;
+        result.generated_files.push(GeneratedFile {
+            key: language.clone(),
+            path: full_path.display().to_string(),
+            kind: "character_set".to_string(),
+        });
+    }
+    Ok(())
+}
+
+fn language_file_stem(language: &str) -> String {
+    let candidate = language
+        .strip_suffix(')')
+        .and_then(|without_closing| without_closing.rsplit_once('('))
+        .map(|(_, code)| code)
+        .filter(|code| !code.trim().is_empty())
+        .unwrap_or(language);
+    let stem = candidate
+        .trim()
+        .chars()
+        .map(|character| {
+            if character.is_ascii_alphanumeric() || character == '-' || character == '_' {
+                character
+            } else {
+                '-'
+            }
+        })
+        .collect::<String>()
+        .trim_matches('-')
+        .to_string();
+    if stem.is_empty() {
+        "language".to_string()
+    } else {
+        stem
+    }
 }
 
 pub fn resolve_value(
@@ -746,6 +853,31 @@ mod tests {
     }
 
     #[test]
+    fn character_sets_keep_visible_unicode_and_remove_rich_text_markup() {
+        let mut characters = BTreeSet::new();
+
+        collect_visible_characters(
+            "Add <color=#40800c>Épée 火</color>\nHP < 5",
+            &mut characters,
+        );
+
+        assert!(characters.contains(&'É'));
+        assert!(characters.contains(&'火'));
+        assert!(characters.contains(&'<'));
+        assert!(characters.contains(&'5'));
+        assert!(!characters.contains(&'\n'));
+        assert!(!characters.contains(&'#'));
+        assert!(!characters.contains(&'='));
+    }
+
+    #[test]
+    fn language_file_stems_prefer_final_language_code() {
+        assert_eq!(language_file_stem("Vietnamese (Vietnam)(vi-VN)"), "vi-VN");
+        assert_eq!(language_file_stem("English(en)"), "en");
+        assert_eq!(language_file_stem("Custom language"), "Custom-language");
+    }
+
+    #[test]
     fn localized_format_args_use_source_placeholder_order() {
         let workspace = reordered_format_workspace();
         let mut token_cache = TextTokenCache::from_workspace(&workspace);
@@ -827,9 +959,13 @@ mod tests {
         );
 
         let result = generate_workspace(&workspace, false).unwrap();
-        assert_eq!(result.generated_files.len(), 1);
+        assert_eq!(generated_kind_count(&result, "localization"), 1);
+        assert_eq!(generated_kind_count(&result, "character_set"), 1);
         let output = fs::read_to_string(workspace.root.join("final/MinionLocalize.csv")).unwrap();
         assert!(output.contains("End Turn: Cast 3 Fire Pill on allies on the same row"));
+        let characters = fs::read_to_string(workspace.root.join("character-set/en.txt")).unwrap();
+        assert!(characters.contains('F'));
+        assert!(characters.contains('3'));
     }
 
     #[test]
@@ -876,7 +1012,8 @@ mod tests {
 
         assert!(generate_workspace(&workspace, false).is_err());
         let result = generate_workspace(&workspace, true).unwrap();
-        assert_eq!(result.generated_files.len(), 1);
+        assert_eq!(generated_kind_count(&result, "localization"), 1);
+        assert_eq!(generated_kind_count(&result, "character_set"), 2);
         assert!(result
             .warnings
             .iter()
@@ -960,7 +1097,8 @@ mod tests {
         };
 
         let result = generate_workspace(&workspace, false).unwrap();
-        assert_eq!(result.generated_files.len(), 1);
+        assert_eq!(generated_kind_count(&result, "localization"), 1);
+        assert_eq!(generated_kind_count(&result, "character_set"), 2);
         let output = fs::read_to_string(root.path().join("final/ItemLocalize.csv")).unwrap();
         assert!(output.contains("item_hit,,Deal 10 damage,Inflige 10 degats"));
     }
@@ -974,9 +1112,13 @@ mod tests {
         );
 
         let result = generate_workspace(&workspace, false).unwrap();
-        assert_eq!(result.generated_files.len(), 1);
+        assert_eq!(generated_kind_count(&result, "localization"), 1);
+        assert_eq!(generated_kind_count(&result, "character_set"), 1);
         let output = fs::read_to_string(workspace.root.join("final/ItemLocalize.csv")).unwrap();
         assert!(output.contains("Add <color=#40800c>Wet Fluffy</color>"));
+        let characters = fs::read_to_string(workspace.root.join("character-set/en.txt")).unwrap();
+        assert!(!characters.contains('#'));
+        assert!(!characters.contains('='));
     }
 
     #[test]
@@ -1322,5 +1464,13 @@ mod tests {
             aliases: BTreeMap::new(),
             load_report: DiagnosticReport::default(),
         }
+    }
+
+    fn generated_kind_count(result: &GenerateResult, kind: &str) -> usize {
+        result
+            .generated_files
+            .iter()
+            .filter(|file| file.kind == kind)
+            .count()
     }
 }

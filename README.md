@@ -26,6 +26,7 @@ Lokate currently reads a compatibility-first workspace containing:
 - configured translator and format CSV files
 - configured JSON reference files
 - generated `final/*.csv` outputs
+- generated `character-set/*.txt` per-language character sets
 - optional generated `final/*.link.json` normalized relationship manifests
 - optional generated `final/LokateLinks.g.cs` compiled relationship data
 - `.lokate/lokate.db` and `.lokate/snapshots/` after initialization or edits
@@ -46,6 +47,8 @@ The first language in `language.json` is treated as the source language.
 - Validates malformed syntax, missing translations, placeholder mismatches,
   broken CSV/JSON/style references, unused keys, and reference cycles.
 - Generates final translator CSV files from configured outputs.
+- Generates deterministic UTF-8 character sets from resolved visible text for
+  every configured language.
 - Scans configured format tables for project-defined linkable references and
   generates normalized `.json` companions.
 - Aggregates all link manifests into `final/LokateLinks.g.cs` for allocation-free
