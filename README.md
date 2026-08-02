@@ -7,9 +7,12 @@ preview, reference analysis, generation, translator package exchange, workflow
 metadata, AI draft localization, release history, and a Tauri/Svelte desktop
 app.
 
-For installation, workspace setup, development, production builds, and the
-complete operating model, see the
-[Lokate System Guide](docs/LOKATE_SYSTEM_GUIDE.md).
+Documentation:
+
+- [Lokate Usage Guide](docs/LOKATE_USAGE_GUIDE.md): prepare inputs, configure
+  languages, navigate the application, and understand generated outputs.
+- [Lokate System Guide](docs/LOKATE_SYSTEM_GUIDE.md): install dependencies,
+  understand the architecture, develop, test, and build Lokate.
 
 ## Workspace Layout
 

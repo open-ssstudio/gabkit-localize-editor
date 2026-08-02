@@ -18,6 +18,9 @@ The desktop application is built with:
 CSV and JSON workspace files remain the canonical localization source. A
 database or generated file must never become the only copy of a translation.
 
+For a task-oriented guide to workspace inputs and application navigation, see
+the [Lokate Usage Guide](LOKATE_USAGE_GUIDE.md).
+
 ## 2. System Overview
 
 ```mermaid
@@ -737,8 +740,8 @@ The expected companion name is `<localization-base>.link.json`.
 
 ## 21. Further Design Documents
 
+- [Lokate Usage Guide](LOKATE_USAGE_GUIDE.md)
 - [Keyword and Link System Design](../task/KEYWORD_LINK_SYSTEM.md)
 - [AI Localization Workflow](../task/AI_LOCALIZATION_WORKFLOW.md)
 - [System Architecture Invariants](../system_design.md)
 - [OpenSpec Keyword Link Proposal](../openspec/changes/generate-keyword-link-manifests/proposal.md)
-
