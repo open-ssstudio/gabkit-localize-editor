@@ -1,7 +1,14 @@
 # Agent Task Index
 
-This file is a lightweight coordination index. Keep details in individual files
-under `.agent/tasks/`.
+> **Deprecated:** This index is a historical snapshot and is no longer the
+> source of truth for active work. Do not add, claim, or update tasks here.
+> Create and track current work under `openspec/changes/` with the OpenSpec CLI
+> (`openspec new change <name>`, `openspec list`, and `openspec status --change
+> <name>`). Existing status labels below are preserved only as legacy context.
+
+Legacy details remain in individual files under `.agent/tasks/`. New proposals,
+design decisions, requirements, and implementation checklists belong to their
+corresponding OpenSpec change directories.
 
 | ID | Status | Owner | Branch | Task File | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -32,13 +39,11 @@ under `.agent/tasks/`.
 | 022 | Done | Codex | current workspace | `.agent/tasks/task-017-json-path-autocomplete.md` | See `.agent/handoffs/2026-07-31-task-017-json-path-autocomplete.md`. |
 | 023 | Done | Codex | `feature/generate-character-set` | `.agent/tasks/task-018-generate-character-sets.md` | See `.agent/handoffs/2026-07-31-task-018-generate-character-sets.md`. |
 
-## Next Task Number
+## Legacy Task Number
 
 Use `024` for the next real task.
 
-## Update Rules
+## Historical Update Rules
 
-- Add one row when creating a task.
-- Change only the row you own when status changes.
-- Put detailed notes in the task file, not in this index.
-- If you hand off unfinished work, link the handoff file in the Notes column.
+These rules applied before the OpenSpec migration and are retained only to
+explain the table's format. Current workflow rules live in `AGENTS.md`.

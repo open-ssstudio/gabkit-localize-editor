@@ -2,15 +2,11 @@
   import { onMount, tick } from 'svelte'
   import { convertFileSrc } from '@tauri-apps/api/core'
   import { open } from '@tauri-apps/plugin-dialog'
+  import Icon from './lib/components/Icon.svelte'
+  import FocusRail from './lib/components/FocusRail.svelte'
   import NotificationStack from './lib/components/NotificationStack.svelte'
   import { invokeCommand as invoke } from './lib/api/tauriClient.js'
   import { fuzzyFilter, normalizeSearchText, nucleoScoreEntries, searchTerms } from './lib/utils/fuzzy.js'
-  import {
-    applyJsonCompletion,
-    findJsonCompletionContext,
-    jsonCompletionDescription,
-    jsonCompletionOptions as buildJsonCompletionOptions
-  } from './lib/utils/jsonCompletion.js'
   import { findJsonPathPosition, findJsonSearchMatches, jsonSyntaxParts, lineAtOffset, parseJsonText, prettyJson } from './lib/utils/jsonEditor.js'
   import { virtualWindow } from './lib/utils/virtualList.js'
 
@@ -43,6 +39,7 @@
   const openAiApiKeysUrl = 'https://platform.openai.com/api-keys'
   const recentWorkspacesKey = 'lokate-recent-workspaces'
   const recentCommandPaletteKey = 'lokate-recent-command-palette'
+  const railCollapsedKey = 'lokate-focus-rail-collapsed'
   const maxRecentWorkspaces = 6
   const maxRecentCommands = 20
   const syntaxPartsCache = new Map()
@@ -71,10 +68,16 @@
   const storedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('lokate-theme') : null
   const storedRecentWorkspaces = readRecentWorkspaces()
   const storedRecentCommands = readRecentCommands()
+  const storedRailCollapsed = typeof localStorage !== 'undefined' && localStorage.getItem(railCollapsedKey) === 'true'
   let workspace = ''
-  let theme = themeOptions.some((item) => item.id === storedTheme) ? storedTheme : 'lokate-studio'
+  let theme = themeOptions.some((item) => item.id === storedTheme) ? storedTheme : 'light'
   let role = 'developer'
   let tab = 'home'
+  let railCollapsed = storedRailCollapsed
+  let tableBrowserOpen = false
+  let editorContextOpen = false
+  let editorContextDialog = null
+  let editorContextTrigger = null
   let state = null
   let tables = []
   let selectedTable = ''
@@ -101,7 +104,6 @@
   let tableQuery = ''
   let tableSearchInput = null
   let rowSearchInput = null
-  let reviewKeySearchInput = null
   let referenceSearchInput = null
   let issueSearchInput = null
   let packagePath = ''
@@ -155,8 +157,6 @@
   let completionItemsLoaded = false
   let completionItemsLoading = null
   let completionItemsVersion = 0
-  let jsonCompletion = null
-  let jsonCompletionIndex = 0
   let spriteEntries = []
   let spriteEntriesLoaded = false
   let spriteEntriesLoading = null
@@ -207,6 +207,7 @@
   let commandPaletteCompletionTimer = null
   let commandPaletteCompletionToken = 0
   let navTools = null
+  let workspaceActions = null
   let leftWidth = 300
   let rightWidth = 430
   let navigationHistory = []
@@ -221,8 +222,7 @@
   let releaseDiffResult = null
   let changesSummary = null
   let changesMode = 'attention'
-  let reviewKeyFilter = ''
-  let reviewCellStatus = 'all'
+  let changesStatus = 'all'
   let updateScanAfterPublish = true
   let changeGridScrollTop = 0
   let changeGridHeight = 520
@@ -278,12 +278,15 @@
   let selectedAiCellIds = {}
   let selectedBaselineCellIds = {}
   let draftSelectionDrag = null
-  let recentWorkspaces = Array.isArray(storedRecentWorkspaces) ? storedRecentWorkspaces.filter((item) => typeof item === 'string') : []
+  let recentWorkspaces = sanitizeRecentWorkspaces(storedRecentWorkspaces)
   let recentCommandIds = Array.isArray(storedRecentCommands) ? storedRecentCommands.filter((item) => typeof item === 'string') : []
   let stylizedPreviewEnabled = false
   let stylizedPreviewBaseTable = ''
   let styleVersion = 0
 
+  $: openedWorkspacePath = workspacePathWithoutCanonicalPrefix(state?.path || workspace)
+  $: openedWorkspaceName = workspaceName(openedWorkspacePath)
+  $: recentWorkspaceOptions = otherRecentWorkspaces(recentWorkspaces, openedWorkspacePath)
   $: rowSearchItems = rows.map((row) => ({
     item: row,
     search: `${row.key} ${row.id || ''} ${row.source || ''} ${row.target || ''}`.toLowerCase()
@@ -317,12 +320,7 @@
     }))
   $: aliasExpandLocalSearchItems = buildAliasExpandLocalSearchItems(rows, rowsTable || selectedTable)
   $: completionItemLookup = buildCompletionItemLookup(mergedCompletionItems)
-  $: activeJsonCompletionOptions = jsonCompletion
-    ? buildJsonCompletionOptions(completionItems, jsonCompletion.context)
-    : []
-  $: clampJsonCompletionIndex(activeJsonCompletionOptions.length)
-  $: tableSearchItems = tables
-    .filter((table) => tableVisibleInTab(table, tab))
+  $: tableSearchItems = selectableTablesForTab(tab)
     .map((table) => ({
       item: table,
       search: `${table.key} ${table.path || ''} ${table.output || ''}`.toLowerCase()
@@ -346,7 +344,7 @@
   $: isFormatTable = activeTable?.is_format
   $: editableValue = isFormatTable ? selectedRow?.format || '' : selectedRow?.values?.[selectedLanguage] || ''
   $: filteredRows = fuzzyFilter(rowSearchItems, query, 400)
-  $: layoutStyle = `grid-template-columns: ${leftWidth}px 6px minmax(380px, 1fr) 6px ${rightWidth}px`
+  $: layoutStyle = `--translation-details-width: ${rightWidth}px`
   $: issuesActive = tab === 'issues'
   $: changesActive = tab === 'changes'
   $: rawVisibleIssues = issuesActive ? filterIssues(state?.validation?.diagnostics || [], issueSearch) : []
@@ -422,12 +420,7 @@
   $: pendingCurrentDrafts = currentRowDrafts.filter((draft) => draft.status === 'pending')
   $: pendingAiDrafts = aiDrafts.filter((draft) => draft.status === 'pending')
   $: rawChangeGridRows = changesActive ? (changesSummary?.rows || buildChangeGridRows(releaseDiffResult, staleState, changeRowDetails, state?.languages || [])) : []
-  $: staleCellByKey = changesActive ? buildStaleCellMap(staleState) : {}
-  $: pendingDraftByCell = changesActive ? buildDraftByCellMap(pendingAiDrafts) : {}
-  $: modeChangeGridRows = changesActive ? filterChangeRows(rawChangeGridRows, changesMode, !!selectedRelease) : []
-  $: changeGridRows = changesActive
-    ? filterReviewChangeRows(modeChangeGridRows, reviewKeyFilter, reviewCellStatus, staleCellByKey, pendingDraftByCell)
-    : []
+  $: changeGridRows = changesActive ? filterChangeRows(rawChangeGridRows, changesMode, !!selectedRelease, changesStatus) : []
   $: changeVirtualWindow = virtualWindow({
     total: changeGridRows.length,
     itemHeight: CHANGE_GRID_ROW_HEIGHT,
@@ -437,17 +430,17 @@
     fallbackHeight: 520
   })
   $: visibleChangeRows = changeGridRows.slice(changeVirtualWindow.start, changeVirtualWindow.end)
-  $: activeDiffRow = selectedDiffRow && changeGridRows.some((row) => changeKeyId(row) === changeKeyId(selectedDiffRow))
-    ? selectedDiffRow
-    : changeGridRows[0] || null
+  $: activeDiffRow = selectedDiffRow || changeGridRows[0] || null
   $: changedKeyIds = changesActive ? new Set(rawChangeGridRows.map((row) => changeKeyId(row))) : new Set()
   $: changeGridKeyIds = new Set(changeGridRows.map((row) => changeKeyId(row)))
   $: staleChangedCells = changesActive ? buildSummaryAiCandidateCells(changesSummary, changeGridKeyIds, sourceLanguage) : []
   $: changeGridLanguages = changeGridLanguageColumns(changeGridRows, state?.languages || [])
+  $: pendingDraftByCell = changesActive ? buildDraftByCellMap(pendingAiDrafts) : {}
+  $: staleCellByKey = changesActive ? buildStaleCellMap(staleState) : {}
   $: changedPendingAiDrafts = changesActive ? pendingAiDrafts.filter((draft) => changeGridKeyIds.has(changeKeyId(draft))) : []
   $: selectedAiDrafts = changedPendingAiDrafts.filter((draft) => selectedAiDraftIds[draft.draft_id])
   $: selectedAiCells = staleChangedCells.filter((cell) => selectedAiCellIds[cellKey(cell.table, cell.key, cell.language)])
-  $: selectedBaselineCells = changesActive ? buildSelectedBaselineCells(changeGridRows, selectedBaselineCellIds) : []
+  $: selectedBaselineCells = changesActive ? buildSelectedBaselineCells(rawChangeGridRows, selectedBaselineCellIds) : []
   $: hasReviewSelection = !!(selectedAiDrafts.length || selectedAiCells.length || selectedBaselineCells.length)
   $: reviewCanUpdateAll = !!(changesSummary?.external_edits || changesSummary?.rows_changed)
   $: reviewHasMoreActions = !!(!staleState?.initialized || reviewCanUpdateAll || staleChangedCells.length)
@@ -456,7 +449,7 @@
     lastNotifiedLog = log
     pushNotification(log, notificationKindForMessage(log))
   }
-  $: sourceTables = tables.filter((table) => table.is_translator)
+  $: sourceTables = dedupeEditorTables(tables.filter((table) => table.is_translator))
   $: formatTables = tables.filter((table) => table.is_format)
   $: commandPaletteItems = commandPaletteOpen
     ? (
@@ -593,9 +586,11 @@
                     ? 'sourceRef'
                     : referenceKeyOpen
                       ? 'referenceKey'
-                      : creatingKey
-                        ? 'composer'
-                        : 'app'
+                      : editorContextOpen
+                        ? 'editorContext'
+                        : creatingKey
+                          ? 'composer'
+                          : 'app'
   $: rowStyleUsages = collectStyleUsages(
     [selectedRow?.values?.[sourceLanguage], draftValue, preview?.output_value].filter(Boolean).join('\n')
   )
@@ -615,7 +610,47 @@
   }
 
   function workspaceName(path = workspace) {
-    return (path || '').split(/[\\/]/).filter(Boolean).pop() || 'Workspace'
+    const name = (path || '').split(/[\\/]/).filter(Boolean).pop() || 'Workspace'
+    return name.charAt(0).toLocaleUpperCase() + name.slice(1)
+  }
+
+  function workspacePathWithoutCanonicalPrefix(path = '') {
+    const value = String(path)
+    if (/^\\\\\?\\UNC\\/i.test(value)) return `\\\\${value.slice(8)}`
+    return value.replace(/^\\\\\?\\/, '')
+  }
+
+  function normalizedWorkspacePath(path = '') {
+    return workspacePathWithoutCanonicalPrefix(path)
+      .replaceAll('\\', '/')
+      .replace(/\/+$/, '')
+      .toLocaleLowerCase()
+  }
+
+  function sanitizeRecentWorkspaces(items = []) {
+    const seen = new Set()
+    const sanitized = []
+    for (const item of Array.isArray(items) ? items : []) {
+      if (typeof item !== 'string') continue
+      const path = workspacePathWithoutCanonicalPrefix(item)
+      const key = normalizedWorkspacePath(path)
+      if (!key || seen.has(key)) continue
+      seen.add(key)
+      sanitized.push(path)
+      if (sanitized.length >= maxRecentWorkspaces) break
+    }
+    return sanitized
+  }
+
+  function otherRecentWorkspaces(items = [], currentPath = '') {
+    const current = normalizedWorkspacePath(currentPath)
+    const seen = new Set()
+    return items.filter((path) => {
+      const key = normalizedWorkspacePath(path)
+      if (!key || key === current || seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
   }
 
   function editorNavLabel() {
@@ -635,7 +670,11 @@
     if (typeof localStorage === 'undefined') return []
     try {
       const value = JSON.parse(localStorage.getItem(recentWorkspacesKey) || '[]')
-      return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : []
+      const sanitized = sanitizeRecentWorkspaces(value)
+      if (JSON.stringify(value) !== JSON.stringify(sanitized)) {
+        localStorage.setItem(recentWorkspacesKey, JSON.stringify(sanitized))
+      }
+      return sanitized
     } catch {
       return []
     }
@@ -850,9 +889,11 @@
     if (event.key === 'ArrowDown') {
       event.preventDefault()
       aliasExpandIndex = Math.min(aliasExpandIndex + 1, aliasExpandOptions.length - 1)
+      keepActiveOptionVisible(event.currentTarget, aliasExpandIndex)
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       aliasExpandIndex = Math.max(aliasExpandIndex - 1, 0)
+      keepActiveOptionVisible(event.currentTarget, aliasExpandIndex)
     } else if (event.key === 'Enter') {
       event.preventDefault()
       chooseAliasExpandOption(index, aliasExpandOptions[aliasExpandIndex])
@@ -992,17 +1033,18 @@
 
   function rememberWorkspace(pathToRemember) {
     if (!pathToRemember || typeof pathToRemember !== 'string') return
-    recentWorkspaces = [
-      pathToRemember,
-      ...recentWorkspaces.filter((item) => item.toLowerCase() !== pathToRemember.toLowerCase())
-    ].slice(0, maxRecentWorkspaces)
+    recentWorkspaces = sanitizeRecentWorkspaces([
+      workspacePathWithoutCanonicalPrefix(pathToRemember),
+      ...recentWorkspaces
+    ])
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(recentWorkspacesKey, JSON.stringify(recentWorkspaces))
     }
   }
 
   function forgetRecentWorkspace(pathToForget) {
-    recentWorkspaces = recentWorkspaces.filter((item) => item !== pathToForget)
+    const forgottenKey = normalizedWorkspacePath(pathToForget)
+    recentWorkspaces = recentWorkspaces.filter((item) => normalizedWorkspacePath(item) !== forgottenKey)
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(recentWorkspacesKey, JSON.stringify(recentWorkspaces))
     }
@@ -1200,9 +1242,10 @@
       return
     }
     await run(async () => {
-      workspace = requestedPath
+      const openedState = await invoke('open_workspace', { path: requestedPath })
+      workspace = openedState.path || requestedPath
       resetWorkspaceLazyData()
-      state = await invoke('open_workspace', { path: requestedPath })
+      state = openedState
       styleDirty = false
       styleVersion += 1
       tables = state.tables.filter((table) => !table.is_resource)
@@ -1217,10 +1260,10 @@
       await loadReferenceAliases()
       await refreshUndoState()
       void ensureSpriteCatalog()
-      void refreshValidationBadge(requestedPath)
-      rememberWorkspace(requestedPath)
+      void refreshValidationBadge(workspace)
+      rememberWorkspace(workspace)
       if (tab === 'home') await switchTab('editor')
-      log = `Opened ${requestedPath}`
+      log = `Opened ${workspacePathWithoutCanonicalPrefix(workspace)}`
     })
   }
 
@@ -1307,11 +1350,29 @@
     return role === 'developer' || table.is_translator
   }
 
+  function cleanEditorTableKey(key = '') {
+    return key.replace(/(?:[_\-.]format)$/i, '')
+  }
+
+  function dedupeEditorTables(items = []) {
+    const preferred = new Map()
+    for (const table of items) {
+      const identity = cleanEditorTableKey(table.key || '').toLocaleLowerCase()
+      const current = preferred.get(identity)
+      const cleanKey = (table.key || '').toLocaleLowerCase() === identity
+      const currentCleanKey = current && (current.key || '').toLocaleLowerCase() === identity
+      if (!current || (cleanKey && !currentCleanKey)) preferred.set(identity, table)
+    }
+    return [...preferred.values()]
+  }
+
   function selectableTablesForTab(nextTab) {
-    return tables.filter((table) => tableVisibleInTab(table, nextTab))
+    const visible = tables.filter((table) => tableVisibleInTab(table, nextTab))
+    return nextTab === 'editor' ? dedupeEditorTables(visible) : visible
   }
 
   async function switchTab(nextTab, options = {}) {
+    if (nextTab !== tab) editorContextOpen = false
     tab = nextTab
     if (nextTab !== 'editor' && nextTab !== 'formats') {
       if (nextTab === 'json') await ensureJsonFiles()
@@ -1344,6 +1405,7 @@
 
   async function chooseTable(table, options = {}) {
     selectedTable = table.key
+    tableBrowserOpen = false
     selectedLanguage = preferredTableLanguage(table)
     renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
     rows = []
@@ -1456,6 +1518,25 @@
     event.stopPropagation()
     next.focus()
     next.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+
+  function toggleFocusRail() {
+    railCollapsed = !railCollapsed
+    if (typeof localStorage !== 'undefined') localStorage.setItem(railCollapsedKey, String(railCollapsed))
+  }
+
+  async function navigateFromRail(nextTab) {
+    tableBrowserOpen = false
+    if (['formats', 'references', 'json', 'sprites'].includes(nextTab)) {
+      await openToolTab(nextTab)
+      return
+    }
+    await switchTab(nextTab)
+  }
+
+  async function keepActiveOptionVisible(scope, index) {
+    await tick()
+    scope?.querySelectorAll('[role="option"]')?.[index]?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
 
   function spatialArrowTarget(items, currentIndex, key) {
@@ -1675,15 +1756,28 @@
 
   function handleWindowClick(event) {
     closeContextMenu()
-    if (
-      jsonCompletion
-      && event.target !== jsonCompletion.target
-      && !event.target?.closest?.('.json-autocomplete-menu')
-    ) {
-      closeJsonCompletion()
+    if (tableBrowserOpen && !event.target?.closest?.('.table-browser-pane, .table-browser-trigger')) {
+      tableBrowserOpen = false
     }
     for (const details of document.querySelectorAll('details[data-dropdown][open]')) {
       if (!details.contains(event.target)) details.removeAttribute('open')
+    }
+  }
+
+  async function openNewWorkspaceFromMenu() {
+    workspaceActions?.removeAttribute('open')
+    await chooseWorkspace()
+  }
+
+  async function openRecentWorkspaceFromMenu(path) {
+    workspaceActions?.removeAttribute('open')
+    await openWorkspace(path)
+  }
+
+  function handleWorkspaceActionsToggle(event) {
+    handleDropdownToggle(event)
+    if (!event.currentTarget.open) {
+      event.currentTarget.querySelector('.recent-workspace-disclosure')?.removeAttribute('open')
     }
   }
 
@@ -1705,7 +1799,6 @@
   }
 
   function handleInputLayerEventCapture(event) {
-    if (event.type === 'keydown' && handleJsonCompletionKeydown(event)) return
     const layer = activeInputLayer
     if (layer === 'app') return
     if (eventTargetInInputLayer(event, layer)) return
@@ -1742,6 +1835,7 @@
     else if (layer === 'createTablePicker') createTablePickerOpen = false
     else if (layer === 'sourceRef') sourceRefOpen = false
     else if (layer === 'referenceKey') referenceKeyOpen = false
+    else if (layer === 'editorContext') closeEditorContext()
     else if (layer === 'composer') closeComposer()
   }
 
@@ -1853,7 +1947,6 @@
 
   function searchInputForCurrentView() {
     if (tab === 'editor' || tab === 'formats') return rowSearchInput || tableSearchInput
-    if (tab === 'changes') return reviewKeySearchInput
     if (tab === 'references') return referenceSearchInput
     if (tab === 'issues') return issueSearchInput
     if (tab === 'json') return jsonTextSearchInput || jsonFileSearchInput
@@ -2818,9 +2911,8 @@
       const linkCount = generatedFiles.filter((file) => file.kind === 'link_manifest').length
       const csharpCount = generatedFiles.filter((file) => file.kind === 'link_csharp').length
       const localizationCount = generatedFiles.filter((file) => file.kind === 'localization').length
-      const characterSetCount = generatedFiles.filter((file) => file.kind === 'character_set').length
       const warningText = result.warnings?.length ? ` ${result.warnings.length} warning(s).` : ''
-      log = `Generated ${localizationCount} localization file(s), ${characterSetCount} character set(s), ${linkCount} link manifest(s), and ${csharpCount} C# link file(s).${warningText}`
+      log = `Generated ${localizationCount} localization file(s), ${linkCount} link manifest(s), and ${csharpCount} C# link file(s).${warningText}`
       if (shouldIgnoreErrors) {
         const report = await invoke('validate_workspace', { path: workspace })
         state = { ...state, validation: report }
@@ -3157,6 +3249,14 @@
     ])
   }
 
+  function upsertAiDraft(draft) {
+    if (!draft?.draft_id) return
+    const existingIndex = aiDrafts.findIndex((item) => item.draft_id === draft.draft_id)
+    aiDrafts = existingIndex === -1
+      ? [draft, ...aiDrafts]
+      : aiDrafts.map((item, index) => index === existingIndex ? draft : item)
+  }
+
   async function generateAiDraft() {
     if (!workspace || !selectedRow || isFormatTable) return
     await runAi(
@@ -3171,8 +3271,8 @@
           model: effectiveAiModel()
         })
         activeAiDraft = draft
+        upsertAiDraft(draft)
         recordTokenUsage(`AI draft ${selectedRow.key}`, draft.model, draft.token_usage)
-        await refreshChanges({ record: false })
         log = `AI draft created for ${selectedRow.key}.`
       }
     )
@@ -3294,12 +3394,14 @@
 
   async function acceptAiDraft(draft = activeAiDraft || pendingCurrentDrafts[0]) {
     if (!workspace || !draft) return
+    const keepContextOpen = editorContextOpen
     await run(async () => {
       const result = await invoke('ai_accept', { path: workspace, draftId: draft.draft_id })
       activeAiDraft = result.draft
+      upsertAiDraft(result.draft)
       await loadRows()
       await chooseRow({ key: result.draft.key })
-      await refreshChanges({ record: false })
+      if (!keepContextOpen) await refreshChanges({ record: false })
       await refreshUndoState()
       log = `Accepted AI draft for ${result.draft.key}. Backup: ${result.backup}`
     })
@@ -3393,39 +3495,27 @@
     selectedBaselineCellIds = next
   }
 
-  function filterChangeRows(rows, mode, hasRelease) {
+  function filterChangeRows(rows, mode, hasRelease, statusFilter = 'all') {
     const list = rows || []
+    const byStatus = (row) => {
+      if (statusFilter === 'all') return true
+      const cells = row.cells || []
+      const rowStatus = String(row.status || '').toLocaleLowerCase()
+      if (statusFilter === 'stale') return rowStatus.includes('stale') || cells.some((cell) => cell.stale || cell.reason === 'stale_source')
+      if (statusFilter === 'missing') return rowStatus.includes('missing') || cells.some((cell) => cell.missing || cell.reason === 'missing_translation')
+      if (statusFilter === 'changed') return cells.some((cell) => cell.changed)
+      if (statusFilter === 'external') return cells.some((cell) => cell.external)
+      if (statusFilter === 'ambiguous') return cells.some((cell) => cell.ambiguous)
+      return true
+    }
+    const statusRows = list.filter(byStatus)
     if (mode === 'release') {
-      return hasRelease ? list.filter((row) => (row.cells || []).some((cell) => cell.changed)) : list
+      return hasRelease ? statusRows.filter((row) => (row.cells || []).some((cell) => cell.changed)) : statusRows
     }
     if (mode === 'changed') {
-      return list.filter((row) => (row.cells || []).some((cell) => cell.changed || cell.external))
+      return statusRows.filter((row) => (row.cells || []).some((cell) => cell.changed || cell.external))
     }
-    return list.filter((row) => (row.cells || []).some((cell) => cell.ai_candidate || cell.stale || cell.missing || cell.ambiguous))
-  }
-
-  function filterReviewChangeRows(rows, keyQuery, status, staleMap, draftMap) {
-    const queryValue = keyQuery.trim().toLowerCase()
-    return (rows || []).filter((row) => {
-      if (queryValue && !`${row.table || ''}#${row.key || ''} ${row.key || ''}`.toLowerCase().includes(queryValue)) {
-        return false
-      }
-      if (status === 'all') return true
-      return (row.cells || []).some((cell) => reviewCellMatchesStatus(row, cell, status, staleMap, draftMap))
-    })
-  }
-
-  function reviewCellMatchesStatus(row, cell, status, staleMap, draftMap) {
-    const id = cellKey(row?.table, row?.key, cell?.language)
-    const staleCell = staleMap?.[id]
-    if (status === 'missing') return staleCell?.reason === 'missing_translation' || !!cell?.missing
-    if (status === 'stale') return (!!staleCell && staleCell.reason !== 'missing_translation') || (!!cell?.stale && !cell?.missing)
-    if (status === 'changed') return !!cell?.changed
-    if (status === 'external') return !!cell?.external
-    if (status === 'review') return !!cell?.ambiguous
-    if (status === 'ai_candidate') return !!cell?.ai_candidate
-    if (status === 'ai_draft') return !!draftMap?.[id]
-    return true
+    return statusRows.filter((row) => (row.cells || []).some((cell) => cell.ai_candidate || cell.stale || cell.missing || cell.ambiguous))
   }
 
   function hydratedCell(row, cell) {
@@ -3477,19 +3567,25 @@
   function buildChangeGridRows(diff, report, details, languageOrder) {
     if (diff) return diff.rows || []
     const grouped = new Map()
-    for (const cell of [...(report?.stale || []), ...(report?.missing || [])]) {
-      const key = changeKeyId(cell)
-      if (!grouped.has(key)) {
-        grouped.set(key, {
-          table: cell.table,
-          key: cell.key,
-          entry_uid: cell.entry_uid,
-          status: 'stale',
-          cells: [],
-          staleLanguages: new Set()
-        })
+    for (const [statusName, reportedCells] of [['stale', report?.stale || []], ['missing', report?.missing || []]]) {
+      for (const cell of reportedCells) {
+        const key = changeKeyId(cell)
+        if (!grouped.has(key)) {
+          grouped.set(key, {
+            table: cell.table,
+            key: cell.key,
+            entry_uid: cell.entry_uid,
+            status: statusName,
+            cells: [],
+            staleLanguages: new Set(),
+            missingLanguages: new Set()
+          })
+        }
+        const row = grouped.get(key)
+        if (statusName === 'missing') row.missingLanguages.add(cell.language)
+        else row.staleLanguages.add(cell.language)
+        row.status = row.staleLanguages.size && row.missingLanguages.size ? 'mixed' : statusName
       }
-      grouped.get(key).staleLanguages.add(cell.language)
     }
     const rows = []
     for (const row of grouped.values()) {
@@ -3511,11 +3607,13 @@
           new_value: value,
           old_hash: '',
           new_hash: '',
-          changed: row.staleLanguages.has(language),
+          changed: row.staleLanguages.has(language) || row.missingLanguages.has(language),
+          stale: row.staleLanguages.has(language),
+          missing: row.missingLanguages.has(language),
           diff: []
         }
       })
-      rows.push({ ...row, staleLanguages: undefined })
+      rows.push({ ...row, staleLanguages: undefined, missingLanguages: undefined })
     }
     return rows.sort((a, b) => changeKeyId(a).localeCompare(changeKeyId(b), undefined, { numeric: true, sensitivity: 'base' }))
   }
@@ -3704,13 +3802,15 @@
 
   async function rejectAiDraft(draft = activeAiDraft || pendingCurrentDrafts[0]) {
     if (!workspace || !draft) return
+    const keepContextOpen = editorContextOpen
     await run(async () => {
       activeAiDraft = await invoke('ai_reject', {
         path: workspace,
         draftId: draft.draft_id,
         note: ''
       })
-      await refreshChanges({ record: false })
+      upsertAiDraft(activeAiDraft)
+      if (!keepContextOpen) await refreshChanges({ record: false })
       log = `Rejected AI draft for ${draft.key}.`
     })
   }
@@ -4414,9 +4514,11 @@
     if (event.key === 'ArrowDown') {
       event.preventDefault()
       createTableIndex = Math.min(createTableIndex + 1, createTableOptions.length - 1)
+      keepActiveOptionVisible(event.currentTarget, createTableIndex)
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       createTableIndex = Math.max(createTableIndex - 1, 0)
+      keepActiveOptionVisible(event.currentTarget, createTableIndex)
     } else if (event.key === 'Enter') {
       event.preventDefault()
       const table = createTableOptions[createTableIndex]
@@ -4552,118 +4654,6 @@
         .finally(() => { completionItemsLoading = null })
     }
     await completionItemsLoading
-  }
-
-  function clampJsonCompletionIndex(length) {
-    if (!length) {
-      jsonCompletionIndex = 0
-    } else if (jsonCompletionIndex >= length) {
-      jsonCompletionIndex = length - 1
-    } else if (jsonCompletionIndex < 0) {
-      jsonCompletionIndex = 0
-    }
-  }
-
-  function closeJsonCompletion() {
-    jsonCompletion = null
-    jsonCompletionIndex = 0
-  }
-
-  function jsonCompletionPosition(target) {
-    const rect = target.getBoundingClientRect()
-    const viewportPadding = 10
-    const width = Math.min(Math.max(rect.width, 300), Math.max(300, window.innerWidth - viewportPadding * 2))
-    const left = Math.min(
-      Math.max(viewportPadding, rect.left),
-      Math.max(viewportPadding, window.innerWidth - width - viewportPadding)
-    )
-    const menuHeight = 286
-    const below = rect.bottom + 6
-    const top = below + menuHeight <= window.innerHeight - viewportPadding
-      ? below
-      : Math.max(viewportPadding, rect.top - menuHeight - 6)
-    return { left, top, width }
-  }
-
-  function syncJsonCompletion(target) {
-    if (!target?.matches?.('[data-json-autocomplete]') || target.disabled || target.readOnly) {
-      closeJsonCompletion()
-      return
-    }
-    const context = findJsonCompletionContext(target.value, target.selectionStart)
-    if (!context) {
-      closeJsonCompletion()
-      return
-    }
-    jsonCompletion = {
-      target,
-      context,
-      position: jsonCompletionPosition(target),
-      layer: target.closest?.('[data-input-layer]')?.dataset?.inputLayer || activeInputLayer
-    }
-    jsonCompletionIndex = 0
-    if (!completionItemsLoaded) {
-      void ensureCompletionItems().then(() => {
-        if (jsonCompletion?.target === target) syncJsonCompletion(target)
-      })
-    }
-  }
-
-  function handleJsonCompletionInput(event) {
-    if (event.target?.matches?.('[data-json-autocomplete]')) syncJsonCompletion(event.target)
-  }
-
-  function handleJsonCompletionKeydown(event) {
-    if (!jsonCompletion || event.target !== jsonCompletion.target) return false
-    if (event.key === 'ArrowDown') {
-      event.preventDefault()
-      event.stopPropagation()
-      jsonCompletionIndex = Math.min(jsonCompletionIndex + 1, activeJsonCompletionOptions.length - 1)
-      scrollActiveJsonCompletionIntoView()
-      return true
-    }
-    if (event.key === 'ArrowUp') {
-      event.preventDefault()
-      event.stopPropagation()
-      jsonCompletionIndex = Math.max(jsonCompletionIndex - 1, 0)
-      scrollActiveJsonCompletionIntoView()
-      return true
-    }
-    if ((event.key === 'Enter' || event.key === 'Tab') && activeJsonCompletionOptions[jsonCompletionIndex]) {
-      event.preventDefault()
-      event.stopPropagation()
-      void chooseJsonCompletion(activeJsonCompletionOptions[jsonCompletionIndex])
-      return true
-    }
-    if (event.key === 'Escape') {
-      event.preventDefault()
-      event.stopPropagation()
-      closeJsonCompletion()
-      return true
-    }
-    return false
-  }
-
-  function scrollActiveJsonCompletionIntoView() {
-    void tick().then(() => {
-      document
-        .querySelector('.json-autocomplete-menu button[aria-selected="true"]')
-        ?.scrollIntoView({ block: 'nearest' })
-    })
-  }
-
-  async function chooseJsonCompletion(option) {
-    const current = jsonCompletion
-    if (!current?.target || !option) return
-    const target = current.target
-    const result = applyJsonCompletion(target.value, current.context, option)
-    target.value = result.value
-    target.dispatchEvent(new Event('input', { bubbles: true }))
-    await tick()
-    target.focus()
-    target.setSelectionRange?.(result.cursor, result.cursor)
-    if (result.complete) closeJsonCompletion()
-    else syncJsonCompletion(target)
   }
 
   async function ensureSpriteCatalog() {
@@ -5024,10 +5014,22 @@
       || ''
   }
 
+  function fileSystemPathForAssetUrl(path = '') {
+    return workspacePathWithoutCanonicalPrefix(path)
+  }
+
+  function assetFilePath(rootPath, imagePath) {
+    const root = fileSystemPathForAssetUrl(rootPath).replace(/[\\/]+$/, '')
+    const image = fileSystemPathForAssetUrl(imagePath)
+    if (/^[a-z]:[\\/]/i.test(image) || image.startsWith('\\\\') || image.startsWith('/')) return image
+    const separator = root.includes('\\') ? '\\' : '/'
+    return `${root}${separator}${image.replace(/^[\\/]+/, '').replace(/[\\/]+/g, separator)}`
+  }
+
   function buildSpriteCatalog(entries, path) {
     const catalog = {}
     for (const entry of entries || []) {
-      const filePath = `${path.replace(/[\\/]$/, '')}/${entry.image_path}`
+      const filePath = assetFilePath(path, entry.image_path)
       let url = filePath
       try {
         url = convertFileSrc(filePath)
@@ -5293,6 +5295,8 @@
     createTablePickerOpen = false
     sourceRefOpen = false
     referenceKeyOpen = false
+    tableBrowserOpen = false
+    editorContextOpen = false
     closeAliasExpandPicker()
     for (const details of document.querySelectorAll('details[data-dropdown][open]')) {
       details.removeAttribute('open')
@@ -5333,9 +5337,11 @@
     if (event.key === 'ArrowDown') {
       event.preventDefault()
       referenceKeyIndex = Math.min(referenceKeyIndex + 1, referenceKeyOptions.length - 1)
+      keepActiveOptionVisible(event.currentTarget, referenceKeyIndex)
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       referenceKeyIndex = Math.max(referenceKeyIndex - 1, 0)
+      keepActiveOptionVisible(event.currentTarget, referenceKeyIndex)
     } else if (event.key === 'Enter') {
       event.preventDefault()
       if (referenceKeyOpen && referenceKeyOptions[referenceKeyIndex]) chooseReferenceKeyOption(referenceKeyOptions[referenceKeyIndex])
@@ -5395,9 +5401,11 @@
     if (event.key === 'ArrowDown') {
       event.preventDefault()
       sourceRefIndex = Math.min(sourceRefIndex + 1, sourceRefOptions.length - 1)
+      keepActiveOptionVisible(event.currentTarget, sourceRefIndex)
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       sourceRefIndex = Math.max(sourceRefIndex - 1, 0)
+      keepActiveOptionVisible(event.currentTarget, sourceRefIndex)
     } else if (event.key === 'Enter') {
       event.preventDefault()
       chooseSourceOption(sourceRefOptions[sourceRefIndex])
@@ -6506,6 +6514,41 @@
     window.addEventListener('pointerup', stop)
   }
 
+  function handleEditorSplitterKeydown(event) {
+    const step = event.shiftKey ? 32 : 8
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      rightWidth = Math.min(640, rightWidth + step)
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      rightWidth = Math.max(320, rightWidth - step)
+    } else if (event.key === 'Home') {
+      event.preventDefault()
+      rightWidth = 320
+    } else if (event.key === 'End') {
+      event.preventDefault()
+      rightWidth = 640
+    }
+  }
+
+  function beginEditorResize(event) {
+    event.currentTarget.focus()
+    resizePane('right', event)
+  }
+
+  async function openEditorContext() {
+    if (!selectedRow) return
+    editorContextOpen = true
+    await tick()
+    editorContextDialog?.focus()
+  }
+
+  async function closeEditorContext() {
+    editorContextOpen = false
+    await tick()
+    editorContextTrigger?.focus()
+  }
+
   function filterIssues(issues, searchText) {
     const q = (searchText || '').trim().toLowerCase()
     return (issues || []).filter((issue) => {
@@ -6706,46 +6749,11 @@
   on:keydown|capture={handleInputLayerEventCapture}
   on:pointerdown|capture={handleInputLayerEventCapture}
   on:wheel|capture={handleInputLayerEventCapture}
-  on:input={handleJsonCompletionInput}
   on:click={handleWindowClick}
   on:keydown={handleGlobalKeydown}
 />
 
 <NotificationStack {notifications} on:remove={(event) => removeNotification(event.detail)} />
-
-{#if jsonCompletion}
-  <div
-    class="json-autocomplete-menu"
-    data-input-layer={jsonCompletion.layer}
-    role="listbox"
-    tabindex="-1"
-    aria-label="JSON path suggestions"
-    style={`left:${jsonCompletion.position.left}px;top:${jsonCompletion.position.top}px;width:${jsonCompletion.position.width}px`}
-    on:pointerdown|preventDefault|stopPropagation
-  >
-    <div class="json-autocomplete-heading">
-      <strong>JSON path</strong>
-      <span>{jsonCompletion.context.completed.length ? jsonCompletion.context.completed.join('.') : 'Choose a reference file'}</span>
-    </div>
-    <div class="json-autocomplete-options">
-      {#each activeJsonCompletionOptions as option, index (option.segment)}
-        <button
-          type="button"
-          role="option"
-          aria-selected={index === jsonCompletionIndex}
-          class:active={index === jsonCompletionIndex}
-          on:click={() => chooseJsonCompletion(option)}
-        >
-          <strong>{option.numeric ? `[${option.segment}]` : option.segment}{option.leaf ? '' : '.'}</strong>
-          <span>{jsonCompletionDescription(option)}</span>
-        </button>
-      {:else}
-        <div class="combo-empty">{completionItemsLoaded ? 'No JSON paths match this segment.' : 'Loading JSON paths...'}</div>
-      {/each}
-    </div>
-    <div class="json-autocomplete-hint"><kbd>↑↓</kbd> navigate <kbd>Enter</kbd> select <kbd>Esc</kbd> close</div>
-  </div>
-{/if}
 
 {#if aiOperation}
   <div class="ai-operation-backdrop" data-input-layer="aiOperation" role="presentation">
@@ -6779,7 +6787,7 @@
   </div>
 {/if}
 
-<main class:translator={role === 'translator'} data-input-layer="app">
+<main class:translator={role === 'translator'} class:rail-collapsed={railCollapsed} data-input-layer="app">
   {#if commandPaletteOpen}
     <div class="modal-backdrop command-palette-backdrop" data-input-layer="commandPalette" role="presentation" on:pointerdown={closeCommandPalette}>
       <div
@@ -6796,6 +6804,11 @@
             value={commandPaletteQuery}
             placeholder="Search commands, refs, JSON, sprites, tables, rows"
             aria-label="Search commands"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            aria-controls="command-palette-results"
+            aria-activedescendant={filteredCommandPaletteItems.length ? `command-option-${commandPaletteIndex}` : undefined}
             on:input={handleCommandPaletteInput}
             on:keydown={handleCommandPaletteKeydown}
           />
@@ -6815,7 +6828,7 @@
             </button>
           {/each}
         </div>
-        <div class="command-palette-results" bind:this={commandPaletteResults} bind:clientHeight={commandPaletteResultsHeight} role="listbox" aria-label="Commands" on:scroll={handleCommandPaletteResultsScroll}>
+        <div id="command-palette-results" class="command-palette-results" bind:this={commandPaletteResults} bind:clientHeight={commandPaletteResultsHeight} role="listbox" aria-label="Commands" on:scroll={handleCommandPaletteResultsScroll}>
           {#if filteredCommandPaletteItems.length}
             <div class="command-palette-virtual" style={`height: ${commandPaletteVirtualHeight}px`}>
               <div class="command-palette-window" style={`transform: translateY(${commandPaletteVisibleOffset}px)`}>
@@ -6823,6 +6836,7 @@
                   {@const index = commandPaletteVisibleStartIndex + visibleIndex}
                   {@const previewParts = commandPreviewParts(command)}
                   <button
+                    id={`command-option-${index}`}
                     class="command-palette-item"
                     class:active={index === commandPaletteIndex}
                     class:disabled={command.disabled}
@@ -6865,22 +6879,33 @@
       <strong>Lokate</strong>
     </div>
     {#if state}
-      <button class="workspace-identity" on:click={() => switchTab('home')} title={workspace}>
-        <span>{workspaceName()}</span>
+      <button class="workspace-identity" on:click={() => switchTab('home')} title={openedWorkspacePath}>
+        <span>{openedWorkspaceName}</span>
         <small>{workspaceRoleLabel()}</small>
       </button>
     {:else}
       <span class="workspace-empty-label">No workspace open</span>
     {/if}
+    <div class="nav-history" aria-label="Navigation and edit history">
+      <button class="icon-button" aria-label="Back" title="Back" on:click={() => goNavigationHistory(-1)} disabled={!canNavigateBack}><Icon name="chevron-left" /></button>
+      <button class="icon-button" aria-label="Forward" title="Forward" on:click={() => goNavigationHistory(1)} disabled={!canNavigateForward}><Icon name="chevron-right" /></button>
+      {#if undoState.can_undo}
+        <button class="icon-button" aria-label="Undo" title={undoSummaryLabel(undoState.undo) || 'Undo'} on:click={() => performUndoRedo('undo')}><Icon name="undo" /></button>
+      {/if}
+      {#if undoState.can_redo}
+        <button class="icon-button" aria-label="Redo" title={undoSummaryLabel(undoState.redo) || 'Redo'} on:click={() => performUndoRedo('redo')}><Icon name="redo" /></button>
+      {/if}
+    </div>
     <div class="header-spacer"></div>
     <button class="command-trigger" on:click={openCommandPalette} aria-label="Open command palette">
+      <Icon name="search" />
       <span>Search or run a command</span>
       <kbd>Ctrl K</kbd>
     </button>
     {#if state}
-      <div class="seg role-switcher" aria-label="Workspace role">
-        <button class:active={role === 'developer'} on:click={() => { role = 'developer'; selectedRow = null; switchTab(tab) }}>Developer</button>
-        <button class:active={role === 'translator'} on:click={() => { role = 'translator'; selectedRow = null; switchTab('editor') }}>Translator</button>
+      <div class="seg role-switcher" role="group" aria-label="Workspace role">
+        <button class:active={role === 'developer'} aria-pressed={role === 'developer'} on:click={() => { role = 'developer'; selectedRow = null; switchTab(tab) }}>Developer</button>
+        <button class:active={role === 'translator'} aria-pressed={role === 'translator'} on:click={() => { role = 'translator'; selectedRow = null; switchTab('editor') }}>Translator</button>
       </div>
 
       {#if tab === 'editor'}
@@ -6895,7 +6920,7 @@
         <button class="primary contextual-action" on:click={() => switchTab('editor')}>Continue editing</button>
       {/if}
 
-      <details class="workspace-actions" data-dropdown on:toggle={handleDropdownToggle}>
+      <details class="workspace-actions" data-dropdown bind:this={workspaceActions} on:toggle={handleWorkspaceActionsToggle}>
         <summary aria-label="Workspace actions">Workspace</summary>
         <div class="workspace-actions-menu">
           <button on:click={validate}>Validate workspace</button>
@@ -6912,87 +6937,57 @@
           {:else}
             <button on:click={exportLanguagePackage} disabled={!activeTable?.is_translator}>Export my language</button>
           {/if}
-          <button on:click={chooseWorkspace}>Open another workspace</button>
+          <div class="workspace-menu-divider" role="separator"></div>
+          <button class="workspace-open-option" on:click={openNewWorkspaceFromMenu}>
+            <strong>Open new workspace</strong>
+            <span>Choose a workspace folder</span>
+          </button>
+          <details class="recent-workspace-disclosure">
+            <summary aria-label="Open recent workspace">
+              <span>
+                <strong>Open recent workspace</strong>
+                <small>Switch to another project</small>
+              </span>
+              <b>{recentWorkspaceOptions.length}</b>
+            </summary>
+            <div class="recent-workspace-options">
+              {#each recentWorkspaceOptions as recent}
+                <button on:click={() => openRecentWorkspaceFromMenu(recent)} title={recent}>
+                  <strong>{workspaceName(recent)}</strong>
+                  <span>{recent}</span>
+                </button>
+              {:else}
+                <p>No other recent workspaces.</p>
+              {/each}
+            </div>
+          </details>
         </div>
       </details>
-    {:else}
-      <button class="primary contextual-action" on:click={chooseWorkspace}>Open workspace</button>
     {/if}
     {#if busy}<span class="chip busy-chip" role="status" aria-live="polite">Working…</span>{/if}
   </header>
 
-  <nav>
-    <div class="nav-core" aria-label="Primary workflow">
-      <button data-arrow-item data-nav="overview" aria-current={tab === 'home' ? 'page' : undefined} class:active={tab === 'home'} on:click={() => switchTab('home')}>Overview</button>
-      <button data-arrow-item data-nav="strings" aria-current={tab === 'editor' ? 'page' : undefined} class:active={tab === 'editor'} on:click={() => switchTab('editor')}>{editorNavLabel()}</button>
-      <button data-arrow-item data-nav="review" aria-current={tab === 'changes' ? 'page' : undefined} class:active={tab === 'changes'} class:has-badge={staleState?.stale?.length} on:click={refreshChanges}>
-        <span>Review</span>
-        {#if staleState?.stale?.length}
-          <b>{staleState.stale.length}</b>
-        {/if}
-      </button>
-      <button data-arrow-item data-nav="quality" aria-current={tab === 'issues' ? 'page' : undefined} class:active={tab === 'issues'} class:has-badge={issueSummary.all} on:click={() => switchTab('issues')}>
-        <span>Quality</span>
-        {#if issueSummary.all}
-          <b class:error={issueSummary.error}>{issueSummary.all}</b>
-        {/if}
-      </button>
-    </div>
+  <FocusRail
+    activeTab={tab}
+    {role}
+    workspaceOpen={!!state}
+    collapsed={railCollapsed}
+    issueCount={issueSummary.all || 0}
+    issueErrorCount={issueSummary.error || 0}
+    reviewCount={staleState?.stale?.length || 0}
+    onNavigate={navigateFromRail}
+    onReview={refreshChanges}
+    onToggleCollapse={toggleFocusRail}
+  />
 
-    <details class="nav-tools" data-dropdown bind:this={navTools} on:toggle={handleDropdownToggle}>
-      <summary class:active={['formats', 'references', 'json', 'sprites'].includes(tab)}>
-        <span>Tools</span>
-        <small>References, data & assets</small>
-      </summary>
-      <div class="nav-tools-menu">
-        <div class="nav-tools-heading">
-          <strong>Workspace tools</strong>
-          <span>Specialist editing and inspection</span>
-        </div>
-        {#if role === 'developer'}
-          <button data-arrow-item class:active={tab === 'formats'} on:click={() => openToolTab('formats')}>
-            <strong>Formats</strong><small>Reusable string templates</small>
-          </button>
-        {/if}
-        <button data-arrow-item class:active={tab === 'references'} on:click={() => openToolTab('references')}>
-          <strong>References</strong><small>Dependencies and broken links</small>
-        </button>
-        <button data-arrow-item class:active={tab === 'json'} on:click={() => openToolTab('json')}>
-          <strong>JSON data</strong><small>Reference files and values</small>
-        </button>
-        <button data-arrow-item class:active={tab === 'sprites'} on:click={() => openToolTab('sprites')}>
-          <strong>Sprites</strong><small>Image sheets and inline assets</small>
-        </button>
-      </div>
-    </details>
-
-    <div class="nav-utility">
-      <button data-arrow-item data-nav="settings" aria-current={tab === 'settings' ? 'page' : undefined} class:active={tab === 'settings'} on:click={() => switchTab('settings')}>Settings</button>
-    </div>
-    <div class="nav-history" aria-label="Navigation and edit history">
-      <button data-arrow-item aria-label="Back" title="Back" on:click={() => goNavigationHistory(-1)} disabled={!canNavigateBack}>‹</button>
-      <button data-arrow-item aria-label="Forward" title="Forward" on:click={() => goNavigationHistory(1)} disabled={!canNavigateForward}>›</button>
-      {#if undoState.can_undo}
-        <button data-arrow-item aria-label="Undo" title={undoSummaryLabel(undoState.undo) || 'Undo'} on:click={() => performUndoRedo('undo')}>↶</button>
-      {/if}
-      {#if undoState.can_redo}
-        <button data-arrow-item aria-label="Redo" title={undoSummaryLabel(undoState.redo) || 'Redo'} on:click={() => performUndoRedo('redo')}>↷</button>
-      {/if}
-    </div>
-  </nav>
-
+  <div class="app-canvas">
   {#if tab === 'home'}
     <section class="page-panel home-panel">
       {#if state}
         <div class="home-hero workspace-hero">
           <div>
-            <span class="eyebrow">Workspace overview</span>
-            <h1>{workspaceName()}</h1>
+            <h1>{openedWorkspaceName}</h1>
             <p>Keep translations moving, resolve quality issues, and publish with confidence.</p>
-            <span class:attention={issueSummary.error} class="workspace-readiness">
-              <i aria-hidden="true"></i>
-              {issueSummary.error ? `${issueSummary.error} blocking ${issueSummary.error === 1 ? 'issue' : 'issues'}` : 'Workspace ready for your next edit'}
-            </span>
           </div>
           <div class="hero-actions">
             <button class="primary" on:click={() => switchTab('editor')}>Continue {role === 'translator' ? 'translating' : 'editing'}</button>
@@ -7026,7 +7021,6 @@
         <div class="home-grid workspace-home-grid">
           <section class="next-steps">
             <div class="section-heading">
-              <span class="eyebrow">Recommended workflow</span>
               <h2>What would you like to do?</h2>
             </div>
             <button class="goal-row primary-goal" on:click={() => switchTab('editor')}>
@@ -7055,11 +7049,10 @@
 
           <section class="workspace-details">
             <div class="section-heading">
-              <span class="eyebrow">Workspace</span>
               <h2>Current project</h2>
             </div>
             <dl>
-              <div><dt>Location</dt><dd title={workspace}>{workspace}</dd></div>
+              <div><dt>Location</dt><dd title={openedWorkspacePath}>{openedWorkspacePath}</dd></div>
               <div><dt>Mode</dt><dd>{workspaceRoleLabel()}</dd></div>
               <div><dt>Source language</dt><dd>{state.source_language || 'Not set'}</dd></div>
             </dl>
@@ -7073,10 +7066,8 @@
       {:else}
         <div class="home-hero welcome-hero">
           <div>
-            <span class="eyebrow">Localization workspace</span>
             <h1>Ship every language with confidence.</h1>
             <p>Open a Lokate workspace to edit strings, check quality, review changes, and publish releases.</p>
-            <span class="workspace-readiness"><i aria-hidden="true"></i>Local-first workflow for your project files</span>
           </div>
           <button class="primary" on:click={chooseWorkspace}>Open a workspace</button>
         </div>
@@ -7091,7 +7082,6 @@
         <div class="home-grid welcome-grid">
           <section>
             <div class="section-heading">
-              <span class="eyebrow">Open by path</span>
               <h2>Workspace location</h2>
             </div>
             <div class="home-open-row">
@@ -7103,7 +7093,6 @@
 
           <section>
             <div class="section-heading">
-              <span class="eyebrow">Pick up where you left off</span>
               <h2>Recent workspaces</h2>
             </div>
             {#if recentWorkspaces.length}
@@ -7111,10 +7100,10 @@
                 {#each recentWorkspaces as recent}
                   <div class="recent-workspace-row">
                     <button on:click={() => openWorkspace(recent)}>
-                      <strong>{recent.split(/[\\/]/).filter(Boolean).pop() || recent}</strong>
+                      <strong>{workspaceName(recent)}</strong>
                       <span>{recent}</span>
                     </button>
-                    <button aria-label={`Remove ${recent.split(/[\\/]/).filter(Boolean).pop() || recent} from recent workspaces`} on:click={() => forgetRecentWorkspace(recent)}>Remove</button>
+                    <button aria-label={`Remove ${workspaceName(recent)} from recent workspaces`} on:click={() => forgetRecentWorkspace(recent)}>Remove</button>
                   </div>
                 {/each}
               </div>
@@ -7129,37 +7118,39 @@
       {/if}
     </section>
   {:else if tab === 'editor' || tab === 'formats'}
-    <section class="layout" class:formats-layout={tab === 'formats'} style={layoutStyle}>
+    <section class="layout focus-editor-layout" class:formats-layout={tab === 'formats'} class:table-browser-open={tableBrowserOpen} class:has-selection={!!selectedRow} style={layoutStyle}>
       {#if tab === 'formats'}
         <div class="tool-header formats-tool-header">
           <div>
-            <span class="eyebrow">Workspace tool</span>
             <h1>Build reusable formats</h1>
             <p>Create templates once, test their arguments, and reuse them across localized strings.</p>
           </div>
           <button class="primary" on:click={startCreateKey} disabled={!workspace || !selectedTable}>New format</button>
         </div>
       {/if}
-      <aside>
+      <aside class="table-browser-pane" class:open={tableBrowserOpen}>
         <div class="pane-title">
           <span>{tab === 'formats' ? 'Format groups' : 'Tables'}</span>
-          <em>{visibleTables.length}</em>
+          <div class="row-actions">
+            <em>{visibleTables.length}</em>
+            <button class="icon-button table-browser-close" aria-label="Close table browser" title="Close table browser" on:click={() => (tableBrowserOpen = false)}><Icon name="chevron-left" /></button>
+          </div>
         </div>
         <div class="table-search">
           <input bind:this={tableSearchInput} aria-label={tab === 'formats' ? 'Search format groups' : 'Search string tables'} placeholder={tab === 'formats' ? 'Find a format group' : 'Search tables, source, output'} bind:value={tableQuery} />
         </div>
         {#each tableCategories as group}
-          <button class="category-title" on:click={() => toggleCategory(group.category)}>
+          <button class="category-title" aria-expanded={!collapsedCategories[group.category]} on:click={() => toggleCategory(group.category)}>
             <span>
-              <b>{collapsedCategories[group.category] ? '›' : '⌄'}</b>
+              <Icon name={collapsedCategories[group.category] ? 'chevron-right' : 'chevron-down'} size={14} />
               {group.category}
             </span>
             <em>{group.tables.length}</em>
           </button>
           {#if !collapsedCategories[group.category]}
-            <div class="category-items" role="listbox" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+            <div class="category-items" role="listbox" aria-label={`${group.category} tables`} tabindex="-1" on:keydown={handleArrowScopeKeydown}>
               {#each group.tables as table}
-                <button class="table" data-arrow-item style={`--level: ${tableDepth(table)}`} class:active={table.key === selectedTable} on:click={() => chooseTable(table)} on:contextmenu={(event) => openTableContextMenu(event, table)}>
+                <button class="table" data-arrow-item role="option" aria-selected={table.key === selectedTable} style={`--level: ${tableDepth(table)}`} class:active={table.key === selectedTable} on:click={() => chooseTable(table)} on:contextmenu={(event) => openTableContextMenu(event, table)}>
                   <span class="tree-line"></span>
                   <span class="table-main">
                     <strong>{table.key}</strong>
@@ -7181,24 +7172,31 @@
         {/each}
       </aside>
 
-      <button class="splitter" aria-label="Resize table pane" on:pointerdown={(event) => resizePane('left', event)}></button>
+      <button class="splitter table-browser-splitter" aria-label="Resize table pane" on:pointerdown={(event) => resizePane('left', event)}></button>
 
       <section class="grid-pane">
         <div class="toolbar">
+          <button class="table-browser-trigger" aria-expanded={tableBrowserOpen} on:click={() => (tableBrowserOpen = !tableBrowserOpen)}>
+            <span>{tab === 'formats' ? 'Format group' : 'Table'}</span>
+            <strong>{selectedTable || 'Choose'}</strong>
+          </button>
           <input bind:this={rowSearchInput} aria-label={tab === 'formats' ? 'Search formats' : 'Search strings'} placeholder={tab === 'formats' ? 'Find a format' : 'Search rows'} bind:value={query} />
-          <div class="language-pills language-picker" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-            {#each languages as language}
-              <button data-arrow-item class:active={selectedLanguage === language} title={language} on:click={() => setSelectedLanguage(language)}>{languageShortName(language)}</button>
-            {/each}
-          </div>
+          <label class="language-select language-picker">
+            <span>Language</span>
+            <select aria-label="Translation language" value={selectedLanguage} on:change={(event) => setSelectedLanguage(event.currentTarget.value)}>
+              {#each languages as language}
+                <option value={language}>{language}</option>
+              {/each}
+            </select>
+          </label>
           <span class="count">{filteredRows.length}/{rows.length}</span>
           {#if tab !== 'formats'}
-            <button on:click={startCreateKey} disabled={!workspace || !selectedTable}>New string</button>
+            <button class="toolbar-action" on:click={startCreateKey} disabled={!workspace || !selectedTable}>New string</button>
           {/if}
         </div>
-        <div class="grid" role="listbox" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+        <div class="grid" role="listbox" aria-label={tab === 'formats' ? 'Formats' : 'Localization strings'} tabindex="-1" on:keydown={handleArrowScopeKeydown}>
           {#each filteredRows as row}
-            <button class="row" data-arrow-item class:active={selectedRow?.key === row.key} on:click={() => chooseRow(row)} on:dblclick={() => editRowFromGrid(row)} on:contextmenu={(event) => openRowContextMenu(event, row)}>
+            <button class="row" data-arrow-item role="option" aria-selected={selectedRow?.key === row.key} class:active={selectedRow?.key === row.key} on:click={() => chooseRow(row)} on:dblclick={() => editRowFromGrid(row)} on:contextmenu={(event) => openRowContextMenu(event, row)}>
               <code>{row.key}</code>
               <span class="syntax-line">
                 {#each syntaxParts(row.target || row.source) as part}
@@ -7215,14 +7213,28 @@
         </div>
       </section>
 
-      <button class="splitter" aria-label="Resize inspector pane" on:pointerdown={(event) => resizePane('right', event)}></button>
+      <input
+        type="range"
+        class="splitter editor-splitter"
+        aria-label="Translation details width"
+        aria-valuetext={`${rightWidth} pixels`}
+        title="Drag left or right to resize translation details"
+        min="320"
+        max="640"
+        step="8"
+        value={rightWidth}
+        on:input={(event) => (rightWidth = Number(event.currentTarget.value))}
+        on:pointerdown={beginEditorResize}
+        on:keydown={handleEditorSplitterKeydown}
+      />
 
-      <aside class="inspector">
+      <aside class="inspector focus-editor">
         <div class="pane-title">
           <span>{tab === 'formats' ? 'Format details' : 'Translation details'}</span>
           {#if selectedRow}
             <div class="row-actions">
               <em>{isFormatTable ? 'format' : languageShortName(selectedLanguage)}</em>
+              <button bind:this={editorContextTrigger} aria-haspopup="dialog" on:click={openEditorContext}>Context</button>
               <button on:click={startEditRow} disabled={!canEditText}>Edit</button>
               {#if !isFormatTable}
                 <button class="danger" on:click={deleteSelectedRow} disabled={!canEditStructure}>Delete</button>
@@ -7278,7 +7290,7 @@
           <div class="source-editor" class:readonly={sourceHasReferences}>
             <pre class="syntax-block editor-highlight" style={sourceHasReferences ? '' : `transform: translate(${-editorScrollLeft}px, ${-editorScrollTop}px)`}>{#each syntaxParts(draftValue) as part}<mark class="syntax-{part.type}" class:clickable-ref={part.ref || part.asset} title={sourcePartTitle(part)} on:dblclick={(event) => { if (part.ref || part.asset) { event.stopPropagation(); openSourcePart(part) } }}>{part.value}</mark>{/each}</pre>
             {#if !sourceHasReferences}
-              <textarea data-json-autocomplete bind:value={draftValue} on:input={() => refreshPreview()} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { draftValue = value; await refreshPreview() })} on:scroll={syncEditorScroll} on:dblclick={handleInspectorSourceDblClick} spellcheck="false" disabled={!canEditText}></textarea>
+              <textarea bind:value={draftValue} on:input={() => refreshPreview()} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { draftValue = value; await refreshPreview() })} on:scroll={syncEditorScroll} on:dblclick={handleInspectorSourceDblClick} spellcheck="false" disabled={!canEditText}></textarea>
             {/if}
           </div>
 
@@ -7291,11 +7303,14 @@
                   <button data-arrow-item class:active={stylizedPreviewEnabled} title={`Preview as ${stylizePreviewPair.styled.key}`} on:click={() => setStylizedPreview(true)}>Stylized</button>
                 </div>
               {/if}
-              <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-                {#each renderLanguages as language}
-                  <button data-arrow-item class:active={activeRenderLanguage === language} title={language} on:click={() => setRenderLanguage(language)}>{languageShortName(language)}</button>
-                {/each}
-              </div>
+              <label class="language-select render-language-select">
+                <span>Preview language</span>
+                <select aria-label="Preview language" value={activeRenderLanguage} on:change={(event) => setRenderLanguage(event.currentTarget.value)}>
+                  {#each renderLanguages as language}
+                    <option value={language}>{language}</option>
+                  {/each}
+                </select>
+              </label>
             </div>
           </div>
           <div class="rendered rich-text">
@@ -7316,7 +7331,7 @@
                   {#each formatArgNames as arg}
                     <label>
                       <span>{arg}</span>
-                      <input data-json-autocomplete value={formatSampleValues[arg] || ''} on:input={(event) => updateFormatSample(arg, event.currentTarget.value)} />
+                      <input value={formatSampleValues[arg] || ''} on:input={(event) => updateFormatSample(arg, event.currentTarget.value)} />
                     </label>
                   {/each}
                 </div>
@@ -7343,105 +7358,6 @@
             <div class="disabled-section">No format arguments.</div>
           {/if}
 
-          {#if rowStyleUsages.length}
-            <div class="field-label">Styles used</div>
-            <div class="style-reference-list">
-              {#each rowStyleUsages as item}
-                <button class="style-reference-pill" on:click={() => openStyleReference({ type: 'style', theme: 'default_hightlight1', name: item.name })}>
-                  <span>{item.name}</span>
-                  <small>{item.tag}</small>
-                </button>
-              {/each}
-            </div>
-          {/if}
-
-          {#if preview?.diagnostics?.length}
-            <div class="field-label">Validation</div>
-            {#each preview.diagnostics as issue}
-              <div class="issue error">{issue.message}</div>
-            {/each}
-          {/if}
-
-          {#if !isFormatTable}
-            <div class="field-label label-row">
-              <span>AI Draft</span>
-              <div class="row-actions">
-                <select class="compact-input" bind:value={aiModel} title="Optional model override">
-                  {#each aiModelOptions as option}
-                    <option value={option.id}>{option.label}</option>
-                  {/each}
-                </select>
-                <button on:click={showAiContext}>Context</button>
-                <button class="primary" on:click={generateAiDraft} disabled={!canEditText || busy}>Generate draft</button>
-              </div>
-            </div>
-            {#if pendingCurrentDrafts.length}
-              <div class="ai-draft-list">
-                {#each pendingCurrentDrafts as draft}
-                  <div class="ai-draft">
-                    <div>
-                      <strong>{draft.model}</strong>
-                      <small>{draft.created_at}</small>
-                    </div>
-                    <div class="ai-draft-compare">
-                      <div>
-                        <span>Current</span>
-                        <pre>{draft.context?.current_target || '-'}</pre>
-                      </div>
-                      <div>
-                        <span>Draft</span>
-                        <pre>{draft.suggestion.translated_text}</pre>
-                      </div>
-                    </div>
-                    {#if draft.diagnostics?.length}
-                      {#each draft.diagnostics as issue}
-                        <div class="issue {issue.severity}">{issue.message}</div>
-                      {/each}
-                    {/if}
-                    <div class="ai-draft-meta">
-                      <span>{draftConfidenceLabel(draft)}</span>
-                      <span>{draftTokenLabel(draft)}</span>
-                    </div>
-                    {#if draft.suggestion.notes}<small>{draft.suggestion.notes}</small>{/if}
-                    <div class="row-actions">
-                      <button class="primary" on:click={() => acceptAiDraft(draft)} disabled={draft.diagnostics?.some((issue) => issue.severity === 'error')}>Accept</button>
-                      <button class="danger" on:click={() => rejectAiDraft(draft)}>Discard</button>
-                    </div>
-                  </div>
-                {/each}
-              </div>
-            {:else}
-              <div class="disabled-section">No pending AI draft for this language.</div>
-            {/if}
-            {#if aiContextPreview}
-              <details class="ai-context-preview">
-                <summary>Context sent to AI</summary>
-                <pre>{aiContextPreview}</pre>
-              </details>
-            {/if}
-          {/if}
-
-          <details class="inspector-details">
-            <summary>
-              <span>Workflow details</span>
-              <small>{status}</small>
-            </summary>
-            <div class="inspector-details-body">
-              <div class="field-label">Status</div>
-              <select bind:value={status}>
-                <option>Todo</option>
-                <option>In Progress</option>
-                <option>Done</option>
-                <option>Needs Context</option>
-                <option>Blocked</option>
-              </select>
-              <div class="field-label">Comment</div>
-              <textarea bind:value={comment}></textarea>
-              <div class="field-label">Context</div>
-              <textarea bind:value={context}></textarea>
-              <button on:click={saveWorkflow}>Save status and notes</button>
-            </div>
-          </details>
           <div class="actions">
             <button class="primary" on:click={saveTranslation}>{isFormatTable ? 'Save format' : 'Save translation'}</button>
           </div>
@@ -7458,7 +7374,6 @@
       <div class="changes-toolbar">
         <div class="changes-titleline">
           <div>
-            <span class="eyebrow">Review and release</span>
             <h1>Review</h1>
             <p>Focus on content that needs a decision, then publish when it is ready.</p>
           </div>
@@ -7588,42 +7503,26 @@
         <div class="changes-grid-bar">
           <div>
             <strong>{selectedRelease ? `Diff vs ${selectedRelease}` : 'Working changes'}</strong>
-            <span>
-              {changeGridRows.length} key{changeGridRows.length === 1 ? '' : 's'}
-              {#if changeGridRows.length !== modeChangeGridRows.length} of {modeChangeGridRows.length}{/if}
-              · {changeGridLanguages.length} language column{changeGridLanguages.length === 1 ? '' : 's'}
-            </span>
+            <span>{changeGridRows.length} key{changeGridRows.length === 1 ? '' : 's'} · {changeGridLanguages.length} language column{changeGridLanguages.length === 1 ? '' : 's'}</span>
           </div>
-          <div class="review-grid-controls">
-            <label class="review-key-filter">
-              <span>String key</span>
-              <input
-                bind:this={reviewKeySearchInput}
-                bind:value={reviewKeyFilter}
-                placeholder="Filter table or key"
-                aria-label="Filter Review by string key"
-                on:input={() => { changeGridScrollTop = 0 }}
-              />
-            </label>
-            <label>
-              <span>Cell status</span>
-              <select bind:value={reviewCellStatus} on:change={() => { changeGridScrollTop = 0 }}>
-                <option value="all">All statuses</option>
-                <option value="stale">Stale</option>
-                <option value="missing">Missing</option>
-                <option value="changed">Changed</option>
-                <option value="external">External edit</option>
-                <option value="review">Needs review</option>
-                <option value="ai_candidate">AI candidate</option>
-                <option value="ai_draft">AI draft</option>
-              </select>
-            </label>
+          <div class="review-filters">
             <label class="review-view-picker">
               <span>View</span>
               <select bind:value={changesMode} on:change={() => { changeGridScrollTop = 0 }}>
                 <option value="attention">Needs attention</option>
                 <option value="changed">Changed content</option>
                 <option value="release" disabled={!selectedRelease}>Release diff</option>
+              </select>
+            </label>
+            <label class="review-status-picker">
+              <span>Status</span>
+              <select bind:value={changesStatus} on:change={() => { changeGridScrollTop = 0 }}>
+                <option value="all">All statuses</option>
+                <option value="stale">Stale</option>
+                <option value="missing">Missing</option>
+                <option value="changed">Changed</option>
+                <option value="external">External edit</option>
+                <option value="ambiguous">Ambiguous</option>
               </select>
             </label>
           </div>
@@ -7791,11 +7690,7 @@
             </div>
           </div>
           {:else}
-            <div class="change-grid-empty">
-              {reviewKeyFilter || reviewCellStatus !== 'all'
-                ? 'No review cells match the current filters.'
-                : 'No changed or stale keys to show. Create a release baseline, then edit source text to build a diff.'}
-            </div>
+            <div class="change-grid-empty">No changed or stale keys to show. Create a release baseline, then edit source text to build a diff.</div>
           {/if}
         </div>
       </div>
@@ -7805,7 +7700,6 @@
     <section class="panel asset-panel tool-panel">
       <div class="tool-header">
         <div>
-          <span class="eyebrow">Workspace tool</span>
           <h1>Edit reference data</h1>
           <p>Update structured values that localized strings reuse.</p>
         </div>
@@ -7824,10 +7718,10 @@
             <div><strong>Reference files</strong><small>Choose a file to edit</small></div>
             <span>{filteredJsonFiles.length}</span>
           </div>
-          <input bind:this={jsonFileSearchInput} placeholder="Find a reference file" bind:value={jsonSearch} />
-          <div class="asset-list" role="listbox" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+          <input bind:this={jsonFileSearchInput} aria-label="Search reference files" placeholder="Find a reference file" bind:value={jsonSearch} />
+          <div class="asset-list" role="listbox" aria-label="Reference files" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
             {#each filteredJsonFiles as file}
-              <button data-arrow-item class:active={selectedJsonKey === file.key} on:click={() => selectJsonFile(file, [], true)}>
+              <button data-arrow-item role="option" aria-selected={selectedJsonKey === file.key} class:active={selectedJsonKey === file.key} on:click={() => selectJsonFile(file, [], true)}>
                 <strong>{file.key}</strong>
                 <small>{file.path}</small>
               </button>
@@ -7840,7 +7734,6 @@
           {#if selectedJsonFile}
             <div class="tool-work-heading">
               <div>
-                <span class="eyebrow">Editing file</span>
                 <strong>{selectedJsonFile.key}</strong>
                 <small>{selectedJsonFile.path}</small>
               </div>
@@ -7852,7 +7745,7 @@
               </details>
             </div>
             <div class="asset-toolbar json-search-toolbar" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-              <input bind:this={jsonTextSearchInput} placeholder="Find text or a data path" value={jsonPathSearch} on:input={handleJsonSearchInput} on:keydown={(event) => { if (event.key === 'Enter') { event.preventDefault(); goJsonSearch(event.shiftKey ? -1 : 1) } }} />
+              <input bind:this={jsonTextSearchInput} aria-label="Search JSON document" placeholder="Find text or a data path" value={jsonPathSearch} on:input={handleJsonSearchInput} on:keydown={(event) => { if (event.key === 'Enter') { event.preventDefault(); goJsonSearch(event.shiftKey ? -1 : 1) } }} />
               <button data-arrow-item on:click={() => goJsonSearch(-1)} disabled={!jsonSearchMatches.length}>Previous</button>
               <button data-arrow-item on:click={() => goJsonSearch(1)} disabled={!jsonSearchMatches.length}>Next</button>
               <span>{jsonSearchMatches.length ? `${jsonSearchMatchIndex + 1} of ${jsonSearchMatches.length}` : 'No matches'}</span>
@@ -7873,7 +7766,7 @@
                 <div class="json-code-area" bind:clientHeight={jsonEditorHeight}>
                   <div class="json-active-line" style={`top: ${jsonActiveLineTop}px`}></div>
                   <pre class="json-highlight" style={`transform: translate(${-jsonEditorScrollLeft}px, ${jsonVisibleTextTop}px)`}>{#each jsonSyntaxParts(jsonVisibleText) as part}<mark class={`json-token-${part.type}`}>{part.value}</mark>{/each}</pre>
-                  <textarea bind:this={jsonEditorTextarea} class="json-text-editor" value={jsonTextDraft} spellcheck="false" on:input={handleJsonTextInput} on:scroll={syncJsonEditorScroll} on:keydown={insertJsonTab} on:keyup={updateJsonActiveLine} on:click={updateJsonActiveLine} on:select={updateJsonActiveLine}></textarea>
+                  <textarea bind:this={jsonEditorTextarea} class="json-text-editor" aria-label={`Edit ${selectedJsonFile.key} JSON`} value={jsonTextDraft} spellcheck="false" on:input={handleJsonTextInput} on:scroll={syncJsonEditorScroll} on:keydown={insertJsonTab} on:keyup={updateJsonActiveLine} on:click={updateJsonActiveLine} on:select={updateJsonActiveLine}></textarea>
                 </div>
               </div>
             </div>
@@ -7894,10 +7787,9 @@
       </div>
     </section>
   {:else if tab === 'sprites'}
-    <section class="panel asset-panel tool-panel">
+    <section class="panel asset-panel tool-panel sprite-tool-panel">
       <div class="tool-header">
         <div>
-          <span class="eyebrow">Workspace tool</span>
           <h1>Find an inline sprite</h1>
           <p>Preview an asset, then copy its tag into a localized string.</p>
         </div>
@@ -7914,7 +7806,7 @@
         <div class="sprite-layout">
           <div class="sprite-grid" role="listbox" tabindex="-1" aria-label="Sprites grid" on:keydown={handleArrowScopeKeydown}>
             {#each filteredSprites as sprite}
-              <button class="sprite-card" data-arrow-item class:active={selectedSpriteName === sprite.name} on:click={() => selectSprite(sprite.name, true)}>
+              <button class="sprite-card" data-arrow-item role="option" aria-selected={selectedSpriteName === sprite.name} class:active={selectedSpriteName === sprite.name} on:click={() => selectSprite(sprite.name, true)}>
                 <span class="sprite-card-preview" style={spritePreviewStyle(sprite, 54)}></span>
                 <strong>{sprite.name}</strong>
                 <small>{sprite.width} x {sprite.height}</small>
@@ -7931,7 +7823,6 @@
             <div class="sprite-detail">
               <div class="tool-work-heading">
                 <div>
-                  <span class="eyebrow">Selected sprite</span>
                   <strong>{selectedSprite.name}</strong>
                   <small>{selectedSprite.width} × {selectedSprite.height} pixels</small>
                 </div>
@@ -7963,7 +7854,6 @@
     <section class="panel tool-panel references-tool-panel">
       <div class="tool-header">
         <div>
-          <span class="eyebrow">Workspace tool</span>
           <h1>Trace a string’s connections</h1>
           <p>See what a string uses, where it is reused, and whether any link is broken.</p>
         </div>
@@ -7977,9 +7867,9 @@
           <div class="combo" data-input-layer={referenceKeyOpen ? 'referenceKey' : 'app'} role="presentation" on:keydown={handleReferenceKeyKeydown} on:click|stopPropagation>
             <input id="reference-key-input" bind:this={referenceSearchInput} bind:value={referenceKeyInput} on:focus={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} on:input={() => { referenceKeyOpen = true; referenceKeyIndex = 0 }} placeholder="Find a string, for example menu#start" />
             {#if referenceKeyOpen}
-              <div class="combo-menu">
+              <div class="combo-menu" role="listbox" aria-label="Matching strings">
                 {#each referenceKeyOptions as item, index}
-                  <button class:active={index === referenceKeyIndex} on:mouseenter={() => (referenceKeyIndex = index)} on:click={() => chooseReferenceKeyOption(item)}>
+                  <button role="option" aria-selected={index === referenceKeyIndex} class:active={index === referenceKeyIndex} on:pointermove={() => (referenceKeyIndex = index)} on:click={() => chooseReferenceKeyOption(item)}>
                     <strong>{item.label}</strong>
                     <span>{comboPreviewValue(item)}</span>
                   </button>
@@ -7992,16 +7882,17 @@
           <button on:click={() => selectedRow && loadReferenceDetails({ table: selectedTable, key: selectedRow.key })} disabled={!selectedRow}>Use current string</button>
           <button class="primary" on:click={() => loadReferenceDetails(parseSourceRef(referenceKeyInput))} disabled={!workspace || !referenceKeyInput.trim()}>Inspect connections</button>
         </div>
-        <details class="tool-advanced-inline">
+        <details class="tool-overflow reference-query-overflow" data-dropdown on:toggle={handleDropdownToggle}>
           <summary>Advanced</summary>
-          <button on:click={analyzeRefs} disabled={!workspace}>Refresh reference index</button>
+          <div>
+            <button on:click={analyzeRefs} disabled={!workspace}>Refresh reference index</button>
+          </div>
         </details>
       </div>
       {#if rowRefs}
         <div class="reference-result-heading">
           <div>
-            <span class="eyebrow">Connection summary</span>
-            <h2>{rowRefs.key}</h2>
+            <h2>Connections for {rowRefs.key}</h2>
           </div>
           <div class="reference-summary">
             <span><b>{rowRefs.outgoing.length}</b> uses</span>
@@ -8079,7 +7970,6 @@
     <section class="panel">
       <div class="panel-header">
         <div>
-          <span class="eyebrow">Quality</span>
           <h1>Issues to resolve</h1>
           <p>Fix problems that can block a clean localization build. Unused keys are ignored.</p>
         </div>
@@ -8127,9 +8017,9 @@
       <div class="issue-sections">
         {#each issueGroups as group}
           <section>
-            <button class="issue-group-title" on:click={() => toggleIssueGroup(group.key)}>
+            <button class="issue-group-title" aria-expanded={!collapsedIssueGroups[group.key]} on:click={() => toggleIssueGroup(group.key)}>
               <span>
-                <b>{collapsedIssueGroups[group.key] ? '›' : '⌄'}</b>
+                <Icon name={collapsedIssueGroups[group.key] ? 'chevron-right' : 'chevron-down'} size={14} />
                 {group.title}
               </span>
               <em>{group.items.length}</em>
@@ -8150,7 +8040,7 @@
                   {#each codeGroup.items as issue}
                     <div class="issue-row {issue.severity}" class:navigable={issue.table && issue.key} class:disabled={!issue.table || !issue.key} role="button" tabindex={issue.table && issue.key ? 0 : -1} on:click={() => navigateToIssue(issue)} on:keydown={(event) => { if ((event.key === 'Enter' || event.key === ' ') && issue.table && issue.key) navigateToIssue(issue) }}>
                       <div class="issue-select">
-                        <input type="checkbox" checked={!!selectedIssueIds[issueId(issue)]} disabled={!issueQuickFix(issue)} on:click|stopPropagation on:change={(event) => toggleIssueSelection(issue, event.currentTarget.checked)} />
+                        <input type="checkbox" aria-label={`Select issue: ${issue.message}`} checked={!!selectedIssueIds[issueId(issue)]} disabled={!issueQuickFix(issue)} on:click|stopPropagation on:change={(event) => toggleIssueSelection(issue, event.currentTarget.checked)} />
                       </div>
                       <div>
                         <span>{issue.message}</span>
@@ -8185,7 +8075,6 @@
     <section class="panel settings-panel">
       <div class="panel-header">
         <div>
-          <span class="eyebrow">Workspace preferences</span>
           <h1>Settings</h1>
           <p>Configure assistance, workspace conventions, and the interface.</p>
         </div>
@@ -8196,31 +8085,31 @@
       </div>
 
       <div class="settings-layout">
-        <aside class="settings-sidebar">
+        <aside class="settings-sidebar" aria-label="Settings sections">
           <span class="settings-group-label">AI assistance</span>
-          <button class:active={settingsCategory === 'ai'} on:click={() => settingsCategory = 'ai'}>
+          <button class:active={settingsCategory === 'ai'} aria-current={settingsCategory === 'ai' ? 'page' : undefined} on:click={() => settingsCategory = 'ai'}>
             <strong>AI</strong>
             <small>Provider, sign-in, model</small>
           </button>
-          <button class:active={settingsCategory === 'glossary'} on:click={() => settingsCategory = 'glossary'}>
+          <button class:active={settingsCategory === 'glossary'} aria-current={settingsCategory === 'glossary' ? 'page' : undefined} on:click={() => settingsCategory = 'glossary'}>
             <strong>Glossary</strong>
             <small>Canonical terms per language</small>
           </button>
-          <button class:active={settingsCategory === 'context'} on:click={() => settingsCategory = 'context'}>
+          <button class:active={settingsCategory === 'context'} aria-current={settingsCategory === 'context' ? 'page' : undefined} on:click={() => settingsCategory = 'context'}>
             <strong>Game Context</strong>
             <small>Tone, lore, rules for AI</small>
           </button>
           <span class="settings-group-label">Workspace conventions</span>
-          <button class:active={settingsCategory === 'aliases'} on:click={() => settingsCategory = 'aliases'}>
+          <button class:active={settingsCategory === 'aliases'} aria-current={settingsCategory === 'aliases' ? 'page' : undefined} on:click={() => settingsCategory = 'aliases'}>
             <strong>Aliases</strong>
             <small>Fast reference shortcuts</small>
           </button>
-          <button class:active={settingsCategory === 'styles'} on:click={() => settingsCategory = 'styles'}>
+          <button class:active={settingsCategory === 'styles'} aria-current={settingsCategory === 'styles' ? 'page' : undefined} on:click={() => settingsCategory = 'styles'}>
             <strong>Styles</strong>
             <small>Game rich-text style definitions</small>
           </button>
           <span class="settings-group-label">Interface</span>
-          <button class:active={settingsCategory === 'appearance'} on:click={() => settingsCategory = 'appearance'}>
+          <button class:active={settingsCategory === 'appearance'} aria-current={settingsCategory === 'appearance' ? 'page' : undefined} on:click={() => settingsCategory = 'appearance'}>
             <strong>Appearance</strong>
             <small>Theme and local UI options</small>
           </button>
@@ -8431,7 +8320,7 @@
                   <button class="primary" on:click={saveGameContext} disabled={!workspace || !gameContextDirty}>Save context</button>
                 </div>
               </div>
-              <textarea class="game-context-editor" value={gameContextText} on:input={(event) => updateGameContext(event.currentTarget.value)} spellcheck="false"></textarea>
+              <textarea class="game-context-editor" aria-label="Game context" value={gameContextText} on:input={(event) => updateGameContext(event.currentTarget.value)} spellcheck="false"></textarea>
             </div>
           {:else if settingsCategory === 'aliases'}
             <div class="settings-section alias-settings-section">
@@ -8446,7 +8335,7 @@
                 </div>
               </div>
               <div class="asset-toolbar">
-                <input placeholder="Search aliases" bind:value={aliasSearch} />
+                <input aria-label="Search reference aliases" placeholder="Search aliases" bind:value={aliasSearch} />
                 <span>{filteredReferenceAliases.length} alias{filteredReferenceAliases.length === 1 ? '' : 'es'}</span>
               </div>
               <div class="alias-list">
@@ -8478,7 +8367,7 @@
                         {#if aliasExpandOpen && aliasExpandEditingIndex === alias.index}
                           <div class="combo-menu" role="listbox" aria-label="Alias expansion targets">
                             {#each aliasExpandOptions as item, optionIndex}
-                              <button class:active={optionIndex === aliasExpandIndex} on:mouseenter={() => (aliasExpandIndex = optionIndex)} on:click={() => chooseAliasExpandOption(alias.index, item)}>
+                              <button role="option" aria-selected={optionIndex === aliasExpandIndex} class:active={optionIndex === aliasExpandIndex} on:pointermove={() => (aliasExpandIndex = optionIndex)} on:click={() => chooseAliasExpandOption(alias.index, item)}>
                                 <strong>{item.label}</strong>
                                 <span>{comboPreviewValue(item)}</span>
                               </button>
@@ -8556,8 +8445,8 @@
                           <input type="number" min="40" max="400" value={item.config.size || ''} placeholder="100" on:input={(event) => updateStyleEntry(item.theme, item.name, { size: event.currentTarget.value })} />
                         </label>
                         <div class="style-toggle-row">
-                          <button class:active={styleHasFlag(item.config, 'bold')} on:click={() => toggleStyleFlag(item.theme, item.name, 'bold')}>B</button>
-                          <button class:active={styleHasFlag(item.config, 'italic')} on:click={() => toggleStyleFlag(item.theme, item.name, 'italic')}>I</button>
+                          <button class:active={styleHasFlag(item.config, 'bold')} aria-label={`Toggle bold for ${item.name}`} aria-pressed={styleHasFlag(item.config, 'bold')} on:click={() => toggleStyleFlag(item.theme, item.name, 'bold')}><strong aria-hidden="true">B</strong></button>
+                          <button class:active={styleHasFlag(item.config, 'italic')} aria-label={`Toggle italic for ${item.name}`} aria-pressed={styleHasFlag(item.config, 'italic')} on:click={() => toggleStyleFlag(item.theme, item.name, 'italic')}><em aria-hidden="true">I</em></button>
                         </div>
                       </div>
                       <div class="style-card-actions">
@@ -8579,14 +8468,152 @@
       </div>
     </section>
   {/if}
+  </div>
+
+  {#if editorContextOpen && selectedRow && (tab === 'editor' || tab === 'formats')}
+    <div class="modal-backdrop editor-context-backdrop" data-input-layer="editorContext" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
+      <div bind:this={editorContextDialog} class="create-modal editor-context-modal" role="dialog" aria-modal="true" aria-labelledby="editor-context-title" aria-describedby="editor-context-description" tabindex="-1" on:wheel|stopPropagation on:pointerdown|stopPropagation>
+        <div class="modal-header">
+          <div>
+            <h2 id="editor-context-title">{isFormatTable ? 'Format Context' : 'Translation Context'}</h2>
+            <p id="editor-context-description">{selectedTable}#{selectedRow.key} · {isFormatTable ? 'format' : selectedLanguage}</p>
+          </div>
+          <button on:click={closeEditorContext}>Close</button>
+        </div>
+        <div class="create-panel editor-context-content">
+          {#if rowStyleUsages.length}
+            <section class="editor-context-section">
+              <div class="editor-context-section-heading">
+                <div>
+                  <strong>Styles used</strong>
+                  <small>Formatting applied by the selected string.</small>
+                </div>
+              </div>
+              <div class="style-reference-list">
+                {#each rowStyleUsages as item}
+                  <button class="style-reference-pill" on:click={() => openStyleReference({ type: 'style', theme: 'default_hightlight1', name: item.name })}>
+                    <span>{item.name}</span>
+                    <small>{item.tag}</small>
+                  </button>
+                {/each}
+              </div>
+            </section>
+          {/if}
+
+          {#if preview?.diagnostics?.length}
+            <section class="editor-context-section">
+              <div class="editor-context-section-heading">
+                <div>
+                  <strong>Validation</strong>
+                  <small>{preview.diagnostics.length} issue{preview.diagnostics.length === 1 ? '' : 's'} found in this value.</small>
+                </div>
+              </div>
+              {#each preview.diagnostics as issue}
+                <div class="issue error">{issue.message}</div>
+              {/each}
+            </section>
+          {/if}
+
+          {#if !isFormatTable}
+            <section class="editor-context-section ai-draft-section">
+              <div class="editor-context-section-heading ai-draft-section-heading">
+                <div>
+                  <strong>AI draft</strong>
+                  <small>Generate and review a suggestion without leaving this string.</small>
+                </div>
+                <div class="ai-draft-toolbar">
+                  <label class="ai-model-field">
+                    <span>Model</span>
+                    <select class="compact-input" bind:value={aiModel} title="Optional model override">
+                      {#each aiModelOptions as option}
+                        <option value={option.id}>{option.label}</option>
+                      {/each}
+                    </select>
+                  </label>
+                  <button on:click={showAiContext}>Preview context</button>
+                  <button class="primary" on:click={generateAiDraft} disabled={!canEditText || busy}>Generate draft</button>
+                </div>
+              </div>
+              {#if pendingCurrentDrafts.length}
+                <div class="ai-draft-list">
+                  {#each pendingCurrentDrafts as draft}
+                    <div class="ai-draft">
+                      <div class="ai-draft-heading">
+                        <strong>{draft.model}</strong>
+                        <small>{draft.created_at}</small>
+                      </div>
+                      <div class="ai-draft-compare">
+                        <div class="ai-draft-current">
+                          <span>Current translation</span>
+                          <pre>{draft.context?.current_target || '-'}</pre>
+                        </div>
+                        <div class="ai-draft-suggestion">
+                          <span>Proposed draft</span>
+                          <pre>{draft.suggestion.translated_text}</pre>
+                        </div>
+                      </div>
+                      {#if draft.diagnostics?.length}
+                        {#each draft.diagnostics as issue}
+                          <div class="issue {issue.severity}">{issue.message}</div>
+                        {/each}
+                      {/if}
+                      <div class="ai-draft-meta">
+                        <span>{draftConfidenceLabel(draft)}</span>
+                        <span>{draftTokenLabel(draft)}</span>
+                      </div>
+                      {#if draft.suggestion.notes}<small>{draft.suggestion.notes}</small>{/if}
+                      <div class="row-actions ai-draft-actions">
+                        <button class="primary" on:click={() => acceptAiDraft(draft)} disabled={draft.diagnostics?.some((issue) => issue.severity === 'error')}>Accept</button>
+                        <button class="danger" on:click={() => rejectAiDraft(draft)}>Discard</button>
+                      </div>
+                    </div>
+                  {/each}
+                </div>
+              {:else}
+                <div class="disabled-section">No pending AI draft for this language.</div>
+              {/if}
+              {#if aiContextPreview}
+                <details class="ai-context-preview">
+                  <summary>Context sent to AI</summary>
+                  <pre>{aiContextPreview}</pre>
+                </details>
+              {/if}
+            </section>
+          {/if}
+
+          <details class="inspector-details editor-context-workflow">
+            <summary>
+              <span>Workflow details</span>
+              <small>{status}</small>
+            </summary>
+            <div class="inspector-details-body">
+              <div class="field-label">Status</div>
+              <select bind:value={status}>
+                <option>Todo</option>
+                <option>In Progress</option>
+                <option>Done</option>
+                <option>Needs Context</option>
+                <option>Blocked</option>
+              </select>
+              <div class="field-label">Comment</div>
+              <textarea bind:value={comment}></textarea>
+              <div class="field-label">Context</div>
+              <textarea bind:value={context}></textarea>
+              <button on:click={saveWorkflow}>Save status and notes</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  {/if}
 
   {#if quickFixModalOpen}
     <div class="modal-backdrop nested-backdrop" data-input-layer="quickFix" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
-      <section class="nested-modal quick-fix-modal" role="dialog" aria-modal="true" tabindex="-1" on:wheel|stopPropagation on:pointerdown|stopPropagation>
+      <div class="nested-modal quick-fix-modal" role="dialog" aria-modal="true" aria-labelledby="quick-fix-title" aria-describedby="quick-fix-description" tabindex="-1" on:wheel|stopPropagation on:pointerdown|stopPropagation>
         <div class="modal-header">
           <div>
-            <h2>Apply Quick Fixes</h2>
-            <p>{pendingQuickFixChanges.length} change{pendingQuickFixChanges.length === 1 ? '' : 's'} will be applied. Backups are created normally.</p>
+            <h2 id="quick-fix-title">Apply Quick Fixes</h2>
+            <p id="quick-fix-description">{pendingQuickFixChanges.length} change{pendingQuickFixChanges.length === 1 ? '' : 's'} will be applied. Backups are created normally.</p>
           </div>
           <button on:click={closeQuickFixModal}>Close</button>
         </div>
@@ -8612,17 +8639,17 @@
           <button class="primary" on:click={applyPendingQuickFixes}>Apply fixes</button>
           <button on:click={closeQuickFixModal}>Cancel</button>
         </div>
-      </section>
+      </div>
     </div>
   {/if}
 
   {#if publishModalOpen}
     <div class="modal-backdrop nested-backdrop" data-input-layer="publish" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
-      <section class="nested-modal publish-modal" role="dialog" aria-modal="true" tabindex="-1" on:wheel|stopPropagation on:pointerdown|stopPropagation>
+      <div class="nested-modal publish-modal" role="dialog" aria-modal="true" aria-labelledby="publish-title" aria-describedby="publish-description" tabindex="-1" on:wheel|stopPropagation on:pointerdown|stopPropagation>
         <div class="modal-header">
           <div>
-            <h2>Publish Localization Version</h2>
-            <p>Create a semver release snapshot for translator-facing diffs.</p>
+            <h2 id="publish-title">Publish Localization Version</h2>
+            <p id="publish-description">Create a semver release snapshot for translator-facing diffs.</p>
           </div>
           <button on:click={() => publishModalOpen = false}>Close</button>
         </div>
@@ -8649,23 +8676,23 @@
           <button class="primary" on:click={createReleaseFromUi} disabled={!releaseVersion.trim()}>Publish</button>
           <button on:click={() => publishModalOpen = false}>Cancel</button>
         </div>
-      </section>
+      </div>
     </div>
   {/if}
 
   {#if creatingKey}
     <div class="modal-backdrop" data-input-layer="composer" role="presentation" on:keydown={() => {}} on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation={() => closeFloatingPanels()} on:click|stopPropagation>
-      <section class="create-modal" role="dialog" aria-modal="true" tabindex="-1" on:keydown={() => {}} on:wheel|stopPropagation on:pointerdown|stopPropagation on:click={() => closeFloatingPanels()}>
+      <div class="create-modal" role="dialog" aria-modal="true" aria-labelledby="composer-title" aria-describedby="composer-description" tabindex="-1" on:keydown={() => {}} on:wheel|stopPropagation on:pointerdown|stopPropagation on:click={() => closeFloatingPanels()}>
         <div class="modal-header">
           <div>
-            <h2>{composerMode === 'create' ? 'Create Key' : composerMode === 'row' ? 'Edit Value' : 'Edit Arg'}</h2>
-            <p>{composerMode === 'arg' ? composerArg : selectedTable}</p>
+            <h2 id="composer-title">{composerMode === 'create' ? 'Create Key' : composerMode === 'row' ? 'Edit Value' : 'Edit Arg'}</h2>
+            <p id="composer-description">{composerMode === 'arg' ? composerArg : selectedTable}</p>
           </div>
           <button on:click={closeComposer}>Close</button>
         </div>
         <div class="create-panel">
           {#if composerMode === 'create'}
-            <div class="row-fields create-key-fields">
+            <div class="row-fields">
               <label>
                 <span>Table</span>
                 <div class="combo create-table-picker" data-input-layer={createTablePickerOpen ? 'createTablePicker' : 'composer'} role="presentation" on:keydown={handleCreateTableKeydown} on:click|stopPropagation>
@@ -8678,7 +8705,7 @@
                   {#if createTablePickerOpen}
                     <div class="combo-menu" role="listbox" aria-label="Create key table">
                       {#each createTableOptions as table, index (table.key)}
-                        <button class:active={index === createTableIndex} type="button" on:click={() => setCreateTargetTable(table.key)}>
+                        <button role="option" aria-selected={index === createTableIndex} class:active={index === createTableIndex} type="button" on:click={() => setCreateTargetTable(table.key)}>
                           <strong>{table.key}</strong>
                           <span>{table.is_format ? 'Format table' : 'Translator table'}{table.path ? ` · ${table.path}` : ''}</span>
                         </button>
@@ -8693,6 +8720,12 @@
                 <span>Key</span>
                 <input bind:value={newKey} placeholder="new_key" />
               </label>
+              {#if !isFormatTable}
+                <label>
+                  <span>Id</span>
+                  <input bind:value={newId} placeholder="optional" />
+                </label>
+              {/if}
             </div>
           {:else if !isFormatTable && composerMode === 'row'}
             <div class="row-fields">
@@ -8706,11 +8739,14 @@
           <div class="composer-render-sticky">
             <div class="field-label inline label-row">
               <span>Rendered</span>
-              <div class="language-pills" role="toolbar" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-                {#each renderLanguages as language}
-                  <button data-arrow-item class:active={activeRenderLanguage === language} title={language} on:click={() => setRenderLanguage(language)}>{languageShortName(language)}</button>
-                {/each}
-              </div>
+              <label class="language-select render-language-select">
+                <span>Preview language</span>
+                <select aria-label="Preview language" value={activeRenderLanguage} on:change={(event) => setRenderLanguage(event.currentTarget.value)}>
+                  {#each renderLanguages as language}
+                    <option value={language}>{language}</option>
+                  {/each}
+                </select>
+              </label>
             </div>
             <div class="rendered rich-text composer-rendered" style={renderedBoxStyle(composerRenderedText)}>
               {#each newPreviewParts as part}
@@ -8754,9 +8790,9 @@
                           placeholder="table#key or @alias"
                         />
                         {#if sourceRefOpen && activeFormatGroupId === group.id}
-                          <div class="combo-menu">
+                          <div class="combo-menu" role="listbox" aria-label="Source references">
                             {#each sourceRefOptions as item, index}
-                              <button class:active={index === sourceRefIndex} on:mouseenter={() => (sourceRefIndex = index)} on:click={() => chooseFormatGroupSource(item)}>
+                              <button role="option" aria-selected={index === sourceRefIndex} class:active={index === sourceRefIndex} on:pointermove={() => (sourceRefIndex = index)} on:click={() => chooseFormatGroupSource(item)}>
                                 <strong>{item.label}</strong>
                                 <span>{comboPreviewValue(item)}</span>
                               </button>
@@ -8782,7 +8818,7 @@
                         {#each group.argNames as arg}
                           <div class="arg-row">
                             <span>{arg}</span>
-                            <input data-json-autocomplete value={group.argValues[arg] || ''} on:input={(event) => updateFormatGroupArg(group.id, arg, event.currentTarget.value)} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateFormatGroupArg(group.id, arg, value))} placeholder="Sample, raw arg, or @alias" />
+                            <input value={group.argValues[arg] || ''} on:input={(event) => updateFormatGroupArg(group.id, arg, event.currentTarget.value)} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateFormatGroupArg(group.id, arg, value))} placeholder="Sample, raw arg, or @alias" />
                             <code>{compactArgValue(group.argValues[arg] || '')}</code>
                           </div>
                         {/each}
@@ -8802,7 +8838,7 @@
             {#if useManualOverride || (!formatGroups.length && !!newValue)}
               <label>
                 <span>Text</span>
-                <textarea data-json-autocomplete bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the raw source string here. Use @alias then Space to expand."></textarea>
+                <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the raw source string here. Use @alias then Space to expand."></textarea>
               </label>
             {/if}
             <div class="field-label inline">Issue report</div>
@@ -8816,7 +8852,7 @@
               <div class="issue ok">Ready to create.</div>
             {/if}
           {:else}
-            <textarea data-json-autocomplete bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the source string for this key. Use @alias then Space to expand."></textarea>
+            <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the source string for this key. Use @alias then Space to expand."></textarea>
             <div class="field-label inline">Issue report</div>
             {#if newIssueReport.length}
               <div class="new-issue-report">
@@ -8833,7 +8869,7 @@
           <button class="primary" on:click={createKey}>{composerMode === 'create' ? 'Create key' : 'Save'}</button>
           <button on:click={closeComposer}>Cancel</button>
         </div>
-      </section>
+      </div>
     </div>
   {/if}
 
@@ -8843,6 +8879,7 @@
       data-input-layer="contextMenu"
       style={`left: ${contextMenu.x}px; top: ${contextMenu.y}px; --context-menu-width: ${contextMenuWidth}px`}
       role="menu"
+      aria-label={contextMenu.type === 'row' ? 'String actions' : 'Table actions'}
       tabindex="-1"
       on:click|stopPropagation
       on:pointerdown|stopPropagation
@@ -8871,5 +8908,5 @@
     </div>
   {/if}
 
-  <footer>{log}</footer>
+  <footer role="status" aria-live="polite" aria-atomic="true">{log}</footer>
 </main>

@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-03T05:06:53.783Z",
+  "title": "Design System: Lokate",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Night Canvas",
+        "canonical": "#0d1425",
+        "tonalRamp": ["oklch(15% 0.025 264)", "oklch(25% 0.025 264)", "oklch(36% 0.025 264)", "oklch(48% 0.025 264)", "oklch(60% 0.025 264)", "oklch(72% 0.02 264)", "oklch(84% 0.015 264)", "oklch(95% 0.008 264)"]
+      },
+      "chrome": {
+        "role": "neutral",
+        "displayName": "Workbench Chrome",
+        "canonical": "#11192b",
+        "tonalRamp": ["oklch(15% 0.025 264)", "oklch(25% 0.025 264)", "oklch(36% 0.025 264)", "oklch(48% 0.025 264)", "oklch(60% 0.025 264)", "oklch(72% 0.02 264)", "oklch(84% 0.015 264)", "oklch(95% 0.008 264)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Database Surface",
+        "canonical": "#141c30",
+        "tonalRamp": ["oklch(15% 0.03 264)", "oklch(25% 0.03 264)", "oklch(36% 0.03 264)", "oklch(48% 0.028 264)", "oklch(60% 0.024 264)", "oklch(72% 0.02 264)", "oklch(84% 0.014 264)", "oklch(95% 0.008 264)"]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised Database Surface",
+        "canonical": "#19233a",
+        "tonalRamp": ["oklch(15% 0.035 264)", "oklch(25% 0.035 264)", "oklch(36% 0.033 264)", "oklch(48% 0.03 264)", "oklch(60% 0.026 264)", "oklch(72% 0.02 264)", "oklch(84% 0.014 264)", "oklch(95% 0.008 264)"]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Input Well",
+        "canonical": "#0c1325",
+        "tonalRamp": ["oklch(15% 0.025 264)", "oklch(25% 0.025 264)", "oklch(36% 0.024 264)", "oklch(48% 0.022 264)", "oklch(60% 0.019 264)", "oklch(72% 0.016 264)", "oklch(84% 0.012 264)", "oklch(95% 0.006 264)"]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Essential Foreground",
+        "canonical": "#eef2ff",
+        "tonalRamp": ["oklch(15% 0.012 270)", "oklch(25% 0.012 270)", "oklch(36% 0.012 270)", "oklch(48% 0.012 270)", "oklch(60% 0.012 270)", "oklch(72% 0.011 270)", "oklch(84% 0.01 270)", "oklch(95% 0.008 270)"]
+      },
+      "foreground-muted": {
+        "role": "neutral",
+        "displayName": "Supporting Foreground",
+        "canonical": "#aab5cf",
+        "tonalRamp": ["oklch(15% 0.025 264)", "oklch(25% 0.025 264)", "oklch(36% 0.025 264)", "oklch(48% 0.024 264)", "oklch(60% 0.022 264)", "oklch(72% 0.019 264)", "oklch(84% 0.014 264)", "oklch(95% 0.008 264)"]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Operational Divider",
+        "canonical": "color-mix(in srgb, #293653 82%, #eef2ff 18%)",
+        "tonalRamp": ["oklch(15% 0.03 264)", "oklch(25% 0.03 264)", "oklch(36% 0.029 264)", "oklch(48% 0.027 264)", "oklch(60% 0.024 264)", "oklch(72% 0.019 264)", "oklch(84% 0.013 264)", "oklch(95% 0.007 264)"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Focused Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": ["oklch(15% 0.14 260)", "oklch(25% 0.17 260)", "oklch(36% 0.2 260)", "oklch(48% 0.22 260)", "oklch(60% 0.2 260)", "oklch(72% 0.15 260)", "oklch(84% 0.09 260)", "oklch(95% 0.03 260)"]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Focused Blue Wash",
+        "canonical": "#1b2f5a",
+        "tonalRamp": ["oklch(15% 0.065 260)", "oklch(25% 0.075 260)", "oklch(36% 0.075 260)", "oklch(48% 0.07 260)", "oklch(60% 0.06 260)", "oklch(72% 0.045 260)", "oklch(84% 0.025 260)", "oklch(95% 0.01 260)"]
+      },
+      "accent-contrast": {
+        "role": "neutral",
+        "displayName": "Accent Contrast",
+        "canonical": "#ffffff",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(25% 0 0)", "oklch(36% 0 0)", "oklch(48% 0 0)", "oklch(60% 0 0)", "oklch(72% 0 0)", "oklch(84% 0 0)", "oklch(95% 0 0)"]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Decision Rose",
+        "canonical": "#ff718b",
+        "tonalRamp": ["oklch(15% 0.15 18)", "oklch(25% 0.18 18)", "oklch(36% 0.2 18)", "oklch(48% 0.21 18)", "oklch(60% 0.2 18)", "oklch(72% 0.16 18)", "oklch(84% 0.1 18)", "oklch(95% 0.035 18)"]
+      },
+      "danger-soft": {
+        "role": "tertiary",
+        "displayName": "Decision Rose Wash",
+        "canonical": "#40233a",
+        "tonalRamp": ["oklch(15% 0.075 340)", "oklch(25% 0.08 340)", "oklch(36% 0.08 340)", "oklch(48% 0.075 340)", "oklch(60% 0.06 340)", "oklch(72% 0.045 340)", "oklch(84% 0.025 340)", "oklch(95% 0.01 340)"]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Workflow Green",
+        "canonical": "#5fd6a1",
+        "tonalRamp": ["oklch(15% 0.11 160)", "oklch(25% 0.13 160)", "oklch(36% 0.15 160)", "oklch(48% 0.16 160)", "oklch(60% 0.15 160)", "oklch(72% 0.12 160)", "oklch(84% 0.075 160)", "oklch(95% 0.025 160)"]
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Review Amber",
+        "canonical": "#f4bf62",
+        "tonalRamp": ["oklch(15% 0.11 78)", "oklch(25% 0.13 78)", "oklch(36% 0.15 78)", "oklch(48% 0.16 78)", "oklch(60% 0.15 78)", "oklch(72% 0.12 78)", "oklch(84% 0.075 78)", "oklch(95% 0.025 78)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Focal Display", "purpose": "Workspace and welcome h1 statements only." },
+      "headline": { "displayName": "Workflow Headline", "purpose": "View and tool h1 headings." },
+      "body": { "displayName": "Operational Body", "purpose": "Dense interface copy and editable content." },
+      "label": { "displayName": "Control Label", "purpose": "Compact control labels and supporting copy." },
+      "operational": { "displayName": "Structured Data", "purpose": "Keys, paths, syntax, counts, JSON, and code-like values." }
+    },
+    "shadows": [
+      { "name": "control-rest", "value": "none", "purpose": "Controls remain flat and use hairline borders for separation." },
+      { "name": "control-hover", "value": "none", "purpose": "Hover changes tone or divider strength without elevation." },
+      { "name": "selected", "value": "none", "purpose": "Filled accent and accent-contrast text identify selection without elevation." },
+      { "name": "context-drawer", "value": "-16px 0 36px color-mix(in srgb, var(--edge) 34%, transparent)", "purpose": "Clarifies the drawer overlapping the active editor." },
+      { "name": "bottom-sheet", "value": "0 -18px 44px color-mix(in srgb, var(--edge) 38%, transparent)", "purpose": "Clarifies compact context above the active canvas." }
+    ],
+    "motion": [
+      { "name": "state-standard", "value": "160ms ease", "purpose": "Control color, border, and disclosure state changes." },
+      { "name": "drawer-standard", "value": "180ms ease", "purpose": "Table browser entry and exit." },
+      { "name": "reduced-motion", "value": "none", "purpose": "Removes drawer transitions when reduced motion is requested." }
+    ],
+    "breakpoints": [
+      { "name": "rail-compact", "value": "1119px" },
+      { "name": "frame-flat", "value": "860px" },
+      { "name": "workspace-stack", "value": "720px" },
+      { "name": "header-compact", "value": "520px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The sole filled action for the current workflow.",
+      "html": "<button class=\"ds-btn-primary\">Continue editing</button>",
+      "css": ".ds-btn-primary { min-height: 30px; border: 1px solid var(--accent); border-radius: var(--radius-control, 6px); background: var(--accent); color: var(--accent-contrast); padding: 7px 10px; font: 580 14px/1.2 Aptos, 'Segoe UI Variable Text', sans-serif; box-shadow: none; transition: border-color 160ms ease, background 160ms ease; } .ds-btn-primary:hover { background: color-mix(in srgb, var(--accent) 92%, white); box-shadow: none; } .ds-btn-primary:focus-visible { outline: 0; border-color: var(--focus); box-shadow: var(--focus-ring); } .ds-btn-primary:active { box-shadow: none; }"
+    },
+    {
+      "name": "Secondary Action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A compact neutral action that stays subordinate to the workflow goal.",
+      "html": "<button class=\"ds-btn-secondary\">Review changes</button>",
+      "css": ".ds-btn-secondary { min-height: 30px; border: 1px solid var(--stroke); border-radius: var(--radius-control, 6px); background: var(--button-bg); color: var(--button-text); padding: 7px 10px; font: 580 14px/1.2 Aptos, 'Segoe UI Variable Text', sans-serif; box-shadow: none; transition: border-color 160ms ease, background 160ms ease, color 160ms ease; } .ds-btn-secondary:hover { border-color: var(--stroke-strong); background: var(--button-hover-bg); color: var(--button-hover-text); box-shadow: none; } .ds-btn-secondary:focus-visible { outline: 0; border-color: var(--focus); box-shadow: var(--focus-ring); } .ds-btn-secondary:active { box-shadow: none; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A compact input-well field for table, row, command, and data search.",
+      "html": "<input class=\"ds-input-search\" aria-label=\"Search strings\" placeholder=\"Search strings\">",
+      "css": ".ds-input-search { min-height: 32px; width: 100%; border: 1px solid var(--stroke-muted); border-radius: var(--radius-control, 6px); background: var(--field-bg); color: var(--text); padding: 7px 10px; font: 14px/1.4 Aptos, 'Segoe UI Variable Text', sans-serif; box-shadow: none; transition: border-color 160ms ease, background-color 160ms ease; } .ds-input-search::placeholder { color: var(--faint); opacity: 1; } .ds-input-search:hover { border-color: var(--stroke-strong); } .ds-input-search:focus-visible { outline: 0; border-color: var(--focus); box-shadow: var(--focus-ring); }"
+    },
+    {
+      "name": "Focus Rail Destination",
+      "kind": "nav",
+      "refersTo": "focus-rail-active",
+      "description": "An authored icon and label in the rail's filled active state.",
+      "html": "<button class=\"ds-rail-destination\" aria-current=\"page\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m2.5 7 5.5-4.5L13.5 7\"/><path d=\"M4 6.25v7.25h8V6.25M6.5 13.5V9h3v4.5\"/></svg><span>Overview</span></button>",
+      "css": ".ds-rail-destination { display: grid; width: 176px; min-height: 34px; grid-template-columns: 20px minmax(0, 1fr); align-items: center; gap: 9px; border: 1px solid transparent; border-radius: var(--radius-control, 6px); background: var(--accent); color: var(--accent-contrast); padding: 7px 8px; font: 680 11px/1.2 Aptos, 'Segoe UI Variable Text', sans-serif; text-align: left; box-shadow: none; } .ds-rail-destination:hover { filter: brightness(1.04); box-shadow: none; } .ds-rail-destination:focus-visible { outline: 0; border-color: var(--focus); box-shadow: var(--focus-ring); }"
+    },
+    {
+      "name": "Operational Status Chip",
+      "kind": "chip",
+      "description": "A paired tonal badge for compact status and counts.",
+      "html": "<span class=\"ds-status-chip\">12 stale</span>",
+      "css": ".ds-status-chip { display: inline-flex; align-items: center; min-height: 24px; border: 1px solid var(--stroke-muted); border-radius: var(--radius-tight, 6px); background: var(--pill-bg); color: var(--text); padding: 4px 8px; font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; } .ds-status-chip:hover { border-color: var(--stroke-strong); } .ds-status-chip:focus-visible { outline: 0; box-shadow: var(--focus-ring); }"
+    },
+    {
+      "name": "Workbench Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A restrained surface structured by padding and a precise divider.",
+      "html": "<section class=\"ds-workbench-panel\"><h2>Issues to resolve</h2><p>Fix problems that can block a clean localization build.</p></section>",
+      "css": ".ds-workbench-panel { border: 1px solid var(--stroke-muted); border-radius: var(--radius-panel, 8px); background: var(--panel); color: var(--text); padding: 16px; font: 14px/1.5 Aptos, 'Segoe UI Variable Text', sans-serif; box-shadow: none; } .ds-workbench-panel h2 { margin: 0 0 8px; color: var(--panel-heading); font: 690 17px/1.25 'Geist Variable', Aptos, sans-serif; } .ds-workbench-panel p { margin: 0; color: var(--muted); font-size: 12px; } .ds-workbench-panel:hover { border-color: var(--stroke-strong); box-shadow: none; } .ds-workbench-panel:focus-within { box-shadow: var(--focus-ring); }"
+    },
+    {
+      "name": "Context Drawer",
+      "kind": "custom",
+      "refersTo": "context-drawer",
+      "description": "Progressive localization detail that docks, overlays, or becomes a bottom sheet.",
+      "html": "<aside class=\"ds-context-drawer\"><div class=\"ds-context-heading\"><div><small>Selected string</small><strong>Context</strong></div><button aria-label=\"Close context\">Close</button></div><p>Validation, references, AI drafts, workflow notes, and history appear here.</p></aside>",
+      "css": ".ds-context-drawer { width: min(360px, 100%); border-left: 1px solid var(--stroke-strong); border-radius: var(--radius-panel, 8px); background: var(--panel); color: var(--text); box-shadow: -16px 0 36px color-mix(in srgb, var(--edge) 34%, transparent); padding: 16px; font: 14px/1.5 Aptos, 'Segoe UI Variable Text', sans-serif; } .ds-context-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -16px -16px 16px; border-bottom: 1px solid var(--stroke-muted); padding: 12px 16px; } .ds-context-heading div { display: grid; gap: 2px; } .ds-context-heading small { color: var(--muted); font-size: 11px; } .ds-context-heading strong { font-size: 17px; } .ds-context-heading button { min-height: 30px; border: 1px solid var(--stroke); border-radius: var(--radius-control, 6px); background: var(--button-bg); color: var(--text); padding: 7px 10px; box-shadow: none; } .ds-context-heading button:hover { border-color: var(--stroke-strong); background: var(--button-hover-bg); box-shadow: none; } .ds-context-heading button:focus-visible { outline: 0; box-shadow: var(--focus-ring); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Localization Workbench",
+    "overview": "Lokate is one progressive localization canvas: a calm, high-density working instrument where navigation recedes and the current localization decision owns the screen. Its world combines neutral database-workbench surfaces, explicit dividers, compact controls, authored line icons, and direct filled states. It deliberately refuses stacked global navigation and permanent utility panes.\n\nThe experience moves in one clear sequence: open a workspace, choose a workflow from the Focus Rail, complete the active decision in the dominant canvas, and reveal reference, validation, AI, history, or workflow context only when needed. Themes may change the palette, but they preserve this shared surface, contrast, state, and spacing grammar.",
+    "keyCharacteristics": [
+      "One unified top bar, one adaptive Focus Rail, and one dominant work canvas.",
+      "Neutral layered surfaces structured by precise one-pixel dividers.",
+      "Strong essential text with accent color reserved for filled active, focus, and status states.",
+      "Dense operational typography, with Geist Variable reserved for focal h1 headings.",
+      "Context that docks, overlays, or becomes a bottom sheet instead of permanently shrinking the work."
+    ],
+    "rules": [
+      { "name": "The Semantic Theme Rule", "body": "A theme may remap role values, but components continue to consume semantic surface, foreground, divider, accent, and status roles.", "section": "colors" },
+      { "name": "The Filled State Rule", "body": "Active and selected controls use a filled state with a contrast partner; accent-colored text alone is not an essential-state treatment.", "section": "colors" },
+      { "name": "The Essential Text Rule", "body": "Keys, labels, headings, values, and actionable copy use strong foreground roles. Muted and faint roles are reserved for supporting metadata.", "section": "colors" },
+      { "name": "The Focal Heading Rule", "body": "Geist Variable belongs to h1 hierarchy; dense operational body copy stays in the proven body stack.", "section": "typography" },
+      { "name": "The Data Has a Voice Rule", "body": "Use monospace only for content users inspect as structured data: keys, paths, syntax, counts, and code-like values.", "section": "typography" },
+      { "name": "The One Canvas Rule", "body": "Use one top bar, one Focus Rail, and one active work canvas; do not add a second global navigation row.", "section": "layout" },
+      { "name": "The Progressive Context Rule", "body": "Keep the localization decision primary and reveal supporting context through the adaptive drawer grammar.", "section": "layout" },
+      { "name": "The Sole Primary Action Rule", "body": "The current workflow exposes one filled primary action in the first viewport; secondary actions stay neutral or move into contextual menus.", "section": "layout" },
+      { "name": "The Flat Workbench Rule", "body": "Controls, surfaces, rows, hover states, and selected states stay flat; shadows are reserved only for true overlapping menus, drawers, modals, and toasts.", "section": "elevation" },
+      { "name": "The Bounded Radius Rule", "body": "Controls use 6px corners; panels, cards, dialogs, and drawers stop at 8px regardless of hierarchy.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do build new workflows inside the unified top bar, adaptive Focus Rail, and dominant canvas.",
+      "Do consume semantic theme roles so every retained light and dark palette preserves the same hierarchy.",
+      "Do keep essential text on strong foreground roles and pair status color with fill, border, icon, or label.",
+      "Do keep one filled primary action visible for the current workflow.",
+      "Do place validation, references, AI drafts, history, and maintenance detail in the adaptive context grammar.",
+      "Do preserve visible focus, forced-colors behavior, reduced-motion behavior, keyboard labels, and compact-window access."
+    ],
+    "donts": [
+      "Don't add stacked global navigation or a permanently visible utility pane that competes with the active decision.",
+      "Don't use accent or faint text alone for essential labels, keys, values, or active state.",
+      "Don't turn dense operational screens into card walls; use rows, dividers, and restrained surface layers.",
+      "Don't use display typography or monospace decoratively outside their defined focal and data roles.",
+      "Don't invent component-specific palette values when a semantic theme role already exists."
+    ]
+  }
+}

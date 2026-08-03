@@ -1,8 +1,8 @@
 Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh),Chinese (Traditional)(zh-TW)
 medicine_took,,Medicine took: {number},Đan đã uống: {number},已获得仙丹：{number},已獲得仙丹：{number}
-enhance_atk,,,,,
-enhance_hp,,,,,
-burn_stack,,Current <sprite name=icon_burn><color=#D46C17>Burn</color> Damage: ,Sát thương <sprite name=icon_burn><color=#D46C17>Đốt</color> hiện tại: ,当前<sprite name=icon_burn><color=#D46C17>灼烧</color>伤害：,當前<sprite name=icon_burn><color=#D46C17>灼燒</color>傷害：
+enhance_atk,,Attack: {1},Sát Thương: {1},攻击: {1},攻擊: {1}
+enhance_hp,,Health: {1},Máu: {1},生命值: {1},生命值: {1}
+burn_stack,,Current <sprite name=icon_burn><color=#D46C17>Burn</color> Damage: {0},Sát thương <sprite name=icon_burn><color=#D46C17>Đốt</color> hiện tại: {0},当前<sprite name=icon_burn><color=#D46C17>灼烧</color>伤害：{0},當前<sprite name=icon_burn><color=#D46C17>灼燒</color>傷害：{0}
 eh_play_more_card,,Play {number} more cards to trigger effect,Đánh thêm {number} lá để kích hoạt hiệu ứng,再打出{number}张牌以触发效果,再打出{number}張牌以觸發效果
 eh_deploy_more_realm,,<sprite name=icon_deploy><color=#D46C17>Deploy</color> {number} more {realm_name} units to trigger effect,<sprite name=icon_deploy><color=#D46C17>Triển Khai</color> thêm {number} đơn vị {realm_name} để kích hoạt hiệu ứng,<sprite name=icon_deploy><color=#D46C17>部署</color>再部署{number}个{realm_name}单位以触发效果,<sprite name=icon_deploy><color=#D46C17>部署</color>再部署{number}個{realm_name}單位以觸發效果
 eh_trigger_end_turn,,Triggers at the end of this turn,Kích hoạt ở cuối lượt này,在本回合结束时触发,在本回合結束時觸發
@@ -24,5 +24,5 @@ x_turn_left,,({number} turn left),(còn lại {number} lượt),（剩余{number
 current_income_bonus,,Current bonus <color=#D46C17>Income</color>: +{number},<color=#D46C17>Thu nhập</color> tăng thêm: +{number},当前额外<color=#D46C17>收益</color>：+{number},當前額外<color=#D46C17>收益</color>：+{number}
 medicine_bonus,,<sprite name=icon_celestial_medicine><color=#D46C17>Celestial Medicine</color> Bonus Stats: +{number}/+{number2},Chỉ số cộng thêm <sprite name=icon_celestial_medicine><color=#D46C17>Tiên Đan</color>: +{number}/+{number2},<sprite name=icon_celestial_medicine><color=#D46C17>仙丹</color>加成：+{number}/+{number2},<sprite name=icon_celestial_medicine><color=#D46C17>仙丹</color>加成：+{number}/+{number2}
 stack_gain_stats,,Current stats to give: +{atk}/+{hp},Chỉ số cộng thêm: +{atk}/+{hp},当前赋予属性：+{atk}/+{hp},當前賦予屬性：+{atk}/+{hp}
-m07003_at_onSell,,<color=#D46C17>Sell</color> this to get an <color=#D46C17>Old Ginseng</color> that gives unit in the <color=#D46C17>Sanctum</color> ,,<color=#D46C17>出售</color>此单位以获得一个<color=#D46C17>老参</color>，赋予<color=#D46C17>圣所</color>中的单位,<color=#D46C17>出售</color>此單位以獲得一個<color=#D46C17>老參</color>，賦予<color=#D46C17>聖所</color>中的單位
-m07013_ps_afterRefresh,,<color=#D46C17>Refresh</color>  more to trigger,<color=#D46C17>Đổi Lại</color> thêm  lần nữa để kích hoạt,,
+m07003_at_onSell,,<color=#D46C17>Sell</color> this to get an <color=#D46C17>Old Ginseng</color> that gives unit in the <color=#D46C17>Sanctum</color> +{0}/+{1},,<color=#D46C17>出售</color>此单位以获得一个<color=#D46C17>老参</color>，赋予<color=#D46C17>圣所</color>中的单位,<color=#D46C17>出售</color>此單位以獲得一個<color=#D46C17>老參</color>，賦予<color=#D46C17>聖所</color>中的單位
+m07013_ps_afterRefresh,,<color=#D46C17>Refresh</color> {0} more to trigger,<color=#D46C17>Đổi Lại</color> thêm {0} lần nữa để kích hoạt,,

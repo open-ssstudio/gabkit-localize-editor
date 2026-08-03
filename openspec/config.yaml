@@ -1,20 +1,24 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+context: |
+  Lokate is a Rust workspace with a Tauri/Svelte desktop application for
+  localization workflows. Workspace CSV and JSON files remain canonical;
+  SQLite stores local workflow metadata. Keep pure localization behavior in
+  lokate-core, AI API behavior in lokate-ai, database behavior in lokate-db,
+  and desktop orchestration/UI in lokate-desktop.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+  OpenSpec changes are the source of truth for active planning and task
+  tracking. Files under .agent/tasks and .agent/TASKS.md are legacy records.
+  Preserve unrelated user and agent changes.
+
+rules:
+  proposal:
+    - State the user-visible outcome and explicit non-goals.
+    - Identify compatibility or migration implications for existing workspaces.
+  design:
+    - Respect the existing crate boundaries and canonical-storage model.
+    - Record meaningful alternatives and why they were rejected.
+  tasks:
+    - Use numbered checkbox items with independently verifiable outcomes.
+    - Include focused tests and the narrowest relevant build or validation commands.
+    - Include documentation and sample-workspace updates when behavior is user-visible.

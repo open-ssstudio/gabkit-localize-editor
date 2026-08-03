@@ -7,11 +7,11 @@ shenzhou,,Shenzhou,Shenzhou,神州,神州
 kami,,Kami,Kami,神道,神道
 daehan,,Daehan,Daehan,大韩,大韓
 neutral,,Neutral,Neutral,中立,中立
-niles_icon,,,,,
-yggdrasil_icon,,	,	,	,	
-olympus_icon,,	,	,	,	
-babylon_icon,,	,	,	,	
-shenzhou_icon,,	,	,	,	
-kami_icon,,	,	,	,	
-daehan_icon,,	,	,	,	
-neutral_icon,,,,,
+niles_icon,,<sprite name=icon_niles><color=#D46C17>Niles</color>,<sprite name=icon_niles><color=#D46C17>Niles</color>,<sprite name=icon_niles><color=#D46C17>尼罗</color>,<sprite name=icon_niles><color=#D46C17>尼羅</color>
+yggdrasil_icon,,<sprite name=icon_yggdrasil><color=#D46C17>Yggdrasil</color>	,<sprite name=icon_yggdrasil><color=#D46C17>Yggdrasil</color>	,<sprite name=icon_yggdrasil><color=#D46C17>世界树</color>	,<sprite name=icon_yggdrasil><color=#D46C17>世界樹</color>	
+olympus_icon,,<sprite name=icon_olympus><color=#D46C17>Olympus</color>	,<sprite name=icon_olympus><color=#D46C17>Olympus</color>	,<sprite name=icon_olympus><color=#D46C17>奥林匹斯</color>	,<sprite name=icon_olympus><color=#D46C17>奧林帕斯</color>	
+babylon_icon,,<sprite name=icon_babylon><color=#D46C17>Babylon</color>	,<sprite name=icon_babylon><color=#D46C17>Babylon</color>	,<sprite name=icon_babylon><color=#D46C17>巴比伦</color>	,<sprite name=icon_babylon><color=#D46C17>巴比倫</color>	
+shenzhou_icon,,<sprite name=icon_shenzhou><color=#D46C17>Shenzhou</color>	,<sprite name=icon_shenzhou><color=#D46C17>Shenzhou</color>	,<sprite name=icon_shenzhou><color=#D46C17>神州</color>	,<sprite name=icon_shenzhou><color=#D46C17>神州</color>	
+kami_icon,,<sprite name=icon_kami><color=#D46C17>Kami</color>	,<sprite name=icon_kami><color=#D46C17>Kami</color>	,<sprite name=icon_kami><color=#D46C17>神道</color>	,<sprite name=icon_kami><color=#D46C17>神道</color>	
+daehan_icon,,<sprite name=icon_daehan><color=#D46C17>Daehan</color>	,<sprite name=icon_daehan><color=#D46C17>Daehan</color>	,<sprite name=icon_daehan><color=#D46C17>大韩</color>	,<sprite name=icon_daehan><color=#D46C17>大韓</color>	
+neutral_icon,,<sprite name=icon_daehan><color=#D46C17>Neutral</color>,<sprite name=icon_daehan><color=#D46C17>Neutral</color>,<sprite name=icon_daehan><color=#D46C17>中立</color>,<sprite name=icon_daehan><color=#D46C17>中立</color>
