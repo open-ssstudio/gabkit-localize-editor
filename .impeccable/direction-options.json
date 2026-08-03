@@ -1,0 +1,75 @@
+{
+  "title": "Choose Lokate's new visual world",
+  "question": "The current styling will be replaced completely. Keep the assigned proof-ledger direction, choose a challenger, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Patch Ledger",
+      "kicker": "ASSIGNED DIRECTION",
+      "lineage": "version-control diffs, print proof marks, and release binders",
+      "thesis": "Every translation reads as a tracked change with visible context and release consequence.",
+      "palette": ["#111820", "#e9eef1", "#275ee8", "#f35b3f"],
+      "materials": ["cold proof paper", "carbon ink", "registration marks"],
+      "viewport": "A compact command rail frames a ruled localization ledger whose aligned language lanes, margin marks, and review stamps expose the active work immediately.",
+      "risk": "The proofing discipline can feel severe if quiet states are not given enough breathing room.",
+      "sketch": ".impeccable/sketches/assigned-patch-ledger.webp"
+    },
+    {
+      "id": "challenger-transit",
+      "label": "Midnight Transit Network",
+      "kicker": "CHALLENGER",
+      "lineage": "metropolitan rail diagrams and multilingual station wayfinding",
+      "thesis": "Languages become colored lines and references become legible interchanges through the workspace.",
+      "case": "Strong audience recognition, but the route metaphor is less literal for editing and review than the ledger.",
+      "palette": ["#071b33", "#f4f6ef", "#f04a43", "#e8b33b", "#2e8bd3"],
+      "materials": ["midnight enamel", "porcelain station ticks"],
+      "viewport": "The active language corridor dominates while table, review, and reference transfers stay visible around it.",
+      "risk": "Too many language lines can become a decorative map instead of a focused work surface.",
+      "sketch": ".impeccable/sketches/challenger-transit.webp",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-midnight-transit-diagram-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-midnight-transit-diagram.webp"
+    },
+    {
+      "id": "challenger-splitflap",
+      "label": "Concourse Split-Flap",
+      "kicker": "CHALLENGER",
+      "lineage": "rail concourse departure boards and live operational rundowns",
+      "thesis": "Localization state becomes a live board of fixed lanes, legible priorities, and decisive updates.",
+      "case": "Excellent dense-state scanning, though fixed-cell typography handles long translations and varied scripts poorly.",
+      "palette": ["#0a0b0d", "#f3f0e8", "#edb62f", "#cc4945"],
+      "materials": ["matte flap faces", "brushed steel rails"],
+      "viewport": "A disciplined board ranks changed strings by urgency while fixed language columns anchor comparison.",
+      "risk": "Its condensed grid can make translation editing feel cramped or overly mechanical.",
+      "sketch": ".impeccable/sketches/challenger-splitflap.webp",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse.webp"
+    },
+    {
+      "id": "challenger-onebit",
+      "label": "One-Bit Workstation",
+      "kicker": "CHALLENGER",
+      "lineage": "early monochrome desktop publishing and bitmap editing tools",
+      "thesis": "Lokate becomes a crisp authoring workstation built from overlapping pixel windows and unmistakable states.",
+      "case": "A memorable desktop identity, but strict bitmap grammar weakens multilingual type coverage and nuanced status hierarchy.",
+      "palette": ["#000000", "#ffffff", "#808080"],
+      "materials": ["one-bit pixels", "ordered dithers", "marching ants"],
+      "viewport": "The workspace opens as tiled editing windows with inverted selections, pixel icons, and one-pixel chrome.",
+      "risk": "Literal pixel typography can compromise legibility for dense text and non-Latin scripts.",
+      "sketch": ".impeccable/sketches/challenger-onebit.webp",
+      "hero": "https://impeccable.style/worlds/cards/medium-native-one-bit-desktop-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/medium-native-one-bit-desktop.webp"
+    }
+  ],
+  "reroll": true,
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A familiar desktop localization suite with conventional navigation, panels, and data tables, executed at full craft.",
+    "palette": ["#111827", "#f8fafc", "#2563eb"],
+    "materials": ["neutral application chrome", "soft panels"],
+    "viewport": "A standard application shell places primary navigation beside a conventional workspace dashboard.",
+    "risk": "Highly legible and familiar, but unlikely to make Lokate feel distinct from adjacent developer tools.",
+    "sketch": ".impeccable/sketches/canon.webp"
+  },
+  "steer": true
+}

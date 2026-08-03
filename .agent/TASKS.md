@@ -1,7 +1,14 @@
 # Agent Task Index
 
-This file is a lightweight coordination index. Keep details in individual files
-under `.agent/tasks/`.
+> **Deprecated:** This index is a historical snapshot and is no longer the
+> source of truth for active work. Do not add, claim, or update tasks here.
+> Create and track current work under `openspec/changes/` with the OpenSpec CLI
+> (`openspec new change <name>`, `openspec list`, and `openspec status --change
+> <name>`). Existing status labels below are preserved only as legacy context.
+
+Legacy details remain in individual files under `.agent/tasks/`. New proposals,
+design decisions, requirements, and implementation checklists belong to their
+corresponding OpenSpec change directories.
 
 | ID | Status | Owner | Branch | Task File | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -25,13 +32,12 @@ under `.agent/tasks/`.
 | 015 | Done | Codex | current workspace | `.agent/tasks/task-015-normalized-link-manifests.md` | See `.agent/handoffs/2026-07-24-task-015-normalized-link-manifests.md`. |
 | 016 | Done | Codex | current workspace | `.agent/tasks/task-016-link-csharp-codegen.md` | See `.agent/handoffs/2026-07-27-task-016-link-csharp-codegen.md`. |
 
-## Next Task Number
+## Legacy Task Number
 
-Use `017` for the next real task.
+`017` was the next unused legacy number when this index was retired. Do not use
+it for new work; create a named OpenSpec change instead.
 
-## Update Rules
+## Historical Update Rules
 
-- Add one row when creating a task.
-- Change only the row you own when status changes.
-- Put detailed notes in the task file, not in this index.
-- If you hand off unfinished work, link the handoff file in the Notes column.
+These rules applied before the OpenSpec migration and are retained only to
+explain the table's format. Current workflow rules live in `AGENTS.md`.

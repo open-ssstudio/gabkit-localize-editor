@@ -726,6 +726,40 @@ machine-local and should not be committed.
 The command palette can search actions, tabs, tables, rows, references, JSON
 paths, sprites, styles, and recent workspaces.
 
+### Focus Rail navigation
+
+Lokate uses one left-side Focus Rail for the complete workflow:
+
+- **Overview** shows workspace readiness and the next recommended action.
+- **Strings** (or **Translate** in Translator mode) opens the string index and
+  translation editor.
+- **Quality** lists validation issues and available quick fixes.
+- **Review** compares changed translations and prepares releases in Developer
+  mode.
+- **Tools** expands to Formats, References, JSON data, and Sprites.
+- **Settings** stays anchored at the bottom of the rail.
+
+At desktop widths the rail shows icons and labels. It switches to an icon rail
+in smaller windows, and its manual collapsed state is remembered locally.
+Select **Table** in Strings to open the searchable table browser. Select
+**Context** beside a string to reveal validation, style usage, AI drafts, and
+workflow details. Context docks at wide widths, overlays the editor at medium
+widths, and becomes a bottom sheet in narrow windows.
+
+### Accessibility and compact windows
+
+- Current navigation, selected modes, settings sections, and list selections
+  are exposed to assistive technology as well as highlighted visually.
+- All primary controls show a keyboard focus indicator. Arrow keys move within
+  supported toolbars, lists, and result panes while keeping the active item in
+  view.
+- At narrow window sizes, the Focus Rail remains available as an icon rail,
+  multi-pane tools reflow vertically, contextual detail becomes a bottom
+  sheet, and dialogs fit within the available viewport.
+- Lokate follows the operating system's reduced-motion and increased-contrast
+  preferences. The Appearance settings continue to provide all supported dark
+  and light themes.
+
 ## 20. Common Problems
 
 ### The workspace does not open

@@ -2,7 +2,7 @@
 
 This repository is a Rust workspace with a Tauri/Svelte desktop app for
 localization workflows. Agents should treat it as a product codebase with a
-small amount of coordination metadata under `.agent/`.
+spec-driven planning and coordination under `openspec/`.
 
 ## First Read
 
@@ -10,8 +10,12 @@ Before changing code, read:
 
 - `README.md` for product scope, crate layout, and common commands.
 - `CODEX_HANDOFF.md` for the latest implementation state.
-- `.agent/TASKS.md` for active agent work.
-- The task file assigned to you under `.agent/tasks/`.
+- `openspec/config.yaml` for the active workflow schema.
+- `openspec list` for active changes, then the selected change's `proposal.md`,
+  `design.md`, specs, and `tasks.md` before implementing it.
+
+The `.agent/TASKS.md` index and `.agent/tasks/` files are retained as historical
+records only. Do not create or claim new work there.
 
 If your task touches AI localization behavior, also read:
 
@@ -26,14 +30,22 @@ If your task touches AI localization behavior, also read:
 - `crates/lokate-desktop`: Tauri backend plus Svelte frontend.
 - `example/`: sample localization workspaces.
 - `task/`: project/product planning notes.
-- `.agent/`: multi-agent coordination files.
+- `openspec/`: active change proposals, designs, specifications, and task
+  checklists.
+- `.agent/`: legacy task records and implementation handoffs.
 
 ## Coordination Rules
 
-- Use one Git branch and one Git worktree per agent task when possible.
-- Keep your main task notes in one file under `.agent/tasks/`.
-- Do not edit another agent's task file unless they explicitly ask for help.
-- Update `.agent/TASKS.md` only when claiming, finishing, or handing off a task.
+- Use one Git branch and one Git worktree per OpenSpec change when possible.
+- Create new work with `openspec new change <change-name>` and keep its scope,
+  decisions, requirements, and checklist in that change directory.
+- Use `openspec list` and `openspec status --change <change-name>` to coordinate
+  active work. Do not edit another agent's active change unless they explicitly
+  ask for help.
+- Check off the selected change's `tasks.md` as work is completed, and run
+  `openspec validate <change-name> --strict` before handing it off.
+- Archive completed changes with `openspec archive <change-name>` when the
+  change is ready to become part of the canonical specs.
 - Write final handoffs to `.agent/handoffs/` with a unique filename.
 - Prefer small commits or clearly grouped changes so other agents can review or
   cherry-pick your work.
