@@ -425,8 +425,16 @@ pub fn reconcile_changes(
                     (None, None) => false,
                 };
                 let ambiguous = source_changed && target_changed;
+                let translated_from_source_revision = tracked_entry(Some(&state), current_row)
+                    .and_then(|entry| entry.language_revisions.get(&language))
+                    .map(|revision| revision.translated_from_source_revision.clone())
+                    .unwrap_or_default();
+                let metadata_stale = language != workspace.source_language
+                    && language != "format"
+                    && current_cell.map(|cell| !cell.empty).unwrap_or(false)
+                    && translated_from_source_revision != current_row.source_revision;
                 let should_update = if mode == "all_current" {
-                    source_changed || target_changed
+                    source_changed || target_changed || metadata_stale
                 } else if mode == "mark_current" {
                     selected.contains(&(table.key.clone(), entry.key.clone(), language.clone()))
                 } else {
@@ -1566,6 +1574,33 @@ mod tests {
         let summary = build_changes_summary(&after, &current, Some(&baseline), Some(&state), None);
         assert_eq!(summary.rows_changed, 0);
         assert_eq!(summary.ambiguous, 0);
+    }
+
+    #[test]
+    fn reconcile_all_current_clears_metadata_only_stale_target() {
+        let old = workspace_with_rows(vec![("a", "Old", "Ancien")]);
+        let mut current = workspace_with_rows(vec![("a", "New", "Ancien")]);
+        current.root = old.root.clone();
+        write_history_state(&current.root, &build_history_state(&old, "baseline")).unwrap();
+        write_content_baseline(&current).unwrap();
+
+        let baseline = read_content_index(&current.root).unwrap().unwrap();
+        let index = build_content_index(&current);
+        let state = read_history_state(&current.root).unwrap();
+        let before =
+            build_changes_summary(&current, &index, Some(&baseline), Some(&state), None);
+        assert_eq!(baseline.workspace_hash, index.workspace_hash);
+        assert_eq!(before.stale, 1);
+
+        let result = reconcile_changes(&current, "all_current", &[]).unwrap();
+        assert_eq!(result.updated_cells, 1);
+
+        let baseline = read_content_index(&current.root).unwrap().unwrap();
+        let state = read_history_state(&current.root).unwrap();
+        let after =
+            build_changes_summary(&current, &index, Some(&baseline), Some(&state), None);
+        assert_eq!(after.stale, 0);
+        assert!(after.stale_cells.is_empty());
     }
 
     #[test]

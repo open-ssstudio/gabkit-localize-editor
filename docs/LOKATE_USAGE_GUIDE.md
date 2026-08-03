@@ -606,10 +606,14 @@ For ongoing translation:
 For the small example, Generate writes:
 
 ```text
-final/
-├─ ItemLocalize.csv
-├─ ItemLocalize.link.json
-└─ LokateLinks.g.cs
+workspace/
+├─ final/
+│  ├─ ItemLocalize.csv
+│  ├─ ItemLocalize.link.json
+│  └─ LokateLinks.g.cs
+└─ character-set/
+   ├─ en.txt
+   └─ vi-VN.txt
 ```
 
 ### Generated localization CSV
@@ -627,6 +631,18 @@ Item1002_des,Power: 20,Power: 20
 
 The exact quoting and rich-text output depend on the project values and style
 configuration.
+
+### Generated character sets
+
+`character-set/` contains one UTF-8 text file per configured language.
+Lokate uses the final parenthesized language code as the filename, so
+`English(en)` produces `en.txt` and `Vietnamese (Vietnam)(vi-VN)` produces
+`vi-VN.txt`.
+
+Each file contains the sorted unique Unicode characters visible in that
+language across all fully resolved generated localization values. Rich-text
+tags and control characters are excluded, making the files suitable as custom
+character inputs for font-atlas tooling.
 
 ### Generated link manifest
 

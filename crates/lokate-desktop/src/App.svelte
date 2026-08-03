@@ -7,6 +7,12 @@
   import NotificationStack from './lib/components/NotificationStack.svelte'
   import { invokeCommand as invoke } from './lib/api/tauriClient.js'
   import { fuzzyFilter, normalizeSearchText, nucleoScoreEntries, searchTerms } from './lib/utils/fuzzy.js'
+  import {
+    applyJsonCompletion,
+    findJsonCompletionContext,
+    jsonCompletionDescription,
+    jsonCompletionOptions as buildJsonCompletionOptions
+  } from './lib/utils/jsonCompletion.js'
   import { findJsonPathPosition, findJsonSearchMatches, jsonSyntaxParts, lineAtOffset, parseJsonText, prettyJson } from './lib/utils/jsonEditor.js'
   import { virtualWindow } from './lib/utils/virtualList.js'
 
@@ -104,6 +110,7 @@
   let tableQuery = ''
   let tableSearchInput = null
   let rowSearchInput = null
+  let reviewKeySearchInput = null
   let referenceSearchInput = null
   let issueSearchInput = null
   let packagePath = ''
@@ -157,6 +164,8 @@
   let completionItemsLoaded = false
   let completionItemsLoading = null
   let completionItemsVersion = 0
+  let jsonCompletion = null
+  let jsonCompletionIndex = 0
   let spriteEntries = []
   let spriteEntriesLoaded = false
   let spriteEntriesLoading = null
@@ -430,17 +439,17 @@
     fallbackHeight: 520
   })
   $: visibleChangeRows = changeGridRows.slice(changeVirtualWindow.start, changeVirtualWindow.end)
-  $: activeDiffRow = selectedDiffRow || changeGridRows[0] || null
+  $: activeDiffRow = selectedDiffRow && changeGridRows.some((row) => changeKeyId(row) === changeKeyId(selectedDiffRow))
+    ? selectedDiffRow
+    : changeGridRows[0] || null
   $: changedKeyIds = changesActive ? new Set(rawChangeGridRows.map((row) => changeKeyId(row))) : new Set()
   $: changeGridKeyIds = new Set(changeGridRows.map((row) => changeKeyId(row)))
   $: staleChangedCells = changesActive ? buildSummaryAiCandidateCells(changesSummary, changeGridKeyIds, sourceLanguage) : []
   $: changeGridLanguages = changeGridLanguageColumns(changeGridRows, state?.languages || [])
-  $: pendingDraftByCell = changesActive ? buildDraftByCellMap(pendingAiDrafts) : {}
-  $: staleCellByKey = changesActive ? buildStaleCellMap(staleState) : {}
   $: changedPendingAiDrafts = changesActive ? pendingAiDrafts.filter((draft) => changeGridKeyIds.has(changeKeyId(draft))) : []
   $: selectedAiDrafts = changedPendingAiDrafts.filter((draft) => selectedAiDraftIds[draft.draft_id])
   $: selectedAiCells = staleChangedCells.filter((cell) => selectedAiCellIds[cellKey(cell.table, cell.key, cell.language)])
-  $: selectedBaselineCells = changesActive ? buildSelectedBaselineCells(rawChangeGridRows, selectedBaselineCellIds) : []
+  $: selectedBaselineCells = changesActive ? buildSelectedBaselineCells(changeGridRows, selectedBaselineCellIds) : []
   $: hasReviewSelection = !!(selectedAiDrafts.length || selectedAiCells.length || selectedBaselineCells.length)
   $: reviewCanUpdateAll = !!(changesSummary?.external_edits || changesSummary?.rows_changed)
   $: reviewHasMoreActions = !!(!staleState?.initialized || reviewCanUpdateAll || staleChangedCells.length)
@@ -1799,6 +1808,7 @@
   }
 
   function handleInputLayerEventCapture(event) {
+    if (event.type === 'keydown' && handleJsonCompletionKeydown(event)) return
     const layer = activeInputLayer
     if (layer === 'app') return
     if (eventTargetInInputLayer(event, layer)) return
@@ -1947,6 +1957,7 @@
 
   function searchInputForCurrentView() {
     if (tab === 'editor' || tab === 'formats') return rowSearchInput || tableSearchInput
+    if (tab === 'changes') return reviewKeySearchInput
     if (tab === 'references') return referenceSearchInput
     if (tab === 'issues') return issueSearchInput
     if (tab === 'json') return jsonTextSearchInput || jsonFileSearchInput
@@ -2911,8 +2922,9 @@
       const linkCount = generatedFiles.filter((file) => file.kind === 'link_manifest').length
       const csharpCount = generatedFiles.filter((file) => file.kind === 'link_csharp').length
       const localizationCount = generatedFiles.filter((file) => file.kind === 'localization').length
+      const characterSetCount = generatedFiles.filter((file) => file.kind === 'character_set').length
       const warningText = result.warnings?.length ? ` ${result.warnings.length} warning(s).` : ''
-      log = `Generated ${localizationCount} localization file(s), ${linkCount} link manifest(s), and ${csharpCount} C# link file(s).${warningText}`
+      log = `Generated ${localizationCount} localization file(s), ${characterSetCount} character set(s), ${linkCount} link manifest(s), and ${csharpCount} C# link file(s).${warningText}`
       if (shouldIgnoreErrors) {
         const report = await invoke('validate_workspace', { path: workspace })
         state = { ...state, validation: report }
@@ -3516,6 +3528,30 @@
       return statusRows.filter((row) => (row.cells || []).some((cell) => cell.changed || cell.external))
     }
     return statusRows.filter((row) => (row.cells || []).some((cell) => cell.ai_candidate || cell.stale || cell.missing || cell.ambiguous))
+  }
+
+  function filterReviewChangeRows(rows, keyQuery, status, staleMap, draftMap) {
+    const queryValue = keyQuery.trim().toLowerCase()
+    return (rows || []).filter((row) => {
+      if (queryValue && !`${row.table || ''}#${row.key || ''} ${row.key || ''}`.toLowerCase().includes(queryValue)) {
+        return false
+      }
+      if (status === 'all') return true
+      return (row.cells || []).some((cell) => reviewCellMatchesStatus(row, cell, status, staleMap, draftMap))
+    })
+  }
+
+  function reviewCellMatchesStatus(row, cell, status, staleMap, draftMap) {
+    const id = cellKey(row?.table, row?.key, cell?.language)
+    const staleCell = staleMap?.[id]
+    if (status === 'missing') return staleCell?.reason === 'missing_translation' || !!cell?.missing
+    if (status === 'stale') return (!!staleCell && staleCell.reason !== 'missing_translation') || (!!cell?.stale && !cell?.missing)
+    if (status === 'changed') return !!cell?.changed
+    if (status === 'external') return !!cell?.external
+    if (status === 'review') return !!cell?.ambiguous
+    if (status === 'ai_candidate') return !!cell?.ai_candidate
+    if (status === 'ai_draft') return !!draftMap?.[id]
+    return true
   }
 
   function hydratedCell(row, cell) {
@@ -4654,6 +4690,118 @@
         .finally(() => { completionItemsLoading = null })
     }
     await completionItemsLoading
+  }
+
+  function clampJsonCompletionIndex(length) {
+    if (!length) {
+      jsonCompletionIndex = 0
+    } else if (jsonCompletionIndex >= length) {
+      jsonCompletionIndex = length - 1
+    } else if (jsonCompletionIndex < 0) {
+      jsonCompletionIndex = 0
+    }
+  }
+
+  function closeJsonCompletion() {
+    jsonCompletion = null
+    jsonCompletionIndex = 0
+  }
+
+  function jsonCompletionPosition(target) {
+    const rect = target.getBoundingClientRect()
+    const viewportPadding = 10
+    const width = Math.min(Math.max(rect.width, 300), Math.max(300, window.innerWidth - viewportPadding * 2))
+    const left = Math.min(
+      Math.max(viewportPadding, rect.left),
+      Math.max(viewportPadding, window.innerWidth - width - viewportPadding)
+    )
+    const menuHeight = 286
+    const below = rect.bottom + 6
+    const top = below + menuHeight <= window.innerHeight - viewportPadding
+      ? below
+      : Math.max(viewportPadding, rect.top - menuHeight - 6)
+    return { left, top, width }
+  }
+
+  function syncJsonCompletion(target) {
+    if (!target?.matches?.('[data-json-autocomplete]') || target.disabled || target.readOnly) {
+      closeJsonCompletion()
+      return
+    }
+    const context = findJsonCompletionContext(target.value, target.selectionStart)
+    if (!context) {
+      closeJsonCompletion()
+      return
+    }
+    jsonCompletion = {
+      target,
+      context,
+      position: jsonCompletionPosition(target),
+      layer: target.closest?.('[data-input-layer]')?.dataset?.inputLayer || activeInputLayer
+    }
+    jsonCompletionIndex = 0
+    if (!completionItemsLoaded) {
+      void ensureCompletionItems().then(() => {
+        if (jsonCompletion?.target === target) syncJsonCompletion(target)
+      })
+    }
+  }
+
+  function handleJsonCompletionInput(event) {
+    if (event.target?.matches?.('[data-json-autocomplete]')) syncJsonCompletion(event.target)
+  }
+
+  function handleJsonCompletionKeydown(event) {
+    if (!jsonCompletion || event.target !== jsonCompletion.target) return false
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      event.stopPropagation()
+      jsonCompletionIndex = Math.min(jsonCompletionIndex + 1, activeJsonCompletionOptions.length - 1)
+      scrollActiveJsonCompletionIntoView()
+      return true
+    }
+    if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      event.stopPropagation()
+      jsonCompletionIndex = Math.max(jsonCompletionIndex - 1, 0)
+      scrollActiveJsonCompletionIntoView()
+      return true
+    }
+    if ((event.key === 'Enter' || event.key === 'Tab') && activeJsonCompletionOptions[jsonCompletionIndex]) {
+      event.preventDefault()
+      event.stopPropagation()
+      void chooseJsonCompletion(activeJsonCompletionOptions[jsonCompletionIndex])
+      return true
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      closeJsonCompletion()
+      return true
+    }
+    return false
+  }
+
+  function scrollActiveJsonCompletionIntoView() {
+    void tick().then(() => {
+      document
+        .querySelector('.json-autocomplete-menu button[aria-selected="true"]')
+        ?.scrollIntoView({ block: 'nearest' })
+    })
+  }
+
+  async function chooseJsonCompletion(option) {
+    const current = jsonCompletion
+    if (!current?.target || !option) return
+    const target = current.target
+    const result = applyJsonCompletion(target.value, current.context, option)
+    target.value = result.value
+    target.dispatchEvent(new Event('input', { bubbles: true }))
+    await tick()
+    target.focus()
+    target.setSelectionRange?.(result.cursor, result.cursor)
+    if (result.complete) closeJsonCompletion()
+    else syncJsonCompletion(target)
   }
 
   async function ensureSpriteCatalog() {
@@ -6749,11 +6897,46 @@
   on:keydown|capture={handleInputLayerEventCapture}
   on:pointerdown|capture={handleInputLayerEventCapture}
   on:wheel|capture={handleInputLayerEventCapture}
+  on:input={handleJsonCompletionInput}
   on:click={handleWindowClick}
   on:keydown={handleGlobalKeydown}
 />
 
 <NotificationStack {notifications} on:remove={(event) => removeNotification(event.detail)} />
+
+{#if jsonCompletion}
+  <div
+    class="json-autocomplete-menu"
+    data-input-layer={jsonCompletion.layer}
+    role="listbox"
+    tabindex="-1"
+    aria-label="JSON path suggestions"
+    style={`left:${jsonCompletion.position.left}px;top:${jsonCompletion.position.top}px;width:${jsonCompletion.position.width}px`}
+    on:pointerdown|preventDefault|stopPropagation
+  >
+    <div class="json-autocomplete-heading">
+      <strong>JSON path</strong>
+      <span>{jsonCompletion.context.completed.length ? jsonCompletion.context.completed.join('.') : 'Choose a reference file'}</span>
+    </div>
+    <div class="json-autocomplete-options">
+      {#each activeJsonCompletionOptions as option, index (option.segment)}
+        <button
+          type="button"
+          role="option"
+          aria-selected={index === jsonCompletionIndex}
+          class:active={index === jsonCompletionIndex}
+          on:click={() => chooseJsonCompletion(option)}
+        >
+          <strong>{option.numeric ? `[${option.segment}]` : option.segment}{option.leaf ? '' : '.'}</strong>
+          <span>{jsonCompletionDescription(option)}</span>
+        </button>
+      {:else}
+        <div class="combo-empty">{completionItemsLoaded ? 'No JSON paths match this segment.' : 'Loading JSON paths...'}</div>
+      {/each}
+    </div>
+    <div class="json-autocomplete-hint"><kbd>↑↓</kbd> navigate <kbd>Enter</kbd> select <kbd>Esc</kbd> close</div>
+  </div>
+{/if}
 
 {#if aiOperation}
   <div class="ai-operation-backdrop" data-input-layer="aiOperation" role="presentation">
@@ -6988,6 +7171,10 @@
           <div>
             <h1>{openedWorkspaceName}</h1>
             <p>Keep translations moving, resolve quality issues, and publish with confidence.</p>
+            <span class:attention={issueSummary.error} class="workspace-readiness">
+              <i aria-hidden="true"></i>
+              {issueSummary.error ? `${issueSummary.error} blocking ${issueSummary.error === 1 ? 'issue' : 'issues'}` : 'Workspace ready for your next edit'}
+            </span>
           </div>
           <div class="hero-actions">
             <button class="primary" on:click={() => switchTab('editor')}>Continue {role === 'translator' ? 'translating' : 'editing'}</button>
@@ -7068,6 +7255,7 @@
           <div>
             <h1>Ship every language with confidence.</h1>
             <p>Open a Lokate workspace to edit strings, check quality, review changes, and publish releases.</p>
+            <span class="workspace-readiness"><i aria-hidden="true"></i>Local-first workflow for your project files</span>
           </div>
           <button class="primary" on:click={chooseWorkspace}>Open a workspace</button>
         </div>
@@ -7290,7 +7478,7 @@
           <div class="source-editor" class:readonly={sourceHasReferences}>
             <pre class="syntax-block editor-highlight" style={sourceHasReferences ? '' : `transform: translate(${-editorScrollLeft}px, ${-editorScrollTop}px)`}>{#each syntaxParts(draftValue) as part}<mark class="syntax-{part.type}" class:clickable-ref={part.ref || part.asset} title={sourcePartTitle(part)} on:dblclick={(event) => { if (part.ref || part.asset) { event.stopPropagation(); openSourcePart(part) } }}>{part.value}</mark>{/each}</pre>
             {#if !sourceHasReferences}
-              <textarea bind:value={draftValue} on:input={() => refreshPreview()} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { draftValue = value; await refreshPreview() })} on:scroll={syncEditorScroll} on:dblclick={handleInspectorSourceDblClick} spellcheck="false" disabled={!canEditText}></textarea>
+              <textarea data-json-autocomplete bind:value={draftValue} on:input={() => refreshPreview()} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { draftValue = value; await refreshPreview() })} on:scroll={syncEditorScroll} on:dblclick={handleInspectorSourceDblClick} spellcheck="false" disabled={!canEditText}></textarea>
             {/if}
           </div>
 
@@ -7331,7 +7519,7 @@
                   {#each formatArgNames as arg}
                     <label>
                       <span>{arg}</span>
-                      <input value={formatSampleValues[arg] || ''} on:input={(event) => updateFormatSample(arg, event.currentTarget.value)} />
+                      <input data-json-autocomplete value={formatSampleValues[arg] || ''} on:input={(event) => updateFormatSample(arg, event.currentTarget.value)} />
                     </label>
                   {/each}
                 </div>
@@ -7503,7 +7691,44 @@
         <div class="changes-grid-bar">
           <div>
             <strong>{selectedRelease ? `Diff vs ${selectedRelease}` : 'Working changes'}</strong>
-            <span>{changeGridRows.length} key{changeGridRows.length === 1 ? '' : 's'} · {changeGridLanguages.length} language column{changeGridLanguages.length === 1 ? '' : 's'}</span>
+            <span>
+              {changeGridRows.length} key{changeGridRows.length === 1 ? '' : 's'}
+              {#if changeGridRows.length !== modeChangeGridRows.length} of {modeChangeGridRows.length}{/if}
+              · {changeGridLanguages.length} language column{changeGridLanguages.length === 1 ? '' : 's'}
+            </span>
+          </div>
+          <div class="review-grid-controls">
+            <label class="review-key-filter">
+              <span>String key</span>
+              <input
+                bind:this={reviewKeySearchInput}
+                bind:value={reviewKeyFilter}
+                placeholder="Filter table or key"
+                aria-label="Filter Review by string key"
+                on:input={() => { changeGridScrollTop = 0 }}
+              />
+            </label>
+            <label>
+              <span>Cell status</span>
+              <select bind:value={reviewCellStatus} on:change={() => { changeGridScrollTop = 0 }}>
+                <option value="all">All statuses</option>
+                <option value="stale">Stale</option>
+                <option value="missing">Missing</option>
+                <option value="changed">Changed</option>
+                <option value="external">External edit</option>
+                <option value="review">Needs review</option>
+                <option value="ai_candidate">AI candidate</option>
+                <option value="ai_draft">AI draft</option>
+              </select>
+            </label>
+            <label class="review-view-picker">
+              <span>View</span>
+              <select bind:value={changesMode} on:change={() => { changeGridScrollTop = 0 }}>
+                <option value="attention">Needs attention</option>
+                <option value="changed">Changed content</option>
+                <option value="release" disabled={!selectedRelease}>Release diff</option>
+              </select>
+            </label>
           </div>
           <div class="review-filters">
             <label class="review-view-picker">
@@ -7690,7 +7915,11 @@
             </div>
           </div>
           {:else}
-            <div class="change-grid-empty">No changed or stale keys to show. Create a release baseline, then edit source text to build a diff.</div>
+            <div class="change-grid-empty">
+              {reviewKeyFilter || reviewCellStatus !== 'all'
+                ? 'No review cells match the current filters.'
+                : 'No changed or stale keys to show. Create a release baseline, then edit source text to build a diff.'}
+            </div>
           {/if}
         </div>
       </div>
@@ -8692,7 +8921,7 @@
         </div>
         <div class="create-panel">
           {#if composerMode === 'create'}
-            <div class="row-fields">
+            <div class="row-fields create-key-fields">
               <label>
                 <span>Table</span>
                 <div class="combo create-table-picker" data-input-layer={createTablePickerOpen ? 'createTablePicker' : 'composer'} role="presentation" on:keydown={handleCreateTableKeydown} on:click|stopPropagation>
@@ -8720,12 +8949,6 @@
                 <span>Key</span>
                 <input bind:value={newKey} placeholder="new_key" />
               </label>
-              {#if !isFormatTable}
-                <label>
-                  <span>Id</span>
-                  <input bind:value={newId} placeholder="optional" />
-                </label>
-              {/if}
             </div>
           {:else if !isFormatTable && composerMode === 'row'}
             <div class="row-fields">
@@ -8818,7 +9041,7 @@
                         {#each group.argNames as arg}
                           <div class="arg-row">
                             <span>{arg}</span>
-                            <input value={group.argValues[arg] || ''} on:input={(event) => updateFormatGroupArg(group.id, arg, event.currentTarget.value)} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateFormatGroupArg(group.id, arg, value))} placeholder="Sample, raw arg, or @alias" />
+                            <input data-json-autocomplete value={group.argValues[arg] || ''} on:input={(event) => updateFormatGroupArg(group.id, arg, event.currentTarget.value)} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateFormatGroupArg(group.id, arg, value))} placeholder="Sample, raw arg, or @alias" />
                             <code>{compactArgValue(group.argValues[arg] || '')}</code>
                           </div>
                         {/each}
@@ -8838,7 +9061,7 @@
             {#if useManualOverride || (!formatGroups.length && !!newValue)}
               <label>
                 <span>Text</span>
-                <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the raw source string here. Use @alias then Space to expand."></textarea>
+                <textarea data-json-autocomplete bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the raw source string here. Use @alias then Space to expand."></textarea>
               </label>
             {/if}
             <div class="field-label inline">Issue report</div>
@@ -8852,7 +9075,7 @@
               <div class="issue ok">Ready to create.</div>
             {/if}
           {:else}
-            <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the source string for this key. Use @alias then Space to expand."></textarea>
+            <textarea data-json-autocomplete bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the source string for this key. Use @alias then Space to expand."></textarea>
             <div class="field-label inline">Issue report</div>
             {#if newIssueReport.length}
               <div class="new-issue-report">
