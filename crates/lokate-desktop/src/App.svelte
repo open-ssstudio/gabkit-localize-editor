@@ -7,6 +7,13 @@
   import NotificationStack from './lib/components/NotificationStack.svelte'
   import { invokeCommand as invoke } from './lib/api/tauriClient.js'
   import { fuzzyFilter, normalizeSearchText, nucleoScoreEntries, searchTerms } from './lib/utils/fuzzy.js'
+  import {
+    applyJsonCompletion,
+    findJsonCompletionContext,
+    jsonCompletionDescription,
+    jsonCompletionItemsFromFiles,
+    jsonCompletionOptions as buildJsonCompletionOptions
+  } from './lib/utils/jsonCompletion.js'
   import { findJsonPathPosition, findJsonSearchMatches, jsonSyntaxParts, lineAtOffset, parseJsonText, prettyJson } from './lib/utils/jsonEditor.js'
   import { virtualWindow } from './lib/utils/virtualList.js'
 
@@ -148,6 +155,7 @@
   let newArgValues = {}
   let argRenderedValues = {}
   let formatGroups = []
+  let formatGroupArgPreviews = {}
   let nextFormatGroupId = 1
   let activeFormatGroupId = null
   let useManualOverride = false
@@ -159,6 +167,8 @@
   let completionItemsLoaded = false
   let completionItemsLoading = null
   let completionItemsVersion = 0
+  let jsonCompletion = null
+  let jsonCompletionIndex = 0
   let spriteEntries = []
   let spriteEntriesLoaded = false
   let spriteEntriesLoading = null
@@ -323,6 +333,12 @@
     }))
   $: aliasExpandLocalSearchItems = buildAliasExpandLocalSearchItems(rows, rowsTable || selectedTable)
   $: completionItemLookup = buildCompletionItemLookup(mergedCompletionItems)
+  $: loadedJsonCompletionItems = jsonCompletionItemsFromFiles(jsonFiles)
+  $: jsonCompletionSourceItems = mergeCompletionItems(completionItems, loadedJsonCompletionItems)
+  $: activeJsonCompletionOptions = jsonCompletion
+    ? buildJsonCompletionOptions(jsonCompletionSourceItems, jsonCompletion.context)
+    : []
+  $: clampJsonCompletionIndex(activeJsonCompletionOptions.length)
   $: tableSearchItems = selectableTablesForTab(tab)
     .map((table) => ({
       item: table,
@@ -577,6 +593,7 @@
   )
   $: refreshComposerPreview(composerPreviewValue, selectedTable, activeComposerRenderLanguage, workspace, creatingKey)
   $: refreshArgPreviews(newArgNames, newArgValues, selectedTable, activeComposerRenderLanguage, workspace, creatingKey)
+  $: refreshFormatGroupArgPreviews(formatGroups, selectedTable, activeComposerRenderLanguage, workspace, creatingKey)
   $: newPreviewParts = productionTextParts(composerRenderedText || '-')
   $: newIssueReport = (composerPreviewValue, newArgValues, formatGroups, buildNewIssueReport())
   $: createTableOptions = createTablePickerOpen ? (tables, canEditStructure, createTableQuery, filteredCreateTargetTables(createTableQuery)) : []
@@ -1776,6 +1793,13 @@
 
   function handleWindowClick(event) {
     closeContextMenu()
+    if (
+      jsonCompletion
+      && event.target !== jsonCompletion.target
+      && !event.target?.closest?.('.json-autocomplete-menu')
+    ) {
+      closeJsonCompletion()
+    }
     if (tableBrowserOpen && !event.target?.closest?.('.table-browser-pane, .table-browser-trigger')) {
       tableBrowserOpen = false
     }
@@ -1819,6 +1843,7 @@
   }
 
   function handleInputLayerEventCapture(event) {
+    if (event.type === 'keydown' && handleJsonCompletionKeydown(event)) return
     const layer = activeInputLayer
     if (layer === 'app') return
     if (eventTargetInInputLayer(event, layer)) return
@@ -4779,6 +4804,126 @@
     await completionItemsLoading
   }
 
+  function clampJsonCompletionIndex(length) {
+    if (!length) {
+      jsonCompletionIndex = 0
+    } else if (jsonCompletionIndex >= length) {
+      jsonCompletionIndex = length - 1
+    } else if (jsonCompletionIndex < 0) {
+      jsonCompletionIndex = 0
+    }
+  }
+
+  function closeJsonCompletion() {
+    jsonCompletion = null
+    jsonCompletionIndex = 0
+  }
+
+  function jsonCompletionPosition(target) {
+    const rect = target.getBoundingClientRect()
+    const viewportPadding = 10
+    const width = Math.min(Math.max(rect.width, 300), Math.max(300, window.innerWidth - viewportPadding * 2))
+    const left = Math.min(
+      Math.max(viewportPadding, rect.left),
+      Math.max(viewportPadding, window.innerWidth - width - viewportPadding)
+    )
+    const menuHeight = 286
+    const below = rect.bottom + 6
+    const top = below + menuHeight <= window.innerHeight - viewportPadding
+      ? below
+      : Math.max(viewportPadding, rect.top - menuHeight - 6)
+    return { left, top, width }
+  }
+
+  function syncJsonCompletion(target) {
+    if (!target?.matches?.('[data-json-autocomplete]') || target.disabled || target.readOnly) {
+      closeJsonCompletion()
+      return
+    }
+    const context = findJsonCompletionContext(target.value, target.selectionStart)
+    if (!context) {
+      closeJsonCompletion()
+      return
+    }
+    jsonCompletion = {
+      target,
+      context,
+      position: jsonCompletionPosition(target),
+      layer: target.closest?.('[data-input-layer]')?.dataset?.inputLayer || activeInputLayer
+    }
+    jsonCompletionIndex = 0
+    if (!completionItemsLoaded) {
+      void ensureCompletionItems().then(() => {
+        if (jsonCompletion?.target === target) syncJsonCompletion(target)
+      })
+    }
+  }
+
+  function prepareJsonCompletion(event) {
+    const target = event.currentTarget
+    if (!target?.matches?.('[data-json-autocomplete]')) return
+    void Promise.all([ensureCompletionItems(), ensureJsonFiles()]).then(() => {
+      if (document.activeElement === target) syncJsonCompletion(target)
+    })
+  }
+
+  function handleJsonCompletionInput(event) {
+    syncJsonCompletion(event.currentTarget)
+  }
+
+  function handleJsonCompletionKeydown(event) {
+    if (!jsonCompletion || event.target !== jsonCompletion.target) return false
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      event.stopPropagation()
+      jsonCompletionIndex = Math.min(jsonCompletionIndex + 1, activeJsonCompletionOptions.length - 1)
+      scrollActiveJsonCompletionIntoView()
+      return true
+    }
+    if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      event.stopPropagation()
+      jsonCompletionIndex = Math.max(jsonCompletionIndex - 1, 0)
+      scrollActiveJsonCompletionIntoView()
+      return true
+    }
+    if ((event.key === 'Enter' || event.key === 'Tab') && activeJsonCompletionOptions[jsonCompletionIndex]) {
+      event.preventDefault()
+      event.stopPropagation()
+      void chooseJsonCompletion(activeJsonCompletionOptions[jsonCompletionIndex])
+      return true
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      closeJsonCompletion()
+      return true
+    }
+    return false
+  }
+
+  function scrollActiveJsonCompletionIntoView() {
+    void tick().then(() => {
+      document
+        .querySelector('.json-autocomplete-menu button[aria-selected="true"]')
+        ?.scrollIntoView({ block: 'nearest' })
+    })
+  }
+
+  async function chooseJsonCompletion(option) {
+    const current = jsonCompletion
+    if (!current?.target || !option) return
+    const target = current.target
+    const result = applyJsonCompletion(target.value, current.context, option)
+    target.value = result.value
+    target.dispatchEvent(new Event('input', { bubbles: true }))
+    await tick()
+    target.focus()
+    target.setSelectionRange?.(result.cursor, result.cursor)
+    if (result.complete) closeJsonCompletion()
+    else syncJsonCompletion(target)
+  }
+
   async function ensureSpriteCatalog() {
     if (!workspace || spriteEntriesLoaded) return
     if (!spriteEntriesLoading) {
@@ -4898,6 +5043,52 @@
     if (token === argRenderToken) argRenderedValues = next
   }
 
+  async function refreshFormatGroupArgPreviews(groups, table, language, path, open) {
+    const entries = (groups || []).flatMap((group) => (group.argNames || []).map((name) => ({
+      key: `${group.id}:${name}`,
+      value: group.argValues?.[name] || ''
+    })))
+
+    if (!open || !entries.length) {
+      formatGroupArgPreviews = {}
+      return
+    }
+
+    const resolvedEntries = await Promise.all(entries.map(async (entry) => {
+      const fallback = renderArgValue(entry.value)
+      if (!path || !table || !entry.value) {
+        return [entry.key, { raw: entry.value, value: fallback }]
+      }
+      try {
+        const rendered = await invoke('resolve_preview', {
+          path,
+          table,
+          language,
+          value: entry.value
+        })
+        return [entry.key, { raw: entry.value, value: rendered || fallback || entry.value }]
+      } catch (_error) {
+        return [entry.key, { raw: entry.value, value: fallback || entry.value }]
+      }
+    }))
+    const currentValues = new Map(formatGroups.flatMap((group) => (group.argNames || []).map((name) => [
+      `${group.id}:${name}`,
+      group.argValues?.[name] || ''
+    ])))
+    const currentEntries = resolvedEntries.filter(([key, preview]) => currentValues.get(key) === preview.raw)
+    if (currentEntries.length) {
+      formatGroupArgPreviews = { ...formatGroupArgPreviews, ...Object.fromEntries(currentEntries) }
+    }
+  }
+
+  function formatGroupArgPreview(previews, groupId, name, rawValue) {
+    const preview = previews[`${groupId}:${name}`]
+    const value = preview?.raw === (rawValue || '')
+      ? preview.value
+      : renderArgValue(rawValue || '')
+    return { text: compactArgValue(value), value }
+  }
+
   function argPreviewValue(name) {
     return argRenderedValues[name] || renderArgValue(newArgValues[name] || '')
   }
@@ -4985,6 +5176,7 @@
   }
 
   function closeComposer() {
+    closeJsonCompletion()
     if (composerMode === 'arg' && composerParent) {
       restoreComposer(composerParent)
       composerParent = null
@@ -6885,6 +7077,49 @@
 
 <NotificationStack {notifications} on:remove={(event) => removeNotification(event.detail)} />
 
+{#if jsonCompletion}
+  <div
+    class="json-autocomplete-menu"
+    data-input-layer={jsonCompletion.layer}
+    role="listbox"
+    tabindex="-1"
+    aria-label="JSON path suggestions"
+    style={`left:${jsonCompletion.position.left}px;top:${jsonCompletion.position.top}px;width:${jsonCompletion.position.width}px`}
+    on:pointerdown|preventDefault|stopPropagation
+  >
+    <div class="json-autocomplete-heading">
+      <div>
+        <strong>JSON references</strong>
+        <small>{activeJsonCompletionOptions.length} {activeJsonCompletionOptions.length === 1 ? 'suggestion' : 'suggestions'}</small>
+      </div>
+      <span>{jsonCompletion.context.completed.length ? `json.${jsonCompletion.context.completed.join('.')}.` : 'json.'}</span>
+    </div>
+    <div id="json-autocomplete-options" class="json-autocomplete-options">
+      {#each activeJsonCompletionOptions as option, index (option.segment)}
+        <button
+          id={`json-autocomplete-option-${index}`}
+          type="button"
+          role="option"
+          aria-selected={index === jsonCompletionIndex}
+          aria-posinset={index + 1}
+          aria-setsize={activeJsonCompletionOptions.length}
+          class:active={index === jsonCompletionIndex}
+          on:click={() => chooseJsonCompletion(option)}
+        >
+          <div class="json-autocomplete-option-title">
+            <strong>{option.numeric ? `[${option.segment}]` : option.segment}{option.leaf ? '' : '.'}</strong>
+            <span class="json-autocomplete-kind">{option.leaf ? 'value' : option.numeric ? 'array' : 'branch'}</span>
+          </div>
+          <span>{jsonCompletionDescription(option)}</span>
+        </button>
+      {:else}
+        <div class="combo-empty" aria-live="polite">{completionItemsLoaded && jsonFilesLoaded ? 'No JSON paths match this segment.' : 'Loading workspace JSON…'}</div>
+      {/each}
+    </div>
+    <div class="json-autocomplete-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+{/if}
+
 {#if aiOperation}
   <div class="ai-operation-backdrop" data-input-layer="aiOperation" role="presentation">
     <div
@@ -7050,6 +7285,10 @@
         <button class="primary contextual-action" on:click={() => switchTab('editor')}>Continue editing</button>
       {/if}
 
+      {#if role === 'developer'}
+        <button class="generate-action" on:click={() => generate(false)} disabled={!workspace || busy}>Generate</button>
+      {/if}
+
       <details class="workspace-actions" data-dropdown bind:this={workspaceActions} on:toggle={handleWorkspaceActionsToggle}>
         <summary aria-label="Workspace actions">Workspace</summary>
         <div class="workspace-actions-menu">
@@ -7058,7 +7297,6 @@
           {#if role === 'developer'}
             <button on:click={importLanguagePackage}>Import package</button>
             <button on:click={mergeAllPackages}>Merge all packages</button>
-            <button on:click={() => generate(false)}>Generate outputs</button>
             {#if issueSummary.error}
               <button class="danger" title={`${issueSummary.error} validation error(s) will be included in generated output.`} on:click={() => generate(true)}>
                 Generate despite errors
@@ -8952,10 +9190,26 @@
                       <div class="field-label inline">Args</div>
                       <div class="arg-builder">
                         {#each group.argNames as arg}
+                          {@const renderedArg = formatGroupArgPreview(formatGroupArgPreviews, group.id, arg, group.argValues[arg])}
                           <div class="arg-row">
                             <span>{arg}</span>
-                            <input value={group.argValues[arg] || ''} on:input={(event) => updateFormatGroupArg(group.id, arg, event.currentTarget.value)} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateFormatGroupArg(group.id, arg, value))} placeholder="Sample, raw arg, or @alias" />
-                            <code>{compactArgValue(group.argValues[arg] || '')}</code>
+                            <input
+                              data-json-autocomplete
+                              value={group.argValues[arg] || ''}
+                              aria-label={`Argument ${arg}`}
+                              aria-autocomplete="list"
+                              aria-controls="json-autocomplete-options"
+                              on:focus={prepareJsonCompletion}
+                              on:input={(event) => { updateFormatGroupArg(group.id, arg, event.currentTarget.value); handleJsonCompletionInput(event) }}
+                              on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => updateFormatGroupArg(group.id, arg, value))}
+                              placeholder="Sample, raw arg, or @alias"
+                            />
+                            <output
+                              class="arg-rendered"
+                              aria-label={`Rendered ${arg}`}
+                              aria-live="polite"
+                              title={renderedArg.value || renderedArg.text}
+                            >{renderedArg.text}</output>
                           </div>
                         {/each}
                       </div>
@@ -8974,7 +9228,18 @@
             {#if useManualOverride || (!formatGroups.length && !!newValue)}
               <label>
                 <span>Text</span>
-                <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the raw source string here. Use @alias then Space to expand."></textarea>
+                <textarea
+                  data-json-autocomplete={composerMode === 'row' ? '' : undefined}
+                  bind:value={newValue}
+                  aria-label={composerMode === 'row' ? 'Format value' : 'Source text'}
+                  aria-autocomplete={composerMode === 'row' ? 'list' : undefined}
+                  aria-controls={composerMode === 'row' ? 'json-autocomplete-options' : undefined}
+                  aria-activedescendant={composerMode === 'row' && jsonCompletion && activeJsonCompletionOptions.length ? `json-autocomplete-option-${jsonCompletionIndex}` : undefined}
+                  on:focus={prepareJsonCompletion}
+                  on:input={handleJsonCompletionInput}
+                  on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })}
+                  placeholder="Type the raw source string here. Use @alias then Space to expand."
+                ></textarea>
               </label>
             {/if}
             <div class="field-label inline">Issue report</div>
@@ -8989,8 +9254,14 @@
             {/if}
           {:else}
             <textarea
+              data-json-autocomplete={composerMode === 'row' ? '' : undefined}
               bind:value={newValue}
               aria-label={composerMode === 'row' ? `Value for ${activeComposerRenderLanguage}` : 'Source value'}
+              aria-autocomplete={composerMode === 'row' ? 'list' : undefined}
+              aria-controls={composerMode === 'row' ? 'json-autocomplete-options' : undefined}
+              aria-activedescendant={composerMode === 'row' && jsonCompletion && activeJsonCompletionOptions.length ? `json-autocomplete-option-${jsonCompletionIndex}` : undefined}
+              on:focus={prepareJsonCompletion}
+              on:input={handleJsonCompletionInput}
               on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })}
               placeholder={composerMode === 'row' ? `Type the value for ${activeComposerRenderLanguage}.` : 'Type the source string for this key. Use @alias then Space to expand.'}
             ></textarea>

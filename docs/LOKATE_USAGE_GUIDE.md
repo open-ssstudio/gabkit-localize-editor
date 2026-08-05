@@ -385,6 +385,17 @@ works.
 Use the Inspector's **Rendered** area to confirm the final resolved result
 before generating.
 
+When editing an existing value, type `json.` in the **Edit Value** text area or
+an **Args** field to open JSON path suggestions. Use the arrow keys to move
+through the available segments, press **Enter** or **Tab** to insert one, and
+press **Escape** to close the suggestions without changing the value. Selecting
+a leaf writes the canonical bracketed form, such as
+`[json.item_const.items.1001.power]`.
+
+In a format group's **Args** section, type or select the argument in the left
+box. The read-only box on its right shows the resolved value for the currently
+selected **Preview language**, including values loaded from JSON references.
+
 ## 13. Open a Workspace
 
 Start Lokate, then:
@@ -560,11 +571,12 @@ In Developer mode:
 | **Import** | Preview and import one translator package |
 | **Merge all** | Merge available translator packages |
 | **Publish** | Create a versioned localization release snapshot |
-| **Generate** | Validate and write final outputs |
-| **Generate anyway** | Generate unaffected outputs despite validation errors |
+| **Generate** | Validate and write final outputs from the green top-bar action |
+| **Generate despite errors** | Generate unaffected outputs despite validation errors from the Workspace menu |
 
-`Generate anyway` appears when validation errors exist. Affected link outputs
-are skipped rather than replacing valid existing files with partial data.
+`Generate despite errors` appears in the Workspace menu when validation errors
+exist. Affected link outputs are skipped rather than replacing valid existing
+files with partial data.
 
 In Translator mode:
 

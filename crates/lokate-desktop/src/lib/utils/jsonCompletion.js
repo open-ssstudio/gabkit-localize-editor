@@ -1,5 +1,23 @@
 const JSON_PREFIX = 'json.'
 
+export function jsonCompletionItemsFromFiles(files) {
+  const items = []
+  for (const file of files || []) {
+    if (!file?.key) continue
+    for (const entry of file.paths || []) {
+      if (!entry?.path_text || entry.value_type === 'object' || entry.value_type === 'array') continue
+      const label = `${file.key}.${entry.path_text}`
+      items.push({
+        kind: 'json',
+        label,
+        value: `[json.${label}]`,
+        preview: entry.scalar_preview || ''
+      })
+    }
+  }
+  return items
+}
+
 export function findJsonCompletionContext(value, cursor = String(value || '').length) {
   const text = String(value || '')
   const end = Math.max(0, Math.min(Number.isFinite(cursor) ? cursor : text.length, text.length))

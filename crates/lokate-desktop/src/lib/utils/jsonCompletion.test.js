@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {
   applyJsonCompletion,
   findJsonCompletionContext,
+  jsonCompletionItemsFromFiles,
   jsonCompletionOptions
 } from './jsonCompletion.js'
 
@@ -68,5 +69,27 @@ test('includes JSON keys when the query occurs after a prefix', () => {
   assert.deepEqual(
     jsonCompletionOptions(items, context).map((option) => option.segment),
     ['M01001', 'item_1001']
+  )
+})
+
+test('builds suggestions from the JSON files already loaded by the workspace', () => {
+  const loadedItems = jsonCompletionItemsFromFiles([
+    {
+      key: 'items',
+      paths: [
+        { path_text: 'sword', value_type: 'object', scalar_preview: '' },
+        { path_text: 'sword.name', value_type: 'string', scalar_preview: 'Iron Sword' },
+        { path_text: 'sword.price', value_type: 'number', scalar_preview: '120' }
+      ]
+    }
+  ])
+
+  assert.deepEqual(loadedItems, [
+    { kind: 'json', label: 'items.sword.name', value: '[json.items.sword.name]', preview: 'Iron Sword' },
+    { kind: 'json', label: 'items.sword.price', value: '[json.items.sword.price]', preview: '120' }
+  ])
+  assert.deepEqual(
+    jsonCompletionOptions(loadedItems, findJsonCompletionContext('json.')).map((option) => option.segment),
+    ['items']
   )
 })

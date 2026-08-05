@@ -2511,14 +2511,14 @@ mark {
 
 .json-autocomplete-menu {
   position: fixed;
-  z-index: 90;
+  z-index: 240;
   display: grid;
   max-height: 286px;
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 6px;
   background: var(--panel-3);
-  box-shadow: 3px 4px 0 var(--edge), 6px 8px 0 var(--edge-soft);
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--edge) 72%, transparent);
 }
 
 .json-autocomplete-heading,
@@ -2535,11 +2535,24 @@ mark {
   border-bottom: 1px solid var(--line);
 }
 
+.json-autocomplete-heading > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
 .json-autocomplete-heading strong {
   color: var(--accent);
   font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.json-autocomplete-heading small {
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
 }
 
 .json-autocomplete-heading span {
@@ -2575,9 +2588,17 @@ mark {
 .json-autocomplete-options button.active {
   border-color: var(--accent);
   background: var(--nav-active-bg);
-  box-shadow: inset 3px 0 0 var(--accent);
+  box-shadow: inset 1px 0 0 var(--accent), inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
   color: var(--text);
   transform: none;
+}
+
+.json-autocomplete-option-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
 }
 
 .json-autocomplete-options strong,
@@ -2598,11 +2619,24 @@ mark {
   font-size: 10px;
 }
 
+.json-autocomplete-options .json-autocomplete-kind {
+  flex: 0 0 auto;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .json-autocomplete-hint {
   justify-content: flex-start;
+  gap: 14px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
+}
+
+.json-autocomplete-hint > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .json-autocomplete-hint kbd {
@@ -2734,8 +2768,12 @@ mark {
   font-size: 11px;
 }
 
-.arg-builder code {
+.arg-builder code,
+.arg-builder output {
+  display: flex;
+  align-items: center;
   min-width: 0;
+  min-height: 30px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -6361,6 +6399,25 @@ header {
   min-width: max-content;
 }
 
+.generate-action {
+  flex: 0 0 auto;
+  min-width: max-content;
+  border-color: color-mix(in srgb, var(--ok) 72%, var(--stroke-muted));
+  background: color-mix(in srgb, var(--ok) 28%, var(--button-bg));
+  color: var(--text);
+  font-weight: 680;
+}
+
+.generate-action:hover:not(:disabled) {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 38%, var(--button-bg));
+  color: var(--text);
+}
+
+.generate-action:active:not(:disabled) {
+  background: color-mix(in srgb, var(--ok) 46%, var(--button-bg));
+}
+
 .workspace-actions,
 .nav-tools,
 .batch-actions {
@@ -9916,6 +9973,10 @@ footer {
 }
 
 @media (max-width: 520px) {
+  .generate-action {
+    padding-inline: var(--space-2);
+  }
+
   .focus-editor-layout .toolbar {
     grid-template-areas:
       "table"
