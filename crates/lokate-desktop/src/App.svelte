@@ -84,6 +84,7 @@
   let selectedLanguage = ''
   let preferredLanguage = ''
   let renderLanguage = ''
+  let composerRenderLanguage = ''
   let rows = []
   let rowsTable = ''
   let rowInspectToken = 0
@@ -131,6 +132,7 @@
   let composerMode = 'create'
   let composerArg = ''
   let composerParent = null
+  let composerLanguageValues = {}
   let createTableQuery = ''
   let createTablePickerOpen = false
   let createTableIndex = 0
@@ -223,6 +225,7 @@
   let changesSummary = null
   let changesMode = 'attention'
   let changesStatus = 'all'
+  let reviewCellsExpanded = false
   let updateScanAfterPublish = true
   let changeGridScrollTop = 0
   let changeGridHeight = 520
@@ -365,6 +368,9 @@
     : renderLanguages.includes(selectedLanguage)
     ? selectedLanguage
     : sourceLanguage
+  $: activeComposerRenderLanguage = renderLanguages.includes(composerRenderLanguage)
+    ? composerRenderLanguage
+    : activeRenderLanguage
   $: renderedParts = productionTextParts(preview?.output_value || '-')
   $: allStyles = flattenStyles(state?.styles)
   $: selectedGlossaryTermIndexes = Object.keys(selectedGlossaryTermIds)
@@ -416,10 +422,16 @@
   $: selectedSprite = spriteCatalog[selectedSpriteName]
   $: canNavigateBack = navigationHistoryIndex > 0
   $: canNavigateForward = navigationHistoryIndex > -1 && navigationHistoryIndex < navigationHistory.length - 1
-  $: currentRowDrafts = aiDrafts.filter((draft) => draft.table === selectedTable && draft.key === selectedRow?.key && draft.language === selectedLanguage)
+  $: currentRowDrafts = aiDrafts.filter((draft) => draft.table === selectedTable && draft.key === selectedRow?.key)
   $: pendingCurrentDrafts = currentRowDrafts.filter((draft) => draft.status === 'pending')
   $: pendingAiDrafts = aiDrafts.filter((draft) => draft.status === 'pending')
-  $: rawChangeGridRows = changesActive ? (changesSummary?.rows || buildChangeGridRows(releaseDiffResult, staleState, changeRowDetails, state?.languages || [])) : []
+  $: rawChangeGridRows = changesActive
+    ? mergePendingDraftRows(
+        changesSummary?.rows || buildChangeGridRows(releaseDiffResult, staleState, changeRowDetails, state?.languages || []),
+        pendingAiDrafts,
+        state?.languages || []
+      )
+    : []
   $: changeGridRows = changesActive ? filterChangeRows(rawChangeGridRows, changesMode, !!selectedRelease, changesStatus) : []
   $: changeVirtualWindow = virtualWindow({
     total: changeGridRows.length,
@@ -430,6 +442,7 @@
     fallbackHeight: 520
   })
   $: visibleChangeRows = changeGridRows.slice(changeVirtualWindow.start, changeVirtualWindow.end)
+  $: renderedChangeRows = reviewCellsExpanded ? changeGridRows : visibleChangeRows
   $: activeDiffRow = selectedDiffRow || changeGridRows[0] || null
   $: changedKeyIds = changesActive ? new Set(rawChangeGridRows.map((row) => changeKeyId(row))) : new Set()
   $: changeGridKeyIds = new Set(changeGridRows.map((row) => changeKeyId(row)))
@@ -444,7 +457,7 @@
   $: hasReviewSelection = !!(selectedAiDrafts.length || selectedAiCells.length || selectedBaselineCells.length)
   $: reviewCanUpdateAll = !!(changesSummary?.external_edits || changesSummary?.rows_changed)
   $: reviewHasMoreActions = !!(!staleState?.initialized || reviewCanUpdateAll || staleChangedCells.length)
-  $: if (changesActive) scheduleChangeRowHydration(visibleChangeRows)
+  $: if (changesActive) scheduleChangeRowHydration(renderedChangeRows)
   $: if (log && log !== lastNotifiedLog) {
     lastNotifiedLog = log
     pushNotification(log, notificationKindForMessage(log))
@@ -562,8 +575,8 @@
     formatGroups,
     valueToCreate()
   )
-  $: refreshComposerPreview(composerPreviewValue, selectedTable, activeRenderLanguage, workspace, creatingKey)
-  $: refreshArgPreviews(newArgNames, newArgValues, selectedTable, activeRenderLanguage, workspace, creatingKey)
+  $: refreshComposerPreview(composerPreviewValue, selectedTable, activeComposerRenderLanguage, workspace, creatingKey)
+  $: refreshArgPreviews(newArgNames, newArgValues, selectedTable, activeComposerRenderLanguage, workspace, creatingKey)
   $: newPreviewParts = productionTextParts(composerRenderedText || '-')
   $: newIssueReport = (composerPreviewValue, newArgValues, formatGroups, buildNewIssueReport())
   $: createTableOptions = createTablePickerOpen ? (tables, canEditStructure, createTableQuery, filteredCreateTargetTables(createTableQuery)) : []
@@ -579,18 +592,18 @@
             : publishModalOpen
               ? 'publish'
               : aliasExpandOpen
-                ? 'aliasExpand'
-                : createTablePickerOpen
-                  ? 'createTablePicker'
-                  : sourceRefOpen
-                    ? 'sourceRef'
-                    : referenceKeyOpen
-                      ? 'referenceKey'
-                      : editorContextOpen
-                        ? 'editorContext'
-                        : creatingKey
-                          ? 'composer'
-                          : 'app'
+                  ? 'aliasExpand'
+                  : createTablePickerOpen
+                    ? 'createTablePicker'
+                    : sourceRefOpen
+                      ? 'sourceRef'
+                      : referenceKeyOpen
+                        ? 'referenceKey'
+                        : editorContextOpen
+                          ? 'editorContext'
+                          : creatingKey
+                            ? 'composer'
+                            : 'app'
   $: rowStyleUsages = collectStyleUsages(
     [selectedRow?.values?.[sourceLanguage], draftValue, preview?.output_value].filter(Boolean).join('\n')
   )
@@ -654,7 +667,7 @@
   }
 
   function editorNavLabel() {
-    return role === 'translator' ? 'Translate' : 'Strings'
+    return 'Translation'
   }
 
   function workspaceRoleLabel() {
@@ -1281,19 +1294,25 @@
   async function loadRows(options = {}) {
     if (!workspace || !selectedTable) return
     const requestTable = selectedTable
-    const previousKey = options.keepSelection ? selectedRow?.key : ''
-    rows = []
+    const previousSelection = selectedRow
+    const selectionKey = options.selectionKey ?? (options.keepSelection ? selectedRow?.key : '')
+    if (!selectionKey) rows = []
     rowsTable = requestTable
     const nextRows = await invoke('list_rows', {
       path: workspace,
       table: requestTable,
       targetLanguage: selectedLanguage
     })
-    if (selectedTable !== requestTable) return
+    if (selectedTable !== requestTable) return false
     rows = nextRows
-    if (previousKey && rows.some((row) => row.key === previousKey)) {
-      await chooseRow({ key: previousKey }, { record: false })
-      return
+    const nextSelection = selectionKey ? rows.find((row) => row.key === selectionKey) : null
+    if (nextSelection) {
+      if (previousSelection) {
+        selectedRow = { ...previousSelection, ...nextSelection, key: nextSelection.key }
+        draftKey = nextSelection.key
+      }
+      await chooseRow(nextSelection, { record: false })
+      return true
     }
     selectedRow = null
     draftKey = ''
@@ -1302,6 +1321,7 @@
     preview = null
     rowRefs = null
     creatingKey = false
+    return false
   }
 
   async function chooseRow(row, options = {}) {
@@ -1527,7 +1547,7 @@
 
   async function navigateFromRail(nextTab) {
     tableBrowserOpen = false
-    if (['formats', 'references', 'json', 'sprites'].includes(nextTab)) {
+    if (['editor', 'formats', 'references', 'json', 'sprites'].includes(nextTab)) {
       await openToolTab(nextTab)
       return
     }
@@ -2414,7 +2434,7 @@
         run: () => goNavigationHistory(1)
       }),
       commandItem('nav:home', 'Navigation', 'Home', { run: () => switchTab('home') }),
-      commandItem('nav:editor', 'Navigation', 'Editor', { disabled: !workspace, run: () => switchTab('editor') }),
+      commandItem('nav:editor', 'Navigation', 'Translation', { disabled: !workspace, run: () => switchTab('editor') }),
       commandItem('nav:references', 'Navigation', 'References', { disabled: !workspace, run: analyzeRefs }),
       commandItem('nav:json', 'Navigation', 'JSON', { disabled: !workspace, run: () => switchTab('json') }),
       commandItem('nav:sprites', 'Navigation', 'Sprites', { disabled: !workspace, run: () => switchTab('sprites') }),
@@ -2830,10 +2850,21 @@
 
   async function setRenderLanguage(language) {
     renderLanguage = language
-    if (creatingKey) {
-      await refreshComposerPreview(composerPreviewValue, selectedTable, language, workspace, creatingKey)
-    }
     await refreshPreview(language)
+  }
+
+  async function setComposerRenderLanguage(language) {
+    if (composerMode === 'row' && !isFormatTable && selectedRow) {
+      if (language === activeComposerRenderLanguage) return
+      composerLanguageValues = {
+        ...composerLanguageValues,
+        [activeComposerRenderLanguage]: valueToCreate()
+      }
+      const nextValue = composerLanguageValues[language] ?? selectedRow.values?.[language] ?? ''
+      await resetComposer('', draftId, nextValue, language)
+      return
+    }
+    composerRenderLanguage = language
   }
 
   async function setSelectedLanguage(language) {
@@ -2938,34 +2969,55 @@
     log = `Saved workflow for ${selectedRow.key}`
   }
 
-  async function saveTranslation() {
+  async function saveTranslation({ language = selectedLanguage, value = draftValue } = {}) {
     if (!selectedRow) return
     await run(async () => {
       const rowKey = selectedRow.key
-      const backup = isFormatTable
-        ? await invoke('update_format_row', {
-            path: workspace,
-            table: selectedTable,
-            key: rowKey,
-            newKey: draftKey,
-            value: draftValue
-          })
-        : await invoke('update_translator_cell', {
-            path: workspace,
-            table: selectedTable,
-            key: rowKey,
-            newKey: draftKey,
-            id: draftId,
-            language: selectedLanguage,
-            value: draftValue
-          })
-      if (rowKey !== draftKey) forgetReferenceCompletion(selectedTable, rowKey)
-      rememberReferenceCompletion(selectedTable, draftKey, draftValue)
+      const savedKey = draftKey
+      let backup
+      try {
+        backup = isFormatTable
+          ? await invoke('update_format_row', {
+              path: workspace,
+              table: selectedTable,
+              key: rowKey,
+              newKey: savedKey,
+              value
+            })
+          : await invoke('update_translator_cell', {
+              path: workspace,
+              table: selectedTable,
+              key: rowKey,
+              newKey: savedKey,
+              id: draftId,
+              language,
+              value
+            })
+      } catch (error) {
+        const detail = String(error).replace(/^Error:\s*/i, '')
+        const location = `${selectedTable}#${rowKey}${isFormatTable ? '' : ` (${language})`}`
+        if (/key .*not found/i.test(detail)) {
+          await loadRows({ keepSelection: true, selectionKey: rowKey })
+          if (!rows.some((row) => row.key === rowKey)) {
+            selectedRow = null
+            preview = null
+            rowRefs = null
+          }
+          throw new Error(`Could not save ${location}: that key no longer exists in the current workspace. The row list was refreshed; select the current key and try again.`)
+        }
+        throw new Error(`Could not save ${location}: ${detail}`)
+      }
+      if (rowKey !== savedKey) {
+        forgetReferenceCompletion(selectedTable, rowKey)
+        if (query.trim() === rowKey) query = savedKey
+      }
+      rememberReferenceCompletion(selectedTable, savedKey, value)
       invalidateCompletionItems()
-      await loadRows()
-      await chooseRow({ key: draftKey })
+      const selectionRestored = await loadRows({ keepSelection: true, selectionKey: savedKey })
       await refreshUndoState()
-      log = `Saved ${draftKey}. Backup: ${backup}`
+      log = selectionRestored
+        ? `Saved ${savedKey}. Backup: ${backup}`
+        : `Saved ${savedKey}, but the refreshed row is no longer available in ${selectedTable}.`
     })
   }
 
@@ -3259,21 +3311,33 @@
 
   async function generateAiDraft() {
     if (!workspace || !selectedRow || isFormatTable) return
+    const existing = new Set(pendingAiDrafts.map((draft) => cellKey(draft.table, draft.key, draft.language)))
+    const targetLanguages = (activeTable?.languages || state?.languages || [])
+      .filter((language) => language && language !== sourceLanguage)
+    const cells = targetLanguages
+      .filter((language) => !existing.has(cellKey(selectedTable, selectedRow.key, language)))
+      .map((language) => ({ table: selectedTable, key: selectedRow.key, language }))
+    if (!cells.length) {
+      log = targetLanguages.length
+        ? `Pending AI drafts already exist for every target language of ${selectedRow.key}.`
+        : `No target languages are available for ${selectedRow.key}.`
+      return
+    }
     await runAi(
-      `Generating a draft for ${selectedRow.key}`,
-      `Lokate is translating ${selectedLanguage} and validating the structured response.`,
+      `Generating ${cells.length} draft${cells.length === 1 ? '' : 's'} for ${selectedRow.key}`,
+      `Lokate is translating every remaining target language and validating the structured responses.`,
       async () => {
-        const draft = await invoke('ai_suggest', {
+        const result = await invoke('ai_suggest_batch', {
           path: workspace,
-          table: selectedTable,
-          key: selectedRow.key,
-          language: selectedLanguage,
+          cells,
           model: effectiveAiModel()
         })
-        activeAiDraft = draft
-        upsertAiDraft(draft)
-        recordTokenUsage(`AI draft ${selectedRow.key}`, draft.model, draft.token_usage)
-        log = `AI draft created for ${selectedRow.key}.`
+        const drafts = result?.drafts || []
+        for (const draft of drafts) upsertAiDraft(draft)
+        activeAiDraft = drafts.find((draft) => draft.language === selectedLanguage) || drafts[0] || null
+        recordTokenUsages(`AI drafts ${selectedRow.key} (${drafts.length})`, effectiveAiModel(), result?.token_usages || [])
+        selectedAiDraftIds = Object.fromEntries(drafts.map((draft) => [draft.draft_id, true]))
+        log = `Created ${drafts.length} AI draft(s) for ${selectedRow.key}. They are ready in Review.`
       }
     )
   }
@@ -3515,7 +3579,55 @@
     if (mode === 'changed') {
       return statusRows.filter((row) => (row.cells || []).some((cell) => cell.changed || cell.external))
     }
-    return statusRows.filter((row) => (row.cells || []).some((cell) => cell.ai_candidate || cell.stale || cell.missing || cell.ambiguous))
+    return statusRows.filter((row) => (row.cells || []).some((cell) => cell.ai_candidate || cell.ai_draft || cell.stale || cell.missing || cell.ambiguous))
+  }
+
+  function mergePendingDraftRows(rows, drafts, languageOrder) {
+    const merged = new Map()
+    for (const row of rows || []) {
+      merged.set(changeKeyId(row), {
+        ...row,
+        cells: (row.cells || []).map((cell) => ({ ...cell }))
+      })
+    }
+    for (const draft of drafts || []) {
+      const id = changeKeyId(draft)
+      let row = merged.get(id)
+      if (!row) {
+        row = {
+          table: draft.table,
+          key: draft.key,
+          entry_uid: draft.entry_uid || '',
+          status: 'ai_draft',
+          cells: (languageOrder || []).map((language) => ({
+            language,
+            old_value: '',
+            new_value: '',
+            old_hash: '',
+            new_hash: '',
+            changed: false,
+            ai_draft: false,
+            diff: []
+          }))
+        }
+        merged.set(id, row)
+      }
+      let cell = row.cells.find((item) => item.language === draft.language)
+      if (!cell) {
+        cell = {
+          language: draft.language,
+          old_value: '',
+          new_value: '',
+          old_hash: '',
+          new_hash: '',
+          changed: false,
+          diff: []
+        }
+        row.cells.push(cell)
+      }
+      cell.ai_draft = true
+    }
+    return [...merged.values()].sort((a, b) => changeKeyId(a).localeCompare(changeKeyId(b), undefined, { numeric: true, sensitivity: 'base' }))
   }
 
   function hydratedCell(row, cell) {
@@ -4470,6 +4582,7 @@
     selectedLanguage = preferredTableLanguage(table)
     preferredLanguage = selectedLanguage
     renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
+    composerRenderLanguage = table.languages?.includes(composerRenderLanguage) ? composerRenderLanguage : selectedLanguage
     selectedRow = null
     draftKey = ''
     draftId = ''
@@ -4537,6 +4650,7 @@
   }
 
   async function startEditArg(arg) {
+    const previewLanguage = activeComposerRenderLanguage
     composerParent = snapshotComposer()
     creatingKey = true
     composerMode = 'arg'
@@ -4544,6 +4658,7 @@
     void ensureCompletionItems()
     void ensureSpriteCatalog()
     await resetComposer('', '', newArgValues[arg] || '')
+    composerRenderLanguage = previewLanguage
   }
 
   async function startEditRow() {
@@ -4551,12 +4666,20 @@
     creatingKey = true
     composerMode = 'row'
     composerArg = ''
+    composerLanguageValues = isFormatTable
+      ? {}
+      : { ...(selectedRow.values || {}), [selectedLanguage]: draftValue }
     void ensureCompletionItems()
     void ensureSpriteCatalog()
-    await resetComposer('', draftId, draftValue)
+    const editLanguage = isFormatTable ? activeRenderLanguage : activeRenderLanguage || selectedLanguage
+    const editValue = isFormatTable
+      ? draftValue
+      : composerLanguageValues[editLanguage] ?? selectedRow.values?.[editLanguage] ?? ''
+    await resetComposer('', draftId, editValue, editLanguage)
   }
 
-  async function resetComposer(key = '', id = '', value = '') {
+  async function resetComposer(key = '', id = '', value = '', previewLanguage = activeRenderLanguage) {
+    composerRenderLanguage = previewLanguage
     newKey = key
     newId = id
     newValue = ''
@@ -4795,9 +4918,11 @@
       return
     }
     if (composerMode === 'row') {
+      const editLanguage = isFormatTable ? selectedLanguage : activeComposerRenderLanguage
+      composerLanguageValues = { ...composerLanguageValues, [editLanguage]: value }
       draftValue = value
       closeComposer()
-      await saveTranslation()
+      await saveTranslation({ language: editLanguage, value })
       return
     }
     if (!newKey.trim()) {
@@ -4869,6 +4994,7 @@
     composerMode = 'create'
     composerArg = ''
     composerParent = null
+    composerLanguageValues = {}
     closeFloatingPanels()
   }
 
@@ -4893,7 +5019,9 @@
         argValues: { ...group.argValues }
       })),
       activeFormatGroupId,
-      manualOverride: useManualOverride
+      manualOverride: useManualOverride,
+      previewLanguage: activeComposerRenderLanguage,
+      languageValues: { ...composerLanguageValues }
     }
   }
 
@@ -4914,6 +5042,8 @@
     formatGroups = snapshot.formatGroups || []
     activeFormatGroupId = snapshot.activeFormatGroupId ?? formatGroups[0]?.id ?? null
     useManualOverride = snapshot.manualOverride
+    composerRenderLanguage = snapshot.previewLanguage || activeRenderLanguage
+    composerLanguageValues = snapshot.languageValues || {}
     closeFloatingPanels()
   }
 
@@ -7119,15 +7249,6 @@
     </section>
   {:else if tab === 'editor' || tab === 'formats'}
     <section class="layout focus-editor-layout" class:formats-layout={tab === 'formats'} class:table-browser-open={tableBrowserOpen} class:has-selection={!!selectedRow} style={layoutStyle}>
-      {#if tab === 'formats'}
-        <div class="tool-header formats-tool-header">
-          <div>
-            <h1>Build reusable formats</h1>
-            <p>Create templates once, test their arguments, and reuse them across localized strings.</p>
-          </div>
-          <button class="primary" on:click={startCreateKey} disabled={!workspace || !selectedTable}>New format</button>
-        </div>
-      {/if}
       <aside class="table-browser-pane" class:open={tableBrowserOpen}>
         <div class="pane-title">
           <span>{tab === 'formats' ? 'Format groups' : 'Tables'}</span>
@@ -7175,24 +7296,24 @@
       <button class="splitter table-browser-splitter" aria-label="Resize table pane" on:pointerdown={(event) => resizePane('left', event)}></button>
 
       <section class="grid-pane">
-        <div class="toolbar">
+        <div class="toolbar" class:without-language={tab === 'formats'}>
           <button class="table-browser-trigger" aria-expanded={tableBrowserOpen} on:click={() => (tableBrowserOpen = !tableBrowserOpen)}>
-            <span>{tab === 'formats' ? 'Format group' : 'Table'}</span>
+            <span>{tab === 'formats' ? 'Format groups' : 'Tables'}</span>
             <strong>{selectedTable || 'Choose'}</strong>
           </button>
+          <span class="count" aria-label={`${filteredRows.length} of ${rows.length} entries`}>{filteredRows.length}/{rows.length}</span>
           <input bind:this={rowSearchInput} aria-label={tab === 'formats' ? 'Search formats' : 'Search strings'} placeholder={tab === 'formats' ? 'Find a format' : 'Search rows'} bind:value={query} />
-          <label class="language-select language-picker">
-            <span>Language</span>
-            <select aria-label="Translation language" value={selectedLanguage} on:change={(event) => setSelectedLanguage(event.currentTarget.value)}>
-              {#each languages as language}
-                <option value={language}>{language}</option>
-              {/each}
-            </select>
-          </label>
-          <span class="count">{filteredRows.length}/{rows.length}</span>
           {#if tab !== 'formats'}
-            <button class="toolbar-action" on:click={startCreateKey} disabled={!workspace || !selectedTable}>New string</button>
+            <label class="language-select language-picker">
+              <span>Language</span>
+              <select aria-label="Translation language" value={selectedLanguage} on:change={(event) => setSelectedLanguage(event.currentTarget.value)}>
+                {#each languages as language}
+                  <option value={language}>{language}</option>
+                {/each}
+              </select>
+            </label>
           {/if}
+          <button class="toolbar-action" on:click={startCreateKey} disabled={!workspace || !selectedTable}>{tab === 'formats' ? 'New format' : 'New string'}</button>
         </div>
         <div class="grid" role="listbox" aria-label={tab === 'formats' ? 'Formats' : 'Localization strings'} tabindex="-1" on:keydown={handleArrowScopeKeydown}>
           {#each filteredRows as row}
@@ -7234,7 +7355,7 @@
           {#if selectedRow}
             <div class="row-actions">
               <em>{isFormatTable ? 'format' : languageShortName(selectedLanguage)}</em>
-              <button bind:this={editorContextTrigger} aria-haspopup="dialog" on:click={openEditorContext}>Context</button>
+              <button bind:this={editorContextTrigger} aria-haspopup="dialog" on:click={openEditorContext}>AI</button>
               <button on:click={startEditRow} disabled={!canEditText}>Edit</button>
               {#if !isFormatTable}
                 <button class="danger" on:click={deleteSelectedRow} disabled={!canEditStructure}>Delete</button>
@@ -7525,6 +7646,16 @@
                 <option value="ambiguous">Ambiguous</option>
               </select>
             </label>
+            <button
+              type="button"
+              class="review-expand-toggle"
+              class:active={reviewCellsExpanded}
+              aria-pressed={reviewCellsExpanded}
+              title={reviewCellsExpanded ? 'Return review cells to compact rows' : 'Show complete selectable text in every review cell'}
+              on:click={() => { reviewCellsExpanded = !reviewCellsExpanded }}
+            >
+              Expand cells
+            </button>
           </div>
         </div>
 
@@ -7572,6 +7703,7 @@
 
         <div
           class="language-change-grid"
+          class:expanded-cells={reviewCellsExpanded}
           style={`--language-columns: repeat(${Math.max(changeGridLanguages.length, 1)}, var(--change-language-column-width));`}
           bind:clientHeight={changeGridHeight}
           on:scroll={(event) => { changeGridScrollTop = event.currentTarget.scrollTop }}
@@ -7586,9 +7718,9 @@
           </div>
 
           {#if changeGridRows.length}
-          <div class="change-grid-virtual" style={`height: ${changeVirtualWindow.totalHeight}px`}>
-            <div class="change-grid-virtual-inner" style={`transform: translateY(${changeVirtualWindow.offset}px)`}>
-              {#each visibleChangeRows as row}
+          <div class="change-grid-virtual" class:expanded={reviewCellsExpanded} style={reviewCellsExpanded ? '' : `height: ${changeVirtualWindow.totalHeight}px`}>
+            <div class="change-grid-virtual-inner" class:expanded={reviewCellsExpanded} style={reviewCellsExpanded ? '' : `transform: translateY(${changeVirtualWindow.offset}px)`}>
+              {#each renderedChangeRows as row}
                 <div
                   class="change-language-grid-row"
                   class:active={activeDiffRow?.entry_uid === row.entry_uid}
@@ -7651,26 +7783,36 @@
                         <div class="draft-cell-values">
                           <div>
                             <span>Current</span>
-                            <pre>{changeGridCurrentValue(cell, draft, staleCell) || '-'}</pre>
+                            <div class="review-selectable-text" role="textbox" aria-label="Current value" aria-readonly="true" tabindex="0" on:pointerdown|stopPropagation on:click|stopPropagation on:keydown|stopPropagation>
+                              <pre>{changeGridCurrentValue(cell, draft, staleCell) || '-'}</pre>
+                            </div>
                           </div>
                           <div>
                             <span>Draft</span>
-                            <pre>{changeGridCellText(cell, draft) || '-'}</pre>
+                            <div class="review-selectable-text" role="textbox" aria-label="AI draft value" aria-readonly="true" tabindex="0" on:pointerdown|stopPropagation on:click|stopPropagation on:keydown|stopPropagation>
+                              <pre>{changeGridCellText(cell, draft) || '-'}</pre>
+                            </div>
                           </div>
                         </div>
                       {:else if cell.changed}
                         <div class="draft-cell-values">
                           <div>
                             <span>Before</span>
-                            <pre>{cell.old_value ?? cell.old_preview ?? '-'}</pre>
+                            <div class="review-selectable-text" role="textbox" aria-label="Value before change" aria-readonly="true" tabindex="0" on:pointerdown|stopPropagation on:click|stopPropagation on:keydown|stopPropagation>
+                              <pre>{cell.old_value ?? cell.old_preview ?? '-'}</pre>
+                            </div>
                           </div>
                           <div>
                             <span>Now</span>
-                            <pre>{changeGridCellText(cell, draft) || '-'}</pre>
+                            <div class="review-selectable-text" role="textbox" aria-label="Current value" aria-readonly="true" tabindex="0" on:pointerdown|stopPropagation on:click|stopPropagation on:keydown|stopPropagation>
+                              <pre>{changeGridCellText(cell, draft) || '-'}</pre>
+                            </div>
                           </div>
                         </div>
                       {:else}
-                        <pre>{changeGridCellText(cell, draft) || '-'}</pre>
+                        <div class="review-selectable-text" role="textbox" aria-label="Current value" aria-readonly="true" tabindex="0" on:pointerdown|stopPropagation on:click|stopPropagation on:keydown|stopPropagation>
+                          <pre>{changeGridCellText(cell, draft) || '-'}</pre>
+                        </div>
                       {/if}
                       {#if draft}
                         <small>{draft.model} · {draftConfidenceLabel(draft)} · {draftTokenLabel(draft)}</small>
@@ -8476,7 +8618,7 @@
         <div class="modal-header">
           <div>
             <h2 id="editor-context-title">{isFormatTable ? 'Format Context' : 'Translation Context'}</h2>
-            <p id="editor-context-description">{selectedTable}#{selectedRow.key} · {isFormatTable ? 'format' : selectedLanguage}</p>
+            <p id="editor-context-description">{selectedTable}#{selectedRow.key}{isFormatTable ? ' · format' : ''}</p>
           </div>
           <button on:click={closeEditorContext}>Close</button>
         </div>
@@ -8519,7 +8661,7 @@
               <div class="editor-context-section-heading ai-draft-section-heading">
                 <div>
                   <strong>AI draft</strong>
-                  <small>Generate and review a suggestion without leaving this string.</small>
+                  <small>Generate and review suggestions for every target language.</small>
                 </div>
                 <div class="ai-draft-toolbar">
                   <label class="ai-model-field">
@@ -8531,7 +8673,7 @@
                     </select>
                   </label>
                   <button on:click={showAiContext}>Preview context</button>
-                  <button class="primary" on:click={generateAiDraft} disabled={!canEditText || busy}>Generate draft</button>
+                  <button class="primary" on:click={generateAiDraft} disabled={!canEditText || busy}>Generate all languages</button>
                 </div>
               </div>
               {#if pendingCurrentDrafts.length}
@@ -8539,8 +8681,8 @@
                   {#each pendingCurrentDrafts as draft}
                     <div class="ai-draft">
                       <div class="ai-draft-heading">
-                        <strong>{draft.model}</strong>
-                        <small>{draft.created_at}</small>
+                        <strong>{draft.language}</strong>
+                        <small>{draft.model} · {draft.created_at}</small>
                       </div>
                       <div class="ai-draft-compare">
                         <div class="ai-draft-current">
@@ -8570,7 +8712,7 @@
                   {/each}
                 </div>
               {:else}
-                <div class="disabled-section">No pending AI draft for this language.</div>
+                <div class="disabled-section">No pending AI drafts for this key.</div>
               {/if}
               {#if aiContextPreview}
                 <details class="ai-context-preview">
@@ -8692,7 +8834,7 @@
         </div>
         <div class="create-panel">
           {#if composerMode === 'create'}
-            <div class="row-fields">
+            <div class="row-fields create-identity-fields">
               <label>
                 <span>Table</span>
                 <div class="combo create-table-picker" data-input-layer={createTablePickerOpen ? 'createTablePicker' : 'composer'} role="presentation" on:keydown={handleCreateTableKeydown} on:click|stopPropagation>
@@ -8720,18 +8862,12 @@
                 <span>Key</span>
                 <input bind:value={newKey} placeholder="new_key" />
               </label>
-              {#if !isFormatTable}
-                <label>
-                  <span>Id</span>
-                  <input bind:value={newId} placeholder="optional" />
-                </label>
-              {/if}
             </div>
           {:else if !isFormatTable && composerMode === 'row'}
-            <div class="row-fields">
+            <div class="row-fields compact-identity-fields">
               <label>
-                <span>Id</span>
-                <input bind:value={newId} placeholder="optional" />
+                <span>Key</span>
+                <input bind:value={draftKey} />
               </label>
             </div>
           {/if}
@@ -8741,7 +8877,7 @@
               <span>Rendered</span>
               <label class="language-select render-language-select">
                 <span>Preview language</span>
-                <select aria-label="Preview language" value={activeRenderLanguage} on:change={(event) => setRenderLanguage(event.currentTarget.value)}>
+                <select aria-label="Preview language" value={activeComposerRenderLanguage} on:change={(event) => setComposerRenderLanguage(event.currentTarget.value)}>
                   {#each renderLanguages as language}
                     <option value={language}>{language}</option>
                   {/each}
@@ -8852,7 +8988,12 @@
               <div class="issue ok">Ready to create.</div>
             {/if}
           {:else}
-            <textarea bind:value={newValue} on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })} placeholder="Type the source string for this key. Use @alias then Space to expand."></textarea>
+            <textarea
+              bind:value={newValue}
+              aria-label={composerMode === 'row' ? `Value for ${activeComposerRenderLanguage}` : 'Source value'}
+              on:keydown={(event) => handleReferenceAliasKeydown(event, async (value) => { newValue = value })}
+              placeholder={composerMode === 'row' ? `Type the value for ${activeComposerRenderLanguage}.` : 'Type the source string for this key. Use @alias then Space to expand.'}
+            ></textarea>
             <div class="field-label inline">Issue report</div>
             {#if newIssueReport.length}
               <div class="new-issue-report">
@@ -8866,7 +9007,7 @@
           {/if}
         </div>
         <div class="modal-actions">
-          <button class="primary" on:click={createKey}>{composerMode === 'create' ? 'Create key' : 'Save'}</button>
+          <button class="primary" on:click={createKey}>{composerMode === 'create' ? 'Create key' : composerMode === 'row' && !isFormatTable ? `Save ${languageShortName(activeComposerRenderLanguage)}` : 'Save'}</button>
           <button on:click={closeComposer}>Cancel</button>
         </div>
       </div>

@@ -158,7 +158,7 @@ pub fn build_ai_context_with_tokens(
     let entry = table
         .entries
         .get(row_key)
-        .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
+        .ok_or_else(|| WorkspaceError::Message(format!("key {table_key}#{row_key} not found")))?;
     let source = source_text(workspace, entry);
     let source_analysis = if entry.values.contains_key(&workspace.source_language) {
         token_cache.analysis_for_location_or_text(
@@ -341,7 +341,12 @@ pub fn accept_ai_draft(workspace: &mut Workspace, draft_id: &str) -> Result<AiAc
     let entry = table
         .entries
         .get(&draft.key)
-        .ok_or_else(|| WorkspaceError::Message(format!("key {} not found", draft.key)))?;
+        .ok_or_else(|| {
+            WorkspaceError::Message(format!(
+                "cannot accept AI draft {} for {}#{} ({}): the key no longer exists; discard this draft or regenerate it for the current key",
+                draft.draft_id, draft.table, draft.key, draft.language
+            ))
+        })?;
     let current_source_revision = source_revision_for_entry(workspace, table, entry);
     if current_source_revision != draft.source_revision {
         return Err(WorkspaceError::Message(
@@ -626,5 +631,35 @@ mod tests {
         assert!(diagnostics
             .iter()
             .any(|item| item.code == "ai_missing_placeholder"));
+    }
+
+    #[test]
+    fn accepting_orphaned_draft_identifies_full_row_and_recovery() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut ws = test_workspace(dir.path().to_path_buf());
+        let context = build_ai_context(&ws, "ui", "gain", "French(fr)").unwrap();
+        let draft = store_ai_draft(
+            &ws,
+            context,
+            AiSuggestion {
+                translated_text: "Gagnez {count} mana".to_string(),
+                notes: String::new(),
+                glossary_terms_used: vec![],
+                warnings: vec![],
+                confidence: 0.9,
+                preserved_syntax: vec!["{count}".to_string()],
+            },
+            "test",
+            "test-model",
+            None,
+        )
+        .unwrap();
+        ws.table_mut("ui").unwrap().entries.remove("gain");
+
+        let error = accept_ai_draft(&mut ws, &draft.draft_id).unwrap_err();
+        let message = error.to_string();
+        assert!(message.contains("ui#gain"));
+        assert!(message.contains("French(fr)"));
+        assert!(message.contains("discard this draft or regenerate"));
     }
 }

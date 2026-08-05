@@ -12,7 +12,7 @@
   export let onReview = () => {}
   export let onToggleCollapse = () => {}
 
-  const toolTabs = ['formats', 'references', 'json', 'sprites']
+  const toolTabs = ['editor', 'formats', 'references', 'json', 'sprites']
   $: toolsActive = toolTabs.includes(activeTab)
 
   function titleFor(label) {
@@ -33,10 +33,6 @@
       <Icon name="home" />
       <span>Overview</span>
     </button>
-    <button class:active={activeTab === 'editor'} aria-current={activeTab === 'editor' ? 'page' : undefined} title={titleFor(role === 'translator' ? 'Translate' : 'Strings')} disabled={!workspaceOpen} on:click={() => onNavigate('editor')}>
-      <Icon name="languages" />
-      <span>{role === 'translator' ? 'Translate' : 'Strings'}</span>
-    </button>
     <button class:active={activeTab === 'issues'} aria-current={activeTab === 'issues' ? 'page' : undefined} title={titleFor('Quality')} disabled={!workspaceOpen} on:click={() => onNavigate('issues')}>
       <Icon name="quality" />
       <span>Quality</span>
@@ -55,6 +51,9 @@
         <Icon name="chevron-down" size={13} />
       </summary>
       <div class="rail-tool-list" aria-label="Workspace tools">
+        <button class:active={activeTab === 'editor'} aria-current={activeTab === 'editor' ? 'page' : undefined} disabled={!workspaceOpen} on:click={() => onNavigate('editor')}>
+          <Icon name="languages" /><span>Translation</span>
+        </button>
         {#if role === 'developer'}
           <button class:active={activeTab === 'formats'} aria-current={activeTab === 'formats' ? 'page' : undefined} disabled={!workspaceOpen} on:click={() => onNavigate('formats')}>
             <Icon name="formats" /><span>Formats</span>
