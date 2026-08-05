@@ -55,6 +55,9 @@
     <path d="M5.5 2.5v11M8.5 6 10.5 8l-2 2" />
   {:else if name === 'formats'}
     <path d="M3 2.5h10v11H3zM5.5 5.25h5M5.5 8h3.5M5.5 10.75h4.25" />
+  {:else if name === 'file'}
+    <path d="M4 2.25h5l3 3v8.5H4z" />
+    <path d="M9 2.25v3h3M6 8h4M6 10.5h4" />
   {:else if name === 'references'}
     <path d="M6.5 5.25 8.25 3.5a2.5 2.5 0 0 1 3.5 3.5L10 8.75M9.5 10.75 7.75 12.5A2.5 2.5 0 0 1 4.25 9L6 7.25M6 10l4-4" />
   {:else if name === 'json'}

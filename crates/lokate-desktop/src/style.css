@@ -11632,6 +11632,165 @@ main button.review-expand-toggle[aria-pressed='true']:hover:not(:disabled) {
   }
 }
 
+/* External CSV editing -------------------------------------------------
+   The handoff stays inside the existing workbench chrome: launch belongs to
+   the active table toolbar, while the temporary read-only state owns the
+   contextual-action slot in the top bar. */
+.focus-editor-layout .toolbar > .toolbar-actions {
+  grid-area: action;
+  display: flex;
+  min-width: 0;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.open-csv-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.external-csv-status {
+  display: flex;
+  min-width: 0;
+  max-width: min(720px, 58vw);
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 3px;
+  border: 1px solid var(--precision-divider-strong);
+  border-radius: 6px;
+  background: var(--surface-raised, var(--button-bg));
+  color: var(--text);
+}
+
+.external-csv-status-file {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 170px;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 6px;
+}
+
+.external-csv-status-file > span {
+  display: grid;
+  min-width: 0;
+}
+
+.external-csv-status-file small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--type-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.external-csv-status-file strong {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.external-csv-status-error {
+  overflow: hidden;
+  max-width: 190px;
+  padding: 4px 7px;
+  border: 1px solid color-mix(in srgb, var(--danger) 42%, var(--precision-divider));
+  border-radius: 5px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: var(--type-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.external-csv-status > button {
+  min-height: 26px;
+  white-space: nowrap;
+}
+
+.external-csv-decision {
+  width: min(560px, calc(100vw - 32px));
+}
+
+.external-csv-decision-copy {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--precision-divider);
+  border-radius: 8px;
+  background: var(--field-bg);
+}
+
+.external-csv-decision-copy p {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--text);
+}
+
+.external-csv-decision-actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .external-csv-status {
+    max-width: none;
+    flex: 1 1 auto;
+  }
+
+  .external-csv-status-error {
+    max-width: 110px;
+  }
+}
+
+@media (max-width: 720px) {
+  .external-csv-status-file {
+    flex-basis: 80px;
+  }
+
+  .external-csv-status-file > .icon {
+    display: none;
+  }
+
+  .external-csv-status-error {
+    max-width: 88px;
+  }
+
+  .external-csv-status > button {
+    padding-inline: 8px;
+  }
+
+  .external-csv-finish {
+    max-width: 124px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 520px) {
+  .focus-editor-layout .toolbar > .toolbar-actions {
+    width: 100%;
+  }
+
+  .focus-editor-layout .toolbar > .toolbar-actions > button {
+    flex: 1 1 0;
+  }
+
+  .external-csv-status-file {
+    display: none;
+  }
+
+  .external-csv-status {
+    justify-content: flex-end;
+  }
+}
+
 /* Workspace switching -------------------------------------------------- */
 .workspace-actions-menu {
   width: min(300px, calc(100vw - 16px));

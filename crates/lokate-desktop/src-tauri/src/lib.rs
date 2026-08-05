@@ -54,6 +54,19 @@ struct OpenWorkspaceResult {
     validation: DiagnosticReport,
 }
 
+#[derive(Debug, Clone, Serialize)]
+struct ExternalCsvEditSession {
+    table: String,
+    relative_path: String,
+    file_name: String,
+}
+
+#[derive(Debug, Serialize)]
+struct ExternalCsvReloadResult {
+    workspace: OpenWorkspaceResult,
+    session: ExternalCsvEditSession,
+}
+
 #[derive(Debug, Serialize)]
 struct InspectRowResult {
     row: RowDetail,
@@ -109,6 +122,7 @@ struct JsonFileEntry {
 struct WorkspaceSessionStore {
     sessions: Mutex<BTreeMap<PathBuf, WorkspaceSession>>,
     undo_sessions: Mutex<BTreeMap<PathBuf, UndoSession>>,
+    external_csv_edits: Mutex<BTreeMap<PathBuf, ExternalCsvEditSession>>,
 }
 
 struct WorkspaceSession {
@@ -685,19 +699,38 @@ fn undo_affected_items(changes: &[UndoChange]) -> Vec<UndoAffectedItem> {
 }
 
 fn with_workspace<R>(
-    store: &State<'_, WorkspaceSessionStore>,
+    store: &WorkspaceSessionStore,
     path: &str,
     f: impl FnOnce(&mut WorkspaceSession) -> Result<R, String>,
 ) -> Result<R, String> {
     let root = normalize_workspace_root(path);
-    let dependency_snapshot = workspace_dependency_snapshot(&root)?;
+    let is_frozen = store
+        .external_csv_edits
+        .lock()
+        .map_err(|err| err.to_string())?
+        .contains_key(&root);
+    let dependency_snapshot = if is_frozen {
+        None
+    } else {
+        Some(workspace_dependency_snapshot(&root)?)
+    };
     let mut sessions = store.sessions.lock().map_err(|err| err.to_string())?;
-    let needs_refresh = sessions
-        .get(&root)
-        .map(|session| session.dependency_snapshot != dependency_snapshot)
-        .unwrap_or(true);
+    let needs_refresh = if is_frozen {
+        !sessions.contains_key(&root)
+    } else {
+        sessions
+            .get(&root)
+            .map(|session| Some(&session.dependency_snapshot) != dependency_snapshot.as_ref())
+            .unwrap_or(true)
+    };
     if needs_refresh {
-        let session = load_workspace_session(root.clone(), dependency_snapshot)?;
+        if is_frozen {
+            return Err("The frozen workspace session is unavailable. Close and reopen Lokate to reload the CSV safely.".to_string());
+        }
+        let session = load_workspace_session(
+            root.clone(),
+            dependency_snapshot.expect("non-frozen workspace has a dependency snapshot"),
+        )?;
         sessions.insert(root.clone(), session);
     }
     let session = sessions
@@ -707,11 +740,56 @@ fn with_workspace<R>(
     f(session)
 }
 
+fn ensure_workspace_writable(store: &WorkspaceSessionStore, path: &str) -> Result<(), String> {
+    let root = normalize_workspace_root(path);
+    if store
+        .external_csv_edits
+        .lock()
+        .map_err(|err| err.to_string())?
+        .contains_key(&root)
+    {
+        return Err(
+            "This workspace is read-only while its CSV is open externally. Close the CSV and reload it in Lokate before making changes."
+                .to_string(),
+        );
+    }
+    Ok(())
+}
+
+fn ensure_workspace_can_open(store: &WorkspaceSessionStore, path: &str) -> Result<(), String> {
+    let requested_root = normalize_workspace_root(path);
+    let edits = store
+        .external_csv_edits
+        .lock()
+        .map_err(|err| err.to_string())?;
+    if edits.keys().any(|root| root != &requested_root) {
+        return Err("Finish external CSV editing before switching workspaces.".to_string());
+    }
+    Ok(())
+}
+
 fn workspace_for_mutation(
     store: &State<'_, WorkspaceSessionStore>,
     path: &str,
 ) -> Result<Workspace, String> {
+    ensure_workspace_writable(store, path)?;
     with_workspace(store, path, |session| Ok(session.workspace.clone()))
+}
+
+fn workspace_result(session: &mut WorkspaceSession) -> Result<OpenWorkspaceResult, String> {
+    session
+        .workspace
+        .init_metadata_dirs()
+        .map_err(|err| err.to_string())?;
+    LokateDb::open(&session.root).map_err(|err| err.to_string())?;
+    Ok(OpenWorkspaceResult {
+        path: session.root.display().to_string(),
+        languages: session.workspace.languages.clone(),
+        source_language: session.workspace.source_language.clone(),
+        tables: session.workspace.list_tables(),
+        styles: session.workspace.styles.clone(),
+        validation: session.workspace.load_report.clone(),
+    })
 }
 
 fn refresh_session(store: &State<'_, WorkspaceSessionStore>, path: &str, scope: RefreshScope) {
@@ -1731,21 +1809,8 @@ fn open_workspace(
     state: State<'_, WorkspaceSessionStore>,
     path: String,
 ) -> Result<OpenWorkspaceResult, String> {
-    with_workspace(&state, &path, |session| {
-        session
-            .workspace
-            .init_metadata_dirs()
-            .map_err(|err| err.to_string())?;
-        LokateDb::open(&session.root).map_err(|err| err.to_string())?;
-        Ok(OpenWorkspaceResult {
-            path: session.root.display().to_string(),
-            languages: session.workspace.languages.clone(),
-            source_language: session.workspace.source_language.clone(),
-            tables: session.workspace.list_tables(),
-            styles: session.workspace.styles.clone(),
-            validation: session.workspace.load_report.clone(),
-        })
-    })
+    ensure_workspace_can_open(&state, &path)?;
+    with_workspace(&state, &path, workspace_result)
 }
 
 #[tauri::command]
@@ -1977,6 +2042,7 @@ fn save_json_file(
     key: String,
     value: Value,
 ) -> Result<String, String> {
+    ensure_workspace_writable(&state, &path)?;
     let (root, relative_path, before) = with_workspace(&state, &path, |session| {
         let reference = session
             .workspace
@@ -2024,6 +2090,7 @@ fn save_styles(
     path: String,
     styles: BTreeMap<String, BTreeMap<String, StyleEntry>>,
 ) -> Result<String, String> {
+    ensure_workspace_writable(&state, &path)?;
     let before = with_workspace(&state, &path, |session| {
         serde_json::to_value(&session.workspace.styles).map_err(|err| err.to_string())
     })?;
@@ -2079,6 +2146,7 @@ fn save_reference_aliases(
     path: String,
     aliases: Vec<ReferenceAlias>,
 ) -> Result<String, String> {
+    ensure_workspace_writable(&state, &path)?;
     let root = normalize_workspace_root(&path);
     let alias_path = reference_aliases_path(&root);
     let before = std::fs::read_to_string(&alias_path).unwrap_or_default();
@@ -2154,6 +2222,7 @@ fn undo_begin_group(
     label: String,
     origin: Option<String>,
 ) -> Result<UndoStatus, String> {
+    ensure_workspace_writable(&state, &path)?;
     let root = normalize_workspace_root(&path);
     {
         let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
@@ -2177,6 +2246,7 @@ fn undo_end_group(
     state: State<'_, WorkspaceSessionStore>,
     path: String,
 ) -> Result<UndoStatus, String> {
+    ensure_workspace_writable(&state, &path)?;
     let root = normalize_workspace_root(&path);
     let mut had_group = false;
     {
@@ -2207,6 +2277,7 @@ fn undo_cancel_group(
     state: State<'_, WorkspaceSessionStore>,
     path: String,
 ) -> Result<UndoStatus, String> {
+    ensure_workspace_writable(&state, &path)?;
     let root = normalize_workspace_root(&path);
     {
         let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
@@ -2222,6 +2293,7 @@ fn undo_last(
     state: State<'_, WorkspaceSessionStore>,
     path: String,
 ) -> Result<UndoCommandResult, String> {
+    ensure_workspace_writable(&state, &path)?;
     let root = normalize_workspace_root(&path);
     let transaction = {
         let sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
@@ -2256,6 +2328,7 @@ fn redo_last(
     state: State<'_, WorkspaceSessionStore>,
     path: String,
 ) -> Result<UndoCommandResult, String> {
+    ensure_workspace_writable(&state, &path)?;
     let root = normalize_workspace_root(&path);
     let transaction = {
         let sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
@@ -2292,6 +2365,7 @@ fn generate_workspace(
     path: String,
     ignore_errors: Option<bool>,
 ) -> Result<GenerateResult, String> {
+    ensure_workspace_writable(&state, &path)?;
     with_workspace(&state, &path, |session| {
         let validation = session_validation(session);
         let result = core_generate_workspace_with_validation_report(
@@ -2496,6 +2570,159 @@ fn open_source_in_explorer(path: String, file_path: String) -> Result<(), String
     Ok(())
 }
 
+fn configured_external_csv_path(root: &Path, relative_path: &str) -> Result<PathBuf, String> {
+    let relative = Path::new(relative_path);
+    if relative
+        .extension()
+        .and_then(|value| value.to_str())
+        .map(|value| value.eq_ignore_ascii_case("csv"))
+        != Some(true)
+    {
+        return Err(format!("{} is not a CSV source file.", relative_path));
+    }
+    let canonical_root = std::fs::canonicalize(root)
+        .map_err(|err| format!("Could not resolve workspace {}: {err}", root.display()))?;
+    let full_path = std::fs::canonicalize(root.join(relative))
+        .map_err(|err| format!("Could not open {}: {err}", relative_path))?;
+    if !full_path.starts_with(&canonical_root) {
+        return Err(format!(
+            "Refusing to open CSV outside workspace: {}",
+            full_path.display()
+        ));
+    }
+    if !full_path.is_file() {
+        return Err(format!("CSV source is not a file: {}", full_path.display()));
+    }
+    Ok(full_path)
+}
+
+fn launch_external_csv(root: &Path, edit: &ExternalCsvEditSession) -> Result<(), String> {
+    let full_path = configured_external_csv_path(root, &edit.relative_path)?;
+    tauri_plugin_opener::open_path(&full_path, None::<&str>)
+        .map_err(|err| format!("Could not open {}: {err}", edit.relative_path))
+}
+
+#[tauri::command]
+fn start_external_csv_edit(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+) -> Result<ExternalCsvEditSession, String> {
+    ensure_workspace_writable(&state, &path)?;
+    let root = normalize_workspace_root(&path);
+    let edit = with_workspace(&state, &path, |session| {
+        let summary = session
+            .workspace
+            .list_tables()
+            .into_iter()
+            .find(|candidate| candidate.key == table)
+            .ok_or_else(|| format!("Table {table} was not found in this workspace."))?;
+        if !summary.is_translator && !summary.is_format {
+            return Err(format!(
+                "Table {table} is not a Translation or Formats source."
+            ));
+        }
+        let relative_path = summary
+            .path
+            .filter(|value| !value.trim().is_empty())
+            .ok_or_else(|| format!("Table {table} has no configured source CSV."))?;
+        let full_path = configured_external_csv_path(&session.root, &relative_path)?;
+        Ok(ExternalCsvEditSession {
+            table: table.clone(),
+            relative_path,
+            file_name: full_path
+                .file_name()
+                .and_then(|value| value.to_str())
+                .unwrap_or("CSV source")
+                .to_string(),
+        })
+    })?;
+    launch_external_csv(&root, &edit)?;
+    let mut edits = state
+        .external_csv_edits
+        .lock()
+        .map_err(|err| err.to_string())?;
+    if edits.contains_key(&root) {
+        return Err("An external CSV edit is already active for this workspace.".to_string());
+    }
+    edits.insert(root, edit.clone());
+    Ok(edit)
+}
+
+#[tauri::command]
+fn get_external_csv_edit(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<Option<ExternalCsvEditSession>, String> {
+    let root = normalize_workspace_root(&path);
+    state
+        .external_csv_edits
+        .lock()
+        .map_err(|err| err.to_string())
+        .map(|edits| edits.get(&root).cloned())
+}
+
+#[tauri::command]
+fn reopen_external_csv_edit(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<ExternalCsvEditSession, String> {
+    let root = normalize_workspace_root(&path);
+    let edit = state
+        .external_csv_edits
+        .lock()
+        .map_err(|err| err.to_string())?
+        .get(&root)
+        .cloned()
+        .ok_or_else(|| "No external CSV edit is active for this workspace.".to_string())?;
+    launch_external_csv(&root, &edit)?;
+    Ok(edit)
+}
+
+#[tauri::command]
+fn finish_external_csv_edit(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<ExternalCsvReloadResult, String> {
+    finish_external_csv_edit_inner(&state, &path)
+}
+
+fn finish_external_csv_edit_inner(
+    state: &WorkspaceSessionStore,
+    path: &str,
+) -> Result<ExternalCsvReloadResult, String> {
+    let root = normalize_workspace_root(path);
+    let edit = state
+        .external_csv_edits
+        .lock()
+        .map_err(|err| err.to_string())?
+        .get(&root)
+        .cloned()
+        .ok_or_else(|| "No external CSV edit is active for this workspace.".to_string())?;
+    let dependency_snapshot = workspace_dependency_snapshot(&root)?;
+    let mut refreshed = load_workspace_session(root.clone(), dependency_snapshot)?;
+    let workspace = workspace_result(&mut refreshed)?;
+    state
+        .sessions
+        .lock()
+        .map_err(|err| err.to_string())?
+        .insert(root.clone(), refreshed);
+    state
+        .undo_sessions
+        .lock()
+        .map_err(|err| err.to_string())?
+        .remove(&root);
+    state
+        .external_csv_edits
+        .lock()
+        .map_err(|err| err.to_string())?
+        .remove(&root);
+    Ok(ExternalCsvReloadResult {
+        workspace,
+        session: edit,
+    })
+}
+
 #[tauri::command]
 fn export_translator_package(
     state: State<'_, WorkspaceSessionStore>,
@@ -2534,6 +2761,7 @@ fn merge_translator_packages(
     path: String,
     packages_dir: String,
 ) -> Result<MergePackagesResult, String> {
+    ensure_workspace_writable(&state, &path)?;
     let package_dirs =
         discover_package_dirs(Path::new(&packages_dir)).map_err(|err| err.to_string())?;
     let mut imported = Vec::new();
@@ -2580,7 +2808,12 @@ fn get_workflow(
 }
 
 #[tauri::command]
-fn set_workflow(path: String, workflow: RowWorkflow) -> Result<(), String> {
+fn set_workflow(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    workflow: RowWorkflow,
+) -> Result<(), String> {
+    ensure_workspace_writable(&state, &path)?;
     let db = LokateDb::open(path).map_err(|err| err.to_string())?;
     db.set_row_workflow(&workflow)
         .map_err(|err| err.to_string())
@@ -2591,6 +2824,7 @@ fn history_init(
     state: State<'_, WorkspaceSessionStore>,
     path: String,
 ) -> Result<HistoryInitResult, String> {
+    ensure_workspace_writable(&state, &path)?;
     let result = with_workspace(&state, &path, |session| {
         core_init_history(&session.workspace).map_err(|err| err.to_string())
     })?;
@@ -2622,6 +2856,7 @@ fn create_release(
     version: String,
     note: Option<String>,
 ) -> Result<ReleaseCreateResult, String> {
+    ensure_workspace_writable(&state, &path)?;
     with_workspace(&state, &path, |session| {
         core_create_release(&session.workspace, &version, note.as_deref())
             .map_err(|err| err.to_string())
@@ -2724,6 +2959,7 @@ fn changes_reconcile(
     mode: String,
     cells: Vec<ChangesReconcileCell>,
 ) -> Result<ChangesReconcileResult, String> {
+    ensure_workspace_writable(&state, &path)?;
     let result = with_workspace(&state, &path, |session| {
         core_reconcile_changes(&session.workspace, &mode, &cells).map_err(|err| err.to_string())
     })?;
@@ -2789,6 +3025,7 @@ fn ai_suggest(
     language: String,
     model: Option<String>,
 ) -> Result<AiDraft, String> {
+    ensure_workspace_writable(&state, &path)?;
     let (workspace, context) = with_workspace(&state, &path, |session| {
         let start = Instant::now();
         let context = core_build_ai_context_with_tokens(
@@ -2835,6 +3072,7 @@ fn ai_suggest(
             )
         }
     };
+    ensure_workspace_writable(&state, &path)?;
     core_store_ai_draft(
         &workspace,
         context,
@@ -2854,6 +3092,7 @@ fn ai_suggest_batch(
     cells: Vec<AiSuggestBatchCell>,
     model: Option<String>,
 ) -> Result<AiDraftBatchCommandResult, String> {
+    ensure_workspace_writable(&state, &path)?;
     if cells.is_empty() {
         return Ok(AiDraftBatchCommandResult {
             drafts: Vec::new(),
@@ -2957,6 +3196,7 @@ fn ai_suggest_batch(
             context_by_id.len()
         ));
     }
+    ensure_workspace_writable(&state, &path)?;
     let mut drafts = Vec::new();
     for (suggestion, token_usage) in suggestions {
         let context = context_by_id
@@ -3047,6 +3287,7 @@ fn ai_reject(
     draft_id: String,
     note: Option<String>,
 ) -> Result<AiDraft, String> {
+    ensure_workspace_writable(&state, &path)?;
     with_workspace(&state, &path, |session| {
         core_reject_ai_draft(&session.workspace, &draft_id, note.as_deref())
             .map_err(|err| err.to_string())
@@ -3073,6 +3314,7 @@ fn save_glossary(
     path: String,
     glossary: Glossary,
 ) -> Result<(), String> {
+    ensure_workspace_writable(&state, &path)?;
     let before = with_workspace(&state, &path, |session| {
         let glossary = core_load_glossary(&session.workspace).map_err(|err| err.to_string())?;
         serde_json::to_value(&glossary).map_err(|err| err.to_string())
@@ -3101,10 +3343,14 @@ fn save_glossary(
 }
 
 #[tauri::command]
-fn get_game_context(path: String) -> Result<String, String> {
-    let root = PathBuf::from(path);
+fn get_game_context(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<String, String> {
+    let root = PathBuf::from(&path);
     let context_path = root.join(".lokate").join("ai").join("game_context.md");
     if !context_path.exists() {
+        ensure_workspace_writable(&state, &path)?;
         std::fs::create_dir_all(root.join(".lokate").join("ai")).map_err(|err| err.to_string())?;
         atomic_write(
             &context_path,
@@ -3121,6 +3367,7 @@ fn save_game_context(
     path: String,
     text: String,
 ) -> Result<(), String> {
+    ensure_workspace_writable(&state, &path)?;
     let root = PathBuf::from(&path);
     std::fs::create_dir_all(root.join(".lokate").join("ai")).map_err(|err| err.to_string())?;
     let context_path = root.join(".lokate").join("ai").join("game_context.md");
@@ -3294,7 +3541,12 @@ fn get_app_settings(path: String) -> Result<AppSettings, String> {
 }
 
 #[tauri::command]
-fn save_app_settings(path: String, settings: AppSettings) -> Result<(), String> {
+fn save_app_settings(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    settings: AppSettings,
+) -> Result<(), String> {
+    ensure_workspace_writable(&state, &path)?;
     let root = PathBuf::from(path);
     std::fs::create_dir_all(root.join(".lokate").join("ai")).map_err(|err| err.to_string())?;
     let normalized = AppSettings {
@@ -3487,6 +3739,10 @@ pub fn run() {
             delete_row,
             duplicate_row,
             open_source_in_explorer,
+            start_external_csv_edit,
+            get_external_csv_edit,
+            reopen_external_csv_edit,
+            finish_external_csv_edit,
             export_translator_package,
             import_translator_package,
             merge_translator_packages,
@@ -3529,6 +3785,187 @@ pub fn run() {
 #[cfg(test)]
 mod undo_tests {
     use super::*;
+
+    fn write_external_csv_workspace(root: &Path, target: &str) {
+        std::fs::create_dir_all(root).unwrap();
+        std::fs::write(
+            root.join("language.json"),
+            b"[\"English(en)\",\"French(fr)\"]",
+        )
+        .unwrap();
+        std::fs::write(
+            root.join("loc.json"),
+            b"[{\"key\":\"ui\",\"path\":\"ui.csv\",\"istranslator\":true}]",
+        )
+        .unwrap();
+        std::fs::write(root.join("ref.json"), b"[]").unwrap();
+        std::fs::write(root.join("style.json"), b"{}").unwrap();
+        std::fs::write(
+            root.join("ui.csv"),
+            format!("Key,Id,English(en),French(fr)\nhello,1,Hello,{target}\n"),
+        )
+        .unwrap();
+    }
+
+    fn test_external_edit(table: &str) -> ExternalCsvEditSession {
+        ExternalCsvEditSession {
+            table: table.to_string(),
+            relative_path: "ui.csv".to_string(),
+            file_name: "ui.csv".to_string(),
+        }
+    }
+
+    #[test]
+    fn external_csv_session_uses_stable_wire_fields() {
+        let value = serde_json::to_value(ExternalCsvEditSession {
+            table: "ui".to_string(),
+            relative_path: "translator/UI.csv".to_string(),
+            file_name: "UI.csv".to_string(),
+        })
+        .unwrap();
+        assert_eq!(value["table"], "ui");
+        assert_eq!(value["relative_path"], "translator/UI.csv");
+        assert_eq!(value["file_name"], "UI.csv");
+    }
+
+    #[test]
+    fn external_csv_lock_rejects_workspace_mutations() {
+        let store = WorkspaceSessionStore::default();
+        let root = normalize_workspace_root("C:/test/lokate-external-lock");
+        store.external_csv_edits.lock().unwrap().insert(
+            root,
+            ExternalCsvEditSession {
+                table: "ui".to_string(),
+                relative_path: "ui.csv".to_string(),
+                file_name: "ui.csv".to_string(),
+            },
+        );
+        let error = ensure_workspace_writable(&store, "C:/test/lokate-external-lock")
+            .expect_err("locked workspace must reject writes");
+        assert!(error.contains("read-only"));
+    }
+
+    #[test]
+    fn configured_external_csv_stays_inside_workspace() {
+        let base = std::env::temp_dir().join(format!("lokate-external-csv-{}", new_undo_id()));
+        let root = base.join("workspace");
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(root.join("valid.CSV"), b"Key,English(en)\nhello,Hello\n").unwrap();
+        std::fs::write(base.join("outside.csv"), b"Key,English(en)\nnope,Nope\n").unwrap();
+
+        let resolved = configured_external_csv_path(&root, "valid.CSV").unwrap();
+        assert!(resolved.ends_with("valid.CSV"));
+        let error = configured_external_csv_path(&root, "../outside.csv")
+            .expect_err("CSV outside the workspace must be rejected");
+        assert!(error.contains("outside workspace"));
+
+        std::fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn frozen_workspace_ignores_external_freshness_changes() {
+        let root = std::env::temp_dir().join(format!("lokate-frozen-csv-{}", new_undo_id()));
+        write_external_csv_workspace(&root, "Bonjour");
+        let store = WorkspaceSessionStore::default();
+        let path = root.display().to_string();
+        let initial = with_workspace(&store, &path, |session| {
+            Ok(session.workspace.get_row("ui", "hello").unwrap())
+        })
+        .unwrap();
+        assert_eq!(initial.values["French(fr)"], "Bonjour");
+
+        store
+            .external_csv_edits
+            .lock()
+            .unwrap()
+            .insert(normalize_workspace_root(&path), test_external_edit("ui"));
+        write_external_csv_workspace(&root, "Salut");
+
+        let frozen = with_workspace(&store, &path, |session| {
+            Ok(session.workspace.get_row("ui", "hello").unwrap())
+        })
+        .unwrap();
+        assert_eq!(frozen.values["French(fr)"], "Bonjour");
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn successful_external_reload_replaces_workspace_and_clears_lock_and_undo() {
+        let root = std::env::temp_dir().join(format!("lokate-reload-csv-{}", new_undo_id()));
+        write_external_csv_workspace(&root, "Bonjour");
+        let store = WorkspaceSessionStore::default();
+        let path = root.display().to_string();
+        with_workspace(&store, &path, |_| Ok(())).unwrap();
+        let normalized = normalize_workspace_root(&path);
+        store
+            .external_csv_edits
+            .lock()
+            .unwrap()
+            .insert(normalized.clone(), test_external_edit("ui"));
+        store
+            .undo_sessions
+            .lock()
+            .unwrap()
+            .insert(normalized.clone(), UndoSession::default());
+        write_external_csv_workspace(&root, "Salut");
+
+        let result = finish_external_csv_edit_inner(&store, &path).unwrap();
+        assert_eq!(result.session.relative_path, "ui.csv");
+        assert!(!store
+            .external_csv_edits
+            .lock()
+            .unwrap()
+            .contains_key(&normalized));
+        assert!(!store
+            .undo_sessions
+            .lock()
+            .unwrap()
+            .contains_key(&normalized));
+        let refreshed = with_workspace(&store, &path, |session| {
+            Ok(session.workspace.get_row("ui", "hello").unwrap())
+        })
+        .unwrap();
+        assert_eq!(refreshed.values["French(fr)"], "Salut");
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn failed_external_reload_keeps_frozen_workspace_and_lock_for_recovery() {
+        let root = std::env::temp_dir().join(format!("lokate-recover-csv-{}", new_undo_id()));
+        write_external_csv_workspace(&root, "Bonjour");
+        let store = WorkspaceSessionStore::default();
+        let path = root.display().to_string();
+        with_workspace(&store, &path, |_| Ok(())).unwrap();
+        let normalized = normalize_workspace_root(&path);
+        store
+            .external_csv_edits
+            .lock()
+            .unwrap()
+            .insert(normalized.clone(), test_external_edit("ui"));
+        std::fs::remove_file(root.join("ui.csv")).unwrap();
+
+        finish_external_csv_edit_inner(&store, &path)
+            .expect_err("a missing CSV must not end the external edit session");
+        assert!(store
+            .external_csv_edits
+            .lock()
+            .unwrap()
+            .contains_key(&normalized));
+        let frozen = with_workspace(&store, &path, |session| {
+            Ok(session.workspace.get_row("ui", "hello").unwrap())
+        })
+        .unwrap();
+        assert_eq!(frozen.values["French(fr)"], "Bonjour");
+
+        write_external_csv_workspace(&root, "Recovered");
+        finish_external_csv_edit_inner(&store, &path).unwrap();
+        assert!(!store
+            .external_csv_edits
+            .lock()
+            .unwrap()
+            .contains_key(&normalized));
+        std::fs::remove_dir_all(root).unwrap();
+    }
 
     #[test]
     fn ai_provider_settings_use_stable_wire_names() {

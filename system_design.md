@@ -88,6 +88,10 @@ of loading the workspace from disk for every command.
 - External edits are detected with file existence, length, and modified-time
   snapshots on session access. Full content fingerprints are recomputed only
   when reading or writing persistent derived caches.
+- An explicit external CSV edit temporarily overrides normal freshness: the
+  process-scoped workspace lock serves reads from the frozen session and rejects
+  workspace writes until the user completes a forced reload. Completion replaces
+  the whole session and clears undo state only after canonical files parse.
 
 Refresh scopes:
 
