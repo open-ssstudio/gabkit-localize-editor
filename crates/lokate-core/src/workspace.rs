@@ -136,6 +136,7 @@ pub struct RowSummary {
     pub id: String,
     pub source: String,
     pub target: Option<String>,
+    pub missing_languages: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -291,6 +292,17 @@ impl Workspace {
                     .or_else(|| entry.format.clone())
                     .unwrap_or_default(),
                 target: target_language.and_then(|lang| entry.values.get(lang).cloned()),
+                missing_languages: table
+                    .languages
+                    .iter()
+                    .filter(|language| {
+                        entry
+                            .values
+                            .get(*language)
+                            .map_or(true, |value| value.trim().is_empty())
+                    })
+                    .cloned()
+                    .collect(),
             })
             .collect();
         Ok(rows)
@@ -1108,6 +1120,59 @@ mod tests {
                 .and_then(|entry| entry.values.get("English(en)"))
                 .map(String::as_str),
             Some("Water")
+        );
+    }
+
+    #[test]
+    fn row_summaries_report_every_missing_language() {
+        let languages = vec![
+            "English(en)".to_string(),
+            "French(fr)".to_string(),
+            "Japanese(ja)".to_string(),
+        ];
+        let workspace = Workspace {
+            root: PathBuf::new(),
+            languages: languages.clone(),
+            source_language: "English(en)".to_string(),
+            locs: Vec::new(),
+            refs: Vec::new(),
+            styles: BTreeMap::new(),
+            json_sources: BTreeMap::new(),
+            tables: BTreeMap::from([(
+                "ui".to_string(),
+                StringTable {
+                    key: "ui".to_string(),
+                    path: Some("ui.csv".to_string()),
+                    output: None,
+                    keyword: None,
+                    is_translator: true,
+                    is_resource: false,
+                    stylize: false,
+                    style: None,
+                    languages,
+                    entries: BTreeMap::from([(
+                        "play".to_string(),
+                        StringEntry {
+                            key: "play".to_string(),
+                            id: "1".to_string(),
+                            values: BTreeMap::from([
+                                ("English(en)".to_string(), "Play".to_string()),
+                                ("French(fr)".to_string(), "  ".to_string()),
+                            ]),
+                            format: None,
+                        },
+                    )]),
+                    order: vec!["play".to_string()],
+                },
+            )]),
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        };
+
+        let rows = workspace.list_rows("ui", Some("French(fr)")).unwrap();
+        assert_eq!(
+            rows[0].missing_languages,
+            vec!["French(fr)".to_string(), "Japanese(ja)".to_string()]
         );
     }
 }

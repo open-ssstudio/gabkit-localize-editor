@@ -100,6 +100,14 @@
   let rowsTable = ''
   let rowInspectToken = 0
   let selectedRow = null
+  let selectedStringRowIds = {}
+  let rowSelectionContext = ''
+  let lastStringSelectionKey = ''
+  let stringSelectionDrag = null
+  let suppressStringSelectionClick = false
+  let stringRowFilter = 'all'
+  let bulkLanguageScope = ''
+  let bulkContextPreview = ''
   let draftKey = ''
   let draftId = ''
   let draftValue = ''
@@ -372,7 +380,51 @@
     || draftId !== (selectedRow.id || '')
     || draftValue !== editableValue
   )
-  $: filteredRows = fuzzyFilter(rowSearchItems, query, 400)
+  $: sessionChangedStringRowIds = new Set(
+    undoHistoryItems
+      .filter((item) => item.state === 'undoable')
+      .flatMap((item) => item.transaction?.affected || [])
+      .filter((item) => item.kind === 'row'
+        && item.table === selectedTable
+        && (item.created || item.changed_languages?.includes(sourceLanguage)))
+      .map((item) => item.key)
+      .filter(Boolean)
+  )
+  $: missingStringRowCount = rows.filter((row) => row.missing_languages?.length).length
+  $: changedSessionStringRowCount = rows.filter((row) => sessionChangedStringRowIds.has(row.key)).length
+  $: filterEligibleRowSearchItems = rowSearchItems.filter(({ item }) => tab !== 'editor'
+    || stringRowFilter === 'all'
+    || (stringRowFilter === 'missing' && item.missing_languages?.length)
+    || (stringRowFilter === 'session' && sessionChangedStringRowIds.has(item.key)))
+  $: filteredRows = fuzzyFilter(filterEligibleRowSearchItems, query, 400)
+  $: selectedStringRows = rows.filter((row) => selectedStringRowIds[row.key])
+  $: selectedStringRowCount = selectedStringRows.length
+  $: multiStringSelectionActive = tab === 'editor' && selectedStringRowCount >= 2
+  $: visibleSelectedStringCount = tab === 'editor'
+    ? filteredRows.filter((row) => selectedStringRowIds[row.key]).length
+    : 0
+  $: allVisibleStringsSelected = tab === 'editor' && filteredRows.length > 0 && visibleSelectedStringCount === filteredRows.length
+  $: someVisibleStringsSelected = visibleSelectedStringCount > 0 && !allVisibleStringsSelected
+  $: bulkTargetLanguages = tab === 'editor' ? languages.filter((language) => language !== sourceLanguage) : []
+  $: if (tab === 'editor' && bulkTargetLanguages.length && bulkLanguageScope !== '*' && !bulkTargetLanguages.includes(bulkLanguageScope)) {
+    bulkLanguageScope = bulkTargetLanguages.includes(selectedLanguage) ? selectedLanguage : bulkTargetLanguages[0]
+  }
+  $: bulkSelectedLanguages = bulkLanguageScope === '*' ? bulkTargetLanguages : bulkTargetLanguages.filter((language) => language === bulkLanguageScope)
+  $: bulkAiCells = multiStringSelectionActive
+    ? selectedStringRows.flatMap((row) => bulkSelectedLanguages.map((language) => ({ table: selectedTable, key: row.key, language })))
+    : []
+  $: pendingAiCellIds = new Set(pendingAiDrafts.map((draft) => cellKey(draft.table, draft.key, draft.language)))
+  $: bulkRequestableAiCellCount = bulkAiCells.filter((cell) => !pendingAiCellIds.has(cellKey(cell.table, cell.key, cell.language))).length
+  $: {
+    const nextSelectionContext = tab === 'editor' ? selectedTable : ''
+    if (nextSelectionContext !== rowSelectionContext) {
+      rowSelectionContext = nextSelectionContext
+      selectedStringRowIds = {}
+      lastStringSelectionKey = ''
+      bulkLanguageScope = ''
+      bulkContextPreview = ''
+    }
+  }
   $: layoutStyle = `--translation-details-width: ${rightWidth}px`
   $: issuesActive = tab === 'issues'
   $: changesActive = tab === 'changes'
@@ -1156,7 +1208,7 @@
     }
     try {
       undoState = await invoke('undo_status', { path: workspace })
-      const result = await invoke('undo_history', { path: workspace, limit: 24 })
+      const result = await invoke('undo_history', { path: workspace, limit: 200 })
       undoHistoryItems = result?.items || []
     } catch (error) {
       log = String(error)
@@ -1301,6 +1353,7 @@
     }
     undoState = { can_undo: false, can_redo: false, undo: null, redo: null }
     undoHistoryItems = []
+    stringRowFilter = 'all'
     syntaxPartsCache.clear()
     productionTextPartsCache.clear()
   }
@@ -1446,6 +1499,7 @@
     })
     if (selectedTable !== requestTable) return false
     rows = nextRows
+    reconcileStringRowSelection(nextRows)
     const nextSelection = selectionKey ? rows.find((row) => row.key === selectionKey) : null
     if (nextSelection) {
       if (previousSelection) {
@@ -1463,6 +1517,239 @@
     rowRefs = null
     creatingKey = false
     return false
+  }
+
+  function setIndeterminate(node, value) {
+    node.indeterminate = !!value
+    return {
+      update(nextValue) {
+        node.indeterminate = !!nextValue
+      }
+    }
+  }
+
+  function reconcileStringRowSelection(nextRows = rows) {
+    const availableKeys = new Set((nextRows || []).map((row) => row.key))
+    const nextSelection = Object.fromEntries(
+      Object.keys(selectedStringRowIds).filter((key) => selectedStringRowIds[key] && availableKeys.has(key)).map((key) => [key, true])
+    )
+    selectedStringRowIds = nextSelection
+    if (lastStringSelectionKey && !availableKeys.has(lastStringSelectionKey)) lastStringSelectionKey = ''
+  }
+
+  function clearStringRowInspection() {
+    rowInspectToken += 1
+    selectedRow = null
+    draftKey = ''
+    draftId = ''
+    draftValue = ''
+    preview = null
+    rowRefs = null
+    referenceFocus = null
+    creatingKey = false
+  }
+
+  async function syncStringRowInspection(nextSelection, preferredRow = null) {
+    const remaining = rows.filter((item) => nextSelection[item.key])
+    if (!remaining.length) {
+      clearStringRowInspection()
+      return
+    }
+    const nextRow = preferredRow && nextSelection[preferredRow.key]
+      ? preferredRow
+      : remaining.length === 1
+        ? remaining[0]
+        : null
+    if (nextRow && selectedRow?.key !== nextRow.key) {
+      await chooseRow(nextRow, { record: false })
+    }
+  }
+
+  async function handleStringRowSelectionClick(event, row) {
+    if (suppressStringSelectionClick) {
+      event.preventDefault()
+      suppressStringSelectionClick = false
+      return
+    }
+    if (tab !== 'editor' || !row?.key) return
+    const toggle = event.ctrlKey || event.metaKey
+    const currentIndex = filteredRows.findIndex((item) => item.key === row.key)
+    const anchorIndex = filteredRows.findIndex((item) => item.key === lastStringSelectionKey)
+    let nextSelection
+    if (event?.shiftKey && anchorIndex >= 0 && currentIndex >= 0) {
+      nextSelection = toggle ? { ...selectedStringRowIds } : {}
+      const [start, end] = anchorIndex < currentIndex ? [anchorIndex, currentIndex] : [currentIndex, anchorIndex]
+      for (const item of filteredRows.slice(start, end + 1)) {
+        nextSelection[item.key] = true
+      }
+    } else if (toggle) {
+      nextSelection = { ...selectedStringRowIds }
+      if (nextSelection[row.key]) delete nextSelection[row.key]
+      else nextSelection[row.key] = true
+    } else {
+      nextSelection = { [row.key]: true }
+    }
+    selectedStringRowIds = nextSelection
+    if (!event.shiftKey || anchorIndex < 0) lastStringSelectionKey = row.key
+    bulkContextPreview = ''
+    await syncStringRowInspection(nextSelection, row)
+  }
+
+  function beginStringRowSelectionDrag(event, row) {
+    if (tab !== 'editor' || event.button !== 0 || !row?.key) return
+    event.stopPropagation()
+    stringSelectionDrag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startKey: row.key,
+      visitedKeys: new Set(),
+      moved: false
+    }
+    window.addEventListener('pointermove', handleStringRowSelectionDrag)
+    window.addEventListener('pointerup', endStringRowSelectionDrag)
+    window.addEventListener('pointercancel', cancelStringRowSelectionDrag)
+    window.addEventListener('blur', cancelStringRowSelectionDrag)
+  }
+
+  function handleStringRowSelectionDrag(event) {
+    if (!stringSelectionDrag || event.pointerId !== stringSelectionDrag.pointerId) return
+    if (!stringSelectionDrag.moved) {
+      const distance = Math.hypot(event.clientX - stringSelectionDrag.startX, event.clientY - stringSelectionDrag.startY)
+      if (distance < 5) return
+      stringSelectionDrag = { ...stringSelectionDrag, moved: true }
+      applyDraggedStringRowSelection(stringSelectionDrag.startKey)
+    }
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest?.('[data-string-row-key]')
+    applyDraggedStringRowSelection(target?.dataset?.stringRowKey)
+  }
+
+  function applyDraggedStringRowSelection(rowKey) {
+    if (!stringSelectionDrag || !rowKey || stringSelectionDrag.visitedKeys.has(rowKey)) return
+    if (!filteredRows.some((row) => row.key === rowKey)) return
+    stringSelectionDrag.visitedKeys.add(rowKey)
+    const nextSelection = { ...selectedStringRowIds }
+    if (nextSelection[rowKey]) delete nextSelection[rowKey]
+    else nextSelection[rowKey] = true
+    selectedStringRowIds = nextSelection
+    lastStringSelectionKey = rowKey
+    bulkContextPreview = ''
+  }
+
+  function finishStringRowSelectionDrag(suppressClick) {
+    const moved = !!stringSelectionDrag?.moved
+    stringSelectionDrag = null
+    window.removeEventListener('pointermove', handleStringRowSelectionDrag)
+    window.removeEventListener('pointerup', endStringRowSelectionDrag)
+    window.removeEventListener('pointercancel', cancelStringRowSelectionDrag)
+    window.removeEventListener('blur', cancelStringRowSelectionDrag)
+    if (moved && suppressClick) {
+      suppressStringSelectionClick = true
+      window.setTimeout(() => {
+        suppressStringSelectionClick = false
+      }, 0)
+    }
+    if (moved) void syncStringRowInspection(selectedStringRowIds)
+  }
+
+  function endStringRowSelectionDrag(event) {
+    if (stringSelectionDrag && event.pointerId !== stringSelectionDrag.pointerId) return
+    finishStringRowSelectionDrag(true)
+  }
+
+  function cancelStringRowSelectionDrag() {
+    finishStringRowSelectionDrag(false)
+  }
+
+  async function toggleVisibleStringSelection(checked) {
+    const nextSelection = { ...selectedStringRowIds }
+    for (const row of filteredRows) {
+      if (checked) nextSelection[row.key] = true
+      else delete nextSelection[row.key]
+    }
+    selectedStringRowIds = nextSelection
+    lastStringSelectionKey = filteredRows.at(-1)?.key || ''
+    bulkContextPreview = ''
+    await syncStringRowInspection(nextSelection)
+  }
+
+  function clearStringRowSelection() {
+    selectedStringRowIds = {}
+    lastStringSelectionKey = ''
+    bulkContextPreview = ''
+    clearStringRowInspection()
+  }
+
+  async function removeStringRowFromSelection(row) {
+    if (!row?.key || !selectedStringRowIds[row.key]) return
+    const nextSelection = { ...selectedStringRowIds }
+    delete nextSelection[row.key]
+    selectedStringRowIds = nextSelection
+    if (lastStringSelectionKey === row.key) {
+      lastStringSelectionKey = rows.findLast((item) => nextSelection[item.key])?.key || ''
+    }
+    bulkContextPreview = ''
+    await syncStringRowInspection(nextSelection)
+  }
+
+  function setBulkLanguageScope(value) {
+    bulkLanguageScope = value
+    bulkContextPreview = ''
+  }
+
+  async function showBulkAiContext() {
+    const row = selectedStringRows[0]
+    const language = bulkSelectedLanguages[0]
+    if (!workspace || !row || !language) return
+    await run(async () => {
+      bulkContextPreview = await invoke('ai_context_prompt', {
+        path: workspace,
+        table: selectedTable,
+        key: row.key,
+        language
+      })
+      log = `Loaded representative AI context for ${selectedStringRowCount} selected strings.`
+    })
+  }
+
+  async function generateAiForSelectedStrings() {
+    if (!multiStringSelectionActive || !bulkAiCells.length) return
+    await generateAiForCells(bulkAiCells, `${selectedStringRowCount} selected strings`)
+  }
+
+  async function deleteSelectedStrings() {
+    if (!workspace || !multiStringSelectionActive || !canEditStructure) return
+    const keys = selectedStringRows.map((row) => row.key)
+    const confirmed = window.confirm(`Delete ${keys.length} selected strings from ${selectedTable}? You can undo this as one action.`)
+    if (!confirmed) return
+    await run(async () => {
+      const failed = []
+      let deleted = 0
+      await withUndoGroup(`Delete ${keys.length} selected strings`, 'delete_rows_batch', async () => {
+        for (const key of keys) {
+          try {
+            await invoke('delete_row', { path: workspace, table: selectedTable, key })
+            forgetReferenceCompletion(selectedTable, key)
+            deleted += 1
+            log = `Deleting selected strings: ${deleted}/${keys.length}`
+          } catch (error) {
+            failed.push({ key, error: String(error) })
+          }
+        }
+      })
+      invalidateCompletionItems()
+      selectedStringRowIds = Object.fromEntries(failed.map((item) => [item.key, true]))
+      lastStringSelectionKey = failed.at(-1)?.key || ''
+      bulkContextPreview = ''
+      await loadRows()
+      if (failed.length && rows.some((row) => row.key === failed[0].key)) {
+        await chooseRow({ key: failed[0].key }, { record: false })
+      }
+      await refreshUndoState()
+      log = failed.length
+        ? `Deleted ${deleted} string${deleted === 1 ? '' : 's'}. ${failed.length} failed: ${failed.slice(0, 3).map((item) => `${item.key}: ${item.error}`).join(' | ')}`
+        : `Deleted ${deleted} selected strings. Use Undo to restore them.`
+    })
   }
 
   async function chooseRow(row, options = {}) {
@@ -7665,7 +7952,7 @@
       {/if}
     </section>
   {:else if tab === 'editor' || tab === 'formats'}
-    <section class="layout focus-editor-layout" class:formats-layout={tab === 'formats'} class:table-browser-open={tableBrowserOpen} class:has-selection={!!selectedRow} style={layoutStyle}>
+    <section class="layout focus-editor-layout" class:formats-layout={tab === 'formats'} class:table-browser-open={tableBrowserOpen} class:has-selection={!!selectedRow} class:has-bulk-selection={multiStringSelectionActive} class:string-selection-dragging={!!stringSelectionDrag?.moved} style={layoutStyle}>
       <aside class="table-browser-pane" class:open={tableBrowserOpen}>
         <div class="pane-title">
           <span>{tab === 'formats' ? 'Format groups' : 'Tables'}</span>
@@ -7718,9 +8005,28 @@
             <span>{tab === 'formats' ? 'Format groups' : 'Tables'}</span>
             <strong>{selectedTable || 'Choose'}</strong>
           </button>
-          <span class="count" aria-label={`${filteredRows.length} of ${rows.length} entries`}>{filteredRows.length}/{rows.length}</span>
-          <input bind:this={rowSearchInput} aria-label={tab === 'formats' ? 'Search formats' : 'Search strings'} placeholder={tab === 'formats' ? 'Find a format' : 'Search rows'} bind:value={query} />
-          {#if tab !== 'formats'}
+          {#if tab === 'editor'}
+            <div class="row-search-control">
+              <div class="row-selection-toolbar">
+                <input
+                  type="checkbox"
+                  aria-label={filteredRows.length ? `Select all ${filteredRows.length} visible strings` : 'Select visible strings'}
+                  title="Select visible strings"
+                  checked={allVisibleStringsSelected}
+                  disabled={!filteredRows.length}
+                  use:setIndeterminate={someVisibleStringsSelected}
+                  on:change={(event) => toggleVisibleStringSelection(event.currentTarget.checked)}
+                />
+                {#if selectedStringRowCount}
+                  <button class="selection-count" title="Clear selected strings" on:click={clearStringRowSelection}>{selectedStringRowCount} selected</button>
+                {/if}
+              </div>
+              <input bind:this={rowSearchInput} aria-label="Search strings" placeholder="Search rows" bind:value={query} />
+            </div>
+          {:else}
+            <input bind:this={rowSearchInput} aria-label="Search formats" placeholder="Find a format" bind:value={query} />
+          {/if}
+          {#if tab === 'editor'}
             <label class="language-select language-picker">
               <span>Language</span>
               <select aria-label="Translation language" value={selectedLanguage} on:change={(event) => setSelectedLanguage(event.currentTarget.value)}>
@@ -7729,7 +8035,16 @@
                 {/each}
               </select>
             </label>
+            <label class="language-select string-filter-picker">
+              <span>Filter</span>
+              <select aria-label="String filter" bind:value={stringRowFilter}>
+                <option value="all">All strings</option>
+                <option value="missing">Missing localization ({missingStringRowCount})</option>
+                <option value="session">Changed this session ({changedSessionStringRowCount})</option>
+              </select>
+            </label>
           {/if}
+          <span class="count" aria-label={`${filteredRows.length} of ${rows.length} entries`}>{filteredRows.length}/{rows.length}</span>
           <div class="toolbar-actions">
             <button class="toolbar-action open-csv-action" on:click={requestOpenActiveCsv} disabled={!workspace || !selectedTable || !activeTable?.path || workspaceWritesLocked || busy} title={activeTable?.path ? `Open ${activeTable.path} in the default CSV editor` : 'This table has no source CSV'}>
               <Icon name="file" />
@@ -7740,18 +8055,36 @@
         </div>
         <div class="grid" role="listbox" aria-label={tab === 'formats' ? 'Formats' : 'Localization strings'} tabindex="-1" on:keydown={handleArrowScopeKeydown}>
           {#each filteredRows as row}
-            <button class="row" data-arrow-item role="option" aria-selected={selectedRow?.key === row.key} class:active={selectedRow?.key === row.key} on:click={() => chooseRow(row)} on:dblclick={() => editRowFromGrid(row)} on:contextmenu={(event) => openRowContextMenu(event, row)}>
-              <code>{row.key}</code>
-              <span class="syntax-line">
-                {#each syntaxParts(row.target || row.source) as part}
-                  <mark class="syntax-{part.type}">{part.value}</mark>
-                {/each}
-              </span>
-            </button>
+            <div class="string-row-shell" data-string-row-key={row.key} class:batch-selected={!!selectedStringRowIds[row.key]}>
+              <button
+                class="row"
+                data-arrow-item
+                role="option"
+                aria-selected={tab === 'editor' ? !!selectedStringRowIds[row.key] : selectedRow?.key === row.key}
+                class:active={selectedRow?.key === row.key && (tab !== 'editor' || !!selectedStringRowIds[row.key])}
+                title={tab === 'editor' ? 'Click to select. Ctrl-click toggles; Shift-click selects a range.' : undefined}
+                on:pointerdown={(event) => { if (tab === 'editor') beginStringRowSelectionDrag(event, row) }}
+                on:click={(event) => tab === 'editor' ? handleStringRowSelectionClick(event, row) : chooseRow(row)}
+                on:dblclick={() => editRowFromGrid(row)}
+                on:contextmenu={(event) => openRowContextMenu(event, row)}
+              >
+                <code>{row.key}</code>
+                <span class="syntax-line">
+                  {#each syntaxParts(row.target || row.source) as part}
+                    <mark class="syntax-{part.type}">{part.value}</mark>
+                  {/each}
+                </span>
+              </button>
+            </div>
           {:else}
             <div class="empty-state compact pane-empty-state">
-              <strong>{query ? 'No matching strings' : tab === 'formats' ? 'No formats to show' : 'No strings to show'}</strong>
-              <p>{query ? 'Try a different search term.' : selectedTable ? 'Create the first entry for this table.' : 'Choose a table to browse its strings.'}</p>
+              {#if tab === 'editor' && !query && stringRowFilter !== 'all'}
+                <strong>No strings match this filter</strong>
+                <p>{stringRowFilter === 'missing' ? 'Every language cell in this table has localization content.' : 'No English edits or newly added strings are active in this session.'}</p>
+              {:else}
+                <strong>{query ? 'No matching strings' : tab === 'formats' ? 'No formats to show' : 'No strings to show'}</strong>
+                <p>{query ? 'Try a different search term.' : selectedTable ? 'Create the first entry for this table.' : 'Choose a table to browse its strings.'}</p>
+              {/if}
             </div>
           {/each}
         </div>
@@ -7774,8 +8107,13 @@
 
       <aside class="inspector focus-editor">
         <div class="pane-title">
-          <span>{tab === 'formats' ? 'Format details' : 'Translation details'}</span>
-          {#if selectedRow}
+          <span>{multiStringSelectionActive ? 'Bulk actions' : tab === 'formats' ? 'Format details' : 'Translation details'}</span>
+          {#if multiStringSelectionActive}
+            <div class="row-actions">
+              <em>{selectedStringRowCount} selected</em>
+              <button on:click={clearStringRowSelection}>Clear</button>
+            </div>
+          {:else if selectedRow}
             <div class="row-actions">
               <em>{isFormatTable ? 'format' : languageShortName(selectedLanguage)}</em>
               <button bind:this={editorContextTrigger} aria-haspopup="dialog" on:click={openEditorContext}>AI</button>
@@ -7786,7 +8124,100 @@
             </div>
           {/if}
         </div>
-        {#if selectedRow}
+        {#if multiStringSelectionActive}
+          <div class="bulk-string-workspace">
+            <section class="bulk-selection-summary" aria-labelledby="bulk-selection-title">
+              <div>
+                <h2 id="bulk-selection-title">{selectedStringRowCount} strings ready for a batch</h2>
+                <p>Review the exact rows and target scope before creating drafts or changing canonical files.</p>
+              </div>
+              <dl>
+                <div><dt>Table</dt><dd>{selectedTable}</dd></div>
+                <div><dt>Rows</dt><dd>{selectedStringRowCount}</dd></div>
+                <div><dt>Target cells</dt><dd>{bulkAiCells.length}</dd></div>
+              </dl>
+            </section>
+
+            <section class="bulk-ai-workspace" aria-labelledby="bulk-ai-title">
+              <div class="bulk-section-heading">
+                <div>
+                  <h3 id="bulk-ai-title">Generate AI drafts</h3>
+                  <p>Drafts stay pending until you review and keep them in Review.</p>
+                </div>
+              </div>
+              <div class="bulk-ai-controls">
+                <label>
+                  <span>Model</span>
+                  <select bind:value={aiModel} title="AI model">
+                    {#each aiModelOptions as option}
+                      <option value={option.id}>{option.label}</option>
+                    {/each}
+                  </select>
+                </label>
+                <label>
+                  <span>Translate to</span>
+                  <select value={bulkLanguageScope} on:change={(event) => setBulkLanguageScope(event.currentTarget.value)} disabled={!bulkTargetLanguages.length}>
+                    {#each bulkTargetLanguages as language}
+                      <option value={language}>{language}</option>
+                    {/each}
+                    {#if bulkTargetLanguages.length > 1}
+                      <option value="*">All target languages</option>
+                    {/if}
+                  </select>
+                </label>
+              </div>
+              <div class="bulk-ai-scope">
+                <span>{bulkSelectedLanguages.length} language{bulkSelectedLanguages.length === 1 ? '' : 's'}</span>
+                <span>{bulkAiCells.length} target cell{bulkAiCells.length === 1 ? '' : 's'}</span>
+                {#if bulkAiCells.length !== bulkRequestableAiCellCount}
+                  <span>{bulkAiCells.length - bulkRequestableAiCellCount} already pending</span>
+                {/if}
+              </div>
+              <div class="bulk-ai-actions">
+                <button on:click={showBulkAiContext} disabled={!bulkAiCells.length || busy}>Preview context</button>
+                <button class="primary" on:click={generateAiForSelectedStrings} disabled={!bulkRequestableAiCellCount || busy}>
+                  {bulkRequestableAiCellCount ? `Generate ${bulkRequestableAiCellCount} draft${bulkRequestableAiCellCount === 1 ? '' : 's'}` : 'Drafts already pending'}
+                </button>
+              </div>
+              {#if bulkContextPreview}
+                <details class="ai-context-preview bulk-context-preview" open>
+                  <summary>Representative effective context</summary>
+                  <p>This is the first selected row in {bulkSelectedLanguages[0]}; workspace context and language policy are shared across the batch.</p>
+                  <pre>{bulkContextPreview}</pre>
+                </details>
+              {/if}
+            </section>
+
+            <section class="bulk-selected-rows" aria-labelledby="bulk-selected-rows-title">
+              <div class="bulk-section-heading">
+                <div>
+                  <h3 id="bulk-selected-rows-title">Selected strings</h3>
+                  <p>Remove a row here or update the selection in the list.</p>
+                </div>
+                <span>{selectedStringRowCount}</span>
+              </div>
+              <div class="bulk-selected-row-list">
+                {#each selectedStringRows as row}
+                  <button class="bulk-selected-row" aria-label={`Remove ${row.key} from selection`} title={`Remove ${row.key} from selection`} on:click={() => removeStringRowFromSelection(row)}>
+                    <span>
+                      <code>{row.key}</code>
+                      <small>{row.target || row.source || 'No source text'}</small>
+                    </span>
+                    <Icon name="close" size={14} />
+                  </button>
+                {/each}
+              </div>
+            </section>
+
+            <section class="bulk-danger-zone" aria-labelledby="bulk-delete-title">
+              <div>
+                <h3 id="bulk-delete-title">Delete selected strings</h3>
+                <p>Removes the selected keys from the canonical table. The successful deletes are grouped into one Undo action.</p>
+              </div>
+              <button class="danger" on:click={deleteSelectedStrings} disabled={!canEditStructure || busy}>Delete {selectedStringRowCount}</button>
+            </section>
+          </div>
+        {:else if selectedRow}
           <div class="meta">{selectedTable}#{selectedRow.key}</div>
           <div class="row-fields">
             <label>

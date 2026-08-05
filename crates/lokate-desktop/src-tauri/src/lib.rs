@@ -207,6 +207,9 @@ struct UndoAffectedItem {
     table: Option<String>,
     key: Option<String>,
     file: Option<String>,
+    changed_languages: Vec<String>,
+    created: bool,
+    deleted: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -643,8 +646,8 @@ fn undo_transaction_summary(transaction: &UndoTransaction) -> UndoTransactionSum
 }
 
 fn undo_affected_items(changes: &[UndoChange]) -> Vec<UndoAffectedItem> {
-    let mut seen = BTreeSet::new();
-    let mut items = Vec::new();
+    let mut positions: BTreeMap<String, usize> = BTreeMap::new();
+    let mut items: Vec<UndoAffectedItem> = Vec::new();
     for change in changes {
         let item = match change {
             UndoChange::Row { before, after } => {
@@ -658,6 +661,9 @@ fn undo_affected_items(changes: &[UndoChange]) -> Vec<UndoAffectedItem> {
                     table: Some(snapshot.table.clone()),
                     key: Some(snapshot.key.clone()),
                     file: None,
+                    changed_languages: changed_row_languages(before.as_ref(), after.as_ref()),
+                    created: before.is_none() && after.is_some(),
+                    deleted: before.is_some() && after.is_none(),
                 }
             }
             UndoChange::JsonFile {
@@ -670,6 +676,9 @@ fn undo_affected_items(changes: &[UndoChange]) -> Vec<UndoAffectedItem> {
                 table: None,
                 key: None,
                 file: Some(relative_path.clone()),
+                changed_languages: Vec::new(),
+                created: false,
+                deleted: false,
             },
             UndoChange::TextFile {
                 label,
@@ -681,6 +690,9 @@ fn undo_affected_items(changes: &[UndoChange]) -> Vec<UndoAffectedItem> {
                 table: None,
                 key: None,
                 file: Some(relative_path.clone()),
+                changed_languages: Vec::new(),
+                created: false,
+                deleted: false,
             },
         };
         let key = format!(
@@ -691,11 +703,41 @@ fn undo_affected_items(changes: &[UndoChange]) -> Vec<UndoAffectedItem> {
                 .as_deref()
                 .unwrap_or(item.key.as_deref().unwrap_or_default())
         );
-        if seen.insert(key) {
+        if let Some(index) = positions.get(&key).copied() {
+            let existing = &mut items[index];
+            existing
+                .changed_languages
+                .extend(item.changed_languages.into_iter());
+            existing.changed_languages.sort();
+            existing.changed_languages.dedup();
+            existing.created |= item.created;
+            existing.deleted |= item.deleted;
+        } else {
+            positions.insert(key, items.len());
             items.push(item);
         }
     }
     items
+}
+
+fn changed_row_languages(
+    before: Option<&UndoRowSnapshot>,
+    after: Option<&UndoRowSnapshot>,
+) -> Vec<String> {
+    let mut languages = BTreeSet::new();
+    if let Some(snapshot) = before {
+        languages.extend(snapshot.values.keys().cloned());
+    }
+    if let Some(snapshot) = after {
+        languages.extend(snapshot.values.keys().cloned());
+    }
+    languages
+        .into_iter()
+        .filter(|language| {
+            before.and_then(|snapshot| snapshot.values.get(language))
+                != after.and_then(|snapshot| snapshot.values.get(language))
+        })
+        .collect()
 }
 
 fn with_workspace<R>(
@@ -2193,7 +2235,7 @@ fn undo_history(
     let root = normalize_workspace_root(&path);
     let sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
     let session = sessions.get(&root).cloned().unwrap_or_default();
-    let limit = limit.unwrap_or(30).min(100);
+    let limit = limit.unwrap_or(30).min(200);
     let mut items = Vec::new();
     for transaction in session.undo_stack.iter().rev().take(limit) {
         items.push(UndoHistoryItem {
@@ -4087,6 +4129,41 @@ mod undo_tests {
             }
             _ => panic!("expected compact row change"),
         }
+    }
+
+    #[test]
+    fn undo_affected_items_report_source_edits_and_created_rows() {
+        let workspace = test_workspace();
+        let before = require_undo_row_snapshot(&workspace, "ui", "alpha").unwrap();
+        let mut source_after = before.clone();
+        source_after
+            .values
+            .insert("English(en)".to_string(), "Beta".to_string());
+        let mut target_after = source_after.clone();
+        target_after
+            .values
+            .insert("French(fr)".to_string(), "Beta FR".to_string());
+
+        let merged = undo_affected_items(&[
+            undo_row_change(Some(before.clone()), Some(source_after.clone())),
+            undo_row_change(Some(source_after), Some(target_after)),
+        ]);
+        assert_eq!(merged.len(), 1);
+        assert_eq!(
+            merged[0].changed_languages,
+            vec!["English(en)".to_string(), "French(fr)".to_string()]
+        );
+        assert!(!merged[0].created);
+        assert!(!merged[0].deleted);
+
+        let mut created = before;
+        created.key = "new_key".to_string();
+        created.order_index = 1;
+        let created_items = undo_affected_items(&[undo_row_change(None, Some(created))]);
+        assert_eq!(created_items.len(), 1);
+        assert_eq!(created_items[0].key.as_deref(), Some("new_key"));
+        assert!(created_items[0].created);
+        assert!(!created_items[0].deleted);
     }
 }
 
