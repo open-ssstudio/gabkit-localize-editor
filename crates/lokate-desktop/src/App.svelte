@@ -86,6 +86,10 @@
   let editorContextDialog = null
   let editorContextTrigger = null
   let state = null
+  let externalCsvEdit = null
+  let externalCsvEditError = ''
+  let externalCsvDecisionOpen = false
+  let externalCsvDecisionDialog = null
   let tables = []
   let selectedTable = ''
   let selectedLanguage = ''
@@ -358,10 +362,16 @@
   $: stylizePreviewTable = previewTableKeyForStylize(stylizedPreviewEnabled, activeTable)
   $: languages = activeTable?.languages || state?.languages || []
   $: sourceLanguage = state?.source_language || languages[0] || ''
-  $: canEditStructure = role === 'developer'
-  $: canEditText = role === 'developer' || activeTable?.is_translator
+  $: workspaceWritesLocked = !!externalCsvEdit
+  $: canEditStructure = role === 'developer' && !workspaceWritesLocked
+  $: canEditText = (role === 'developer' || activeTable?.is_translator) && !workspaceWritesLocked
   $: isFormatTable = activeTable?.is_format
   $: editableValue = isFormatTable ? selectedRow?.format || '' : selectedRow?.values?.[selectedLanguage] || ''
+  $: selectedRowDirty = !!selectedRow && (
+    draftKey !== selectedRow.key
+    || draftId !== (selectedRow.id || '')
+    || draftValue !== editableValue
+  )
   $: filteredRows = fuzzyFilter(rowSearchItems, query, 400)
   $: layoutStyle = `--translation-details-width: ${rightWidth}px`
   $: issuesActive = tab === 'issues'
@@ -600,6 +610,8 @@
   $: clampCreateTableIndex(createTableOptions.length)
   $: activeInputLayer = aiOperation
     ? 'aiOperation'
+    : externalCsvDecisionOpen
+      ? 'externalCsvDecision'
     : contextMenu
       ? 'contextMenu'
       : commandPaletteOpen
@@ -738,7 +750,7 @@
   }
 
   async function saveReferenceAliases() {
-    if (!workspace) return
+    if (!workspace || !workspaceMutationAvailable()) return
     await run(async () => {
       const aliases = referenceAliases.map(persistedReferenceAlias)
       const backup = await invoke('save_reference_aliases', { path: workspace, aliases })
@@ -1113,6 +1125,12 @@
     }
   }
 
+  function workspaceMutationAvailable() {
+    if (!workspaceWritesLocked) return true
+    log = `Close ${externalCsvEdit?.file_name || 'the external CSV'} and reload it before changing this workspace.`
+    return false
+  }
+
   async function runAi(title, detail, action) {
     if (aiOperation) return
     aiOperation = {
@@ -1146,7 +1164,7 @@
   }
 
   async function performUndoRedo(action) {
-    if (!workspace) return
+    if (!workspace || !workspaceMutationAvailable()) return
     const command = action === 'redo' ? 'redo_last' : 'undo_last'
     await run(async () => {
       const result = await invoke(command, { path: workspace })
@@ -1158,6 +1176,11 @@
   }
 
   async function refreshWorkspaceAfterUndoRedo() {
+    const refreshed = await invoke('open_workspace', { path: workspace })
+    await applyRefreshedWorkspace(refreshed)
+  }
+
+  async function applyRefreshedWorkspace(refreshed) {
     const previousTable = selectedTable
     const previousKey = selectedRow?.key
     invalidateCompletionItems()
@@ -1165,7 +1188,6 @@
     jsonFilesLoading = null
     syntaxPartsCache.clear()
     productionTextPartsCache.clear()
-    const refreshed = await invoke('open_workspace', { path: workspace })
     state = refreshed
     tables = state.tables.filter((table) => !table.is_resource)
     if (previousTable && tables.some((table) => table.key === previousTable)) {
@@ -1191,7 +1213,32 @@
     else await refreshUndoState()
   }
 
+  function applyChangesSummary(summary) {
+    changesSummary = summary
+    staleState = {
+      initialized: !!summary?.history_initialized,
+      stale: summary?.stale_cells || [],
+      missing: summary?.missing_cells || [],
+      up_to_date: 0
+    }
+    releases = summary?.releases || []
+  }
+
+  async function refreshExternalCsvDependentState() {
+    const [summary, drafts] = await Promise.all([
+      invoke('changes_summary', {
+        path: workspace,
+        selectedRelease: selectedRelease || null
+      }),
+      invoke('ai_drafts', { path: workspace })
+    ])
+    applyChangesSummary(summary)
+    aiDrafts = drafts.drafts || []
+    activeAiDraft = null
+  }
+
   async function withUndoGroup(label, origin, action) {
+    if (!workspaceMutationAvailable()) return
     if (!workspace) return action()
     let groupStarted = false
     try {
@@ -1271,9 +1318,15 @@
       log = 'Choose a workspace folder first.'
       return
     }
+    if (workspaceWritesLocked && normalizedWorkspacePath(requestedPath) !== normalizedWorkspacePath(workspace)) {
+      log = 'Close the external CSV and reload it before switching workspaces.'
+      return
+    }
     await run(async () => {
       const openedState = await invoke('open_workspace', { path: requestedPath })
       workspace = openedState.path || requestedPath
+      externalCsvEdit = await invoke('get_external_csv_edit', { path: workspace })
+      externalCsvEditError = ''
       resetWorkspaceLazyData()
       state = openedState
       styleDirty = false
@@ -1298,6 +1351,10 @@
   }
 
   async function chooseWorkspace() {
+    if (workspaceWritesLocked) {
+      log = 'Close the external CSV and reload it before switching workspaces.'
+      return
+    }
     const selected = await open({
       directory: true,
       multiple: false,
@@ -1306,6 +1363,73 @@
     if (typeof selected === 'string') {
       await openWorkspace(selected)
     }
+  }
+
+  async function requestOpenActiveCsv() {
+    if (!workspace || !activeTable?.path || workspaceWritesLocked || busy) return
+    if (selectedRowDirty) {
+      externalCsvDecisionOpen = true
+      await tick()
+      externalCsvDecisionDialog?.focus()
+      return
+    }
+    await startExternalCsvEdit()
+  }
+
+  async function startExternalCsvEdit() {
+    externalCsvDecisionOpen = false
+    await run(async () => {
+      externalCsvEdit = await invoke('start_external_csv_edit', {
+        path: workspace,
+        table: selectedTable
+      })
+      externalCsvEditError = ''
+      closeFloatingPanels()
+      closeContextMenu()
+      log = `Opened ${externalCsvEdit.file_name}. Lokate is read-only until you close the CSV and reload it.`
+    })
+  }
+
+  async function saveAndOpenExternalCsv() {
+    externalCsvDecisionOpen = false
+    await saveTranslation()
+    if (!selectedRowDirty) await startExternalCsvEdit()
+  }
+
+  async function discardAndOpenExternalCsv() {
+    externalCsvDecisionOpen = false
+    if (selectedRow) await chooseRow(selectedRow, { record: false })
+    await startExternalCsvEdit()
+  }
+
+  async function reopenExternalCsv() {
+    if (!externalCsvEdit || busy) return
+    await run(async () => {
+      externalCsvEdit = await invoke('reopen_external_csv_edit', { path: workspace })
+      log = `Reopened ${externalCsvEdit.file_name}.`
+    })
+  }
+
+  async function finishExternalCsvEdit() {
+    if (!externalCsvEdit || busy) return
+    await run(async () => {
+      let result
+      try {
+        result = await invoke('finish_external_csv_edit', { path: workspace })
+      } catch (error) {
+        externalCsvEditError = String(error).replace(/^Error:\s*/i, '')
+        throw error
+      }
+      externalCsvEdit = null
+      externalCsvEditError = ''
+      undoState = { can_undo: false, can_redo: false, undo: null, redo: null }
+      undoHistoryItems = []
+      await applyRefreshedWorkspace(result.workspace)
+      await refreshExternalCsvDependentState()
+      await refreshUndoState()
+      void refreshValidationBadge(workspace)
+      log = `Reloaded ${result.session.file_name}. External CSV edits are now available in Lokate.`
+    })
   }
 
   async function loadRows(options = {}) {
@@ -1876,6 +2000,7 @@
     else if (layer === 'commandPalette') closeCommandPalette()
     else if (layer === 'quickFix') closeQuickFixModal()
     else if (layer === 'publish') publishModalOpen = false
+    else if (layer === 'externalCsvDecision') externalCsvDecisionOpen = false
     else if (layer === 'aliasExpand') closeAliasExpandPicker()
     else if (layer === 'createTablePicker') createTablePickerOpen = false
     else if (layer === 'sourceRef') sourceRefOpen = false
@@ -1934,13 +2059,13 @@
     if ((event.ctrlKey || event.metaKey) && key === 'z') {
       event.preventDefault()
       event.stopPropagation()
-      performUndoRedo(event.shiftKey ? 'redo' : 'undo')
+      if (!workspaceWritesLocked) performUndoRedo(event.shiftKey ? 'redo' : 'undo')
       return
     }
     if ((event.ctrlKey || event.metaKey) && key === 'y') {
       event.preventDefault()
       event.stopPropagation()
-      performUndoRedo('redo')
+      if (!workspaceWritesLocked) performUndoRedo('redo')
       return
     }
     if (event.altKey && event.key === 'ArrowLeft') {
@@ -1964,7 +2089,7 @@
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
       event.preventDefault()
       event.stopPropagation()
-      if (role === 'developer' && workspace) generate(false)
+      if (role === 'developer' && workspace && !workspaceWritesLocked) generate(false)
     }
   }
 
@@ -2005,11 +2130,11 @@
   }
 
   function canStartNewKey() {
-    return !!workspace && canEditStructure && !!createTargetTables().length
+    return !!workspace && !workspaceWritesLocked && canEditStructure && !!createTargetTables().length
   }
 
   function canSaveCurrentContext() {
-    if (creatingKey || !workspace) return false
+    if (creatingKey || !workspace || workspaceWritesLocked) return false
     if ((tab === 'editor' || tab === 'formats') && selectedRow && canEditText) return true
     if (tab === 'json') return !!selectedJsonKey && jsonDirty && jsonParseResult.ok
     if (tab !== 'settings') return false
@@ -2354,12 +2479,13 @@
     return [
       commandItem('workspace:browse', 'Workspace', 'Browse for workspace', {
         keywords: 'open choose folder',
+        disabled: workspaceWritesLocked,
         run: chooseWorkspace
       }),
       commandItem('workspace:open', 'Workspace', 'Open current workspace path', {
         description: workspace || 'No workspace path entered',
         keywords: 'load reload',
-        disabled: !workspace,
+        disabled: !workspace || workspaceWritesLocked,
         run: () => openWorkspace()
       }),
       commandItem('save:current', 'Actions', 'Save current view', {
@@ -2372,14 +2498,14 @@
         description: undoSummaryLabel(undoState.undo) || 'No edit to undo',
         shortcut: 'Ctrl/Cmd+Z',
         keywords: 'history revert rollback',
-        disabled: !undoState.can_undo,
+        disabled: !undoState.can_undo || workspaceWritesLocked,
         run: () => performUndoRedo('undo')
       }),
       commandItem('edit:redo', 'Actions', 'Redo last change', {
         description: undoSummaryLabel(undoState.redo) || 'No edit to redo',
         shortcut: 'Ctrl/Cmd+Y',
         keywords: 'history restore reapply',
-        disabled: !undoState.can_redo,
+        disabled: !undoState.can_redo || workspaceWritesLocked,
         run: () => performUndoRedo('redo')
       }),
       commandItem('key:new', 'Actions', 'New key', {
@@ -2400,23 +2526,23 @@
       }),
       commandItem('package:import', 'Actions', 'Import translator package', {
         keywords: 'translator package',
-        disabled: !workspace || role !== 'developer',
+        disabled: !workspace || role !== 'developer' || workspaceWritesLocked,
         run: importLanguagePackage
       }),
       commandItem('package:merge', 'Actions', 'Merge all packages', {
         keywords: 'translator packages import',
-        disabled: !workspace || role !== 'developer',
+        disabled: !workspace || role !== 'developer' || workspaceWritesLocked,
         run: mergeAllPackages
       }),
       commandItem('release:publish', 'Actions', 'Publish localization version', {
         keywords: 'release snapshot version',
-        disabled: !workspace || role !== 'developer',
+        disabled: !workspace || role !== 'developer' || workspaceWritesLocked,
         run: openPublishModal
       }),
       commandItem('workspace:generate', 'Actions', 'Generate outputs', {
         shortcut: 'Ctrl/Cmd+Enter',
         keywords: 'build final csv export',
-        disabled: !workspace || role !== 'developer',
+        disabled: !workspace || role !== 'developer' || workspaceWritesLocked,
         run: () => generate(false)
       }),
       commandItem('package:export-language', 'Actions', 'Export my language', {
@@ -2490,6 +2616,7 @@
     return recentWorkspaces.map((recent) => commandItem(`recent:${recent}`, 'Recent Workspaces', recentWorkspaceName(recent), {
       description: recent,
       keywords: 'open workspace recent',
+      disabled: workspaceWritesLocked,
       run: () => openWorkspace(recent)
     }))
   }
@@ -2747,6 +2874,7 @@
   }
 
   async function duplicateRowFromMenu(row = contextMenu?.row) {
+    if (!workspaceMutationAvailable()) return
     const tableKey = contextMenu?.table || selectedTable
     if (!row || !workspace || !tableKey) return
     const newKey = window.prompt('Duplicate key as', uniqueDuplicateKey(row.key))
@@ -2843,6 +2971,7 @@
   }
 
   async function createKeyInTableFromMenu(table = contextMenu?.table) {
+    if (!workspaceMutationAvailable()) return
     closeContextMenu()
     if (!table) return
     await openNavigationLocation({ table: table.key }, true)
@@ -2960,6 +3089,7 @@
   }
 
   async function generate(ignoreErrors = false) {
+    if (!workspaceMutationAvailable()) return
     const shouldIgnoreErrors = ignoreErrors === true
     await run(async () => {
       const result = await invoke('generate_workspace', { path: workspace, ignoreErrors: shouldIgnoreErrors })
@@ -2977,7 +3107,7 @@
   }
 
   async function saveWorkflow() {
-    if (!selectedRow) return
+    if (!selectedRow || !workspaceMutationAvailable()) return
     await invoke('set_workflow', {
       path: workspace,
       workflow: {
@@ -2995,7 +3125,7 @@
   }
 
   async function saveTranslation({ language = selectedLanguage, value = draftValue } = {}) {
-    if (!selectedRow) return
+    if (!selectedRow || !workspaceMutationAvailable()) return
     await run(async () => {
       const rowKey = selectedRow.key
       const savedKey = draftKey
@@ -3070,6 +3200,7 @@
   }
 
   async function importLanguagePackage() {
+    if (!workspaceMutationAvailable()) return
     const selected = await open({
       directory: true,
       multiple: false,
@@ -3088,6 +3219,7 @@
   }
 
   async function mergeAllPackages() {
+    if (!workspaceMutationAvailable()) return
     const selected = await open({
       directory: true,
       multiple: false,
@@ -3112,28 +3244,15 @@
         path: workspace,
         selectedRelease: selectedRelease || null
       })
-      changesSummary = summary
-      staleState = {
-        initialized: !!summary.history_initialized,
-        stale: summary.stale_cells || [],
-        missing: summary.missing_cells || [],
-        up_to_date: 0
-      }
-      if (!staleState.initialized) {
+      applyChangesSummary(summary)
+      if (!staleState.initialized && !workspaceWritesLocked) {
         await invoke('history_init', { path: workspace })
         const initializedSummary = await invoke('changes_summary', {
           path: workspace,
           selectedRelease: selectedRelease || null
         })
-        changesSummary = initializedSummary
-        staleState = {
-          initialized: !!initializedSummary.history_initialized,
-          stale: initializedSummary.stale_cells || [],
-          missing: initializedSummary.missing_cells || [],
-          up_to_date: 0
-        }
+        applyChangesSummary(initializedSummary)
       }
-      releases = changesSummary.releases || []
       const drafts = await invoke('ai_drafts', { path: workspace })
       aiDrafts = drafts.drafts || []
       if (selectedRelease && !releases.some((release) => release.version === selectedRelease)) {
@@ -3222,6 +3341,7 @@
   }
 
   async function createReleaseFromUi() {
+    if (!workspaceMutationAvailable()) return
     if (!workspace || !releaseVersion.trim()) return
     await run(async () => {
       const result = await invoke('create_release', {
@@ -3248,6 +3368,7 @@
   }
 
   function openPublishModal() {
+    if (!workspaceMutationAvailable()) return
     if (!releaseVersion && releases.length) {
       const latest = releases[releases.length - 1]?.version || '0.0.0'
       const parts = latest.split('.').map((part) => Number.parseInt(part, 10) || 0)
@@ -3335,6 +3456,7 @@
   }
 
   async function generateAiDraft() {
+    if (!workspaceMutationAvailable()) return
     if (!workspace || !selectedRow || isFormatTable) return
     const existing = new Set(pendingAiDrafts.map((draft) => cellKey(draft.table, draft.key, draft.language)))
     const targetLanguages = (activeTable?.languages || state?.languages || [])
@@ -3376,6 +3498,7 @@
   }
 
   async function generateAiForCells(candidateCells, label) {
+    if (!workspaceMutationAvailable()) return
     if (!workspace) return
     const existing = new Set(pendingAiDrafts.map((draft) => `${draft.table}#${draft.key}#${draft.language}`))
     const cells = (candidateCells || []).filter((cell) => !existing.has(`${cell.table}#${cell.key}#${cell.language}`))
@@ -3482,6 +3605,7 @@
   }
 
   async function acceptAiDraft(draft = activeAiDraft || pendingCurrentDrafts[0]) {
+    if (!workspaceMutationAvailable()) return
     if (!workspace || !draft) return
     const keepContextOpen = editorContextOpen
     await run(async () => {
@@ -3938,6 +4062,7 @@
   }
 
   async function rejectAiDraft(draft = activeAiDraft || pendingCurrentDrafts[0]) {
+    if (!workspaceMutationAvailable()) return
     if (!workspace || !draft) return
     const keepContextOpen = editorContextOpen
     await run(async () => {
@@ -3953,6 +4078,7 @@
   }
 
   async function rejectAiDrafts(drafts) {
+    if (!workspaceMutationAvailable()) return
     const pending = (drafts || []).filter((draft) => draft?.status === 'pending')
     if (!pending.length) {
       log = 'No pending AI drafts selected.'
@@ -4135,6 +4261,7 @@
   }
 
   async function saveAppSettings() {
+    if (!workspaceMutationAvailable()) return
     if (!workspace) return
     await run(async () => {
       await invoke('save_app_settings', { path: workspace, settings: appSettings })
@@ -4236,6 +4363,7 @@
   }
 
   async function saveGlossary() {
+    if (!workspaceMutationAvailable()) return
     if (!workspace) return
     await run(async () => {
       await invoke('save_glossary', { path: workspace, glossary: glossaryState })
@@ -4295,6 +4423,7 @@
   }
 
   async function saveGameContext() {
+    if (!workspaceMutationAvailable()) return
     if (!workspace) return
     await run(async () => {
       await invoke('save_game_context', { path: workspace, text: gameContextText })
@@ -4554,6 +4683,7 @@
   }
 
   async function startCreateKey() {
+    if (!workspaceMutationAvailable()) return
     await ensureCreateTargetTable()
     if (!selectedTable) {
       log = 'Open a workspace with at least one editable table first.'
@@ -5094,6 +5224,7 @@
   }
 
   async function createKey() {
+    if (!workspaceMutationAvailable()) return
     const value = valueToCreate()
     if (composerMode === 'arg') {
       const parent = composerParent
@@ -5151,6 +5282,7 @@
   }
 
   async function deleteSelectedRow() {
+    if (!workspaceMutationAvailable()) return
     if (!selectedRow || !canEditStructure) return
     const rowKey = selectedRow.key
     const ok = window.confirm(`Delete ${selectedTable}#${rowKey}?`)
@@ -5567,6 +5699,7 @@
   }
 
   async function saveStyles() {
+    if (!workspaceMutationAvailable()) return
     if (!workspace || !styleDirty) return
     await run(async () => {
       const backup = await invoke('save_styles', { path: workspace, styles: state?.styles || {} })
@@ -6526,6 +6659,7 @@
   }
 
   async function saveJsonDraft() {
+    if (!workspaceMutationAvailable()) return
     if (!selectedJsonKey || !jsonDirty) return
     const parsed = parseJsonText(jsonTextDraft)
     if (!parsed.ok) {
@@ -6610,6 +6744,7 @@
   }
 
   async function applyPendingQuickFixes() {
+    if (!workspaceMutationAvailable()) return
     const changes = pendingQuickFixChanges
     if (!changes.length) return
     quickFixModalOpen = false
@@ -6688,6 +6823,7 @@
   }
 
   async function applySpriteQuickFix(change) {
+    if (!workspaceMutationAvailable()) return
     const row = await invoke('get_row', { path: workspace, table: change.table, key: change.key })
     if (change.isFormat) {
       const current = row.format || ''
@@ -7152,7 +7288,7 @@
   </div>
 {/if}
 
-<main class:translator={role === 'translator'} class:rail-collapsed={railCollapsed} data-input-layer="app">
+<main class:translator={role === 'translator'} class:rail-collapsed={railCollapsed} class:workspace-write-locked={workspaceWritesLocked} data-input-layer="app">
   {#if commandPaletteOpen}
     <div class="modal-backdrop command-palette-backdrop" data-input-layer="commandPalette" role="presentation" on:pointerdown={closeCommandPalette}>
       <div
@@ -7238,6 +7374,29 @@
     </div>
   {/if}
 
+  {#if externalCsvDecisionOpen}
+    <div class="modal-backdrop nested-backdrop" data-input-layer="externalCsvDecision" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
+      <div bind:this={externalCsvDecisionDialog} class="nested-modal external-csv-decision" role="dialog" aria-modal="true" aria-labelledby="external-csv-decision-title" aria-describedby="external-csv-decision-description" tabindex="-1" on:wheel|stopPropagation on:pointerdown|stopPropagation>
+        <div class="modal-header">
+          <div>
+            <h2 id="external-csv-decision-title">Save this row before opening the CSV?</h2>
+            <p id="external-csv-decision-description">{selectedTable}#{selectedRow?.key} has changes that are not in the CSV yet.</p>
+          </div>
+          <button on:click={() => (externalCsvDecisionOpen = false)}>Close</button>
+        </div>
+        <div class="external-csv-decision-copy">
+          <Icon name="file" size={20} />
+          <p>Save the draft first, discard it, or keep editing in Lokate. External editing makes this workspace read-only until you reload the CSV.</p>
+        </div>
+        <div class="modal-actions external-csv-decision-actions">
+          <button class="primary" on:click={saveAndOpenExternalCsv}>Save &amp; open</button>
+          <button on:click={discardAndOpenExternalCsv}>Discard &amp; open</button>
+          <button on:click={() => (externalCsvDecisionOpen = false)}>Cancel</button>
+        </div>
+      </div>
+    </div>
+  {/if}
+
   <header>
     <div class="brand">
       <span class="brand-mark">L</span>
@@ -7255,10 +7414,10 @@
       <button class="icon-button" aria-label="Back" title="Back" on:click={() => goNavigationHistory(-1)} disabled={!canNavigateBack}><Icon name="chevron-left" /></button>
       <button class="icon-button" aria-label="Forward" title="Forward" on:click={() => goNavigationHistory(1)} disabled={!canNavigateForward}><Icon name="chevron-right" /></button>
       {#if undoState.can_undo}
-        <button class="icon-button" aria-label="Undo" title={undoSummaryLabel(undoState.undo) || 'Undo'} on:click={() => performUndoRedo('undo')}><Icon name="undo" /></button>
+        <button class="icon-button" aria-label="Undo" title={workspaceWritesLocked ? 'Undo is unavailable during external CSV editing' : undoSummaryLabel(undoState.undo) || 'Undo'} on:click={() => performUndoRedo('undo')} disabled={workspaceWritesLocked}><Icon name="undo" /></button>
       {/if}
       {#if undoState.can_redo}
-        <button class="icon-button" aria-label="Redo" title={undoSummaryLabel(undoState.redo) || 'Redo'} on:click={() => performUndoRedo('redo')}><Icon name="redo" /></button>
+        <button class="icon-button" aria-label="Redo" title={workspaceWritesLocked ? 'Redo is unavailable during external CSV editing' : undoSummaryLabel(undoState.redo) || 'Redo'} on:click={() => performUndoRedo('redo')} disabled={workspaceWritesLocked}><Icon name="redo" /></button>
       {/if}
     </div>
     <div class="header-spacer"></div>
@@ -7273,12 +7432,32 @@
         <button class:active={role === 'translator'} aria-pressed={role === 'translator'} on:click={() => { role = 'translator'; selectedRow = null; switchTab('editor') }}>Translator</button>
       </div>
 
-      {#if tab === 'editor'}
-        <button class="primary contextual-action" on:click={startCreateKey} disabled={!workspace || !selectedTable}>
+      {#if externalCsvEdit}
+        <div class="external-csv-status" role="status" aria-live="polite" title={externalCsvEdit.relative_path}>
+          <span class="external-csv-status-file">
+            <Icon name="file" />
+            <span>
+              <small>Editing externally · Lokate read-only</small>
+              <strong>{externalCsvEdit.file_name}</strong>
+            </span>
+          </span>
+          {#if externalCsvEditError}
+            <span class="external-csv-status-error" role="alert" title={externalCsvEditError}>{externalCsvEditError}</span>
+          {/if}
+          <button on:click={reopenExternalCsv} disabled={busy}>Reopen CSV</button>
+          <button
+            class="primary external-csv-finish"
+            on:click={finishExternalCsvEdit}
+            disabled={busy}
+            aria-label={externalCsvEditError ? 'Try reload' : 'I closed the CSV — Reload'}
+          >{externalCsvEditError ? 'Try reload' : 'I closed the CSV — Reload'}</button>
+        </div>
+      {:else if tab === 'editor'}
+        <button class="primary contextual-action" on:click={startCreateKey} disabled={!workspace || !selectedTable || workspaceWritesLocked}>
           New string
         </button>
       {:else if tab === 'changes' && role === 'developer'}
-        <button class="primary contextual-action" on:click={openPublishModal} disabled={!workspace}>Publish release</button>
+        <button class="primary contextual-action" on:click={openPublishModal} disabled={!workspace || workspaceWritesLocked}>Publish release</button>
       {:else if tab === 'issues'}
         <button class="primary contextual-action" on:click={validate} disabled={!workspace}>Run validation</button>
       {:else if tab === 'home'}
@@ -7286,7 +7465,7 @@
       {/if}
 
       {#if role === 'developer'}
-        <button class="generate-action" on:click={() => generate(false)} disabled={!workspace || busy}>Generate</button>
+        <button class="generate-action" on:click={() => generate(false)} disabled={!workspace || busy || workspaceWritesLocked}>Generate</button>
       {/if}
 
       <details class="workspace-actions" data-dropdown bind:this={workspaceActions} on:toggle={handleWorkspaceActionsToggle}>
@@ -7295,10 +7474,10 @@
           <button on:click={validate}>Validate workspace</button>
           <button on:click={analyzeRefs}>Inspect references</button>
           {#if role === 'developer'}
-            <button on:click={importLanguagePackage}>Import package</button>
-            <button on:click={mergeAllPackages}>Merge all packages</button>
+            <button on:click={importLanguagePackage} disabled={workspaceWritesLocked}>Import package</button>
+            <button on:click={mergeAllPackages} disabled={workspaceWritesLocked}>Merge all packages</button>
             {#if issueSummary.error}
-              <button class="danger" title={`${issueSummary.error} validation error(s) will be included in generated output.`} on:click={() => generate(true)}>
+              <button class="danger" title={`${issueSummary.error} validation error(s) will be included in generated output.`} on:click={() => generate(true)} disabled={workspaceWritesLocked}>
                 Generate despite errors
               </button>
             {/if}
@@ -7306,7 +7485,7 @@
             <button on:click={exportLanguagePackage} disabled={!activeTable?.is_translator}>Export my language</button>
           {/if}
           <div class="workspace-menu-divider" role="separator"></div>
-          <button class="workspace-open-option" on:click={openNewWorkspaceFromMenu}>
+          <button class="workspace-open-option" on:click={openNewWorkspaceFromMenu} disabled={workspaceWritesLocked}>
             <strong>Open new workspace</strong>
             <span>Choose a workspace folder</span>
           </button>
@@ -7320,7 +7499,7 @@
             </summary>
             <div class="recent-workspace-options">
               {#each recentWorkspaceOptions as recent}
-                <button on:click={() => openRecentWorkspaceFromMenu(recent)} title={recent}>
+                <button on:click={() => openRecentWorkspaceFromMenu(recent)} title={recent} disabled={workspaceWritesLocked}>
                   <strong>{workspaceName(recent)}</strong>
                   <span>{recent}</span>
                 </button>
@@ -7407,7 +7586,7 @@
               <b>{staleState?.stale?.length || 'Review'}</b>
             </button>
             {#if role === 'developer'}
-              <button class="goal-row" on:click={openPublishModal}>
+              <button class="goal-row" on:click={openPublishModal} disabled={workspaceWritesLocked}>
                 <span class="goal-number">4</span>
                 <span><strong>Publish a release</strong><small>Create a versioned snapshot when the workspace is ready.</small></span>
                 <b>Publish</b>
@@ -7551,7 +7730,13 @@
               </select>
             </label>
           {/if}
-          <button class="toolbar-action" on:click={startCreateKey} disabled={!workspace || !selectedTable}>{tab === 'formats' ? 'New format' : 'New string'}</button>
+          <div class="toolbar-actions">
+            <button class="toolbar-action open-csv-action" on:click={requestOpenActiveCsv} disabled={!workspace || !selectedTable || !activeTable?.path || workspaceWritesLocked || busy} title={activeTable?.path ? `Open ${activeTable.path} in the default CSV editor` : 'This table has no source CSV'}>
+              <Icon name="file" />
+              <span>Open CSV</span>
+            </button>
+            <button class="toolbar-action" on:click={startCreateKey} disabled={!workspace || !selectedTable || workspaceWritesLocked}>{tab === 'formats' ? 'New format' : 'New string'}</button>
+          </div>
         </div>
         <div class="grid" role="listbox" aria-label={tab === 'formats' ? 'Formats' : 'Localization strings'} tabindex="-1" on:keydown={handleArrowScopeKeydown}>
           {#each filteredRows as row}
@@ -7718,7 +7903,7 @@
           {/if}
 
           <div class="actions">
-            <button class="primary" on:click={saveTranslation}>{isFormatTable ? 'Save format' : 'Save translation'}</button>
+            <button class="primary" on:click={saveTranslation} disabled={!canEditText || workspaceWritesLocked}>{isFormatTable ? 'Save format' : 'Save translation'}</button>
           </div>
         {:else}
           <div class="empty-state">
@@ -7850,7 +8035,7 @@
                   <button on:click={updateScannedBaseline} disabled={!workspace || busy}>Update all baseline</button>
                 {/if}
                 {#if staleChangedCells.length}
-                  <button on:click={generateAiForChangedStale} disabled={!workspace || busy}>Request {staleChangedCells.length} AI update{staleChangedCells.length === 1 ? '' : 's'}</button>
+                  <button on:click={generateAiForChangedStale} disabled={!workspace || busy || workspaceWritesLocked}>Request {staleChangedCells.length} AI update{staleChangedCells.length === 1 ? '' : 's'}</button>
                 {/if}
               </div>
             </details>
@@ -7911,14 +8096,14 @@
             </div>
             <div class="row-actions">
               {#if selectedAiCells.length}
-                <button class="primary" on:click={generateAiForSelectedCells}>Request selected</button>
+                <button class="primary" on:click={generateAiForSelectedCells} disabled={workspaceWritesLocked}>Request selected</button>
               {/if}
               {#if selectedBaselineCells.length}
                 <button class="primary" on:click={markSelectedCurrent} disabled={busy}>Update selected baseline</button>
               {/if}
               {#if selectedAiDrafts.length}
                 <button class="primary" on:click={() => keepAiDrafts(selectedAiDrafts)}>Keep selected</button>
-                <button class="danger" on:click={() => rejectAiDrafts(selectedAiDrafts)}>Discard selected</button>
+                <button class="danger" on:click={() => rejectAiDrafts(selectedAiDrafts)} disabled={workspaceWritesLocked}>Discard selected</button>
               {:else if changedPendingAiDrafts.length}
                 <button class="primary" on:click={() => keepAiDrafts(changedPendingAiDrafts)}>Keep all drafts</button>
               {/if}
@@ -8089,7 +8274,7 @@
               {jsonParseResult.ok ? (jsonDirty ? 'Unsaved changes' : 'Saved') : 'Fix JSON errors'}
             </span>
           {/if}
-          <button class="primary" on:click={saveJsonDraft} disabled={!jsonDirty || !selectedJsonKey || !jsonParseResult.ok}>Save changes</button>
+          <button class="primary" on:click={saveJsonDraft} disabled={!jsonDirty || !selectedJsonKey || !jsonParseResult.ok || workspaceWritesLocked}>Save changes</button>
         </div>
       </div>
       <div class="asset-layout">
@@ -8460,7 +8645,7 @@
         </div>
         <div class="row-actions">
           <button on:click={loadAppSettings} disabled={!workspace}>Reload</button>
-          <button class="primary" on:click={saveAppSettings} disabled={!workspace || !appSettingsDirty}>Save settings</button>
+          <button class="primary" on:click={saveAppSettings} disabled={!workspace || !appSettingsDirty || workspaceWritesLocked}>Save settings</button>
         </div>
       </div>
 
@@ -8637,7 +8822,7 @@
                   <button on:click={() => aiTranslateGlossary()} disabled={!workspace || busy || !(glossaryState.terms || []).length}>AI translate all</button>
                   <button on:click={() => aiTranslateGlossary(selectedGlossaryTermIndexes)} disabled={!workspace || busy || !selectedGlossaryTermCount}>AI translate selected {selectedGlossaryTermCount}</button>
                   <button on:click={clearGlossaryTermSelection} disabled={!selectedGlossaryTermCount}>Clear selection</button>
-                  <button class="primary" on:click={saveGlossary} disabled={!workspace || !glossaryDirty}>Save glossary</button>
+                  <button class="primary" on:click={saveGlossary} disabled={!workspace || !glossaryDirty || workspaceWritesLocked}>Save glossary</button>
                 </div>
               </div>
               <div class="glossary-list">
@@ -8697,7 +8882,7 @@
                 </div>
                 <div class="row-actions">
                   <button on:click={aiGenerateGameContext} disabled={!workspace || busy}>AI generate</button>
-                  <button class="primary" on:click={saveGameContext} disabled={!workspace || !gameContextDirty}>Save context</button>
+                  <button class="primary" on:click={saveGameContext} disabled={!workspace || !gameContextDirty || workspaceWritesLocked}>Save context</button>
                 </div>
               </div>
               <textarea class="game-context-editor" aria-label="Game context" value={gameContextText} on:input={(event) => updateGameContext(event.currentTarget.value)} spellcheck="false"></textarea>
@@ -8711,7 +8896,7 @@
                 </div>
                 <div class="row-actions">
                   <button on:click={addReferenceAlias} disabled={!workspace}>New alias</button>
-                  <button class="primary" on:click={saveReferenceAliases} disabled={!workspace || !referenceAliasDirty}>Save aliases</button>
+                  <button class="primary" on:click={saveReferenceAliases} disabled={!workspace || !referenceAliasDirty || workspaceWritesLocked}>Save aliases</button>
                 </div>
               </div>
               <div class="asset-toolbar">
@@ -8802,8 +8987,8 @@
                   <p>Edit style definitions from `style.json`.</p>
                 </div>
                 <div class="row-actions">
-                  <button on:click={createStyle} disabled={!workspace}>New style</button>
-                  <button class="primary" on:click={saveStyles} disabled={!styleDirty || !workspace}>Save styles</button>
+                  <button on:click={createStyle} disabled={!workspace || workspaceWritesLocked}>New style</button>
+                  <button class="primary" on:click={saveStyles} disabled={!styleDirty || !workspace || workspaceWritesLocked}>Save styles</button>
                 </div>
               </div>
               {#if allStyles.length}
@@ -8831,7 +9016,7 @@
                       </div>
                       <div class="style-card-actions">
                         <code>{styleConfigText(item.config)}</code>
-                        <button class="danger" on:click={() => deleteStyle(item.theme, item.name)}>Delete</button>
+                        <button class="danger" on:click={() => deleteStyle(item.theme, item.name)} disabled={workspaceWritesLocked}>Delete</button>
                       </div>
                     </article>
                   {/each}
@@ -8943,8 +9128,8 @@
                       </div>
                       {#if draft.suggestion.notes}<small>{draft.suggestion.notes}</small>{/if}
                       <div class="row-actions ai-draft-actions">
-                        <button class="primary" on:click={() => acceptAiDraft(draft)} disabled={draft.diagnostics?.some((issue) => issue.severity === 'error')}>Accept</button>
-                        <button class="danger" on:click={() => rejectAiDraft(draft)}>Discard</button>
+                        <button class="primary" on:click={() => acceptAiDraft(draft)} disabled={workspaceWritesLocked || draft.diagnostics?.some((issue) => issue.severity === 'error')}>Accept</button>
+                        <button class="danger" on:click={() => rejectAiDraft(draft)} disabled={workspaceWritesLocked}>Discard</button>
                       </div>
                     </div>
                   {/each}
@@ -8979,7 +9164,7 @@
               <textarea bind:value={comment}></textarea>
               <div class="field-label">Context</div>
               <textarea bind:value={context}></textarea>
-              <button on:click={saveWorkflow}>Save status and notes</button>
+              <button on:click={saveWorkflow} disabled={workspaceWritesLocked}>Save status and notes</button>
             </div>
           </details>
         </div>
@@ -9053,7 +9238,7 @@
           </div>
         </div>
         <div class="modal-actions">
-          <button class="primary" on:click={createReleaseFromUi} disabled={!releaseVersion.trim()}>Publish</button>
+          <button class="primary" on:click={createReleaseFromUi} disabled={!releaseVersion.trim() || workspaceWritesLocked}>Publish</button>
           <button on:click={() => publishModalOpen = false}>Cancel</button>
         </div>
       </div>
@@ -9278,7 +9463,7 @@
           {/if}
         </div>
         <div class="modal-actions">
-          <button class="primary" on:click={createKey}>{composerMode === 'create' ? 'Create key' : composerMode === 'row' && !isFormatTable ? `Save ${languageShortName(activeComposerRenderLanguage)}` : 'Save'}</button>
+          <button class="primary" on:click={createKey} disabled={workspaceWritesLocked}>{composerMode === 'create' ? 'Create key' : composerMode === 'row' && !isFormatTable ? `Save ${languageShortName(activeComposerRenderLanguage)}` : 'Save'}</button>
           <button on:click={closeComposer}>Cancel</button>
         </div>
       </div>
@@ -9315,7 +9500,7 @@
         <div class="context-menu-separator"></div>
         <button role="menuitem" on:click={() => openTableSourceFromMenu()} disabled={!contextMenu.table?.path}>Open source in file explorer</button>
         <button role="menuitem" on:click={() => { closeContextMenu(); validate() }} disabled={!workspace}>Validate workspace</button>
-        <button role="menuitem" on:click={() => { closeContextMenu(); generate(false) }} disabled={!workspace || role !== 'developer'}>Generate outputs</button>
+        <button role="menuitem" on:click={() => { closeContextMenu(); generate(false) }} disabled={!workspace || role !== 'developer' || workspaceWritesLocked}>Generate outputs</button>
       {/if}
     </div>
   {/if}

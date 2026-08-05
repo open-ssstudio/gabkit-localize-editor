@@ -483,6 +483,30 @@ Use it to:
 - Preview the generated value in each language.
 - Confirm a table's configured final output.
 
+### Edit an active table in a CSV editor
+
+Translation and Formats include **Open CSV** in the table toolbar. It opens
+the active table's configured source CSV in your operating system's default
+CSV application; generated output files are never opened by this action.
+
+If the selected Lokate row has an unsaved key or value, choose whether to save
+it, discard it, or cancel before continuing. After the CSV opens, Lokate keeps
+the workspace on its last loaded state and makes workspace-changing actions
+read-only. You can still navigate, search, preview, validate, and inspect
+references without loading intermediate CSV saves.
+
+When you have saved and closed the CSV:
+
+1. Return to Lokate.
+2. Choose **I closed it — Reload** in the top bar.
+3. Lokate reloads the workspace and restores the active table and row when
+   they still exist.
+
+If reload reports malformed or missing CSV data, the previous workspace stays
+available read-only. Choose **Reopen CSV**, fix and close the file, then choose
+**Try reload**. Direct CSV changes appear in Changes as external edits and do
+not become Lokate undo entries.
+
 ### References
 
 Use References to inspect one localization key:
