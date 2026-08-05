@@ -595,7 +595,7 @@ pub fn update_translator_cell_with_origin(
     let old_entry = table
         .entries
         .get(row_key)
-        .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
+        .ok_or_else(|| WorkspaceError::Message(format!("key {table_key}#{row_key} not found")))?;
     let old_key = old_entry.key.clone();
     let old_id = old_entry.id.clone();
     let old_value = old_entry.values.get(language).cloned().unwrap_or_default();
@@ -615,10 +615,9 @@ pub fn update_translator_cell_with_origin(
         id.to_string()
     };
     if row_key != new_key {
-        let mut moved = table
-            .entries
-            .remove(row_key)
-            .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
+        let mut moved = table.entries.remove(row_key).ok_or_else(|| {
+            WorkspaceError::Message(format!("key {table_key}#{row_key} not found"))
+        })?;
         moved.key = new_key.to_string();
         moved.id = new_id.clone();
         moved.values.insert(language.to_string(), value.to_string());
@@ -629,10 +628,9 @@ pub fn update_translator_cell_with_origin(
         }
         table.entries.insert(new_key.to_string(), moved);
     } else {
-        let entry = table
-            .entries
-            .get_mut(row_key)
-            .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
+        let entry = table.entries.get_mut(row_key).ok_or_else(|| {
+            WorkspaceError::Message(format!("key {table_key}#{row_key} not found"))
+        })?;
         entry.id = new_id.clone();
         entry.values.insert(language.to_string(), value.to_string());
     }
@@ -702,16 +700,15 @@ pub fn update_format_row(
             "key {new_key} already exists"
         )));
     }
-    let old_entry = table
-        .entries
-        .get(row_key)
-        .cloned()
-        .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
+    let old_entry =
+        table.entries.get(row_key).cloned().ok_or_else(|| {
+            WorkspaceError::Message(format!("key {table_key}#{row_key} not found"))
+        })?;
     let old_value = old_entry.format.clone().unwrap_or_default();
     let mut entry = table
         .entries
         .remove(row_key)
-        .ok_or_else(|| WorkspaceError::Message(format!("key {row_key} not found")))?;
+        .ok_or_else(|| WorkspaceError::Message(format!("key {table_key}#{row_key} not found")))?;
     entry.key = new_key.to_string();
     entry.format = Some(value.to_string());
     for key in &mut table.order {

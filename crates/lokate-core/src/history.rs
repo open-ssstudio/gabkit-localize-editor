@@ -222,10 +222,12 @@ pub fn record_cell_edit(workspace: &Workspace, record: CellEditRecord) -> Result
     let table = workspace
         .table(&record.table)
         .ok_or_else(|| WorkspaceError::Message(format!("table {} not found", record.table)))?;
-    let entry = table
-        .entries
-        .get(&record.new_key)
-        .ok_or_else(|| WorkspaceError::Message(format!("key {} not found", record.new_key)))?;
+    let entry = table.entries.get(&record.new_key).ok_or_else(|| {
+        WorkspaceError::Message(format!(
+            "key {}#{} not found while recording the {} edit for {}",
+            record.table, record.new_key, record.origin, record.language
+        ))
+    })?;
     let old_uid = entry_uid_from_parts_for_table(table, &record.old_key, &record.old_id);
     let new_uid = entry_uid_for_table(table, entry);
     let source_revision_after = source_revision_for_entry(workspace, table, entry);
