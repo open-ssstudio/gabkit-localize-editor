@@ -467,6 +467,31 @@ Editor is the main translation workspace:
 The Inspector also stores workflow status, comments, and context separately
 from the localization text.
 
+Strings use the same selection model as Windows File Explorer. A plain row
+click selects that row and clears the previous selection. Ctrl/Cmd-click toggles
+one row without disturbing the others; Shift-click replaces the selection with
+the range from the last anchor, while Ctrl/Cmd+Shift-click adds that range. You
+can also press a row and drag across the visible list; each row crossed toggles
+once, selecting unchecked rows and deselecting checked rows.
+
+The checkbox in the list toolbar selects only rows visible under the current
+search and **Filter** choice. Its mixed state indicates that only part of the
+visible list is selected.
+
+Use the **Filter** dropdown beside **Language** to show rows with **Missing
+localization** in any language cell, or rows **Changed this session** through an
+English/source-language edit or newly created string. Undoing the session edit
+removes it from the session filter. Choose **All strings** to clear the filter.
+
+When two or more strings are selected, **Translation details** becomes **Bulk
+actions**. Choose an AI model and one target language or **All target
+languages**, preview the representative effective context if needed, then
+generate drafts for the displayed target-cell count. Lokate opens **Review**
+with the new drafts selected; no draft changes the CSV files until it is kept
+there. Developers can also delete the selected strings after a count-specific
+confirmation. Successful deletions are grouped into one Undo action, and any
+row that fails remains selected with an error report.
+
 Use **New** to create a key. Double-click a reference or sprite in supported
 areas to navigate to its source.
 
