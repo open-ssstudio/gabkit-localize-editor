@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "champion_translator",
+  "table_hash": "e4c9e2cd20a4efb00d559f77dce1f05b4f42b78eb8261f3d5a11890f84bb00f5",
+  "rows": {
+    "champion_translator#key:champ001_name": {
+      "table": "champion_translator",
+      "key": "champ001_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ001_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "荷鲁斯",
+        "Chinese (Traditional)(zh-TW)": "荷魯斯",
+        "English(en)": "Horus",
+        "Vietnamese (Vietnam)(vi-VN)": "Horus"
+      }
+    },
+    "champion_translator#key:champ001_power_des": {
+      "table": "champion_translator",
+      "key": "champ001_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ001_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{conjure}一个比当前{sanctum}高一阶的单位",
+        "Chinese (Traditional)(zh-TW)": "{conjure}一個比當前{sanctum}高一階的單位",
+        "English(en)": "{conjure} an unit one Tier higher than your current {sanctum}",
+        "Vietnamese (Vietnam)(vi-VN)": "{conjure} một đơn vị cao hơn một Bậc so với {sanctum} của ngươi"
+      }
+    },
+    "champion_translator#key:champ001_power_name": {
+      "table": "champion_translator",
+      "key": "champ001_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ001_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "荷鲁斯之眼",
+        "Chinese (Traditional)(zh-TW)": "荷魯斯之眼",
+        "English(en)": "Eye of Horus",
+        "Vietnamese (Vietnam)(vi-VN)": "Mắt Thần Horus"
+      }
+    },
+    "champion_translator#key:champ002_name": {
+      "table": "champion_translator",
+      "key": "champ002_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ002_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "拉",
+        "Chinese (Traditional)(zh-TW)": "拉",
+        "English(en)": "Ra",
+        "Vietnamese (Vietnam)(vi-VN)": "Ra"
+      }
+    },
+    "champion_translator#key:champ002_power_des": {
+      "table": "champion_translator",
+      "key": "champ002_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ002_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "被动：在战斗中召唤一个单位后，赋予其+1/+1及{taunt}",
+        "Chinese (Traditional)(zh-TW)": "被動：在戰鬥中召喚一個單位後，賦予其+1/+1及{taunt}",
+        "English(en)": "Passive: After you summon a unit in battle, give it +1/+1 and {taunt}",
+        "Vietnamese (Vietnam)(vi-VN)": "Nội tại: Sau khi ngươi triệu hồi một đơn vị trong chiến đấu, cho nó +1/+1 và {taunt}"
+      }
+    },
+    "champion_translator#key:champ002_power_name": {
+      "table": "champion_translator",
+      "key": "champ002_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ002_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "日之祝福",
+        "Chinese (Traditional)(zh-TW)": "日之祝福",
+        "English(en)": "Blessing of the Sun",
+        "Vietnamese (Vietnam)(vi-VN)": "Phước Lành Thái Dương"
+      }
+    },
+    "champion_translator#key:champ003_name": {
+      "table": "champion_translator",
+      "key": "champ003_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ003_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "塞特",
+        "Chinese (Traditional)(zh-TW)": "塞特",
+        "English(en)": "Set",
+        "Vietnamese (Vietnam)(vi-VN)": "Set"
+      }
+    },
+    "champion_translator#key:champ003_power_des": {
+      "table": "champion_translator",
+      "key": "champ003_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ003_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "摧毁一个{niles}友方单位，你所有{niles}单位获得等同于其阶级的额外攻击（无论在何处）。",
+        "Chinese (Traditional)(zh-TW)": "摧毀一個{niles}友方單位，你所有{niles}單位獲得等同於其階級的額外攻擊（無論在何處）",
+        "English(en)": "Destroy a {niles} ally, your {niles} have extra Attack equal to its Tier (wherever they are)",
+        "Vietnamese (Vietnam)(vi-VN)": "Phá hủy một đồng minh {niles}, đơn vị {niles} của ngươi có thêm Sát Thương bằng với Bậc của nó (bất kể ở đâu)"
+      }
+    },
+    "champion_translator#key:champ003_power_name": {
+      "table": "champion_translator",
+      "key": "champ003_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ003_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "残肢",
+        "Chinese (Traditional)(zh-TW)": "殘肢",
+        "English(en)": "Multilate",
+        "Vietnamese (Vietnam)(vi-VN)": "Cắt Xén"
+      }
+    },
+    "champion_translator#key:champ004_name": {
+      "table": "champion_translator",
+      "key": "champ004_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ004_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "安努",
+        "Chinese (Traditional)(zh-TW)": "安努",
+        "English(en)": "Anu",
+        "Vietnamese (Vietnam)(vi-VN)": "Anu"
+      }
+    },
+    "champion_translator#key:champ004_power_des": {
+      "table": "champion_translator",
+      "key": "champ004_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ004_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "选择一个单位，再选择一个高一阶的单位，将前者变形为后者。",
+        "Chinese (Traditional)(zh-TW)": "選擇一個單位，再選擇一個高一階的單位，將前者變形為後者。",
+        "English(en)": "Choose a unit, then choose another unit from a Tier higher to transform it into.",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một đơn vị, sau đó chọn một đơn vị cao hơn 1 Bậc để biến nó thành"
+      }
+    },
+    "champion_translator#key:champ004_power_name": {
+      "table": "champion_translator",
+      "key": "champ004_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ004_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "升华",
+        "Chinese (Traditional)(zh-TW)": "升華",
+        "English(en)": "Ascend",
+        "Vietnamese (Vietnam)(vi-VN)": "Thăng Hoa"
+      }
+    },
+    "champion_translator#key:champ005_name": {
+      "table": "champion_translator",
+      "key": "champ005_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ005_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "恩利尔",
+        "Chinese (Traditional)(zh-TW)": "恩利爾",
+        "English(en)": "Enlil",
+        "Vietnamese (Vietnam)(vi-VN)": "Enlil"
+      }
+    },
+    "champion_translator#key:champ005_power_des": {
+      "table": "champion_translator",
+      "key": "champ005_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ005_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "使一个友方单位晋阶，每局限一次（第3回合解锁）",
+        "Chinese (Traditional)(zh-TW)": "使一個友方單位晉階,每局限一次（第3回合解鎖）",
+        "English(en)": "Rank up an ally, once per game (Unlocks on Turn 3)",
+        "Vietnamese (Vietnam)(vi-VN)": "Thăng Cấp cho một đồng minh, một lần mỗi trận (Mở khóa ở lượt 3)"
+      }
+    },
+    "champion_translator#key:champ005_power_name": {
+      "table": "champion_translator",
+      "key": "champ005_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ005_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "至高神力",
+        "Chinese (Traditional)(zh-TW)": "至高神力",
+        "English(en)": "Supreme Power",
+        "Vietnamese (Vietnam)(vi-VN)": "Quyền Năng Tối Cao"
+      }
+    },
+    "champion_translator#key:champ007_name": {
+      "table": "champion_translator",
+      "key": "champ007_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ007_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "涅尔伽",
+        "Chinese (Traditional)(zh-TW)": "涅爾伽",
+        "English(en)": "Nergal",
+        "Vietnamese (Vietnam)(vi-VN)": "Nergal"
+      }
+    },
+    "champion_translator#key:champ007_power_des": {
+      "table": "champion_translator",
+      "key": "champ007_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ007_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "选择{sanctum}中的一个单位，赋予其+2/+2，并将其锁定在手牌中2回合",
+        "Chinese (Traditional)(zh-TW)": "選擇{sanctum}中的一個單位，賦予其+2/+2，並將其鎖定在手牌中2回合",
+        "English(en)": "Choose a unit in the {sanctum}, give it +2/+2 and lock it in your hand for 2 turns",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một đơn vị trong {sanctum}, cho nó +2/+2 và khóa nó trong tay ngươi trong 2 lượt"
+      }
+    },
+    "champion_translator#key:champ007_power_name": {
+      "table": "champion_translator",
+      "key": "champ007_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ007_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "冥界锁链",
+        "Chinese (Traditional)(zh-TW)": "冥界鎖鏈",
+        "English(en)": "Underworld's Chain",
+        "Vietnamese (Vietnam)(vi-VN)": "Xiềng Xích Địa Ngục"
+      }
+    },
+    "champion_translator#key:champ008_name": {
+      "table": "champion_translator",
+      "key": "champ008_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ008_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "提亚马特",
+        "Chinese (Traditional)(zh-TW)": "提雅瑪特",
+        "English(en)": "Tiamat",
+        "Vietnamese (Vietnam)(vi-VN)": "Tiamat"
+      }
+    },
+    "champion_translator#key:champ008_power_des": {
+      "table": "champion_translator",
+      "key": "champ008_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ008_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{conjure}一个{babyl}单位。\\n（部署12个单位后解锁）",
+        "Chinese (Traditional)(zh-TW)": "{conjure}一個{babyl}單位。\\n（部署12個單位後解鎖）",
+        "English(en)": "{conjure} a {babyl} unit\\n(Locked until you deployed 12 units)",
+        "Vietnamese (Vietnam)(vi-VN)": "{conjure} một đơn vị {babyl}\\n(Khóa đến khi ngươi triển khai 12 đơn vị)"
+      }
+    },
+    "champion_translator#key:champ008_power_name": {
+      "table": "champion_translator",
+      "key": "champ008_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ008_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "原初之子",
+        "Chinese (Traditional)(zh-TW)": "原初之子",
+        "English(en)": "Primordial Offspring",
+        "Vietnamese (Vietnam)(vi-VN)": "Tạo Vật Nguyên Thủy"
+      }
+    },
+    "champion_translator#key:champ009_name": {
+      "table": "champion_translator",
+      "key": "champ009_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ009_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "伊什塔尔",
+        "Chinese (Traditional)(zh-TW)": "伊師塔",
+        "English(en)": "Ishtar",
+        "Vietnamese (Vietnam)(vi-VN)": "Ishtar"
+      }
+    },
+    "champion_translator#key:champ009_power_des": {
+      "table": "champion_translator",
+      "key": "champ009_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ009_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "游戏开始时额外获得3条生命。",
+        "Chinese (Traditional)(zh-TW)": "遊戲開始時額外獲得3條生命",
+        "English(en)": "Start with 3 extra Lives",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận thêm 3 Mạng khi vào trận"
+      }
+    },
+    "champion_translator#key:champ009_power_name": {
+      "table": "champion_translator",
+      "key": "champ009_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ009_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "狮心",
+        "Chinese (Traditional)(zh-TW)": "獅心",
+        "English(en)": "Heart of the Lion",
+        "Vietnamese (Vietnam)(vi-VN)": "Trái Tim Dũng Mãnh"
+      }
+    },
+    "champion_translator#key:champ010_name": {
+      "table": "champion_translator",
+      "key": "champ010_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ010_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "哈迪斯",
+        "Chinese (Traditional)(zh-TW)": "黑帝斯",
+        "English(en)": "Hades",
+        "Vietnamese (Vietnam)(vi-VN)": "Hades"
+      }
+    },
+    "champion_translator#key:champ010_power_des": {
+      "table": "champion_translator",
+      "key": "champ010_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ010_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "友方单位阵亡后，将其{atkStat}转移给另一个随机友方单位（每场战斗限一次）。触发3次后，受益单位数量增加1",
+        "Chinese (Traditional)(zh-TW)": "友方單位陣亡後，將其{atkStat}轉移給另一個隨機友方單位（每場戰鬥限一次）。觸發3次後，受益單位數量增加1",
+        "English(en)": "After an ally is slain, give its {atkStat} to another random ally (Once per battle). After using this 3 times, increase the number of receiving ally by 1",
+        "Vietnamese (Vietnam)(vi-VN)": "Sau khi một đồng minh bị kết liễu, đưa chỉ số {atkStat} của nó cho 1 đồng minh khác (1 lần mỗi lượt chiến). Sau khi sử dụng 3 lần, tăng số đồng minh được nhận chỉ số lên 1"
+      }
+    },
+    "champion_translator#key:champ010_power_name": {
+      "table": "champion_translator",
+      "key": "champ010_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ010_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "亡者之神",
+        "Chinese (Traditional)(zh-TW)": "亡者之神",
+        "English(en)": "God of the Dead",
+        "Vietnamese (Vietnam)(vi-VN)": "Thần của người chết"
+      }
+    },
+    "champion_translator#key:champ011_name": {
+      "table": "champion_translator",
+      "key": "champ011_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ011_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "宙斯",
+        "Chinese (Traditional)(zh-TW)": "宙斯",
+        "English(en)": "Zeus",
+        "Vietnamese (Vietnam)(vi-VN)": "Zeus"
+      }
+    },
+    "champion_translator#key:champ011_power_des": {
+      "table": "champion_translator",
+      "key": "champ011_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ011_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{sob}对{hpStat}最高的敌方单位造成3点伤害。每打出一张{spell}，伤害增加3点（第3回合解锁）",
+        "Chinese (Traditional)(zh-TW)": "{sob}對{hpStat}最高的敵方單位造成3點傷害。每打出一張{spell}，傷害增加3點（第3回合解鎖）",
+        "English(en)": "{sob} Deal 3 damage to the highest {hpStat} enemy. Increase damage by 3 after you play a {spell} (Unlock on Turn 3)",
+        "Vietnamese (Vietnam)(vi-VN)": "{sob} Gây 3 sát thương lên kẻ dịch nhiều {hpStat} nhất. Tăng sát thương thêm 3 mỗi khi ngươi sử dụng {spell} (Mở khóa ở lượt 3)"
+      }
+    },
+    "champion_translator#key:champ011_power_name": {
+      "table": "champion_translator",
+      "key": "champ011_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ011_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "雷霆一击",
+        "Chinese (Traditional)(zh-TW)": "雷霆一擊",
+        "English(en)": "The Lightning Bolt",
+        "Vietnamese (Vietnam)(vi-VN)": "Tia Chớp của Zeus"
+      }
+    },
+    "champion_translator#key:champ012_name": {
+      "table": "champion_translator",
+      "key": "champ012_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ012_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "波塞冬",
+        "Chinese (Traditional)(zh-TW)": "波賽頓",
+        "English(en)": "Poseidon",
+        "Vietnamese (Vietnam)(vi-VN)": "Poseidon"
+      }
+    },
+    "champion_translator#key:champ012_power_des": {
+      "table": "champion_translator",
+      "key": "champ012_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ012_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{et}：本回合每打出一张{spell}，赋予一个随机友方单位+1/+1\\n（第3回合解锁）",
+        "Chinese (Traditional)(zh-TW)": "{et}：本回合每打出一張{spell}，賦予一個隨機友方單位+1/+1\\n（第3回合解鎖）",
+        "English(en)": "{et}: Give a random ally +1/+1 for each {spell} you play this turn\\n(Unlock on Turn 3)",
+        "Vietnamese (Vietnam)(vi-VN)": "{et}: Cho một đồng minh +1/+1 cho mỗi {spell} ngươi sử dụng trong lượt này\\n(Mở khóa vào lượt 3)"
+      }
+    },
+    "champion_translator#key:champ012_power_name": {
+      "table": "champion_translator",
+      "key": "champ012_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ012_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "海潮汇聚",
+        "Chinese (Traditional)(zh-TW)": "海潮匯聚",
+        "English(en)": "Ocean's Flow",
+        "Vietnamese (Vietnam)(vi-VN)": "Dòng Chảy Đại Dương"
+      }
+    },
+    "champion_translator#key:champ013_name": {
+      "table": "champion_translator",
+      "key": "champ013_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ013_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赫尔",
+        "Chinese (Traditional)(zh-TW)": "赫爾",
+        "English(en)": "Hel",
+        "Vietnamese (Vietnam)(vi-VN)": "Hel"
+      }
+    },
+    "champion_translator#key:champ013_power_des": {
+      "table": "champion_translator",
+      "key": "champ013_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ013_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{remove}一个友方单位，将其属性转移给另一个随机友方单位",
+        "Chinese (Traditional)(zh-TW)": "{remove}一個友方單位，將其屬性轉移給另一個隨機友方單位",
+        "English(en)": "{remove} an ally, give its stats to another random ally",
+        "Vietnamese (Vietnam)(vi-VN)": "{remove} một đồng minh, đưa chỉ số của nó cho một đồng minh ngẫu nhiên khác"
+      }
+    },
+    "champion_translator#key:champ013_power_name": {
+      "table": "champion_translator",
+      "key": "champ013_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ013_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "生命转移",
+        "Chinese (Traditional)(zh-TW)": "生命轉移",
+        "English(en)": "Lifeforce Shift",
+        "Vietnamese (Vietnam)(vi-VN)": "Chuyển Giao Sinh Lực"
+      }
+    },
+    "champion_translator#key:champ014_name": {
+      "table": "champion_translator",
+      "key": "champ014_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ014_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "洛基",
+        "Chinese (Traditional)(zh-TW)": "洛基",
+        "English(en)": "Loki",
+        "Vietnamese (Vietnam)(vi-VN)": "Loki"
+      }
+    },
+    "champion_translator#key:champ014_power_des": {
+      "table": "champion_translator",
+      "key": "champ014_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ014_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "游戏开始时以及每7回合，从2个新的<style.highlight_orange>神明之力</style>中选择一个",
+        "Chinese (Traditional)(zh-TW)": "遊戲開始時以及每7回合，從2個新的<style.highlight_orange>神明之力</style>中選擇一個",
+        "English(en)": "At the start of the game and every 7 turns, choose from 2 new <style.highlight_orange>God's Powers</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu trận đấu và sau mỗi 7 lượt, chọn một trong 2 <style.highlight_orange>Quyền năng</style> mới"
+      }
+    },
+    "champion_translator#key:champ014_power_name": {
+      "table": "champion_translator",
+      "key": "champ014_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ014_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "诡计师之变",
+        "Chinese (Traditional)(zh-TW)": "詭計師之變",
+        "English(en)": "Trickster's Transformation",
+        "Vietnamese (Vietnam)(vi-VN)": "Biến Thân Lừa Gạt"
+      }
+    },
+    "champion_translator#key:champ015_name": {
+      "table": "champion_translator",
+      "key": "champ015_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ015_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "奥丁",
+        "Chinese (Traditional)(zh-TW)": "奧丁",
+        "English(en)": "Odin",
+        "Vietnamese (Vietnam)(vi-VN)": "Odin"
+      }
+    },
+    "champion_translator#key:champ015_power_des": {
+      "table": "champion_translator",
+      "key": "champ015_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ015_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "被动：本场战斗中你的友方单位累计击杀15个敌方单位，或累计触发{slay}9次后，获得一次<style.highlight_orange>晋阶奖励</style>（每场战斗限一次）",
+        "Chinese (Traditional)(zh-TW)": "被動：本場戰鬥中你的友方單位累計擊殺15個敵方單位，或累計觸發{slay}9次後，獲得一次<style.highlight_orange>晉階獎勵</style>（每場戰鬥限一次）",
+        "English(en)": "Passive: After your allies has slain 15 enemies or after you triggered {slay} 9 times, get a <style.highlight_orange>Promotion Reward</style> (Once per battle)",
+        "Vietnamese (Vietnam)(vi-VN)": "Passive: Sau khi đồng minh kết liễu 15 kẻ địch hoặc kích hoạt {slay} 9 lần, nhận một <style.highlight_orange>Phần Thưởng Thăng Cấp</style> (Once per battle)"
+      }
+    },
+    "champion_translator#key:champ015_power_name": {
+      "table": "champion_translator",
+      "key": "champ015_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ015_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "英灵殿之赏",
+        "Chinese (Traditional)(zh-TW)": "英靈殿之賞",
+        "English(en)": "Valhalla's Reward",
+        "Vietnamese (Vietnam)(vi-VN)": "Vinh quang từ Valhalla"
+      }
+    },
+    "champion_translator#key:champ016_name": {
+      "table": "champion_translator",
+      "key": "champ016_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ016_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "二郎神",
+        "Chinese (Traditional)(zh-TW)": "二郎神",
+        "English(en)": "Erlang Shen",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhị Lang Thần"
+      }
+    },
+    "champion_translator#key:champ016_power_des": {
+      "table": "champion_translator",
+      "key": "champ016_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ016_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "被动：累计施放20次{med}后，获得一只<style.highlight_orange>哮天犬</style>",
+        "Chinese (Traditional)(zh-TW)": "被動：累計施放20次{med}後，獲得一隻<style.highlight_orange>哮天犬</style>",
+        "English(en)": "Passive: After 20 {med} casted, get a <style.highlight_orange>Xiaotian Quan</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "Nội tại: Sau khi 20 {med} được sử dụng, nhận một <style.highlight_orange>Hạo Thiên Khuyển</style>"
+      }
+    },
+    "champion_translator#key:champ016_power_name": {
+      "table": "champion_translator",
+      "key": "champ016_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ016_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "哮天犬",
+        "Chinese (Traditional)(zh-TW)": "哮天犬",
+        "English(en)": "Xiaotian Quan",
+        "Vietnamese (Vietnam)(vi-VN)": "Hạo Thiên Khuyển"
+      }
+    },
+    "champion_translator#key:champ017_name": {
+      "table": "champion_translator",
+      "key": "champ017_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ017_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "哪吒",
+        "Chinese (Traditional)(zh-TW)": "哪吒",
+        "English(en)": "Nezha",
+        "Vietnamese (Vietnam)(vi-VN)": "Na Tra"
+      }
+    },
+    "champion_translator#key:champ017_power_des": {
+      "table": "champion_translator",
+      "key": "champ017_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ017_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "选择一个友方单位。{sob}其获得+2/+2并立即发动攻击（第4回合解锁）",
+        "Chinese (Traditional)(zh-TW)": "選擇一個友方單位。{sob}其獲得+2/+2並立即發動攻擊（第4回合解鎖）",
+        "English(en)": "Choose an ally. {sob} It gain +2/+2 and attack immediately (Unlocks on Turn 4)",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một đồng minh. {sob} Nó nhận +2/+2 và tấn công ngay lập tức (Mở khóa ở lượt 4)"
+      }
+    },
+    "champion_translator#key:champ017_power_name": {
+      "table": "champion_translator",
+      "key": "champ017_power_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ017_power_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "风火轮",
+        "Chinese (Traditional)(zh-TW)": "風火輪",
+        "English(en)": "Wind Fire Wheel",
+        "Vietnamese (Vietnam)(vi-VN)": "Phong Hỏa Luân"
+      }
+    },
+    "champion_translator#key:champ019_name": {
+      "table": "champion_translator",
+      "key": "champ019_name",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ019_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "伊邪那美",
+        "Chinese (Traditional)(zh-TW)": "伊邪那美",
+        "English(en)": "Izanami",
+        "Vietnamese (Vietnam)(vi-VN)": "Izanami"
+      }
+    },
+    "champion_translator#key:champ019_power_des": {
+      "table": "champion_translator",
+      "key": "champ019_power_des",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ019_power_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "被动：本场战斗中第4个友方单位阵亡后，召唤本场战斗第一个阵亡的{kami}友方单位",
+        "Chinese (Traditional)(zh-TW)": "被動：本場戰鬥中第4個友方單位陣亡後，召喚本場戰鬥第一個陣亡的{kami}友方單位",
+        "English(en)": "Passive: After 4 allies is slain, summon the first {kami} ally slain this battle",
+        "Vietnamese (Vietnam)(vi-VN)": "Nội tại: Sau khi 4 đồng minh bị kết liễu, triệu hồi đồng minh {kami} đầu tiên bị kết liễu trong chiến đấu"
+      }
+    },
+    "champion_translator#key:champ_022": {
+      "table": "champion_translator",
+      "key": "champ_022",
+      "id": "",
+      "entry_uid": "champion_translator#key:champ_022",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "",
+        "Vietnamese (Vietnam)(vi-VN)": "{ass}"
+      }
+    }
+  }
+}

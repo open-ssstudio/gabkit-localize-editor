@@ -389,19 +389,17 @@ aliases.
 
 ### `style.json`
 
-Styles are grouped dictionaries of named rich-text rules:
+Styles are a single dictionary of named rich-text rules:
 
 ```json
 {
-  "default_highlight": {
-    "info": {
-      "color": "#40800c"
-    },
-    "example": {
-      "color": "#9ce357",
-      "style": "bold,italic",
-      "size": "120"
-    }
+  "info": {
+    "color": "#40800c"
+  },
+  "example": {
+    "color": "#9ce357",
+    "style": "bold,italic",
+    "size": "120"
   }
 }
 ```

@@ -1,0 +1,848 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "keyword_translator",
+  "table_hash": "406560fb076cca46169587f862ac2c324d0139a0c19264db04b95f3f7e4fece6",
+  "rows": {
+    "keyword_translator#key:alchemy": {
+      "table": "keyword_translator",
+      "key": "alchemy",
+      "id": "",
+      "entry_uid": "keyword_translator#key:alchemy",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_celestial_medicine><style.highlight_orange>炼金术</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_celestial_medicine><style.highlight_orange>煉金術</style>",
+        "English(en)": "<sprite name=icon_celestial_medicine><style.highlight_orange>Alchemy</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_celestial_medicine><style.highlight_orange>Luyện Đan</style>"
+      }
+    },
+    "keyword_translator#key:alchemy_des": {
+      "table": "keyword_translator",
+      "key": "alchemy_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:alchemy_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "每回合获得X点<sprite name=icon_celestial_medicine><style.highlight_orange>仙丹</style>。",
+        "Chinese (Traditional)(zh-TW)": "每回合獲得X點<sprite name=icon_celestial_medicine><style.highlight_orange>仙丹</style>。",
+        "English(en)": "Get X <sprite name=icon_celestial_medicine><style.highlight_orange>Celestial Medicine</style> each turn.",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận X <sprite name=icon_celestial_medicine><style.highlight_orange>Tiên Đan</style> mỗi lượt"
+      }
+    },
+    "keyword_translator#key:attack": {
+      "table": "keyword_translator",
+      "key": "attack",
+      "id": "",
+      "entry_uid": "keyword_translator#key:attack",
+      "cells": {
+        "Chinese (Simplified)(zh)": "攻击",
+        "Chinese (Traditional)(zh-TW)": "攻擊",
+        "English(en)": "Attack",
+        "Vietnamese (Vietnam)(vi-VN)": "Sát Thương"
+      }
+    },
+    "keyword_translator#key:attack_stat": {
+      "table": "keyword_translator",
+      "key": "attack_stat",
+      "id": "",
+      "entry_uid": "keyword_translator#key:attack_stat",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_attack><style.highlight_atk_stat>攻击</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_attack><style.highlight_atk_stat>攻擊</style>",
+        "English(en)": "<sprite name=icon_attack><style.highlight_atk_stat>Attack</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_attack><style.highlight_atk_stat>Sát Thương</style>"
+      }
+    },
+    "keyword_translator#key:aura": {
+      "table": "keyword_translator",
+      "key": "aura",
+      "id": "",
+      "entry_uid": "keyword_translator#key:aura",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>光环</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>光環</style>",
+        "English(en)": "<style.highlight_orange>Aura</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Hào Quang</style>"
+      }
+    },
+    "keyword_translator#key:aura_des": {
+      "table": "keyword_translator",
+      "key": "aura_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:aura_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "只要该单位存活，此效果便持续生效。",
+        "Chinese (Traditional)(zh-TW)": "隻要該單位存活，此效果便持續生效。",
+        "English(en)": "This effect is always active while the unit is alive.",
+        "Vietnamese (Vietnam)(vi-VN)": "Hiệu ứng này sẽ luôn hoạt động khi đơn vị này còn sống."
+      }
+    },
+    "keyword_translator#key:burn": {
+      "table": "keyword_translator",
+      "key": "burn",
+      "id": "",
+      "entry_uid": "keyword_translator#key:burn",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_burn><style.highlight_orange>灼烧</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_burn><style.highlight_orange>灼燒</style>",
+        "English(en)": "<sprite name=icon_burn><style.highlight_orange>Burn</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_burn><style.highlight_orange>Đốt</style>"
+      }
+    },
+    "keyword_translator#key:burn_des": {
+      "table": "keyword_translator",
+      "key": "burn_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:burn_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "被施加的单位在每个单位结束回合时受到1点伤害，X回合后移除。",
+        "Chinese (Traditional)(zh-TW)": "被施加的單位在每個單位結束回合時受到1點傷害，X回合後移除。",
+        "English(en)": "Applied unit takes 1 damage whenever a unit ends it turn, removed after X turn.",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị chịu hiệu ứng này sẽ nhận 1 sát thương bất cứ khi nào một đơn vị kết thúc lượt, có tác dụng trong X lượt"
+      }
+    },
+    "keyword_translator#key:cannot_attack": {
+      "table": "keyword_translator",
+      "key": "cannot_attack",
+      "id": "",
+      "entry_uid": "keyword_translator#key:cannot_attack",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>无法攻击</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>無法攻擊</style>",
+        "English(en)": "<style.highlight_orange>Cannot Attack</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Không Thể Tấn Công</style>"
+      }
+    },
+    "keyword_translator#key:cannot_attack_des": {
+      "table": "keyword_translator",
+      "key": "cannot_attack_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:cannot_attack_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "无法主动攻击，但仍可进行反击。",
+        "Chinese (Traditional)(zh-TW)": "無法主動攻擊，但仍可進行反擊。",
+        "English(en)": "Cannot attack but can still counter-attack.",
+        "Vietnamese (Vietnam)(vi-VN)": "Không thể tấn công nhưng vẫn có thể phản công."
+      }
+    },
+    "keyword_translator#key:celestial_medicine": {
+      "table": "keyword_translator",
+      "key": "celestial_medicine",
+      "id": "",
+      "entry_uid": "keyword_translator#key:celestial_medicine",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_celestial_medicine><style.highlight_orange>仙丹</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_celestial_medicine><style.highlight_orange>仙丹</style>",
+        "English(en)": "<sprite name=icon_celestial_medicine><style.highlight_orange>Celestial Medicine</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_celestial_medicine><style.highlight_orange>Tiên Đan</style>"
+      }
+    },
+    "keyword_translator#key:cleave": {
+      "table": "keyword_translator",
+      "key": "cleave",
+      "id": "",
+      "entry_uid": "keyword_translator#key:cleave",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_cleave><style.highlight_orange>横扫</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_cleave><style.highlight_orange>橫掃</style>",
+        "English(en)": "<sprite name=icon_cleave><style.highlight_orange>Cleave</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_cleave><style.highlight_orange>Trảm Kích</style>"
+      }
+    },
+    "keyword_translator#key:cleave_des": {
+      "table": "keyword_translator",
+      "key": "cleave_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:cleave_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "横扫单位攻击时，对目标相邻的所有敌方单位造成伤害",
+        "Chinese (Traditional)(zh-TW)": "橫掃單位攻擊時，對目標相鄰的所有敵方單位造成傷害",
+        "English(en)": "Cleave units deal damage on all enemies next to their target when attacking",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị có Trảm Kích sẽ gây sát thương lên tất cả kẻ địch bên cạnh khi tấn công"
+      }
+    },
+    "keyword_translator#key:conceal": {
+      "table": "keyword_translator",
+      "key": "conceal",
+      "id": "",
+      "entry_uid": "keyword_translator#key:conceal",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_conceal><style.highlight_orange>隐匿</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_conceal><style.highlight_orange>隱匿</style>",
+        "English(en)": "<sprite name=icon_conceal><style.highlight_orange>Conceal</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_conceal><style.highlight_orange>Ẩn Thân</style>"
+      }
+    },
+    "keyword_translator#key:conceal_des": {
+      "table": "keyword_translator",
+      "key": "conceal_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:conceal_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "隐匿单位在主动攻击之前无法被敌方指定攻击。",
+        "Chinese (Traditional)(zh-TW)": "隱匿單位在主動攻擊之前無法被敵方指定攻擊。",
+        "English(en)": "Conceal units cannot be targeted for an attack until they attacks.",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị  có Ẩn Thân sẽ không thể bị tấn công cho đến khi chúng tấn công"
+      }
+    },
+    "keyword_translator#key:conjure": {
+      "table": "keyword_translator",
+      "key": "conjure",
+      "id": "",
+      "entry_uid": "keyword_translator#key:conjure",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>抽取</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>抽取</style>",
+        "English(en)": "<style.highlight_orange>Conjure</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Triệu Tập</style>"
+      }
+    },
+    "keyword_translator#key:conjure_des": {
+      "table": "keyword_translator",
+      "key": "conjure_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:conjure_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "从三张牌中选择一张加入手牌。",
+        "Chinese (Traditional)(zh-TW)": "從三張牌中選擇一張加入手牌。",
+        "English(en)": "Choose one of three cards to add to your hand.",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một trong ba thẻ bài để nhận vào tay."
+      }
+    },
+    "keyword_translator#key:consume": {
+      "table": "keyword_translator",
+      "key": "consume",
+      "id": "",
+      "entry_uid": "keyword_translator#key:consume",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>吞噬</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>吞噬</style>",
+        "English(en)": "<style.highlight_orange>Consume</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Hấp Thụ</style>"
+      }
+    },
+    "keyword_translator#key:consume_des": {
+      "table": "keyword_translator",
+      "key": "consume_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:consume_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "摧毁被吞噬的单位并获得其属性。",
+        "Chinese (Traditional)(zh-TW)": "摧毀被吞噬的單位並獲得其屬性。",
+        "English(en)": "Destroy the consumed unit and gain its stats.",
+        "Vietnamese (Vietnam)(vi-VN)": "Phá hủy đơn vị bị Hấp Thụ và nhận chỉ số của nó."
+      }
+    },
+    "keyword_translator#key:counter": {
+      "table": "keyword_translator",
+      "key": "counter",
+      "id": "",
+      "entry_uid": "keyword_translator#key:counter",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>反击</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>反擊</style>",
+        "English(en)": "<style.highlight_orange>Counter</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Phản Công</style>"
+      }
+    },
+    "keyword_translator#key:counter_des": {
+      "table": "keyword_translator",
+      "key": "counter_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:counter_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "在该单位进行反击前触发效果。",
+        "Chinese (Traditional)(zh-TW)": "在該單位進行反擊前觸發效果。",
+        "English(en)": "Effect trigger right before the unit counter-attacks.",
+        "Vietnamese (Vietnam)(vi-VN)": "Hiệu ứng kích hoạt ngay trước khi đơn vị phản công."
+      }
+    },
+    "keyword_translator#key:current_gold": {
+      "table": "keyword_translator",
+      "key": "current_gold",
+      "id": "",
+      "entry_uid": "keyword_translator#key:current_gold",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_coin><color=#D46C17>当前金币",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_coin><color=#D46C17>當前金幣",
+        "English(en)": "<sprite name=icon_coin><color=#D46C17>Current Gold",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_coin><color=#D46C17>Vàng hiện tại"
+      }
+    },
+    "keyword_translator#key:current_gold_des": {
+      "table": "keyword_translator",
+      "key": "current_gold_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:current_gold_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "你目前拥有的金币",
+        "Chinese (Traditional)(zh-TW)": "你目前擁有的金幣",
+        "English(en)": "Gold you currently have",
+        "Vietnamese (Vietnam)(vi-VN)": "Số Vàng ngươi đang có"
+      }
+    },
+    "keyword_translator#key:demise": {
+      "table": "keyword_translator",
+      "key": "demise",
+      "id": "",
+      "entry_uid": "keyword_translator#key:demise",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_demise><style.highlight_orange>消亡</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_demise><style.highlight_orange>消亡</style>",
+        "English(en)": "<sprite name=icon_demise><style.highlight_orange>Demise</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_demise><style.highlight_orange>Tử Vong</style>"
+      }
+    },
+    "keyword_translator#key:demise_des": {
+      "table": "keyword_translator",
+      "key": "demise_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:demise_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "该单位被击杀时触发。",
+        "Chinese (Traditional)(zh-TW)": "該單位被擊殺時觸發。",
+        "English(en)": "Triggers when unit is slain.",
+        "Vietnamese (Vietnam)(vi-VN)": "Xảy ra khi một đơn vị bị kết liễu."
+      }
+    },
+    "keyword_translator#key:deploy": {
+      "table": "keyword_translator",
+      "key": "deploy",
+      "id": "",
+      "entry_uid": "keyword_translator#key:deploy",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_deploy><style.highlight_orange>部署</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_deploy><style.highlight_orange>部署</style>",
+        "English(en)": "<sprite name=icon_deploy><style.highlight_orange>Deploy</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_deploy><style.highlight_orange>Triển Khai</style>"
+      }
+    },
+    "keyword_translator#key:deploy_des": {
+      "table": "keyword_translator",
+      "key": "deploy_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:deploy_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "当你部署一个单位时触发",
+        "Chinese (Traditional)(zh-TW)": "當你部署一個單位時觸發",
+        "English(en)": "Triggers when you deploy a unit",
+        "Vietnamese (Vietnam)(vi-VN)": "Kích hoạt khi ngươi triển khai đơn vị"
+      }
+    },
+    "keyword_translator#key:double_enhancement": {
+      "table": "keyword_translator",
+      "key": "double_enhancement",
+      "id": "",
+      "entry_uid": "keyword_translator#key:double_enhancement",
+      "cells": {
+        "Chinese (Simplified)(zh)": "双倍强化",
+        "Chinese (Traditional)(zh-TW)": "雙倍強化",
+        "English(en)": "Double Enhancement",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhân đôi Cường hóa"
+      }
+    },
+    "keyword_translator#key:double_strike": {
+      "table": "keyword_translator",
+      "key": "double_strike",
+      "id": "",
+      "entry_uid": "keyword_translator#key:double_strike",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_double_strike><style.highlight_orange>双击</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_double_strike><style.highlight_orange>雙擊</style>",
+        "English(en)": "<sprite name=icon_double_strike><style.highlight_orange>Double Strike</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_double_strike><style.highlight_orange>Liên Kích</style>"
+      }
+    },
+    "keyword_translator#key:double_strike_des": {
+      "table": "keyword_translator",
+      "key": "double_strike_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:double_strike_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "双击单位每次攻击时均会发动两次攻击",
+        "Chinese (Traditional)(zh-TW)": "雙擊單位每次攻擊時均會發動兩次攻擊",
+        "English(en)": "Double Strike units will attack twice each time they attack",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị có Liên Kích sẽ tấn công 2 lần liên tiếp trong mỗi lượt tấn công."
+      }
+    },
+    "keyword_translator#key:end_turn": {
+      "table": "keyword_translator",
+      "key": "end_turn",
+      "id": "",
+      "entry_uid": "keyword_translator#key:end_turn",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>回合结束</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>回合結束</style>",
+        "English(en)": "<style.highlight_orange>End Turn</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Kết Lượt</style>"
+      }
+    },
+    "keyword_translator#key:enhancements": {
+      "table": "keyword_translator",
+      "key": "enhancements",
+      "id": "",
+      "entry_uid": "keyword_translator#key:enhancements",
+      "cells": {
+        "Chinese (Simplified)(zh)": "强化",
+        "Chinese (Traditional)(zh-TW)": "強化",
+        "English(en)": "Enhancements",
+        "Vietnamese (Vietnam)(vi-VN)": "Các Cường Hóa"
+      }
+    },
+    "keyword_translator#key:event_on_end_turn": {
+      "table": "keyword_translator",
+      "key": "event_on_end_turn",
+      "id": "",
+      "entry_uid": "keyword_translator#key:event_on_end_turn",
+      "cells": {
+        "Chinese (Simplified)(zh)": "回合结束时",
+        "Chinese (Traditional)(zh-TW)": "回合結束時",
+        "English(en)": "On End Turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi Kết Lượt"
+      }
+    },
+    "keyword_translator#key:event_on_start_battle": {
+      "table": "keyword_translator",
+      "key": "event_on_start_battle",
+      "id": "",
+      "entry_uid": "keyword_translator#key:event_on_start_battle",
+      "cells": {
+        "Chinese (Simplified)(zh)": "战斗开始时",
+        "Chinese (Traditional)(zh-TW)": "戰鬥開始時",
+        "English(en)": "On Start Of Battle",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi Khai Trận"
+      }
+    },
+    "keyword_translator#key:event_on_start_of_round": {
+      "table": "keyword_translator",
+      "key": "event_on_start_of_round",
+      "id": "",
+      "entry_uid": "keyword_translator#key:event_on_start_of_round",
+      "cells": {
+        "Chinese (Simplified)(zh)": "回合开始时",
+        "Chinese (Traditional)(zh-TW)": "回合開始時",
+        "English(en)": "On Start Of Round",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi bắt đầu lượt"
+      }
+    },
+    "keyword_translator#key:event_space_available": {
+      "table": "keyword_translator",
+      "key": "event_space_available",
+      "id": "",
+      "entry_uid": "keyword_translator#key:event_space_available",
+      "cells": {
+        "Chinese (Simplified)(zh)": "有空位",
+        "Chinese (Traditional)(zh-TW)": "有空位",
+        "English(en)": "Space Available",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi có ô trống"
+      }
+    },
+    "keyword_translator#key:gold": {
+      "table": "keyword_translator",
+      "key": "gold",
+      "id": "",
+      "entry_uid": "keyword_translator#key:gold",
+      "cells": {
+        "Chinese (Simplified)(zh)": "金币",
+        "Chinese (Traditional)(zh-TW)": "金幣",
+        "English(en)": "Gold",
+        "Vietnamese (Vietnam)(vi-VN)": "Vàng"
+      }
+    },
+    "keyword_translator#key:health": {
+      "table": "keyword_translator",
+      "key": "health",
+      "id": "",
+      "entry_uid": "keyword_translator#key:health",
+      "cells": {
+        "Chinese (Simplified)(zh)": "生命值",
+        "Chinese (Traditional)(zh-TW)": "生命值",
+        "English(en)": "Health",
+        "Vietnamese (Vietnam)(vi-VN)": "Máu"
+      }
+    },
+    "keyword_translator#key:health_stat": {
+      "table": "keyword_translator",
+      "key": "health_stat",
+      "id": "",
+      "entry_uid": "keyword_translator#key:health_stat",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_health><style.highlight_hp_stat>生命值</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_health><style.highlight_hp_stat>生命值</style>",
+        "English(en)": "<sprite name=icon_health><style.highlight_hp_stat>Health</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_health><style.highlight_hp_stat>Máu</style>"
+      }
+    },
+    "keyword_translator#key:income": {
+      "table": "keyword_translator",
+      "key": "income",
+      "id": "",
+      "entry_uid": "keyword_translator#key:income",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>收益</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>收益</style>",
+        "English(en)": "<style.highlight_orange>Income</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Thu Nhập</style>"
+      }
+    },
+    "keyword_translator#key:income_des": {
+      "table": "keyword_translator",
+      "key": "income_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:income_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "收益是你下回合获得的金币数量。你的收益每回合增加，默认上限为10，且不可超过50枚金币",
+        "Chinese (Traditional)(zh-TW)": "收益是你下回合獲得的金幣數量。你的收益每回合增加，預設上限為10，且不可超過50枚金幣",
+        "English(en)": "Income is the amount of Gold you gain next turn. Your Income increases every turn, up to 10 by default and cannot exceed 50 Gold",
+        "Vietnamese (Vietnam)(vi-VN)": "Thu Nhập là lượng Vàng bạn nhận ở lượt sau. Thu Nhập tự tăng ở mỗi lượt, mặc định lên đến +10 và không thể vượt quá +50"
+      }
+    },
+    "keyword_translator#key:keep_enhancement": {
+      "table": "keyword_translator",
+      "key": "keep_enhancement",
+      "id": "",
+      "entry_uid": "keyword_translator#key:keep_enhancement",
+      "cells": {
+        "Chinese (Simplified)(zh)": "保留强化",
+        "Chinese (Traditional)(zh-TW)": "保留強化",
+        "English(en)": "Keep Enhancement",
+        "Vietnamese (Vietnam)(vi-VN)": "Giữ Lại Cường Hóa"
+      }
+    },
+    "keyword_translator#key:lethal": {
+      "table": "keyword_translator",
+      "key": "lethal",
+      "id": "",
+      "entry_uid": "keyword_translator#key:lethal",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_lethal><style.highlight_orange>致命</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_lethal><style.highlight_orange>致命</style>",
+        "English(en)": "<sprite name=icon_lethal><style.highlight_orange>Lethal</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_lethal><style.highlight_orange>Hiểm Độc</style>"
+      }
+    },
+    "keyword_translator#key:lethal_des": {
+      "table": "keyword_translator",
+      "key": "lethal_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:lethal_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "致命单位对目标造成伤害时，将直接摧毁目标。",
+        "Chinese (Traditional)(zh-TW)": "致命單位對目標造成傷害時，將直接摧毀目標。",
+        "English(en)": "Lethal units destroys the first unit it deals damage to.",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị có Hiểm Độc sẽ hủy diệt đơn vị đầu tiên nó gây sát thương lên."
+      }
+    },
+    "keyword_translator#key:on_attack": {
+      "table": "keyword_translator",
+      "key": "on_attack",
+      "id": "",
+      "entry_uid": "keyword_translator#key:on_attack",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>攻击</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>攻擊</style>",
+        "English(en)": "<style.highlight_orange>Attack</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Tấn Công</style>"
+      }
+    },
+    "keyword_translator#key:on_attack_des": {
+      "table": "keyword_translator",
+      "key": "on_attack_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:on_attack_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "在该单位发动攻击前触发效果。",
+        "Chinese (Traditional)(zh-TW)": "在該單位發動攻擊前觸發效果。",
+        "English(en)": "Effect trigger right before the unit attacks.",
+        "Vietnamese (Vietnam)(vi-VN)": "Hiệu ứng kích hoạt ngay trước khi đơn vị tấn công."
+      }
+    },
+    "keyword_translator#key:pierce": {
+      "table": "keyword_translator",
+      "key": "pierce",
+      "id": "",
+      "entry_uid": "keyword_translator#key:pierce",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_pierce><style.highlight_orange>穿透</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_pierce><style.highlight_orange>穿透</style>",
+        "English(en)": "<sprite name=icon_pierce><style.highlight_orange>Pierce</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_pierce><style.highlight_orange>Xuyên Kích</style>"
+      }
+    },
+    "keyword_translator#key:pierce_des": {
+      "table": "keyword_translator",
+      "key": "pierce_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:pierce_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "穿透单位攻击时，对同一纵列上的所有敌方单位造成伤害",
+        "Chinese (Traditional)(zh-TW)": "穿透單位攻擊時，對同一縱列上的所有敵方單位造成傷害",
+        "English(en)": "Pierce units will deal damage on all enemies in the same column when attacking",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị có Xuyên Kích sẽ gây sát thương lên mọi kẻ địch cùng cột khi tấn công."
+      }
+    },
+    "keyword_translator#key:ranged": {
+      "table": "keyword_translator",
+      "key": "ranged",
+      "id": "",
+      "entry_uid": "keyword_translator#key:ranged",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_ranged><style.highlight_orange>远程</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_ranged><style.highlight_orange>遠程</style>",
+        "English(en)": "<sprite name=icon_ranged><style.highlight_orange>Ranged</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_ranged><style.highlight_orange>Tầm Xa</style>"
+      }
+    },
+    "keyword_translator#key:ranged_des": {
+      "table": "keyword_translator",
+      "key": "ranged_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:ranged_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "远程单位攻击时不会受到反击，但自身无法进行反击。",
+        "Chinese (Traditional)(zh-TW)": "遠程單位攻擊時不會受到反擊，但自身無法進行反擊。",
+        "English(en)": "Ranged units does not get counter-attacked while attacking but cannot counter-attack.",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị Tầm Xa sẽ không bị phản công khi tấn công, nhưng chính chúng cũng không thể phản công."
+      }
+    },
+    "keyword_translator#key:reborn": {
+      "table": "keyword_translator",
+      "key": "reborn",
+      "id": "",
+      "entry_uid": "keyword_translator#key:reborn",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_reborn><style.highlight_orange>重生</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_reborn><style.highlight_orange>重生</style>",
+        "English(en)": "<sprite name=icon_reborn><style.highlight_orange>Reborn</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_reborn><style.highlight_orange>Tái Sinh</style>"
+      }
+    },
+    "keyword_translator#key:reborn_des": {
+      "table": "keyword_translator",
+      "key": "reborn_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:reborn_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "重生单位首次被击杀时，召唤一个生命值为1的复制体。",
+        "Chinese (Traditional)(zh-TW)": "重生單位首次被擊殺時，召喚一個生命值為1的複製體。",
+        "English(en)": "The first time a Reborn unit is slain, summon a 1-Health copy of it.",
+        "Vietnamese (Vietnam)(vi-VN)": "Lần đầu tiên khi một đơn vị có Tái Sinh bị tiêu diệt, triệu hồi một bản sao 1-Máu của nó"
+      }
+    },
+    "keyword_translator#key:reborn_keep_attack": {
+      "table": "keyword_translator",
+      "key": "reborn_keep_attack",
+      "id": "",
+      "entry_uid": "keyword_translator#key:reborn_keep_attack",
+      "cells": {
+        "Chinese (Simplified)(zh)": "重生保留攻击力",
+        "Chinese (Traditional)(zh-TW)": "重生保留攻擊力",
+        "English(en)": "Reborn Keep Attack",
+        "Vietnamese (Vietnam)(vi-VN)": "Hồi Sinh Với Toàn Bộ Sát Thương"
+      }
+    },
+    "keyword_translator#key:refresh": {
+      "table": "keyword_translator",
+      "key": "refresh",
+      "id": "",
+      "entry_uid": "keyword_translator#key:refresh",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>刷新</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>重整</style>",
+        "English(en)": "<style.highlight_orange>Refresh</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Đổi Lại</style>"
+      }
+    },
+    "keyword_translator#key:remove": {
+      "table": "keyword_translator",
+      "key": "remove",
+      "id": "",
+      "entry_uid": "keyword_translator#key:remove",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>移除</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>移除</style>",
+        "English(en)": "<style.highlight_orange>Remove</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Loại Bỏ</style>"
+      }
+    },
+    "keyword_translator#key:remove_des": {
+      "table": "keyword_translator",
+      "key": "remove_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:remove_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将该单位移除，但不将其摧毁。",
+        "Chinese (Traditional)(zh-TW)": "將該單位移除，但不將其摧毀。",
+        "English(en)": "Remove the unit without destroying it.",
+        "Vietnamese (Vietnam)(vi-VN)": "Loại bỏ một đơn vị nhưng không phá hủy nó."
+      }
+    },
+    "keyword_translator#key:safeguard": {
+      "table": "keyword_translator",
+      "key": "safeguard",
+      "id": "",
+      "entry_uid": "keyword_translator#key:safeguard",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_safeguard><style.highlight_orange>护盾</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_safeguard><style.highlight_orange>護盾</style>",
+        "English(en)": "<sprite name=icon_safeguard><style.highlight_orange>Safeguard</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_safeguard><style.highlight_orange>Lá Chắn</style>"
+      }
+    },
+    "keyword_translator#key:safeguard_des": {
+      "table": "keyword_translator",
+      "key": "safeguard_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:safeguard_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "使一个单位免受下一次伤害。",
+        "Chinese (Traditional)(zh-TW)": "使一個單位免受下一次傷害。",
+        "English(en)": "Protect a unit from the next instance of damage.",
+        "Vietnamese (Vietnam)(vi-VN)": "Bảo vệ một đơn vị khỏi lần nhận sát thương kế tiếp."
+      }
+    },
+    "keyword_translator#key:sanctum": {
+      "table": "keyword_translator",
+      "key": "sanctum",
+      "id": "",
+      "entry_uid": "keyword_translator#key:sanctum",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>圣所</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>聖所</style>",
+        "English(en)": "<style.highlight_orange>Sanctum</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Thánh Đền</style>"
+      }
+    },
+    "keyword_translator#key:sanctum_spell": {
+      "table": "keyword_translator",
+      "key": "sanctum_spell",
+      "id": "",
+      "entry_uid": "keyword_translator#key:sanctum_spell",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>圣所法术</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>聖所法術</style>",
+        "English(en)": "<style.highlight_orange>Sanctum Spell</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Phép Thánh Đền</style>"
+      }
+    },
+    "keyword_translator#key:sell": {
+      "table": "keyword_translator",
+      "key": "sell",
+      "id": "",
+      "entry_uid": "keyword_translator#key:sell",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<color=#D46C17>出售</color>",
+        "Chinese (Traditional)(zh-TW)": "<color=#D46C17>出售</color>",
+        "English(en)": "<color=#D46C17>Sell</color>",
+        "Vietnamese (Vietnam)(vi-VN)": "<color=#D46C17>Bán</color>"
+      }
+    },
+    "keyword_translator#key:slay": {
+      "table": "keyword_translator",
+      "key": "slay",
+      "id": "",
+      "entry_uid": "keyword_translator#key:slay",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_slay><style.highlight_orange>击杀</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_slay><style.highlight_orange>擊殺</style>",
+        "English(en)": "<sprite name=icon_slay><style.highlight_orange>Slay</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_slay><style.highlight_orange>Kết Liễu</style>"
+      }
+    },
+    "keyword_translator#key:slay_des": {
+      "table": "keyword_translator",
+      "key": "slay_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:slay_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "该单位累计击杀X个敌方单位后触发。",
+        "Chinese (Traditional)(zh-TW)": "該單位累計擊殺X個敵方單位後觸發。",
+        "English(en)": "Triggers after unit has slain X enemies.",
+        "Vietnamese (Vietnam)(vi-VN)": "Kích hoạt sau khi đơn vị đã kết liễu X kẻ địch."
+      }
+    },
+    "keyword_translator#key:start_of_battle": {
+      "table": "keyword_translator",
+      "key": "start_of_battle",
+      "id": "",
+      "entry_uid": "keyword_translator#key:start_of_battle",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<style.highlight_orange>战斗开始时：</style>",
+        "Chinese (Traditional)(zh-TW)": "<style.highlight_orange>戰鬥開始時：</style>",
+        "English(en)": "<style.highlight_orange>Start of Battle:</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<style.highlight_orange>Khai Trận:</style>"
+      }
+    },
+    "keyword_translator#key:taunt": {
+      "table": "keyword_translator",
+      "key": "taunt",
+      "id": "",
+      "entry_uid": "keyword_translator#key:taunt",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_taunt><style.highlight_orange>嘲讽</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_taunt><style.highlight_orange>嘲諷</style>",
+        "English(en)": "<sprite name=icon_taunt><style.highlight_orange>Taunt</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_taunt><style.highlight_orange>Khiêu Khích</style>"
+      }
+    },
+    "keyword_translator#key:taunt_des": {
+      "table": "keyword_translator",
+      "key": "taunt_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:taunt_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "敌方单位必须优先攻击拥有嘲讽的单位。",
+        "Chinese (Traditional)(zh-TW)": "敵方單位必須優先攻擊擁有嘲諷的單位。",
+        "English(en)": "Enemies must attack units with Taunt first.",
+        "Vietnamese (Vietnam)(vi-VN)": "Kẻ địch luôn phải tấn công đơn vị có Khiêu Khích trước."
+      }
+    },
+    "keyword_translator#key:venomous": {
+      "table": "keyword_translator",
+      "key": "venomous",
+      "id": "",
+      "entry_uid": "keyword_translator#key:venomous",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_venomous><style.highlight_orange>剧毒</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_venomous><style.highlight_orange>劇毒</style>",
+        "English(en)": "<sprite name=icon_venomous><style.highlight_orange>Venomous</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_venomous><style.highlight_orange>Nọc Độc</style>"
+      }
+    },
+    "keyword_translator#key:venomous_des": {
+      "table": "keyword_translator",
+      "key": "venomous_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:venomous_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "剧毒单位通过攻击对目标造成伤害时，将直接摧毁第一个受伤目标。",
+        "Chinese (Traditional)(zh-TW)": "劇毒單位透過攻擊對目標造成傷害時，將直接摧毀第一個受傷目標。",
+        "English(en)": "Venomous units destroy the first unit they deal damge with an attack.",
+        "Vietnamese (Vietnam)(vi-VN)": "Đơn vị có Nọc Độc sẽ tiêu diệt đơn vị đầu tiên mà chúng gây sát thương bằng đòn tấn công."
+      }
+    },
+    "keyword_translator#key:vulnerable": {
+      "table": "keyword_translator",
+      "key": "vulnerable",
+      "id": "",
+      "entry_uid": "keyword_translator#key:vulnerable",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_vulnerable><style.highlight_orange>易伤</style>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_vulnerable><style.highlight_orange>易傷</style>",
+        "English(en)": "<sprite name=icon_vulnerable><style.highlight_orange>Vulnerable</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_vulnerable><style.highlight_orange>Suy Yếu</style>"
+      }
+    },
+    "keyword_translator#key:vulnerable_des": {
+      "table": "keyword_translator",
+      "key": "vulnerable_des",
+      "id": "",
+      "entry_uid": "keyword_translator#key:vulnerable_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "下次被施加的单位受到伤害时，伤害翻倍。",
+        "Chinese (Traditional)(zh-TW)": "下次被施加的單位受到傷害時，傷害翻倍。",
+        "English(en)": "The next time the applied unit receives damage, double it.",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng gấp đôi sát thương nhận ở lần nhận sát thương kế tiếp."
+      }
+    }
+  }
+}

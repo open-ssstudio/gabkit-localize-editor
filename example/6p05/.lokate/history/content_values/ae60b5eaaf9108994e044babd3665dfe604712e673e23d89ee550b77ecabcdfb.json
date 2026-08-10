@@ -1,0 +1,1205 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "spelllocalize",
+  "table_hash": "ae60b5eaaf9108994e044babd3665dfe604712e673e23d89ee550b77ecabcdfb",
+  "rows": {
+    "spelllocalize#key:s_001_des": {
+      "table": "spelllocalize",
+      "key": "s_001_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_001_des",
+      "cells": {
+        "format": "[:[spell_translator#s_001_des]:]"
+      }
+    },
+    "spelllocalize#key:s_001_name": {
+      "table": "spelllocalize",
+      "key": "s_001_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_001_name",
+      "cells": {
+        "format": "[spell_translator#s_001_name]"
+      }
+    },
+    "spelllocalize#key:s_002_des": {
+      "table": "spelllocalize",
+      "key": "s_002_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_002_des",
+      "cells": {
+        "format": "[:[spell_translator#s_002_des]:]"
+      }
+    },
+    "spelllocalize#key:s_002_name": {
+      "table": "spelllocalize",
+      "key": "s_002_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_002_name",
+      "cells": {
+        "format": "[spell_translator#s_002_name]"
+      }
+    },
+    "spelllocalize#key:s_003_des": {
+      "table": "spelllocalize",
+      "key": "s_003_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_003_des",
+      "cells": {
+        "format": "[:[spell_translator#s_003_des]::[keyword_translator#taunt]:]"
+      }
+    },
+    "spelllocalize#key:s_003_name": {
+      "table": "spelllocalize",
+      "key": "s_003_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_003_name",
+      "cells": {
+        "format": "[spell_translator#s_003_name]"
+      }
+    },
+    "spelllocalize#key:s_004_des": {
+      "table": "spelllocalize",
+      "key": "s_004_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_004_des",
+      "cells": {
+        "format": "[:[spell_translator#s_004_des]:]"
+      }
+    },
+    "spelllocalize#key:s_004_name": {
+      "table": "spelllocalize",
+      "key": "s_004_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_004_name",
+      "cells": {
+        "format": "[spell_translator#s_004_name]"
+      }
+    },
+    "spelllocalize#key:s_005_des": {
+      "table": "spelllocalize",
+      "key": "s_005_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_005_des",
+      "cells": {
+        "format": "[:[spell_translator#s_005_des]::[keyword_translator#sanctum]:]"
+      }
+    },
+    "spelllocalize#key:s_005_name": {
+      "table": "spelllocalize",
+      "key": "s_005_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_005_name",
+      "cells": {
+        "format": "[spell_translator#s_005_name]"
+      }
+    },
+    "spelllocalize#key:s_006_des": {
+      "table": "spelllocalize",
+      "key": "s_006_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_006_des",
+      "cells": {
+        "format": "[:[spell_translator#s_006_des]::[keyword_translator#sanctum]:]"
+      }
+    },
+    "spelllocalize#key:s_006_name": {
+      "table": "spelllocalize",
+      "key": "s_006_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_006_name",
+      "cells": {
+        "format": "[spell_translator#s_006_name]"
+      }
+    },
+    "spelllocalize#key:s_007_des": {
+      "table": "spelllocalize",
+      "key": "s_007_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_007_des",
+      "cells": {
+        "format": "[:[spell_translator#s_007_des]:]"
+      }
+    },
+    "spelllocalize#key:s_007_name": {
+      "table": "spelllocalize",
+      "key": "s_007_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_007_name",
+      "cells": {
+        "format": "[spell_translator#s_007_name]"
+      }
+    },
+    "spelllocalize#key:s_008_des": {
+      "table": "spelllocalize",
+      "key": "s_008_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_008_des",
+      "cells": {
+        "format": "[:[spell_translator#s_008_des]::[keyword_translator#income]:]"
+      }
+    },
+    "spelllocalize#key:s_008_name": {
+      "table": "spelllocalize",
+      "key": "s_008_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_008_name",
+      "cells": {
+        "format": "[spell_translator#s_008_name]"
+      }
+    },
+    "spelllocalize#key:s_009_des": {
+      "table": "spelllocalize",
+      "key": "s_009_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_009_des",
+      "cells": {
+        "format": "[:[spell_translator#s_009_des]:]"
+      }
+    },
+    "spelllocalize#key:s_009_name": {
+      "table": "spelllocalize",
+      "key": "s_009_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_009_name",
+      "cells": {
+        "format": "[spell_translator#s_009_name]"
+      }
+    },
+    "spelllocalize#key:s_01001_des": {
+      "table": "spelllocalize",
+      "key": "s_01001_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_01001_des",
+      "cells": {
+        "format": "[:[spell_translator#s_01001_des]::[keyword_translator#conjure]::[keyword_translator#sanctum]:]"
+      }
+    },
+    "spelllocalize#key:s_01001_name": {
+      "table": "spelllocalize",
+      "key": "s_01001_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_01001_name",
+      "cells": {
+        "format": "[spell_translator#s_01001_name]"
+      }
+    },
+    "spelllocalize#key:s_010_des": {
+      "table": "spelllocalize",
+      "key": "s_010_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_010_des",
+      "cells": {
+        "format": "[:[spell_translator#s_010_des]:]"
+      }
+    },
+    "spelllocalize#key:s_010_name": {
+      "table": "spelllocalize",
+      "key": "s_010_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_010_name",
+      "cells": {
+        "format": "[spell_translator#s_010_name]"
+      }
+    },
+    "spelllocalize#key:s_011_des": {
+      "table": "spelllocalize",
+      "key": "s_011_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_011_des",
+      "cells": {
+        "format": "[:[spell_translator#s_011_des]::[keyword_translator#sanctum]:]"
+      }
+    },
+    "spelllocalize#key:s_011_name": {
+      "table": "spelllocalize",
+      "key": "s_011_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_011_name",
+      "cells": {
+        "format": "[spell_translator#s_011_name]"
+      }
+    },
+    "spelllocalize#key:s_012_des": {
+      "table": "spelllocalize",
+      "key": "s_012_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_012_des",
+      "cells": {
+        "format": "[:[spell_translator#s_012_des]::[keyword_translator#income]:]"
+      }
+    },
+    "spelllocalize#key:s_012_name": {
+      "table": "spelllocalize",
+      "key": "s_012_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_012_name",
+      "cells": {
+        "format": "[spell_translator#s_012_name]"
+      }
+    },
+    "spelllocalize#key:s_013_des": {
+      "table": "spelllocalize",
+      "key": "s_013_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_013_des",
+      "cells": {
+        "format": "[:[spell_translator#s_013_des]:]"
+      }
+    },
+    "spelllocalize#key:s_013_name": {
+      "table": "spelllocalize",
+      "key": "s_013_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_013_name",
+      "cells": {
+        "format": "[spell_translator#s_013_name]"
+      }
+    },
+    "spelllocalize#key:s_014_des": {
+      "table": "spelllocalize",
+      "key": "s_014_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_014_des",
+      "cells": {
+        "format": "[:[spell_translator#s_014_des]:]"
+      }
+    },
+    "spelllocalize#key:s_014_name": {
+      "table": "spelllocalize",
+      "key": "s_014_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_014_name",
+      "cells": {
+        "format": "[spell_translator#s_014_name]"
+      }
+    },
+    "spelllocalize#key:s_015_des": {
+      "table": "spelllocalize",
+      "key": "s_015_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_015_des",
+      "cells": {
+        "format": "[:[spell_translator#s_015_des]::[keyword_translator#start_of_battle]:]"
+      }
+    },
+    "spelllocalize#key:s_015_name": {
+      "table": "spelllocalize",
+      "key": "s_015_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_015_name",
+      "cells": {
+        "format": "[spell_translator#s_015_name]"
+      }
+    },
+    "spelllocalize#key:s_016_des": {
+      "table": "spelllocalize",
+      "key": "s_016_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_016_des",
+      "cells": {
+        "format": "[:[spell_translator#s_016_des]:]"
+      }
+    },
+    "spelllocalize#key:s_016_name": {
+      "table": "spelllocalize",
+      "key": "s_016_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_016_name",
+      "cells": {
+        "format": "[spell_translator#s_016_name]"
+      }
+    },
+    "spelllocalize#key:s_017_des": {
+      "table": "spelllocalize",
+      "key": "s_017_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_017_des",
+      "cells": {
+        "format": "[:[spell_translator#s_017_des]:]"
+      }
+    },
+    "spelllocalize#key:s_017_name": {
+      "table": "spelllocalize",
+      "key": "s_017_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_017_name",
+      "cells": {
+        "format": "[spell_translator#s_017_name]"
+      }
+    },
+    "spelllocalize#key:s_018_des": {
+      "table": "spelllocalize",
+      "key": "s_018_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_018_des",
+      "cells": {
+        "format": "[:[spell_translator#s_018_des]::[keyword_translator#conjure]:]"
+      }
+    },
+    "spelllocalize#key:s_018_name": {
+      "table": "spelllocalize",
+      "key": "s_018_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_018_name",
+      "cells": {
+        "format": "[spell_translator#s_018_name]"
+      }
+    },
+    "spelllocalize#key:s_019_des": {
+      "table": "spelllocalize",
+      "key": "s_019_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_019_des",
+      "cells": {
+        "format": "[:[spell_translator#s_019_des]::[keyword_translator#sanctum]:]"
+      }
+    },
+    "spelllocalize#key:s_019_name": {
+      "table": "spelllocalize",
+      "key": "s_019_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_019_name",
+      "cells": {
+        "format": "[spell_translator#s_019_name]"
+      }
+    },
+    "spelllocalize#key:s_020_des": {
+      "table": "spelllocalize",
+      "key": "s_020_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_020_des",
+      "cells": {
+        "format": "[:[spell_translator#s_020_des]::[keyword_translator#taunt]:]"
+      }
+    },
+    "spelllocalize#key:s_020_name": {
+      "table": "spelllocalize",
+      "key": "s_020_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_020_name",
+      "cells": {
+        "format": "[spell_translator#s_020_name]"
+      }
+    },
+    "spelllocalize#key:s_021_des": {
+      "table": "spelllocalize",
+      "key": "s_021_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_021_des",
+      "cells": {
+        "format": "[:[spell_translator#s_021_des]:]"
+      }
+    },
+    "spelllocalize#key:s_021_name": {
+      "table": "spelllocalize",
+      "key": "s_021_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_021_name",
+      "cells": {
+        "format": "[spell_translator#s_021_name]"
+      }
+    },
+    "spelllocalize#key:s_022_des": {
+      "table": "spelllocalize",
+      "key": "s_022_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_022_des",
+      "cells": {
+        "format": "[:[spell_translator#s_022_des]:]"
+      }
+    },
+    "spelllocalize#key:s_022_name": {
+      "table": "spelllocalize",
+      "key": "s_022_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_022_name",
+      "cells": {
+        "format": "[spell_translator#s_022_name]"
+      }
+    },
+    "spelllocalize#key:s_023_des": {
+      "table": "spelllocalize",
+      "key": "s_023_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_023_des",
+      "cells": {
+        "format": "[:[spell_translator#s_023_des]::[keyword_translator#conjure]::[keyword_translator#demise]:]"
+      }
+    },
+    "spelllocalize#key:s_023_name": {
+      "table": "spelllocalize",
+      "key": "s_023_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_023_name",
+      "cells": {
+        "format": "[spell_translator#s_023_name]"
+      }
+    },
+    "spelllocalize#key:s_024_des": {
+      "table": "spelllocalize",
+      "key": "s_024_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_024_des",
+      "cells": {
+        "format": "[:[spell_translator#s_024_des]::[keyword_translator#conjure]::[keyword_translator#deploy]:]"
+      }
+    },
+    "spelllocalize#key:s_024_name": {
+      "table": "spelllocalize",
+      "key": "s_024_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_024_name",
+      "cells": {
+        "format": "[spell_translator#s_024_name]"
+      }
+    },
+    "spelllocalize#key:s_025_des": {
+      "table": "spelllocalize",
+      "key": "s_025_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_025_des",
+      "cells": {
+        "format": "[:[spell_translator#s_025_des]::[keyword_translator#sanctum]:]"
+      }
+    },
+    "spelllocalize#key:s_025_name": {
+      "table": "spelllocalize",
+      "key": "s_025_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_025_name",
+      "cells": {
+        "format": "[spell_translator#s_025_name]"
+      }
+    },
+    "spelllocalize#key:s_026_des": {
+      "table": "spelllocalize",
+      "key": "s_026_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_026_des",
+      "cells": {
+        "format": "[:[spell_translator#s_026_des]:]"
+      }
+    },
+    "spelllocalize#key:s_026_name": {
+      "table": "spelllocalize",
+      "key": "s_026_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_026_name",
+      "cells": {
+        "format": "[spell_translator#s_026_name]"
+      }
+    },
+    "spelllocalize#key:s_027_des": {
+      "table": "spelllocalize",
+      "key": "s_027_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_027_des",
+      "cells": {
+        "format": "[:[spell_translator#s_027_des]::[keyword_translator#lethal]:]"
+      }
+    },
+    "spelllocalize#key:s_027_name": {
+      "table": "spelllocalize",
+      "key": "s_027_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_027_name",
+      "cells": {
+        "format": "[spell_translator#s_027_name]"
+      }
+    },
+    "spelllocalize#key:s_028_des": {
+      "table": "spelllocalize",
+      "key": "s_028_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_028_des",
+      "cells": {
+        "format": "[:[spell_translator#s_028_des]::[keyword_translator#taunt]:]"
+      }
+    },
+    "spelllocalize#key:s_028_name": {
+      "table": "spelllocalize",
+      "key": "s_028_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_028_name",
+      "cells": {
+        "format": "[spell_translator#s_028_name]"
+      }
+    },
+    "spelllocalize#key:s_032_des": {
+      "table": "spelllocalize",
+      "key": "s_032_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_032_des",
+      "cells": {
+        "format": "[:[spell_translator#s_032_des]:]"
+      }
+    },
+    "spelllocalize#key:s_032_name": {
+      "table": "spelllocalize",
+      "key": "s_032_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_032_name",
+      "cells": {
+        "format": "[spell_translator#s_032_name]"
+      }
+    },
+    "spelllocalize#key:s_033_des": {
+      "table": "spelllocalize",
+      "key": "s_033_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_033_des",
+      "cells": {
+        "format": "[:[spell_translator#s_033_des]::[keyword_translator#start_of_battle]::[keyword_translator#demise]:]"
+      }
+    },
+    "spelllocalize#key:s_033_name": {
+      "table": "spelllocalize",
+      "key": "s_033_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_033_name",
+      "cells": {
+        "format": "[spell_translator#s_033_name]"
+      }
+    },
+    "spelllocalize#key:s_034_des": {
+      "table": "spelllocalize",
+      "key": "s_034_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_034_des",
+      "cells": {
+        "format": "[:[spell_translator#s_034_des]::[keyword_translator#start_of_battle]::[keyword_translator#burn]:]"
+      }
+    },
+    "spelllocalize#key:s_034_name": {
+      "table": "spelllocalize",
+      "key": "s_034_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_034_name",
+      "cells": {
+        "format": "[spell_translator#s_034_name]"
+      }
+    },
+    "spelllocalize#key:s_035_des": {
+      "table": "spelllocalize",
+      "key": "s_035_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_035_des",
+      "cells": {
+        "format": "[:[spell_translator#s_035_des]::[keyword_translator#celestial_medicine]:]"
+      }
+    },
+    "spelllocalize#key:s_035_name": {
+      "table": "spelllocalize",
+      "key": "s_035_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_035_name",
+      "cells": {
+        "format": "[spell_translator#s_035_name]"
+      }
+    },
+    "spelllocalize#key:s_036_des": {
+      "table": "spelllocalize",
+      "key": "s_036_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_036_des",
+      "cells": {
+        "format": "[:[spell_translator#s_036_des]::[:[keyword_custom#realm_kw]::[icon#niles]::[realm_translator#niles]:]::[keyword_translator#health_stat]:]"
+      }
+    },
+    "spelllocalize#key:s_036_name": {
+      "table": "spelllocalize",
+      "key": "s_036_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_036_name",
+      "cells": {
+        "format": "[spell_translator#s_036_name]"
+      }
+    },
+    "spelllocalize#key:s_038_des": {
+      "table": "spelllocalize",
+      "key": "s_038_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_038_des",
+      "cells": {
+        "format": "[:[spell_translator#s_038_des]::[keyword_translator#conjure]:]"
+      }
+    },
+    "spelllocalize#key:s_038_name": {
+      "table": "spelllocalize",
+      "key": "s_038_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_038_name",
+      "cells": {
+        "format": "[spell_translator#s_038_name]"
+      }
+    },
+    "spelllocalize#key:s_04001_des": {
+      "table": "spelllocalize",
+      "key": "s_04001_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04001_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04001_des]::[keyword_custom#medicine_atk]:]"
+      }
+    },
+    "spelllocalize#key:s_04001_name": {
+      "table": "spelllocalize",
+      "key": "s_04001_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04001_name",
+      "cells": {
+        "format": "[spell_translator#s_04001_name]"
+      }
+    },
+    "spelllocalize#key:s_04002_des": {
+      "table": "spelllocalize",
+      "key": "s_04002_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04002_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04002_des]::[keyword_custom#medicine_hp]:]"
+      }
+    },
+    "spelllocalize#key:s_04002_name": {
+      "table": "spelllocalize",
+      "key": "s_04002_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04002_name",
+      "cells": {
+        "format": "[spell_translator#s_04002_name]"
+      }
+    },
+    "spelllocalize#key:s_04003_des": {
+      "table": "spelllocalize",
+      "key": "s_04003_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04003_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04003_des]::[keyword_custom#medicine_atk]::[keyword_custom#medicine_hp]:]"
+      }
+    },
+    "spelllocalize#key:s_04003_name": {
+      "table": "spelllocalize",
+      "key": "s_04003_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04003_name",
+      "cells": {
+        "format": "[spell_translator#s_04003_name]"
+      }
+    },
+    "spelllocalize#key:s_04004_des": {
+      "table": "spelllocalize",
+      "key": "s_04004_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04004_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04004_des]::[keyword_custom#medicine_atk]::[keyword_custom#medicine_hp]::[keyword_translator#taunt]:]"
+      }
+    },
+    "spelllocalize#key:s_04004_name": {
+      "table": "spelllocalize",
+      "key": "s_04004_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04004_name",
+      "cells": {
+        "format": "[spell_translator#s_04004_name]"
+      }
+    },
+    "spelllocalize#key:s_04005_des": {
+      "table": "spelllocalize",
+      "key": "s_04005_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04005_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04005_des]::[keyword_translator#reborn]::[keyword_translator#attack_stat]:]"
+      }
+    },
+    "spelllocalize#key:s_04005_name": {
+      "table": "spelllocalize",
+      "key": "s_04005_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04005_name",
+      "cells": {
+        "format": "[spell_translator#s_04005_name]"
+      }
+    },
+    "spelllocalize#key:s_04006_des": {
+      "table": "spelllocalize",
+      "key": "s_04006_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04006_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04006_des]::[keyword_custom#medicine_atk]::[keyword_custom#medicine_hp]::[keyword_translator#safeguard]:]"
+      }
+    },
+    "spelllocalize#key:s_04006_name": {
+      "table": "spelllocalize",
+      "key": "s_04006_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04006_name",
+      "cells": {
+        "format": "[spell_translator#s_04006_name]"
+      }
+    },
+    "spelllocalize#key:s_04007_des": {
+      "table": "spelllocalize",
+      "key": "s_04007_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04007_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04007_des]::[keyword_custom#medicine_atk]::[keyword_custom#medicine_hp]::[keyword_translator#deploy]:]"
+      }
+    },
+    "spelllocalize#key:s_04007_name": {
+      "table": "spelllocalize",
+      "key": "s_04007_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04007_name",
+      "cells": {
+        "format": "[spell_translator#s_04007_name]"
+      }
+    },
+    "spelllocalize#key:s_04008_des": {
+      "table": "spelllocalize",
+      "key": "s_04008_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04008_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04008_des]:]"
+      }
+    },
+    "spelllocalize#key:s_04008_name": {
+      "table": "spelllocalize",
+      "key": "s_04008_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04008_name",
+      "cells": {
+        "format": "[spell_translator#s_04008_name]"
+      }
+    },
+    "spelllocalize#key:s_04009_des": {
+      "table": "spelllocalize",
+      "key": "s_04009_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04009_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04009_des]:]"
+      }
+    },
+    "spelllocalize#key:s_04009_name": {
+      "table": "spelllocalize",
+      "key": "s_04009_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04009_name",
+      "cells": {
+        "format": "[spell_translator#s_04009_name]"
+      }
+    },
+    "spelllocalize#key:s_04010_des": {
+      "table": "spelllocalize",
+      "key": "s_04010_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04010_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04010_des]::[keyword_custom#medicine_atk]::[keyword_custom#medicine_hp]::[keyword_translator#safeguard]::[keyword_translator#reborn]::[keyword_translator#cleave]::[keyword_translator#taunt]::[keyword_translator#pierce]:]"
+      }
+    },
+    "spelllocalize#key:s_04010_name": {
+      "table": "spelllocalize",
+      "key": "s_04010_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04010_name",
+      "cells": {
+        "format": "[spell_translator#s_04010_name]"
+      }
+    },
+    "spelllocalize#key:s_04011_des": {
+      "table": "spelllocalize",
+      "key": "s_04011_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04011_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04011_des]::[keyword_custom#medicine_atk]::[keyword_custom#medicine_hp]::[keyword_translator#safeguard]::[keyword_translator#pierce]::[keyword_translator#cleave]:]"
+      }
+    },
+    "spelllocalize#key:s_04011_name": {
+      "table": "spelllocalize",
+      "key": "s_04011_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04011_name",
+      "cells": {
+        "format": "[spell_translator#s_04011_name]"
+      }
+    },
+    "spelllocalize#key:s_04011_opt_0": {
+      "table": "spelllocalize",
+      "key": "s_04011_opt_0",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04011_opt_0",
+      "cells": {
+        "format": "[:[spell_translator#s_04011_opt_stats]::[minion_translator#m04022_name]::[keyword_custom#param1]::[keyword_custom#param2]:]"
+      }
+    },
+    "spelllocalize#key:s_04011_opt_1": {
+      "table": "spelllocalize",
+      "key": "s_04011_opt_1",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04011_opt_1",
+      "cells": {
+        "format": "[:[spell_translator#s_04011_opt_tag]::[minion_translator#m04022_name]::[keyword_translator#safeguard]:]"
+      }
+    },
+    "spelllocalize#key:s_04011_opt_2": {
+      "table": "spelllocalize",
+      "key": "s_04011_opt_2",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04011_opt_2",
+      "cells": {
+        "format": "[:[spell_translator#s_04011_opt_tag]::[minion_translator#m04022_name]::[keyword_translator#pierce]:]"
+      }
+    },
+    "spelllocalize#key:s_04011_opt_3": {
+      "table": "spelllocalize",
+      "key": "s_04011_opt_3",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04011_opt_3",
+      "cells": {
+        "format": "[:[spell_translator#s_04011_opt_tag]::[minion_translator#m04022_name]::[keyword_translator#cleave]:]"
+      }
+    },
+    "spelllocalize#key:s_04012_des": {
+      "table": "spelllocalize",
+      "key": "s_04012_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04012_des",
+      "cells": {
+        "format": "[:[spell_translator#s_04012_des]::[keyword_translator#attack_stat]:]"
+      }
+    },
+    "spelllocalize#key:s_04012_name": {
+      "table": "spelllocalize",
+      "key": "s_04012_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_04012_name",
+      "cells": {
+        "format": "[spell_translator#s_04012_name]"
+      }
+    },
+    "spelllocalize#key:s_040_des": {
+      "table": "spelllocalize",
+      "key": "s_040_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_040_des",
+      "cells": {
+        "format": "[:[spell_translator#s_040_des]::[keyword_translator#start_of_battle]::[keyword_translator#health_stat]:]"
+      }
+    },
+    "spelllocalize#key:s_040_name": {
+      "table": "spelllocalize",
+      "key": "s_040_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_040_name",
+      "cells": {
+        "format": "[spell_translator#s_040_name]"
+      }
+    },
+    "spelllocalize#key:s_044_des": {
+      "table": "spelllocalize",
+      "key": "s_044_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_044_des",
+      "cells": {
+        "format": "[:[spell_translator#s_044_des]:]"
+      }
+    },
+    "spelllocalize#key:s_044_name": {
+      "table": "spelllocalize",
+      "key": "s_044_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_044_name",
+      "cells": {
+        "format": "[spell_translator#s_044_name]"
+      }
+    },
+    "spelllocalize#key:s_045_des": {
+      "table": "spelllocalize",
+      "key": "s_045_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_045_des",
+      "cells": {
+        "format": "[:[spell_translator#s_045_des]::[keyword_translator#refresh]::[keyword_translator#sanctum]::[keyword_translator#sanctum_spell]:]"
+      }
+    },
+    "spelllocalize#key:s_045_name": {
+      "table": "spelllocalize",
+      "key": "s_045_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_045_name",
+      "cells": {
+        "format": "[spell_translator#s_045_name]"
+      }
+    },
+    "spelllocalize#key:s_046_des": {
+      "table": "spelllocalize",
+      "key": "s_046_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_046_des",
+      "cells": {
+        "format": "[:[spell_translator#s_046_des]::[keyword_translator#refresh]::[keyword_translator#sanctum]:]"
+      }
+    },
+    "spelllocalize#key:s_046_name": {
+      "table": "spelllocalize",
+      "key": "s_046_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_046_name",
+      "cells": {
+        "format": "[spell_translator#s_046_name]"
+      }
+    },
+    "spelllocalize#key:s_047_des": {
+      "table": "spelllocalize",
+      "key": "s_047_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_047_des",
+      "cells": {
+        "format": "[:[spell_translator#s_047_des]::[keyword_translator#remove]:]"
+      }
+    },
+    "spelllocalize#key:s_047_name": {
+      "table": "spelllocalize",
+      "key": "s_047_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_047_name",
+      "cells": {
+        "format": "[spell_translator#s_047_name]"
+      }
+    },
+    "spelllocalize#key:s_049_des": {
+      "table": "spelllocalize",
+      "key": "s_049_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_049_des",
+      "cells": {
+        "format": "[:[spell_translator#s_049_des]:]"
+      }
+    },
+    "spelllocalize#key:s_049_name": {
+      "table": "spelllocalize",
+      "key": "s_049_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_049_name",
+      "cells": {
+        "format": "[spell_translator#s_049_name]"
+      }
+    },
+    "spelllocalize#key:s_050_des": {
+      "table": "spelllocalize",
+      "key": "s_050_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_050_des",
+      "cells": {
+        "format": "[:[spell_translator#s_050_des]::[keyword_translator#remove]::[keyword_translator#attack_stat]::[keyword_translator#health_stat]:]"
+      }
+    },
+    "spelllocalize#key:s_050_name": {
+      "table": "spelllocalize",
+      "key": "s_050_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_050_name",
+      "cells": {
+        "format": "[spell_translator#s_050_name]"
+      }
+    },
+    "spelllocalize#key:s_050_opt_0": {
+      "table": "spelllocalize",
+      "key": "s_050_opt_0",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_050_opt_0",
+      "cells": {
+        "format": "[:[spell_translator#s_050_opt]::[keyword_translator#remove]::[keyword_translator#attack_stat]:]"
+      }
+    },
+    "spelllocalize#key:s_050_opt_1": {
+      "table": "spelllocalize",
+      "key": "s_050_opt_1",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_050_opt_1",
+      "cells": {
+        "format": "[:[spell_translator#s_050_opt]::[keyword_translator#remove]::[keyword_translator#health_stat]:]"
+      }
+    },
+    "spelllocalize#key:s_052_des": {
+      "table": "spelllocalize",
+      "key": "s_052_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_052_des",
+      "cells": {
+        "format": "[:[spell_translator#s_052_des]::[keyword_translator#conjure]:]"
+      }
+    },
+    "spelllocalize#key:s_052_name": {
+      "table": "spelllocalize",
+      "key": "s_052_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_052_name",
+      "cells": {
+        "format": "[spell_translator#s_052_name]"
+      }
+    },
+    "spelllocalize#key:s_053_des": {
+      "table": "spelllocalize",
+      "key": "s_053_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_053_des",
+      "cells": {
+        "format": "[:[spell_translator#s_053_des]:]"
+      }
+    },
+    "spelllocalize#key:s_053_name": {
+      "table": "spelllocalize",
+      "key": "s_053_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_053_name",
+      "cells": {
+        "format": "[spell_translator#s_053_name]"
+      }
+    },
+    "spelllocalize#key:s_054_des": {
+      "table": "spelllocalize",
+      "key": "s_054_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_054_des",
+      "cells": {
+        "format": "[:[spell_translator#s_054_des]:]"
+      }
+    },
+    "spelllocalize#key:s_054_name": {
+      "table": "spelllocalize",
+      "key": "s_054_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_054_name",
+      "cells": {
+        "format": "[spell_translator#s_054_name]"
+      }
+    },
+    "spelllocalize#key:s_054_opt_0": {
+      "table": "spelllocalize",
+      "key": "s_054_opt_0",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_054_opt_0",
+      "cells": {
+        "format": "[:[spell_translator#s_054_opt]::3:]"
+      }
+    },
+    "spelllocalize#key:s_054_opt_1": {
+      "table": "spelllocalize",
+      "key": "s_054_opt_1",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_054_opt_1",
+      "cells": {
+        "format": "[:[spell_translator#s_054_opt]::4:]"
+      }
+    },
+    "spelllocalize#key:s_054_opt_2": {
+      "table": "spelllocalize",
+      "key": "s_054_opt_2",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_054_opt_2",
+      "cells": {
+        "format": "[:[spell_translator#s_054_opt]::5:]"
+      }
+    },
+    "spelllocalize#key:s_055_des": {
+      "table": "spelllocalize",
+      "key": "s_055_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_055_des",
+      "cells": {
+        "format": "[:[spell_translator#s_055_des]:]"
+      }
+    },
+    "spelllocalize#key:s_055_name": {
+      "table": "spelllocalize",
+      "key": "s_055_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_055_name",
+      "cells": {
+        "format": "[spell_translator#s_055_name]"
+      }
+    },
+    "spelllocalize#key:s_056_des": {
+      "table": "spelllocalize",
+      "key": "s_056_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_056_des",
+      "cells": {
+        "format": "[:[spell_translator#s_056_des]::[:[keyword_custom#realm_kw]::[icon#babylon]::[realm_translator#babylon]:]:]"
+      }
+    },
+    "spelllocalize#key:s_056_name": {
+      "table": "spelllocalize",
+      "key": "s_056_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_056_name",
+      "cells": {
+        "format": "[spell_translator#s_056_name]"
+      }
+    },
+    "spelllocalize#key:s_057_des": {
+      "table": "spelllocalize",
+      "key": "s_057_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_057_des",
+      "cells": {
+        "format": "[:[spell_translator#s_057_des]:]"
+      }
+    },
+    "spelllocalize#key:s_057_name": {
+      "table": "spelllocalize",
+      "key": "s_057_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_057_name",
+      "cells": {
+        "format": "[spell_translator#s_057_name]"
+      }
+    },
+    "spelllocalize#key:s_058_des": {
+      "table": "spelllocalize",
+      "key": "s_058_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_058_des",
+      "cells": {
+        "format": "[:[spell_translator#s_058_des]:]"
+      }
+    },
+    "spelllocalize#key:s_058_name": {
+      "table": "spelllocalize",
+      "key": "s_058_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_058_name",
+      "cells": {
+        "format": "[spell_translator#s_058_name]"
+      }
+    },
+    "spelllocalize#key:s_060_des": {
+      "table": "spelllocalize",
+      "key": "s_060_des",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_060_des",
+      "cells": {
+        "format": "[:[spell_translator#s_060_des]::[:[keyword_custom#realm_kw]::[icon#olympus]::[realm_translator#olympus]:]::[keyword_translator#safeguard]:]"
+      }
+    },
+    "spelllocalize#key:s_060_name": {
+      "table": "spelllocalize",
+      "key": "s_060_name",
+      "id": "",
+      "entry_uid": "spelllocalize#key:s_060_name",
+      "cells": {
+        "format": "[spell_translator#s_060_name]"
+      }
+    }
+  }
+}

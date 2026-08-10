@@ -18,7 +18,7 @@ pub struct EntryId {
 pub enum ReferenceTarget {
     Csv { table: String, key: String },
     Json { file: String, path: Vec<String> },
-    Style { theme: String, style: String },
+    Style { style: String },
     Format { format: String },
     Placeholder { name: String },
 }

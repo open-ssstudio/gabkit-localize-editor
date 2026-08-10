@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "keywordlocalize",
+  "table_hash": "95fb6fef94264f7b36ce36b86aa776ddc26a3572ea61c082f8419e31551b6592",
+  "rows": {
+    "keywordlocalize#key:alchemy_kd": {
+      "table": "keywordlocalize",
+      "key": "alchemy_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:alchemy_kd",
+      "cells": {
+        "format": "[keyword_translator#alchemy_des]"
+      }
+    },
+    "keywordlocalize#key:alchemy_kt": {
+      "table": "keywordlocalize",
+      "key": "alchemy_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:alchemy_kt",
+      "cells": {
+        "format": "[keyword_translator#alchemy]"
+      }
+    },
+    "keywordlocalize#key:attack_kt": {
+      "table": "keywordlocalize",
+      "key": "attack_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:attack_kt",
+      "cells": {
+        "format": "[keyword_translator#attack]"
+      }
+    },
+    "keywordlocalize#key:attack_stat_kt": {
+      "table": "keywordlocalize",
+      "key": "attack_stat_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:attack_stat_kt",
+      "cells": {
+        "format": "[keyword_translator#attack_stat]"
+      }
+    },
+    "keywordlocalize#key:aura_kd": {
+      "table": "keywordlocalize",
+      "key": "aura_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:aura_kd",
+      "cells": {
+        "format": "[keyword_translator#aura_des]"
+      }
+    },
+    "keywordlocalize#key:aura_kt": {
+      "table": "keywordlocalize",
+      "key": "aura_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:aura_kt",
+      "cells": {
+        "format": "[keyword_translator#aura]"
+      }
+    },
+    "keywordlocalize#key:burn_kd": {
+      "table": "keywordlocalize",
+      "key": "burn_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:burn_kd",
+      "cells": {
+        "format": "[keyword_translator#burn_des]"
+      }
+    },
+    "keywordlocalize#key:burn_kt": {
+      "table": "keywordlocalize",
+      "key": "burn_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:burn_kt",
+      "cells": {
+        "format": "[keyword_translator#burn]"
+      }
+    },
+    "keywordlocalize#key:cannot_attack_kd": {
+      "table": "keywordlocalize",
+      "key": "cannot_attack_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:cannot_attack_kd",
+      "cells": {
+        "format": "[keyword_translator#cannot_attack_des]"
+      }
+    },
+    "keywordlocalize#key:cannot_attack_kt": {
+      "table": "keywordlocalize",
+      "key": "cannot_attack_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:cannot_attack_kt",
+      "cells": {
+        "format": "[keyword_translator#cannot_attack]"
+      }
+    },
+    "keywordlocalize#key:celestial_medicine_kt": {
+      "table": "keywordlocalize",
+      "key": "celestial_medicine_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:celestial_medicine_kt",
+      "cells": {
+        "format": "[keyword_translator#celestial_medicine]"
+      }
+    },
+    "keywordlocalize#key:cleave_kd": {
+      "table": "keywordlocalize",
+      "key": "cleave_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:cleave_kd",
+      "cells": {
+        "format": "[keyword_translator#cleave_des]"
+      }
+    },
+    "keywordlocalize#key:cleave_kt": {
+      "table": "keywordlocalize",
+      "key": "cleave_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:cleave_kt",
+      "cells": {
+        "format": "[keyword_translator#cleave]"
+      }
+    },
+    "keywordlocalize#key:conceal_kd": {
+      "table": "keywordlocalize",
+      "key": "conceal_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:conceal_kd",
+      "cells": {
+        "format": "[keyword_translator#conceal_des]"
+      }
+    },
+    "keywordlocalize#key:conceal_kt": {
+      "table": "keywordlocalize",
+      "key": "conceal_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:conceal_kt",
+      "cells": {
+        "format": "[keyword_translator#conceal]"
+      }
+    },
+    "keywordlocalize#key:conjure_kd": {
+      "table": "keywordlocalize",
+      "key": "conjure_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:conjure_kd",
+      "cells": {
+        "format": "[keyword_translator#conjure_des]"
+      }
+    },
+    "keywordlocalize#key:conjure_kt": {
+      "table": "keywordlocalize",
+      "key": "conjure_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:conjure_kt",
+      "cells": {
+        "format": "[keyword_translator#conjure]"
+      }
+    },
+    "keywordlocalize#key:consume_kd": {
+      "table": "keywordlocalize",
+      "key": "consume_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:consume_kd",
+      "cells": {
+        "format": "[keyword_translator#consume_des]"
+      }
+    },
+    "keywordlocalize#key:consume_kt": {
+      "table": "keywordlocalize",
+      "key": "consume_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:consume_kt",
+      "cells": {
+        "format": "[keyword_translator#consume]"
+      }
+    },
+    "keywordlocalize#key:counter_kd": {
+      "table": "keywordlocalize",
+      "key": "counter_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:counter_kd",
+      "cells": {
+        "format": "[keyword_translator#counter_des]"
+      }
+    },
+    "keywordlocalize#key:counter_kt": {
+      "table": "keywordlocalize",
+      "key": "counter_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:counter_kt",
+      "cells": {
+        "format": "[keyword_translator#counter]"
+      }
+    },
+    "keywordlocalize#key:current_gold_kd": {
+      "table": "keywordlocalize",
+      "key": "current_gold_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:current_gold_kd",
+      "cells": {
+        "format": "[keyword_translator#current_gold_des]"
+      }
+    },
+    "keywordlocalize#key:current_gold_kt": {
+      "table": "keywordlocalize",
+      "key": "current_gold_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:current_gold_kt",
+      "cells": {
+        "format": "[keyword_translator#current_gold]"
+      }
+    },
+    "keywordlocalize#key:demise_kd": {
+      "table": "keywordlocalize",
+      "key": "demise_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:demise_kd",
+      "cells": {
+        "format": "[keyword_translator#demise_des]"
+      }
+    },
+    "keywordlocalize#key:demise_kt": {
+      "table": "keywordlocalize",
+      "key": "demise_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:demise_kt",
+      "cells": {
+        "format": "[keyword_translator#demise]"
+      }
+    },
+    "keywordlocalize#key:deploy_kd": {
+      "table": "keywordlocalize",
+      "key": "deploy_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:deploy_kd",
+      "cells": {
+        "format": "[keyword_translator#deploy_des]"
+      }
+    },
+    "keywordlocalize#key:deploy_kt": {
+      "table": "keywordlocalize",
+      "key": "deploy_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:deploy_kt",
+      "cells": {
+        "format": "[keyword_translator#deploy]"
+      }
+    },
+    "keywordlocalize#key:double_strike_kd": {
+      "table": "keywordlocalize",
+      "key": "double_strike_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:double_strike_kd",
+      "cells": {
+        "format": "[keyword_translator#double_strike_des]"
+      }
+    },
+    "keywordlocalize#key:double_strike_kt": {
+      "table": "keywordlocalize",
+      "key": "double_strike_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:double_strike_kt",
+      "cells": {
+        "format": "[keyword_translator#double_strike]"
+      }
+    },
+    "keywordlocalize#key:end_turn_kt": {
+      "table": "keywordlocalize",
+      "key": "end_turn_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:end_turn_kt",
+      "cells": {
+        "format": "[keyword_translator#end_turn]"
+      }
+    },
+    "keywordlocalize#key:health_kt": {
+      "table": "keywordlocalize",
+      "key": "health_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:health_kt",
+      "cells": {
+        "format": "[keyword_translator#health]"
+      }
+    },
+    "keywordlocalize#key:health_stat_kt": {
+      "table": "keywordlocalize",
+      "key": "health_stat_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:health_stat_kt",
+      "cells": {
+        "format": "[keyword_translator#health_stat]"
+      }
+    },
+    "keywordlocalize#key:income_kd": {
+      "table": "keywordlocalize",
+      "key": "income_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:income_kd",
+      "cells": {
+        "format": "[keyword_translator#income_des]"
+      }
+    },
+    "keywordlocalize#key:income_kt": {
+      "table": "keywordlocalize",
+      "key": "income_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:income_kt",
+      "cells": {
+        "format": "[keyword_translator#income]"
+      }
+    },
+    "keywordlocalize#key:lethal_kd": {
+      "table": "keywordlocalize",
+      "key": "lethal_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:lethal_kd",
+      "cells": {
+        "format": "[keyword_translator#lethal_des]"
+      }
+    },
+    "keywordlocalize#key:lethal_kt": {
+      "table": "keywordlocalize",
+      "key": "lethal_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:lethal_kt",
+      "cells": {
+        "format": "[keyword_translator#lethal]"
+      }
+    },
+    "keywordlocalize#key:on_attack_kd": {
+      "table": "keywordlocalize",
+      "key": "on_attack_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:on_attack_kd",
+      "cells": {
+        "format": "[keyword_translator#on_attack_des]"
+      }
+    },
+    "keywordlocalize#key:on_attack_kt": {
+      "table": "keywordlocalize",
+      "key": "on_attack_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:on_attack_kt",
+      "cells": {
+        "format": "[keyword_translator#on_attack]"
+      }
+    },
+    "keywordlocalize#key:pierce_kd": {
+      "table": "keywordlocalize",
+      "key": "pierce_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:pierce_kd",
+      "cells": {
+        "format": "[keyword_translator#pierce_des]"
+      }
+    },
+    "keywordlocalize#key:pierce_kt": {
+      "table": "keywordlocalize",
+      "key": "pierce_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:pierce_kt",
+      "cells": {
+        "format": "[keyword_translator#pierce]"
+      }
+    },
+    "keywordlocalize#key:ranged_kd": {
+      "table": "keywordlocalize",
+      "key": "ranged_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:ranged_kd",
+      "cells": {
+        "format": "[keyword_translator#ranged_des]"
+      }
+    },
+    "keywordlocalize#key:ranged_kt": {
+      "table": "keywordlocalize",
+      "key": "ranged_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:ranged_kt",
+      "cells": {
+        "format": "[keyword_translator#ranged]"
+      }
+    },
+    "keywordlocalize#key:reborn_kd": {
+      "table": "keywordlocalize",
+      "key": "reborn_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:reborn_kd",
+      "cells": {
+        "format": "[keyword_translator#reborn_des]"
+      }
+    },
+    "keywordlocalize#key:reborn_kt": {
+      "table": "keywordlocalize",
+      "key": "reborn_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:reborn_kt",
+      "cells": {
+        "format": "[keyword_translator#reborn]"
+      }
+    },
+    "keywordlocalize#key:refresh_kt": {
+      "table": "keywordlocalize",
+      "key": "refresh_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:refresh_kt",
+      "cells": {
+        "format": "[keyword_translator#refresh]"
+      }
+    },
+    "keywordlocalize#key:remove_kd": {
+      "table": "keywordlocalize",
+      "key": "remove_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:remove_kd",
+      "cells": {
+        "format": "[keyword_translator#remove_des]"
+      }
+    },
+    "keywordlocalize#key:remove_kt": {
+      "table": "keywordlocalize",
+      "key": "remove_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:remove_kt",
+      "cells": {
+        "format": "[keyword_translator#remove]"
+      }
+    },
+    "keywordlocalize#key:safeguard_kd": {
+      "table": "keywordlocalize",
+      "key": "safeguard_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:safeguard_kd",
+      "cells": {
+        "format": "[keyword_translator#safeguard_des]"
+      }
+    },
+    "keywordlocalize#key:safeguard_kt": {
+      "table": "keywordlocalize",
+      "key": "safeguard_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:safeguard_kt",
+      "cells": {
+        "format": "[keyword_translator#safeguard]"
+      }
+    },
+    "keywordlocalize#key:sanctum_kt": {
+      "table": "keywordlocalize",
+      "key": "sanctum_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:sanctum_kt",
+      "cells": {
+        "format": "[keyword_translator#sanctum]"
+      }
+    },
+    "keywordlocalize#key:sanctum_spell_kt": {
+      "table": "keywordlocalize",
+      "key": "sanctum_spell_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:sanctum_spell_kt",
+      "cells": {
+        "format": "[keyword_translator#sanctum_spell]"
+      }
+    },
+    "keywordlocalize#key:slay_kd": {
+      "table": "keywordlocalize",
+      "key": "slay_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:slay_kd",
+      "cells": {
+        "format": "[keyword_translator#slay_des]"
+      }
+    },
+    "keywordlocalize#key:slay_kt": {
+      "table": "keywordlocalize",
+      "key": "slay_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:slay_kt",
+      "cells": {
+        "format": "[keyword_translator#slay]"
+      }
+    },
+    "keywordlocalize#key:start_of_battle_kt": {
+      "table": "keywordlocalize",
+      "key": "start_of_battle_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:start_of_battle_kt",
+      "cells": {
+        "format": "[keyword_translator#start_of_battle]"
+      }
+    },
+    "keywordlocalize#key:taunt_kd": {
+      "table": "keywordlocalize",
+      "key": "taunt_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:taunt_kd",
+      "cells": {
+        "format": "[keyword_translator#taunt_des]"
+      }
+    },
+    "keywordlocalize#key:taunt_kt": {
+      "table": "keywordlocalize",
+      "key": "taunt_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:taunt_kt",
+      "cells": {
+        "format": "[keyword_translator#taunt]"
+      }
+    },
+    "keywordlocalize#key:venomous_kd": {
+      "table": "keywordlocalize",
+      "key": "venomous_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:venomous_kd",
+      "cells": {
+        "format": "[keyword_translator#venomous_des]"
+      }
+    },
+    "keywordlocalize#key:venomous_kt": {
+      "table": "keywordlocalize",
+      "key": "venomous_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:venomous_kt",
+      "cells": {
+        "format": "[keyword_translator#venomous]"
+      }
+    },
+    "keywordlocalize#key:vulnerable_kd": {
+      "table": "keywordlocalize",
+      "key": "vulnerable_kd",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:vulnerable_kd",
+      "cells": {
+        "format": "[keyword_translator#vulnerable_des]"
+      }
+    },
+    "keywordlocalize#key:vulnerable_kt": {
+      "table": "keywordlocalize",
+      "key": "vulnerable_kt",
+      "id": "",
+      "entry_uid": "keywordlocalize#key:vulnerable_kt",
+      "cells": {
+        "format": "[keyword_translator#vulnerable]"
+      }
+    }
+  }
+}

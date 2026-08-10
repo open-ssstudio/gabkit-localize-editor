@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "championtranslator",
+  "table_hash": "afa96d7b086b2127d6da9fd7a08f943003f5aa062976af11bc1bbe4a5c55464e",
+  "rows": {
+    "championtranslator#key:champ001_name": {
+      "table": "championtranslator",
+      "key": "champ001_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ001_name",
+      "cells": {
+        "format": "[champion_translator#champ001_name]"
+      }
+    },
+    "championtranslator#key:champ001_power_des": {
+      "table": "championtranslator",
+      "key": "champ001_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ001_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ001_power_des]::[keyword_translator#conjure]::[keyword_translator#sanctum]:]"
+      }
+    },
+    "championtranslator#key:champ001_power_name": {
+      "table": "championtranslator",
+      "key": "champ001_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ001_power_name",
+      "cells": {
+        "format": "[champion_translator#champ001_power_name]"
+      }
+    },
+    "championtranslator#key:champ002_name": {
+      "table": "championtranslator",
+      "key": "champ002_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ002_name",
+      "cells": {
+        "format": "[champion_translator#champ002_name]"
+      }
+    },
+    "championtranslator#key:champ002_power_des": {
+      "table": "championtranslator",
+      "key": "champ002_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ002_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ002_power_des]::[keyword_translator#taunt]:]"
+      }
+    },
+    "championtranslator#key:champ002_power_name": {
+      "table": "championtranslator",
+      "key": "champ002_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ002_power_name",
+      "cells": {
+        "format": "[champion_translator#champ002_power_name]"
+      }
+    },
+    "championtranslator#key:champ003_name": {
+      "table": "championtranslator",
+      "key": "champ003_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ003_name",
+      "cells": {
+        "format": "[champion_translator#champ003_name]"
+      }
+    },
+    "championtranslator#key:champ003_power_des": {
+      "table": "championtranslator",
+      "key": "champ003_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ003_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ003_power_des]::[realm_translator#niles]:]"
+      }
+    },
+    "championtranslator#key:champ003_power_name": {
+      "table": "championtranslator",
+      "key": "champ003_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ003_power_name",
+      "cells": {
+        "format": "[champion_translator#champ003_power_name]"
+      }
+    },
+    "championtranslator#key:champ004_name": {
+      "table": "championtranslator",
+      "key": "champ004_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ004_name",
+      "cells": {
+        "format": "[champion_translator#champ004_name]"
+      }
+    },
+    "championtranslator#key:champ004_power_des": {
+      "table": "championtranslator",
+      "key": "champ004_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ004_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ004_power_des]:]"
+      }
+    },
+    "championtranslator#key:champ004_power_name": {
+      "table": "championtranslator",
+      "key": "champ004_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ004_power_name",
+      "cells": {
+        "format": "[champion_translator#champ004_power_name]"
+      }
+    },
+    "championtranslator#key:champ005_name": {
+      "table": "championtranslator",
+      "key": "champ005_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ005_name",
+      "cells": {
+        "format": "[champion_translator#champ005_name]"
+      }
+    },
+    "championtranslator#key:champ005_power_des": {
+      "table": "championtranslator",
+      "key": "champ005_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ005_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ005_power_des]:]"
+      }
+    },
+    "championtranslator#key:champ005_power_name": {
+      "table": "championtranslator",
+      "key": "champ005_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ005_power_name",
+      "cells": {
+        "format": "[champion_translator#champ005_power_name]"
+      }
+    },
+    "championtranslator#key:champ007_name": {
+      "table": "championtranslator",
+      "key": "champ007_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ007_name",
+      "cells": {
+        "format": "[champion_translator#champ007_name]"
+      }
+    },
+    "championtranslator#key:champ007_power_des": {
+      "table": "championtranslator",
+      "key": "champ007_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ007_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ007_power_des]::[keyword_translator#sanctum]:]"
+      }
+    },
+    "championtranslator#key:champ007_power_name": {
+      "table": "championtranslator",
+      "key": "champ007_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ007_power_name",
+      "cells": {
+        "format": "[champion_translator#champ007_power_name]"
+      }
+    },
+    "championtranslator#key:champ008_name": {
+      "table": "championtranslator",
+      "key": "champ008_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ008_name",
+      "cells": {
+        "format": "[champion_translator#champ008_name]"
+      }
+    },
+    "championtranslator#key:champ008_power_des": {
+      "table": "championtranslator",
+      "key": "champ008_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ008_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ008_power_des]::[keyword_translator#conjure]::[realm_translator#babylon]:]"
+      }
+    },
+    "championtranslator#key:champ008_power_name": {
+      "table": "championtranslator",
+      "key": "champ008_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ008_power_name",
+      "cells": {
+        "format": "[champion_translator#champ008_power_name]"
+      }
+    },
+    "championtranslator#key:champ009_name": {
+      "table": "championtranslator",
+      "key": "champ009_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ009_name",
+      "cells": {
+        "format": "[champion_translator#champ009_name]"
+      }
+    },
+    "championtranslator#key:champ009_power_des": {
+      "table": "championtranslator",
+      "key": "champ009_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ009_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ009_power_des]:]"
+      }
+    },
+    "championtranslator#key:champ009_power_name": {
+      "table": "championtranslator",
+      "key": "champ009_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ009_power_name",
+      "cells": {
+        "format": "[champion_translator#champ009_power_name]"
+      }
+    },
+    "championtranslator#key:champ010_name": {
+      "table": "championtranslator",
+      "key": "champ010_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ010_name",
+      "cells": {
+        "format": "[champion_translator#champ010_name]"
+      }
+    },
+    "championtranslator#key:champ010_power_des": {
+      "table": "championtranslator",
+      "key": "champ010_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ010_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ010_power_des]::[keyword_translator#attack_stat]:]"
+      }
+    },
+    "championtranslator#key:champ010_power_name": {
+      "table": "championtranslator",
+      "key": "champ010_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ010_power_name",
+      "cells": {
+        "format": "[champion_translator#champ010_power_name]"
+      }
+    },
+    "championtranslator#key:champ011_name": {
+      "table": "championtranslator",
+      "key": "champ011_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ011_name",
+      "cells": {
+        "format": "[champion_translator#champ011_name]"
+      }
+    },
+    "championtranslator#key:champ011_power_des": {
+      "table": "championtranslator",
+      "key": "champ011_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ011_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ011_power_des]::[keyword_translator#start_of_battle]::[keyword_translator#health_stat]::[keyword_translator#sanctum_spell]:]"
+      }
+    },
+    "championtranslator#key:champ011_power_name": {
+      "table": "championtranslator",
+      "key": "champ011_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ011_power_name",
+      "cells": {
+        "format": "[champion_translator#champ011_power_name]"
+      }
+    },
+    "championtranslator#key:champ012_name": {
+      "table": "championtranslator",
+      "key": "champ012_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ012_name",
+      "cells": {
+        "format": "[champion_translator#champ012_name]"
+      }
+    },
+    "championtranslator#key:champ012_power_des": {
+      "table": "championtranslator",
+      "key": "champ012_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ012_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ012_power_des]::[keyword_translator#end_turn]::[keyword_translator#sanctum_spell]:]"
+      }
+    },
+    "championtranslator#key:champ012_power_name": {
+      "table": "championtranslator",
+      "key": "champ012_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ012_power_name",
+      "cells": {
+        "format": "[champion_translator#champ012_power_name]"
+      }
+    },
+    "championtranslator#key:champ013_name": {
+      "table": "championtranslator",
+      "key": "champ013_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ013_name",
+      "cells": {
+        "format": "[champion_translator#champ013_name]"
+      }
+    },
+    "championtranslator#key:champ013_power_des": {
+      "table": "championtranslator",
+      "key": "champ013_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ013_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ013_power_des]::[keyword_translator#remove]:]"
+      }
+    },
+    "championtranslator#key:champ013_power_name": {
+      "table": "championtranslator",
+      "key": "champ013_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ013_power_name",
+      "cells": {
+        "format": "[champion_translator#champ013_power_name]"
+      }
+    },
+    "championtranslator#key:champ014_name": {
+      "table": "championtranslator",
+      "key": "champ014_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ014_name",
+      "cells": {
+        "format": "[champion_translator#champ014_name]"
+      }
+    },
+    "championtranslator#key:champ014_power_des": {
+      "table": "championtranslator",
+      "key": "champ014_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ014_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ014_power_des]:]"
+      }
+    },
+    "championtranslator#key:champ014_power_name": {
+      "table": "championtranslator",
+      "key": "champ014_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ014_power_name",
+      "cells": {
+        "format": "[champion_translator#champ014_power_name]"
+      }
+    },
+    "championtranslator#key:champ015_name": {
+      "table": "championtranslator",
+      "key": "champ015_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ015_name",
+      "cells": {
+        "format": "[champion_translator#champ015_name]"
+      }
+    },
+    "championtranslator#key:champ015_power_des": {
+      "table": "championtranslator",
+      "key": "champ015_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ015_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ015_power_des]::[keyword_translator#slay]:]"
+      }
+    },
+    "championtranslator#key:champ015_power_name": {
+      "table": "championtranslator",
+      "key": "champ015_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ015_power_name",
+      "cells": {
+        "format": "[champion_translator#champ015_power_name]"
+      }
+    },
+    "championtranslator#key:champ016_name": {
+      "table": "championtranslator",
+      "key": "champ016_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ016_name",
+      "cells": {
+        "format": "[champion_translator#champ016_name]"
+      }
+    },
+    "championtranslator#key:champ016_power_des": {
+      "table": "championtranslator",
+      "key": "champ016_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ016_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ016_power_des]::[keyword_translator#celestial_medicine]:]"
+      }
+    },
+    "championtranslator#key:champ016_power_name": {
+      "table": "championtranslator",
+      "key": "champ016_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ016_power_name",
+      "cells": {
+        "format": "[champion_translator#champ016_power_name]"
+      }
+    },
+    "championtranslator#key:champ017_name": {
+      "table": "championtranslator",
+      "key": "champ017_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ017_name",
+      "cells": {
+        "format": "[champion_translator#champ017_name]"
+      }
+    },
+    "championtranslator#key:champ017_power_des": {
+      "table": "championtranslator",
+      "key": "champ017_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ017_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ017_power_des]::[keyword_translator#start_of_battle]:]"
+      }
+    },
+    "championtranslator#key:champ017_power_name": {
+      "table": "championtranslator",
+      "key": "champ017_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ017_power_name",
+      "cells": {
+        "format": "[champion_translator#champ017_power_name]"
+      }
+    },
+    "championtranslator#key:champ019_name": {
+      "table": "championtranslator",
+      "key": "champ019_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ019_name",
+      "cells": {
+        "format": "[champion_translator#champ019_name]"
+      }
+    },
+    "championtranslator#key:champ019_power_des": {
+      "table": "championtranslator",
+      "key": "champ019_power_des",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ019_power_des",
+      "cells": {
+        "format": "[:[champion_translator#champ019_power_des]::[realm_translator#kami]:]"
+      }
+    },
+    "championtranslator#key:champ019_power_name": {
+      "table": "championtranslator",
+      "key": "champ019_power_name",
+      "id": "",
+      "entry_uid": "championtranslator#key:champ019_power_name",
+      "cells": {
+        "format": "[champion_translator#champ019_power_name]"
+      }
+    }
+  }
+}

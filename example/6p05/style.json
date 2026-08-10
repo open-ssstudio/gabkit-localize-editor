@@ -1,14 +1,11 @@
 {
-  "default_hightlight1": {
-    "highlight_orange": {
-      "color": "#D46C17"
-    },
-    "highlight_atk_stat": {
-      "color": "#0068A9"
-    },
+  "highlight_orange": {
+    "color": "#D46C17"
+  },
+  "highlight_atk_stat": {
+    "color": "#0068A9"
+  },
   "highlight_hp_stat": {
-      "color": "#DA4D31"
-    }
-    
+    "color": "#DA4D31"
   }
 }

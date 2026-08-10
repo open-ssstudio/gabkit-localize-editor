@@ -60,8 +60,7 @@
     { id: 'glossary', label: 'Glossary', keywords: 'terms terminology translations' },
     { id: 'context', label: 'Game Context', keywords: 'tone lore rules ai context' },
     { id: 'aliases', label: 'Aliases', keywords: 'shortcut reference expand insert' },
-    { id: 'appearance', label: 'Appearance', keywords: 'theme color mode' },
-    { id: 'styles', label: 'Styles', keywords: 'style json color bold italic size' }
+    { id: 'appearance', label: 'Appearance', keywords: 'theme color mode' }
   ]
   const commandPaletteCategoryOptions = [
     { id: 'all', label: 'All' },
@@ -145,8 +144,13 @@
   let issueSort = 'severity'
   let formatSampleValues = {}
   let styleDirty = false
-  let selectedStyleTheme = ''
+  let savedStyles = {}
+  let styleSearch = ''
+  let styleSearchInput = null
   let selectedStyleName = ''
+  let creatingStyle = false
+  let newStyleName = ''
+  let newStyleNameInput = null
   let creatingKey = false
   let composerMode = 'create'
   let composerArg = ''
@@ -451,6 +455,9 @@
     : activeRenderLanguage
   $: renderedParts = productionTextParts(preview?.output_value || '-')
   $: allStyles = flattenStyles(state?.styles)
+  $: filteredStyles = filterStyles(allStyles, styleSearch)
+  $: if (state && allStyles.length && !allStyles.some((item) => item.name === selectedStyleName)) selectedStyleName = allStyles[0].name
+  $: selectedStyle = allStyles.find((item) => item.name === selectedStyleName) || null
   $: selectedGlossaryTermIndexes = Object.keys(selectedGlossaryTermIds)
     .map((value) => Number(value))
     .filter((index) => Number.isInteger(index) && selectedGlossaryTermIds[index] && index >= 0 && index < (glossaryState.terms || []).length)
@@ -1241,6 +1248,7 @@
     syntaxPartsCache.clear()
     productionTextPartsCache.clear()
     state = refreshed
+    savedStyles = deepClone(refreshed.styles || {})
     tables = state.tables.filter((table) => !table.is_resource)
     if (previousTable && tables.some((table) => table.key === previousTable)) {
       selectedTable = previousTable
@@ -1339,6 +1347,11 @@
     selectedJsonKey = ''
     jsonTextDraft = ''
     selectedSpriteName = ''
+    savedStyles = {}
+    styleSearch = ''
+    selectedStyleName = ''
+    creatingStyle = false
+    newStyleName = ''
     referenceAliases = []
     referenceAliasDirty = false
     aliasSearch = ''
@@ -1382,6 +1395,7 @@
       externalCsvEditError = ''
       resetWorkspaceLazyData()
       state = openedState
+      savedStyles = deepClone(openedState.styles || {})
       styleDirty = false
       styleVersion += 1
       tables = state.tables.filter((table) => !table.is_resource)
@@ -1824,8 +1838,9 @@
     tab = nextTab
     if (nextTab !== 'editor' && nextTab !== 'formats') {
       if (nextTab === 'json') await ensureJsonFiles()
+      if (nextTab === 'styles' && !selectedStyleName) selectedStyleName = allStyles[0]?.name || ''
       if (nextTab === 'sprites') await ensureSpriteCatalog()
-      if (options.record !== false) recordNavigationHistory({ tab: nextTab })
+      if (options.record !== false) recordNavigationHistory(nextTab === 'styles' ? currentNavigationLocation() : { tab: nextTab })
       return
     }
     const visible = selectableTablesForTab(nextTab)
@@ -1925,14 +1940,17 @@
     if (record) recordNavigationHistory({ tab: 'sprites', sprite: name })
   }
 
-  function openStyleReference(asset, record = true) {
+  async function openStyleReference(asset, record = true) {
     if (!asset?.name) return
-    tab = 'settings'
-    selectedStyleTheme = asset.theme || 'default_hightlight1'
+    await switchTab('styles', { record: false })
     selectedStyleName = asset.name
-    if (record) recordNavigationHistory({ tab: 'settings' })
+    styleSearch = ''
+    if (record) recordNavigationHistory({ tab: 'styles', style: asset.name })
+    await tick()
     requestAnimationFrame(() => {
-      document.querySelector(`[data-style-theme="${selectedStyleTheme}"][data-style-name="${selectedStyleName}"]`)?.scrollIntoView({ block: 'center' })
+      Array.from(document.querySelectorAll('[data-style-name]'))
+        .find((item) => item.dataset.styleName === selectedStyleName)
+        ?.scrollIntoView({ block: 'nearest' })
     })
   }
 
@@ -1975,7 +1993,7 @@
 
   async function navigateFromRail(nextTab) {
     tableBrowserOpen = false
-    if (['editor', 'formats', 'references', 'json', 'sprites'].includes(nextTab)) {
+    if (['editor', 'formats', 'references', 'json', 'styles', 'sprites'].includes(nextTab)) {
       await openToolTab(nextTab)
       return
     }
@@ -2047,6 +2065,8 @@
       location.jsonPath = selectedJsonPath.join('.')
     } else if (tab === 'sprites') {
       location.sprite = selectedSpriteName
+    } else if (tab === 'styles') {
+      location.style = selectedStyleName
     }
     return location
   }
@@ -2075,6 +2095,7 @@
       && (a.jsonKey || '') === (b.jsonKey || '')
       && (a.jsonPath || '') === (b.jsonPath || '')
       && (a.sprite || '') === (b.sprite || '')
+      && (a.style || '') === (b.style || '')
   }
 
   async function openNavigationLocation(location, record) {
@@ -2098,6 +2119,12 @@
       await ensureSpriteCatalog()
       if (location.sprite) selectSprite(location.sprite)
       if (record) recordNavigationHistory(location)
+      return true
+    }
+    if (location?.tab === 'styles') {
+      tab = 'styles'
+      if (location.style) selectedStyleName = location.style
+      if (record) recordNavigationHistory(currentNavigationLocation())
       return true
     }
     if (!location?.table) {
@@ -2407,6 +2434,7 @@
     if (tab === 'references') return referenceSearchInput
     if (tab === 'issues') return issueSearchInput
     if (tab === 'json') return jsonTextSearchInput || jsonFileSearchInput
+    if (tab === 'styles') return styleSearchInput
     if (tab === 'sprites') return spriteSearchInput
     return null
   }
@@ -2424,12 +2452,12 @@
     if (creatingKey || !workspace || workspaceWritesLocked) return false
     if ((tab === 'editor' || tab === 'formats') && selectedRow && canEditText) return true
     if (tab === 'json') return !!selectedJsonKey && jsonDirty && jsonParseResult.ok
+    if (tab === 'styles') return styleDirty
     if (tab !== 'settings') return false
     if (settingsCategory === 'ai') return appSettingsDirty
     if (settingsCategory === 'glossary') return glossaryDirty
     if (settingsCategory === 'context') return gameContextDirty
     if (settingsCategory === 'aliases') return referenceAliasDirty
-    if (settingsCategory === 'styles') return styleDirty
     return false
   }
 
@@ -2442,6 +2470,8 @@
       await saveTranslation()
     } else if (tab === 'json') {
       await saveJsonDraft()
+    } else if (tab === 'styles') {
+      await saveStyles()
     } else if (settingsCategory === 'ai') {
       await saveAppSettings()
     } else if (settingsCategory === 'glossary') {
@@ -2450,8 +2480,6 @@
       await saveGameContext()
     } else if (settingsCategory === 'aliases') {
       saveReferenceAliases()
-    } else if (settingsCategory === 'styles') {
-      await saveStyles()
     }
   }
 
@@ -2875,6 +2903,7 @@
       commandItem('nav:editor', 'Navigation', 'Translation', { disabled: !workspace, run: () => switchTab('editor') }),
       commandItem('nav:references', 'Navigation', 'References', { disabled: !workspace, run: analyzeRefs }),
       commandItem('nav:json', 'Navigation', 'JSON', { disabled: !workspace, run: () => switchTab('json') }),
+      commandItem('nav:styles', 'Navigation', 'Style data', { disabled: !workspace, run: () => switchTab('styles') }),
       commandItem('nav:sprites', 'Navigation', 'Sprites', { disabled: !workspace, run: () => switchTab('sprites') }),
       commandItem('nav:changes', 'Navigation', 'Changes', {
         description: staleState?.stale?.length ? `${staleState.stale.length} stale cell(s)` : '',
@@ -3095,11 +3124,10 @@
   }
 
   function styleCommandItems() {
-    return allStyles.map((item) => commandItem(`style:${item.theme}:${item.name}`, 'Styles', item.name, {
-      description: item.theme || '',
+    return allStyles.map((item) => commandItem(`style:${item.name}`, 'Styles', item.name, {
       keywords: `workspace object style color text ${styleConfigText(item.config)}`,
       disabled: !workspace,
-      run: () => openStyleReference({ type: 'style', theme: item.theme, name: item.name })
+      run: () => openStyleReference({ type: 'style', name: item.name })
     }))
   }
 
@@ -4807,7 +4835,7 @@
       const end = start + match[0].length
       if (position >= start && position <= end) {
         const name = styleNameFromTag(match[0])
-        if (name) return { type: 'style', theme: 'default_hightlight1', name }
+        if (name) return { type: 'style', name }
       }
     }
     return null
@@ -4919,7 +4947,7 @@
           asset: tag.startsWith('<sprite')
             ? { type: 'sprite', name: spriteNameFromAttrs(tag) }
             : /^<(?:style|stype)/.test(tag)
-            ? { type: 'style', theme: 'default_hightlight1', name: styleNameFromTag(tag) }
+            ? { type: 'style', name: styleNameFromTag(tag) }
             : null
         })
         index += tagMatch[0].length
@@ -5822,7 +5850,7 @@
     if (tag === 'i') return { className: 'rich-italic' }
     if (tag === 'size') return { className: 'rich-large' }
     if (tag === 'color') return { style: colorStyle(value), className: '' }
-    const config = styleConfig('default_hightlight1', value || activeTable?.style || '')
+    const config = styleConfig(value || activeTable?.style || '')
     if (config) return { style: styleEntryCss(config), className: '' }
     return { className: styleClass(value), style: '' }
   }
@@ -5858,24 +5886,29 @@
     return rules.filter(Boolean).join('; ')
   }
 
-  function styleConfig(theme, name) {
-    return state?.styles?.[theme]?.[name] || null
+  function styleConfig(name) {
+    return state?.styles?.[name] || null
   }
 
   function flattenStyles(styles) {
-    const items = []
-    for (const [theme, entries] of Object.entries(styles || {})) {
-      for (const [name, config] of Object.entries(entries || {})) {
-        items.push({
-          theme,
-          name,
-          config,
-          css: styleEntryCss(config),
-          text: `${name} sample`
-        })
-      }
-    }
-    return items
+    return Object.entries(styles || {}).map(([name, config]) => ({
+      name,
+      config,
+      css: styleEntryCss(config),
+      text: `${name} sample`
+    }))
+  }
+
+  function filterStyles(styles, search) {
+    const query = normalizeSearchText(search)
+    if (!query) return styles
+    return styles.filter((item) => normalizeSearchText(`${item.name} ${styleConfigText(item.config)}`).includes(query))
+  }
+
+  function selectStyle(name, record = true) {
+    if (!name || !state?.styles?.[name]) return
+    selectedStyleName = name
+    if (record) recordNavigationHistory({ tab: 'styles', style: name })
   }
 
   function collectStyleUsages(value) {
@@ -5890,7 +5923,7 @@
       const key = `${tag}:${name}`
       if (seen.has(key)) continue
       seen.add(key)
-      const config = tag === 'style' || tag === 'stype' ? styleConfig('default_hightlight1', name) : null
+      const config = tag === 'style' || tag === 'stype' ? styleConfig(name) : null
       usages.push({
         tag,
         name,
@@ -5900,7 +5933,7 @@
       })
     }
     if (activeTable?.style && !seen.has(`table:${activeTable.style}`)) {
-      const config = styleConfig('default_hightlight1', activeTable.style)
+      const config = styleConfig(activeTable.style)
       usages.push({
         tag: 'table default',
         name: activeTable.style,
@@ -5930,24 +5963,22 @@
     }
   }
 
-  function updateStyleEntry(theme, name, patch) {
+  function updateStyleEntry(name, patch) {
     const nextStyles = deepClone(state?.styles || {})
-    nextStyles[theme] ||= {}
-    nextStyles[theme][name] = normalizedStyleEntry({ ...nextStyles[theme][name], ...patch })
+    nextStyles[name] = normalizedStyleEntry({ ...nextStyles[name], ...patch })
     state = { ...state, styles: nextStyles }
-    selectedStyleTheme = theme
     selectedStyleName = name
     styleDirty = true
     styleVersion += 1
     productionTextPartsCache.clear()
   }
 
-  function toggleStyleFlag(theme, name, flag) {
-    const entry = normalizedStyleEntry(state?.styles?.[theme]?.[name])
+  function toggleStyleFlag(name, flag) {
+    const entry = normalizedStyleEntry(state?.styles?.[name])
     const parts = new Set(entry.style.split(',').map((item) => item.trim()).filter(Boolean))
     if (parts.has(flag)) parts.delete(flag)
     else parts.add(flag)
-    updateStyleEntry(theme, name, { style: [...parts].join(',') })
+    updateStyleEntry(name, { style: [...parts].join(',') })
   }
 
   function styleHasFlag(config, flag) {
@@ -5958,31 +5989,57 @@
     return /^#[0-9a-f]{6}$/i.test(value || '') ? value : '#ffffff'
   }
 
-  function createStyle() {
-    const theme = window.prompt('Theme', selectedStyleTheme || 'default_hightlight1')?.trim()
-    if (!theme) return
-    const name = window.prompt('Style name')?.trim()
-    if (!name) return
-    if (state?.styles?.[theme]?.[name]) {
-      window.alert(`Style "${theme}.${name}" already exists.`)
-      return
-    }
-    updateStyleEntry(theme, name, { color: '#9ce357' })
+  async function startCreatingStyle() {
+    if (!workspace || workspaceWritesLocked) return
+    creatingStyle = true
+    newStyleName = ''
+    await tick()
+    newStyleNameInput?.focus()
   }
 
-  function deleteStyle(theme, name) {
-    if (!window.confirm(`Delete style ${theme}.${name}?`)) return
+  function cancelCreatingStyle() {
+    creatingStyle = false
+    newStyleName = ''
+  }
+
+  function createStyle(event) {
+    event?.preventDefault()
+    const name = newStyleName.trim()
+    if (!name) return
+    if (state?.styles?.[name]) {
+      log = `Style "${name}" already exists.`
+      newStyleNameInput?.focus()
+      newStyleNameInput?.select()
+      return
+    }
+    updateStyleEntry(name, { color: '#9ce357' })
+    styleSearch = ''
+    creatingStyle = false
+    newStyleName = ''
+  }
+
+  function deleteStyle(name) {
+    if (!window.confirm(`Delete style ${name}?`)) return
+    const currentIndex = allStyles.findIndex((item) => item.name === name)
     const nextStyles = deepClone(state?.styles || {})
-    delete nextStyles[theme]?.[name]
-    if (nextStyles[theme] && !Object.keys(nextStyles[theme]).length) delete nextStyles[theme]
+    delete nextStyles[name]
     state = { ...state, styles: nextStyles }
-    if (selectedStyleTheme === theme && selectedStyleName === name) {
-      selectedStyleTheme = ''
-      selectedStyleName = ''
+    if (selectedStyleName === name) {
+      const remainingNames = Object.keys(nextStyles)
+      selectedStyleName = remainingNames[Math.min(Math.max(currentIndex, 0), remainingNames.length - 1)] || ''
     }
     styleDirty = true
     styleVersion += 1
     productionTextPartsCache.clear()
+  }
+
+  function discardStyleChanges() {
+    state = { ...state, styles: deepClone(savedStyles) }
+    styleDirty = false
+    styleVersion += 1
+    productionTextPartsCache.clear()
+    if (!state?.styles?.[selectedStyleName]) selectedStyleName = Object.keys(state?.styles || {})[0] || ''
+    log = 'Discarded unsaved style changes.'
   }
 
   async function saveStyles() {
@@ -5992,6 +6049,7 @@
       const backup = await invoke('save_styles', { path: workspace, styles: state?.styles || {} })
       const refreshed = await invoke('open_workspace', { path: workspace })
       state = { ...state, styles: refreshed.styles, validation: refreshed.validation }
+      savedStyles = deepClone(refreshed.styles || {})
       styleDirty = false
       styleVersion += 1
       productionTextPartsCache.clear()
@@ -6970,7 +7028,7 @@
     if (!edge) return ''
     if (edge.to?.type === 'csv') return `${edge.to.table}#${edge.to.key}`
     if (edge.to?.type === 'json') return `${edge.to.file}.${edge.to.path?.join('.')}`
-    if (edge.to?.type === 'style') return `${edge.to.theme}.${edge.to.style}`
+    if (edge.to?.type === 'style') return edge.to.style
     if (edge.to?.type === 'format') return edge.to.format
     if (edge.to?.type === 'placeholder') return edge.to.name
     return edge.raw_text
@@ -8782,6 +8840,122 @@
         </section>
       </div>
     </section>
+  {:else if tab === 'styles'}
+    <section class="panel asset-panel tool-panel style-data-panel">
+      <div class="tool-header">
+        <div>
+          <h1>Edit style data</h1>
+          <p>Manage the rich-text definitions that localization strings reuse.</p>
+        </div>
+        <div class="tool-primary-actions">
+          <span class="tool-status" class:warning={styleDirty}>{styleDirty ? 'Unsaved changes' : 'Saved'}</span>
+          <button class="primary" on:click={saveStyles} disabled={!styleDirty || !workspace || workspaceWritesLocked}>Save changes</button>
+        </div>
+      </div>
+      <div class="asset-layout style-data-layout">
+        <aside class="asset-sidebar style-data-sidebar" class:creating={creatingStyle}>
+          <div class="tool-section-heading">
+            <div><strong>Styles</strong><small>Definitions in style.json</small></div>
+            <div class="style-index-actions">
+              <span class="style-index-count">{filteredStyles.length}</span>
+              <button on:click={startCreatingStyle} disabled={creatingStyle || workspaceWritesLocked}>New style</button>
+            </div>
+          </div>
+          {#if creatingStyle}
+            <form class="style-create-row" on:submit={createStyle}>
+              <input bind:this={newStyleNameInput} aria-label="New style name" placeholder="Style name" bind:value={newStyleName} />
+              <div>
+                <button type="submit" class="primary" disabled={!newStyleName.trim()}>Add</button>
+                <button type="button" on:click={cancelCreatingStyle}>Cancel</button>
+              </div>
+            </form>
+          {/if}
+          <input bind:this={styleSearchInput} aria-label="Search style definitions" placeholder="Find a style" bind:value={styleSearch} />
+          <div class="asset-list style-index-list" role="listbox" aria-label="Style definitions" tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+            {#each filteredStyles as item}
+              <button data-arrow-item data-style-name={item.name} role="option" aria-selected={selectedStyleName === item.name} class:active={selectedStyleName === item.name} on:click={() => selectStyle(item.name)}>
+                <strong>{item.name}</strong>
+                <small>{styleConfigText(item.config)}</small>
+              </button>
+            {:else}
+              <div class="empty-row">{styleSearch ? 'No styles match this search.' : 'This workspace has no style definitions.'}</div>
+            {/each}
+          </div>
+        </aside>
+        <section class="asset-main style-data-main">
+          {#if selectedStyle}
+            <div class="tool-work-heading">
+              <div>
+                <strong>{selectedStyle.name}</strong>
+                <small>{styleConfigText(selectedStyle.config)}</small>
+              </div>
+              <details class="tool-overflow" data-dropdown on:toggle={handleDropdownToggle}>
+                <summary>Advanced</summary>
+                <div>
+                  <button on:click={discardStyleChanges} disabled={!styleDirty}>Discard unsaved changes</button>
+                  <button class="danger" on:click={() => deleteStyle(selectedStyle.name)} disabled={workspaceWritesLocked}>Delete style</button>
+                </div>
+              </details>
+            </div>
+            <div class="style-definition-editor">
+              <section class="style-definition-preview" aria-label={`Preview ${selectedStyle.name}`}>
+                <div>
+                  <strong>Live preview</strong>
+                  <small>Rendered from the current unsaved definition</small>
+                </div>
+                <p><span>Plain text before</span><b style={selectedStyle.css}>{selectedStyle.name} styled text</b><span>plain text after</span></p>
+              </section>
+
+              <div class="style-definition-fields">
+                <label>
+                  <span>Color</span>
+                  <div class="style-color-inputs">
+                    <input type="color" aria-label={`Choose color for ${selectedStyle.name}`} value={colorInputValue(selectedStyle.config.color)} on:input={(event) => updateStyleEntry(selectedStyle.name, { color: event.currentTarget.value })} />
+                    <input aria-label={`Color value for ${selectedStyle.name}`} value={selectedStyle.config.color || ''} placeholder="#9ce357" spellcheck="false" on:input={(event) => updateStyleEntry(selectedStyle.name, { color: event.currentTarget.value })} />
+                  </div>
+                  <small>CSS color used by the rich-text renderer.</small>
+                </label>
+                <label>
+                  <span>Size</span>
+                  <input value={selectedStyle.config.size || ''} placeholder="100 or 120%" inputmode="decimal" on:input={(event) => updateStyleEntry(selectedStyle.name, { size: event.currentTarget.value })} />
+                  <small>Plain numbers are treated as percentages.</small>
+                </label>
+                <label>
+                  <span>Font style flags</span>
+                  <input value={selectedStyle.config.style || ''} placeholder="bold,italic" spellcheck="false" on:input={(event) => updateStyleEntry(selectedStyle.name, { style: event.currentTarget.value })} />
+                  <div class="style-toggle-row" aria-label="Common font style flags">
+                    <button type="button" class:active={styleHasFlag(selectedStyle.config, 'bold')} aria-label={`Toggle bold for ${selectedStyle.name}`} aria-pressed={styleHasFlag(selectedStyle.config, 'bold')} on:click={() => toggleStyleFlag(selectedStyle.name, 'bold')}><strong aria-hidden="true">B</strong><span>Bold</span></button>
+                    <button type="button" class:active={styleHasFlag(selectedStyle.config, 'italic')} aria-label={`Toggle italic for ${selectedStyle.name}`} aria-pressed={styleHasFlag(selectedStyle.config, 'italic')} on:click={() => toggleStyleFlag(selectedStyle.name, 'italic')}><em aria-hidden="true">I</em><span>Italic</span></button>
+                  </div>
+                </label>
+              </div>
+
+              <div class="style-markup-fields">
+                <label>
+                  <span>Opening markup</span>
+                  <textarea rows="3" value={selectedStyle.config.start || ''} placeholder="Optional custom opening output" spellcheck="false" on:input={(event) => updateStyleEntry(selectedStyle.name, { start: event.currentTarget.value })}></textarea>
+                </label>
+                <label>
+                  <span>Closing markup</span>
+                  <textarea rows="3" value={selectedStyle.config.end || ''} placeholder="Optional custom closing output" spellcheck="false" on:input={(event) => updateStyleEntry(selectedStyle.name, { end: event.currentTarget.value })}></textarea>
+                </label>
+              </div>
+
+              <div class="style-definition-summary">
+                <strong>Definition</strong>
+                <code>{styleConfigText(selectedStyle.config)}</code>
+              </div>
+            </div>
+          {:else}
+            <div class="empty-state">
+              <strong>{allStyles.length ? 'Choose a style definition' : 'No styles configured'}</strong>
+              <p>{allStyles.length ? 'Select a style from the left to preview and edit its data.' : 'Create a style to add the first rich-text definition to style.json.'}</p>
+              {#if !allStyles.length}<button class="primary" on:click={startCreatingStyle} disabled={workspaceWritesLocked}>New style</button>{/if}
+            </div>
+          {/if}
+        </section>
+      </div>
+    </section>
   {:else if tab === 'sprites'}
     <section class="panel asset-panel tool-panel sprite-tool-panel">
       <div class="tool-header">
@@ -9100,10 +9274,6 @@
             <strong>Aliases</strong>
             <small>Fast reference shortcuts</small>
           </button>
-          <button class:active={settingsCategory === 'styles'} aria-current={settingsCategory === 'styles' ? 'page' : undefined} on:click={() => settingsCategory = 'styles'}>
-            <strong>Styles</strong>
-            <small>Game rich-text style definitions</small>
-          </button>
           <span class="settings-group-label">Interface</span>
           <button class:active={settingsCategory === 'appearance'} aria-current={settingsCategory === 'appearance' ? 'page' : undefined} on:click={() => settingsCategory = 'appearance'}>
             <strong>Appearance</strong>
@@ -9410,55 +9580,6 @@
                 <span>Changing the theme applies immediately.</span>
               </div>
             </div>
-          {:else}
-            <div class="settings-section styles-settings-section">
-              <div class="settings-section-head">
-                <div>
-                  <h3>Styles</h3>
-                  <p>Edit style definitions from `style.json`.</p>
-                </div>
-                <div class="row-actions">
-                  <button on:click={createStyle} disabled={!workspace || workspaceWritesLocked}>New style</button>
-                  <button class="primary" on:click={saveStyles} disabled={!styleDirty || !workspace || workspaceWritesLocked}>Save styles</button>
-                </div>
-              </div>
-              {#if allStyles.length}
-                <div class="style-catalog">
-                  {#each allStyles as item}
-                    <article class="style-card" class:selected={selectedStyleTheme === item.theme && selectedStyleName === item.name} data-style-theme={item.theme} data-style-name={item.name}>
-                      <div>
-                        <strong>{item.name}</strong>
-                        <span>{item.theme}</span>
-                      </div>
-                      <p class="style-sample"><span>plain text before</span><b style={item.css}>{item.name} styled text</b><span>plain text after</span></p>
-                      <div class="style-controls">
-                        <label>
-                          <span>Color</span>
-                          <input type="color" value={colorInputValue(item.config.color)} on:input={(event) => updateStyleEntry(item.theme, item.name, { color: event.currentTarget.value })} />
-                        </label>
-                        <label>
-                          <span>Size</span>
-                          <input type="number" min="40" max="400" value={item.config.size || ''} placeholder="100" on:input={(event) => updateStyleEntry(item.theme, item.name, { size: event.currentTarget.value })} />
-                        </label>
-                        <div class="style-toggle-row">
-                          <button class:active={styleHasFlag(item.config, 'bold')} aria-label={`Toggle bold for ${item.name}`} aria-pressed={styleHasFlag(item.config, 'bold')} on:click={() => toggleStyleFlag(item.theme, item.name, 'bold')}><strong aria-hidden="true">B</strong></button>
-                          <button class:active={styleHasFlag(item.config, 'italic')} aria-label={`Toggle italic for ${item.name}`} aria-pressed={styleHasFlag(item.config, 'italic')} on:click={() => toggleStyleFlag(item.theme, item.name, 'italic')}><em aria-hidden="true">I</em></button>
-                        </div>
-                      </div>
-                      <div class="style-card-actions">
-                        <code>{styleConfigText(item.config)}</code>
-                        <button class="danger" on:click={() => deleteStyle(item.theme, item.name)} disabled={workspaceWritesLocked}>Delete</button>
-                      </div>
-                    </article>
-                  {/each}
-                </div>
-              {:else}
-                <div class="empty-state">
-                  <strong>No styles loaded</strong>
-                  <p>Open a workspace with `style.json` to inspect style samples.</p>
-                </div>
-              {/if}
-            </div>
           {/if}
         </section>
       </div>
@@ -9487,7 +9608,7 @@
               </div>
               <div class="style-reference-list">
                 {#each rowStyleUsages as item}
-                  <button class="style-reference-pill" on:click={() => openStyleReference({ type: 'style', theme: 'default_hightlight1', name: item.name })}>
+                  <button class="style-reference-pill" on:click={() => openStyleReference({ type: 'style', name: item.name })}>
                     <span>{item.name}</span>
                     <small>{item.tag}</small>
                   </button>

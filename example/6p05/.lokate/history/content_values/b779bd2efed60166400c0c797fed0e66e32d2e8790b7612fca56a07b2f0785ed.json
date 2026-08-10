@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "questlocalize",
+  "table_hash": "b779bd2efed60166400c0c797fed0e66e32d2e8790b7612fca56a07b2f0785ed",
+  "rows": {
+    "questlocalize#key:add_conceal_x_times": {
+      "table": "questlocalize",
+      "key": "add_conceal_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:add_conceal_x_times",
+      "cells": {
+        "format": "[:[quest_translator#add_conceal_x_times]::[keyword_custom#quest_progress]::[keyword_custom#conceal]:]"
+      }
+    },
+    "questlocalize#key:add_medicine_x_times": {
+      "table": "questlocalize",
+      "key": "add_medicine_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:add_medicine_x_times",
+      "cells": {
+        "format": "[:[quest_translator#add_medicine_x_times]::[keyword_custom#quest_progress]::[keyword_custom#celestial_medicine]:]"
+      }
+    },
+    "questlocalize#key:add_safeguard_x_times": {
+      "table": "questlocalize",
+      "key": "add_safeguard_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:add_safeguard_x_times",
+      "cells": {
+        "format": "[:[quest_translator#add_safeguard_x_times]::[keyword_custom#safeguard]::[keyword_custom#quest_progress]:]"
+      }
+    },
+    "questlocalize#key:add_x_card": {
+      "table": "questlocalize",
+      "key": "add_x_card",
+      "id": "",
+      "entry_uid": "questlocalize#key:add_x_card",
+      "cells": {
+        "format": "[quest_translator#add_x_card]"
+      }
+    },
+    "questlocalize#key:battle_win_streak": {
+      "table": "questlocalize",
+      "key": "battle_win_streak",
+      "id": "",
+      "entry_uid": "questlocalize#key:battle_win_streak",
+      "cells": {
+        "format": "[quest_translator#battle_win_streak]"
+      }
+    },
+    "questlocalize#key:buy_x_units": {
+      "table": "questlocalize",
+      "key": "buy_x_units",
+      "id": "",
+      "entry_uid": "questlocalize#key:buy_x_units",
+      "cells": {
+        "format": "[quest_translator#buy_x_units]"
+      }
+    },
+    "questlocalize#key:cast_medicine_x_times": {
+      "table": "questlocalize",
+      "key": "cast_medicine_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:cast_medicine_x_times",
+      "cells": {
+        "format": "[:[quest_translator#cast_medicine_x_times]::[keyword_custom#quest_progress]::[keyword_custom#celestial_medicine]:]"
+      }
+    },
+    "questlocalize#key:consume_x_unit_from_tavern": {
+      "table": "questlocalize",
+      "key": "consume_x_unit_from_tavern",
+      "id": "",
+      "entry_uid": "questlocalize#key:consume_x_unit_from_tavern",
+      "cells": {
+        "format": "[:[quest_translator#consume_x_unit_from_tavern]::[keyword_custom#number]::[keyword_custom#sanctum]:]"
+      }
+    },
+    "questlocalize#key:deal_damage_without_attack_x_times": {
+      "table": "questlocalize",
+      "key": "deal_damage_without_attack_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:deal_damage_without_attack_x_times",
+      "cells": {
+        "format": "[:[quest_translator#deal_damage_without_attack_x_times]::[keyword_custom#quest_progress]:]"
+      }
+    },
+    "questlocalize#key:deal_x_damage": {
+      "table": "questlocalize",
+      "key": "deal_x_damage",
+      "id": "",
+      "entry_uid": "questlocalize#key:deal_x_damage",
+      "cells": {
+        "format": "[quest_translator#deal_x_damage]"
+      }
+    },
+    "questlocalize#key:deploy_babylon_unit": {
+      "table": "questlocalize",
+      "key": "deploy_babylon_unit",
+      "id": "",
+      "entry_uid": "questlocalize#key:deploy_babylon_unit",
+      "cells": {
+        "format": "[quest_translator#deploy_babylon_unit]"
+      }
+    },
+    "questlocalize#key:deploy_x_units_in_single_turn": {
+      "table": "questlocalize",
+      "key": "deploy_x_units_in_single_turn",
+      "id": "",
+      "entry_uid": "questlocalize#key:deploy_x_units_in_single_turn",
+      "cells": {
+        "format": "[:[quest_translator#deploy_x_units_in_single_turn]::[keyword_custom#quest_progress]:]"
+      }
+    },
+    "questlocalize#key:enhance_medicine_to_x_stat": {
+      "table": "questlocalize",
+      "key": "enhance_medicine_to_x_stat",
+      "id": "",
+      "entry_uid": "questlocalize#key:enhance_medicine_to_x_stat",
+      "cells": {
+        "format": "[:[quest_translator#enhance_medicine_to_x_stat]::[keyword_custom#celestial_medicine]::[keyword_custom#quest_progress]::[keyword_custom#quest_progress]:]"
+      }
+    },
+    "questlocalize#key:enhance_tavern_unit_to_x_highest_stat": {
+      "table": "questlocalize",
+      "key": "enhance_tavern_unit_to_x_highest_stat",
+      "id": "",
+      "entry_uid": "questlocalize#key:enhance_tavern_unit_to_x_highest_stat",
+      "cells": {
+        "format": "[:[quest_translator#enhance_tavern_unit_to_x_highest_stat]::[keyword_custom#sanctum]::[keyword_custom#number]:]"
+      }
+    },
+    "questlocalize#key:enhance_unit_to_x_highest_stat": {
+      "table": "questlocalize",
+      "key": "enhance_unit_to_x_highest_stat",
+      "id": "",
+      "entry_uid": "questlocalize#key:enhance_unit_to_x_highest_stat",
+      "cells": {
+        "format": "[quest_translator#enhance_unit_to_x_highest_stat]"
+      }
+    },
+    "questlocalize#key:get_unit_not_from_buy_quest_x_times": {
+      "table": "questlocalize",
+      "key": "get_unit_not_from_buy_quest_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:get_unit_not_from_buy_quest_x_times",
+      "cells": {
+        "format": "[quest_translator#get_unit_not_from_buy_quest_x_times]"
+      }
+    },
+    "questlocalize#key:give_x_stat_to_allies": {
+      "table": "questlocalize",
+      "key": "give_x_stat_to_allies",
+      "id": "",
+      "entry_uid": "questlocalize#key:give_x_stat_to_allies",
+      "cells": {
+        "format": "[quest_translator#give_x_stat_to_allies]"
+      }
+    },
+    "questlocalize#key:hachiman_strike": {
+      "table": "questlocalize",
+      "key": "hachiman_strike",
+      "id": "",
+      "entry_uid": "questlocalize#key:hachiman_strike",
+      "cells": {
+        "format": "[quest_translator#hachiman_strike]"
+      }
+    },
+    "questlocalize#key:kill_x_enemy_unit": {
+      "table": "questlocalize",
+      "key": "kill_x_enemy_unit",
+      "id": "",
+      "entry_uid": "questlocalize#key:kill_x_enemy_unit",
+      "cells": {
+        "format": "[:[quest_translator#kill_x_enemy_unit]::[keyword_custom#quest_progress]:]"
+      }
+    },
+    "questlocalize#key:loki_transformation": {
+      "table": "questlocalize",
+      "key": "loki_transformation",
+      "id": "",
+      "entry_uid": "questlocalize#key:loki_transformation",
+      "cells": {
+        "format": "[quest_translator#loki_transformation]"
+      }
+    },
+    "questlocalize#key:permanent_income_reach_x": {
+      "table": "questlocalize",
+      "key": "permanent_income_reach_x",
+      "id": "",
+      "entry_uid": "questlocalize#key:permanent_income_reach_x",
+      "cells": {
+        "format": "[:[quest_translator#permanent_income_reach_x]::[keyword_custom#income]::[keyword_custom#quest_progress]:]"
+      }
+    },
+    "questlocalize#key:play_x_normal_or_ranked_games": {
+      "table": "questlocalize",
+      "key": "play_x_normal_or_ranked_games",
+      "id": "",
+      "entry_uid": "questlocalize#key:play_x_normal_or_ranked_games",
+      "cells": {
+        "format": "[quest_translator#play_x_normal_or_ranked_games]"
+      }
+    },
+    "questlocalize#key:promotion_reward_used": {
+      "table": "questlocalize",
+      "key": "promotion_reward_used",
+      "id": "",
+      "entry_uid": "questlocalize#key:promotion_reward_used",
+      "cells": {
+        "format": "[quest_translator#use_spell_x_times]"
+      }
+    },
+    "questlocalize#key:rank_up_x_units": {
+      "table": "questlocalize",
+      "key": "rank_up_x_units",
+      "id": "",
+      "entry_uid": "questlocalize#key:rank_up_x_units",
+      "cells": {
+        "format": "[quest_translator#rank_up_x_units]"
+      }
+    },
+    "questlocalize#key:reborn_x_times": {
+      "table": "questlocalize",
+      "key": "reborn_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:reborn_x_times",
+      "cells": {
+        "format": "[:[quest_translator#reborn_x_times]::[keyword_custom#quest_progress]::[keyword_custom#reborn]:]"
+      }
+    },
+    "questlocalize#key:refresh_sanctum": {
+      "table": "questlocalize",
+      "key": "refresh_sanctum",
+      "id": "",
+      "entry_uid": "questlocalize#key:refresh_sanctum",
+      "cells": {
+        "format": "[:[quest_translator#refresh_sanctum]::[keyword_custom#refresh]::[keyword_custom#sanctum]::[keyword_custom#quest_progress]:]"
+      }
+    },
+    "questlocalize#key:spread_sonnimne_passive": {
+      "table": "questlocalize",
+      "key": "spread_sonnimne_passive",
+      "id": "",
+      "entry_uid": "questlocalize#key:spread_sonnimne_passive",
+      "cells": {
+        "format": "[quest_translator#spread_sonnimne_passive]"
+      }
+    },
+    "questlocalize#key:summon_by_id": {
+      "table": "questlocalize",
+      "key": "summon_by_id",
+      "id": "",
+      "entry_uid": "questlocalize#key:summon_by_id",
+      "cells": {
+        "format": "[quest_translator#summon_by_id]"
+      }
+    },
+    "questlocalize#key:summon_from_hand_x_times": {
+      "table": "questlocalize",
+      "key": "summon_from_hand_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:summon_from_hand_x_times",
+      "cells": {
+        "format": "[quest_translator#summon_from_hand_x_times]"
+      }
+    },
+    "questlocalize#key:summon_hand_unit_with_at_least_x_stat": {
+      "table": "questlocalize",
+      "key": "summon_hand_unit_with_at_least_x_stat",
+      "id": "",
+      "entry_uid": "questlocalize#key:summon_hand_unit_with_at_least_x_stat",
+      "cells": {
+        "format": "[quest_translator#summon_hand_unit_with_at_least_x_stat]"
+      }
+    },
+    "questlocalize#key:summon_x": {
+      "table": "questlocalize",
+      "key": "summon_x",
+      "id": "",
+      "entry_uid": "questlocalize#key:summon_x",
+      "cells": {
+        "format": "[quest_translator#summon_x]"
+      }
+    },
+    "questlocalize#key:survival_x_game": {
+      "table": "questlocalize",
+      "key": "survival_x_game",
+      "id": "",
+      "entry_uid": "questlocalize#key:survival_x_game",
+      "cells": {
+        "format": "[quest_translator#survival_x_game]"
+      }
+    },
+    "questlocalize#key:transform_wukong": {
+      "table": "questlocalize",
+      "key": "transform_wukong",
+      "id": "",
+      "entry_uid": "questlocalize#key:transform_wukong",
+      "cells": {
+        "format": "[quest_translator#transform_wukong]"
+      }
+    },
+    "questlocalize#key:trigger_demise_by_id": {
+      "table": "questlocalize",
+      "key": "trigger_demise_by_id",
+      "id": "",
+      "entry_uid": "questlocalize#key:trigger_demise_by_id",
+      "cells": {
+        "format": "[:[quest_translator#trigger_demise_by_id]::[keyword_custom#param1]::[keyword_custom#demise]::[keyword_custom#param2]:]"
+      }
+    },
+    "questlocalize#key:trigger_demise_x_times": {
+      "table": "questlocalize",
+      "key": "trigger_demise_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:trigger_demise_x_times",
+      "cells": {
+        "format": "[:[quest_translator#trigger_keyword_x_times]::[keyword_custom#demise]::[keyword_custom#quest_progress]:] "
+      }
+    },
+    "questlocalize#key:trigger_deploy_x_times": {
+      "table": "questlocalize",
+      "key": "trigger_deploy_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:trigger_deploy_x_times",
+      "cells": {
+        "format": "[:[quest_translator#trigger_keyword_x_times]::[keyword_custom#deploy]::[keyword_custom#quest_progress]:] "
+      }
+    },
+    "questlocalize#key:trigger_end_turn_x_times": {
+      "table": "questlocalize",
+      "key": "trigger_end_turn_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:trigger_end_turn_x_times",
+      "cells": {
+        "format": "[:[quest_translator#trigger_end_turn_x_times]::[keyword_custom#end_turn]::[keyword_custom#quest_progress]:]"
+      }
+    },
+    "questlocalize#key:trigger_lethal_x_times": {
+      "table": "questlocalize",
+      "key": "trigger_lethal_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:trigger_lethal_x_times",
+      "cells": {
+        "format": "[:[quest_translator#trigger_lethal_x_times]::[keyword_custom#quest_progress]::[keyword_custom#lethal]:]"
+      }
+    },
+    "questlocalize#key:trigger_slay_x_times": {
+      "table": "questlocalize",
+      "key": "trigger_slay_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:trigger_slay_x_times",
+      "cells": {
+        "format": "[:[quest_translator#trigger_slay_x_times]::[keyword_custom#slay]::[keyword_custom#quest_progress]:]"
+      }
+    },
+    "questlocalize#key:trigger_unit_passive": {
+      "table": "questlocalize",
+      "key": "trigger_unit_passive",
+      "id": "",
+      "entry_uid": "questlocalize#key:trigger_unit_passive",
+      "cells": {
+        "format": "[quest_translator#trigger_unit_passive]"
+      }
+    },
+    "questlocalize#key:upgrade_tavern_x_times": {
+      "table": "questlocalize",
+      "key": "upgrade_tavern_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:upgrade_tavern_x_times",
+      "cells": {
+        "format": "[:[quest_translator#upgrade_tavern_x_times]::[keyword_custom#sanctum]::[keyword_custom#quest_progress]:]"
+      }
+    },
+    "questlocalize#key:use_sanctum_spell_x_times": {
+      "table": "questlocalize",
+      "key": "use_sanctum_spell_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:use_sanctum_spell_x_times",
+      "cells": {
+        "format": "[quest_translator#use_sanctum_spell_x_times]"
+      }
+    },
+    "questlocalize#key:use_tavern_spell_x_times": {
+      "table": "questlocalize",
+      "key": "use_tavern_spell_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:use_tavern_spell_x_times",
+      "cells": {
+        "format": "[:[quest_translator#use_tavern_spell_x_times]::[keyword_custom#quest_progress]::[keyword_custom#sanctum_spell]:]"
+      }
+    },
+    "questlocalize#key:victory_x_game": {
+      "table": "questlocalize",
+      "key": "victory_x_game",
+      "id": "",
+      "entry_uid": "questlocalize#key:victory_x_game",
+      "cells": {
+        "format": "[quest_translator#victory_x_game]"
+      }
+    },
+    "questlocalize#key:win_battle_with_3_realms_x_times": {
+      "table": "questlocalize",
+      "key": "win_battle_with_3_realms_x_times",
+      "id": "",
+      "entry_uid": "questlocalize#key:win_battle_with_3_realms_x_times",
+      "cells": {
+        "format": "[quest_translator#win_battle_with_3_realms_x_times]"
+      }
+    },
+    "questlocalize#key:win_x_battle": {
+      "table": "questlocalize",
+      "key": "win_x_battle",
+      "id": "",
+      "entry_uid": "questlocalize#key:win_x_battle",
+      "cells": {
+        "format": "[quest_translator#win_x_battle]"
+      }
+    },
+    "questlocalize#key:yggdrasil_self_damage": {
+      "table": "questlocalize",
+      "key": "yggdrasil_self_damage",
+      "id": "",
+      "entry_uid": "questlocalize#key:yggdrasil_self_damage",
+      "cells": {
+        "format": "[quest_translator#yggdrasil_self_damage]"
+      }
+    }
+  }
+}

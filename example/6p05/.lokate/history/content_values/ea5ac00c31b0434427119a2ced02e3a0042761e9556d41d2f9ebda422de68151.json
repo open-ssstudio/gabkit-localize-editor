@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "realm",
+  "table_hash": "ea5ac00c31b0434427119a2ced02e3a0042761e9556d41d2f9ebda422de68151",
+  "rows": {
+    "realm#key:babylon": {
+      "table": "realm",
+      "key": "babylon",
+      "id": "",
+      "entry_uid": "realm#key:babylon",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_niles><color=#D46C17>Babylon</color>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_niles><color=#D46C17>Babylon</color>",
+        "English(en)": "<sprite name=icon_niles><color=#D46C17>Babylon</color>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_niles><color=#D46C17>Babylon</color>"
+      }
+    },
+    "realm#key:daewon": {
+      "table": "realm",
+      "key": "daewon",
+      "id": "",
+      "entry_uid": "realm#key:daewon",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_niles><color=#D46C17>Daewon</color>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_niles><color=#D46C17>Daewon</color>",
+        "English(en)": "<sprite name=icon_niles><color=#D46C17>Daewon</color>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_niles><color=#D46C17>Daewon</color>"
+      }
+    },
+    "realm#key:kami": {
+      "table": "realm",
+      "key": "kami",
+      "id": "",
+      "entry_uid": "realm#key:kami",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_niles><color=#D46C17>Kami</color>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_niles><color=#D46C17>Kami</color>",
+        "English(en)": "<sprite name=icon_niles><color=#D46C17>Kami</color>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_niles><color=#D46C17>Kami</color>"
+      }
+    },
+    "realm#key:niles": {
+      "table": "realm",
+      "key": "niles",
+      "id": "",
+      "entry_uid": "realm#key:niles",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_niles><color=#D46C17>Niles</color>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_niles><color=#D46C17>Niles</color>",
+        "English(en)": "<sprite name=icon_niles><color=#D46C17>Niles</color>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_niles><color=#D46C17>Niles</color>"
+      }
+    },
+    "realm#key:olympus": {
+      "table": "realm",
+      "key": "olympus",
+      "id": "",
+      "entry_uid": "realm#key:olympus",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_niles><color=#D46C17>Olympus</color>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_niles><color=#D46C17>Olympus</color>",
+        "English(en)": "<sprite name=icon_niles><color=#D46C17>Olympus</color>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_niles><color=#D46C17>Olympus</color>"
+      }
+    },
+    "realm#key:shenzhou": {
+      "table": "realm",
+      "key": "shenzhou",
+      "id": "",
+      "entry_uid": "realm#key:shenzhou",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_niles><color=#D46C17>Shenzhou</color>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_niles><color=#D46C17>Shenzhou</color>",
+        "English(en)": "<sprite name=icon_niles><color=#D46C17>Shenzhou</color>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_niles><color=#D46C17>Shenzhou</color>"
+      }
+    },
+    "realm#key:yggdrasil": {
+      "table": "realm",
+      "key": "yggdrasil",
+      "id": "",
+      "entry_uid": "realm#key:yggdrasil",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_niles><color=#D46C17>Yggdrasil</color>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_niles><color=#D46C17>Yggdrasil</color>",
+        "English(en)": "<sprite name=icon_niles><color=#D46C17>Yggdrasil</color>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_niles><color=#D46C17>Yggdrasil</color>"
+      }
+    }
+  }
+}

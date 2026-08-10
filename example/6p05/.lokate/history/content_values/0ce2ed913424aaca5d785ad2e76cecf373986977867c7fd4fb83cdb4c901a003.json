@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "realmlocalize",
+  "table_hash": "0ce2ed913424aaca5d785ad2e76cecf373986977867c7fd4fb83cdb4c901a003",
+  "rows": {
+    "realmlocalize#key:babylon": {
+      "table": "realmlocalize",
+      "key": "babylon",
+      "id": "",
+      "entry_uid": "realmlocalize#key:babylon",
+      "cells": {
+        "format": "[realm_translator#babylon]"
+      }
+    },
+    "realmlocalize#key:babylon_icon": {
+      "table": "realmlocalize",
+      "key": "babylon_icon",
+      "id": "",
+      "entry_uid": "realmlocalize#key:babylon_icon",
+      "cells": {
+        "format": "[:[keyword_custom#realm_kw]::[icon#babylon]::[realm_translator#babylon]:]\t"
+      }
+    },
+    "realmlocalize#key:daehan": {
+      "table": "realmlocalize",
+      "key": "daehan",
+      "id": "",
+      "entry_uid": "realmlocalize#key:daehan",
+      "cells": {
+        "format": "[realm_translator#daehan]"
+      }
+    },
+    "realmlocalize#key:daehan_icon": {
+      "table": "realmlocalize",
+      "key": "daehan_icon",
+      "id": "",
+      "entry_uid": "realmlocalize#key:daehan_icon",
+      "cells": {
+        "format": "[:[keyword_custom#realm_kw]::[icon#daehan]::[realm_translator#daehan]:]\t"
+      }
+    },
+    "realmlocalize#key:kami": {
+      "table": "realmlocalize",
+      "key": "kami",
+      "id": "",
+      "entry_uid": "realmlocalize#key:kami",
+      "cells": {
+        "format": "[realm_translator#kami]"
+      }
+    },
+    "realmlocalize#key:kami_icon": {
+      "table": "realmlocalize",
+      "key": "kami_icon",
+      "id": "",
+      "entry_uid": "realmlocalize#key:kami_icon",
+      "cells": {
+        "format": "[:[keyword_custom#realm_kw]::[icon#kami]::[realm_translator#kami]:]\t"
+      }
+    },
+    "realmlocalize#key:neutral": {
+      "table": "realmlocalize",
+      "key": "neutral",
+      "id": "",
+      "entry_uid": "realmlocalize#key:neutral",
+      "cells": {
+        "format": "[realm_translator#neutral]"
+      }
+    },
+    "realmlocalize#key:neutral_icon": {
+      "table": "realmlocalize",
+      "key": "neutral_icon",
+      "id": "",
+      "entry_uid": "realmlocalize#key:neutral_icon",
+      "cells": {
+        "format": "[:[keyword_custom#realm_kw]::[icon#daehan]::[realm_translator#neutral]:]"
+      }
+    },
+    "realmlocalize#key:niles": {
+      "table": "realmlocalize",
+      "key": "niles",
+      "id": "",
+      "entry_uid": "realmlocalize#key:niles",
+      "cells": {
+        "format": "[realm_translator#niles]"
+      }
+    },
+    "realmlocalize#key:niles_icon": {
+      "table": "realmlocalize",
+      "key": "niles_icon",
+      "id": "",
+      "entry_uid": "realmlocalize#key:niles_icon",
+      "cells": {
+        "format": "[:[keyword_custom#realm_kw]::[icon#niles]::[realm_translator#niles]:]"
+      }
+    },
+    "realmlocalize#key:olympus": {
+      "table": "realmlocalize",
+      "key": "olympus",
+      "id": "",
+      "entry_uid": "realmlocalize#key:olympus",
+      "cells": {
+        "format": "[realm_translator#olympus]"
+      }
+    },
+    "realmlocalize#key:olympus_icon": {
+      "table": "realmlocalize",
+      "key": "olympus_icon",
+      "id": "",
+      "entry_uid": "realmlocalize#key:olympus_icon",
+      "cells": {
+        "format": "[:[keyword_custom#realm_kw]::[icon#olympus]::[realm_translator#olympus]:]\t"
+      }
+    },
+    "realmlocalize#key:shenzhou": {
+      "table": "realmlocalize",
+      "key": "shenzhou",
+      "id": "",
+      "entry_uid": "realmlocalize#key:shenzhou",
+      "cells": {
+        "format": "[realm_translator#shenzhou]"
+      }
+    },
+    "realmlocalize#key:shenzhou_icon": {
+      "table": "realmlocalize",
+      "key": "shenzhou_icon",
+      "id": "",
+      "entry_uid": "realmlocalize#key:shenzhou_icon",
+      "cells": {
+        "format": "[:[keyword_custom#realm_kw]::[icon#shenzhou]::[realm_translator#shenzhou]:]\t"
+      }
+    },
+    "realmlocalize#key:yggdrasil": {
+      "table": "realmlocalize",
+      "key": "yggdrasil",
+      "id": "",
+      "entry_uid": "realmlocalize#key:yggdrasil",
+      "cells": {
+        "format": "[realm_translator#yggdrasil]"
+      }
+    },
+    "realmlocalize#key:yggdrasil_icon": {
+      "table": "realmlocalize",
+      "key": "yggdrasil_icon",
+      "id": "",
+      "entry_uid": "realmlocalize#key:yggdrasil_icon",
+      "cells": {
+        "format": "[:[keyword_custom#realm_kw]::[icon#yggdrasil]::[realm_translator#yggdrasil]:]\t"
+      }
+    }
+  }
+}
