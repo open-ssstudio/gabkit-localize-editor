@@ -1,0 +1,14 @@
+[
+  {
+    "key": "basics",
+    "path": "translator/BasicsTranslator.csv",
+    "output": "final/BasicsLocalize.csv",
+    "istranslator": true
+  },
+  {
+    "key": "plants",
+    "path": "translator/PlantsTranslator.csv",
+    "output": "final/PlantsLocalize.csv",
+    "istranslator": true
+  }
+]

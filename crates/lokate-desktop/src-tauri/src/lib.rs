@@ -3,6 +3,7 @@ use lokate_core::{
     build_ai_context_with_tokens as core_build_ai_context_with_tokens, build_changes_summary,
     build_content_index, build_reference_report_with_tokens, content_index_path,
     create_format_row as core_create_format_row, create_release as core_create_release,
+    create_starter_workspace as core_create_starter_workspace,
     create_translator_row as core_create_translator_row, delete_row as core_delete_row,
     duplicate_row as core_duplicate_row, ensure_content_baseline, entry_uid_for_table,
     export_package as core_export_package, fingerprint_files,
@@ -52,6 +53,11 @@ struct OpenWorkspaceResult {
     tables: Vec<TableSummary>,
     styles: BTreeMap<String, StyleEntry>,
     validation: DiagnosticReport,
+}
+
+#[derive(Debug, Serialize)]
+struct CreateStarterWorkspaceResult {
+    path: String,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -1844,6 +1850,18 @@ fn perf_log_token_stats(token_cache: &TextTokenCache) {
         eprintln!("lokate_perf tokens.unique {}", stats.unique_texts);
         eprintln!("lokate_perf tokens.locations {}", stats.locations);
     }
+}
+
+#[tauri::command]
+fn create_starter_workspace(
+    parent: String,
+    name: String,
+) -> Result<CreateStarterWorkspaceResult, String> {
+    let result =
+        core_create_starter_workspace(Path::new(&parent), &name).map_err(|err| err.to_string())?;
+    Ok(CreateStarterWorkspaceResult {
+        path: result.path.display().to_string(),
+    })
 }
 
 #[tauri::command]
@@ -3749,6 +3767,7 @@ pub fn run() {
         .manage(WorkspaceSessionStore::default())
         .manage(CodexAppServerState::default())
         .invoke_handler(tauri::generate_handler![
+            create_starter_workspace,
             open_workspace,
             validate_workspace,
             list_rows,
@@ -3822,6 +3841,29 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running Lokate");
+}
+
+#[cfg(test)]
+mod starter_workspace_tests {
+    use super::*;
+
+    #[test]
+    fn command_creates_a_loadable_workspace_and_stable_path_result() {
+        let parent = tempfile::tempdir().unwrap();
+        let result = create_starter_workspace(
+            parent.path().display().to_string(),
+            "starter-command-test".to_string(),
+        )
+        .unwrap();
+
+        let root = PathBuf::from(&result.path);
+        assert!(root.join("language.json").is_file());
+        assert!(root.join("translator/BasicsTranslator.csv").is_file());
+        assert!(Workspace::load(root).is_ok());
+
+        let value = serde_json::to_value(result).unwrap();
+        assert!(value["path"].as_str().is_some_and(|path| !path.is_empty()));
+    }
 }
 
 #[cfg(test)]

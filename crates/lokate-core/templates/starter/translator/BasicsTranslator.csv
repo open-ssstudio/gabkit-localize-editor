@@ -1,0 +1,7 @@
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN)
+welcome_title,,Welcome to Pocket Garden,Chào mừng đến với Khu Vườn Nhỏ
+plant_seed,,Plant a seed,Gieo một hạt giống
+water_plant,,Water {plant},Tưới {plant}
+daily_goal,,Water [json.garden_config.daily_water] plants today.,Hôm nay hãy tưới [json.garden_config.daily_water] cây.
+first_sprout,,<style.highlight>First sprout!</style>,<style.highlight>Mầm đầu tiên!</style>
+ready_to_grow,,Your garden is ready to grow!,

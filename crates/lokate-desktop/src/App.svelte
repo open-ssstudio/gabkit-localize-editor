@@ -89,6 +89,14 @@
   let externalCsvEditError = ''
   let externalCsvDecisionOpen = false
   let externalCsvDecisionDialog = null
+  let starterWorkspaceOpen = false
+  let starterWorkspaceDialog = null
+  let starterWorkspaceTrigger = null
+  let starterWorkspaceNameInput = null
+  let starterWorkspaceName = 'pocket-garden-localization'
+  let starterWorkspaceParent = ''
+  let starterWorkspaceError = ''
+  let starterWorkspaceCreating = false
   let tables = []
   let selectedTable = ''
   let selectedLanguage = ''
@@ -671,6 +679,8 @@
     ? 'aiOperation'
     : externalCsvDecisionOpen
       ? 'externalCsvDecision'
+    : starterWorkspaceOpen
+      ? 'starterWorkspace'
     : contextMenu
       ? 'contextMenu'
       : commandPaletteOpen
@@ -1378,6 +1388,39 @@
     completionItemsLoading = null
   }
 
+  async function activateWorkspace(requestedPath, initialSelection = {}) {
+    const openedState = await invoke('open_workspace', { path: requestedPath })
+    workspace = openedState.path || requestedPath
+    externalCsvEdit = await invoke('get_external_csv_edit', { path: workspace })
+    externalCsvEditError = ''
+    resetWorkspaceLazyData()
+    state = openedState
+    savedStyles = deepClone(openedState.styles || {})
+    styleDirty = false
+    styleVersion += 1
+    tables = state.tables.filter((table) => !table.is_resource)
+    const requestedTable = initialSelection.table
+      ? tables.find((table) => table.key === initialSelection.table)
+      : null
+    const firstTable = requestedTable || selectableTablesForTab(tab).find(Boolean) || selectableTablesForTab('editor')[0] || tables[0]
+    selectedTable = firstTable?.key || ''
+    selectedLanguage = initialSelection.language && firstTable?.languages?.includes(initialSelection.language)
+      ? initialSelection.language
+      : preferredTableLanguage(firstTable) || state.source_language || ''
+    preferredLanguage = selectedLanguage
+    renderLanguage = selectedLanguage || state.source_language || ''
+    await loadRows({ selectionKey: initialSelection.key || '' })
+    await loadAppSettings()
+    await loadAiKnowledge()
+    await loadReferenceAliases()
+    await refreshUndoState()
+    void ensureSpriteCatalog()
+    void refreshValidationBadge(workspace)
+    rememberWorkspace(workspace)
+    if (tab === 'home') await switchTab('editor')
+    log = `Opened ${workspacePathWithoutCanonicalPrefix(workspace)}`
+  }
+
   async function openWorkspace(pathToOpen = workspace) {
     const requestedPath = typeof pathToOpen === 'string' ? pathToOpen : workspace
     if (!requestedPath) {
@@ -1388,33 +1431,7 @@
       log = 'Close the external CSV and reload it before switching workspaces.'
       return
     }
-    await run(async () => {
-      const openedState = await invoke('open_workspace', { path: requestedPath })
-      workspace = openedState.path || requestedPath
-      externalCsvEdit = await invoke('get_external_csv_edit', { path: workspace })
-      externalCsvEditError = ''
-      resetWorkspaceLazyData()
-      state = openedState
-      savedStyles = deepClone(openedState.styles || {})
-      styleDirty = false
-      styleVersion += 1
-      tables = state.tables.filter((table) => !table.is_resource)
-      const firstTable = selectableTablesForTab(tab).find(Boolean) || selectableTablesForTab('editor')[0] || tables[0]
-      selectedTable = firstTable?.key || ''
-      selectedLanguage = preferredTableLanguage(firstTable) || state.source_language || ''
-      preferredLanguage = selectedLanguage
-      renderLanguage = selectedLanguage || state.source_language || ''
-      await loadRows()
-      await loadAppSettings()
-      await loadAiKnowledge()
-      await loadReferenceAliases()
-      await refreshUndoState()
-      void ensureSpriteCatalog()
-      void refreshValidationBadge(workspace)
-      rememberWorkspace(workspace)
-      if (tab === 'home') await switchTab('editor')
-      log = `Opened ${workspacePathWithoutCanonicalPrefix(workspace)}`
-    })
+    await run(() => activateWorkspace(requestedPath))
   }
 
   async function chooseWorkspace() {
@@ -1429,6 +1446,106 @@
     })
     if (typeof selected === 'string') {
       await openWorkspace(selected)
+    }
+  }
+
+  async function openStarterWorkspaceDialog(event) {
+    starterWorkspaceTrigger = event?.currentTarget || document.activeElement
+    starterWorkspaceName = 'pocket-garden-localization'
+    starterWorkspaceParent = ''
+    starterWorkspaceError = ''
+    starterWorkspaceOpen = true
+    await tick()
+    starterWorkspaceNameInput?.focus()
+    starterWorkspaceNameInput?.select()
+  }
+
+  async function closeStarterWorkspaceDialog() {
+    if (starterWorkspaceCreating) return
+    starterWorkspaceOpen = false
+    starterWorkspaceError = ''
+    await tick()
+    starterWorkspaceTrigger?.focus()
+  }
+
+  async function revealStarterWorkspaceError() {
+    await tick()
+    starterWorkspaceDialog?.querySelector('.starter-workspace-error')?.scrollIntoView({ block: 'nearest' })
+  }
+
+  async function chooseStarterWorkspaceParent() {
+    try {
+      const selected = await open({
+        directory: true,
+        multiple: false,
+        title: 'Choose parent folder for the new workspace'
+      })
+      if (typeof selected === 'string') {
+        starterWorkspaceParent = selected
+        starterWorkspaceError = ''
+      }
+    } catch (error) {
+      starterWorkspaceError = `Could not open the folder chooser: ${String(error).replace(/^Error:\s*/i, '')}`
+      log = starterWorkspaceError
+      lastNotifiedLog = log
+      await revealStarterWorkspaceError()
+    }
+  }
+
+  async function createStarterWorkspace() {
+    const name = starterWorkspaceName.trim()
+    if (!name) {
+      starterWorkspaceError = 'Enter a workspace name.'
+      starterWorkspaceNameInput?.focus()
+      return
+    }
+    if (!starterWorkspaceParent) {
+      starterWorkspaceError = 'Choose the parent folder where Lokate should create the workspace.'
+      return
+    }
+
+    starterWorkspaceCreating = true
+    starterWorkspaceError = ''
+    let createdPath = ''
+    try {
+      const result = await invoke('create_starter_workspace', {
+        parent: starterWorkspaceParent,
+        name
+      })
+      createdPath = result.path
+      await activateWorkspace(createdPath, {
+        table: 'basics',
+        language: 'Vietnamese (Vietnam)(vi-VN)',
+        key: 'ready_to_grow'
+      })
+      starterWorkspaceOpen = false
+      log = 'Starter workspace created. Translate this empty Vietnamese value, then run validation.'
+    } catch (error) {
+      const detail = String(error).replace(/^Error:\s*/i, '')
+      starterWorkspaceError = createdPath
+        ? `The workspace was created at ${createdPath}, but Lokate could not open it: ${detail}`
+        : detail
+      log = starterWorkspaceError
+      lastNotifiedLog = log
+      await revealStarterWorkspaceError()
+    } finally {
+      starterWorkspaceCreating = false
+    }
+  }
+
+  function handleStarterWorkspaceKeydown(event) {
+    if (event.key !== 'Tab' || !starterWorkspaceDialog) return
+    const focusable = [...starterWorkspaceDialog.querySelectorAll('button:not([disabled]), input:not([disabled])')]
+      .filter((element) => element.offsetParent !== null)
+    if (!focusable.length) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
     }
   }
 
@@ -2315,6 +2432,7 @@
     else if (layer === 'quickFix') closeQuickFixModal()
     else if (layer === 'publish') publishModalOpen = false
     else if (layer === 'externalCsvDecision') externalCsvDecisionOpen = false
+    else if (layer === 'starterWorkspace') closeStarterWorkspaceDialog()
     else if (layer === 'aliasExpand') closeAliasExpandPicker()
     else if (layer === 'createTablePicker') createTablePickerOpen = false
     else if (layer === 'sourceRef') sourceRefOpen = false
@@ -7742,6 +7860,105 @@
     </div>
   {/if}
 
+  {#if starterWorkspaceOpen}
+    <div
+      class="modal-backdrop starter-workspace-backdrop"
+      data-input-layer="starterWorkspace"
+      role="presentation"
+      on:wheel|preventDefault|stopPropagation
+      on:pointerdown|stopPropagation
+      on:click={(event) => { if (event.target === event.currentTarget) closeStarterWorkspaceDialog() }}
+    >
+      <div
+        bind:this={starterWorkspaceDialog}
+        class="nested-modal starter-workspace-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="starter-workspace-title"
+        aria-describedby="starter-workspace-description"
+        aria-busy={starterWorkspaceCreating}
+        tabindex="-1"
+        on:keydown={handleStarterWorkspaceKeydown}
+        on:wheel|stopPropagation
+        on:pointerdown|stopPropagation
+        on:click|stopPropagation
+      >
+        <form class="starter-workspace-form-shell" on:submit|preventDefault={createStarterWorkspace}>
+          <div class="modal-header starter-workspace-header">
+            <div>
+              <h2 id="starter-workspace-title">Create a starter workspace</h2>
+              <p id="starter-workspace-description">Choose a name and location. Lokate will add a small, ready-to-edit example project.</p>
+            </div>
+            <button
+              class="starter-workspace-close"
+              type="button"
+              aria-label="Close create workspace dialog"
+              title="Close"
+              on:click={closeStarterWorkspaceDialog}
+              disabled={starterWorkspaceCreating}
+            >
+              <Icon name="close" />
+            </button>
+          </div>
+
+          <div class="create-panel starter-workspace-form">
+            <label class="starter-workspace-field">
+              <span>Workspace name</span>
+              <input
+                bind:this={starterWorkspaceNameInput}
+                bind:value={starterWorkspaceName}
+                aria-invalid={!!starterWorkspaceError && !starterWorkspaceName.trim()}
+                aria-describedby="starter-workspace-name-help starter-workspace-error"
+                autocomplete="off"
+                spellcheck="false"
+                disabled={starterWorkspaceCreating}
+              />
+              <small id="starter-workspace-name-help">This becomes a new folder. Existing folders are never overwritten.</small>
+            </label>
+
+            <div class="starter-workspace-field">
+              <span>Location</span>
+              <div class="starter-parent-picker">
+                <code title={starterWorkspaceParent}>{starterWorkspaceParent || 'No parent folder selected'}</code>
+                <button type="button" on:click={chooseStarterWorkspaceParent} disabled={starterWorkspaceCreating}>Choose folder</button>
+              </div>
+            </div>
+
+            <section class="starter-template-summary" aria-labelledby="starter-template-summary-title">
+              <div class="starter-template-heading">
+                <div>
+                  <strong id="starter-template-summary-title">Pocket Garden example</strong>
+                  <span>Everything needed to explore the localization flow.</span>
+                </div>
+                <b>1 practice string</b>
+              </div>
+              <dl>
+                <div><dt>Languages</dt><dd>English → Vietnamese</dd></div>
+                <div><dt>Content</dt><dd>Two small CSV tables</dd></div>
+                <div><dt>Syntax</dt><dd>Placeholder, JSON reference, and styled text</dd></div>
+                <div><dt>Try first</dt><dd>Translate <code>ready_to_grow</code>, then validate</dd></div>
+              </dl>
+            </section>
+
+            {#if starterWorkspaceError}
+              <div id="starter-workspace-error" class="starter-workspace-error" role="alert">
+                <strong>Workspace not created</strong>
+                <span>{starterWorkspaceError}</span>
+              </div>
+            {/if}
+          </div>
+
+          <div class="modal-actions starter-workspace-actions">
+            <button type="button" on:click={closeStarterWorkspaceDialog} disabled={starterWorkspaceCreating}>Cancel</button>
+            <button class="primary" type="submit" disabled={starterWorkspaceCreating || !starterWorkspaceName.trim() || !starterWorkspaceParent}>
+              {starterWorkspaceCreating ? 'Creating workspace…' : 'Create workspace'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  {/if}
+
   <header>
     <div class="brand">
       <span class="brand-mark">L</span>
@@ -7959,13 +8176,16 @@
         <div class="home-hero welcome-hero">
           <div>
             <h1>Ship every language with confidence.</h1>
-            <p>Open a Lokate workspace to edit strings, check quality, review changes, and publish releases.</p>
+            <p>Create a working starter or open an existing workspace to edit strings, check quality, review changes, and publish releases.</p>
           </div>
-          <button class="primary" on:click={chooseWorkspace}>Open a workspace</button>
+          <div class="hero-actions">
+            <button bind:this={starterWorkspaceTrigger} class="primary" on:click={openStarterWorkspaceDialog}>Create starter workspace</button>
+            <button on:click={chooseWorkspace}>Open existing workspace</button>
+          </div>
         </div>
 
         <div class="getting-started-flow" aria-label="Lokate workflow">
-          <div><span>1</span><strong>Open</strong><small>Choose your localization workspace.</small></div>
+          <div><span>1</span><strong>Create or open</strong><small>Start fresh or choose your localization workspace.</small></div>
           <div><span>2</span><strong>Edit</strong><small>Translate strings with source context.</small></div>
           <div><span>3</span><strong>Review</strong><small>Check issues and changed content.</small></div>
           <div><span>4</span><strong>Publish</strong><small>Generate outputs and version a release.</small></div>
@@ -7974,11 +8194,11 @@
         <div class="home-grid welcome-grid">
           <section>
             <div class="section-heading">
-              <h2>Workspace location</h2>
+              <h2>Open an existing workspace</h2>
             </div>
             <div class="home-open-row">
               <input class="workspace" aria-label="Workspace path" placeholder="D:\Projects\game\localization" bind:value={workspace} />
-              <button class="primary" on:click={() => openWorkspace()} disabled={!workspace}>Open</button>
+              <button on:click={() => openWorkspace()} disabled={!workspace}>Open</button>
             </div>
             <p class="supporting-copy">Choose a folder containing <code>language.json</code> and <code>loc.json</code>.</p>
           </section>

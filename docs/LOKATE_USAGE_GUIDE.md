@@ -35,8 +35,44 @@ my-game-localization/
 └─ .lokate/      History, releases, settings, cache, and local metadata
 ```
 
-You can start by copying the repository's
-[`example/6p08`](../example/6p08) workspace.
+For the fastest first run, choose **Create starter workspace** on Lokate's
+welcome screen, select a parent folder, and create the suggested Pocket Garden
+project. Lokate opens the result with one Vietnamese value selected for your
+first edit. You can still copy the repository's larger
+[`example/6p08`](../example/6p08) workspace when you need a production-sized
+reference.
+
+### The generated starter
+
+The starter is an ordinary workspace whose files remain canonical and editable:
+
+```text
+pocket-garden-localization/
+├─ language.json
+├─ loc.json
+├─ ref.json
+├─ style.json
+├─ translator/
+│  ├─ BasicsTranslator.csv
+│  └─ PlantsTranslator.csv
+├─ json/
+│  └─ GardenConfig.json
+└─ final/
+```
+
+It demonstrates English and Vietnamese translator columns, a `{plant}`
+placeholder, `[json.garden_config.daily_water]`, and
+`<style.highlight>...</style>`. Its `style.json` uses the current flat style
+schema:
+
+```json
+{
+  "highlight": {
+    "color": "#5fd6a1",
+    "style": "bold"
+  }
+}
+```
 
 ### Required and optional inputs
 
@@ -651,20 +687,19 @@ In Translator mode:
 
 For a new workspace:
 
-1. Create `language.json`, `loc.json`, `ref.json`, and `style.json`.
-2. Create translator CSV files with matching language columns.
-3. Add format, JSON, resource, and sprite inputs as needed.
-4. Open the workspace in Developer mode.
-5. Open Editor and confirm translator rows and languages.
-6. Open Formats and preview generated values.
-7. Open JSON and Sprites to confirm optional assets load.
-8. Select **Validate**.
-9. Fix all blocking errors in Issues.
-10. Select **Refs** and inspect important shared keys.
-11. Select **Generate**.
-12. Check the files under `final/`.
-13. Initialize Changes/history if the project will track staleness.
-14. Publish a release baseline when the localization is ready.
+1. Choose **Create starter workspace** on the welcome screen.
+2. Select a parent folder, confirm the workspace name, and create it.
+3. Translate the selected `ready_to_grow` Vietnamese value.
+4. Select **Validate** and confirm the intentional missing-translation warning is cleared.
+5. Open JSON and Style data to inspect the reference and flat style examples.
+6. Select **Generate** and check both CSV files under `final/`.
+7. Replace the Pocket Garden rows with project data and add formats, resources, or sprites as needed.
+8. Initialize Changes/history if the project will track staleness.
+9. Publish a release baseline when the localization is ready.
+
+For a manual workspace, create `language.json`, `loc.json`, `ref.json`,
+`style.json`, and matching translator CSV columns as described in the earlier
+sections, then open the folder in Developer mode.
 
 For ongoing translation:
 
