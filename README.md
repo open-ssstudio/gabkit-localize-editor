@@ -69,6 +69,8 @@ The first language in `language.json` is treated as the source language.
   editing translations, previewing rendered values, checking references,
   validating issues, exporting/importing packages, merging packages, reviewing
   changes, generating AI drafts, and generating outputs.
+- Creates a safe English/Vietnamese starter workspace with small CSV, JSON
+  reference, and flat rich-text style examples directly from the welcome screen.
 
 ## Normalized Link Manifests
 

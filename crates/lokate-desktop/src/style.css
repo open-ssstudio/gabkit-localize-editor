@@ -12203,6 +12203,260 @@ main button.review-expand-toggle[aria-pressed='true']:hover:not(:disabled) {
   line-height: 1.35;
 }
 
+/* Starter workspace ---------------------------------------------------
+   Creation is a short protected setup task; the template summary stays
+   structural and flat so the single commit action remains dominant. */
+.starter-workspace-modal {
+  display: block;
+  width: min(620px, 100%);
+  max-height: min(680px, calc(100dvh - 32px));
+}
+
+.starter-workspace-backdrop {
+  align-items: center;
+}
+
+.starter-workspace-form-shell {
+  display: grid;
+  width: 100%;
+  min-height: 0;
+  max-height: inherit;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.starter-workspace-form-shell > .create-panel {
+  overflow: auto;
+  padding: 18px 20px;
+  overscroll-behavior: contain;
+}
+
+.starter-workspace-form {
+  gap: 20px !important;
+}
+
+.starter-workspace-header {
+  align-items: flex-start;
+  padding: 18px 20px;
+}
+
+.starter-workspace-header > div {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.starter-workspace-header h2 {
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.starter-workspace-header p {
+  max-width: 58ch;
+  margin: 0;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.starter-workspace-close {
+  display: grid;
+  flex: 0 0 auto;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+}
+
+.starter-workspace-field {
+  display: grid;
+  gap: 6px;
+}
+
+.starter-workspace-field > span {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.starter-workspace-field > small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.starter-workspace-field input {
+  min-height: 40px;
+}
+
+.starter-parent-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.starter-parent-picker code {
+  display: flex;
+  min-width: 0;
+  min-height: 40px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--stroke-muted);
+  border-radius: var(--radius-control);
+  background: var(--field-bg);
+  color: var(--muted);
+  padding: 6px 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.starter-parent-picker button {
+  min-width: 116px;
+}
+
+.starter-template-summary {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--precision-divider);
+  border-radius: var(--radius-control);
+  background: var(--precision-subtle);
+}
+
+.starter-template-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+}
+
+.starter-template-heading > div {
+  display: grid;
+  gap: 3px;
+}
+
+.starter-template-heading strong {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.starter-template-heading span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.starter-template-heading > b {
+  border-radius: 999px;
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 10px;
+  font-weight: 680;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.starter-template-summary dl {
+  display: grid;
+  margin: 0;
+}
+
+.starter-template-summary dl > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--precision-divider);
+  padding: 7px 12px;
+}
+
+.starter-template-summary dt,
+.starter-template-summary dd {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.starter-template-summary dt {
+  color: var(--muted);
+}
+
+.starter-template-summary dd {
+  color: var(--text);
+}
+
+.starter-workspace-error {
+  display: grid;
+  gap: 3px;
+  border: 1px solid color-mix(in srgb, var(--danger) 56%, var(--precision-divider));
+  border-radius: var(--radius-control);
+  background: var(--danger-soft);
+  color: var(--text);
+  padding: 10px 12px;
+}
+
+.starter-workspace-error strong {
+  color: var(--danger);
+  font-size: 11px;
+}
+
+.starter-workspace-error span {
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.starter-workspace-actions {
+  padding: 12px 20px;
+}
+
+@media (max-width: 620px) {
+  .welcome-hero .hero-actions,
+  .welcome-hero .hero-actions button {
+    width: 100%;
+  }
+
+  .starter-parent-picker,
+  .starter-template-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .starter-parent-picker button {
+    width: 100%;
+  }
+
+  .starter-template-heading > b {
+    width: max-content;
+  }
+
+  .starter-workspace-header,
+  .starter-workspace-form-shell > .create-panel,
+  .starter-workspace-actions {
+    padding-inline: 14px;
+  }
+
+  .starter-workspace-header {
+    padding-block: 14px;
+  }
+
+  .starter-workspace-form-shell > .create-panel {
+    padding-block: 14px;
+  }
+
+  .starter-workspace-form {
+    gap: 14px !important;
+  }
+
+  .starter-template-summary dl > div {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .starter-workspace-actions button {
+    min-height: 40px;
+  }
+}
+
 /* Structured-data and sprite visibility --------------------------------
    The editable textarea stays transparent so the syntax layer remains
    visible, while selected text receives an explicit readable foreground. */

@@ -264,8 +264,32 @@ npm run tauri -- build --target x86_64-pc-windows-gnu
 
 ## 8. Create a Localization Workspace
 
-The fastest starting point is to copy `example/6p08` and replace its project
-data. A minimal workspace has:
+The fastest starting point is the welcome screen's **Create starter workspace**
+action. It creates a new child folder under the selected parent, verifies it
+with the canonical workspace loader, and opens it immediately. The generated
+Pocket Garden workspace contains:
+
+```text
+pocket-garden-localization/
+├─ language.json
+├─ loc.json
+├─ ref.json
+├─ style.json
+├─ translator/
+│  ├─ BasicsTranslator.csv
+│  └─ PlantsTranslator.csv
+├─ json/
+│  └─ GardenConfig.json
+└─ final/
+```
+
+The starter uses English as its source and Vietnamese as its target. It
+registers `json/GardenConfig.json` as `garden_config`, defines one top-level
+`highlight` style, configures two generated outputs, and leaves only
+`basics#ready_to_grow` untranslated. Existing destination folders are rejected
+and never overwritten.
+
+For manual setup or custom languages, a minimal workspace has:
 
 ```text
 my-workspace/
