@@ -50,7 +50,7 @@ struct OpenWorkspaceResult {
     languages: Vec<String>,
     source_language: String,
     tables: Vec<TableSummary>,
-    styles: BTreeMap<String, BTreeMap<String, StyleEntry>>,
+    styles: BTreeMap<String, StyleEntry>,
     validation: DiagnosticReport,
 }
 
@@ -2130,7 +2130,7 @@ fn save_json_file(
 fn save_styles(
     state: State<'_, WorkspaceSessionStore>,
     path: String,
-    styles: BTreeMap<String, BTreeMap<String, StyleEntry>>,
+    styles: BTreeMap<String, StyleEntry>,
 ) -> Result<String, String> {
     ensure_workspace_writable(&state, &path)?;
     let before = with_workspace(&state, &path, |session| {

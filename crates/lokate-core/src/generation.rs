@@ -761,11 +761,7 @@ fn has_outer_rich_text_wrapper(value: &str) -> bool {
 }
 
 fn style_open(workspace: &Workspace, style: &str) -> String {
-    let Some(entry) = workspace
-        .styles
-        .get("default_hightlight1")
-        .and_then(|theme| theme.get(style))
-    else {
+    let Some(entry) = workspace.styles.get(style) else {
         return String::new();
     };
     if !entry.start.is_empty() {
@@ -789,11 +785,7 @@ fn style_open(workspace: &Workspace, style: &str) -> String {
 }
 
 fn style_close(workspace: &Workspace, style: &str) -> String {
-    let Some(entry) = workspace
-        .styles
-        .get("default_hightlight1")
-        .and_then(|theme| theme.get(style))
-    else {
+    let Some(entry) = workspace.styles.get(style) else {
         return String::new();
     };
     if !entry.end.is_empty() {
@@ -1155,20 +1147,16 @@ mod tests {
         final_format: &str,
     ) -> Workspace {
         let root = tempfile::tempdir().unwrap().keep();
-        let mut styles = BTreeMap::new();
-        styles.insert(
-            "default_hightlight1".to_string(),
-            BTreeMap::from([(
-                "info".to_string(),
-                StyleEntry {
-                    color: "#40800c".to_string(),
-                    style: String::new(),
-                    size: String::new(),
-                    start: String::new(),
-                    end: String::new(),
-                },
-            )]),
-        );
+        let styles = BTreeMap::from([(
+            "info".to_string(),
+            StyleEntry {
+                color: "#40800c".to_string(),
+                style: String::new(),
+                size: String::new(),
+                start: String::new(),
+                end: String::new(),
+            },
+        )]);
 
         let mut item_values = BTreeMap::new();
         item_values.insert("English(en)".to_string(), item_value.to_string());

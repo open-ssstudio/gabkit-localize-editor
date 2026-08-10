@@ -1,0 +1,1544 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "spell_translator",
+  "table_hash": "cfdd8f3b248104c48d0a08f85b649003e10969a95f76e08e8a13c5f4cba01c0c",
+  "rows": {
+    "spell_translator#key:s_001_des": {
+      "table": "spell_translator",
+      "key": "s_001_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_001_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "获得1枚金币",
+        "Chinese (Traditional)(zh-TW)": "獲得1枚金幣",
+        "English(en)": "Gain 1 Gold",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận 1 Vàng"
+      }
+    },
+    "spell_translator#key:s_001_name": {
+      "table": "spell_translator",
+      "key": "s_001_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_001_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "古代金币",
+        "Chinese (Traditional)(zh-TW)": "古代金幣",
+        "English(en)": "Ancient Coin",
+        "Vietnamese (Vietnam)(vi-VN)": "Đồng Vàng Cổ"
+      }
+    },
+    "spell_translator#key:s_002_des": {
+      "table": "spell_translator",
+      "key": "s_002_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_002_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个单位+3攻击",
+        "Chinese (Traditional)(zh-TW)": "賦予一個單位+3攻擊",
+        "English(en)": "Give a unit +3 Attack",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đơn vị+3 Sát Thương"
+      }
+    },
+    "spell_translator#key:s_002_name": {
+      "table": "spell_translator",
+      "key": "s_002_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_002_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "磨刃",
+        "Chinese (Traditional)(zh-TW)": "磨刃",
+        "English(en)": "Sharpen Blade",
+        "Vietnamese (Vietnam)(vi-VN)": "Kiếm Đã Mài"
+      }
+    },
+    "spell_translator#key:s_003_des": {
+      "table": "spell_translator",
+      "key": "s_003_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_003_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个单位+3生命值及{taunt}",
+        "Chinese (Traditional)(zh-TW)": "賦予一個單位+3生命值及{taunt}",
+        "English(en)": "Give a unit +3 Health and {taunt}",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đơn vị+3 Máu và {taunt}"
+      }
+    },
+    "spell_translator#key:s_003_name": {
+      "table": "spell_translator",
+      "key": "s_003_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_003_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "甲胄",
+        "Chinese (Traditional)(zh-TW)": "甲冑",
+        "English(en)": "Plated Armor",
+        "Vietnamese (Vietnam)(vi-VN)": "Giáp Đã Độn"
+      }
+    },
+    "spell_translator#key:s_004_des": {
+      "table": "spell_translator",
+      "key": "s_004_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_004_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "获得一个随机1阶单位",
+        "Chinese (Traditional)(zh-TW)": "獲得一個隨機1階單位",
+        "English(en)": "Get a random Tier 1 unit",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận một đơn vị Bậc 1 ngẫu nhiên"
+      }
+    },
+    "spell_translator#key:s_004_name": {
+      "table": "spell_translator",
+      "key": "s_004_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_004_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "快速招募",
+        "Chinese (Traditional)(zh-TW)": "快速招募",
+        "English(en)": "Quick Recruit",
+        "Vietnamese (Vietnam)(vi-VN)": "Tuyển Quân Nhanh"
+      }
+    },
+    "spell_translator#key:s_005_des": {
+      "table": "spell_translator",
+      "key": "s_005_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_005_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "从当前{sanctum}中取走一个随机单位",
+        "Chinese (Traditional)(zh-TW)": "從當前{sanctum}中取走一個隨機單位",
+        "English(en)": "Take a random unit from the current {sanctum}",
+        "Vietnamese (Vietnam)(vi-VN)": "Trộm một đơn vị ngẫu nhiên từ {sanctum} hiện tại"
+      }
+    },
+    "spell_translator#key:s_005_name": {
+      "table": "spell_translator",
+      "key": "s_005_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_005_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "圣所劫夺",
+        "Chinese (Traditional)(zh-TW)": "聖所劫奪",
+        "English(en)": "Sanctum Heist",
+        "Vietnamese (Vietnam)(vi-VN)": "Kẻ Trộm Thánh Đền"
+      }
+    },
+    "spell_translator#key:s_006_des": {
+      "table": "spell_translator",
+      "key": "s_006_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_006_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予当前{sanctum}中所有单位+3生命值",
+        "Chinese (Traditional)(zh-TW)": "賦予當前{sanctum}中所有單位+3生命值",
+        "English(en)": "Give all units in the current {sanctum} +3 Health",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho mọi đơn vị trong {sanctum} hiện tại +3 Máu"
+      }
+    },
+    "spell_translator#key:s_006_name": {
+      "table": "spell_translator",
+      "key": "s_006_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_006_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "大快朵颐！",
+        "Chinese (Traditional)(zh-TW)": "大快朵頤！",
+        "English(en)": "Let's Feast!",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhập Tiệc!"
+      }
+    },
+    "spell_translator#key:s_007_des": {
+      "table": "spell_translator",
+      "key": "s_007_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_007_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个单位+2/+2",
+        "Chinese (Traditional)(zh-TW)": "賦予一個單位+2/+2",
+        "English(en)": "Give a unit +2/+2",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đơn vị +2/+2"
+      }
+    },
+    "spell_translator#key:s_007_name": {
+      "table": "spell_translator",
+      "key": "s_007_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_007_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "均衡姿态",
+        "Chinese (Traditional)(zh-TW)": "均衡姿態",
+        "English(en)": "Balance Stance",
+        "Vietnamese (Vietnam)(vi-VN)": "Thái Cực Tấn"
+      }
+    },
+    "spell_translator#key:s_008_des": {
+      "table": "spell_translator",
+      "key": "s_008_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_008_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "在下个回合前将你的{inc}提升2点",
+        "Chinese (Traditional)(zh-TW)": "在下個回合前將你的{inc}提升2點",
+        "English(en)": "Increase your {inc} by 2 until next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng {inc} của ngươi thêm 2 cho đến lượt sau"
+      }
+    },
+    "spell_translator#key:s_008_name": {
+      "table": "spell_translator",
+      "key": "s_008_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_008_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "商人妙计",
+        "Chinese (Traditional)(zh-TW)": "商人妙計",
+        "English(en)": "Trader's Trick",
+        "Vietnamese (Vietnam)(vi-VN)": "Đầu Tư Khôn Ngoan"
+      }
+    },
+    "spell_translator#key:s_009_des": {
+      "table": "spell_translator",
+      "key": "s_009_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_009_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "选择一个单位，获得来自相同神域的另一个不同单位",
+        "Chinese (Traditional)(zh-TW)": "選擇一個單位，獲得來自相同神域的另一個不同單位",
+        "English(en)": "Choose a unit. Get a different unit from the same Realm",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một đơn vị. Nhận một đơn vị khác đến từ cùng Tộc"
+      }
+    },
+    "spell_translator#key:s_009_name": {
+      "table": "spell_translator",
+      "key": "s_009_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_009_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "精准招募",
+        "Chinese (Traditional)(zh-TW)": "精準招募",
+        "English(en)": "Tailored Recruit",
+        "Vietnamese (Vietnam)(vi-VN)": "Tuyển Chọn Kỹ Càng"
+      }
+    },
+    "spell_translator#key:s_01001_des": {
+      "table": "spell_translator",
+      "key": "s_01001_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_01001_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "{conjure} a unit a Tier higher than your current {sanctum} tier",
+        "Vietnamese (Vietnam)(vi-VN)": "{conjure} một đơn vị cao hơn {sanctum} một Bậc"
+      }
+    },
+    "spell_translator#key:s_01001_name": {
+      "table": "spell_translator",
+      "key": "s_01001_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_01001_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "晋阶奖励",
+        "Chinese (Traditional)(zh-TW)": "晉階獎勵",
+        "English(en)": "Promotion Reward",
+        "Vietnamese (Vietnam)(vi-VN)": "Phần Thưởng Thăng Cấp"
+      }
+    },
+    "spell_translator#key:s_010_des": {
+      "table": "spell_translator",
+      "key": "s_010_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_010_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "失去1条生命，获得6枚金币",
+        "Chinese (Traditional)(zh-TW)": "失去1條生命，獲得6枚金幣",
+        "English(en)": "Lose a Life, then gain 6 Gold",
+        "Vietnamese (Vietnam)(vi-VN)": "Mất một Mạng, sau đó nhận 6 Vàng"
+      }
+    },
+    "spell_translator#key:s_010_name": {
+      "table": "spell_translator",
+      "key": "s_010_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_010_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "恶魔交易",
+        "Chinese (Traditional)(zh-TW)": "惡魔交易",
+        "English(en)": "Devil's Deal",
+        "Vietnamese (Vietnam)(vi-VN)": "Giao Kèo Của Quỷ"
+      }
+    },
+    "spell_translator#key:s_011_des": {
+      "table": "spell_translator",
+      "key": "s_011_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_011_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个单位等同于{sanctum}阶级的属性值",
+        "Chinese (Traditional)(zh-TW)": "賦予一個單位等同於{sanctum}階級的屬性值",
+        "English(en)": "Give a unit stats equal to the {sanctum}'s Tier",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đơn vị chỉ số bằng với Bậc của {sanctum}"
+      }
+    },
+    "spell_translator#key:s_011_name": {
+      "table": "spell_translator",
+      "key": "s_011_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_011_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "神圣启示",
+        "Chinese (Traditional)(zh-TW)": "神聖啟示",
+        "English(en)": "Divine Inspiration",
+        "Vietnamese (Vietnam)(vi-VN)": "Ý Chỉ Thần Thánh"
+      }
+    },
+    "spell_translator#key:s_012_des": {
+      "table": "spell_translator",
+      "key": "s_012_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_012_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "永久提升你的{inc}1点",
+        "Chinese (Traditional)(zh-TW)": "永久提升你的{inc}1點",
+        "English(en)": "Increase your {inc} by 1 permanently",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng vĩnh viễn {inc} của ngươi thêm 1"
+      }
+    },
+    "spell_translator#key:s_012_name": {
+      "table": "spell_translator",
+      "key": "s_012_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_012_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "财神叩门",
+        "Chinese (Traditional)(zh-TW)": "財神叩門",
+        "English(en)": "Caishen's Knock",
+        "Vietnamese (Vietnam)(vi-VN)": "Thần Tài Gõ Cửa"
+      }
+    },
+    "spell_translator#key:s_013_des": {
+      "table": "spell_translator",
+      "key": "s_013_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_013_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予3个友方单位+1/+1",
+        "Chinese (Traditional)(zh-TW)": "賦予3個友方單位+1/+1",
+        "English(en)": "Give 3 allies +1/+1",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho 3 đồng minh +1/+1"
+      }
+    },
+    "spell_translator#key:s_013_name": {
+      "table": "spell_translator",
+      "key": "s_013_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_013_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "凝聚羁绊",
+        "Chinese (Traditional)(zh-TW)": "凝聚羈絆",
+        "English(en)": "Strengthen Bond",
+        "Vietnamese (Vietnam)(vi-VN)": "Đồng Dạ Đồng Lòng"
+      }
+    },
+    "spell_translator#key:s_014_des": {
+      "table": "spell_translator",
+      "key": "s_014_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_014_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个单位“你的回合结束时，获得+2/+1”",
+        "Chinese (Traditional)(zh-TW)": "賦予一個單位“你的回合結束時，獲得+2/+1”",
+        "English(en)": "Give a unit \"At the end of your turn, gain +2/+1\"",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đơn vị \"Mỗi khi ngươi kết thúc lượt, nhận +2/+1\""
+      }
+    },
+    "spell_translator#key:s_014_name": {
+      "table": "spell_translator",
+      "key": "s_014_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_014_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "觉醒之魂",
+        "Chinese (Traditional)(zh-TW)": "覺醒之魂",
+        "English(en)": "Rising Spirit",
+        "Vietnamese (Vietnam)(vi-VN)": "Hào Khí Dâng Cao"
+      }
+    },
+    "spell_translator#key:s_015_des": {
+      "table": "spell_translator",
+      "key": "s_015_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_015_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{sob}赋予所有友方单位+2/+1",
+        "Chinese (Traditional)(zh-TW)": "{sob}賦予所有友方單位+2/+1",
+        "English(en)": "{sob} Give all allies +2/+1",
+        "Vietnamese (Vietnam)(vi-VN)": "{sob} Cho tất cả đồng minh +2/+1"
+      }
+    },
+    "spell_translator#key:s_015_name": {
+      "table": "spell_translator",
+      "key": "s_015_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_015_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "战吼",
+        "Chinese (Traditional)(zh-TW)": "戰吼",
+        "English(en)": "Battle Cry",
+        "Vietnamese (Vietnam)(vi-VN)": "Tiếng Hét Xung Trận"
+      }
+    },
+    "spell_translator#key:s_016_des": {
+      "table": "spell_translator",
+      "key": "s_016_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_016_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "选择一个单位，赋予所有相同神域的单位+2/+2",
+        "Chinese (Traditional)(zh-TW)": "選擇一個單位，賦予所有相同神域的單位+2/+2",
+        "English(en)": "Choose a unit. Give all units with the same Realm +2/+2",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một đơn vị. Cho tất cả đơn vị cùng Tộc +2/+2"
+      }
+    },
+    "spell_translator#key:s_016_name": {
+      "table": "spell_translator",
+      "key": "s_016_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_016_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "大地祝福",
+        "Chinese (Traditional)(zh-TW)": "大地祝福",
+        "English(en)": "Land's Blessing",
+        "Vietnamese (Vietnam)(vi-VN)": "Phước Lành Đất Mẹ"
+      }
+    },
+    "spell_translator#key:s_017_des": {
+      "table": "spell_translator",
+      "key": "s_017_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_017_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "若你赢得下一场战斗，获得3枚金币",
+        "Chinese (Traditional)(zh-TW)": "若你贏得下一場戰鬥，獲得3枚金幣",
+        "English(en)": "If you win your next battle, gain 3 Gold",
+        "Vietnamese (Vietnam)(vi-VN)": "Nếu ngươi thắng trận đấu tiếp theo, nhận 3 Vàng"
+      }
+    },
+    "spell_translator#key:s_017_name": {
+      "table": "spell_translator",
+      "key": "s_017_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_017_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "豪赌",
+        "Chinese (Traditional)(zh-TW)": "豪賭",
+        "English(en)": "Wager",
+        "Vietnamese (Vietnam)(vi-VN)": "Đặt Cược"
+      }
+    },
+    "spell_translator#key:s_018_des": {
+      "table": "spell_translator",
+      "key": "s_018_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_018_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "选择一个单位，{conjure}一个来自相同神域的单位",
+        "Chinese (Traditional)(zh-TW)": "選擇一個單位，{conjure}一個來自相同神域的單位",
+        "English(en)": "Choose a unit, {conjure} a unit from the same Realm",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một đơn vị, {conjure} một đơn vị khác từ cùng Tộc"
+      }
+    },
+    "spell_translator#key:s_018_name": {
+      "table": "spell_translator",
+      "key": "s_018_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_018_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "神域仪式",
+        "Chinese (Traditional)(zh-TW)": "神域儀式",
+        "English(en)": "Ritual of the Realm",
+        "Vietnamese (Vietnam)(vi-VN)": "Nghi Lễ Triệu Tập"
+      }
+    },
+    "spell_translator#key:s_019_des": {
+      "table": "spell_translator",
+      "key": "s_019_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_019_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "本局游戏中，{sanctum}内的单位获得+1/+2",
+        "Chinese (Traditional)(zh-TW)": "本局遊戲中，{sanctum}內的單位獲得+1/+2",
+        "English(en)": "Units in the {sanctum} have +1/+2 this game",
+        "Vietnamese (Vietnam)(vi-VN)": "Các đơn vị trong {sanctum} có +1/+2 trong game này"
+      }
+    },
+    "spell_translator#key:s_019_name": {
+      "table": "spell_translator",
+      "key": "s_019_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_019_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "圣所烈焰",
+        "Chinese (Traditional)(zh-TW)": "聖所烈焰",
+        "English(en)": "Sanctum's Flame",
+        "Vietnamese (Vietnam)(vi-VN)": "Thắp Lửa Thánh Đền"
+      }
+    },
+    "spell_translator#key:s_020_des": {
+      "table": "spell_translator",
+      "key": "s_020_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_020_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个单位{taunt}及+3生命值。若其已有{taunt}，移除{taunt}并赋予+3攻击。",
+        "Chinese (Traditional)(zh-TW)": "賦予一個單位{taunt}及+3生命值。若其已有{taunt}，移除{taunt}並賦予+3攻擊。",
+        "English(en)": "Give a unit {taunt} and +3 Health. If it already has {taunt}, remove {taunt} and give it +3 Attack.",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đơn vị {taunt} và +3 Máu. Nếu nó đã có {taunt}, loại bỏ {taunt} và cho nó +3 Sát Thương."
+      }
+    },
+    "spell_translator#key:s_020_name": {
+      "table": "spell_translator",
+      "key": "s_020_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_020_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "改变心意",
+        "Chinese (Traditional)(zh-TW)": "改變心意",
+        "English(en)": "Change of Heart",
+        "Vietnamese (Vietnam)(vi-VN)": "Thay Tâm Đổi Tính"
+      }
+    },
+    "spell_translator#key:s_021_des": {
+      "table": "spell_translator",
+      "key": "s_021_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_021_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "当敌方场地有空位时，召唤一个0/1的<style.highlight_orange>靶人</style>。（此法术不可叠加）",
+        "Chinese (Traditional)(zh-TW)": "當敵方場地有空位時，召喚一個0/1的<style.highlight_orange>靶人</style>。（此法術不可疊加）",
+        "English(en)": "When there is space on the enemy board, summon a 0/1 <style.highlight_orange>Dummy</style>. (This spell cannot be stacked)",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi có khoảng trống trên sân của kẻ địch, triệu hồi một <style.highlight_orange>Hình Nhân</style> 0/1. (Phép này không thể cộng dồn)"
+      }
+    },
+    "spell_translator#key:s_021_name": {
+      "table": "spell_translator",
+      "key": "s_021_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_021_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "训练靶",
+        "Chinese (Traditional)(zh-TW)": "訓練靶",
+        "English(en)": "Practice Target",
+        "Vietnamese (Vietnam)(vi-VN)": "Hình Nhân Luyện Tập"
+      }
+    },
+    "spell_translator#key:s_022_des": {
+      "table": "spell_translator",
+      "key": "s_022_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_022_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "战斗中你的场地有空位时，召唤一个<style.highlight_orange>佣兵</style>",
+        "Chinese (Traditional)(zh-TW)": "戰鬥中你的場地有空位時，召喚一個<style.highlight_orange>傭兵</style>",
+        "English(en)": "When there is space on your board during battle, summon a <style.highlight_orange>Mercenary</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi có khoảng trống trên sân trong lúc chiến đấu, triệu hồi một <style.highlight_orange>Lính Đánh Thuê</style>"
+      }
+    },
+    "spell_translator#key:s_022_name": {
+      "table": "spell_translator",
+      "key": "s_022_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_022_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "佣剑客",
+        "Chinese (Traditional)(zh-TW)": "傭劍客",
+        "English(en)": "Blade for Hire",
+        "Vietnamese (Vietnam)(vi-VN)": "Lính Đánh Thuê"
+      }
+    },
+    "spell_translator#key:s_023_des": {
+      "table": "spell_translator",
+      "key": "s_023_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_023_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{conjure}一个{dm}单位",
+        "Chinese (Traditional)(zh-TW)": "{conjure}一個{dm}單位",
+        "English(en)": "{conjure} a {dm} unit",
+        "Vietnamese (Vietnam)(vi-VN)": "{conjure} một đơn vị có {dm}"
+      }
+    },
+    "spell_translator#key:s_023_name": {
+      "table": "spell_translator",
+      "key": "s_023_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_023_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "死灵术",
+        "Chinese (Traditional)(zh-TW)": "死靈術",
+        "English(en)": "Necromancy",
+        "Vietnamese (Vietnam)(vi-VN)": "Phép Chiêu Hồn"
+      }
+    },
+    "spell_translator#key:s_024_des": {
+      "table": "spell_translator",
+      "key": "s_024_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_024_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{conjure}一个{dp}单位",
+        "Chinese (Traditional)(zh-TW)": "{conjure}一個{dp}單位",
+        "English(en)": "{conjure} a {dp} unit",
+        "Vietnamese (Vietnam)(vi-VN)": "{conjure} một đơn vị có {dp}"
+      }
+    },
+    "spell_translator#key:s_024_name": {
+      "table": "spell_translator",
+      "key": "s_024_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_024_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "部署号令",
+        "Chinese (Traditional)(zh-TW)": "部署號令",
+        "English(en)": "Deployment Call",
+        "Vietnamese (Vietnam)(vi-VN)": "Gọi Nhập Ngũ"
+      }
+    },
+    "spell_translator#key:s_025_des": {
+      "table": "spell_translator",
+      "key": "s_025_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_025_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将{sanctum}中所有单位替换为高一阶的单位",
+        "Chinese (Traditional)(zh-TW)": "將{sanctum}中所有單位替換為高一階的單位",
+        "English(en)": "Replace all cards in the {sanctum} with ones of a Tier higher",
+        "Vietnamese (Vietnam)(vi-VN)": "Thay thế tất cả mọi thẻ bài trong {sanctum} bằng những thẻ cao hơn một Bậc"
+      }
+    },
+    "spell_translator#key:s_025_name": {
+      "table": "spell_translator",
+      "key": "s_025_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_025_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "升华仪式",
+        "Chinese (Traditional)(zh-TW)": "升華儀式",
+        "English(en)": "Ascension Rite",
+        "Vietnamese (Vietnam)(vi-VN)": "Thức Thăng Hoa"
+      }
+    },
+    "spell_translator#key:s_026_des": {
+      "table": "spell_translator",
+      "key": "s_026_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_026_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予每个神域的一个友方单位+4/+4",
+        "Chinese (Traditional)(zh-TW)": "賦予每個神域的一個友方單位+4/+4",
+        "English(en)": "Give an ally from each Realm +4/+4",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh từ mỗi Tộc +4/+4"
+      }
+    },
+    "spell_translator#key:s_026_name": {
+      "table": "spell_translator",
+      "key": "s_026_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_026_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "神域合并",
+        "Chinese (Traditional)(zh-TW)": "神域合併",
+        "English(en)": "Realm's Unite",
+        "Vietnamese (Vietnam)(vi-VN)": "Liên Thủ Liên Giới"
+      }
+    },
+    "spell_translator#key:s_027_des": {
+      "table": "spell_translator",
+      "key": "s_027_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_027_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "战斗中有空位时，召唤一个1/1拥有{lethal}的<style.highlight_orange>蝎子</style>。（此法术不可叠加）",
+        "Chinese (Traditional)(zh-TW)": "戰鬥中有空位時，召喚一個1/1擁有{lethal}的<style.highlight_orange>蠍子</style>。（此法術不可疊加）",
+        "English(en)": "When you have space in battle, summon a 1/1 <style.highlight_orange>Scorpion</style> with {lethal}. (This spell cannot be stacked)",
+        "Vietnamese (Vietnam)(vi-VN)": "Khi có khoảng trống trên sân trong lúc chiến đấu, triệu hồi một <style.highlight_orange>Bọ Cạp</style> 1/1 với {lethal}. (Phép này không thể cộng dồn)"
+      }
+    },
+    "spell_translator#key:s_027_name": {
+      "table": "spell_translator",
+      "key": "s_027_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_027_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "沙漠死神",
+        "Chinese (Traditional)(zh-TW)": "沙漠死神",
+        "English(en)": "Desert's Deadliest",
+        "Vietnamese (Vietnam)(vi-VN)": "Độc Nhất Sa Mạc"
+      }
+    },
+    "spell_translator#key:s_028_des": {
+      "table": "spell_translator",
+      "key": "s_028_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_028_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个友方单位+4/+8及{taunt}",
+        "Chinese (Traditional)(zh-TW)": "賦予一個友方單位+4/+8及{taunt}",
+        "English(en)": "Give an ally +4/+8 and {taunt}",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh +4/+8 và {taunt}"
+      }
+    },
+    "spell_translator#key:s_028_name": {
+      "table": "spell_translator",
+      "key": "s_028_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_028_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "帝国武器",
+        "Chinese (Traditional)(zh-TW)": "帝國武器",
+        "English(en)": "Imperial Arms",
+        "Vietnamese (Vietnam)(vi-VN)": "Binh Khí Hoàng Gia"
+      }
+    },
+    "spell_translator#key:s_032_des": {
+      "table": "spell_translator",
+      "key": "s_032_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_032_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "使一个4阶或以下的1品单位晋阶",
+        "Chinese (Traditional)(zh-TW)": "使一個4階或以下的1品單位晉階",
+        "English(en)": "Rank up a Rank 1 unit from Tier 4 or lower",
+        "Vietnamese (Vietnam)(vi-VN)": "Thăng cấp một đơn vị Cấp 1 từ Bậc 4 trở xuống"
+      }
+    },
+    "spell_translator#key:s_032_name": {
+      "table": "spell_translator",
+      "key": "s_032_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_032_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "天选者之剑",
+        "Chinese (Traditional)(zh-TW)": "天選者之劍",
+        "English(en)": "Sword of the Chosen One",
+        "Vietnamese (Vietnam)(vi-VN)": "Thánh Kiếm của Kẻ Được Chọn"
+      }
+    },
+    "spell_translator#key:s_033_des": {
+      "table": "spell_translator",
+      "key": "s_033_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_033_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "选择一个友方单位。{sob}赋予其“{dm}：对所有单位造成2点伤害”",
+        "Chinese (Traditional)(zh-TW)": "選擇一個友方單位。{sob}賦予其“{dm}：對所有單位造成2點傷害”。",
+        "English(en)": "Choose an ally. {sob} Give it \"{dm}: Deal 2 damage to all units\"",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một đồng minh. {sob} Cho nó \"{dm}: Gây 2 sát thương lên toàn bộ đơn vị\""
+      }
+    },
+    "spell_translator#key:s_033_name": {
+      "table": "spell_translator",
+      "key": "s_033_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_033_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "箭雨",
+        "Chinese (Traditional)(zh-TW)": "箭雨",
+        "English(en)": "Hail of Arrows",
+        "Vietnamese (Vietnam)(vi-VN)": "Mưa Tên"
+      }
+    },
+    "spell_translator#key:s_034_des": {
+      "table": "spell_translator",
+      "key": "s_034_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_034_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{sob}对前排一个随机敌方单位施加{burn}(4)",
+        "Chinese (Traditional)(zh-TW)": "{sob}對前排一個隨機敵方單位施加{burn}(4)",
+        "English(en)": "{sob} {burn}(4) a random enemy on the front row",
+        "Vietnamese (Vietnam)(vi-VN)": "{sob} {burn}(4) một kẻ địch ngẫu nhiên trên hàng trước"
+      }
+    },
+    "spell_translator#key:s_034_name": {
+      "table": "spell_translator",
+      "key": "s_034_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_034_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "希腊火焰",
+        "Chinese (Traditional)(zh-TW)": "希臘火焰",
+        "English(en)": "Greek's Fire",
+        "Vietnamese (Vietnam)(vi-VN)": "Lửa Hy Lạp"
+      }
+    },
+    "spell_translator#key:s_035_des": {
+      "table": "spell_translator",
+      "key": "s_035_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_035_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "获得3个随机{med}",
+        "Chinese (Traditional)(zh-TW)": "獲得3個隨機{med}",
+        "English(en)": "Get 3 random {med}",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận 3 {med} ngẫu nhiên"
+      }
+    },
+    "spell_translator#key:s_035_name": {
+      "table": "spell_translator",
+      "key": "s_035_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_035_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "神秘药囊",
+        "Chinese (Traditional)(zh-TW)": "神秘藥囊",
+        "English(en)": "Mystical Pouch",
+        "Vietnamese (Vietnam)(vi-VN)": "Túi Thần"
+      }
+    },
+    "spell_translator#key:s_036_des": {
+      "table": "spell_translator",
+      "key": "s_036_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_036_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "摧毁一个{niles}友方单位。战斗中有空位时，召唤该单位并将其{hpStat}设为1。（此法术不可叠加）",
+        "Chinese (Traditional)(zh-TW)": "摧毀一個{niles}友方單位。戰鬥中有空位時，召喚該單位並將其{hpStat}設為1。（此法術不可疊加）",
+        "English(en)": "Destroy a {niles} ally. When you have space in battle, summon that unit and set its {hpStat} to 1. (This spell cannot be stacked)",
+        "Vietnamese (Vietnam)(vi-VN)": "Hủy diệt một đồng minh {niles}. Khi có khoảng trống trong chiến đấu, triệu hồi đơn vị đó và biển {hpStat} to 1. (Phép này không thể cộng dồn)"
+      }
+    },
+    "spell_translator#key:s_036_name": {
+      "table": "spell_translator",
+      "key": "s_036_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_036_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "木乃伊化",
+        "Chinese (Traditional)(zh-TW)": "木乃伊化",
+        "English(en)": "Mummification",
+        "Vietnamese (Vietnam)(vi-VN)": "Ướp Xác"
+      }
+    },
+    "spell_translator#key:s_038_des": {
+      "table": "spell_translator",
+      "key": "s_038_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_038_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{conjure}1个6阶单位",
+        "Chinese (Traditional)(zh-TW)": "{conjure}1個6階單位",
+        "English(en)": "{conjure} 1 unit from Tier 6",
+        "Vietnamese (Vietnam)(vi-VN)": "{conjure} một đơn vị từ Bậc 6"
+      }
+    },
+    "spell_translator#key:s_038_name": {
+      "table": "spell_translator",
+      "key": "s_038_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_038_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "召唤极限",
+        "Chinese (Traditional)(zh-TW)": "召喚極限",
+        "English(en)": "Invoke Maxima",
+        "Vietnamese (Vietnam)(vi-VN)": "Triệu Tập Tối Cao"
+      }
+    },
+    "spell_translator#key:s_04001_des": {
+      "table": "spell_translator",
+      "key": "s_04001_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04001_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "永久赋予一个友方单位+{medAtk}攻击",
+        "Chinese (Traditional)(zh-TW)": "永久賦予一個友方單位+{medAtk}攻擊",
+        "English(en)": "Give an ally +{medAtk} Attack permanently",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh +{medAtk} Sát Thương vĩnh viễn"
+      }
+    },
+    "spell_translator#key:s_04001_name": {
+      "table": "spell_translator",
+      "key": "s_04001_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04001_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "强攻丸",
+        "Chinese (Traditional)(zh-TW)": "強攻丸",
+        "English(en)": "Amplification Pill",
+        "Vietnamese (Vietnam)(vi-VN)": "Bội Lực Đan"
+      }
+    },
+    "spell_translator#key:s_04002_des": {
+      "table": "spell_translator",
+      "key": "s_04002_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04002_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "永久赋予一个友方单位+{medHp}生命值",
+        "Chinese (Traditional)(zh-TW)": "永久賦予一個友方單位+{medHp}生命值",
+        "English(en)": "Give an ally +{medHp} Health permanently",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh +{medHp} Máu vĩnh viễn"
+      }
+    },
+    "spell_translator#key:s_04002_name": {
+      "table": "spell_translator",
+      "key": "s_04002_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04002_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "延寿丸",
+        "Chinese (Traditional)(zh-TW)": "延壽丸",
+        "English(en)": "Longevity Pills",
+        "Vietnamese (Vietnam)(vi-VN)": "Diên Thọ Đan"
+      }
+    },
+    "spell_translator#key:s_04003_des": {
+      "table": "spell_translator",
+      "key": "s_04003_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04003_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "永久赋予一个友方单位+{medAtk}/+{medHp}",
+        "Chinese (Traditional)(zh-TW)": "永久賦予一個友方單位+{medAtk}/+{medHp}",
+        "English(en)": "Give an ally +{medAtk}/+{medHp} permanently",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh +{medAtk}/+{medHp} vĩnh viễn"
+      }
+    },
+    "spell_translator#key:s_04003_name": {
+      "table": "spell_translator",
+      "key": "s_04003_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04003_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "均衡丸",
+        "Chinese (Traditional)(zh-TW)": "均衡丸",
+        "English(en)": "Balance Pill",
+        "Vietnamese (Vietnam)(vi-VN)": "Thái Cực Đan"
+      }
+    },
+    "spell_translator#key:s_04004_des": {
+      "table": "spell_translator",
+      "key": "s_04004_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04004_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "永久赋予一个友方单位+{medAtk}/+{medHp}，并赋予{taunt}至下回合",
+        "Chinese (Traditional)(zh-TW)": "永久賦予一個友方單位+{medAtk}/+{medHp}，並賦予{taunt}至下回合",
+        "English(en)": "Give an ally +{medAtk}/+{medHp} permanently and {taunt} until next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh +{medAtk}/+{medHp} vĩnh viễn và {taunt} cho đến lượt sau"
+      }
+    },
+    "spell_translator#key:s_04004_name": {
+      "table": "spell_translator",
+      "key": "s_04004_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04004_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "固守丸",
+        "Chinese (Traditional)(zh-TW)": "固守丸",
+        "English(en)": "Fortifying Pill",
+        "Vietnamese (Vietnam)(vi-VN)": "Kiên Cốt Đan"
+      }
+    },
+    "spell_translator#key:s_04005_des": {
+      "table": "spell_translator",
+      "key": "s_04005_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04005_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个友方单位<style.highlight_orange>{rb}并以其最大{atkStat}</style>至下回合",
+        "Chinese (Traditional)(zh-TW)": "賦予一個友方單位<style.highlight_orange>{rb}並以其最大{atkStat}</style>至下回合",
+        "English(en)": "Give an ally <style.highlight_orange>{rb} with its maximum {atkStat}</style> until next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh <style.highlight_orange>{rb} với toàn bộ {atkStat}</style> cho đến lượt sau"
+      }
+    },
+    "spell_translator#key:s_04005_name": {
+      "table": "spell_translator",
+      "key": "s_04005_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04005_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "魂归丸",
+        "Chinese (Traditional)(zh-TW)": "魂歸丸",
+        "English(en)": "Soul Remigration Pill",
+        "Vietnamese (Vietnam)(vi-VN)": "Hoàn Hồn Đan"
+      }
+    },
+    "spell_translator#key:s_04006_des": {
+      "table": "spell_translator",
+      "key": "s_04006_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04006_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "永久赋予一个友方单位+{medAtk}/+{medHp}，并赋予{safeguard}至下回合",
+        "Chinese (Traditional)(zh-TW)": "永久賦予一個友方單位+{medAtk}/+{medHp}，並賦予{safeguard}至下回合",
+        "English(en)": "Give an ally +{medAtk}/+{medHp} permanently and {safeguard} until next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh +{medAtk}/+{medHp} vĩnh viễn và {safeguard} cho đến lượt sau"
+      }
+    },
+    "spell_translator#key:s_04006_name": {
+      "table": "spell_translator",
+      "key": "s_04006_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04006_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "龙鳞丸",
+        "Chinese (Traditional)(zh-TW)": "龍鱗丸",
+        "English(en)": "Dragon Scale Pill",
+        "Vietnamese (Vietnam)(vi-VN)": "Long Lân Đan"
+      }
+    },
+    "spell_translator#key:s_04007_des": {
+      "table": "spell_translator",
+      "key": "s_04007_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04007_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "永久赋予一个友方单位+{medAtk}/+{medHp}并触发其{dp}",
+        "Chinese (Traditional)(zh-TW)": "永久賦予一個友方單位+{medAtk}/+{medHp}並觸發其{dp}",
+        "English(en)": "Give an ally +{medAtk}/+{medHp} permanently and triggers its {dp}",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh +{medAtk}/+{medHp} vĩnh viễn và kích hoạt {dp} của nó"
+      }
+    },
+    "spell_translator#key:s_04007_name": {
+      "table": "spell_translator",
+      "key": "s_04007_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04007_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "觉醒丸",
+        "Chinese (Traditional)(zh-TW)": "覺醒丸",
+        "English(en)": "Awakening Pill",
+        "Vietnamese (Vietnam)(vi-VN)": "Giác Ngộ Đan"
+      }
+    },
+    "spell_translator#key:s_04008_des": {
+      "table": "spell_translator",
+      "key": "s_04008_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04008_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个友方单位\"在本场战斗中忽略首次致命伤害\"至下回合",
+        "Chinese (Traditional)(zh-TW)": "賦予一個友方單位“在本場戰鬥中忽略首次致命傷害”至下回合",
+        "English(en)": "Give an ally \"Ignore the first time this take fatal damage in battle\" until next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh \"Bỏ qua lần đầu tiên nhận sát thương gây tử vong\" cho đến lượt sau"
+      }
+    },
+    "spell_translator#key:s_04008_name": {
+      "table": "spell_translator",
+      "key": "s_04008_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04008_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "救命丸",
+        "Chinese (Traditional)(zh-TW)": "救命丸",
+        "English(en)": "Life-Saving Pill",
+        "Vietnamese (Vietnam)(vi-VN)": "Bảo Mệnh Đan"
+      }
+    },
+    "spell_translator#key:s_04009_des": {
+      "table": "spell_translator",
+      "key": "s_04009_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04009_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将一个友方单位的属性翻倍至下回合",
+        "Chinese (Traditional)(zh-TW)": "將一個友方單位的屬性翻倍至下回合",
+        "English(en)": "Double an ally stats until next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng gấp đôi chỉ số của một đồng minh cho đến lượt sau"
+      }
+    },
+    "spell_translator#key:s_04009_name": {
+      "table": "spell_translator",
+      "key": "s_04009_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04009_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "飞升丸",
+        "Chinese (Traditional)(zh-TW)": "飛升丸",
+        "English(en)": "Ascencion Pill",
+        "Vietnamese (Vietnam)(vi-VN)": "Thăng Hoa Đan"
+      }
+    },
+    "spell_translator#key:s_04010_des": {
+      "table": "spell_translator",
+      "key": "s_04010_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04010_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "永久赋予一个友方单位+{medAtk}/+{medHp}，并赋予{safeguard}、{rb}、{cleave}、{taunt}、{pierce}至下回合",
+        "Chinese (Traditional)(zh-TW)": "永久賦予一個友方單位+{medAtk}/+{medHp}，並賦予{safeguard}、{rb}、{cleave}、{taunt}、{pierce}至下回合",
+        "English(en)": "Give an ally +{medAtk}/+{medHp} permanently and {safeguard}, {rb}, {cleave}, {taunt}, {pierce} until next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh +{medAtk}/+{medHp} vĩnh viễn và cho nó {safeguard}, {rb}, {cleave}, {taunt}, {pierce} đến lượt sau"
+      }
+    },
+    "spell_translator#key:s_04010_name": {
+      "table": "spell_translator",
+      "key": "s_04010_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04010_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "五蕴丸",
+        "Chinese (Traditional)(zh-TW)": "五蘊丸",
+        "English(en)": "Five Skandhas Pill",
+        "Vietnamese (Vietnam)(vi-VN)": "Ngũ Uẩn Đan"
+      }
+    },
+    "spell_translator#key:s_04011_des": {
+      "table": "spell_translator",
+      "key": "s_04011_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04011_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个<style.highlight_orange>孙悟空</style>永久+{medAtk}/+{medHp}；或{safeguard}；或{pierce}；或{cleave}至下回合",
+        "Chinese (Traditional)(zh-TW)": "賦予一個<style.highlight_orange>孫悟空</style>永久+{medAtk}/+{medHp}；或{safeguard}；或{pierce}；或{cleave}至下回合",
+        "English(en)": "Give a <style.highlight_orange>Sun Wukong</style> +{medAtk}/+{medHp} permanently; or {safeguard} ; or {pierce}; or {cleave} until next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho <style.highlight_orange>Tôn Ngộ Không</style> +{medAtk}/+{medHp} vĩnh viễn; hoặc {safeguard} ;hoặc {pierce}; hoặc {cleave} cho đến lượt sau"
+      }
+    },
+    "spell_translator#key:s_04011_name": {
+      "table": "spell_translator",
+      "key": "s_04011_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04011_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "太上老君丹",
+        "Chinese (Traditional)(zh-TW)": "太上老君丹",
+        "English(en)": "Laozi's Pills",
+        "Vietnamese (Vietnam)(vi-VN)": "Lão Tử Tiên Đan"
+      }
+    },
+    "spell_translator#key:s_04011_opt_stats": {
+      "table": "spell_translator",
+      "key": "s_04011_opt_stats",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04011_opt_stats",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "Give a {champId} +{stats0}/+{stats1} permanently",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho {champId} +{stats0}/+{stats1} vĩnh viễn"
+      }
+    },
+    "spell_translator#key:s_04011_opt_tag": {
+      "table": "spell_translator",
+      "key": "s_04011_opt_tag",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04011_opt_tag",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "Give a {champId} {keyword} until next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho {champId} {keyword} cho tới lượt sau"
+      }
+    },
+    "spell_translator#key:s_04012_des": {
+      "table": "spell_translator",
+      "key": "s_04012_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04012_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将一个友方单位的{atkStat}翻倍至下回合",
+        "Chinese (Traditional)(zh-TW)": "將一個友方單位的{atkStat}翻倍至下回合",
+        "English(en)": "Double an ally {atkStat} until next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng gấp đôi {atkStat} cho đến lượt sau"
+      }
+    },
+    "spell_translator#key:s_04012_name": {
+      "table": "spell_translator",
+      "key": "s_04012_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_04012_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "猛虎丸",
+        "Chinese (Traditional)(zh-TW)": "猛虎丸",
+        "English(en)": "Raging Tiger Pill",
+        "Vietnamese (Vietnam)(vi-VN)": "Hổ Cuồng Đan"
+      }
+    },
+    "spell_translator#key:s_040_des": {
+      "table": "spell_translator",
+      "key": "s_040_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_040_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{sob}将一个随机敌方单位的{hpStat}设为1",
+        "Chinese (Traditional)(zh-TW)": "{sob}將一個隨機敵方單位的{hpStat}設為1",
+        "English(en)": "{sob} Set a random enemy's {hpStat} to 1",
+        "Vietnamese (Vietnam)(vi-VN)": "{sob} Biến {hpStat} của một kẻ địch ngẫu nhiên thành 1"
+      }
+    },
+    "spell_translator#key:s_040_name": {
+      "table": "spell_translator",
+      "key": "s_040_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_040_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "战斗诅咒",
+        "Chinese (Traditional)(zh-TW)": "戰鬥詛咒",
+        "English(en)": "Battle Curse",
+        "Vietnamese (Vietnam)(vi-VN)": "Lời Nguyền Chiến Trận"
+      }
+    },
+    "spell_translator#key:s_044_des": {
+      "table": "spell_translator",
+      "key": "s_044_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_044_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将一个单位的属性设为20/20。",
+        "Chinese (Traditional)(zh-TW)": "將一個單位的屬性設為20/20。",
+        "English(en)": "Set a unit's stats to 20/20.",
+        "Vietnamese (Vietnam)(vi-VN)": "Biến chỉ số của một đơn vị thành 20/20"
+      }
+    },
+    "spell_translator#key:s_044_name": {
+      "table": "spell_translator",
+      "key": "s_044_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_044_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "顿悟",
+        "Chinese (Traditional)(zh-TW)": "頓悟",
+        "English(en)": "Enlightenment",
+        "Vietnamese (Vietnam)(vi-VN)": "Khai Sáng"
+      }
+    },
+    "spell_translator#key:s_045_des": {
+      "table": "spell_translator",
+      "key": "s_045_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_045_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "用{spell}{ref}{sanctum}",
+        "Chinese (Traditional)(zh-TW)": "用{spell}{ref}{sanctum}",
+        "English(en)": "{ref} the {sanctum} with {spell}",
+        "Vietnamese (Vietnam)(vi-VN)": "{ref} toàn bộ {sanctum} thành {spell}"
+      }
+    },
+    "spell_translator#key:s_045_name": {
+      "table": "spell_translator",
+      "key": "s_045_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_045_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "秘法神殿",
+        "Chinese (Traditional)(zh-TW)": "秘法神殿",
+        "English(en)": "Arcanic Temple",
+        "Vietnamese (Vietnam)(vi-VN)": "Đền Phép"
+      }
+    },
+    "spell_translator#key:s_046_des": {
+      "table": "spell_translator",
+      "key": "s_046_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_046_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "选择一个单位，用来自相同神域的单位{ref}{sanctum}",
+        "Chinese (Traditional)(zh-TW)": "選擇一個單位，用來自相同神域的單位{ref}{sanctum}",
+        "English(en)": "Choose a unit. {ref} the {sanctum} with units from the same Realm",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một đơn vị. {ref} toàn bộ {sanctum} bằng những đơn vị cùng Tộc"
+      }
+    },
+    "spell_translator#key:s_046_name": {
+      "table": "spell_translator",
+      "key": "s_046_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_046_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "精华献祭",
+        "Chinese (Traditional)(zh-TW)": "精華獻祭",
+        "English(en)": "Essence Offering",
+        "Vietnamese (Vietnam)(vi-VN)": "Dâng Hồn"
+      }
+    },
+    "spell_translator#key:s_047_des": {
+      "table": "spell_translator",
+      "key": "s_047_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_047_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{remove}一个单位，将其属性转移给一个随机友方单位",
+        "Chinese (Traditional)(zh-TW)": "{remove}一個單位，將其屬性轉移給一個隨機友方單位",
+        "English(en)": "{remove} a unit. Give its stats to a random ally",
+        "Vietnamese (Vietnam)(vi-VN)": "{remove} một đơn vị. Đưa chỉ số của nó cho một đồng minh ngẫu nhiên"
+      }
+    },
+    "spell_translator#key:s_047_name": {
+      "table": "spell_translator",
+      "key": "s_047_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_047_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "尤弥尔冈德的吞噬",
+        "Chinese (Traditional)(zh-TW)": "尤彌爾岡德的吞噬",
+        "English(en)": "Jörmungandr's Devour",
+        "Vietnamese (Vietnam)(vi-VN)": "Jörmungandr Nuốt Chửng"
+      }
+    },
+    "spell_translator#key:s_049_des": {
+      "table": "spell_translator",
+      "key": "s_049_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_049_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予所有友方单位+6/+6",
+        "Chinese (Traditional)(zh-TW)": "賦予所有友方單位+6/+6",
+        "English(en)": "Give all allies +6/+6",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho tất cả đồng minh +6/+6"
+      }
+    },
+    "spell_translator#key:s_049_name": {
+      "table": "spell_translator",
+      "key": "s_049_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_049_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "激励令",
+        "Chinese (Traditional)(zh-TW)": "激勵令",
+        "English(en)": "The Exhortation",
+        "Vietnamese (Vietnam)(vi-VN)": "Phất Cờ Hiệu Triệu"
+      }
+    },
+    "spell_translator#key:s_050_des": {
+      "table": "spell_translator",
+      "key": "s_050_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_050_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "二选一：{remove}一个友方单位，将其{atkStat}或{hpStat}转移给一个随机友方单位",
+        "Chinese (Traditional)(zh-TW)": "二選一：{remove}一個友方單位，將其{atkStat}或{hpStat}轉移給一個隨機友方單位",
+        "English(en)": "Choose One: {remove} an ally, give its {atkStat} or {hpStat} to a random ally",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn Một: {remove} một đồng minh, đưa {atkStat} hoặc {hpStat} của nó cho một đồng minh khác"
+      }
+    },
+    "spell_translator#key:s_050_name": {
+      "table": "spell_translator",
+      "key": "s_050_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_050_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "拆解者",
+        "Chinese (Traditional)(zh-TW)": "拆解者",
+        "English(en)": "Salvager",
+        "Vietnamese (Vietnam)(vi-VN)": "Tận Dụng"
+      }
+    },
+    "spell_translator#key:s_050_opt": {
+      "table": "spell_translator",
+      "key": "s_050_opt",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_050_opt",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "{remove} an ally, give its {stat_type} to a random ally",
+        "Vietnamese (Vietnam)(vi-VN)": "{remove} một đồng minh, đưa {stat_type} của nó cho một đồng minh khác"
+      }
+    },
+    "spell_translator#key:s_052_des": {
+      "table": "spell_translator",
+      "key": "s_052_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_052_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "选择一个单位，{conjure}一个相同阶级的单位",
+        "Chinese (Traditional)(zh-TW)": "選擇一個單位，{conjure}一個相同階級的單位",
+        "English(en)": "Choose a unit. {conjure} a unit from the same Tier",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một đơn vị. {conjure} một đơn vị cùng Bậc"
+      }
+    },
+    "spell_translator#key:s_052_name": {
+      "table": "spell_translator",
+      "key": "s_052_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_052_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "精准召唤",
+        "Chinese (Traditional)(zh-TW)": "精准召喚",
+        "English(en)": "Precise Invocation",
+        "Vietnamese (Vietnam)(vi-VN)": "Triệu Tập Chuẩn Xác"
+      }
+    },
+    "spell_translator#key:s_053_des": {
+      "table": "spell_translator",
+      "key": "s_053_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_053_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "下回合获得一个<style.highlight_orange>卡戎</style>",
+        "Chinese (Traditional)(zh-TW)": "下回合獲得一個<style.highlight_orange>卡戎</style>",
+        "English(en)": "Get a <style.highlight_orange>Charon</style> next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận một <style.highlight_orange>Charon</style> vào lượt sau"
+      }
+    },
+    "spell_translator#key:s_053_name": {
+      "table": "spell_translator",
+      "key": "s_053_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_053_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "呼唤渡船",
+        "Chinese (Traditional)(zh-TW)": "呼喚渡船",
+        "English(en)": "Call for the Ferry",
+        "Vietnamese (Vietnam)(vi-VN)": "Gọi Đò"
+      }
+    },
+    "spell_translator#key:s_054_des": {
+      "table": "spell_translator",
+      "key": "s_054_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_054_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "三选一：获得2个随机3阶、4阶或5阶单位",
+        "Chinese (Traditional)(zh-TW)": "三選一：獲得2個隨機3階、4階或5階單位",
+        "English(en)": "Choose One: Get 2 random Tier 3; Tier 4; or Tier 5 units",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn Một: Nhận 2 đơn vị ngẫu nhiên từ Bậc 3; Bậc 4; hoặc Bậc 5"
+      }
+    },
+    "spell_translator#key:s_054_name": {
+      "table": "spell_translator",
+      "key": "s_054_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_054_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "小型集会",
+        "Chinese (Traditional)(zh-TW)": "小型集會",
+        "English(en)": "Small Gathering",
+        "Vietnamese (Vietnam)(vi-VN)": "Hội Họp Quân Đoàn"
+      }
+    },
+    "spell_translator#key:s_054_opt": {
+      "table": "spell_translator",
+      "key": "s_054_opt",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_054_opt",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "Get 2 random Tier {number} units.",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận ngẫu nhiên 2 đơn vị Bậc {number}"
+      }
+    },
+    "spell_translator#key:s_055_des": {
+      "table": "spell_translator",
+      "key": "s_055_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_055_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个单位+8/+8乘以其品阶",
+        "Chinese (Traditional)(zh-TW)": "賦予一個單位+8/+8乘以其品階",
+        "English(en)": "Give a unit +8/+8 times its Rank",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đơn vị +8/+8 nhân với Cấp của nó"
+      }
+    },
+    "spell_translator#key:s_055_name": {
+      "table": "spell_translator",
+      "key": "s_055_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_055_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "银刃",
+        "Chinese (Traditional)(zh-TW)": "銀刃",
+        "English(en)": "Silver Edge",
+        "Vietnamese (Vietnam)(vi-VN)": "Lương Ngân Binh Khí"
+      }
+    },
+    "spell_translator#key:s_056_des": {
+      "table": "spell_translator",
+      "key": "s_056_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_056_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "选择一个单位，再选择一个{babyl}单位，将前者变形为后者",
+        "Chinese (Traditional)(zh-TW)": "選擇一個單位，再選擇一個{babyl}單位，將前者變形為後者",
+        "English(en)": "Choose a unit, then choose a {babyl} unit to transform it into",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một đơn vị, sau đó chọn một đơn vị {babyl} để biến nó thành"
+      }
+    },
+    "spell_translator#key:s_056_name": {
+      "table": "spell_translator",
+      "key": "s_056_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_056_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "命运石板",
+        "Chinese (Traditional)(zh-TW)": "命運石板",
+        "English(en)": "Tablet of Destinies",
+        "Vietnamese (Vietnam)(vi-VN)": "Phiến Đá Số Phận"
+      }
+    },
+    "spell_translator#key:s_057_des": {
+      "table": "spell_translator",
+      "key": "s_057_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_057_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "若你在上一场战斗中落败，获得4枚金币",
+        "Chinese (Traditional)(zh-TW)": "若你在上一場戰鬥中落敗，獲得4枚金幣",
+        "English(en)": "If you lost your last battle, gain 4 Gold",
+        "Vietnamese (Vietnam)(vi-VN)": "Nếu ngươi thua trận chiến trước, nhận 4 Vàng"
+      }
+    },
+    "spell_translator#key:s_057_name": {
+      "table": "spell_translator",
+      "key": "s_057_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_057_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "无形援助",
+        "Chinese (Traditional)(zh-TW)": "無形援助",
+        "English(en)": "Unseen Aid",
+        "Vietnamese (Vietnam)(vi-VN)": "Viện Trợ Vô Danh"
+      }
+    },
+    "spell_translator#key:s_058_des": {
+      "table": "spell_translator",
+      "key": "s_058_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_058_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "选择敌方场地上的一个位置<style.highlight_orange>侦察</style>",
+        "Chinese (Traditional)(zh-TW)": "選擇敵方場地上的一個位置<style.highlight_orange>偵察</style>",
+        "English(en)": "Choose a space on the enemy board to <style.highlight_orange>Reveal</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "Chọn một khoảng trống trên sân của kẻ địch kế tiếp để <style.highlight_orange>Do Thám</style>"
+      }
+    },
+    "spell_translator#key:s_058_name": {
+      "table": "spell_translator",
+      "key": "s_058_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_058_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "小斥候",
+        "Chinese (Traditional)(zh-TW)": "小斥候",
+        "English(en)": "Tiny Scout",
+        "Vietnamese (Vietnam)(vi-VN)": "Trinh Sát Tí Hon"
+      }
+    },
+    "spell_translator#key:s_060_des": {
+      "table": "spell_translator",
+      "key": "s_060_des",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_060_des",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予一个{olym}友方单位{safeguard}至下回合",
+        "Chinese (Traditional)(zh-TW)": "賦予一個{olym}友方單位{safeguard}至下回合",
+        "English(en)": "Give an {olym} ally {safeguard} until next turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho một đồng minh {olym} {safeguard} cho đến lượt sau"
+      }
+    },
+    "spell_translator#key:s_060_name": {
+      "table": "spell_translator",
+      "key": "s_060_name",
+      "id": "",
+      "entry_uid": "spell_translator#key:s_060_name",
+      "cells": {
+        "Chinese (Simplified)(zh)": "借来的神盾",
+        "Chinese (Traditional)(zh-TW)": "借來的神盾",
+        "English(en)": "Borrowed Aegis",
+        "Vietnamese (Vietnam)(vi-VN)": "Khiên Mượn"
+      }
+    }
+  }
+}

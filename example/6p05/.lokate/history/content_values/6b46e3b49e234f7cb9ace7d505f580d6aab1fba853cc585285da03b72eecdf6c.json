@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "quest_translator",
+  "table_hash": "6b46e3b49e234f7cb9ace7d505f580d6aab1fba853cc585285da03b72eecdf6c",
+  "rows": {
+    "quest_translator#key:add_conceal_x_times": {
+      "table": "quest_translator",
+      "key": "add_conceal_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:add_conceal_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予友方单位{number}次{conceal}",
+        "Chinese (Traditional)(zh-TW)": "賦予友方單位{number}次{conceal}",
+        "English(en)": "Give {number} {conceal} to allies",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho {number} đồng minh {conceal}"
+      }
+    },
+    "quest_translator#key:add_medicine_x_times": {
+      "table": "quest_translator",
+      "key": "add_medicine_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:add_medicine_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "获得{number}个{med}",
+        "Chinese (Traditional)(zh-TW)": "獲得{number}個{med}",
+        "English(en)": "Get {number} {med}",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận {number} {med}"
+      }
+    },
+    "quest_translator#key:add_safeguard_x_times": {
+      "table": "quest_translator",
+      "key": "add_safeguard_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:add_safeguard_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予{number}个友方单位{safeguard}",
+        "Chinese (Traditional)(zh-TW)": "賦予{number}個友方單位{safeguard}",
+        "English(en)": "Give {safeguard} to {number} allies",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho {number} đồng minh {safeguard}"
+      }
+    },
+    "quest_translator#key:add_x_card": {
+      "table": "quest_translator",
+      "key": "add_x_card",
+      "id": "",
+      "entry_uid": "quest_translator#key:add_x_card",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将{number}张牌加入手牌",
+        "Chinese (Traditional)(zh-TW)": "將{number}張牌加入手牌",
+        "English(en)": "Add {number} cards to your hand",
+        "Vietnamese (Vietnam)(vi-VN)": "Thêm {number} lá bài vào tay"
+      }
+    },
+    "quest_translator#key:battle_win_streak": {
+      "table": "quest_translator",
+      "key": "battle_win_streak",
+      "id": "",
+      "entry_uid": "quest_translator#key:battle_win_streak",
+      "cells": {
+        "Chinese (Simplified)(zh)": "连续赢得{number}场战斗",
+        "Chinese (Traditional)(zh-TW)": "連續赢得{number}場戰鬥",
+        "English(en)": "Win {number} battles in a row",
+        "Vietnamese (Vietnam)(vi-VN)": "Thắng {number} lượt đấu liên tiếp"
+      }
+    },
+    "quest_translator#key:buy_x_units": {
+      "table": "quest_translator",
+      "key": "buy_x_units",
+      "id": "",
+      "entry_uid": "quest_translator#key:buy_x_units",
+      "cells": {
+        "Chinese (Simplified)(zh)": "购买{number}个单位",
+        "Chinese (Traditional)(zh-TW)": "購買{number}個單位",
+        "English(en)": "Buy {number} units",
+        "Vietnamese (Vietnam)(vi-VN)": "Mua {number} đơn vị"
+      }
+    },
+    "quest_translator#key:cast_medicine_x_times": {
+      "table": "quest_translator",
+      "key": "cast_medicine_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:cast_medicine_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "施放{number}个{med}",
+        "Chinese (Traditional)(zh-TW)": "施放{number}個{med}",
+        "English(en)": "Cast {number} {med}",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho {number} {med}"
+      }
+    },
+    "quest_translator#key:consume_x_unit_from_tavern": {
+      "table": "quest_translator",
+      "key": "consume_x_unit_from_tavern",
+      "id": "",
+      "entry_uid": "quest_translator#key:consume_x_unit_from_tavern",
+      "cells": {
+        "Chinese (Simplified)(zh)": "从{sanctum}中消耗{number}个单位",
+        "Chinese (Traditional)(zh-TW)": "從{sanctum}中消耗{number}個單位",
+        "English(en)": "Consume {number} units from the {sanctum}",
+        "Vietnamese (Vietnam)(vi-VN)": "Hấp Thụ {number} đơn vị từ {sanctum}"
+      }
+    },
+    "quest_translator#key:deal_damage_without_attack_x_times": {
+      "table": "quest_translator",
+      "key": "deal_damage_without_attack_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:deal_damage_without_attack_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "通过非攻击或反击方式造成{number}点伤害",
+        "Chinese (Traditional)(zh-TW)": "通过非攻擊或反擊方式造成{number}點傷害",
+        "English(en)": "Deal {number} damage not from attacking or counter attacking",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây ra {number} sát thương mà không từ tấn công hay phản công"
+      }
+    },
+    "quest_translator#key:deal_x_damage": {
+      "table": "quest_translator",
+      "key": "deal_x_damage",
+      "id": "",
+      "entry_uid": "quest_translator#key:deal_x_damage",
+      "cells": {
+        "Chinese (Simplified)(zh)": "造成{number}点伤害",
+        "Chinese (Traditional)(zh-TW)": "造成{number}點傷害",
+        "English(en)": "Deal {number} damage",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây {number} sát thương"
+      }
+    },
+    "quest_translator#key:deploy_babylon_unit": {
+      "table": "quest_translator",
+      "key": "deploy_babylon_unit",
+      "id": "",
+      "entry_uid": "quest_translator#key:deploy_babylon_unit",
+      "cells": {
+        "Chinese (Simplified)(zh)": "部署{number}个巴比伦单位",
+        "Chinese (Traditional)(zh-TW)": "部署{number}個巴比倫單位",
+        "English(en)": "Deploy {number} Babylon units",
+        "Vietnamese (Vietnam)(vi-VN)": "Triển khai {number} đơn vị Babylon"
+      }
+    },
+    "quest_translator#key:deploy_x_units_in_single_turn": {
+      "table": "quest_translator",
+      "key": "deploy_x_units_in_single_turn",
+      "id": "",
+      "entry_uid": "quest_translator#key:deploy_x_units_in_single_turn",
+      "cells": {
+        "Chinese (Simplified)(zh)": "在单回合内部署{number}个单位",
+        "Chinese (Traditional)(zh-TW)": "在單回合内部署{number}個單位",
+        "English(en)": "Deploy {number} units in a single turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Triển khai {number} đơn vị trong 1 lượt duy nhất"
+      }
+    },
+    "quest_translator#key:enhance_medicine_to_x_stat": {
+      "table": "quest_translator",
+      "key": "enhance_medicine_to_x_stat",
+      "id": "",
+      "entry_uid": "quest_translator#key:enhance_medicine_to_x_stat",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将你的{med}强化至赋予+{number}/+{number2}",
+        "Chinese (Traditional)(zh-TW)": "將你的{med}強化至賦予+{number}/+{number2}",
+        "English(en)": "Increase your {med} pills to give +{number}/+{number2}",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng {med} lên +{number}/+{number2}"
+      }
+    },
+    "quest_translator#key:enhance_tavern_unit_to_x_highest_stat": {
+      "table": "quest_translator",
+      "key": "enhance_tavern_unit_to_x_highest_stat",
+      "id": "",
+      "entry_uid": "quest_translator#key:enhance_tavern_unit_to_x_highest_stat",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将{sanctum}中一个单位强化至至少{number}/{number}",
+        "Chinese (Traditional)(zh-TW)": "將{sanctum}中一個單位強化至至少{number}/{number}",
+        "English(en)": "Enhance a unit on the {sanctum} to at least {number}/{number}",
+        "Vietnamese (Vietnam)(vi-VN)": "Cường hóa một đơn vị trong {sanctum} lên ít nhất {number}/{number}"
+      }
+    },
+    "quest_translator#key:enhance_unit_to_x_highest_stat": {
+      "table": "quest_translator",
+      "key": "enhance_unit_to_x_highest_stat",
+      "id": "",
+      "entry_uid": "quest_translator#key:enhance_unit_to_x_highest_stat",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将一个单位强化至至少{number}点攻击或生命值",
+        "Chinese (Traditional)(zh-TW)": "將一個單位強化至至少{number}點攻擊或生命值",
+        "English(en)": "Enhance a unit to at least {number} Attack or Health",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng cấp 1 đơn vị lên đến ít nhất {number} Sát Thương hoặc Máu"
+      }
+    },
+    "quest_translator#key:get_unit_not_from_buy_quest_x_times": {
+      "table": "quest_translator",
+      "key": "get_unit_not_from_buy_quest_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:get_unit_not_from_buy_quest_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "通过非购买方式获得{number}个单位",
+        "Chinese (Traditional)(zh-TW)": "通过非購買方式獲得{number}個單位",
+        "English(en)": "Get {number} units not from buying",
+        "Vietnamese (Vietnam)(vi-VN)": "Nhận được {number} đơn vị mà không cần mua"
+      }
+    },
+    "quest_translator#key:give_x_stat_to_allies": {
+      "table": "quest_translator",
+      "key": "give_x_stat_to_allies",
+      "id": "",
+      "entry_uid": "quest_translator#key:give_x_stat_to_allies",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赋予友方单位共{number}点属性",
+        "Chinese (Traditional)(zh-TW)": "賦予友方單位共{number}點屬性",
+        "English(en)": "Give {number} stats to allies",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho đồng minh {number} chỉ số"
+      }
+    },
+    "quest_translator#key:hachiman_strike": {
+      "table": "quest_translator",
+      "key": "hachiman_strike",
+      "id": "",
+      "entry_uid": "quest_translator#key:hachiman_strike",
+      "cells": {
+        "Chinese (Simplified)(zh)": "使八幡神在单次攻击中造成{number}次伤害",
+        "Chinese (Traditional)(zh-TW)": "使八幡神在單次攻擊中造成{number}次傷害",
+        "English(en)": "Have Hachiman deal damage {number} times in a single attack",
+        "Vietnamese (Vietnam)(vi-VN)": "Hachiman gây sát thương {number} lần trong một lần đánh"
+      }
+    },
+    "quest_translator#key:kill_x_enemy_unit": {
+      "table": "quest_translator",
+      "key": "kill_x_enemy_unit",
+      "id": "",
+      "entry_uid": "quest_translator#key:kill_x_enemy_unit",
+      "cells": {
+        "Chinese (Simplified)(zh)": "击杀{number}个敌方单位",
+        "Chinese (Traditional)(zh-TW)": "擊殺{number}個敵方單位",
+        "English(en)": "Slay {number} enemies",
+        "Vietnamese (Vietnam)(vi-VN)": "Kết liễu {number} kẻ địch"
+      }
+    },
+    "quest_translator#key:loki_transformation": {
+      "table": "quest_translator",
+      "key": "loki_transformation",
+      "id": "",
+      "entry_uid": "quest_translator#key:loki_transformation",
+      "cells": {
+        "Chinese (Simplified)(zh)": "以洛基的身份使用所有其他<style.highlight_orange>神明之力</style>",
+        "Chinese (Traditional)(zh-TW)": "以洛基的身份使用所有其他<style.highlight_orange>神明之力</style>",
+        "English(en)": "Use all other <style.highlight_orange>God's Power</style> as Loki",
+        "Vietnamese (Vietnam)(vi-VN)": "Sử dụng tất cả <style.highlight_orange>Quyền Năng</style> của các Thần Bảo Hộ khác khi chơi Loki"
+      }
+    },
+    "quest_translator#key:permanent_inc_reach_x": {
+      "table": "quest_translator",
+      "key": "permanent_inc_reach_x",
+      "id": "",
+      "entry_uid": "quest_translator#key:permanent_inc_reach_x",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将你的永久{inc}提升至+{number}",
+        "Chinese (Traditional)(zh-TW)": "將你的永久{inc}提升至+{number}",
+        "English(en)": "Increase your permanent {inc} to +{number}",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng vĩnh viễn {inc} lên +{number}"
+      }
+    },
+    "quest_translator#key:permanent_income_reach_x": {
+      "table": "quest_translator",
+      "key": "permanent_income_reach_x",
+      "id": "",
+      "entry_uid": "quest_translator#key:permanent_income_reach_x",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将你的永久{inc}提升至+{number}",
+        "Chinese (Traditional)(zh-TW)": "將你的永久{inc}提升至+{number}",
+        "English(en)": "Increase your permanent {inc} to +{number}",
+        "Vietnamese (Vietnam)(vi-VN)": "Tăng vĩnh viễn {inc} lên +{number}"
+      }
+    },
+    "quest_translator#key:play_x_normal_or_ranked_games": {
+      "table": "quest_translator",
+      "key": "play_x_normal_or_ranked_games",
+      "id": "",
+      "entry_uid": "quest_translator#key:play_x_normal_or_ranked_games",
+      "cells": {
+        "Chinese (Simplified)(zh)": "进行{number}场普通或排位游戏",
+        "Chinese (Traditional)(zh-TW)": "進行{number}場普通或排位遊戲",
+        "English(en)": "Play {number} Normal or Ranked games",
+        "Vietnamese (Vietnam)(vi-VN)": "Chơi {number} trận Đấu Thường hoặc Đấu Hạng"
+      }
+    },
+    "quest_translator#key:rank_up_x_units": {
+      "table": "quest_translator",
+      "key": "rank_up_x_units",
+      "id": "",
+      "entry_uid": "quest_translator#key:rank_up_x_units",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将{number}个单位晋阶至{number2}品",
+        "Chinese (Traditional)(zh-TW)": "將{number}個單位進階至{number2}品",
+        "English(en)": "Rank up {number} units to Rank {number2}",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng {number} đơn vị lên Cấp {number2}"
+      }
+    },
+    "quest_translator#key:rb_x_times": {
+      "table": "quest_translator",
+      "key": "rb_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:rb_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "使{number}个单位触发{rb}",
+        "Chinese (Traditional)(zh-TW)": "使{number}個單位觸發{rb}",
+        "English(en)": "Have {number} units {rb}",
+        "Vietnamese (Vietnam)(vi-VN)": "Có {number} đơn vị được {rb}"
+      }
+    },
+    "quest_translator#key:reborn_x_times": {
+      "table": "quest_translator",
+      "key": "reborn_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:reborn_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "使{number}个单位触发{rb}",
+        "Chinese (Traditional)(zh-TW)": "使{number}個單位觸發{rb}",
+        "English(en)": "Have {number} units {rb}",
+        "Vietnamese (Vietnam)(vi-VN)": "Có {number} đơn vị được {rb}"
+      }
+    },
+    "quest_translator#key:refresh_sanctum": {
+      "table": "quest_translator",
+      "key": "refresh_sanctum",
+      "id": "",
+      "entry_uid": "quest_translator#key:refresh_sanctum",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{ref}{sanctum}{number}次",
+        "Chinese (Traditional)(zh-TW)": "{ref}{sanctum}{number}次",
+        "English(en)": "{ref} the {sanctum} {number} times",
+        "Vietnamese (Vietnam)(vi-VN)": "{ref} {sanctum} {number} lần"
+      }
+    },
+    "quest_translator#key:rf_sanctum": {
+      "table": "quest_translator",
+      "key": "rf_sanctum",
+      "id": "",
+      "entry_uid": "quest_translator#key:rf_sanctum",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{ref}{sanctum}{number}次",
+        "Chinese (Traditional)(zh-TW)": "{ref}{sanctum}{number}次",
+        "English(en)": "{ref} the {sanctum} {number} times",
+        "Vietnamese (Vietnam)(vi-VN)": "{ref} {sanctum} {number} lần"
+      }
+    },
+    "quest_translator#key:spread_sonnimne_passive": {
+      "table": "quest_translator",
+      "key": "spread_sonnimne_passive",
+      "id": "",
+      "entry_uid": "quest_translator#key:spread_sonnimne_passive",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将{name}的效果赋予{number}个单位",
+        "Chinese (Traditional)(zh-TW)": "將{name}的效果賦予{number}個單位",
+        "English(en)": "Give {name}'s effect to {number} units",
+        "Vietnamese (Vietnam)(vi-VN)": "Cho hiệu ứng của {name} cho {number} đơn vị"
+      }
+    },
+    "quest_translator#key:summon_by_id": {
+      "table": "quest_translator",
+      "key": "summon_by_id",
+      "id": "",
+      "entry_uid": "quest_translator#key:summon_by_id",
+      "cells": {
+        "Chinese (Simplified)(zh)": "召唤{number} {sumId}",
+        "Chinese (Traditional)(zh-TW)": "召喚{number} {sumId}",
+        "English(en)": "Summon {number} {sumId}",
+        "Vietnamese (Vietnam)(vi-VN)": "Triệu hồi {number} {sumId}"
+      }
+    },
+    "quest_translator#key:summon_from_hand_x_times": {
+      "table": "quest_translator",
+      "key": "summon_from_hand_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:summon_from_hand_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "在战斗中从手牌召唤{number}个单位",
+        "Chinese (Traditional)(zh-TW)": "在戰鬥中從手牌召喚{number}個單位",
+        "English(en)": "Summon {number} units from your hand in battle",
+        "Vietnamese (Vietnam)(vi-VN)": "Triệu hồi {number} đơn vị từ tay trong chiến đấu"
+      }
+    },
+    "quest_translator#key:summon_hand_unit_with_at_least_x_stat": {
+      "table": "quest_translator",
+      "key": "summon_hand_unit_with_at_least_x_stat",
+      "id": "",
+      "entry_uid": "quest_translator#key:summon_hand_unit_with_at_least_x_stat",
+      "cells": {
+        "Chinese (Simplified)(zh)": "在战斗中从手牌召唤一个{number}/{number}的单位",
+        "Chinese (Traditional)(zh-TW)": "在戰鬥中從手牌召喚一個{number}/{number}的單位",
+        "English(en)": "Summon a {number}/{number} unit from your hand in battle",
+        "Vietnamese (Vietnam)(vi-VN)": "Triệu hồi một đơn vị {number}/{number} từ tay trong chiến đấu"
+      }
+    },
+    "quest_translator#key:summon_x": {
+      "table": "quest_translator",
+      "key": "summon_x",
+      "id": "",
+      "entry_uid": "quest_translator#key:summon_x",
+      "cells": {
+        "Chinese (Simplified)(zh)": "召唤{number} 个单位",
+        "Chinese (Traditional)(zh-TW)": "召喚{number}個單位",
+        "English(en)": "Summon {number} units",
+        "Vietnamese (Vietnam)(vi-VN)": "Triệu hồi {number} đơn vị"
+      }
+    },
+    "quest_translator#key:survival_x_game": {
+      "table": "quest_translator",
+      "key": "survival_x_game",
+      "id": "",
+      "entry_uid": "quest_translator#key:survival_x_game",
+      "cells": {
+        "Chinese (Simplified)(zh)": "在{number}场游戏中存活至最后",
+        "Chinese (Traditional)(zh-TW)": "在{number}場遊戲中存活至最後",
+        "English(en)": "Survive {number} games",
+        "Vietnamese (Vietnam)(vi-VN)": "Sống sót {number} trận"
+      }
+    },
+    "quest_translator#key:transform_wukong": {
+      "table": "quest_translator",
+      "key": "transform_wukong",
+      "id": "",
+      "entry_uid": "quest_translator#key:transform_wukong",
+      "cells": {
+        "Chinese (Simplified)(zh)": "将{number}只小猴子变形为孙悟空",
+        "Chinese (Traditional)(zh-TW)": "將{number}隻小猴子變形為孫悟空",
+        "English(en)": "Transform {number} Small Monkeys into Sun Wukong",
+        "Vietnamese (Vietnam)(vi-VN)": "Biến {number} Khỉ Nhỏ thành Tôn Ngộ Không"
+      }
+    },
+    "quest_translator#key:trigger_demise_by_id": {
+      "table": "quest_translator",
+      "key": "trigger_demise_by_id",
+      "id": "",
+      "entry_uid": "quest_translator#key:trigger_demise_by_id",
+      "cells": {
+        "Chinese (Simplified)(zh)": "触发{name}的{dm}效果{number}次",
+        "Chinese (Traditional)(zh-TW)": "觸發{name}的{dm}效果{number}次",
+        "English(en)": "Trigger {name}'s {dm} {number} times",
+        "Vietnamese (Vietnam)(vi-VN)": "Kích hoạt {dm} của {name} {number} lần"
+      }
+    },
+    "quest_translator#key:trigger_end_turn_x_times": {
+      "table": "quest_translator",
+      "key": "trigger_end_turn_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:trigger_end_turn_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "触发你的{et}效果{number}次",
+        "Chinese (Traditional)(zh-TW)": "觸發你的{et}效果{number}次",
+        "English(en)": "Trigger your {et} effects {number} times",
+        "Vietnamese (Vietnam)(vi-VN)": "Kích hoạt hiệu ứng {et} {number} lần"
+      }
+    },
+    "quest_translator#key:trigger_keyword_x_times": {
+      "table": "quest_translator",
+      "key": "trigger_keyword_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:trigger_keyword_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "触发{keyword}{number}次",
+        "Chinese (Traditional)(zh-TW)": "觸發{keyword}{number}次",
+        "English(en)": "Trigger {keyword} {number} times",
+        "Vietnamese (Vietnam)(vi-VN)": "Kích hoạt {keyword} {number} lần"
+      }
+    },
+    "quest_translator#key:trigger_lethal_x_times": {
+      "table": "quest_translator",
+      "key": "trigger_lethal_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:trigger_lethal_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "用{lethal}击杀{number}个敌方单位",
+        "Chinese (Traditional)(zh-TW)": "用{lethal}擊殺{number}個敵方單位",
+        "English(en)": "Slay {number} enemies with {lethal}",
+        "Vietnamese (Vietnam)(vi-VN)": "Kết liễu {number} kẻ địch bằng {lethal}"
+      }
+    },
+    "quest_translator#key:trigger_slay_x_times": {
+      "table": "quest_translator",
+      "key": "trigger_slay_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:trigger_slay_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "触发{keyword} {number} 次",
+        "Chinese (Traditional)(zh-TW)": "觸發{keyword} {number} 次",
+        "English(en)": "Trigger {keyword} {number} times",
+        "Vietnamese (Vietnam)(vi-VN)": "Kích hoạt {keyword} {number} lần"
+      }
+    },
+    "quest_translator#key:trigger_unit_passive": {
+      "table": "quest_translator",
+      "key": "trigger_unit_passive",
+      "id": "",
+      "entry_uid": "quest_translator#key:trigger_unit_passive",
+      "cells": {
+        "Chinese (Simplified)(zh)": "触发{name}的效果{number}次",
+        "Chinese (Traditional)(zh-TW)": "觸發{name}的效果{number}次",
+        "English(en)": "Trigger {name}'s effect {number} times",
+        "Vietnamese (Vietnam)(vi-VN)": "Kích hoạt nội tại của {name} {number} lần"
+      }
+    },
+    "quest_translator#key:upgrade_tavern_x_times": {
+      "table": "quest_translator",
+      "key": "upgrade_tavern_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:upgrade_tavern_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "升级你的{sanctum}{number}次",
+        "Chinese (Traditional)(zh-TW)": "升級你的{sanctum}{number}次",
+        "English(en)": "Upgrade your {sanctum} {number} times",
+        "Vietnamese (Vietnam)(vi-VN)": "Nâng cấp {sanctum} {number} lần"
+      }
+    },
+    "quest_translator#key:use_sanctum_spell_x_times": {
+      "table": "quest_translator",
+      "key": "use_sanctum_spell_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:use_sanctum_spell_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "打出{number}张法术",
+        "Chinese (Traditional)(zh-TW)": "打出{number}張法術",
+        "English(en)": "Play {number} Spells",
+        "Vietnamese (Vietnam)(vi-VN)": "Dùng {number} Phép"
+      }
+    },
+    "quest_translator#key:use_spell_x_times": {
+      "table": "quest_translator",
+      "key": "use_spell_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:use_spell_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "使用{spell}{number}次",
+        "Chinese (Traditional)(zh-TW)": "使用{spell}{number}次",
+        "English(en)": "Use {spell} {number} times",
+        "Vietnamese (Vietnam)(vi-VN)": "Dùng lá {spell} {number} lần"
+      }
+    },
+    "quest_translator#key:use_tavern_spell_x_times": {
+      "table": "quest_translator",
+      "key": "use_tavern_spell_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:use_tavern_spell_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "打出{number}张{spell}",
+        "Chinese (Traditional)(zh-TW)": "打出{number}張{spell}",
+        "English(en)": "Play {number} {spell}",
+        "Vietnamese (Vietnam)(vi-VN)": "Dùng {number} {spell}"
+      }
+    },
+    "quest_translator#key:victory_x_game": {
+      "table": "quest_translator",
+      "key": "victory_x_game",
+      "id": "",
+      "entry_uid": "quest_translator#key:victory_x_game",
+      "cells": {
+        "Chinese (Simplified)(zh)": "获得{number}次胜利",
+        "Chinese (Traditional)(zh-TW)": "獲得{number}次勝利",
+        "English(en)": "Get {number} Victories",
+        "Vietnamese (Vietnam)(vi-VN)": "Đạt được {number} Chiến Thắng"
+      }
+    },
+    "quest_translator#key:win_battle_with_3_realms_x_times": {
+      "table": "quest_translator",
+      "key": "win_battle_with_3_realms_x_times",
+      "id": "",
+      "entry_uid": "quest_translator#key:win_battle_with_3_realms_x_times",
+      "cells": {
+        "Chinese (Simplified)(zh)": "用来自3个不同神域的单位赢得{number}次战斗阶段",
+        "Chinese (Traditional)(zh-TW)": "用來自3個不同神域的單位赢得{number}次戰鬥階段",
+        "English(en)": "Win {number} Battle Phase with units from 3 different Realms",
+        "Vietnamese (Vietnam)(vi-VN)": "Thắng {number} ván đấu với 3 Tộc khác nhau"
+      }
+    },
+    "quest_translator#key:win_x_battle": {
+      "table": "quest_translator",
+      "key": "win_x_battle",
+      "id": "",
+      "entry_uid": "quest_translator#key:win_x_battle",
+      "cells": {
+        "Chinese (Simplified)(zh)": "赢得{number}场战斗",
+        "Chinese (Traditional)(zh-TW)": "赢得{number}場戰鬥",
+        "English(en)": "Win {number} Battles",
+        "Vietnamese (Vietnam)(vi-VN)": "Thắng {number} lượt đấu"
+      }
+    },
+    "quest_translator#key:yggdrasil_self_damage": {
+      "table": "quest_translator",
+      "key": "yggdrasil_self_damage",
+      "id": "",
+      "entry_uid": "quest_translator#key:yggdrasil_self_damage",
+      "cells": {
+        "Chinese (Simplified)(zh)": "对世界树友方单位造成{number}点伤害",
+        "Chinese (Traditional)(zh-TW)": "对世界樹友方單位造成{number}點傷害",
+        "English(en)": "Deal {number} damage to Yggdrasil allies",
+        "Vietnamese (Vietnam)(vi-VN)": "Gây {number} sát thương lên đồng minh Yggdrasil"
+      }
+    }
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "enhancement_translator",
+  "table_hash": "499bc7072d783f4230d49f1b893687fe3e22582e6fdfd90c65d70d9070cc9271",
+  "rows": {
+    "enhancement_translator#key:burn_stack": {
+      "table": "enhancement_translator",
+      "key": "burn_stack",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:burn_stack",
+      "cells": {
+        "Chinese (Simplified)(zh)": "当前{keyword_burn}伤害：{stack}",
+        "Chinese (Traditional)(zh-TW)": "當前{keyword_burn}傷害：{stack}",
+        "English(en)": "Current {keyword_burn} Damage: {stack}",
+        "Vietnamese (Vietnam)(vi-VN)": "Sát thương {keyword_burn} hiện tại: {stack}"
+      }
+    },
+    "enhancement_translator#key:common": {
+      "table": "enhancement_translator",
+      "key": "common",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:common",
+      "cells": {
+        "Chinese (Simplified)(zh)": "1",
+        "Chinese (Traditional)(zh-TW)": "1",
+        "English(en)": "1",
+        "Vietnamese (Vietnam)(vi-VN)": "1"
+      }
+    },
+    "enhancement_translator#key:current_income_bonus": {
+      "table": "enhancement_translator",
+      "key": "current_income_bonus",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:current_income_bonus",
+      "cells": {
+        "Chinese (Simplified)(zh)": "当前额外<color=#D46C17>收益</color>：+{number}",
+        "Chinese (Traditional)(zh-TW)": "當前額外<color=#D46C17>收益</color>：+{number}",
+        "English(en)": "Current bonus <color=#D46C17>Income</color>: +{number}",
+        "Vietnamese (Vietnam)(vi-VN)": "<color=#D46C17>Thu nhập</color> tăng thêm: +{number}"
+      }
+    },
+    "enhancement_translator#key:eh_deploy_more_realm": {
+      "table": "enhancement_translator",
+      "key": "eh_deploy_more_realm",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:eh_deploy_more_realm",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{action_deploy}再部署{number}个{realm_name}单位以触发效果",
+        "Chinese (Traditional)(zh-TW)": "{action_deploy}再部署{number}個{realm_name}單位以觸發效果",
+        "English(en)": "{action_deploy} {number} more {realm_name} units to trigger effect",
+        "Vietnamese (Vietnam)(vi-VN)": "{action_deploy} thêm {number} đơn vị {realm_name} để kích hoạt hiệu ứng"
+      }
+    },
+    "enhancement_translator#key:eh_play_more_card": {
+      "table": "enhancement_translator",
+      "key": "eh_play_more_card",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:eh_play_more_card",
+      "cells": {
+        "Chinese (Simplified)(zh)": "再打出{number}张牌以触发效果",
+        "Chinese (Traditional)(zh-TW)": "再打出{number}張牌以觸發效果",
+        "English(en)": "Play {number} more cards to trigger effect",
+        "Vietnamese (Vietnam)(vi-VN)": "Đánh thêm {number} lá để kích hoạt hiệu ứng"
+      }
+    },
+    "enhancement_translator#key:eh_trigger_end_turn": {
+      "table": "enhancement_translator",
+      "key": "eh_trigger_end_turn",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:eh_trigger_end_turn",
+      "cells": {
+        "Chinese (Simplified)(zh)": "在本回合结束时触发",
+        "Chinese (Traditional)(zh-TW)": "在本回合結束時觸發",
+        "English(en)": "Triggers at the end of this turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Kích hoạt ở cuối lượt này"
+      }
+    },
+    "enhancement_translator#key:eh_trigger_turn_left": {
+      "table": "enhancement_translator",
+      "key": "eh_trigger_turn_left",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:eh_trigger_turn_left",
+      "cells": {
+        "Chinese (Simplified)(zh)": "距离触发还剩{number}回合",
+        "Chinese (Traditional)(zh-TW)": "距离觸發还剩{number}回合",
+        "English(en)": "{number} turns left until trigger",
+        "Vietnamese (Vietnam)(vi-VN)": "Kích hoạt sau {number} lượt"
+      }
+    },
+    "enhancement_translator#key:epic": {
+      "table": "enhancement_translator",
+      "key": "epic",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:epic",
+      "cells": {
+        "Chinese (Simplified)(zh)": "4",
+        "Chinese (Traditional)(zh-TW)": "4",
+        "English(en)": "4",
+        "Vietnamese (Vietnam)(vi-VN)": "4"
+      }
+    },
+    "enhancement_translator#key:legendary": {
+      "table": "enhancement_translator",
+      "key": "legendary",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:legendary",
+      "cells": {
+        "Chinese (Simplified)(zh)": "5",
+        "Chinese (Traditional)(zh-TW)": "5",
+        "English(en)": "5",
+        "Vietnamese (Vietnam)(vi-VN)": "5"
+      }
+    },
+    "enhancement_translator#key:m02006_at_start": {
+      "table": "enhancement_translator",
+      "key": "m02006_at_start",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:m02006_at_start",
+      "cells": {
+        "Chinese (Simplified)(zh)": "此单位出售价为{number}<sprite name=icon_gold>金币",
+        "Chinese (Traditional)(zh-TW)": "此單位出售價为{number}<sprite name=icon_gold>金幣",
+        "English(en)": "This sells for {number} <sprite name=icon_gold> Gold",
+        "Vietnamese (Vietnam)(vi-VN)": "Bán đơn vị này được {number} <sprite name=icon_gold> Vàng"
+      }
+    },
+    "enhancement_translator#key:m05022_counter": {
+      "table": "enhancement_translator",
+      "key": "m05022_counter",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:m05022_counter",
+      "cells": {
+        "Chinese (Simplified)(zh)": "下回合额外{currency_gold}：{number}",
+        "Chinese (Traditional)(zh-TW)": "下回合額外{currency_gold}：{number}",
+        "English(en)": "Bonus {currency_gold} next turn: {number}",
+        "Vietnamese (Vietnam)(vi-VN)": "{currency_gold} thêm lượt sau: {number}"
+      }
+    },
+    "enhancement_translator#key:m05023_counter": {
+      "table": "enhancement_translator",
+      "key": "m05023_counter",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:m05023_counter",
+      "cells": {
+        "Chinese (Simplified)(zh)": "当前赋予属性：+{number1}/+{number2}",
+        "Chinese (Traditional)(zh-TW)": "當前賦予屬性：+{number1}/+{number2}",
+        "English(en)": "Current stats to give: +{number1}/+{number2}",
+        "Vietnamese (Vietnam)(vi-VN)": "Chỉ số cộng thêm: +{number1}/+{number2}"
+      }
+    },
+    "enhancement_translator#key:m07003_at_onSell": {
+      "table": "enhancement_translator",
+      "key": "m07003_at_onSell",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:m07003_at_onSell",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{action_sell}此单位以获得一个<style.highlight_orange>{unitName}</style>，赋予{sanctum}中的单位{statsAdd}",
+        "Chinese (Traditional)(zh-TW)": "{action_sell}此單位以獲得一個<style.highlight_orange>{unitName}</style>，賦予{sanctum}中的單位{statsAdd}",
+        "English(en)": "{action_sell} this to get an <style.highlight_orange>{unitName}</style> that gives unit in the {sanctum} {statsAdd}",
+        "Vietnamese (Vietnam)(vi-VN)": ""
+      }
+    },
+    "enhancement_translator#key:m07013_ps_afterRefresh": {
+      "table": "enhancement_translator",
+      "key": "m07013_ps_afterRefresh",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:m07013_ps_afterRefresh",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "{keyword_refresh} {number} more to trigger",
+        "Vietnamese (Vietnam)(vi-VN)": "{keyword_refresh} thêm {number} lần nữa để kích hoạt"
+      }
+    },
+    "enhancement_translator#key:m10004_at_sell": {
+      "table": "enhancement_translator",
+      "key": "m10004_at_sell",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:m10004_at_sell",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{action_sell}此单位以{action_conjure}一个{number}阶单位！",
+        "Chinese (Traditional)(zh-TW)": "{action_sell}此單位以{action_conjure}一個{number}階單位！",
+        "English(en)": "{action_sell} this to {action_conjure} a Tier {number} unit!",
+        "Vietnamese (Vietnam)(vi-VN)": "{action_sell} đơn vị này để {action_conjure} một đơn vị Bậc {number}"
+      }
+    },
+    "enhancement_translator#key:medicine_bonus": {
+      "table": "enhancement_translator",
+      "key": "medicine_bonus",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:medicine_bonus",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_celestial_medicine><color=#D46C17>仙丹</color>加成：+{number}/+{number2}",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_celestial_medicine><color=#D46C17>仙丹</color>加成：+{number}/+{number2}",
+        "English(en)": "<sprite name=icon_celestial_medicine><color=#D46C17>Celestial Medicine</color> Bonus Stats: +{number}/+{number2}",
+        "Vietnamese (Vietnam)(vi-VN)": "Chỉ số cộng thêm <sprite name=icon_celestial_medicine><color=#D46C17>Tiên Đan</color>: +{number}/+{number2}"
+      }
+    },
+    "enhancement_translator#key:medicine_took": {
+      "table": "enhancement_translator",
+      "key": "medicine_took",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:medicine_took",
+      "cells": {
+        "Chinese (Simplified)(zh)": "已获得仙丹：{number}",
+        "Chinese (Traditional)(zh-TW)": "已獲得仙丹：{number}",
+        "English(en)": "Medicine took: {number}",
+        "Vietnamese (Vietnam)(vi-VN)": "Đan đã uống: {number}"
+      }
+    },
+    "enhancement_translator#key:mythic": {
+      "table": "enhancement_translator",
+      "key": "mythic",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:mythic",
+      "cells": {
+        "Chinese (Simplified)(zh)": "6",
+        "Chinese (Traditional)(zh-TW)": "6",
+        "English(en)": "6",
+        "Vietnamese (Vietnam)(vi-VN)": "6"
+      }
+    },
+    "enhancement_translator#key:rare": {
+      "table": "enhancement_translator",
+      "key": "rare",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:rare",
+      "cells": {
+        "Chinese (Simplified)(zh)": "3",
+        "Chinese (Traditional)(zh-TW)": "3",
+        "English(en)": "3",
+        "Vietnamese (Vietnam)(vi-VN)": "3"
+      }
+    },
+    "enhancement_translator#key:repeat_stack": {
+      "table": "enhancement_translator",
+      "key": "repeat_stack",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:repeat_stack",
+      "cells": {
+        "Chinese (Simplified)(zh)": "当前叠加次数：{stack}",
+        "Chinese (Traditional)(zh-TW)": "當前疊加次数：{stack}",
+        "English(en)": "Current repetition: {stack}",
+        "Vietnamese (Vietnam)(vi-VN)": "Số lần lặp lại: {stack}"
+      }
+    },
+    "enhancement_translator#key:stack_gain": {
+      "table": "enhancement_translator",
+      "key": "stack_gain",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:stack_gain",
+      "cells": {
+        "Chinese (Simplified)(zh)": "当前{type}获得量：{stack}",
+        "Chinese (Traditional)(zh-TW)": "當前{type}獲得量：{stack}",
+        "English(en)": "Current {type} gain: {stack}",
+        "Vietnamese (Vietnam)(vi-VN)": "{type} nhận được hiện tại: {stack}"
+      }
+    },
+    "enhancement_translator#key:stack_gain_stats": {
+      "table": "enhancement_translator",
+      "key": "stack_gain_stats",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:stack_gain_stats",
+      "cells": {
+        "Chinese (Simplified)(zh)": "当前赋予属性：+{atk}/+{hp}",
+        "Chinese (Traditional)(zh-TW)": "當前賦予屬性：+{atk}/+{hp}",
+        "English(en)": "Current stats to give: +{atk}/+{hp}",
+        "Vietnamese (Vietnam)(vi-VN)": "Chỉ số cộng thêm: +{atk}/+{hp}"
+      }
+    },
+    "enhancement_translator#key:uncommon": {
+      "table": "enhancement_translator",
+      "key": "uncommon",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:uncommon",
+      "cells": {
+        "Chinese (Simplified)(zh)": "2",
+        "Chinese (Traditional)(zh-TW)": "2",
+        "English(en)": "2",
+        "Vietnamese (Vietnam)(vi-VN)": "2"
+      }
+    },
+    "enhancement_translator#key:x_turn_left": {
+      "table": "enhancement_translator",
+      "key": "x_turn_left",
+      "id": "",
+      "entry_uid": "enhancement_translator#key:x_turn_left",
+      "cells": {
+        "Chinese (Simplified)(zh)": "（剩余{number}回合）",
+        "Chinese (Traditional)(zh-TW)": "（剩餘{number}回合）",
+        "English(en)": "({number} turn left)",
+        "Vietnamese (Vietnam)(vi-VN)": "(còn lại {number} lượt)"
+      }
+    }
+  }
+}

@@ -85,7 +85,7 @@ pub struct Workspace {
     pub source_language: String,
     pub locs: Vec<FileMetadata>,
     pub refs: Vec<FileMetadata>,
-    pub styles: BTreeMap<String, BTreeMap<String, StyleEntry>>,
+    pub styles: BTreeMap<String, StyleEntry>,
     pub json_sources: BTreeMap<String, Value>,
     pub tables: BTreeMap<String, StringTable>,
     #[serde(default)]
@@ -165,8 +165,7 @@ impl Workspace {
         let source_language = languages[0].clone();
         let locs: Vec<FileMetadata> = read_json(root.join("loc.json"))?;
         let refs: Vec<FileMetadata> = read_json(root.join("ref.json"))?;
-        let styles: BTreeMap<String, BTreeMap<String, StyleEntry>> =
-            read_json(root.join("style.json"))?;
+        let styles = read_styles(root.join("style.json"))?;
 
         let mut tables = BTreeMap::new();
         let mut aliases = BTreeMap::new();
@@ -337,6 +336,43 @@ fn read_json<T: for<'de> Deserialize<'de>>(path: impl AsRef<Path>) -> Result<T> 
     let data = fs::read(path)?;
     let data = strip_bom(&data);
     Ok(serde_json::from_slice(data)?)
+}
+
+fn read_styles(path: impl AsRef<Path>) -> Result<BTreeMap<String, StyleEntry>> {
+    let data = fs::read(path)?;
+    let value: Value = serde_json::from_slice(strip_bom(&data))?;
+    let Some(root) = value.as_object() else {
+        return Err(WorkspaceError::Message(
+            "style.json must be an object keyed by style name".to_string(),
+        ));
+    };
+
+    if root.values().all(is_style_entry_value) {
+        return Ok(serde_json::from_value(value)?);
+    }
+
+    if root.len() == 1 {
+        if let Some(legacy_styles) = root.values().next().and_then(Value::as_object) {
+            if legacy_styles.values().all(is_style_entry_value) {
+                return Ok(serde_json::from_value(Value::Object(
+                    legacy_styles.clone(),
+                ))?);
+            }
+        }
+    }
+
+    Err(WorkspaceError::Message(
+        "style.json must contain one flat collection of style definitions".to_string(),
+    ))
+}
+
+fn is_style_entry_value(value: &Value) -> bool {
+    let Some(entry) = value.as_object() else {
+        return false;
+    };
+    entry
+        .keys()
+        .all(|key| matches!(key.as_str(), "color" | "style" | "size" | "start" | "end"))
 }
 
 fn strip_bom(data: &[u8]) -> &[u8] {
@@ -1014,6 +1050,52 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_flat_style_collection() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("style.json");
+        fs::write(
+            &path,
+            r##"{"info":{"color":"#40800c"},"emphasis":{"style":"bold"}}"##,
+        )
+        .unwrap();
+
+        let styles = read_styles(path).unwrap();
+
+        assert_eq!(styles.len(), 2);
+        assert_eq!(styles.get("info").unwrap().color, "#40800c");
+        assert_eq!(styles.get("emphasis").unwrap().style, "bold");
+    }
+
+    #[test]
+    fn unwraps_one_legacy_style_collection() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("style.json");
+        fs::write(&path, r##"{"legacy_theme":{"info":{"color":"#40800c"}}}"##).unwrap();
+
+        let styles = read_styles(path).unwrap();
+
+        assert_eq!(styles.len(), 1);
+        assert_eq!(styles.get("info").unwrap().color, "#40800c");
+    }
+
+    #[test]
+    fn rejects_multiple_legacy_style_collections() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("style.json");
+        fs::write(
+            &path,
+            r##"{"theme_a":{"info":{"color":"#40800c"}},"theme_b":{"warning":{"color":"#ff784f"}}}"##,
+        )
+        .unwrap();
+
+        let error = read_styles(path).unwrap_err();
+
+        assert!(error
+            .to_string()
+            .contains("one flat collection of style definitions"));
+    }
 
     #[test]
     fn same_path_tables_with_different_stylize_are_distinct() {

@@ -181,9 +181,9 @@ The normative palette above is Lokate Studio, the default dark theme. Every reta
 
 The shell is a two-column, three-row grid: a unified 56px top bar spans both columns; the Focus Rail occupies 176px when expanded and 56px when collapsed; the active workflow fills the remaining canvas; and a compact 28px footer closes the frame. The shell uses the 4px-based spacing scale and keeps the application viewport fixed while work regions own scrolling.
 
-Strings and Formats prioritize a searchable index beside the dominant editor. Deeper table browsing enters as a temporary left overlay. Row context is an adaptive drawer: it reserves up to 360px on wide screens, overlays on medium screens, and becomes a full-width bottom sheet on compact screens. The active editor and its primary action remain reachable throughout.
+Strings and Formats prioritize a searchable index beside the dominant editor. Structured-data tools such as JSON data and Style data use the same browse-and-edit grammar: a searchable index beside one focused editor, with save state and the primary save action in the tool header. Deeper table browsing enters as a temporary left overlay. Row context is an adaptive drawer: it reserves up to 360px on wide screens, overlays on medium screens, and becomes a full-width bottom sheet on compact screens. The active editor and its primary action remain reachable throughout.
 
-At 1119px and below the Focus Rail becomes icon-only and Tools opens as a flyout. At 860px the outer frame sheds decorative edge treatment. At 720px editor regions stack, toolbars reflow, and context becomes a bottom sheet. At 520px workspace identity and secondary health details condense further. Long lists and panes scroll internally rather than expanding the application frame.
+At 1119px and below the Focus Rail becomes icon-only and Tools opens as a flyout. At 860px the outer frame sheds decorative edge treatment. At 720px index-and-editor workspaces stack the index above the editor, toolbars reflow, and context becomes a bottom sheet. At 520px workspace identity and secondary health details condense further. Long lists and panes scroll internally rather than expanding the application frame.
 
 ### Named Rules
 

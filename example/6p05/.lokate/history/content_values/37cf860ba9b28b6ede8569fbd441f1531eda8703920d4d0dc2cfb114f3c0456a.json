@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "keyword_custom",
+  "table_hash": "37cf860ba9b28b6ede8569fbd441f1531eda8703920d4d0dc2cfb114f3c0456a",
+  "rows": {
+    "keyword_custom#key:celestial_medicine": {
+      "table": "keyword_custom",
+      "key": "celestial_medicine",
+      "id": "",
+      "entry_uid": "keyword_custom#key:celestial_medicine",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_celestial_medicine>仙丹",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_celestial_medicine>仙丹",
+        "English(en)": "<sprite name=icon_celestial_medicine>Celestial Medicine",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_celestial_medicine>Tiên Đan"
+      }
+    },
+    "keyword_custom#key:conceal": {
+      "table": "keyword_custom",
+      "key": "conceal",
+      "id": "",
+      "entry_uid": "keyword_custom#key:conceal",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_conceal>隐匿",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_conceal>隱匿",
+        "English(en)": "<sprite name=icon_conceal>Conceal",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_conceal>Ẩn Thân"
+      }
+    },
+    "keyword_custom#key:demise": {
+      "table": "keyword_custom",
+      "key": "demise",
+      "id": "",
+      "entry_uid": "keyword_custom#key:demise",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_demise>消亡",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_demise>消亡",
+        "English(en)": "<sprite name=icon_demise>Demise",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_demise>Tử Vong"
+      }
+    },
+    "keyword_custom#key:deploy": {
+      "table": "keyword_custom",
+      "key": "deploy",
+      "id": "",
+      "entry_uid": "keyword_custom#key:deploy",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_deploy>部署",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_deploy>部署",
+        "English(en)": "<sprite name=icon_deploy>Deploy",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_deploy>Triển Khai"
+      }
+    },
+    "keyword_custom#key:end_turn": {
+      "table": "keyword_custom",
+      "key": "end_turn",
+      "id": "",
+      "entry_uid": "keyword_custom#key:end_turn",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "End Turn",
+        "Vietnamese (Vietnam)(vi-VN)": "Kết Lượt"
+      }
+    },
+    "keyword_custom#key:enhance_stat": {
+      "table": "keyword_custom",
+      "key": "enhance_stat",
+      "id": "",
+      "entry_uid": "keyword_custom#key:enhance_stat",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{0}: {1}",
+        "Chinese (Traditional)(zh-TW)": "{0}: {1}",
+        "English(en)": "{0}: {1}",
+        "Vietnamese (Vietnam)(vi-VN)": "{0}: {1}"
+      }
+    },
+    "keyword_custom#key:income": {
+      "table": "keyword_custom",
+      "key": "income",
+      "id": "",
+      "entry_uid": "keyword_custom#key:income",
+      "cells": {
+        "Chinese (Simplified)(zh)": "收益",
+        "Chinese (Traditional)(zh-TW)": "收益",
+        "English(en)": "Income",
+        "Vietnamese (Vietnam)(vi-VN)": "Thu Nhập"
+      }
+    },
+    "keyword_custom#key:lethal": {
+      "table": "keyword_custom",
+      "key": "lethal",
+      "id": "",
+      "entry_uid": "keyword_custom#key:lethal",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "<sprite name=icon_lethal>Lethal",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_lethal>Hiểm Độc"
+      }
+    },
+    "keyword_custom#key:medicine_atk": {
+      "table": "keyword_custom",
+      "key": "medicine_atk",
+      "id": "",
+      "entry_uid": "keyword_custom#key:medicine_atk",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{0}",
+        "Chinese (Traditional)(zh-TW)": "{0}",
+        "English(en)": "{0}",
+        "Vietnamese (Vietnam)(vi-VN)": "{0}"
+      }
+    },
+    "keyword_custom#key:medicine_hp": {
+      "table": "keyword_custom",
+      "key": "medicine_hp",
+      "id": "",
+      "entry_uid": "keyword_custom#key:medicine_hp",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{1}",
+        "Chinese (Traditional)(zh-TW)": "{1}",
+        "English(en)": "{1}",
+        "Vietnamese (Vietnam)(vi-VN)": "{1}"
+      }
+    },
+    "keyword_custom#key:number": {
+      "table": "keyword_custom",
+      "key": "number",
+      "id": "",
+      "entry_uid": "keyword_custom#key:number",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{0}",
+        "Chinese (Traditional)(zh-TW)": "{0}",
+        "English(en)": "{0}",
+        "Vietnamese (Vietnam)(vi-VN)": "{0}"
+      }
+    },
+    "keyword_custom#key:param1": {
+      "table": "keyword_custom",
+      "key": "param1",
+      "id": "",
+      "entry_uid": "keyword_custom#key:param1",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{0}",
+        "Chinese (Traditional)(zh-TW)": "{0}",
+        "English(en)": "{0}",
+        "Vietnamese (Vietnam)(vi-VN)": "{0}"
+      }
+    },
+    "keyword_custom#key:param2": {
+      "table": "keyword_custom",
+      "key": "param2",
+      "id": "",
+      "entry_uid": "keyword_custom#key:param2",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{1}",
+        "Chinese (Traditional)(zh-TW)": "{1}",
+        "English(en)": "{1}",
+        "Vietnamese (Vietnam)(vi-VN)": "{1}"
+      }
+    },
+    "keyword_custom#key:param3": {
+      "table": "keyword_custom",
+      "key": "param3",
+      "id": "",
+      "entry_uid": "keyword_custom#key:param3",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{2}",
+        "Chinese (Traditional)(zh-TW)": "{2}",
+        "English(en)": "{2}",
+        "Vietnamese (Vietnam)(vi-VN)": "{2}"
+      }
+    },
+    "keyword_custom#key:quest_progress": {
+      "table": "keyword_custom",
+      "key": "quest_progress",
+      "id": "",
+      "entry_uid": "keyword_custom#key:quest_progress",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{0}",
+        "Chinese (Traditional)(zh-TW)": "{0}",
+        "English(en)": "{0}",
+        "Vietnamese (Vietnam)(vi-VN)": "{0}"
+      }
+    },
+    "keyword_custom#key:realm_kw": {
+      "table": "keyword_custom",
+      "key": "realm_kw",
+      "id": "",
+      "entry_uid": "keyword_custom#key:realm_kw",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{0}<style.highlight_orange>{1}</style>",
+        "Chinese (Traditional)(zh-TW)": "{0}<style.highlight_orange>{1}</style>",
+        "English(en)": "{0}<style.highlight_orange>{1}</style>",
+        "Vietnamese (Vietnam)(vi-VN)": "{0}<style.highlight_orange>{1}</style>"
+      }
+    },
+    "keyword_custom#key:realm_with_icon": {
+      "table": "keyword_custom",
+      "key": "realm_with_icon",
+      "id": "",
+      "entry_uid": "keyword_custom#key:realm_with_icon",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{realm_icon}{realm_name}",
+        "Chinese (Traditional)(zh-TW)": "{realm_icon}{realm_name}",
+        "English(en)": "{realm_icon}{realm_name}",
+        "Vietnamese (Vietnam)(vi-VN)": "{realm_icon}{realm_name}"
+      }
+    },
+    "keyword_custom#key:reborn": {
+      "table": "keyword_custom",
+      "key": "reborn",
+      "id": "",
+      "entry_uid": "keyword_custom#key:reborn",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_reborn>重生",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_reborn>重生",
+        "English(en)": "<sprite name=icon_reborn>Reborn",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_reborn>Tái Sinh"
+      }
+    },
+    "keyword_custom#key:refresh": {
+      "table": "keyword_custom",
+      "key": "refresh",
+      "id": "",
+      "entry_uid": "keyword_custom#key:refresh",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "Refresh",
+        "Vietnamese (Vietnam)(vi-VN)": "Đổi Lại"
+      }
+    },
+    "keyword_custom#key:safeguard": {
+      "table": "keyword_custom",
+      "key": "safeguard",
+      "id": "",
+      "entry_uid": "keyword_custom#key:safeguard",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_safeguard>护盾",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_safeguard>護盾",
+        "English(en)": "<sprite name=icon_safeguard>Safeguard",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_safeguard>Lá Chắn"
+      }
+    },
+    "keyword_custom#key:sanctum": {
+      "table": "keyword_custom",
+      "key": "sanctum",
+      "id": "",
+      "entry_uid": "keyword_custom#key:sanctum",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "Sanctum",
+        "Vietnamese (Vietnam)(vi-VN)": "Thánh Đền"
+      }
+    },
+    "keyword_custom#key:sanctum_spell": {
+      "table": "keyword_custom",
+      "key": "sanctum_spell",
+      "id": "",
+      "entry_uid": "keyword_custom#key:sanctum_spell",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "Sanctum Spell",
+        "Vietnamese (Vietnam)(vi-VN)": "Phép Thánh Đền"
+      }
+    },
+    "keyword_custom#key:slay": {
+      "table": "keyword_custom",
+      "key": "slay",
+      "id": "",
+      "entry_uid": "keyword_custom#key:slay",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_slay>击杀",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_slay>擊殺",
+        "English(en)": "<sprite name=icon_slay>Slay",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_slay>Kết Liễu"
+      }
+    },
+    "keyword_custom#key:stackable_kw": {
+      "table": "keyword_custom",
+      "key": "stackable_kw",
+      "id": "",
+      "entry_uid": "keyword_custom#key:stackable_kw",
+      "cells": {
+        "Chinese (Simplified)(zh)": "{keyword}<color=#D46C17>(X):</color>",
+        "Chinese (Traditional)(zh-TW)": "{keyword}<color=#D46C17>(X):</color>",
+        "English(en)": "{keyword}<color=#D46C17>(X):</color>",
+        "Vietnamese (Vietnam)(vi-VN)": "{keyword}<color=#D46C17>(X):</color>"
+      }
+    },
+    "keyword_custom#key:statsAdd": {
+      "table": "keyword_custom",
+      "key": "statsAdd",
+      "id": "",
+      "entry_uid": "keyword_custom#key:statsAdd",
+      "cells": {
+        "Chinese (Simplified)(zh)": "",
+        "Chinese (Traditional)(zh-TW)": "",
+        "English(en)": "+{0}/+{1}",
+        "Vietnamese (Vietnam)(vi-VN)": "+{0}/+{1}"
+      }
+    },
+    "keyword_custom#key:tier0": {
+      "table": "keyword_custom",
+      "key": "tier0",
+      "id": "",
+      "entry_uid": "keyword_custom#key:tier0",
+      "cells": {
+        "Chinese (Simplified)(zh)": "1",
+        "Chinese (Traditional)(zh-TW)": "1",
+        "English(en)": "1",
+        "Vietnamese (Vietnam)(vi-VN)": "1"
+      }
+    },
+    "keyword_custom#key:tier1": {
+      "table": "keyword_custom",
+      "key": "tier1",
+      "id": "",
+      "entry_uid": "keyword_custom#key:tier1",
+      "cells": {
+        "Chinese (Simplified)(zh)": "2",
+        "Chinese (Traditional)(zh-TW)": "2",
+        "English(en)": "2",
+        "Vietnamese (Vietnam)(vi-VN)": "2"
+      }
+    },
+    "keyword_custom#key:tier2": {
+      "table": "keyword_custom",
+      "key": "tier2",
+      "id": "",
+      "entry_uid": "keyword_custom#key:tier2",
+      "cells": {
+        "Chinese (Simplified)(zh)": "3",
+        "Chinese (Traditional)(zh-TW)": "3",
+        "English(en)": "3",
+        "Vietnamese (Vietnam)(vi-VN)": "3"
+      }
+    },
+    "keyword_custom#key:tier3": {
+      "table": "keyword_custom",
+      "key": "tier3",
+      "id": "",
+      "entry_uid": "keyword_custom#key:tier3",
+      "cells": {
+        "Chinese (Simplified)(zh)": "4",
+        "Chinese (Traditional)(zh-TW)": "4",
+        "English(en)": "4",
+        "Vietnamese (Vietnam)(vi-VN)": "4"
+      }
+    },
+    "keyword_custom#key:tier4": {
+      "table": "keyword_custom",
+      "key": "tier4",
+      "id": "",
+      "entry_uid": "keyword_custom#key:tier4",
+      "cells": {
+        "Chinese (Simplified)(zh)": "5",
+        "Chinese (Traditional)(zh-TW)": "5",
+        "English(en)": "5",
+        "Vietnamese (Vietnam)(vi-VN)": "5"
+      }
+    },
+    "keyword_custom#key:tier5": {
+      "table": "keyword_custom",
+      "key": "tier5",
+      "id": "",
+      "entry_uid": "keyword_custom#key:tier5",
+      "cells": {
+        "Chinese (Simplified)(zh)": "6",
+        "Chinese (Traditional)(zh-TW)": "6",
+        "English(en)": "6",
+        "Vietnamese (Vietnam)(vi-VN)": "6"
+      }
+    }
+  }
+}

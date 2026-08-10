@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "realm_translator",
+  "table_hash": "65c76b36ed1199b33c08306221885a78d55aba5170c56a50ca22e9baa4bb1878",
+  "rows": {
+    "realm_translator#key:babylon": {
+      "table": "realm_translator",
+      "key": "babylon",
+      "id": "",
+      "entry_uid": "realm_translator#key:babylon",
+      "cells": {
+        "Chinese (Simplified)(zh)": "巴比伦",
+        "Chinese (Traditional)(zh-TW)": "巴比倫",
+        "English(en)": "Babylon",
+        "Vietnamese (Vietnam)(vi-VN)": "Babylon"
+      }
+    },
+    "realm_translator#key:daehan": {
+      "table": "realm_translator",
+      "key": "daehan",
+      "id": "",
+      "entry_uid": "realm_translator#key:daehan",
+      "cells": {
+        "Chinese (Simplified)(zh)": "大韩",
+        "Chinese (Traditional)(zh-TW)": "大韓",
+        "English(en)": "Daehan",
+        "Vietnamese (Vietnam)(vi-VN)": "Daehan"
+      }
+    },
+    "realm_translator#key:kami": {
+      "table": "realm_translator",
+      "key": "kami",
+      "id": "",
+      "entry_uid": "realm_translator#key:kami",
+      "cells": {
+        "Chinese (Simplified)(zh)": "神道",
+        "Chinese (Traditional)(zh-TW)": "神道",
+        "English(en)": "Kami",
+        "Vietnamese (Vietnam)(vi-VN)": "Kami"
+      }
+    },
+    "realm_translator#key:neutral": {
+      "table": "realm_translator",
+      "key": "neutral",
+      "id": "",
+      "entry_uid": "realm_translator#key:neutral",
+      "cells": {
+        "Chinese (Simplified)(zh)": "中立",
+        "Chinese (Traditional)(zh-TW)": "中立",
+        "English(en)": "Neutral",
+        "Vietnamese (Vietnam)(vi-VN)": "Neutral"
+      }
+    },
+    "realm_translator#key:niles": {
+      "table": "realm_translator",
+      "key": "niles",
+      "id": "",
+      "entry_uid": "realm_translator#key:niles",
+      "cells": {
+        "Chinese (Simplified)(zh)": "尼罗",
+        "Chinese (Traditional)(zh-TW)": "尼羅",
+        "English(en)": "Niles",
+        "Vietnamese (Vietnam)(vi-VN)": "Niles"
+      }
+    },
+    "realm_translator#key:olympus": {
+      "table": "realm_translator",
+      "key": "olympus",
+      "id": "",
+      "entry_uid": "realm_translator#key:olympus",
+      "cells": {
+        "Chinese (Simplified)(zh)": "奥林匹斯",
+        "Chinese (Traditional)(zh-TW)": "奧林帕斯",
+        "English(en)": "Olympus",
+        "Vietnamese (Vietnam)(vi-VN)": "Olympus"
+      }
+    },
+    "realm_translator#key:shenzhou": {
+      "table": "realm_translator",
+      "key": "shenzhou",
+      "id": "",
+      "entry_uid": "realm_translator#key:shenzhou",
+      "cells": {
+        "Chinese (Simplified)(zh)": "神州",
+        "Chinese (Traditional)(zh-TW)": "神州",
+        "English(en)": "Shenzhou",
+        "Vietnamese (Vietnam)(vi-VN)": "Shenzhou"
+      }
+    },
+    "realm_translator#key:yggdrasil": {
+      "table": "realm_translator",
+      "key": "yggdrasil",
+      "id": "",
+      "entry_uid": "realm_translator#key:yggdrasil",
+      "cells": {
+        "Chinese (Simplified)(zh)": "世界树",
+        "Chinese (Traditional)(zh-TW)": "世界樹",
+        "English(en)": "Yggdrasil",
+        "Vietnamese (Vietnam)(vi-VN)": "Yggdrasil"
+      }
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "enhancementlocalize",
+  "table_hash": "466367032da689b28d4e677c6aa2c7715d993704197f6b0d212e1c6192b821ba",
+  "rows": {
+    "enhancementlocalize#key:burn_stack": {
+      "table": "enhancementlocalize",
+      "key": "burn_stack",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:burn_stack",
+      "cells": {
+        "format": "[:[enhancement_translator#burn_stack]::[keyword_translator#burn]::[keyword_custom#quest_progress]:]"
+      }
+    },
+    "enhancementlocalize#key:common": {
+      "table": "enhancementlocalize",
+      "key": "common",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:common",
+      "cells": {
+        "format": "[enhancement_translator#common]"
+      }
+    },
+    "enhancementlocalize#key:current_income_bonus": {
+      "table": "enhancementlocalize",
+      "key": "current_income_bonus",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:current_income_bonus",
+      "cells": {
+        "format": "[enhancement_translator#current_income_bonus]"
+      }
+    },
+    "enhancementlocalize#key:eh_deploy_more_realm": {
+      "table": "enhancementlocalize",
+      "key": "eh_deploy_more_realm",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:eh_deploy_more_realm",
+      "cells": {
+        "format": "[:[enhancement_translator#eh_deploy_more_realm]::[keyword_translator#deploy]:]"
+      }
+    },
+    "enhancementlocalize#key:eh_play_more_card": {
+      "table": "enhancementlocalize",
+      "key": "eh_play_more_card",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:eh_play_more_card",
+      "cells": {
+        "format": "[enhancement_translator#eh_play_more_card]"
+      }
+    },
+    "enhancementlocalize#key:eh_trigger_end_turn": {
+      "table": "enhancementlocalize",
+      "key": "eh_trigger_end_turn",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:eh_trigger_end_turn",
+      "cells": {
+        "format": "[enhancement_translator#eh_trigger_end_turn]"
+      }
+    },
+    "enhancementlocalize#key:eh_trigger_turn_left": {
+      "table": "enhancementlocalize",
+      "key": "eh_trigger_turn_left",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:eh_trigger_turn_left",
+      "cells": {
+        "format": "[enhancement_translator#eh_trigger_turn_left]"
+      }
+    },
+    "enhancementlocalize#key:enhance_atk": {
+      "table": "enhancementlocalize",
+      "key": "enhance_atk",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:enhance_atk",
+      "cells": {
+        "format": "[:[keyword_custom#enhance_stat]::[keyword_translator#attack]:]"
+      }
+    },
+    "enhancementlocalize#key:enhance_hp": {
+      "table": "enhancementlocalize",
+      "key": "enhance_hp",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:enhance_hp",
+      "cells": {
+        "format": "[:[keyword_custom#enhance_stat]::[keyword_translator#health]:]"
+      }
+    },
+    "enhancementlocalize#key:epic": {
+      "table": "enhancementlocalize",
+      "key": "epic",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:epic",
+      "cells": {
+        "format": "[enhancement_translator#epic]"
+      }
+    },
+    "enhancementlocalize#key:legendary": {
+      "table": "enhancementlocalize",
+      "key": "legendary",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:legendary",
+      "cells": {
+        "format": "[enhancement_translator#legendary]"
+      }
+    },
+    "enhancementlocalize#key:m02006_at_start": {
+      "table": "enhancementlocalize",
+      "key": "m02006_at_start",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:m02006_at_start",
+      "cells": {
+        "format": "[enhancement_translator#m02006_at_start]"
+      }
+    },
+    "enhancementlocalize#key:m05022_counter": {
+      "table": "enhancementlocalize",
+      "key": "m05022_counter",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:m05022_counter",
+      "cells": {
+        "format": "[:[enhancement_translator#m05022_counter]::[keyword_translator#gold]:]"
+      }
+    },
+    "enhancementlocalize#key:m05023_counter": {
+      "table": "enhancementlocalize",
+      "key": "m05023_counter",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:m05023_counter",
+      "cells": {
+        "format": "[enhancement_translator#m05023_counter]"
+      }
+    },
+    "enhancementlocalize#key:m07003_at_onSell": {
+      "table": "enhancementlocalize",
+      "key": "m07003_at_onSell",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:m07003_at_onSell",
+      "cells": {
+        "format": "[:[enhancement_translator#m07003_at_onSell]::[keyword_translator#sell]::[minion_translator#m07005_name]::[keyword_translator#sanctum]::[keyword_custom#statsAdd]:]"
+      }
+    },
+    "enhancementlocalize#key:m07013_ps_afterRefresh": {
+      "table": "enhancementlocalize",
+      "key": "m07013_ps_afterRefresh",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:m07013_ps_afterRefresh",
+      "cells": {
+        "format": "[:[enhancement_translator#m07013_ps_afterRefresh]::[keyword_translator#refresh]::[keyword_custom#number]:]"
+      }
+    },
+    "enhancementlocalize#key:m10004_at_sell": {
+      "table": "enhancementlocalize",
+      "key": "m10004_at_sell",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:m10004_at_sell",
+      "cells": {
+        "format": "[:[enhancement_translator#m10004_at_sell]::[keyword_translator#sell]::[keyword_translator#conjure]:]"
+      }
+    },
+    "enhancementlocalize#key:medicine_bonus": {
+      "table": "enhancementlocalize",
+      "key": "medicine_bonus",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:medicine_bonus",
+      "cells": {
+        "format": "[enhancement_translator#medicine_bonus]"
+      }
+    },
+    "enhancementlocalize#key:medicine_took": {
+      "table": "enhancementlocalize",
+      "key": "medicine_took",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:medicine_took",
+      "cells": {
+        "format": "[enhancement_translator#medicine_took]"
+      }
+    },
+    "enhancementlocalize#key:mythic": {
+      "table": "enhancementlocalize",
+      "key": "mythic",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:mythic",
+      "cells": {
+        "format": "[enhancement_translator#mythic]"
+      }
+    },
+    "enhancementlocalize#key:rare": {
+      "table": "enhancementlocalize",
+      "key": "rare",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:rare",
+      "cells": {
+        "format": "[enhancement_translator#rare]"
+      }
+    },
+    "enhancementlocalize#key:repeat_stack": {
+      "table": "enhancementlocalize",
+      "key": "repeat_stack",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:repeat_stack",
+      "cells": {
+        "format": "[enhancement_translator#repeat_stack]"
+      }
+    },
+    "enhancementlocalize#key:stack_gain_atk": {
+      "table": "enhancementlocalize",
+      "key": "stack_gain_atk",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:stack_gain_atk",
+      "cells": {
+        "format": "[:[enhancement_translator#stack_gain]::[keyword_translator#attack]:]"
+      }
+    },
+    "enhancementlocalize#key:stack_gain_hp": {
+      "table": "enhancementlocalize",
+      "key": "stack_gain_hp",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:stack_gain_hp",
+      "cells": {
+        "format": "[:[enhancement_translator#stack_gain]::[keyword_translator#health]:]"
+      }
+    },
+    "enhancementlocalize#key:stack_gain_stats": {
+      "table": "enhancementlocalize",
+      "key": "stack_gain_stats",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:stack_gain_stats",
+      "cells": {
+        "format": "[enhancement_translator#stack_gain_stats]"
+      }
+    },
+    "enhancementlocalize#key:uncommon": {
+      "table": "enhancementlocalize",
+      "key": "uncommon",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:uncommon",
+      "cells": {
+        "format": "[enhancement_translator#uncommon]"
+      }
+    },
+    "enhancementlocalize#key:x_turn_left": {
+      "table": "enhancementlocalize",
+      "key": "x_turn_left",
+      "id": "",
+      "entry_uid": "enhancementlocalize#key:x_turn_left",
+      "cells": {
+        "format": "[enhancement_translator#x_turn_left]"
+      }
+    }
+  }
+}

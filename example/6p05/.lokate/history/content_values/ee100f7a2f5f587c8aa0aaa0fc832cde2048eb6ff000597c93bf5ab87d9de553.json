@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "icon",
+  "table_hash": "ee100f7a2f5f587c8aa0aaa0fc832cde2048eb6ff000597c93bf5ab87d9de553",
+  "rows": {
+    "icon#key:attack": {
+      "table": "icon",
+      "key": "attack",
+      "id": "",
+      "entry_uid": "icon#key:attack",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_attack>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_attack>",
+        "English(en)": "<sprite name=icon_attack>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_attack>"
+      }
+    },
+    "icon#key:babylon": {
+      "table": "icon",
+      "key": "babylon",
+      "id": "",
+      "entry_uid": "icon#key:babylon",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_babylon>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_babylon>",
+        "English(en)": "<sprite name=icon_babylon>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_babylon>"
+      }
+    },
+    "icon#key:daehan": {
+      "table": "icon",
+      "key": "daehan",
+      "id": "",
+      "entry_uid": "icon#key:daehan",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_daehan>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_daehan>",
+        "English(en)": "<sprite name=icon_daehan>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_daehan>"
+      }
+    },
+    "icon#key:health": {
+      "table": "icon",
+      "key": "health",
+      "id": "",
+      "entry_uid": "icon#key:health",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_health>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_health>",
+        "English(en)": "<sprite name=icon_health>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_health>"
+      }
+    },
+    "icon#key:kami": {
+      "table": "icon",
+      "key": "kami",
+      "id": "",
+      "entry_uid": "icon#key:kami",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_kami>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_kami>",
+        "English(en)": "<sprite name=icon_kami>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_kami>"
+      }
+    },
+    "icon#key:neutral": {
+      "table": "icon",
+      "key": "neutral",
+      "id": "",
+      "entry_uid": "icon#key:neutral",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_neutral>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_neutral>",
+        "English(en)": "<sprite name=icon_neutral>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_neutral>"
+      }
+    },
+    "icon#key:niles": {
+      "table": "icon",
+      "key": "niles",
+      "id": "",
+      "entry_uid": "icon#key:niles",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_niles>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_niles>",
+        "English(en)": "<sprite name=icon_niles>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_niles>"
+      }
+    },
+    "icon#key:olympus": {
+      "table": "icon",
+      "key": "olympus",
+      "id": "",
+      "entry_uid": "icon#key:olympus",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_olympus>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_olympus>",
+        "English(en)": "<sprite name=icon_olympus>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_olympus>"
+      }
+    },
+    "icon#key:shenzhou": {
+      "table": "icon",
+      "key": "shenzhou",
+      "id": "",
+      "entry_uid": "icon#key:shenzhou",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_shenzhou>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_shenzhou>",
+        "English(en)": "<sprite name=icon_shenzhou>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_shenzhou>"
+      }
+    },
+    "icon#key:yggdrasil": {
+      "table": "icon",
+      "key": "yggdrasil",
+      "id": "",
+      "entry_uid": "icon#key:yggdrasil",
+      "cells": {
+        "Chinese (Simplified)(zh)": "<sprite name=icon_yggdrasil>",
+        "Chinese (Traditional)(zh-TW)": "<sprite name=icon_yggdrasil>",
+        "English(en)": "<sprite name=icon_yggdrasil>",
+        "Vietnamese (Vietnam)(vi-VN)": "<sprite name=icon_yggdrasil>"
+      }
+    }
+  }
+}

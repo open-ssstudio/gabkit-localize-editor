@@ -12,7 +12,7 @@
   export let onReview = () => {}
   export let onToggleCollapse = () => {}
 
-  const toolTabs = ['editor', 'formats', 'references', 'json', 'sprites']
+  const toolTabs = ['editor', 'formats', 'references', 'json', 'styles', 'sprites']
   $: toolsActive = toolTabs.includes(activeTab)
 
   function titleFor(label) {
@@ -64,6 +64,9 @@
         </button>
         <button class:active={activeTab === 'json'} aria-current={activeTab === 'json' ? 'page' : undefined} disabled={!workspaceOpen} on:click={() => onNavigate('json')}>
           <Icon name="json" /><span>JSON data</span>
+        </button>
+        <button class:active={activeTab === 'styles'} aria-current={activeTab === 'styles' ? 'page' : undefined} disabled={!workspaceOpen} on:click={() => onNavigate('styles')}>
+          <Icon name="styles" /><span>Style data</span>
         </button>
         <button class:active={activeTab === 'sprites'} aria-current={activeTab === 'sprites' ? 'page' : undefined} disabled={!workspaceOpen} on:click={() => onNavigate('sprites')}>
           <Icon name="sprites" /><span>Sprites</span>

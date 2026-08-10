@@ -1,0 +1,2303 @@
+{
+  "schema_version": 1,
+  "baseline_id": "ea9936b4-f4bb-45a0-bb98-2aa28d03d650",
+  "table": "uilocalize",
+  "table_hash": "8aa0a397525f02aecad7d6571959a085bec270b3babb7de4d13b7e836b09d951",
+  "rows": {
+    "uilocalize#key:30_days": {
+      "table": "uilocalize",
+      "key": "30_days",
+      "id": "",
+      "entry_uid": "uilocalize#key:30_days",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:Are you sure you want to end your turn?": {
+      "table": "uilocalize",
+      "key": "Are you sure you want to end your turn?",
+      "id": "",
+      "entry_uid": "uilocalize#key:Are you sure you want to end your turn?",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:abandon_the_game": {
+      "table": "uilocalize",
+      "key": "abandon_the_game",
+      "id": "",
+      "entry_uid": "uilocalize#key:abandon_the_game",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:abandon_the_game_ranked": {
+      "table": "uilocalize",
+      "key": "abandon_the_game_ranked",
+      "id": "",
+      "entry_uid": "uilocalize#key:abandon_the_game_ranked",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:account": {
+      "table": "uilocalize",
+      "key": "account",
+      "id": "",
+      "entry_uid": "uilocalize#key:account",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:activated_date": {
+      "table": "uilocalize",
+      "key": "activated_date",
+      "id": "",
+      "entry_uid": "uilocalize#key:activated_date",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:activated_permanent": {
+      "table": "uilocalize",
+      "key": "activated_permanent",
+      "id": "",
+      "entry_uid": "uilocalize#key:activated_permanent",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:apply_time_control_during_strike": {
+      "table": "uilocalize",
+      "key": "apply_time_control_during_strike",
+      "id": "",
+      "entry_uid": "uilocalize#key:apply_time_control_during_strike",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:apply_time_control_ui": {
+      "table": "uilocalize",
+      "key": "apply_time_control_ui",
+      "id": "",
+      "entry_uid": "uilocalize#key:apply_time_control_ui",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:are_you_sure": {
+      "table": "uilocalize",
+      "key": "are_you_sure",
+      "id": "",
+      "entry_uid": "uilocalize#key:are_you_sure",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:are_you_sure_skip_tutorial": {
+      "table": "uilocalize",
+      "key": "are_you_sure_skip_tutorial",
+      "id": "",
+      "entry_uid": "uilocalize#key:are_you_sure_skip_tutorial",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:available": {
+      "table": "uilocalize",
+      "key": "available",
+      "id": "",
+      "entry_uid": "uilocalize#key:available",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:avatar": {
+      "table": "uilocalize",
+      "key": "avatar",
+      "id": "",
+      "entry_uid": "uilocalize#key:avatar",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:base_bonus": {
+      "table": "uilocalize",
+      "key": "base_bonus",
+      "id": "",
+      "entry_uid": "uilocalize#key:base_bonus",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:battle": {
+      "table": "uilocalize",
+      "key": "battle",
+      "id": "",
+      "entry_uid": "uilocalize#key:battle",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:battle_phase": {
+      "table": "uilocalize",
+      "key": "battle_phase",
+      "id": "",
+      "entry_uid": "uilocalize#key:battle_phase",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:bgm": {
+      "table": "uilocalize",
+      "key": "bgm",
+      "id": "",
+      "entry_uid": "uilocalize#key:bgm",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:bronze": {
+      "table": "uilocalize",
+      "key": "bronze",
+      "id": "",
+      "entry_uid": "uilocalize#key:bronze",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_abandon": {
+      "table": "uilocalize",
+      "key": "btn_abandon",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_abandon",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_accept_victory": {
+      "table": "uilocalize",
+      "key": "btn_accept_victory",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_accept_victory",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_activate": {
+      "table": "uilocalize",
+      "key": "btn_activate",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_activate",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_back_to_lobby": {
+      "table": "uilocalize",
+      "key": "btn_back_to_lobby",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_back_to_lobby",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_buy": {
+      "table": "uilocalize",
+      "key": "btn_buy",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_buy",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_cancel": {
+      "table": "uilocalize",
+      "key": "btn_cancel",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_cancel",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_cast": {
+      "table": "uilocalize",
+      "key": "btn_cast",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_cast",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_change": {
+      "table": "uilocalize",
+      "key": "btn_change",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_change",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_confirm": {
+      "table": "uilocalize",
+      "key": "btn_confirm",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_confirm",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_delete": {
+      "table": "uilocalize",
+      "key": "btn_delete",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_delete",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_deploy": {
+      "table": "uilocalize",
+      "key": "btn_deploy",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_deploy",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_end_turn": {
+      "table": "uilocalize",
+      "key": "btn_end_turn",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_end_turn",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_enter_survival": {
+      "table": "uilocalize",
+      "key": "btn_enter_survival",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_enter_survival",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_equip": {
+      "table": "uilocalize",
+      "key": "btn_equip",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_equip",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_favourite": {
+      "table": "uilocalize",
+      "key": "btn_favourite",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_favourite",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_in_use": {
+      "table": "uilocalize",
+      "key": "btn_in_use",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_in_use",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_join": {
+      "table": "uilocalize",
+      "key": "btn_join",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_join",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_power_lock": {
+      "table": "uilocalize",
+      "key": "btn_power_lock",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_power_lock",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_rate_us": {
+      "table": "uilocalize",
+      "key": "btn_rate_us",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_rate_us",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_read": {
+      "table": "uilocalize",
+      "key": "btn_read",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_read",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_save_and_exit": {
+      "table": "uilocalize",
+      "key": "btn_save_and_exit",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_save_and_exit",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_sell_for": {
+      "table": "uilocalize",
+      "key": "btn_sell_for",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_sell_for",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:btn_watch_ads": {
+      "table": "uilocalize",
+      "key": "btn_watch_ads",
+      "id": "",
+      "entry_uid": "uilocalize#key:btn_watch_ads",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:button_purchase": {
+      "table": "uilocalize",
+      "key": "button_purchase",
+      "id": "",
+      "entry_uid": "uilocalize#key:button_purchase",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:camera_shake": {
+      "table": "uilocalize",
+      "key": "camera_shake",
+      "id": "",
+      "entry_uid": "uilocalize#key:camera_shake",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:cannot_scout": {
+      "table": "uilocalize",
+      "key": "cannot_scout",
+      "id": "",
+      "entry_uid": "uilocalize#key:cannot_scout",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ccy_bp-exp_des": {
+      "table": "uilocalize",
+      "key": "ccy_bp-exp_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:ccy_bp-exp_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ccy_bp-exp_name": {
+      "table": "uilocalize",
+      "key": "ccy_bp-exp_name",
+      "id": "",
+      "entry_uid": "uilocalize#key:ccy_bp-exp_name",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ccy_coin_des": {
+      "table": "uilocalize",
+      "key": "ccy_coin_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:ccy_coin_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ccy_coin_name": {
+      "table": "uilocalize",
+      "key": "ccy_coin_name",
+      "id": "",
+      "entry_uid": "uilocalize#key:ccy_coin_name",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ccy_crystal_des": {
+      "table": "uilocalize",
+      "key": "ccy_crystal_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:ccy_crystal_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ccy_crystal_name": {
+      "table": "uilocalize",
+      "key": "ccy_crystal_name",
+      "id": "",
+      "entry_uid": "uilocalize#key:ccy_crystal_name",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ccy_ticket_des": {
+      "table": "uilocalize",
+      "key": "ccy_ticket_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:ccy_ticket_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ccy_ticket_name": {
+      "table": "uilocalize",
+      "key": "ccy_ticket_name",
+      "id": "",
+      "entry_uid": "uilocalize#key:ccy_ticket_name",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:celestial_medicines": {
+      "table": "uilocalize",
+      "key": "celestial_medicines",
+      "id": "",
+      "entry_uid": "uilocalize#key:celestial_medicines",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:chronos_pack": {
+      "table": "uilocalize",
+      "key": "chronos_pack",
+      "id": "",
+      "entry_uid": "uilocalize#key:chronos_pack",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:claim_all": {
+      "table": "uilocalize",
+      "key": "claim_all",
+      "id": "",
+      "entry_uid": "uilocalize#key:claim_all",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:coming_soon": {
+      "table": "uilocalize",
+      "key": "coming_soon",
+      "id": "",
+      "entry_uid": "uilocalize#key:coming_soon",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:common": {
+      "table": "uilocalize",
+      "key": "common",
+      "id": "",
+      "entry_uid": "uilocalize#key:common",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:continue": {
+      "table": "uilocalize",
+      "key": "continue",
+      "id": "",
+      "entry_uid": "uilocalize#key:continue",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:copied_to_clipboard": {
+      "table": "uilocalize",
+      "key": "copied_to_clipboard",
+      "id": "",
+      "entry_uid": "uilocalize#key:copied_to_clipboard",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:current_rank": {
+      "table": "uilocalize",
+      "key": "current_rank",
+      "id": "",
+      "entry_uid": "uilocalize#key:current_rank",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:daily_quests": {
+      "table": "uilocalize",
+      "key": "daily_quests",
+      "id": "",
+      "entry_uid": "uilocalize#key:daily_quests",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:defeat": {
+      "table": "uilocalize",
+      "key": "defeat",
+      "id": "",
+      "entry_uid": "uilocalize#key:defeat",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:delete_account": {
+      "table": "uilocalize",
+      "key": "delete_account",
+      "id": "",
+      "entry_uid": "uilocalize#key:delete_account",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:demoted_notice": {
+      "table": "uilocalize",
+      "key": "demoted_notice",
+      "id": "",
+      "entry_uid": "uilocalize#key:demoted_notice",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:diamond": {
+      "table": "uilocalize",
+      "key": "diamond",
+      "id": "",
+      "entry_uid": "uilocalize#key:diamond",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:display_name": {
+      "table": "uilocalize",
+      "key": "display_name",
+      "id": "",
+      "entry_uid": "uilocalize#key:display_name",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:display_name_change_too_soon": {
+      "table": "uilocalize",
+      "key": "display_name_change_too_soon",
+      "id": "",
+      "entry_uid": "uilocalize#key:display_name_change_too_soon",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:display_name_change_warning": {
+      "table": "uilocalize",
+      "key": "display_name_change_warning",
+      "id": "",
+      "entry_uid": "uilocalize#key:display_name_change_warning",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:dont_show_again": {
+      "table": "uilocalize",
+      "key": "dont_show_again",
+      "id": "",
+      "entry_uid": "uilocalize#key:dont_show_again",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:draw": {
+      "table": "uilocalize",
+      "key": "draw",
+      "id": "",
+      "entry_uid": "uilocalize#key:draw",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:emerald": {
+      "table": "uilocalize",
+      "key": "emerald",
+      "id": "",
+      "entry_uid": "uilocalize#key:emerald",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:emote": {
+      "table": "uilocalize",
+      "key": "emote",
+      "id": "",
+      "entry_uid": "uilocalize#key:emote",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:empty_match_history": {
+      "table": "uilocalize",
+      "key": "empty_match_history",
+      "id": "",
+      "entry_uid": "uilocalize#key:empty_match_history",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:enhancement": {
+      "table": "uilocalize",
+      "key": "enhancement",
+      "id": "",
+      "entry_uid": "uilocalize#key:enhancement",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:enter_ranked_survival_selection_des": {
+      "table": "uilocalize",
+      "key": "enter_ranked_survival_selection_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:enter_ranked_survival_selection_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:enter_survival_selection_des": {
+      "table": "uilocalize",
+      "key": "enter_survival_selection_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:enter_survival_selection_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:epic": {
+      "table": "uilocalize",
+      "key": "epic",
+      "id": "",
+      "entry_uid": "uilocalize#key:epic",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_action_has_no_meaning": {
+      "table": "uilocalize",
+      "key": "err_action_has_no_meaning",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_action_has_no_meaning",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_combat_data_not_found": {
+      "table": "uilocalize",
+      "key": "err_combat_data_not_found",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_combat_data_not_found",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_event_has_ended": {
+      "table": "uilocalize",
+      "key": "err_event_has_ended",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_event_has_ended",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_event_invalid_reward_index": {
+      "table": "uilocalize",
+      "key": "err_event_invalid_reward_index",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_event_invalid_reward_index",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_event_not_enough_level_to_claim_reward": {
+      "table": "uilocalize",
+      "key": "err_event_not_enough_level_to_claim_reward",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_event_not_enough_level_to_claim_reward",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_event_not_unlocked_premium": {
+      "table": "uilocalize",
+      "key": "err_event_not_unlocked_premium",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_event_not_unlocked_premium",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_event_reward_already_claimed": {
+      "table": "uilocalize",
+      "key": "err_event_reward_already_claimed",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_event_reward_already_claimed",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_expired_session": {
+      "table": "uilocalize",
+      "key": "err_expired_session",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_expired_session",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_feat_required_level_not_reach": {
+      "table": "uilocalize",
+      "key": "err_feat_required_level_not_reach",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_feat_required_level_not_reach",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_god_not_unlocked": {
+      "table": "uilocalize",
+      "key": "err_god_not_unlocked",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_god_not_unlocked",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_inefficient_currency": {
+      "table": "uilocalize",
+      "key": "err_inefficient_currency",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_inefficient_currency",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_internal_error": {
+      "table": "uilocalize",
+      "key": "err_internal_error",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_internal_error",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_inventory_already_unlock": {
+      "table": "uilocalize",
+      "key": "err_inventory_already_unlock",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_inventory_already_unlock",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_no_charge": {
+      "table": "uilocalize",
+      "key": "err_no_charge",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_no_charge",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_no_reward_to_claim": {
+      "table": "uilocalize",
+      "key": "err_no_reward_to_claim",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_no_reward_to_claim",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_not_implemented": {
+      "table": "uilocalize",
+      "key": "err_not_implemented",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_not_implemented",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_not_modified": {
+      "table": "uilocalize",
+      "key": "err_not_modified",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_not_modified",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_power_locked": {
+      "table": "uilocalize",
+      "key": "err_power_locked",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_power_locked",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_switch_game_mode": {
+      "table": "uilocalize",
+      "key": "err_switch_game_mode",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_switch_game_mode",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_unauthorized": {
+      "table": "uilocalize",
+      "key": "err_unauthorized",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_unauthorized",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_unknown_error": {
+      "table": "uilocalize",
+      "key": "err_unknown_error",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_unknown_error",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:err_unknown_error_": {
+      "table": "uilocalize",
+      "key": "err_unknown_error_",
+      "id": "",
+      "entry_uid": "uilocalize#key:err_unknown_error_",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:error": {
+      "table": "uilocalize",
+      "key": "error",
+      "id": "",
+      "entry_uid": "uilocalize#key:error",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:favors": {
+      "table": "uilocalize",
+      "key": "favors",
+      "id": "",
+      "entry_uid": "uilocalize#key:favors",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:feat_collection": {
+      "table": "uilocalize",
+      "key": "feat_collection",
+      "id": "",
+      "entry_uid": "uilocalize#key:feat_collection",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:feat_god_power": {
+      "table": "uilocalize",
+      "key": "feat_god_power",
+      "id": "",
+      "entry_uid": "uilocalize#key:feat_god_power",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:feat_lobby_name": {
+      "table": "uilocalize",
+      "key": "feat_lobby_name",
+      "id": "",
+      "entry_uid": "uilocalize#key:feat_lobby_name",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:feat_mythic_pass": {
+      "table": "uilocalize",
+      "key": "feat_mythic_pass",
+      "id": "",
+      "entry_uid": "uilocalize#key:feat_mythic_pass",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:feat_scouting": {
+      "table": "uilocalize",
+      "key": "feat_scouting",
+      "id": "",
+      "entry_uid": "uilocalize#key:feat_scouting",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:feat_season": {
+      "table": "uilocalize",
+      "key": "feat_season",
+      "id": "",
+      "entry_uid": "uilocalize#key:feat_season",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:feat_shop": {
+      "table": "uilocalize",
+      "key": "feat_shop",
+      "id": "",
+      "entry_uid": "uilocalize#key:feat_shop",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:first_purchase_bonus": {
+      "table": "uilocalize",
+      "key": "first_purchase_bonus",
+      "id": "",
+      "entry_uid": "uilocalize#key:first_purchase_bonus",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:frame": {
+      "table": "uilocalize",
+      "key": "frame",
+      "id": "",
+      "entry_uid": "uilocalize#key:frame",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:free": {
+      "table": "uilocalize",
+      "key": "free",
+      "id": "",
+      "entry_uid": "uilocalize#key:free",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:game_name": {
+      "table": "uilocalize",
+      "key": "game_name",
+      "id": "",
+      "entry_uid": "uilocalize#key:game_name",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:game_settings": {
+      "table": "uilocalize",
+      "key": "game_settings",
+      "id": "",
+      "entry_uid": "uilocalize#key:game_settings",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:game_tab": {
+      "table": "uilocalize",
+      "key": "game_tab",
+      "id": "",
+      "entry_uid": "uilocalize#key:game_tab",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:go_to_shop": {
+      "table": "uilocalize",
+      "key": "go_to_shop",
+      "id": "",
+      "entry_uid": "uilocalize#key:go_to_shop",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:god": {
+      "table": "uilocalize",
+      "key": "god",
+      "id": "",
+      "entry_uid": "uilocalize#key:god",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:gold": {
+      "table": "uilocalize",
+      "key": "gold",
+      "id": "",
+      "entry_uid": "uilocalize#key:gold",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:grandmaster": {
+      "table": "uilocalize",
+      "key": "grandmaster",
+      "id": "",
+      "entry_uid": "uilocalize#key:grandmaster",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:hide_ui": {
+      "table": "uilocalize",
+      "key": "hide_ui",
+      "id": "",
+      "entry_uid": "uilocalize#key:hide_ui",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:history": {
+      "table": "uilocalize",
+      "key": "history",
+      "id": "",
+      "entry_uid": "uilocalize#key:history",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:instant_reward": {
+      "table": "uilocalize",
+      "key": "instant_reward",
+      "id": "",
+      "entry_uid": "uilocalize#key:instant_reward",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:invalid_display_name": {
+      "table": "uilocalize",
+      "key": "invalid_display_name",
+      "id": "",
+      "entry_uid": "uilocalize#key:invalid_display_name",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:join_discord": {
+      "table": "uilocalize",
+      "key": "join_discord",
+      "id": "",
+      "entry_uid": "uilocalize#key:join_discord",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:journey_des": {
+      "table": "uilocalize",
+      "key": "journey_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:journey_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:language": {
+      "table": "uilocalize",
+      "key": "language",
+      "id": "",
+      "entry_uid": "uilocalize#key:language",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:last_update": {
+      "table": "uilocalize",
+      "key": "last_update",
+      "id": "",
+      "entry_uid": "uilocalize#key:last_update",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:leaderboard": {
+      "table": "uilocalize",
+      "key": "leaderboard",
+      "id": "",
+      "entry_uid": "uilocalize#key:leaderboard",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:legendary": {
+      "table": "uilocalize",
+      "key": "legendary",
+      "id": "",
+      "entry_uid": "uilocalize#key:legendary",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:level": {
+      "table": "uilocalize",
+      "key": "level",
+      "id": "",
+      "entry_uid": "uilocalize#key:level",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:linked_card": {
+      "table": "uilocalize",
+      "key": "linked_card",
+      "id": "",
+      "entry_uid": "uilocalize#key:linked_card",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:loadout": {
+      "table": "uilocalize",
+      "key": "loadout",
+      "id": "",
+      "entry_uid": "uilocalize#key:loadout",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:locked_for": {
+      "table": "uilocalize",
+      "key": "locked_for",
+      "id": "",
+      "entry_uid": "uilocalize#key:locked_for",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:master": {
+      "table": "uilocalize",
+      "key": "master",
+      "id": "",
+      "entry_uid": "uilocalize#key:master",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:match_history": {
+      "table": "uilocalize",
+      "key": "match_history",
+      "id": "",
+      "entry_uid": "uilocalize#key:match_history",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:max": {
+      "table": "uilocalize",
+      "key": "max",
+      "id": "",
+      "entry_uid": "uilocalize#key:max",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:max_level": {
+      "table": "uilocalize",
+      "key": "max_level",
+      "id": "",
+      "entry_uid": "uilocalize#key:max_level",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:mythic": {
+      "table": "uilocalize",
+      "key": "mythic",
+      "id": "",
+      "entry_uid": "uilocalize#key:mythic",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:mythic_journey": {
+      "table": "uilocalize",
+      "key": "mythic_journey",
+      "id": "",
+      "entry_uid": "uilocalize#key:mythic_journey",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:mythic_pass": {
+      "table": "uilocalize",
+      "key": "mythic_pass",
+      "id": "",
+      "entry_uid": "uilocalize#key:mythic_pass",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:mythic_shop": {
+      "table": "uilocalize",
+      "key": "mythic_shop",
+      "id": "",
+      "entry_uid": "uilocalize#key:mythic_shop",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:new_day": {
+      "table": "uilocalize",
+      "key": "new_day",
+      "id": "",
+      "entry_uid": "uilocalize#key:new_day",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:new_day_des": {
+      "table": "uilocalize",
+      "key": "new_day_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:new_day_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:new_feature": {
+      "table": "uilocalize",
+      "key": "new_feature",
+      "id": "",
+      "entry_uid": "uilocalize#key:new_feature",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:new_game_selection_des": {
+      "table": "uilocalize",
+      "key": "new_game_selection_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:new_game_selection_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:new_god": {
+      "table": "uilocalize",
+      "key": "new_god",
+      "id": "",
+      "entry_uid": "uilocalize#key:new_god",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:new_ranked_game_selection_des": {
+      "table": "uilocalize",
+      "key": "new_ranked_game_selection_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:new_ranked_game_selection_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:new_realm": {
+      "table": "uilocalize",
+      "key": "new_realm",
+      "id": "",
+      "entry_uid": "uilocalize#key:new_realm",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:next_level": {
+      "table": "uilocalize",
+      "key": "next_level",
+      "id": "",
+      "entry_uid": "uilocalize#key:next_level",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:next_update": {
+      "table": "uilocalize",
+      "key": "next_update",
+      "id": "",
+      "entry_uid": "uilocalize#key:next_update",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:normal": {
+      "table": "uilocalize",
+      "key": "normal",
+      "id": "",
+      "entry_uid": "uilocalize#key:normal",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:not_available": {
+      "table": "uilocalize",
+      "key": "not_available",
+      "id": "",
+      "entry_uid": "uilocalize#key:not_available",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:not_enough_gold": {
+      "table": "uilocalize",
+      "key": "not_enough_gold",
+      "id": "",
+      "entry_uid": "uilocalize#key:not_enough_gold",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:others": {
+      "table": "uilocalize",
+      "key": "others",
+      "id": "",
+      "entry_uid": "uilocalize#key:others",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:pass_flavor_text": {
+      "table": "uilocalize",
+      "key": "pass_flavor_text",
+      "id": "",
+      "entry_uid": "uilocalize#key:pass_flavor_text",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:pass_name": {
+      "table": "uilocalize",
+      "key": "pass_name",
+      "id": "",
+      "entry_uid": "uilocalize#key:pass_name",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:patch_notes": {
+      "table": "uilocalize",
+      "key": "patch_notes",
+      "id": "",
+      "entry_uid": "uilocalize#key:patch_notes",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:patron_gods": {
+      "table": "uilocalize",
+      "key": "patron_gods",
+      "id": "",
+      "entry_uid": "uilocalize#key:patron_gods",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:permanent": {
+      "table": "uilocalize",
+      "key": "permanent",
+      "id": "",
+      "entry_uid": "uilocalize#key:permanent",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:platinum": {
+      "table": "uilocalize",
+      "key": "platinum",
+      "id": "",
+      "entry_uid": "uilocalize#key:platinum",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:play_to_unlock_realm": {
+      "table": "uilocalize",
+      "key": "play_to_unlock_realm",
+      "id": "",
+      "entry_uid": "uilocalize#key:play_to_unlock_realm",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:player_profile": {
+      "table": "uilocalize",
+      "key": "player_profile",
+      "id": "",
+      "entry_uid": "uilocalize#key:player_profile",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:premium_benefit": {
+      "table": "uilocalize",
+      "key": "premium_benefit",
+      "id": "",
+      "entry_uid": "uilocalize#key:premium_benefit",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:premium_instant_info": {
+      "table": "uilocalize",
+      "key": "premium_instant_info",
+      "id": "",
+      "entry_uid": "uilocalize#key:premium_instant_info",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:premium_mythic_pass": {
+      "table": "uilocalize",
+      "key": "premium_mythic_pass",
+      "id": "",
+      "entry_uid": "uilocalize#key:premium_mythic_pass",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:premium_pass": {
+      "table": "uilocalize",
+      "key": "premium_pass",
+      "id": "",
+      "entry_uid": "uilocalize#key:premium_pass",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:premium_pass_info": {
+      "table": "uilocalize",
+      "key": "premium_pass_info",
+      "id": "",
+      "entry_uid": "uilocalize#key:premium_pass_info",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:premium_value": {
+      "table": "uilocalize",
+      "key": "premium_value",
+      "id": "",
+      "entry_uid": "uilocalize#key:premium_value",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:profile": {
+      "table": "uilocalize",
+      "key": "profile",
+      "id": "",
+      "entry_uid": "uilocalize#key:profile",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:profit_skip_ads": {
+      "table": "uilocalize",
+      "key": "profit_skip_ads",
+      "id": "",
+      "entry_uid": "uilocalize#key:profit_skip_ads",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:profit_speed_up": {
+      "table": "uilocalize",
+      "key": "profit_speed_up",
+      "id": "",
+      "entry_uid": "uilocalize#key:profit_speed_up",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:promoted_notice": {
+      "table": "uilocalize",
+      "key": "promoted_notice",
+      "id": "",
+      "entry_uid": "uilocalize#key:promoted_notice",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:quests": {
+      "table": "uilocalize",
+      "key": "quests",
+      "id": "",
+      "entry_uid": "uilocalize#key:quests",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:rank": {
+      "table": "uilocalize",
+      "key": "rank",
+      "id": "",
+      "entry_uid": "uilocalize#key:rank",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ranked": {
+      "table": "uilocalize",
+      "key": "ranked",
+      "id": "",
+      "entry_uid": "uilocalize#key:ranked",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:rare": {
+      "table": "uilocalize",
+      "key": "rare",
+      "id": "",
+      "entry_uid": "uilocalize#key:rare",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:rate_us_des": {
+      "table": "uilocalize",
+      "key": "rate_us_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:rate_us_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:rating": {
+      "table": "uilocalize",
+      "key": "rating",
+      "id": "",
+      "entry_uid": "uilocalize#key:rating",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:realm_bound": {
+      "table": "uilocalize",
+      "key": "realm_bound",
+      "id": "",
+      "entry_uid": "uilocalize#key:realm_bound",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:realms_in_battle": {
+      "table": "uilocalize",
+      "key": "realms_in_battle",
+      "id": "",
+      "entry_uid": "uilocalize#key:realms_in_battle",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:recover": {
+      "table": "uilocalize",
+      "key": "recover",
+      "id": "",
+      "entry_uid": "uilocalize#key:recover",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:recover_des": {
+      "table": "uilocalize",
+      "key": "recover_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:recover_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:recruit_phase": {
+      "table": "uilocalize",
+      "key": "recruit_phase",
+      "id": "",
+      "entry_uid": "uilocalize#key:recruit_phase",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:remaining_live": {
+      "table": "uilocalize",
+      "key": "remaining_live",
+      "id": "",
+      "entry_uid": "uilocalize#key:remaining_live",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:report_bugs": {
+      "table": "uilocalize",
+      "key": "report_bugs",
+      "id": "",
+      "entry_uid": "uilocalize#key:report_bugs",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:reset_in": {
+      "table": "uilocalize",
+      "key": "reset_in",
+      "id": "",
+      "entry_uid": "uilocalize#key:reset_in",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:reset_time_control_each_battle": {
+      "table": "uilocalize",
+      "key": "reset_time_control_each_battle",
+      "id": "",
+      "entry_uid": "uilocalize#key:reset_time_control_each_battle",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:resources": {
+      "table": "uilocalize",
+      "key": "resources",
+      "id": "",
+      "entry_uid": "uilocalize#key:resources",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:result": {
+      "table": "uilocalize",
+      "key": "result",
+      "id": "",
+      "entry_uid": "uilocalize#key:result",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:reward_obtain": {
+      "table": "uilocalize",
+      "key": "reward_obtain",
+      "id": "",
+      "entry_uid": "uilocalize#key:reward_obtain",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:rewards": {
+      "table": "uilocalize",
+      "key": "rewards",
+      "id": "",
+      "entry_uid": "uilocalize#key:rewards",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:rulebook": {
+      "table": "uilocalize",
+      "key": "rulebook",
+      "id": "",
+      "entry_uid": "uilocalize#key:rulebook",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:sanctum_spells": {
+      "table": "uilocalize",
+      "key": "sanctum_spells",
+      "id": "",
+      "entry_uid": "uilocalize#key:sanctum_spells",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:sanctum_unit_rate": {
+      "table": "uilocalize",
+      "key": "sanctum_unit_rate",
+      "id": "",
+      "entry_uid": "uilocalize#key:sanctum_unit_rate",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:sanctum_units": {
+      "table": "uilocalize",
+      "key": "sanctum_units",
+      "id": "",
+      "entry_uid": "uilocalize#key:sanctum_units",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:season_end_date": {
+      "table": "uilocalize",
+      "key": "season_end_date",
+      "id": "",
+      "entry_uid": "uilocalize#key:season_end_date",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:seasonal_quests": {
+      "table": "uilocalize",
+      "key": "seasonal_quests",
+      "id": "",
+      "entry_uid": "uilocalize#key:seasonal_quests",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:select_emote": {
+      "table": "uilocalize",
+      "key": "select_emote",
+      "id": "",
+      "entry_uid": "uilocalize#key:select_emote",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:settings": {
+      "table": "uilocalize",
+      "key": "settings",
+      "id": "",
+      "entry_uid": "uilocalize#key:settings",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:sfx": {
+      "table": "uilocalize",
+      "key": "sfx",
+      "id": "",
+      "entry_uid": "uilocalize#key:sfx",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:shopkeeper": {
+      "table": "uilocalize",
+      "key": "shopkeeper",
+      "id": "",
+      "entry_uid": "uilocalize#key:shopkeeper",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:show_completed_quest": {
+      "table": "uilocalize",
+      "key": "show_completed_quest",
+      "id": "",
+      "entry_uid": "uilocalize#key:show_completed_quest",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:shuffle_favourite": {
+      "table": "uilocalize",
+      "key": "shuffle_favourite",
+      "id": "",
+      "entry_uid": "uilocalize#key:shuffle_favourite",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:silver": {
+      "table": "uilocalize",
+      "key": "silver",
+      "id": "",
+      "entry_uid": "uilocalize#key:silver",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:spells": {
+      "table": "uilocalize",
+      "key": "spells",
+      "id": "",
+      "entry_uid": "uilocalize#key:spells",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ss_highlight_desc_1": {
+      "table": "uilocalize",
+      "key": "ss_highlight_desc_1",
+      "id": "",
+      "entry_uid": "uilocalize#key:ss_highlight_desc_1",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ss_highlight_desc_2": {
+      "table": "uilocalize",
+      "key": "ss_highlight_desc_2",
+      "id": "",
+      "entry_uid": "uilocalize#key:ss_highlight_desc_2",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ss_highlight_desc_3": {
+      "table": "uilocalize",
+      "key": "ss_highlight_desc_3",
+      "id": "",
+      "entry_uid": "uilocalize#key:ss_highlight_desc_3",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ss_highlight_title_1": {
+      "table": "uilocalize",
+      "key": "ss_highlight_title_1",
+      "id": "",
+      "entry_uid": "uilocalize#key:ss_highlight_title_1",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ss_highlight_title_2": {
+      "table": "uilocalize",
+      "key": "ss_highlight_title_2",
+      "id": "",
+      "entry_uid": "uilocalize#key:ss_highlight_title_2",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ss_highlight_title_3": {
+      "table": "uilocalize",
+      "key": "ss_highlight_title_3",
+      "id": "",
+      "entry_uid": "uilocalize#key:ss_highlight_title_3",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:start_of_battle": {
+      "table": "uilocalize",
+      "key": "start_of_battle",
+      "id": "",
+      "entry_uid": "uilocalize#key:start_of_battle",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats": {
+      "table": "uilocalize",
+      "key": "stats",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats_avg_battles_won": {
+      "table": "uilocalize",
+      "key": "stats_avg_battles_won",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats_avg_battles_won",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats_defeats": {
+      "table": "uilocalize",
+      "key": "stats_defeats",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats_defeats",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats_highest_rating": {
+      "table": "uilocalize",
+      "key": "stats_highest_rating",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats_highest_rating",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats_most_used_patron_god": {
+      "table": "uilocalize",
+      "key": "stats_most_used_patron_god",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats_most_used_patron_god",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats_most_used_realm": {
+      "table": "uilocalize",
+      "key": "stats_most_used_realm",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats_most_used_realm",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats_players_eliminated": {
+      "table": "uilocalize",
+      "key": "stats_players_eliminated",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats_players_eliminated",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats_time_played": {
+      "table": "uilocalize",
+      "key": "stats_time_played",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats_time_played",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats_total_battles_won": {
+      "table": "uilocalize",
+      "key": "stats_total_battles_won",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats_total_battles_won",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats_total_game": {
+      "table": "uilocalize",
+      "key": "stats_total_game",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats_total_game",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats_victories": {
+      "table": "uilocalize",
+      "key": "stats_victories",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats_victories",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:stats_win_rate": {
+      "table": "uilocalize",
+      "key": "stats_win_rate",
+      "id": "",
+      "entry_uid": "uilocalize#key:stats_win_rate",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:strike": {
+      "table": "uilocalize",
+      "key": "strike",
+      "id": "",
+      "entry_uid": "uilocalize#key:strike",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:survival_mode": {
+      "table": "uilocalize",
+      "key": "survival_mode",
+      "id": "",
+      "entry_uid": "uilocalize#key:survival_mode",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:survived_rounds": {
+      "table": "uilocalize",
+      "key": "survived_rounds",
+      "id": "",
+      "entry_uid": "uilocalize#key:survived_rounds",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:tap_on_blank": {
+      "table": "uilocalize",
+      "key": "tap_on_blank",
+      "id": "",
+      "entry_uid": "uilocalize#key:tap_on_blank",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:tap_to_play": {
+      "table": "uilocalize",
+      "key": "tap_to_play",
+      "id": "",
+      "entry_uid": "uilocalize#key:tap_to_play",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:temp_skip_ads": {
+      "table": "uilocalize",
+      "key": "temp_skip_ads",
+      "id": "",
+      "entry_uid": "uilocalize#key:temp_skip_ads",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:temp_skip_ads_des": {
+      "table": "uilocalize",
+      "key": "temp_skip_ads_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:temp_skip_ads_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ticket_discount_des": {
+      "table": "uilocalize",
+      "key": "ticket_discount_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:ticket_discount_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:ticket_discount_title": {
+      "table": "uilocalize",
+      "key": "ticket_discount_title",
+      "id": "",
+      "entry_uid": "uilocalize#key:ticket_discount_title",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:title": {
+      "table": "uilocalize",
+      "key": "title",
+      "id": "",
+      "entry_uid": "uilocalize#key:title",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:title_confirm": {
+      "table": "uilocalize",
+      "key": "title_confirm",
+      "id": "",
+      "entry_uid": "uilocalize#key:title_confirm",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:title_warning": {
+      "table": "uilocalize",
+      "key": "title_warning",
+      "id": "",
+      "entry_uid": "uilocalize#key:title_warning",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:top_200": {
+      "table": "uilocalize",
+      "key": "top_200",
+      "id": "",
+      "entry_uid": "uilocalize#key:top_200",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:total_victory": {
+      "table": "uilocalize",
+      "key": "total_victory",
+      "id": "",
+      "entry_uid": "uilocalize#key:total_victory",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:turn": {
+      "table": "uilocalize",
+      "key": "turn",
+      "id": "",
+      "entry_uid": "uilocalize#key:turn",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:turn_x": {
+      "table": "uilocalize",
+      "key": "turn_x",
+      "id": "",
+      "entry_uid": "uilocalize#key:turn_x",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:unexpected_error_title": {
+      "table": "uilocalize",
+      "key": "unexpected_error_title",
+      "id": "",
+      "entry_uid": "uilocalize#key:unexpected_error_title",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:units": {
+      "table": "uilocalize",
+      "key": "units",
+      "id": "",
+      "entry_uid": "uilocalize#key:units",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:unlock_celestial_medicine": {
+      "table": "uilocalize",
+      "key": "unlock_celestial_medicine",
+      "id": "",
+      "entry_uid": "uilocalize#key:unlock_celestial_medicine",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:unlock_feat": {
+      "table": "uilocalize",
+      "key": "unlock_feat",
+      "id": "",
+      "entry_uid": "uilocalize#key:unlock_feat",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:unlock_premium": {
+      "table": "uilocalize",
+      "key": "unlock_premium",
+      "id": "",
+      "entry_uid": "uilocalize#key:unlock_premium",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:unlock_sanctum_spell": {
+      "table": "uilocalize",
+      "key": "unlock_sanctum_spell",
+      "id": "",
+      "entry_uid": "uilocalize#key:unlock_sanctum_spell",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:unspent_gold_des": {
+      "table": "uilocalize",
+      "key": "unspent_gold_des",
+      "id": "",
+      "entry_uid": "uilocalize#key:unspent_gold_des",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:unspent_gold_title": {
+      "table": "uilocalize",
+      "key": "unspent_gold_title",
+      "id": "",
+      "entry_uid": "uilocalize#key:unspent_gold_title",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:vibration": {
+      "table": "uilocalize",
+      "key": "vibration",
+      "id": "",
+      "entry_uid": "uilocalize#key:vibration",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:victory": {
+      "table": "uilocalize",
+      "key": "victory",
+      "id": "",
+      "entry_uid": "uilocalize#key:victory",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:volume": {
+      "table": "uilocalize",
+      "key": "volume",
+      "id": "",
+      "entry_uid": "uilocalize#key:volume",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:warning": {
+      "table": "uilocalize",
+      "key": "warning",
+      "id": "",
+      "entry_uid": "uilocalize#key:warning",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:weekly_quests": {
+      "table": "uilocalize",
+      "key": "weekly_quests",
+      "id": "",
+      "entry_uid": "uilocalize#key:weekly_quests",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:x2_coin_end_game": {
+      "table": "uilocalize",
+      "key": "x2_coin_end_game",
+      "id": "",
+      "entry_uid": "uilocalize#key:x2_coin_end_game",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:your_rank": {
+      "table": "uilocalize",
+      "key": "your_rank",
+      "id": "",
+      "entry_uid": "uilocalize#key:your_rank",
+      "cells": {
+        "format": ""
+      }
+    },
+    "uilocalize#key:your_ranking_this_season": {
+      "table": "uilocalize",
+      "key": "your_ranking_this_season",
+      "id": "",
+      "entry_uid": "uilocalize#key:your_ranking_this_season",
+      "cells": {
+        "format": ""
+      }
+    }
+  }
+}

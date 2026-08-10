@@ -1,6 +1,5 @@
 {
-  "default_hightlight1": {
-    "info": {
+  "info": {
       "color": "#40800c"
     },
     "tooltip": {
@@ -66,10 +65,9 @@
     "green_light_farm": {
       "color": "#40800c"
     },
-    "example": {
+  "example": {
       "color": "#9ce357",
       "style": "bold,italic",
       "size": "120"
-    }
   }
 }

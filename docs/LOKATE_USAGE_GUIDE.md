@@ -284,19 +284,17 @@ Create `style.json`:
 
 ```json
 {
-  "default_highlight": {
-    "info": {
-      "color": "#9ce357"
-    },
-    "warning": {
-      "color": "#ff784f",
-      "style": "bold"
-    },
-    "large_note": {
-      "color": "#9ce357",
-      "style": "bold,italic",
-      "size": "120"
-    }
+  "info": {
+    "color": "#9ce357"
+  },
+  "warning": {
+    "color": "#ff784f",
+    "style": "bold"
+  },
+  "large_note": {
+    "color": "#9ce357",
+    "style": "bold,italic",
+    "size": "120"
   }
 }
 ```
@@ -323,7 +321,10 @@ If the project does not use styles, create:
 {}
 ```
 
-Styles can also be viewed and edited from **Settings → Styles**.
+Styles can also be viewed and edited from **Tools → Style data**. Style names
+live directly at the top level; Lokate does not use separate style themes. A
+legacy file with one wrapper object still loads, and saving it from Style data
+rewrites it in the flat format.
 
 ## 10. Optional Resource CSV Files
 
@@ -559,6 +560,19 @@ Use it to:
 - Save valid JSON with backups.
 
 Lokate disables Save while the JSON text is invalid.
+
+### Style data
+
+Style data lists the rich-text definitions stored in `style.json`. Search by
+style name or field value, then select a definition to edit its color, size,
+font-style flags, custom opening markup, and custom closing markup. The live
+preview updates before save. Use **New style** to add a definition and **Save
+changes** to write the full flat style collection with the normal backup and
+undo behavior.
+
+`Ctrl/Cmd+F` focuses style search and `Ctrl/Cmd+S` saves pending style changes
+while this view is active. Inline style references and command-palette style
+results open the matching definition here.
 
 ### Sprites
 
@@ -813,7 +827,7 @@ Lokate uses one left-side Focus Rail for the complete workflow:
 - **Quality** lists validation issues and available quick fixes.
 - **Review** compares changed translations and prepares releases in Developer
   mode.
-- **Tools** expands to Formats, References, JSON data, and Sprites.
+- **Tools** expands to Formats, References, JSON data, Style data, and Sprites.
 - **Settings** stays anchored at the bottom of the rail.
 
 At desktop widths the rail shows icons and labels. It switches to an icon rail

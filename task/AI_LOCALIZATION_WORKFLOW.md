@@ -38,7 +38,7 @@ The desktop app is now the focus; CLI work was removed from the active workflow.
 
 Implemented app-facing features:
 
-- Settings view with categories for AI settings, glossary, game context, appearance, and styles.
+- Settings view with categories for AI settings, glossary, game context, and appearance, plus a dedicated Style data workspace tool.
 - AI provider selection between a workspace-local OpenAI API key and a ChatGPT
   subscription authenticated through Codex App Server.
 - ChatGPT sign-in, account status, sign-out, and dynamic subscription model
