@@ -1,3 +1,4 @@
+use crate::gitignore::LOKATE_GITIGNORE_CONTENTS;
 use crate::workspace::{Result, Workspace, WorkspaceError};
 use std::fs;
 use std::path::{Component, Path, PathBuf};
@@ -88,6 +89,9 @@ fn write_template(root: &Path) -> Result<()> {
         }
         fs::write(path, contents)?;
     }
+    let gitignore = root.join(".lokate/.gitignore");
+    fs::create_dir_all(gitignore.parent().expect("nested Git-ignore has a parent"))?;
+    fs::write(gitignore, LOKATE_GITIGNORE_CONTENTS)?;
     Ok(())
 }
 
@@ -141,7 +145,9 @@ fn validate_workspace_name(name: &str) -> Result<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{generate_workspace, resolve_value, validate_workspace, Severity};
+    use crate::{
+        generate_workspace, inspect_lokate_gitignore, resolve_value, validate_workspace, Severity,
+    };
 
     const ENGLISH: &str = "English(en)";
     const VIETNAMESE: &str = "Vietnamese (Vietnam)(vi-VN)";
@@ -166,6 +172,11 @@ mod tests {
         assert_eq!(workspace.json_sources["garden_config"]["daily_water"], 3);
         assert_eq!(workspace.styles["highlight"].color, "#5fd6a1");
         assert_eq!(workspace.styles["highlight"].style, "bold");
+        assert_eq!(
+            fs::read_to_string(result.path.join(".lokate/.gitignore")).unwrap(),
+            LOKATE_GITIGNORE_CONTENTS
+        );
+        assert!(inspect_lokate_gitignore(&result.path).is_none());
 
         let daily_goal = &workspace.entry("basics", "daily_goal").unwrap().values[ENGLISH];
         assert_eq!(

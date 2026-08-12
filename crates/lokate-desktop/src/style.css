@@ -8474,6 +8474,61 @@ footer {
   font-size: var(--type-small);
 }
 
+.gitignore-notice {
+  gap: var(--space-3);
+  max-height: min(72vh, 620px);
+  overflow: auto;
+  cursor: default;
+}
+
+.gitignore-notice-heading {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.gitignore-notice p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.gitignore-notice-path {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--precision-divider);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: var(--type-caption);
+  overflow-wrap: anywhere;
+}
+
+.gitignore-notice pre {
+  max-height: min(34vh, 320px);
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  border: 1px solid var(--precision-divider);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: var(--type-caption);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gitignore-notice-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gitignore-notice-actions button {
+  min-width: 64px;
+}
+
 .busy-chip {
   display: inline-flex;
   min-height: 30px;
