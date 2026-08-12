@@ -2,7 +2,8 @@ use lokate_core::{
     accept_ai_draft as core_accept_ai_draft, ai_prompt_text, atomic_write,
     build_ai_context_with_tokens as core_build_ai_context_with_tokens, build_changes_summary,
     build_content_index, build_reference_report_with_tokens, content_index_path,
-    create_format_row as core_create_format_row, create_release as core_create_release,
+    create_format_row as core_create_format_row,
+    create_lokate_gitignore as core_create_lokate_gitignore, create_release as core_create_release,
     create_starter_workspace as core_create_starter_workspace,
     create_translator_row as core_create_translator_row, delete_row as core_delete_row,
     duplicate_row as core_duplicate_row, ensure_content_baseline, entry_uid_for_table,
@@ -10,7 +11,7 @@ use lokate_core::{
     generate_workspace_with_validation_report as core_generate_workspace_with_validation_report,
     hydrate_change_row_values as core_hydrate_change_row_values,
     import_package as core_import_package, import_preview as core_import_preview,
-    init_history as core_init_history, key_history as core_key_history,
+    init_history as core_init_history, inspect_lokate_gitignore, key_history as core_key_history,
     key_reference_report_from_report, list_ai_drafts as core_list_ai_drafts,
     list_releases as core_list_releases, load_glossary as core_load_glossary,
     preview_row_with_tokens as core_preview_row_with_tokens, read_content_index,
@@ -25,10 +26,10 @@ use lokate_core::{
     AiDraftList, AiTokenUsage, CacheDependency, CacheKey, CacheStore, ChangesReconcileCell,
     ChangesReconcileResult, ChangesRowValueRequest, ChangesRowValues, ChangesSummary,
     DiagnosticReport, ExportResult, FileMetadata, GenerateResult, Glossary, GlossaryTerm,
-    HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, PreviewResult,
-    ReferenceReport, ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary,
-    StaleCell, StaleReport, StringEntry, StyleEntry, TableSummary, TextTokenCache, Workspace,
-    WorkspaceContentIndex, WorkspaceFingerprint,
+    HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, LokateGitignoreWarning,
+    PreviewResult, ReferenceReport, ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail,
+    RowSummary, StaleCell, StaleReport, StringEntry, StyleEntry, TableSummary, TextTokenCache,
+    Workspace, WorkspaceContentIndex, WorkspaceFingerprint,
 };
 use lokate_db::{LokateDb, RowWorkflow};
 use serde::{Deserialize, Serialize};
@@ -53,6 +54,7 @@ struct OpenWorkspaceResult {
     tables: Vec<TableSummary>,
     styles: BTreeMap<String, StyleEntry>,
     validation: DiagnosticReport,
+    gitignore_warning: Option<LokateGitignoreWarning>,
 }
 
 #[derive(Debug, Serialize)]
@@ -830,6 +832,7 @@ fn workspace_result(session: &mut WorkspaceSession) -> Result<OpenWorkspaceResul
         .init_metadata_dirs()
         .map_err(|err| err.to_string())?;
     LokateDb::open(&session.root).map_err(|err| err.to_string())?;
+    let gitignore_warning = inspect_lokate_gitignore(&session.root);
     Ok(OpenWorkspaceResult {
         path: session.root.display().to_string(),
         languages: session.workspace.languages.clone(),
@@ -837,6 +840,7 @@ fn workspace_result(session: &mut WorkspaceSession) -> Result<OpenWorkspaceResul
         tables: session.workspace.list_tables(),
         styles: session.workspace.styles.clone(),
         validation: session.workspace.load_report.clone(),
+        gitignore_warning,
     })
 }
 
@@ -1861,6 +1865,24 @@ fn create_starter_workspace(
         core_create_starter_workspace(Path::new(&parent), &name).map_err(|err| err.to_string())?;
     Ok(CreateStarterWorkspaceResult {
         path: result.path.display().to_string(),
+    })
+}
+
+#[tauri::command]
+fn create_workspace_gitignore(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<String, String> {
+    with_workspace(&state, &path, |session| {
+        core_create_lokate_gitignore(&session.root)
+            .map(|created| created.display().to_string())
+            .map_err(|error| {
+                if error.kind() == std::io::ErrorKind::AlreadyExists {
+                    "The .lokate/.gitignore file already exists. Lokate left it unchanged. Reopen the workspace to check its current rules.".to_string()
+                } else {
+                    format!("Could not create .lokate/.gitignore: {error}")
+                }
+            })
     })
 }
 
@@ -3768,6 +3790,7 @@ pub fn run() {
         .manage(CodexAppServerState::default())
         .invoke_handler(tauri::generate_handler![
             create_starter_workspace,
+            create_workspace_gitignore,
             open_workspace,
             validate_workspace,
             list_rows,
@@ -3863,6 +3886,36 @@ mod starter_workspace_tests {
 
         let value = serde_json::to_value(result).unwrap();
         assert!(value["path"].as_str().is_some_and(|path| !path.is_empty()));
+    }
+
+    #[test]
+    fn workspace_result_uses_stable_gitignore_warning_fields() {
+        let result = OpenWorkspaceResult {
+            path: "C:/workspace".to_string(),
+            languages: Vec::new(),
+            source_language: String::new(),
+            tables: Vec::new(),
+            styles: BTreeMap::new(),
+            validation: DiagnosticReport::default(),
+            gitignore_warning: Some(LokateGitignoreWarning {
+                path: "C:/workspace/.lokate/.gitignore".to_string(),
+                reason: lokate_core::LokateGitignoreWarningReason::Incomplete,
+                missing_ignores: vec!["cache/".to_string()],
+                incorrectly_ignored_tracked_paths: vec!["history/state.json".to_string()],
+                suggested_contents: "cache/\n".to_string(),
+                detail: None,
+            }),
+        };
+
+        let value = serde_json::to_value(result).unwrap();
+        let warning = &value["gitignore_warning"];
+        assert_eq!(warning["reason"], "incomplete");
+        assert_eq!(warning["missing_ignores"][0], "cache/");
+        assert_eq!(
+            warning["incorrectly_ignored_tracked_paths"][0],
+            "history/state.json"
+        );
+        assert!(warning.get("detail").is_none());
     }
 }
 

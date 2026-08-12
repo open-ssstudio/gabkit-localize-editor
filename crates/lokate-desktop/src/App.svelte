@@ -137,6 +137,8 @@
   let log = 'Open a workspace path to begin.'
   let lastNotifiedLog = ''
   let notifications = []
+  let gitignoreNotice = null
+  let gitignoreNoticeSaving = false
   let nextNotificationId = 1
   let tokenUsageLog = []
   let busy = false
@@ -1181,6 +1183,28 @@
     notifications = notifications.filter((item) => item.id !== id)
   }
 
+  async function confirmGitignoreNotice() {
+    const notice = gitignoreNotice
+    if (!notice || gitignoreNoticeSaving) return
+    if (notice.reason !== 'missing_file') {
+      gitignoreNotice = null
+      return
+    }
+
+    gitignoreNoticeSaving = true
+    try {
+      const createdPath = await invoke('create_workspace_gitignore', { path: workspace })
+      gitignoreNotice = null
+      log = `Added ${workspacePathWithoutCanonicalPrefix(createdPath)}.`
+    } catch (error) {
+      log = String(error).replace(/^Error:\s*/i, '')
+      lastNotifiedLog = log
+      pushNotification(log, 'error')
+    } finally {
+      gitignoreNoticeSaving = false
+    }
+  }
+
   async function run(action) {
     busy = true
     try {
@@ -1390,6 +1414,8 @@
 
   async function activateWorkspace(requestedPath, initialSelection = {}) {
     const openedState = await invoke('open_workspace', { path: requestedPath })
+    gitignoreNoticeSaving = false
+    gitignoreNotice = openedState.gitignore_warning || null
     workspace = openedState.path || requestedPath
     externalCsvEdit = await invoke('get_external_csv_edit', { path: workspace })
     externalCsvEditError = ''
@@ -7674,7 +7700,13 @@
   on:keydown={handleGlobalKeydown}
 />
 
-<NotificationStack {notifications} on:remove={(event) => removeNotification(event.detail)} />
+<NotificationStack
+  {notifications}
+  persistentNotice={gitignoreNotice}
+  persistentBusy={gitignoreNoticeSaving}
+  on:remove={(event) => removeNotification(event.detail)}
+  on:confirmPersistent={confirmGitignoreNotice}
+/>
 
 {#if jsonCompletion}
   <div

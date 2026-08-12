@@ -668,6 +668,43 @@ Machine-local paths include:
 .lokate/ai/secrets.json
 ```
 
+Each workspace should express this split in `.lokate/.gitignore`:
+
+```gitignore
+# Ignore machine-local Lokate state.
+lokate.db
+lokate.db-*
+cache/
+snapshots/
+imports/
+exports/
+
+# Keep project metadata tracked.
+!.gitignore
+!history/
+!history/**
+!releases/
+!releases/**
+!ai/
+!ai/**
+ai/local_settings.json
+ai/secrets.json
+```
+
+On explicit workspace activation, `lokate-core` evaluates only this nested file
+with Git-compatible wildcard and negation semantics. Root, repository-global,
+and user-global ignore sources do not satisfy the workspace check. Missing,
+incomplete, malformed, or unreadable rules produce non-blocking guidance in the
+desktop app; the inspector never writes the file or makes an otherwise valid
+workspace fail to load. Internal workspace refreshes do not repeat the notice.
+For a missing file, the notice's OK action calls a create-new backend command
+that writes the canonical content. It never overwrites an existing file; races,
+permission failures, and other I/O errors leave the notice open and surface an
+actionable error. Existing incomplete or malformed files remain manual fixes.
+The starter-workspace staging flow writes the canonical file before validation
+and atomic publication, so a newly created starter passes inspection on its
+first open. Existing workspaces remain read-only to this guidance feature.
+
 Cache files are disposable. Missing, stale, corrupt, or old-schema cache files
 must rebuild without changing canonical data.
 

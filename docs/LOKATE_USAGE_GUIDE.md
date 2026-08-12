@@ -836,6 +836,39 @@ As the tools are used, Lokate may create:
 Credentials, databases, caches, snapshots, imports, and exports are
 machine-local and should not be committed.
 
+Keep that policy beside the metadata by adding `.lokate/.gitignore`:
+
+```gitignore
+# Ignore machine-local Lokate state.
+lokate.db
+lokate.db-*
+cache/
+snapshots/
+imports/
+exports/
+
+# Keep project metadata tracked.
+!.gitignore
+!history/
+!history/**
+!releases/
+!releases/**
+!ai/
+!ai/**
+ai/local_settings.json
+ai/secrets.json
+```
+
+Lokate checks this file when a workspace opens. If the file is missing,
+incomplete, unreadable, or hides tracked project metadata, a persistent notice
+shows the corrective block. When the file is missing, select **OK** to create it
+with the displayed rules. If a file already exists but needs corrections, OK
+only dismisses the notice so Lokate never overwrites user-authored rules. A
+failed creation keeps the notice open and reports the error. Guidance returns
+the next time the workspace is explicitly opened until its rules are compliant.
+
+Workspaces created with **Create starter workspace** already include this file.
+
 ## 19. Keyboard and Navigation Shortcuts
 
 | Shortcut | Action |
