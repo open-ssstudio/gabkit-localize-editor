@@ -44,6 +44,32 @@ The command line SHALL generate configured outputs for a workspace. It MUST refu
 - **WHEN** generation runs with the force option on a workspace with validation errors
 - **THEN** Lokate generates the outputs it can and reports the ignored errors
 
+### Requirement: Verify generated outputs without writing them
+The command line SHALL provide a check mode that regenerates every configured output in a temporary location, compares each result against the file currently in the workspace, and reports any difference. Check mode MUST NOT modify the workspace, and MUST fail when validation reports errors before comparing anything.
+
+#### Scenario: Outputs are current
+- **WHEN** check mode runs on a workspace whose committed outputs match what generation produces
+- **THEN** the command exits zero and leaves every workspace file unchanged
+
+#### Scenario: Outputs are stale
+- **WHEN** a source table changed and its generated output was not regenerated
+- **THEN** the command exits non-zero, lists each differing or missing output path, and leaves every workspace file unchanged
+
+#### Scenario: Check on an invalid workspace
+- **WHEN** check mode runs on a workspace whose validation reports errors
+- **THEN** the command fails on the validation errors and performs no comparison
+
+### Requirement: Distribute the binary with the desktop release
+The existing release workflow SHALL build the command-line binary and include it in the artifact it already uploads, so that consumers obtain it without a Rust toolchain.
+
+#### Scenario: Release artifact contents
+- **WHEN** the release workflow completes successfully
+- **THEN** the uploaded archive contains the command-line binary alongside the desktop executable and its runtime files
+
+#### Scenario: Command-line build failure
+- **WHEN** the command-line binary fails to build during the release workflow
+- **THEN** the workflow fails and uploads no artifact
+
 ### Requirement: Emit machine-readable results
 Every command SHALL support machine-readable output containing the same structured result the desktop frontend receives, so that automation does not parse human-facing text.
 

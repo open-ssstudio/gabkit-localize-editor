@@ -15,12 +15,13 @@ Each numbered section lands as its own pull request, stacked in order. Sections 
 - [ ] 2.1 Add `crates/lokate-cli` with a `clap` derive command tree, a global `--json` flag, and a global workspace path argument.
 - [ ] 2.2 Implement `validate`, exiting non-zero when the diagnostic report contains errors and zero when it contains only warnings.
 - [ ] 2.3 Implement `generate` with `--ignore-errors`, refusing to write when validation reports errors and no force flag is given.
-- [ ] 2.4 Implement `path <table>`, printing the configured source path and never the generated output path.
-- [ ] 2.5 Implement `rows`, `get`, `preview`, and `stale` over the existing orchestration entry points.
-- [ ] 2.6 Implement `package export`, `package preview`, `package import`, and `package merge`, moving `discover_package_dirs` and the merge loop into `lokate-app`. Exit non-zero when a preview reports stale sources, target conflicts, or unknown keys.
-- [ ] 2.7 Emit the frontend's structured result as JSON on standard output under `--json`, keeping all human-facing text on standard error.
-- [ ] 2.8 Add integration tests that run `validate`, `generate`, `path`, and a package round trip against a copy of `example/6p08` in a temporary directory, asserting exit codes and generated file presence.
-- [ ] 2.9 Run `cargo test -p lokate-cli` and `cargo build -p lokate-cli` on a checkout with no Node or Tauri toolchain available.
+- [ ] 2.4 Implement `generate --check`: validate first, regenerate into a temporary directory, compare every configured output byte-for-byte against the workspace copy, write nothing, and exit non-zero listing differing or missing paths.
+- [ ] 2.5 Implement `path <table>`, printing the configured source path and never the generated output path.
+- [ ] 2.6 Implement `rows`, `get`, `preview`, and `stale` over the existing orchestration entry points.
+- [ ] 2.7 Implement `package export`, `package preview`, `package import`, and `package merge`, moving `discover_package_dirs` and the merge loop into `lokate-app`. Exit non-zero when a preview reports stale sources, target conflicts, or unknown keys.
+- [ ] 2.8 Emit the frontend's structured result as JSON on standard output under `--json`, keeping all human-facing text on standard error.
+- [ ] 2.9 Add integration tests that run `validate`, `generate`, `generate --check` in both the current and stale cases, `path`, and a package round trip against a copy of `example/6p08` in a temporary directory, asserting exit codes, generated file presence, and that check mode leaves the copy unmodified.
+- [ ] 2.10 Run `cargo test -p lokate-cli` and `cargo build -p lokate-cli` on a checkout with no Node or Tauri toolchain available.
 
 ## 3. Locking And Persistent Undo
 
@@ -42,5 +43,7 @@ Each numbered section lands as its own pull request, stacked in order. Sections 
 - [ ] 4.4 Document the command-line surface, exit codes, JSON output, locking, and the desktop-only operations in `docs/LOKATE_SYSTEM_GUIDE.md`, and add a CI usage example that validates and generates a workspace.
 - [ ] 4.5 Note in `docs/LOKATE_USAGE_GUIDE.md` that undo history now survives restarts and can include command-line changes.
 - [ ] 4.6 Update `README.md` for the new crates and correct `LOCALIZATION_WORKSPACE_TOOL_PLAN.md`, which claims a `lokate-cli` crate that has never existed.
-- [ ] 4.7 Run `cargo test --workspace`, `cargo check -p lokate-desktop`, and `npm.cmd run build`.
-- [ ] 4.8 Run `openspec validate add-headless-cli --strict` and write the implementation handoff to `.agent/handoffs/`.
+- [ ] 4.7 Add a `cargo build -p lokate-cli --target x86_64-pc-windows-gnu` step to `release-build.yml` and copy the binary into the existing package directory, keeping the artifact name, archive layout, and notification step unchanged.
+- [ ] 4.8 Document the continuous-integration recipe for a consuming game repository: check out, run `generate --check`, fail the build on drift.
+- [ ] 4.9 Run `cargo test --workspace`, `cargo check -p lokate-desktop`, and `npm.cmd run build`.
+- [ ] 4.10 Run `openspec validate add-headless-cli --strict` and write the implementation handoff to `.agent/handoffs/`.

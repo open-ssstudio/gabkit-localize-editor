@@ -72,6 +72,24 @@ A stale lock older than a configurable threshold is reported as stale and can be
 
 **Rejected:** OS advisory file locks — they release on process crash, which sounds better, but they cannot carry the holder identity that makes the error message actionable, and the desktop app holds no long-lived writer to lock with.
 
+### Ship the binary from the existing release job
+
+`release-build.yml` already builds a Windows release and packages `lokate-desktop.exe`, `WebView2Loader.dll`, and `example/` into an uploaded zip. The command-line binary joins that package: one `cargo build -p lokate-cli --target x86_64-pc-windows-gnu` step and one `Copy-Item` into the existing package directory. No second workflow, no separate release channel, and a user who already has the app has the CLI beside it.
+
+**Rejected: put the command line inside `lokate-desktop.exe`** and dispatch on argv before `Builder::run()`. It would work — `main.rs` declares no `windows_subsystem` attribute, so the binary is console-subsystem and its standard output reaches the caller. The problem is the build, not the output. `tauri.conf.json` sets `beforeBuildCommand: npm run build` with `frontendDist: ../dist`, so that binary cannot be produced without Node, the Svelte bundle, the WebView2 chain, and on Windows the MSYS2 toolchain; the release job also ships `WebView2Loader.dll` next to it. A continuous-integration job that only wants `validate` would pay for the entire graphical build, and a Linux runner could not build it at all. `default-members` already excludes the desktop crate for this reason. A thin binary keeps `cargo build -p lokate-cli` toolchain-free, which is the point.
+
+Argv passthrough on the desktop binary remains available later as a small addition for single-file convenience; it is not a substitute for the separate binary.
+
+**Rejected: `cargo install --path crates/lokate-cli` as the only distribution** — it requires a Rust toolchain on every consumer, including the game repositories that only want to run a check.
+
+### Verify generated outputs without writing them
+
+`generate --check` regenerates every configured output into a temporary directory, compares each result byte-for-byte against the file currently on disk, writes nothing into the workspace, and exits non-zero listing the paths that differ or are missing. This is the continuous-integration gate the change exists for: a game repository asserts that its committed `final/*.csv`, `character-set/*.txt`, `final/*.link.json`, and `final/LokateLinks.g.cs` still match their sources, without dirtying the tree or needing a follow-up `git diff --exit-code`.
+
+Generation is deterministic, so a byte comparison is the correct check. `--check` implies validation: an error-level report fails the command before any comparison, because outputs generated from an invalid workspace are not a meaningful baseline.
+
+**Rejected: generate in place and let the caller run `git diff --exit-code`** — it requires a git checkout, mutates the tree on a failing run, and reports nothing when a workspace is consumed outside version control.
+
 ### Operations that stay desktop-only
 
 - `open_source_in_explorer` — shells out to a file manager; meaningless without a session.
@@ -92,5 +110,4 @@ Phases land as separate pull requests, each independently revertable: extraction
 
 ## Open Questions
 
-- Does the CLI ship as a release artifact in CI, or is `cargo install --path crates/lokate-cli` enough for the first consumers?
-- Should `generate` gain a `--check` mode that regenerates into a temporary directory and diffs, so CI can assert "outputs are current" without dirtying the tree?
+None. Both questions raised in review are resolved above, under "Ship the binary from the existing release job" and "Verify generated outputs without writing them".
