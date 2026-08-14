@@ -244,6 +244,12 @@ The form language is precisely squared: compact internal details use the tight r
 - **Focus:** Border shifts to the semantic focus color and the two-stage focus ring appears.
 - **Placeholder / Disabled:** Placeholder copy uses the faint supporting role; disabled controls remain legible and visibly inactive.
 
+### Protected Configuration Dialogs
+
+Protected creation and configuration flows use a fixed header, an internally scrolling body, and a persistent action footer with one filled primary commit action. Present the common required fields first; place optional schema or compatibility controls in a native **Advanced** disclosure. At compact widths, form grids reflow to one column without moving the commit action out of reach. When validation fails, reveal any containing disclosure, scroll the error into view, and focus the invalid control deterministically. Structured identifiers, paths, patterns, and other data-like inputs follow the operational monospace rule.
+
+**The Common-First Configuration Rule.** Keep the ordinary path short and visible; advanced structure stays disclosed until requested or required to resolve an error.
+
 ### Navigation
 
 - **Focus Rail:** Expanded destinations combine authored 16px line icons and labels; the active destination is a filled accent state. Settings is anchored separately, and Tools expands inline.

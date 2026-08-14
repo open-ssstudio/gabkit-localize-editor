@@ -97,6 +97,33 @@
   let starterWorkspaceParent = ''
   let starterWorkspaceError = ''
   let starterWorkspaceCreating = false
+  let newTableDialogOpen = false
+  let newTableDialog = null
+  let newTableTrigger = null
+  let newTableKeyInput = null
+  let newTablePathInput = null
+  let newTableOutputInput = null
+  let newTableLinkableTypeInput = null
+  let newTableLinkSourceTypeInput = null
+  let newTableLinkSourcePatternInput = null
+  let newTableKind = 'translator'
+  let newTableKey = ''
+  let newTablePath = ''
+  let newTableOutputEnabled = false
+  let newTableOutput = ''
+  let newTableStyle = ''
+  let newTableAdvancedOpen = false
+  let newTableLinkableEnabled = false
+  let newTableLinkableType = ''
+  let newTableLinkableIdSource = 'key'
+  let newTableLinkSourceEnabled = false
+  let newTableLinkSourceType = ''
+  let newTableLinkSourcePattern = ''
+  let newTablePathEdited = false
+  let newTableOutputEdited = false
+  let newTableError = ''
+  let newTableErrorField = ''
+  let newTableSubmitting = false
   let tables = []
   let selectedTable = ''
   let selectedLanguage = ''
@@ -683,6 +710,8 @@
       ? 'externalCsvDecision'
     : starterWorkspaceOpen
       ? 'starterWorkspace'
+    : newTableDialogOpen
+      ? 'newTable'
     : contextMenu
       ? 'contextMenu'
       : commandPaletteOpen
@@ -1575,6 +1604,215 @@
     }
   }
 
+  function newTablePathStem(value = newTableKey) {
+    return value
+      .trim()
+      .replace(/[\\/:*?"<>|]+/g, '-')
+      .replace(/\s+/g, '-')
+      .replace(/^-+|-+$/g, '')
+  }
+
+  function refreshNewTablePathSuggestions() {
+    const stem = newTablePathStem()
+    if (!newTablePathEdited) {
+      newTablePath = stem ? `${newTableKind === 'format' ? 'format' : 'translator'}/${stem}.csv` : ''
+    }
+    if (!newTableOutputEdited) {
+      newTableOutput = stem ? `final/${stem}.csv` : ''
+    }
+  }
+
+  function resetNewTableForm(kind = tab === 'formats' ? 'format' : 'translator') {
+    newTableKind = kind
+    newTableKey = ''
+    newTablePath = ''
+    newTableOutputEnabled = false
+    newTableOutput = ''
+    newTableStyle = ''
+    newTableAdvancedOpen = false
+    newTableLinkableEnabled = false
+    newTableLinkableType = ''
+    newTableLinkableIdSource = 'key'
+    newTableLinkSourceEnabled = false
+    newTableLinkSourceType = ''
+    newTableLinkSourcePattern = ''
+    newTablePathEdited = false
+    newTableOutputEdited = false
+    newTableError = ''
+    newTableErrorField = ''
+  }
+
+  async function openNewTableDialog(event) {
+    if (!workspace || role !== 'developer' || workspaceWritesLocked || busy) return
+    newTableTrigger = event?.currentTarget || document.activeElement
+    resetNewTableForm()
+    newTableDialogOpen = true
+    await tick()
+    newTableKeyInput?.focus()
+  }
+
+  async function closeNewTableDialog({ restoreFocus = true } = {}) {
+    if (newTableSubmitting) return
+    newTableDialogOpen = false
+    newTableError = ''
+    newTableErrorField = ''
+    await tick()
+    if (restoreFocus) newTableTrigger?.focus()
+  }
+
+  function selectNewTableKind(kind) {
+    if (newTableSubmitting || kind === newTableKind) return
+    newTableKind = kind
+    refreshNewTablePathSuggestions()
+    newTableError = ''
+    newTableErrorField = ''
+  }
+
+  function handleNewTableKeyInput(event) {
+    newTableKey = event.currentTarget.value
+    refreshNewTablePathSuggestions()
+    newTableError = ''
+    newTableErrorField = ''
+  }
+
+  function handleNewTablePathInput(event) {
+    newTablePathEdited = true
+    newTablePath = event.currentTarget.value
+    newTableError = ''
+    newTableErrorField = ''
+  }
+
+  function handleNewTableOutputInput(event) {
+    newTableOutputEdited = true
+    newTableOutput = event.currentTarget.value
+    newTableError = ''
+    newTableErrorField = ''
+  }
+
+  async function toggleNewTableOutput() {
+    if (newTableSubmitting) return
+    newTableOutputEnabled = !newTableOutputEnabled
+    if (newTableOutputEnabled && !newTableOutput) refreshNewTablePathSuggestions()
+    if (newTableErrorField === 'output') {
+      newTableError = ''
+      newTableErrorField = ''
+    }
+    if (newTableOutputEnabled) {
+      await tick()
+      newTableOutputInput?.focus()
+    }
+  }
+
+  function handleNewTableDialogKeydown(event) {
+    if (event.key !== 'Tab' || !newTableDialog) return
+    const focusable = [...newTableDialog.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), summary')]
+      .filter((element) => element.offsetParent !== null)
+    if (!focusable.length) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
+
+  async function revealNewTableError() {
+    if (['linkableType', 'linkSourceType', 'linkSourcePattern'].includes(newTableErrorField)) {
+      newTableAdvancedOpen = true
+    }
+    await tick()
+    const error = newTableDialog?.querySelector('.new-table-error')
+    error?.scrollIntoView({ block: 'nearest' })
+    const fields = {
+      key: newTableKeyInput,
+      path: newTablePathInput,
+      output: newTableOutputInput,
+      linkableType: newTableLinkableTypeInput,
+      linkSourceType: newTableLinkSourceTypeInput,
+      linkSourcePattern: newTableLinkSourcePatternInput
+    }
+    fields[newTableErrorField]?.focus()
+  }
+
+  function validateNewTableForm() {
+    if (!newTableKey.trim()) return { field: 'key', message: 'Enter the reference key used to identify this table.' }
+    if (!newTablePath.trim()) return { field: 'path', message: 'Enter a workspace-relative CSV path.' }
+    if (newTableOutputEnabled && !newTableOutput.trim()) return { field: 'output', message: 'Enter the generated output CSV path or turn off generated output.' }
+    if (newTableKind === 'translator' && newTableLinkableEnabled && !newTableLinkableType.trim()) {
+      return { field: 'linkableType', message: 'Enter the link target type or turn off normalized link targets.' }
+    }
+    if (newTableKind === 'format' && newTableLinkSourceEnabled) {
+      if (!newTableLinkSourceType.trim()) return { field: 'linkSourceType', message: 'Enter the link source type or turn off normalized link sources.' }
+      if (!newTableLinkSourcePattern.trim()) return { field: 'linkSourcePattern', message: 'Enter an ID pattern containing a named id capture.' }
+    }
+    return null
+  }
+
+  async function submitNewTable() {
+    const validationError = validateNewTableForm()
+    if (validationError) {
+      newTableError = validationError.message
+      newTableErrorField = validationError.field
+      await revealNewTableError()
+      return
+    }
+
+    newTableSubmitting = true
+    newTableError = ''
+    newTableErrorField = ''
+    let result
+    try {
+      result = await invoke('create_table', {
+        path: workspace,
+        table: {
+          kind: newTableKind,
+          key: newTableKey.trim(),
+          path: newTablePath.trim(),
+          output: newTableOutputEnabled ? newTableOutput.trim() : '',
+          style: newTableStyle,
+          linkable: newTableKind === 'translator' && newTableLinkableEnabled
+            ? { type: newTableLinkableType.trim(), idSource: newTableLinkableIdSource }
+            : null,
+          linkSource: newTableKind === 'format' && newTableLinkSourceEnabled
+            ? { type: newTableLinkSourceType.trim(), idPattern: newTableLinkSourcePattern.trim() }
+            : null
+        }
+      })
+    } catch (error) {
+      newTableSubmitting = false
+      newTableError = String(error).replace(/^Error:\s*/i, '')
+      newTableErrorField = /key/i.test(newTableError) ? 'key' : /output/i.test(newTableError) ? 'output' : /path|csv/i.test(newTableError) ? 'path' : ''
+      log = newTableError
+      lastNotifiedLog = log
+      await revealNewTableError()
+      return
+    }
+
+    const destination = result.table.kind === 'format' ? 'formats' : 'editor'
+    let activationError = ''
+    try {
+      gitignoreNotice = result.workspace.gitignore_warning || null
+      await applyRefreshedWorkspace(result.workspace)
+      await switchTab(destination, { record: false })
+      const createdTable = tables.find((table) => table.key.toLocaleLowerCase() === result.table.key.toLocaleLowerCase())
+      if (!createdTable) throw new Error(`The table was created, but ${result.table.key} was not available after refresh.`)
+      await chooseTable(createdTable, { record: false })
+      await startCreateKey()
+    } catch (error) {
+      activationError = String(error).replace(/^Error:\s*/i, '')
+    }
+
+    newTableSubmitting = false
+    await closeNewTableDialog({ restoreFocus: false })
+    log = activationError
+      ? `Created ${result.table.key} at ${result.table.path}, but Lokate could not open it automatically: ${activationError} Reopen the workspace to continue.`
+      : `Created ${result.table.key} at ${result.table.path}. Add its first ${destination === 'formats' ? 'format' : 'string'}.`
+    if (activationError) lastNotifiedLog = log
+  }
+
   async function requestOpenActiveCsv() {
     if (!workspace || !activeTable?.path || workspaceWritesLocked || busy) return
     if (selectedRowDirty) {
@@ -2459,6 +2697,7 @@
     else if (layer === 'publish') publishModalOpen = false
     else if (layer === 'externalCsvDecision') externalCsvDecisionOpen = false
     else if (layer === 'starterWorkspace') closeStarterWorkspaceDialog()
+    else if (layer === 'newTable') closeNewTableDialog()
     else if (layer === 'aliasExpand') closeAliasExpandPicker()
     else if (layer === 'createTablePicker') createTablePickerOpen = false
     else if (layer === 'sourceRef') sourceRefOpen = false
@@ -7991,6 +8230,198 @@
     </div>
   {/if}
 
+  {#if newTableDialogOpen}
+    <div
+      class="modal-backdrop new-table-backdrop"
+      data-input-layer="newTable"
+      role="presentation"
+      on:wheel|preventDefault|stopPropagation
+      on:pointerdown|stopPropagation
+      on:click={(event) => { if (event.target === event.currentTarget) closeNewTableDialog() }}
+    >
+      <div
+        bind:this={newTableDialog}
+        class="create-modal new-table-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="new-table-title"
+        aria-describedby="new-table-description"
+        aria-busy={newTableSubmitting}
+        tabindex="-1"
+        on:keydown={handleNewTableDialogKeydown}
+        on:wheel|stopPropagation
+        on:pointerdown|stopPropagation
+        on:click|stopPropagation
+      >
+        <form class="new-table-form-shell" on:submit|preventDefault={submitNewTable}>
+        <div class="modal-header new-table-header">
+          <div>
+            <h2 id="new-table-title">New table</h2>
+            <p id="new-table-description">Create the source CSV and register it in <code>loc.json</code> in one step.</p>
+          </div>
+          <button type="button" class="icon-button new-table-close" aria-label="Close create table dialog" title="Close" on:click={closeNewTableDialog} disabled={newTableSubmitting}>
+            <Icon name="close" />
+          </button>
+        </div>
+
+        <div class="create-panel new-table-form">
+          <fieldset class="new-table-kind">
+            <legend>Table type</legend>
+            <div class="new-table-kind-options" role="group" aria-label="Table type">
+              <button type="button" class:active={newTableKind === 'translator'} aria-pressed={newTableKind === 'translator'} on:click={() => selectNewTableKind('translator')} disabled={newTableSubmitting}>
+                <Icon name="languages" size={18} />
+                <span><strong>Translation</strong><small>Key, ID, and every workspace language</small></span>
+                <em>Editor</em>
+              </button>
+              <button type="button" class:active={newTableKind === 'format'} aria-pressed={newTableKind === 'format'} on:click={() => selectNewTableKind('format')} disabled={newTableSubmitting}>
+                <Icon name="formats" size={18} />
+                <span><strong>Format</strong><small>Key and reusable format expression</small></span>
+                <em>Formats</em>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="new-table-section-heading">
+            <strong>Name and files</strong>
+            <small>Paths stay editable after Lokate suggests them from the table key.</small>
+          </div>
+          <div class="new-table-grid">
+            <label class="new-table-key-field">
+              <span>Table key</span>
+              <input
+                bind:this={newTableKeyInput}
+                value={newTableKey}
+                on:input={handleNewTableKeyInput}
+                placeholder="items"
+                autocomplete="off"
+                spellcheck="false"
+                aria-invalid={newTableErrorField === 'key'}
+                aria-describedby={`new-table-key-help${newTableErrorField === 'key' ? ' new-table-error' : ''}`}
+                disabled={newTableSubmitting}
+              />
+              <small id="new-table-key-help">Case-insensitive reference alias, for example <code>[items#item_name]</code>.</small>
+            </label>
+
+            <label>
+              <span>Source CSV</span>
+              <input bind:this={newTablePathInput} value={newTablePath} on:input={handleNewTablePathInput} placeholder={newTableKind === 'format' ? 'format/items.csv' : 'translator/items.csv'} autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'path'} aria-describedby={newTableErrorField === 'path' ? 'new-table-source-help new-table-error' : 'new-table-source-help'} disabled={newTableSubmitting} />
+              <small id="new-table-source-help">A new workspace-relative file. Existing files are never overwritten.</small>
+            </label>
+
+            <div class="new-table-output-control">
+              <button
+                type="button"
+                class="new-table-output-toggle"
+                role="switch"
+                aria-checked={newTableOutputEnabled}
+                aria-controls="new-table-output-path"
+                on:click={toggleNewTableOutput}
+                disabled={newTableSubmitting}
+              >
+                <span class="new-table-toggle-track" aria-hidden="true"><span></span></span>
+                <span class="new-table-output-copy"><strong>Generated output</strong><small>Add an output path for Generate.</small></span>
+              </button>
+              {#if newTableOutputEnabled}
+                <label id="new-table-output-path">
+                  <span>Output CSV</span>
+                  <input bind:this={newTableOutputInput} value={newTableOutput} on:input={handleNewTableOutputInput} placeholder="final/items.csv" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'output'} aria-describedby={newTableErrorField === 'output' ? 'new-table-output-help new-table-error' : 'new-table-output-help'} disabled={newTableSubmitting} />
+                  <small id="new-table-output-help">This file is created later when you run Generate.</small>
+                </label>
+              {/if}
+            </div>
+          </div>
+
+          <div class="new-table-result-preview" aria-live="polite">
+            <span>Creates</span>
+            <code>{newTablePath || (newTableKind === 'format' ? 'format/<key>.csv' : 'translator/<key>.csv')}</code>
+            <b aria-hidden="true">+</b>
+            <code>loc.json → {newTableKey.trim() || '<key>'}</code>
+          </div>
+
+          <details class="new-table-advanced" bind:open={newTableAdvancedOpen}>
+            <summary>
+              <span>Advanced <small>Style and normalized link metadata</small></span>
+              <Icon name="chevron-down" size={14} />
+            </summary>
+            <div class="new-table-advanced-content">
+              <label class="new-table-style-field">
+                <span>Generated style <em>optional</em></span>
+                <select bind:value={newTableStyle} disabled={newTableSubmitting}>
+                  <option value="">No configured style</option>
+                  {#each allStyles as style}
+                    <option value={style.name}>{style.name}</option>
+                  {/each}
+                </select>
+                <small>Apply one style from <code>style.json</code> during generation.</small>
+              </label>
+
+              {#if newTableKind === 'translator'}
+                <section class="new-table-link-settings" aria-labelledby="new-table-linkable-title">
+                  <label class="check-row new-table-check">
+                    <input type="checkbox" bind:checked={newTableLinkableEnabled} disabled={newTableSubmitting} />
+                    <span id="new-table-linkable-title"><strong>Normalized link target</strong><small>Allow generated relationship data to point to rows in this table.</small></span>
+                  </label>
+                  {#if newTableLinkableEnabled}
+                    <div class="new-table-grid advanced-grid">
+                      <label>
+                        <span>Target type</span>
+                        <input bind:this={newTableLinkableTypeInput} bind:value={newTableLinkableType} placeholder="item" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'linkableType'} aria-describedby={newTableErrorField === 'linkableType' ? 'new-table-error' : undefined} disabled={newTableSubmitting} />
+                      </label>
+                      <label>
+                        <span>ID source</span>
+                        <select bind:value={newTableLinkableIdSource} disabled={newTableSubmitting}>
+                          <option value="key">Key column</option>
+                          <option value="id">Id column</option>
+                        </select>
+                      </label>
+                    </div>
+                  {/if}
+                </section>
+              {:else}
+                <section class="new-table-link-settings" aria-labelledby="new-table-link-source-title">
+                  <label class="check-row new-table-check">
+                    <input type="checkbox" bind:checked={newTableLinkSourceEnabled} disabled={newTableSubmitting} />
+                    <span id="new-table-link-source-title"><strong>Normalized link source</strong><small>Extract generated relationships from matching format-row keys.</small></span>
+                  </label>
+                  {#if newTableLinkSourceEnabled}
+                    <div class="new-table-grid advanced-grid">
+                      <label>
+                        <span>Source type</span>
+                        <input bind:this={newTableLinkSourceTypeInput} bind:value={newTableLinkSourceType} placeholder="item" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'linkSourceType'} aria-describedby={newTableErrorField === 'linkSourceType' ? 'new-table-error' : undefined} disabled={newTableSubmitting} />
+                      </label>
+                      <label>
+                        <span>ID pattern</span>
+                        <input bind:this={newTableLinkSourcePatternInput} bind:value={newTableLinkSourcePattern} placeholder="^Item(?P<id>[0-9]+)_name$" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'linkSourcePattern'} aria-describedby={newTableErrorField === 'linkSourcePattern' ? 'new-table-error' : undefined} disabled={newTableSubmitting} />
+                      </label>
+                    </div>
+                  {/if}
+                </section>
+              {/if}
+            </div>
+          </details>
+
+          {#if newTableError}
+            <div id="new-table-error" class="new-table-error" role="alert" tabindex="-1">
+              <strong>Table not created</strong>
+              <span>{newTableError}</span>
+            </div>
+          {/if}
+        </div>
+
+        <div class="modal-actions new-table-actions">
+          <span>Next: {newTableKind === 'format' ? 'add the first format' : 'add the first string'} in {newTableKind === 'format' ? 'Formats' : 'Editor'}</span>
+          <div>
+            <button type="button" on:click={closeNewTableDialog} disabled={newTableSubmitting}>Cancel</button>
+            <button class="primary" type="submit" disabled={newTableSubmitting || !newTableKey.trim() || !newTablePath.trim()}>
+              {newTableSubmitting ? 'Creating table…' : `Create ${newTableKind === 'format' ? 'format' : 'translation'} table`}
+            </button>
+          </div>
+        </div>
+        </form>
+      </div>
+    </div>
+  {/if}
+
   <header>
     <div class="brand">
       <span class="brand-mark">L</span>
@@ -8274,37 +8705,51 @@
         <div class="table-search">
           <input bind:this={tableSearchInput} aria-label={tab === 'formats' ? 'Search format groups' : 'Search string tables'} placeholder={tab === 'formats' ? 'Find a format group' : 'Search tables, source, output'} bind:value={tableQuery} />
         </div>
-        {#each tableCategories as group}
-          <button class="category-title" aria-expanded={!collapsedCategories[group.category]} on:click={() => toggleCategory(group.category)}>
-            <span>
-              <Icon name={collapsedCategories[group.category] ? 'chevron-right' : 'chevron-down'} size={14} />
-              {group.category}
-            </span>
-            <em>{group.tables.length}</em>
-          </button>
-          {#if !collapsedCategories[group.category]}
-            <div class="category-items" role="listbox" aria-label={`${group.category} tables`} tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-              {#each group.tables as table}
-                <button class="table" data-arrow-item role="option" aria-selected={table.key === selectedTable} style={`--level: ${tableDepth(table)}`} class:active={table.key === selectedTable} on:click={() => chooseTable(table)} on:contextmenu={(event) => openTableContextMenu(event, table)}>
-                  <span class="tree-line"></span>
-                  <span class="table-main">
-                    <strong>{table.key}</strong>
-                    <small>{table.path || 'no source file'}</small>
-                    {#if table.output}<small class="output">final: {table.output}</small>{/if}
-                  </span>
-                  <span class="table-meta">
-                    <b>{table.rows}</b>
-                  </span>
-                </button>
-              {/each}
+        <div class="table-browser-list">
+          {#each tableCategories as group}
+            <button class="category-title" aria-expanded={!collapsedCategories[group.category]} on:click={() => toggleCategory(group.category)}>
+              <span>
+                <Icon name={collapsedCategories[group.category] ? 'chevron-right' : 'chevron-down'} size={14} />
+                {group.category}
+              </span>
+              <em>{group.tables.length}</em>
+            </button>
+            {#if !collapsedCategories[group.category]}
+              <div class="category-items" role="listbox" aria-label={`${group.category} tables`} tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+                {#each group.tables as table}
+                  <button class="table" data-arrow-item role="option" aria-selected={table.key === selectedTable} style={`--level: ${tableDepth(table)}`} class:active={table.key === selectedTable} on:click={() => chooseTable(table)} on:contextmenu={(event) => openTableContextMenu(event, table)}>
+                    <span class="tree-line"></span>
+                    <span class="table-main">
+                      <strong>{table.key}</strong>
+                      <small>{table.path || 'no source file'}</small>
+                      {#if table.output}<small class="output">final: {table.output}</small>{/if}
+                    </span>
+                    <span class="table-meta">
+                      <b>{table.rows}</b>
+                    </span>
+                  </button>
+                {/each}
+              </div>
+            {/if}
+          {:else}
+            <div class="empty-state compact pane-empty-state">
+              <strong>{tableQuery ? 'No matching tables' : tab === 'formats' ? 'No format groups yet' : 'No string tables yet'}</strong>
+              <p>{tableQuery ? 'Try a broader search.' : 'Create a table to begin this workspace.'}</p>
             </div>
-          {/if}
-        {:else}
-          <div class="empty-state compact pane-empty-state">
-            <strong>{tableQuery ? 'No matching tables' : tab === 'formats' ? 'No format groups yet' : 'No string tables yet'}</strong>
-            <p>{tableQuery ? 'Try a broader search.' : 'Open a workspace to browse its localization tables.'}</p>
-          </div>
-        {/each}
+          {/each}
+        </div>
+        <div class="table-browser-footer">
+          <button
+            class="new-table-action"
+            aria-haspopup="dialog"
+            disabled={!workspace || role !== 'developer' || workspaceWritesLocked || busy}
+            title={role !== 'developer' ? 'Switch to Developer mode to create tables' : workspaceWritesLocked ? 'Close the externally edited CSV before creating a table' : busy ? 'Wait for the current action to finish' : 'Create a new translation or format table'}
+            on:click={openNewTableDialog}
+          >
+            <span>New table</span>
+            <small>{role !== 'developer' ? 'Developer mode required' : workspaceWritesLocked ? 'External CSV is open' : tab === 'formats' ? 'Format preset' : 'Translation preset'}</small>
+          </button>
+        </div>
       </aside>
 
       <button class="splitter table-browser-splitter" aria-label="Resize table pane" on:pointerdown={(event) => resizePane('left', event)}></button>

@@ -375,7 +375,7 @@ fn is_style_entry_value(value: &Value) -> bool {
         .all(|key| matches!(key.as_str(), "color" | "style" | "size" | "start" | "end"))
 }
 
-fn strip_bom(data: &[u8]) -> &[u8] {
+pub(crate) fn strip_bom(data: &[u8]) -> &[u8] {
     if data.starts_with(&[0xef, 0xbb, 0xbf]) {
         &data[3..]
     } else {

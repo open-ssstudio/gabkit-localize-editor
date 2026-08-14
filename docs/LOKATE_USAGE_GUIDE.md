@@ -208,7 +208,26 @@ their translated outputs are resolved through translator references.
 
 ## 7. Register Tables in `loc.json`
 
-Create `loc.json`:
+For an open workspace, Developer mode can create and register a table without
+editing files by hand:
+
+1. Open **Editor** or **Formats**, then open the table browser.
+2. Choose **New table** at the bottom of the browser.
+3. Select **Translation** or **Format**, enter the reference key, and review the
+   suggested source path. Turn on **Generated output** only when the table needs
+   an output path for the Generate workflow.
+4. Expand **Advanced** only when the table needs a generated style or normalized
+   link metadata.
+5. Choose **Create table**. Lokate creates a new source CSV, appends its entry to
+   `loc.json`, selects it in the matching view, and opens the first-row form.
+
+Translation tables start with `Key`, `Id`, and every workspace language.
+Format tables start with `Key` and `Format`. Lokate never overwrites an existing
+source CSV. When **Generated output** is enabled, its configured file is not
+created until **Generate** runs.
+
+Manual configuration remains useful when reviewing changes in source control or
+using uncommon project-specific metadata. Create or edit `loc.json` directly:
 
 ```json
 [

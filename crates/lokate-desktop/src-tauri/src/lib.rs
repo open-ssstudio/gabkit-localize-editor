@@ -4,7 +4,7 @@ use lokate_core::{
     build_content_index, build_reference_report_with_tokens, content_index_path,
     create_format_row as core_create_format_row,
     create_lokate_gitignore as core_create_lokate_gitignore, create_release as core_create_release,
-    create_starter_workspace as core_create_starter_workspace,
+    create_starter_workspace as core_create_starter_workspace, create_table as core_create_table,
     create_translator_row as core_create_translator_row, delete_row as core_delete_row,
     duplicate_row as core_duplicate_row, ensure_content_baseline, entry_uid_for_table,
     export_package as core_export_package, fingerprint_files,
@@ -25,11 +25,12 @@ use lokate_core::{
     write_format_table, write_language_table, AiAcceptResult, AiContextPacket, AiDraft,
     AiDraftList, AiTokenUsage, CacheDependency, CacheKey, CacheStore, ChangesReconcileCell,
     ChangesReconcileResult, ChangesRowValueRequest, ChangesRowValues, ChangesSummary,
-    DiagnosticReport, ExportResult, FileMetadata, GenerateResult, Glossary, GlossaryTerm,
-    HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, LokateGitignoreWarning,
-    PreviewResult, ReferenceReport, ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail,
-    RowSummary, StaleCell, StaleReport, StringEntry, StyleEntry, TableSummary, TextTokenCache,
-    Workspace, WorkspaceContentIndex, WorkspaceFingerprint,
+    CreateTableRequest, CreateTableResult as CoreCreateTableResult, DiagnosticReport, ExportResult,
+    FileMetadata, GenerateResult, Glossary, GlossaryTerm, HistoryInitResult, ImportResult,
+    KeyHistory, KeyReferenceReport, LokateGitignoreWarning, PreviewResult, ReferenceReport,
+    ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary, StaleCell,
+    StaleReport, StringEntry, StyleEntry, TableSummary, TextTokenCache, Workspace,
+    WorkspaceContentIndex, WorkspaceFingerprint,
 };
 use lokate_db::{LokateDb, RowWorkflow};
 use serde::{Deserialize, Serialize};
@@ -60,6 +61,12 @@ struct OpenWorkspaceResult {
 #[derive(Debug, Serialize)]
 struct CreateStarterWorkspaceResult {
     path: String,
+}
+
+#[derive(Debug, Serialize)]
+struct CreateTableCommandResult {
+    workspace: OpenWorkspaceResult,
+    table: CoreCreateTableResult,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -1893,6 +1900,19 @@ fn open_workspace(
 ) -> Result<OpenWorkspaceResult, String> {
     ensure_workspace_can_open(&state, &path)?;
     with_workspace(&state, &path, workspace_result)
+}
+
+#[tauri::command]
+fn create_table(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: CreateTableRequest,
+) -> Result<CreateTableCommandResult, String> {
+    let workspace = workspace_for_mutation(&state, &path)?;
+    let table = core_create_table(&workspace, table).map_err(|error| error.to_string())?;
+    refresh_session(&state, &path, RefreshScope::All);
+    let workspace = with_workspace(&state, &path, workspace_result)?;
+    Ok(CreateTableCommandResult { workspace, table })
 }
 
 #[tauri::command]
@@ -3790,6 +3810,7 @@ pub fn run() {
         .manage(CodexAppServerState::default())
         .invoke_handler(tauri::generate_handler![
             create_starter_workspace,
+            create_table,
             create_workspace_gitignore,
             open_workspace,
             validate_workspace,
