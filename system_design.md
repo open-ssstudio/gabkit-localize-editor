@@ -13,9 +13,11 @@ contracts, or syntax rules.
 - Generated `final/LokateLinks.g.cs` is a derived aggregate of those manifests.
   It exposes static readonly data through allocation-free span APIs and is
   never a canonical input.
-- Generated `character-set/*.txt` files are derived, per-language Unicode
-  character sets collected from resolved localization outputs. Rich-text
-  markup and control characters are excluded.
+- Generated `character-set/*.txt` files are derived Unicode glyph sets
+  collected from resolved localization outputs. Per-language files contain
+  letters and their combining marks; `symbol.txt` contains shared numbers,
+  separators, punctuation, and symbols. Rich-text markup, controls, and format
+  characters are excluded.
 - `.lokate/history`, `.lokate/releases`, and `.lokate/ai` are tracked project
   metadata.
 - `.lokate/cache`, `.lokate/snapshots`, `.lokate/imports`, `.lokate/exports`,
