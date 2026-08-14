@@ -513,7 +513,8 @@ workspace/
 │  └─ LokateLinks.g.cs
 └─ character-set/
    ├─ en.txt
-   └─ vi-VN.txt
+   ├─ vi-VN.txt
+   └─ symbol.txt
 ```
 
 Output roles are:
@@ -521,15 +522,19 @@ Output roles are:
 | Output | Role |
 | --- | --- |
 | `*.csv` | Final generated localization tables |
-| `character-set/*.txt` | Sorted unique visible characters for each language |
+| `character-set/<language>.txt` | Sorted unique letters and combining marks for one language |
+| `character-set/symbol.txt` | Shared ASCII baseline and discovered numbers, punctuation, separators, and symbols |
 | `*.link.json` | Normalized source-to-target link manifest for one output table |
 | `LokateLinks.g.cs` | Aggregate type-safe C# runtime data for all valid manifests |
 
-All character-set and link files are derived data. Character sets use the final
-parenthesized language code for their filename, collect fully resolved output
-text across every generated localization table, and omit rich-text markup and
-control characters. Edit the format and translator inputs, then regenerate
-instead of modifying these files manually.
+All character-set and link files are derived data. Language character sets use
+the final parenthesized language code for their filename and contain only
+letters and combining marks. The shared `symbol.txt` contains a printable ASCII
+baseline plus non-letter glyphs discovered across every language. Both collect
+fully resolved output text across every generated localization table and omit
+rich-text markup, controls, format characters, and line breaks. Font atlases
+must combine one language file with `symbol.txt`. Edit the format and translator
+inputs, then regenerate instead of modifying these files manually.
 
 For the complete keyword/link configuration, normalized schema, validation
 rules, and C# API, see

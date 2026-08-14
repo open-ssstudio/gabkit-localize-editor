@@ -742,7 +742,8 @@ workspace/
 │  └─ LokateLinks.g.cs
 └─ character-set/
    ├─ en.txt
-   └─ vi-VN.txt
+   ├─ vi-VN.txt
+   └─ symbol.txt
 ```
 
 ### Generated localization CSV
@@ -763,15 +764,18 @@ configuration.
 
 ### Generated character sets
 
-`character-set/` contains one UTF-8 text file per configured language.
-Lokate uses the final parenthesized language code as the filename, so
-`English(en)` produces `en.txt` and `Vietnamese (Vietnam)(vi-VN)` produces
-`vi-VN.txt`.
+`character-set/` contains one UTF-8 letter file per configured language plus a
+shared `symbol.txt`. Lokate uses the final parenthesized language code as the
+filename, so `English(en)` produces `en.txt` and
+`Vietnamese (Vietnam)(vi-VN)` produces `vi-VN.txt`.
 
-Each file contains the sorted unique Unicode characters visible in that
-language across all fully resolved generated localization values. Rich-text
-tags and control characters are excluded, making the files suitable as custom
-character inputs for font-atlas tooling.
+Language files contain sorted unique Unicode letters and their combining marks
+from fully resolved generated localization values. `symbol.txt` always includes
+ASCII digits and printable ASCII punctuation, then adds numbers, separators,
+punctuation, symbols, emoji, and private-use glyphs discovered across every
+language. Rich-text tags, controls, format characters, and line breaks are
+excluded. Font-atlas tooling should combine the selected language file with
+`symbol.txt`.
 
 ### Generated link manifest
 
