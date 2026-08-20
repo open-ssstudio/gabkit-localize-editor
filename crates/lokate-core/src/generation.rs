@@ -1,7 +1,7 @@
 use crate::diagnostics::{DiagnosticReport, Severity};
 use crate::dynamic_schema::{
     build_dynamic_schema_report, is_known_dynamic_additional_file, serialize_dynamic_schema,
-    DynamicLocalizationSchema, DYNAMIC_SCHEMA_RELATIVE_PATH,
+    DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH, DYNAMIC_SCHEMA_RELATIVE_PATH,
 };
 use crate::link_csharp::build_link_csharp_report;
 use crate::link_manifest::{build_link_manifest_report, serialize_link_manifest};
@@ -153,7 +153,7 @@ pub fn generate_workspace_with_validation_report(
         });
     }
     write_character_sets(workspace, character_sets, symbol_characters, &mut result)?;
-    write_dynamic_schema(workspace, token_cache, report, ignore_errors, &mut result)?;
+    write_dynamic_metadata(workspace, token_cache, report, ignore_errors, &mut result)?;
 
     let link_report = build_link_manifest_report(workspace, token_cache);
     let link_csharp_report = build_link_csharp_report(workspace, &link_report);
@@ -380,7 +380,7 @@ fn unique_language_file_stem(language: &str, used_stems: &mut BTreeSet<String>) 
     stem
 }
 
-fn write_dynamic_schema(
+fn write_dynamic_metadata(
     workspace: &Workspace,
     token_cache: &mut TextTokenCache,
     validation_report: &DiagnosticReport,
@@ -414,7 +414,7 @@ fn write_dynamic_schema(
     if dynamic_report.has_errors() || dynamic_table_has_errors {
         clear_known_dynamic_artifacts(workspace, None)?;
         result.warnings.push(
-            "dynamic_schema_skipped: opted-in dynamic localization has validation errors"
+            "dynamic_metadata_skipped: opted-in dynamic localization has validation errors"
                 .to_string(),
         );
         return Ok(());
@@ -425,31 +425,22 @@ fn write_dynamic_schema(
         .as_ref()
         .expect("checked dynamic schema presence");
     let bytes = serialize_dynamic_schema(schema)?;
-    clear_known_dynamic_artifacts(workspace, schema.unity_additional_file.as_deref())?;
+    let relative_path = schema
+        .unity_additional_file
+        .as_deref()
+        .unwrap_or(DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH);
+    clear_known_dynamic_artifacts(workspace, Some(relative_path))?;
 
-    let schema_path = workspace.root.join(DYNAMIC_SCHEMA_RELATIVE_PATH);
-    if schema_path.exists() {
-        snapshot_file(workspace, &schema_path)?;
+    let full_path = workspace.root.join(relative_path);
+    if full_path.exists() {
+        snapshot_file(workspace, &full_path)?;
     }
-    atomic_write(&schema_path, &bytes)?;
+    atomic_write(&full_path, &bytes)?;
     result.generated_files.push(GeneratedFile {
         key: "lokate_dynamic".to_string(),
-        path: schema_path.display().to_string(),
-        kind: "dynamic_schema".to_string(),
+        path: full_path.display().to_string(),
+        kind: "dynamic_additional_file".to_string(),
     });
-
-    if let Some(relative_path) = schema.unity_additional_file.as_deref() {
-        let full_path = workspace.root.join(relative_path);
-        if full_path.exists() {
-            snapshot_file(workspace, &full_path)?;
-        }
-        atomic_write(&full_path, &bytes)?;
-        result.generated_files.push(GeneratedFile {
-            key: "lokate_dynamic_unity".to_string(),
-            path: full_path.display().to_string(),
-            kind: "dynamic_additional_file".to_string(),
-        });
-    }
     Ok(())
 }
 
@@ -470,24 +461,26 @@ fn clear_known_dynamic_artifacts(
     keep_additional_file: Option<&str>,
 ) -> crate::workspace::Result<()> {
     let schema_path = workspace.root.join(DYNAMIC_SCHEMA_RELATIVE_PATH);
-    let previous_schema = fs::read(&schema_path)
-        .ok()
-        .and_then(|bytes| serde_json::from_slice::<DynamicLocalizationSchema>(&bytes).ok());
-    let previous_additional_file = previous_schema
-        .as_ref()
-        .and_then(|schema| schema.unity_additional_file.clone())
-        .filter(|path| is_known_dynamic_additional_file(path));
+    remove_dynamic_artifact(workspace, &schema_path)?;
 
-    if let Some(relative_path) = previous_additional_file {
-        let should_keep = keep_additional_file
-            .map(|keep| keep == relative_path)
-            .unwrap_or(false);
-        if !should_keep {
-            remove_dynamic_artifact(workspace, &workspace.root.join(relative_path))?;
-        }
+    let final_directory = workspace.root.join("final");
+    if !final_directory.exists() {
+        return Ok(());
     }
-    if keep_additional_file.is_none() && previous_schema.is_some() {
-        remove_dynamic_artifact(workspace, &schema_path)?;
+    for entry in fs::read_dir(final_directory)? {
+        let entry = entry?;
+        if !entry.file_type()?.is_file() {
+            continue;
+        }
+        let relative_path = format!("final/{}", entry.file_name().to_string_lossy());
+        if !is_known_dynamic_additional_file(&relative_path) {
+            continue;
+        }
+        let should_keep = keep_additional_file
+            .is_some_and(|keep| keep.replace('\\', "/").eq_ignore_ascii_case(&relative_path));
+        if !should_keep {
+            remove_dynamic_artifact(workspace, &entry.path())?;
+        }
     }
     Ok(())
 }

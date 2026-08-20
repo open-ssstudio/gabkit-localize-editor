@@ -9,7 +9,9 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub const DYNAMIC_SCHEMA_VERSION: u32 = 1;
+/// Legacy output path retained so Generate can remove artifacts from older Lokate versions.
 pub const DYNAMIC_SCHEMA_RELATIVE_PATH: &str = "final/LokateDynamic.schema.json";
+pub const DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH: &str = "final/LokateDynamic.additionalfile";
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -292,10 +294,12 @@ fn validate_output_collisions(
     diagnostics: &mut Vec<Diagnostic>,
 ) {
     let schema_path = normalize_relative_path(DYNAMIC_SCHEMA_RELATIVE_PATH);
+    let generic_additional_path = normalize_relative_path(DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH);
     let additional_path = unity_additional_file.map(normalize_relative_path);
     for metadata in &workspace.locs {
         let output = normalize_relative_path(&metadata.output);
         let collision = output == schema_path
+            || output == generic_additional_path
             || additional_path
                 .as_deref()
                 .is_some_and(|candidate| output == candidate);
@@ -304,7 +308,7 @@ fn validate_output_collisions(
                 Diagnostic::error(
                     "dynamic_output_collision",
                     format!(
-                        "Localization output {} collides with a dynamic schema artifact.",
+                        "Localization output {} collides with a dynamic metadata artifact.",
                         metadata.output
                     ),
                 )
@@ -377,6 +381,9 @@ mod tests {
     #[test]
     fn accepts_only_known_additional_file_paths() {
         assert!(is_known_dynamic_additional_file(
+            DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH
+        ));
+        assert!(is_known_dynamic_additional_file(
             "final/LokateDynamic.Game.Localization.additionalfile"
         ));
         assert!(!is_known_dynamic_additional_file(
@@ -444,7 +451,7 @@ mod tests {
     }
 
     #[test]
-    fn writes_unity_additional_file_and_cleans_it_when_disabled() {
+    fn writes_only_unity_additional_file_and_cleans_it_when_disabled() {
         let (root, mut workspace) = load_dynamic_workspace(
             &[(
                 "Key_1",
@@ -455,16 +462,16 @@ mod tests {
         );
 
         let result = generate_workspace(&workspace, false).unwrap();
-        assert_eq!(generated_kind_count(&result, "dynamic_schema"), 1);
+        assert_eq!(generated_kind_count(&result, "dynamic_schema"), 0);
         assert_eq!(generated_kind_count(&result, "dynamic_additional_file"), 1);
         let schema_path = root.path().join(DYNAMIC_SCHEMA_RELATIVE_PATH);
         let additional_path = root
             .path()
             .join("final/LokateDynamic.Game.LocalizationGenerator.additionalfile");
-        assert_eq!(
-            fs::read(&schema_path).unwrap(),
-            fs::read(&additional_path).unwrap()
-        );
+        assert!(!schema_path.exists());
+        let generated_schema: DynamicLocalizationSchema =
+            serde_json::from_slice(&fs::read(&additional_path).unwrap()).unwrap();
+        assert_eq!(generated_schema.tables[0].entries[0].key, "Key_1");
 
         workspace.locs[0].is_dynamic = false;
         generate_workspace(&workspace, false).unwrap();
@@ -473,7 +480,48 @@ mod tests {
     }
 
     #[test]
-    fn forced_generation_with_placeholder_errors_removes_dynamic_schema() {
+    fn writes_generic_additional_file_without_analyzer() {
+        let (root, workspace) = load_dynamic_workspace(
+            &[("Key_1", "Deal {3} damage.", "Gây {3} sát thương.")],
+            None,
+        );
+
+        let result = generate_workspace(&workspace, false).unwrap();
+        assert_eq!(generated_kind_count(&result, "dynamic_schema"), 0);
+        assert_eq!(generated_kind_count(&result, "dynamic_additional_file"), 1);
+        assert!(!root.path().join(DYNAMIC_SCHEMA_RELATIVE_PATH).exists());
+        assert!(root
+            .path()
+            .join(DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH)
+            .exists());
+    }
+
+    #[test]
+    fn replaces_legacy_schema_and_stale_analyzer_file() {
+        let (root, workspace) = load_dynamic_workspace(
+            &[("Key_1", "Deal {3} damage.", "Gây {3} sát thương.")],
+            Some("Generator.Current"),
+        );
+        let legacy_schema = root.path().join(DYNAMIC_SCHEMA_RELATIVE_PATH);
+        let stale_additional = root
+            .path()
+            .join("final/LokateDynamic.Generator.Previous.additionalfile");
+        fs::create_dir_all(root.path().join("final")).unwrap();
+        fs::write(&legacy_schema, b"legacy").unwrap();
+        fs::write(&stale_additional, b"stale").unwrap();
+
+        generate_workspace(&workspace, false).unwrap();
+
+        assert!(!legacy_schema.exists());
+        assert!(!stale_additional.exists());
+        assert!(root
+            .path()
+            .join("final/LokateDynamic.Generator.Current.additionalfile")
+            .exists());
+    }
+
+    #[test]
+    fn forced_generation_with_placeholder_errors_removes_dynamic_metadata() {
         let (root, mut workspace) = load_dynamic_workspace(
             &[(
                 "Key_1",
@@ -482,7 +530,7 @@ mod tests {
             )],
             None,
         );
-        let schema_path = root.path().join(DYNAMIC_SCHEMA_RELATIVE_PATH);
+        let additional_path = root.path().join(DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH);
         generate_workspace(&workspace, false).unwrap();
         workspace
             .table_mut("combat")
@@ -499,8 +547,8 @@ mod tests {
         assert!(result
             .warnings
             .iter()
-            .any(|warning| warning.starts_with("dynamic_schema_skipped:")));
-        assert!(!schema_path.exists());
+            .any(|warning| warning.starts_with("dynamic_metadata_skipped:")));
+        assert!(!additional_path.exists());
     }
 
     #[test]

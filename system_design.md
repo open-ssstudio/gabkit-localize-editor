@@ -18,10 +18,11 @@ contracts, or syntax rules.
   letters and their combining marks; `symbol.txt` contains shared numbers,
   separators, punctuation, and symbols. Rich-text markup, controls, and format
   characters are excluded.
-- Generated `final/LokateDynamic.schema.json` is a derived, versioned aggregate
-  of opted-in dynamic translator entries. Optional analyzer-specific
-  `.additionalfile` output is byte-identical and exists only for Unity Roslyn
-  discovery; neither file is a canonical input.
+- Generated `final/LokateDynamic.additionalfile` is a derived, versioned JSON
+  aggregate of opted-in dynamic translator entries. When `dynamicAnalyzer` is
+  configured, the analyzer-specific filename replaces the generic filename for
+  Unity Roslyn discovery. Lokate emits one dynamic metadata file; it is never a
+  canonical input.
 - `.lokate/history`, `.lokate/releases`, and `.lokate/ai` are tracked project
   metadata.
 - `.lokate/cache`, `.lokate/snapshots`, `.lokate/imports`, `.lokate/exports`,

@@ -270,8 +270,8 @@ using uncommon project-specific metadata. Create or edit `loc.json` directly:
 | `path` | Yes | Input CSV path relative to the workspace |
 | `output` | No | Generated CSV path |
 | `istranslator` | No | Set to `true` for translator CSV files |
-| `isdynamic` | No | Generates parameter metadata for this translator table |
-| `dynamicAnalyzer` | No | Also emits Unity's analyzer-specific `.additionalfile`; must equal the analyzer assembly name |
+| `isdynamic` | No | Generates parameter metadata for this translator table in one `.additionalfile` |
+| `dynamicAnalyzer` | No | Uses Unity's analyzer-specific filename instead of the generic filename; must equal the analyzer assembly name |
 | `stylize` | No | Enables legacy stylized-reference behavior |
 | `style` | No | Applies a configured rich-text style during generation |
 | `keyword` | No | Legacy linked-keyword CSV input |
@@ -783,9 +783,10 @@ excluded. Font-atlas tooling should combine the selected language file with
 ### Generated dynamic localization schema
 
 Translator tables with `isdynamic: true` contribute rows containing at least
-one placeholder to `final/LokateDynamic.schema.json`. The file is deterministic,
-UTF-8 JSON and is replaced atomically during Generate. Removing the final
-dynamic opt-in clears previously known dynamic artifacts.
+one placeholder to `final/LokateDynamic.additionalfile`. Its payload is
+deterministic UTF-8 JSON and is replaced atomically during Generate. Removing
+the final dynamic opt-in clears previously known dynamic artifacts. Lokate does
+not emit a duplicate `LokateDynamic.schema.json`.
 
 For this source row:
 
@@ -830,20 +831,21 @@ Malformed braces, missing source values, and cross-language placeholder
 mismatches are errors. Even forced generation does not publish a dynamic schema
 affected by these errors.
 
-For a normal MSBuild Roslyn generator, register the JSON directly:
+For a normal MSBuild Roslyn generator, register the generic additional file:
 
 ```xml
 <ItemGroup>
-  <AdditionalFiles Include="final/LokateDynamic.schema.json" />
+  <AdditionalFiles Include="final/LokateDynamic.additionalfile" />
 </ItemGroup>
 ```
 
 Unity does not preserve custom project-file items. Set `dynamicAnalyzer` to the
-exact analyzer assembly name instead; Lokate writes a byte-identical file named
-`final/LokateDynamic.[AnalyzerName].additionalfile`. The workspace must be under
-the Unity project's `Assets` folder for Unity to import it. The generator reads
-the JSON through `AdditionalTextsProvider`, which participates in incremental
-change detection; the content does not need to be C#.
+exact analyzer assembly name instead; Lokate writes only
+`final/LokateDynamic.[AnalyzerName].additionalfile` and removes the generic
+file. The workspace must be under the Unity project's `Assets` folder for Unity
+to import it. The generator reads the JSON payload through
+`AdditionalTextsProvider`, which participates in incremental change detection;
+the content does not need to be C#.
 
 ### Generated link manifest
 

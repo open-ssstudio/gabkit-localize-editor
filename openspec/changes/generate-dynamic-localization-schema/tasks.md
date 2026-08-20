@@ -6,8 +6,8 @@
 ## 2. Validation and Generation
 
 - [x] 2.1 Validate translator opt-in, source values, analyzer names/configuration, output collisions, and unknown inferred types.
-- [x] 2.2 Integrate aggregate JSON and optional byte-identical `.additionalfile` output into generation, including stale artifact cleanup and forced-generation safety.
-- [x] 2.3 Add focused `lokate-core` tests for schema shape, inference, deterministic order, diagnostics, companion output, and cleanup.
+- [x] 2.2 Integrate one JSON-formatted `.additionalfile` into generation, including legacy schema cleanup, analyzer-specific naming, and forced-generation safety.
+- [x] 2.3 Add focused `lokate-core` tests for schema shape, inference, deterministic order, diagnostics, exclusive output, and cleanup.
 
 ## 3. User-Facing Integration
 

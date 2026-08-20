@@ -29,8 +29,8 @@ Lokate currently reads a compatibility-first workspace containing:
 - generated `character-set/*.txt` per-language letter sets and shared symbols
 - optional generated `final/*.link.json` normalized relationship manifests
 - optional generated `final/LokateLinks.g.cs` compiled relationship data
-- optional generated `final/LokateDynamic.schema.json` dynamic localization metadata
-- optional generated `final/LokateDynamic.[AnalyzerName].additionalfile` Unity Roslyn input
+- optional generated `final/LokateDynamic.additionalfile` dynamic localization metadata, or
+  `final/LokateDynamic.[AnalyzerName].additionalfile` when configured for Unity
 - `.lokate/lokate.db` and `.lokate/snapshots/` after initialization or edits
 
 The first language in `language.json` is treated as the source language.
@@ -95,7 +95,7 @@ analyzer assembly name when used:
 ```
 
 Given source text `Deal {10.0} damage in {3} times.`, Generate writes the
-following entry inside `final/LokateDynamic.schema.json`:
+following JSON entry inside the dynamic `.additionalfile`:
 
 ```json
 {
@@ -115,11 +115,12 @@ warning. Rows without placeholders are omitted. Repeated identical samples use
 one positional parameter, matching translator CSV generation.
 
 Malformed syntax and source/translation placeholder mismatches remain blocking.
-The optional `.additionalfile` contains bytes identical to the JSON schema and
-uses Unity's required `Filename.[AnalyzerName].additionalfile` convention. A
-normal MSBuild project can instead register `LokateDynamic.schema.json` directly
-as an `AdditionalFiles` item; a Roslyn incremental generator can observe content
-changes through `AdditionalTextsProvider` without converting the file to C#.
+Without `dynamicAnalyzer`, Lokate writes `final/LokateDynamic.additionalfile` for
+generic build tooling. With `dynamicAnalyzer`, that generic filename is replaced
+by Unity's required `Filename.[AnalyzerName].additionalfile` convention. Lokate
+does not write a duplicate `.schema.json`. A Roslyn incremental generator can
+observe content changes through `AdditionalTextsProvider`; the payload remains
+JSON despite its compiler-facing extension.
 
 ## Normalized Link Manifests
 

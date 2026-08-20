@@ -12,7 +12,11 @@ The system SHALL treat a translator table as a dynamic localization source only 
 - **THEN** validation reports a blocking configuration error
 
 ### Requirement: Deterministic aggregate schema
-The system SHALL generate `final/LokateDynamic.schema.json` as deterministic UTF-8 JSON for all valid opted-in tables, ordered by stable table and entry identifiers.
+The system SHALL generate exactly one JSON-formatted `.additionalfile` for all valid opted-in tables, ordered by stable table and entry identifiers.
+
+#### Scenario: No analyzer name is configured
+- **WHEN** dynamic tables do not configure `dynamicAnalyzer`
+- **THEN** generation writes `final/LokateDynamic.additionalfile` and does not write `LokateDynamic.schema.json`
 
 #### Scenario: Entry contains dynamic placeholders
 - **WHEN** an opted-in source entry is `Deal {10.0} damage in {3} times.`
@@ -49,11 +53,11 @@ The system MUST NOT publish a schema that is invalidated by errors in an opted-i
 - **THEN** validation reports an error and generation withholds the aggregate schema
 
 ### Requirement: Unity Roslyn additional-file publication
-The system SHALL optionally publish the aggregate JSON using Unity's analyzer-specific additional-file naming convention when `dynamicAnalyzer` is configured.
+The system SHALL use Unity's analyzer-specific additional-file naming convention when `dynamicAnalyzer` is configured.
 
 #### Scenario: Analyzer name is configured
 - **WHEN** all configured dynamic analyzer names agree and are valid filename suffixes
-- **THEN** generation writes `final/LokateDynamic.[AnalyzerName].additionalfile` with bytes identical to `LokateDynamic.schema.json`
+- **THEN** generation writes only `final/LokateDynamic.[AnalyzerName].additionalfile` and removes the generic and legacy schema artifacts
 
 #### Scenario: Analyzer names conflict
 - **WHEN** opted-in metadata specifies more than one analyzer name
@@ -64,4 +68,4 @@ The system SHALL avoid stale generated dynamic metadata when dynamic localizatio
 
 #### Scenario: Last dynamic opt-in is removed
 - **WHEN** a workspace previously generated dynamic artifacts and then contains no `isdynamic: true` metadata
-- **THEN** the next generation clears the known schema and analyzer additional-file artifacts
+- **THEN** the next generation clears the legacy schema plus generic and analyzer-specific additional-file artifacts
