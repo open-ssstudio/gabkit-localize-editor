@@ -1015,6 +1015,8 @@ mod tests {
             stylize: false,
             style: String::new(),
             is_translator,
+            is_dynamic: false,
+            dynamic_analyzer: None,
             linkable,
             link_source,
         }

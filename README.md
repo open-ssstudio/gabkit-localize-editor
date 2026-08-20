@@ -29,6 +29,8 @@ Lokate currently reads a compatibility-first workspace containing:
 - generated `character-set/*.txt` per-language letter sets and shared symbols
 - optional generated `final/*.link.json` normalized relationship manifests
 - optional generated `final/LokateLinks.g.cs` compiled relationship data
+- optional generated `final/LokateDynamic.schema.json` dynamic localization metadata
+- optional generated `final/LokateDynamic.[AnalyzerName].additionalfile` Unity Roslyn input
 - `.lokate/lokate.db` and `.lokate/snapshots/` after initialization or edits
 
 The first language in `language.json` is treated as the source language.
@@ -53,6 +55,8 @@ The first language in `language.json` is treated as the source language.
   generates normalized `.json` companions.
 - Aggregates all link manifests into `final/LokateLinks.g.cs` for allocation-free
   C# access by source type and integer source ID.
+- Generates a versioned aggregate schema for opted-in dynamic translator strings,
+  including compiled source values and inferred positional parameter types.
 - Creates snapshots before overwriting generated or edited CSV files.
 - Exports one translator table/language as a package with `translate.csv` and
   `manifest.json`.
@@ -70,7 +74,52 @@ The first language in `language.json` is treated as the source language.
   validating issues, exporting/importing packages, merging packages, reviewing
   changes, generating AI drafts, and generating outputs.
 - Creates a safe English/Vietnamese starter workspace with small CSV, JSON
-  reference, and flat rich-text style examples directly from the welcome screen.
+  reference, flat rich-text style, and dynamic localization examples directly
+  from the welcome screen.
+
+## Dynamic Localization Schema
+
+Set `isdynamic` on a translator entry when downstream tools need parameter
+metadata. `dynamicAnalyzer` is optional and must exactly match the Unity Roslyn
+analyzer assembly name when used:
+
+```json
+{
+  "key": "combat",
+  "path": "translator/CombatTranslator.csv",
+  "output": "final/CombatLocalize.csv",
+  "istranslator": true,
+  "isdynamic": true,
+  "dynamicAnalyzer": "Game.LocalizationGenerator"
+}
+```
+
+Given source text `Deal {10.0} damage in {3} times.`, Generate writes the
+following entry inside `final/LokateDynamic.schema.json`:
+
+```json
+{
+  "key": "Key_1",
+  "value": "Deal {0} damage in {1} times.",
+  "params": [
+    { "index": 0, "sourceToken": "10.0", "dataType": "float" },
+    { "index": 1, "sourceToken": "3", "dataType": "int" }
+  ]
+}
+```
+
+Version 1 infers signed 32-bit whole samples as `int`, finite decimal or exponent
+samples as `float`, and case-insensitive `true`/`false` samples as `bool`.
+Unsupported samples remain in the schema as `unknown` and produce a validation
+warning. Rows without placeholders are omitted. Repeated identical samples use
+one positional parameter, matching translator CSV generation.
+
+Malformed syntax and source/translation placeholder mismatches remain blocking.
+The optional `.additionalfile` contains bytes identical to the JSON schema and
+uses Unity's required `Filename.[AnalyzerName].additionalfile` convention. A
+normal MSBuild project can instead register `LokateDynamic.schema.json` directly
+as an `AdditionalFiles` item; a Roslyn incremental generator can observe content
+changes through `AdditionalTextsProvider` without converting the file to C#.
 
 ## Normalized Link Manifests
 

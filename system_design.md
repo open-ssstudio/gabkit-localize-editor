@@ -18,6 +18,10 @@ contracts, or syntax rules.
   letters and their combining marks; `symbol.txt` contains shared numbers,
   separators, punctuation, and symbols. Rich-text markup, controls, and format
   characters are excluded.
+- Generated `final/LokateDynamic.schema.json` is a derived, versioned aggregate
+  of opted-in dynamic translator entries. Optional analyzer-specific
+  `.additionalfile` output is byte-identical and exists only for Unity Roslyn
+  discovery; neither file is a canonical input.
 - `.lokate/history`, `.lokate/releases`, and `.lokate/ai` are tracked project
   metadata.
 - `.lokate/cache`, `.lokate/snapshots`, `.lokate/imports`, `.lokate/exports`,
@@ -32,7 +36,8 @@ contracts, or syntax rules.
 
 - `lokate-core`: pure workspace logic: loading, parsing, generation,
   validation, references, releases, history, cache keys, reusable indexes,
-  character sets, normalized link manifests, aggregate C# link.
+  character sets, normalized link manifests, aggregate C# link, and dynamic
+  localization schemas.
 - `lokate-ai`: provider-neutral prompt, structured-schema, and response shaping,
   plus the direct OpenAI Responses API transport. It should not own workspace
   mutation, authentication state, or UI policy.

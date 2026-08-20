@@ -38,6 +38,10 @@ pub struct FileMetadata {
     pub style: String,
     #[serde(default, rename = "istranslator")]
     pub is_translator: bool,
+    #[serde(default, rename = "isdynamic")]
+    pub is_dynamic: bool,
+    #[serde(default, rename = "dynamicAnalyzer")]
+    pub dynamic_analyzer: Option<String>,
     #[serde(default)]
     pub linkable: Option<LinkableMetadata>,
     #[serde(default, rename = "linkSource")]

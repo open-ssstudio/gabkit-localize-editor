@@ -19,6 +19,10 @@ const TEMPLATE_FILES: &[(&str, &[u8])] = &[
         include_bytes!("../templates/starter/translator/BasicsTranslator.csv"),
     ),
     (
+        "translator/CombatTranslator.csv",
+        include_bytes!("../templates/starter/translator/CombatTranslator.csv"),
+    ),
+    (
         "translator/PlantsTranslator.csv",
         include_bytes!("../templates/starter/translator/PlantsTranslator.csv"),
     ),
@@ -160,7 +164,7 @@ mod tests {
 
         assert_eq!(workspace.languages, vec![ENGLISH, VIETNAMESE]);
         assert_eq!(workspace.source_language, ENGLISH);
-        assert_eq!(workspace.tables.len(), 2);
+        assert_eq!(workspace.tables.len(), 3);
         assert_eq!(
             workspace.table("basics").unwrap().output_path(),
             Some("final/BasicsLocalize.csv")
@@ -168,6 +172,10 @@ mod tests {
         assert_eq!(
             workspace.table("plants").unwrap().output_path(),
             Some("final/PlantsLocalize.csv")
+        );
+        assert_eq!(
+            workspace.table("combat").unwrap().output_path(),
+            Some("final/CombatLocalize.csv")
         );
         assert_eq!(workspace.json_sources["garden_config"]["daily_water"], 3);
         assert_eq!(workspace.styles["highlight"].color, "#5fd6a1");
@@ -215,11 +223,17 @@ mod tests {
             .iter()
             .filter(|file| file.kind == "localization")
             .count();
-        assert_eq!(localization_files, 2);
+        assert_eq!(localization_files, 3);
+        assert_eq!(generated_kind_count(&generated, "dynamic_schema"), 1);
         let basics_output =
             fs::read_to_string(result.path.join("final/BasicsLocalize.csv")).unwrap();
         assert!(basics_output.contains("Water 3 plants today."));
         assert!(basics_output.contains("<color=#5fd6a1><b>First sprout!</b></color>"));
+        let dynamic_schema =
+            fs::read_to_string(result.path.join(crate::DYNAMIC_SCHEMA_RELATIVE_PATH)).unwrap();
+        assert!(dynamic_schema.contains("\"value\": \"Deal {0} damage in {1} times.\""));
+        assert!(dynamic_schema.contains("\"sourceToken\": \"10.0\""));
+        assert!(dynamic_schema.contains("\"dataType\": \"float\""));
     }
 
     #[test]
@@ -257,5 +271,13 @@ mod tests {
             fs::read_to_string(existing.join("keep.txt")).unwrap(),
             "keep me"
         );
+    }
+
+    fn generated_kind_count(result: &crate::GenerateResult, kind: &str) -> usize {
+        result
+            .generated_files
+            .iter()
+            .filter(|file| file.kind == kind)
+            .count()
     }
 }

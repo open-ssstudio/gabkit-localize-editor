@@ -54,6 +54,7 @@ pocket-garden-localization/
 ├─ style.json
 ├─ translator/
 │  ├─ BasicsTranslator.csv
+│  ├─ CombatTranslator.csv
 │  └─ PlantsTranslator.csv
 ├─ json/
 │  └─ GardenConfig.json
@@ -61,9 +62,9 @@ pocket-garden-localization/
 ```
 
 It demonstrates English and Vietnamese translator columns, a `{plant}`
-placeholder, `[json.garden_config.daily_water]`, and
-`<style.highlight>...</style>`. Its `style.json` uses the current flat style
-schema:
+placeholder, dynamic sample placeholders such as `{10.0}` and `{3}`,
+`[json.garden_config.daily_water]`, and `<style.highlight>...</style>`. Its
+`style.json` uses the current flat style schema:
 
 ```json
 {
@@ -269,6 +270,8 @@ using uncommon project-specific metadata. Create or edit `loc.json` directly:
 | `path` | Yes | Input CSV path relative to the workspace |
 | `output` | No | Generated CSV path |
 | `istranslator` | No | Set to `true` for translator CSV files |
+| `isdynamic` | No | Generates parameter metadata for this translator table |
+| `dynamicAnalyzer` | No | Also emits Unity's analyzer-specific `.additionalfile`; must equal the analyzer assembly name |
 | `stylize` | No | Enables legacy stylized-reference behavior |
 | `style` | No | Applies a configured rich-text style during generation |
 | `keyword` | No | Legacy linked-keyword CSV input |
@@ -776,6 +779,71 @@ punctuation, symbols, emoji, and private-use glyphs discovered across every
 language. Rich-text tags, controls, format characters, and line breaks are
 excluded. Font-atlas tooling should combine the selected language file with
 `symbol.txt`.
+
+### Generated dynamic localization schema
+
+Translator tables with `isdynamic: true` contribute rows containing at least
+one placeholder to `final/LokateDynamic.schema.json`. The file is deterministic,
+UTF-8 JSON and is replaced atomically during Generate. Removing the final
+dynamic opt-in clears previously known dynamic artifacts.
+
+For this source row:
+
+```csv
+Key_1,,Deal {10.0} damage in {3} times.,Gây {10.0} sát thương trong {3} lần.
+```
+
+the aggregate contains:
+
+```json
+{
+  "schemaVersion": 1,
+  "sourceLanguage": "English(en)",
+  "tables": [
+    {
+      "key": "combat",
+      "source": "translator/CombatTranslator.csv",
+      "output": "final/CombatLocalize.csv",
+      "entries": [
+        {
+          "key": "Key_1",
+          "value": "Deal {0} damage in {1} times.",
+          "params": [
+            { "index": 0, "sourceToken": "10.0", "dataType": "float" },
+            { "index": 1, "sourceToken": "3", "dataType": "int" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Type inference in schema version 1 is deliberately narrow:
+
+- Signed whole samples that fit a 32-bit integer become `int`.
+- Finite decimal or exponent samples that fit a 32-bit float become `float`.
+- `true` and `false`, in any letter case, become `bool`.
+- Other samples become `unknown` and produce a warning without blocking output.
+
+Malformed braces, missing source values, and cross-language placeholder
+mismatches are errors. Even forced generation does not publish a dynamic schema
+affected by these errors.
+
+For a normal MSBuild Roslyn generator, register the JSON directly:
+
+```xml
+<ItemGroup>
+  <AdditionalFiles Include="final/LokateDynamic.schema.json" />
+</ItemGroup>
+```
+
+Unity does not preserve custom project-file items. Set `dynamicAnalyzer` to the
+exact analyzer assembly name instead; Lokate writes a byte-identical file named
+`final/LokateDynamic.[AnalyzerName].additionalfile`. The workspace must be under
+the Unity project's `Assets` folder for Unity to import it. The generator reads
+the JSON through `AdditionalTextsProvider`, which participates in incremental
+change detection; the content does not need to be C#.
 
 ### Generated link manifest
 

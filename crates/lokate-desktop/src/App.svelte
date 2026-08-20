@@ -3796,8 +3796,10 @@
       const csharpCount = generatedFiles.filter((file) => file.kind === 'link_csharp').length
       const localizationCount = generatedFiles.filter((file) => file.kind === 'localization').length
       const characterSetCount = generatedFiles.filter((file) => file.kind === 'character_set').length
+      const dynamicSchemaCount = generatedFiles.filter((file) => file.kind === 'dynamic_schema').length
+      const dynamicAdditionalFileCount = generatedFiles.filter((file) => file.kind === 'dynamic_additional_file').length
       const warningText = result.warnings?.length ? ` ${result.warnings.length} warning(s).` : ''
-      log = `Generated ${localizationCount} localization file(s), ${characterSetCount} character-set file(s), ${linkCount} link manifest(s), and ${csharpCount} C# link file(s).${warningText}`
+      log = `Generated ${localizationCount} localization file(s), ${characterSetCount} character-set file(s), ${linkCount} link manifest(s), ${csharpCount} C# link file(s), ${dynamicSchemaCount} dynamic schema(s), and ${dynamicAdditionalFileCount} analyzer additional file(s).${warningText}`
       if (shouldIgnoreErrors) {
         const report = await invoke('validate_workspace', { path: workspace })
         state = { ...state, validation: report }

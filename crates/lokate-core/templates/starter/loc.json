@@ -10,5 +10,12 @@
     "path": "translator/PlantsTranslator.csv",
     "output": "final/PlantsLocalize.csv",
     "istranslator": true
+  },
+  {
+    "key": "combat",
+    "path": "translator/CombatTranslator.csv",
+    "output": "final/CombatLocalize.csv",
+    "istranslator": true,
+    "isdynamic": true
   }
 ]
