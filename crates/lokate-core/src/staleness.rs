@@ -105,6 +105,7 @@ mod tests {
             root: dir.path().to_path_buf(),
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: vec![],
             refs: vec![],
             styles: BTreeMap::new(),
@@ -126,6 +127,7 @@ mod tests {
         let entry = StringEntry {
             key: "k".to_string(),
             id: "1".to_string(),
+            is_dynamic: false,
             values,
             format: None,
         };
@@ -143,6 +145,7 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
                 languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
                 entries,
                 order: vec!["k".to_string()],
@@ -152,6 +155,7 @@ mod tests {
             root: dir.path().to_path_buf(),
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: vec![],
             refs: vec![],
             styles: BTreeMap::new(),

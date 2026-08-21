@@ -233,12 +233,14 @@ mod tests {
             fs::read_to_string(result.path.join("final/BasicsLocalize.csv")).unwrap();
         assert!(basics_output.contains("Water 3 plants today."));
         assert!(basics_output.contains("<color=#5fd6a1><b>First sprout!</b></color>"));
-        let dynamic_schema = fs::read_to_string(
-            result
-                .path
-                .join(crate::DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH),
-        )
+        let dynamic_schema = fs::read_to_string(result.path.join(
+            crate::dynamic_additional_file_relative_path(crate::DEFAULT_DYNAMIC_ANALYZER),
+        ))
         .unwrap();
+        assert!(!result
+            .path
+            .join(crate::DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH)
+            .exists());
         assert!(dynamic_schema.contains("\"value\": \"Deal {0} damage in {1} times.\""));
         assert!(dynamic_schema.contains("\"sourceToken\": \"10.0\""));
         assert!(dynamic_schema.contains("\"dataType\": \"float\""));

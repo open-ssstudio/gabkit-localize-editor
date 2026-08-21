@@ -1,7 +1,7 @@
 use crate::diagnostics::{DiagnosticReport, Severity};
 use crate::dynamic_schema::{
     build_dynamic_schema_report, is_known_dynamic_additional_file, serialize_dynamic_schema,
-    DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH, DYNAMIC_SCHEMA_RELATIVE_PATH,
+    DYNAMIC_SCHEMA_RELATIVE_PATH,
 };
 use crate::link_csharp::build_link_csharp_report;
 use crate::link_manifest::{build_link_manifest_report, serialize_link_manifest};
@@ -403,15 +403,17 @@ fn write_dynamic_metadata(
         );
     }
 
-    let dynamic_table_has_errors = validation_report.diagnostics.iter().any(|diagnostic| {
+    let dynamic_entry_has_errors = validation_report.diagnostics.iter().any(|diagnostic| {
         diagnostic.severity == Severity::Error
             && diagnostic.table.as_ref().is_some_and(|table| {
-                dynamic_report
-                    .dynamic_tables
-                    .contains(&table.to_ascii_lowercase())
+                diagnostic.key.as_ref().is_some_and(|key| {
+                    dynamic_report
+                        .dynamic_entries
+                        .contains(&(table.to_ascii_lowercase(), key.clone()))
+                })
             })
     });
-    if dynamic_report.has_errors() || dynamic_table_has_errors {
+    if dynamic_report.has_errors() || dynamic_entry_has_errors {
         clear_known_dynamic_artifacts(workspace, None)?;
         result.warnings.push(
             "dynamic_metadata_skipped: opted-in dynamic localization has validation errors"
@@ -428,7 +430,7 @@ fn write_dynamic_metadata(
     let relative_path = schema
         .unity_additional_file
         .as_deref()
-        .unwrap_or(DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH);
+        .expect("validated dynamic schema must use the global analyzer filename");
     clear_known_dynamic_artifacts(workspace, Some(relative_path))?;
 
     let full_path = workspace.root.join(relative_path);
@@ -1229,6 +1231,7 @@ mod tests {
         let entry = StringEntry {
             key: "hello".to_string(),
             id: "1".to_string(),
+            is_dynamic: false,
             values,
             format: None,
         };
@@ -1243,6 +1246,7 @@ mod tests {
             is_resource: false,
             stylize: false,
             style: None,
+            has_dynamic_column: false,
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             entries,
             order: vec!["hello".to_string()],
@@ -1253,6 +1257,7 @@ mod tests {
             root: root.path().to_path_buf(),
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),
@@ -1302,12 +1307,14 @@ mod tests {
         let format_entry = StringEntry {
             key: "hit".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: format_values,
             format: None,
         };
         let final_entry = StringEntry {
             key: "item_hit".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: BTreeMap::new(),
             format: Some("[:[item_format#hit]::10:]".to_string()),
         };
@@ -1328,6 +1335,7 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
                 languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
                 entries: format_entries,
                 order: vec!["hit".to_string()],
@@ -1344,6 +1352,7 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
                 languages: Vec::new(),
                 entries: final_entries,
                 order: vec!["item_hit".to_string()],
@@ -1353,6 +1362,7 @@ mod tests {
             root: root.path().to_path_buf(),
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),
@@ -1440,6 +1450,7 @@ mod tests {
         let item_entry = StringEntry {
             key: "1012".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: item_values,
             format: None,
         };
@@ -1449,6 +1460,7 @@ mod tests {
         let format_entry = StringEntry {
             key: "add_item".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: format_values,
             format: None,
         };
@@ -1456,6 +1468,7 @@ mod tests {
         let final_entry = StringEntry {
             key: "item_hit".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: BTreeMap::new(),
             format: Some(final_format.to_string()),
         };
@@ -1479,6 +1492,7 @@ mod tests {
                 is_resource: false,
                 stylize: true,
                 style: None,
+                has_dynamic_column: false,
                 languages: vec!["English(en)".to_string()],
                 entries: item_entries,
                 order: vec!["1012".to_string()],
@@ -1495,6 +1509,7 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
                 languages: vec!["English(en)".to_string()],
                 entries: format_entries,
                 order: vec!["add_item".to_string()],
@@ -1511,6 +1526,7 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: output_style.map(str::to_string),
+                has_dynamic_column: false,
                 languages: Vec::new(),
                 entries: final_entries,
                 order: vec!["item_hit".to_string()],
@@ -1521,6 +1537,7 @@ mod tests {
             root,
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles,
@@ -1543,6 +1560,7 @@ mod tests {
         let minion_entry = StringEntry {
             key: "m04017_des_r2".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: minion_values,
             format: None,
         };
@@ -1552,6 +1570,7 @@ mod tests {
         let keyword_entry = StringEntry {
             key: "end_turn".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: keyword_values,
             format: None,
         };
@@ -1561,6 +1580,7 @@ mod tests {
         let spell_entry = StringEntry {
             key: "s_00017_name".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: spell_values,
             format: None,
         };
@@ -1569,6 +1589,7 @@ mod tests {
         let final_entry = StringEntry {
             key: "m04017_final".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: BTreeMap::new(),
             format: Some(final_value.to_string()),
         };
@@ -1585,6 +1606,7 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
                     languages: languages.clone(),
                     entries: BTreeMap::from([(minion_entry.key.clone(), minion_entry)]),
                     order: vec!["m04017_des_r2".to_string()],
@@ -1601,6 +1623,7 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
                     languages: languages.clone(),
                     entries: BTreeMap::from([(keyword_entry.key.clone(), keyword_entry)]),
                     order: vec!["end_turn".to_string()],
@@ -1617,6 +1640,7 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
                     languages: languages.clone(),
                     entries: BTreeMap::from([(spell_entry.key.clone(), spell_entry)]),
                     order: vec!["s_00017_name".to_string()],
@@ -1633,6 +1657,7 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
                     languages: Vec::new(),
                     entries: BTreeMap::from([(final_entry.key.clone(), final_entry)]),
                     order: vec!["m04017_final".to_string()],
@@ -1644,6 +1669,7 @@ mod tests {
             root,
             languages,
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),
@@ -1677,6 +1703,7 @@ mod tests {
         let format_entry = StringEntry {
             key: "buff".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: format_values,
             format: None,
         };
@@ -1695,6 +1722,7 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
                 languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
                 entries: format_entries,
                 order: vec!["buff".to_string()],
@@ -1711,6 +1739,7 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
                 languages: Vec::new(),
                 entries: BTreeMap::new(),
                 order: Vec::new(),
@@ -1721,6 +1750,7 @@ mod tests {
             root,
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),

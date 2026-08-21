@@ -433,13 +433,16 @@
   )
   $: missingStringRowCount = rows.filter((row) => row.missing_languages?.length).length
   $: changedSessionStringRowCount = rows.filter((row) => sessionChangedStringRowIds.has(row.key)).length
+  $: dynamicStringRowCount = rows.filter((row) => row.is_dynamic).length
   $: filterEligibleRowSearchItems = rowSearchItems.filter(({ item }) => tab !== 'editor'
     || stringRowFilter === 'all'
     || (stringRowFilter === 'missing' && item.missing_languages?.length)
-    || (stringRowFilter === 'session' && sessionChangedStringRowIds.has(item.key)))
+    || (stringRowFilter === 'session' && sessionChangedStringRowIds.has(item.key))
+    || (stringRowFilter === 'dynamic' && item.is_dynamic))
   $: filteredRows = fuzzyFilter(filterEligibleRowSearchItems, query, 400)
   $: selectedStringRows = rows.filter((row) => selectedStringRowIds[row.key])
   $: selectedStringRowCount = selectedStringRows.length
+  $: selectedDynamicStringRowCount = selectedStringRows.filter((row) => row.is_dynamic).length
   $: multiStringSelectionActive = tab === 'editor' && selectedStringRowCount >= 2
   $: visibleSelectedStringCount = tab === 'editor'
     ? filteredRows.filter((row) => selectedStringRowIds[row.key]).length
@@ -3804,6 +3807,44 @@
         state = { ...state, validation: report }
       }
     })
+  }
+
+  async function updateDynamicKeys(keys, isDynamic) {
+    const uniqueKeys = [...new Set((keys || []).filter(Boolean))]
+    if (!workspace || !selectedTable || !uniqueKeys.length || !canEditStructure || busy) return false
+    let succeeded = false
+    await run(async () => {
+      const changed = await invoke('set_dynamic_keys', {
+        path: workspace,
+        table: selectedTable,
+        keys: uniqueKeys,
+        isDynamic
+      })
+      await loadRows({ keepSelection: true, selectionKey: selectedRow?.key || '' })
+      await refreshUndoState()
+      const action = isDynamic ? 'Marked' : 'Unmarked'
+      log = changed
+        ? `${action} ${changed} key${changed === 1 ? '' : 's'} for dynamic localization.`
+        : `${uniqueKeys.length === 1 ? 'This key is' : 'These keys are'} already ${isDynamic ? 'marked' : 'unmarked'}.`
+      succeeded = true
+    })
+    return succeeded
+  }
+
+  async function setSelectedRowDynamic(event) {
+    const checkbox = event.currentTarget
+    const key = selectedRow?.key
+    const nextValue = checkbox.checked
+    if (!key || !canEditStructure || busy) {
+      checkbox.checked = !!selectedRow?.is_dynamic
+      return
+    }
+    await updateDynamicKeys([key], nextValue)
+    checkbox.checked = !!selectedRow?.is_dynamic
+  }
+
+  async function setSelectedRowsDynamic(isDynamic) {
+    await updateDynamicKeys(selectedStringRows.map((row) => row.key), isDynamic)
   }
 
   async function saveWorkflow() {
@@ -8798,6 +8839,7 @@
                 <option value="all">All strings</option>
                 <option value="missing">Missing localization ({missingStringRowCount})</option>
                 <option value="session">Changed this session ({changedSessionStringRowCount})</option>
+                <option value="dynamic">Dynamic ({dynamicStringRowCount})</option>
               </select>
             </label>
           {/if}
@@ -8825,7 +8867,10 @@
                 on:dblclick={() => editRowFromGrid(row)}
                 on:contextmenu={(event) => openRowContextMenu(event, row)}
               >
-                <code>{row.key}</code>
+                <span class="string-key-line">
+                  <code>{row.key}</code>
+                  {#if row.is_dynamic}<span class="dynamic-key-badge">Dynamic</span>{/if}
+                </span>
                 <span class="syntax-line">
                   {#each syntaxParts(row.target || row.source) as part}
                     <mark class="syntax-{part.type}">{part.value}</mark>
@@ -8945,6 +8990,20 @@
               {/if}
             </section>
 
+            <section class="bulk-dynamic-workspace" aria-labelledby="bulk-dynamic-title">
+              <div class="bulk-section-heading">
+                <div>
+                  <h3 id="bulk-dynamic-title">Dynamic localization</h3>
+                  <p>Include selected keys in the single generated dynamic metadata file.</p>
+                </div>
+                <span>{selectedDynamicStringRowCount}/{selectedStringRowCount} marked</span>
+              </div>
+              <div class="bulk-dynamic-actions">
+                <button on:click={() => setSelectedRowsDynamic(true)} disabled={!canEditStructure || busy || selectedDynamicStringRowCount === selectedStringRowCount}>Mark dynamic</button>
+                <button on:click={() => setSelectedRowsDynamic(false)} disabled={!canEditStructure || busy || selectedDynamicStringRowCount === 0}>Unmark dynamic</button>
+              </div>
+            </section>
+
             <section class="bulk-selected-rows" aria-labelledby="bulk-selected-rows-title">
               <div class="bulk-section-heading">
                 <div>
@@ -8988,6 +9047,21 @@
               </label>
             {/if}
           </div>
+          {#if !isFormatTable}
+            <label class="dynamic-localization-setting" class:read-only={!canEditStructure}>
+              <input
+                type="checkbox"
+                checked={!!selectedRow.is_dynamic}
+                disabled={!canEditStructure || busy}
+                on:change={setSelectedRowDynamic}
+              />
+              <span>
+                <strong>Dynamic localization</strong>
+                <small>Include this key in the single generated dynamic metadata file.</small>
+              </span>
+              <em>{selectedRow.is_dynamic ? 'Marked' : 'Not marked'}</em>
+            </label>
+          {/if}
           {#if isFormatTable}
             <details class="inspector-details compact-details">
               <summary><span>File and maintenance</span><small>Advanced</small></summary>

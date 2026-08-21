@@ -67,9 +67,7 @@ where
             "Could not parse loc.json before creating the table: {error}"
         ))
     })?;
-    let entries = loc_value.as_array_mut().ok_or_else(|| {
-        WorkspaceError::Message("loc.json must contain an array of table entries".to_string())
-    })?;
+    let entries = loc_table_entries_mut(&mut loc_value)?;
     entries.push(request_json(&request));
     let next_loc_bytes = serde_json::to_vec_pretty(&loc_value)?;
     let csv_bytes = empty_csv_bytes(workspace, request.kind)?;
@@ -93,6 +91,24 @@ where
         kind: request.kind,
         loc_backup,
     })
+}
+
+fn loc_table_entries_mut(loc_value: &mut Value) -> Result<&mut Vec<Value>> {
+    if loc_value.is_array() {
+        return loc_value.as_array_mut().ok_or_else(|| {
+            WorkspaceError::Message("loc.json must contain table entries".to_string())
+        });
+    }
+    loc_value
+        .as_object_mut()
+        .and_then(|object| object.get_mut("tables"))
+        .and_then(Value::as_array_mut)
+        .ok_or_else(|| {
+            WorkspaceError::Message(
+                "loc.json must contain either an array or an object with a tables array"
+                    .to_string(),
+            )
+        })
 }
 
 fn normalize_and_validate(
@@ -386,6 +402,41 @@ mod tests {
         assert_eq!(loc[1]["stylize"], true);
         assert_eq!(loc[1]["linkable"]["idSource"], "id");
         assert!(Path::new(&result.loc_backup).is_file());
+        assert!(Workspace::load(directory.path()).is_ok());
+    }
+
+    #[test]
+    fn creates_table_in_canonical_loc_envelope_and_preserves_root_fields() {
+        let (directory, _) = workspace_fixture();
+        fs::write(
+            directory.path().join("loc.json"),
+            r#"{
+                "dynamicAnalyzer":"Studio.Project.Generator",
+                "futureRoot":{"kept":true},
+                "tables":[{
+                    "key":"existing",
+                    "path":"translator/existing.csv",
+                    "output":"final/existing.csv",
+                    "istranslator":true,
+                    "futureSetting":{"kept":true}
+                }]
+            }"#,
+        )
+        .unwrap();
+        let workspace = Workspace::load(directory.path()).unwrap();
+
+        create_table(
+            &workspace,
+            request(CreateTableKind::Translator, "items", "translator/items.csv"),
+        )
+        .unwrap();
+
+        let loc: Value =
+            serde_json::from_slice(&fs::read(directory.path().join("loc.json")).unwrap()).unwrap();
+        assert_eq!(loc["dynamicAnalyzer"], "Studio.Project.Generator");
+        assert_eq!(loc["futureRoot"]["kept"], true);
+        assert_eq!(loc["tables"][0]["futureSetting"]["kept"], true);
+        assert_eq!(loc["tables"][1]["key"], "items");
         assert!(Workspace::load(directory.path()).is_ok());
     }
 

@@ -976,6 +976,7 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
                 languages: Vec::new(),
                 entries: format_entries,
                 order: vec![
@@ -989,6 +990,7 @@ mod tests {
             root: PathBuf::from("."),
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs,
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -1015,8 +1017,6 @@ mod tests {
             stylize: false,
             style: String::new(),
             is_translator,
-            is_dynamic: false,
-            dynamic_analyzer: None,
             linkable,
             link_source,
         }
@@ -1038,6 +1038,7 @@ mod tests {
                     StringEntry {
                         key: (*entry_key).to_string(),
                         id: String::new(),
+                        is_dynamic: false,
                         values: BTreeMap::new(),
                         format: None,
                     },
@@ -1053,6 +1054,7 @@ mod tests {
             is_resource: false,
             stylize: false,
             style: None,
+            has_dynamic_column: false,
             languages: Vec::new(),
             entries,
             order: keys.iter().map(|key| (*key).to_string()).collect(),
@@ -1063,6 +1065,7 @@ mod tests {
         StringEntry {
             key: key.to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: BTreeMap::new(),
             format: Some(format.to_string()),
         }

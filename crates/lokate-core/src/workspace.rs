@@ -24,6 +24,8 @@ pub enum WorkspaceError {
 
 pub type Result<T> = std::result::Result<T, WorkspaceError>;
 
+pub const DEFAULT_DYNAMIC_ANALYZER: &str = "Game.LocalizationGenerator";
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FileMetadata {
     pub key: String,
@@ -38,14 +40,40 @@ pub struct FileMetadata {
     pub style: String,
     #[serde(default, rename = "istranslator")]
     pub is_translator: bool,
-    #[serde(default, rename = "isdynamic")]
-    pub is_dynamic: bool,
-    #[serde(default, rename = "dynamicAnalyzer")]
-    pub dynamic_analyzer: Option<String>,
     #[serde(default)]
     pub linkable: Option<LinkableMetadata>,
     #[serde(default, rename = "linkSource")]
     pub link_source: Option<LinkSourceMetadata>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LocDocument {
+    #[serde(default = "default_dynamic_analyzer")]
+    pub dynamic_analyzer: String,
+    pub tables: Vec<FileMetadata>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(untagged)]
+enum LocDocumentFormat {
+    Canonical(LocDocument),
+    Legacy(Vec<FileMetadata>),
+}
+
+pub fn parse_loc_document(data: &[u8]) -> Result<LocDocument> {
+    let document = serde_json::from_slice::<LocDocumentFormat>(strip_bom(data))?;
+    Ok(match document {
+        LocDocumentFormat::Canonical(document) => document,
+        LocDocumentFormat::Legacy(tables) => LocDocument {
+            dynamic_analyzer: default_dynamic_analyzer(),
+            tables,
+        },
+    })
+}
+
+fn default_dynamic_analyzer() -> String {
+    DEFAULT_DYNAMIC_ANALYZER.to_string()
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -87,6 +115,8 @@ pub struct Workspace {
     pub root: PathBuf,
     pub languages: Vec<String>,
     pub source_language: String,
+    #[serde(default = "default_dynamic_analyzer")]
+    pub dynamic_analyzer: String,
     pub locs: Vec<FileMetadata>,
     pub refs: Vec<FileMetadata>,
     pub styles: BTreeMap<String, StyleEntry>,
@@ -107,6 +137,8 @@ pub struct StringTable {
     pub is_resource: bool,
     pub stylize: bool,
     pub style: Option<String>,
+    #[serde(default)]
+    pub has_dynamic_column: bool,
     pub languages: Vec<String>,
     pub entries: BTreeMap<String, StringEntry>,
     pub order: Vec<String>,
@@ -116,6 +148,8 @@ pub struct StringTable {
 pub struct StringEntry {
     pub key: String,
     pub id: String,
+    #[serde(default)]
+    pub is_dynamic: bool,
     pub values: BTreeMap<String, String>,
     pub format: Option<String>,
 }
@@ -138,6 +172,7 @@ pub struct TableSummary {
 pub struct RowSummary {
     pub key: String,
     pub id: String,
+    pub is_dynamic: bool,
     pub source: String,
     pub target: Option<String>,
     pub missing_languages: Vec<String>,
@@ -148,6 +183,7 @@ pub struct RowDetail {
     pub table: String,
     pub key: String,
     pub id: String,
+    pub is_dynamic: bool,
     pub values: BTreeMap<String, String>,
     pub format: Option<String>,
     pub languages: Vec<String>,
@@ -167,7 +203,9 @@ impl Workspace {
             ));
         }
         let source_language = languages[0].clone();
-        let locs: Vec<FileMetadata> = read_json(root.join("loc.json"))?;
+        let loc_document = parse_loc_document(&fs::read(root.join("loc.json"))?)?;
+        let dynamic_analyzer = loc_document.dynamic_analyzer;
+        let locs = loc_document.tables;
         let refs: Vec<FileMetadata> = read_json(root.join("ref.json"))?;
         let styles = read_styles(root.join("style.json"))?;
 
@@ -208,6 +246,7 @@ impl Workspace {
             root,
             languages,
             source_language,
+            dynamic_analyzer,
             locs,
             refs,
             styles,
@@ -288,6 +327,7 @@ impl Workspace {
             .map(|entry| RowSummary {
                 key: entry.key.clone(),
                 id: entry.id.clone(),
+                is_dynamic: entry.is_dynamic,
                 source: entry
                     .values
                     .get(&self.source_language)
@@ -323,6 +363,7 @@ impl Workspace {
             table: table.key.clone(),
             key: entry.key.clone(),
             id: entry.id.clone(),
+            is_dynamic: entry.is_dynamic,
             values: entry.values.clone(),
             format: entry.format.clone(),
             languages: table.languages.clone(),
@@ -469,6 +510,7 @@ fn load_language_table(
     let headers = reader.headers()?.clone();
     let key_idx = header_index(&headers, "Key").unwrap_or(0);
     let id_idx = header_index(&headers, "Id").unwrap_or(1);
+    let dynamic_idx = header_index(&headers, "Dynamic");
     let mut language_indices = BTreeMap::new();
     for language in languages {
         if let Some(index) = header_index(&headers, language) {
@@ -497,7 +539,11 @@ fn load_language_table(
         }
         let id = field(&record, id_idx).to_string();
         let mut values = BTreeMap::new();
-        let fallback = first_available_language_value(&record, &headers, key_idx, id_idx);
+        let fallback =
+            first_available_language_value(&record, &headers, key_idx, id_idx, dynamic_idx);
+        let is_dynamic = dynamic_idx
+            .map(|idx| parse_dynamic_value(field(&record, idx), key, &row_key, path, report))
+            .unwrap_or(false);
         for language in languages {
             let value = language_indices
                 .get(language)
@@ -511,6 +557,7 @@ fn load_language_table(
             StringEntry {
                 key: row_key,
                 id,
+                is_dynamic,
                 values,
                 format: None,
             },
@@ -532,6 +579,7 @@ fn load_language_table(
         is_resource,
         stylize: metadata.is_some_and(|m| m.stylize),
         style: metadata.and_then(|m| (!m.style.is_empty()).then(|| m.style.clone())),
+        has_dynamic_column: dynamic_idx.is_some(),
         languages: languages.to_vec(),
         entries,
         order,
@@ -559,6 +607,7 @@ fn load_format_table(key: &str, path: &Path, metadata: &FileMetadata) -> Result<
             StringEntry {
                 key: row_key,
                 id: String::new(),
+                is_dynamic: false,
                 values: BTreeMap::new(),
                 format: Some(format),
             },
@@ -574,6 +623,7 @@ fn load_format_table(key: &str, path: &Path, metadata: &FileMetadata) -> Result<
         is_resource: false,
         stylize: metadata.stylize,
         style: (!metadata.style.is_empty()).then(|| metadata.style.clone()),
+        has_dynamic_column: false,
         languages: Vec::new(),
         entries,
         order,
@@ -584,12 +634,20 @@ pub fn write_language_table(path: &Path, table: &StringTable, languages: &[Strin
     let mut writer = WriterBuilder::new().from_path(path)?;
     let mut header = vec!["Key".to_string(), "Id".to_string()];
     header.extend(languages.iter().cloned());
+    let write_dynamic =
+        table.has_dynamic_column || table.entries.values().any(|entry| entry.is_dynamic);
+    if write_dynamic {
+        header.push("Dynamic".to_string());
+    }
     writer.write_record(header)?;
     for key in &table.order {
         if let Some(entry) = table.entries.get(key) {
             let mut record = vec![entry.key.clone(), entry.id.clone()];
             for language in languages {
                 record.push(entry.values.get(language).cloned().unwrap_or_default());
+            }
+            if write_dynamic {
+                record.push(entry.is_dynamic.to_string());
             }
             writer.write_record(record)?;
         }
@@ -835,6 +893,7 @@ pub fn create_translator_row(
         StringEntry {
             key: row_key.to_string(),
             id: id.to_string(),
+            is_dynamic: false,
             values,
             format: None,
         },
@@ -886,6 +945,7 @@ pub fn create_format_row(
         StringEntry {
             key: row_key.to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: BTreeMap::new(),
             format: Some(value.to_string()),
         },
@@ -998,6 +1058,69 @@ pub fn duplicate_row(
     Ok(backup)
 }
 
+pub fn set_translator_rows_dynamic(
+    workspace: &mut Workspace,
+    table_key: &str,
+    row_keys: &[String],
+    is_dynamic: bool,
+) -> Result<String> {
+    let root = workspace.root.clone();
+    let languages = workspace.languages.clone();
+    let table = workspace
+        .table_mut(table_key)
+        .ok_or_else(|| WorkspaceError::Message(format!("table {table_key} not found")))?;
+    if !table.is_translator {
+        return Err(WorkspaceError::Message(format!(
+            "table {} is not a translator table",
+            table.key
+        )));
+    }
+
+    let unique_keys = row_keys
+        .iter()
+        .cloned()
+        .collect::<std::collections::BTreeSet<_>>();
+    if unique_keys.is_empty() {
+        return Err(WorkspaceError::Message(
+            "at least one key is required".to_string(),
+        ));
+    }
+    for key in &unique_keys {
+        if !table.entries.contains_key(key) {
+            return Err(WorkspaceError::Message(format!("key {key} not found")));
+        }
+    }
+
+    let changed = unique_keys.iter().any(|key| {
+        table
+            .entries
+            .get(key)
+            .is_some_and(|entry| entry.is_dynamic != is_dynamic)
+    });
+    if !changed {
+        return Ok(String::new());
+    }
+    for key in unique_keys {
+        if let Some(entry) = table.entries.get_mut(&key) {
+            entry.is_dynamic = is_dynamic;
+        }
+    }
+    table.has_dynamic_column = true;
+
+    let path = table
+        .path
+        .clone()
+        .ok_or_else(|| WorkspaceError::Message("table has no source path".to_string()))?;
+    let canonical_table_key = table.key.clone();
+    let full_path = root.join(path);
+    let backup = backup_file(&root, &full_path)?;
+    let table = workspace
+        .table(&canonical_table_key)
+        .ok_or_else(|| WorkspaceError::Message(format!("table {canonical_table_key} not found")))?;
+    write_language_table(&full_path, table, &languages)?;
+    Ok(backup)
+}
+
 fn header_index(headers: &StringRecord, name: &str) -> Option<usize> {
     headers.iter().position(|header| header == name)
 }
@@ -1011,9 +1134,10 @@ fn first_available_language_value(
     headers: &StringRecord,
     key_idx: usize,
     id_idx: usize,
+    dynamic_idx: Option<usize>,
 ) -> String {
     for idx in 0..headers.len() {
-        if idx != key_idx && idx != id_idx {
+        if idx != key_idx && idx != id_idx && dynamic_idx != Some(idx) {
             let value = field(record, idx);
             if !value.is_empty() {
                 return value.to_string();
@@ -1021,6 +1145,31 @@ fn first_available_language_value(
         }
     }
     String::new()
+}
+
+fn parse_dynamic_value(
+    value: &str,
+    table_key: &str,
+    row_key: &str,
+    path: &Path,
+    report: &mut DiagnosticReport,
+) -> bool {
+    let trimmed = value.trim();
+    if trimmed.is_empty() || trimmed.eq_ignore_ascii_case("false") {
+        return false;
+    }
+    if trimmed.eq_ignore_ascii_case("true") {
+        return true;
+    }
+    report.push(
+        Diagnostic::warning(
+            "invalid_dynamic_flag",
+            format!("Dynamic must be true, false, or blank; found {trimmed:?}."),
+        )
+        .at_entry(table_key, row_key, None)
+        .at_file(path.display().to_string()),
+    );
+    false
 }
 
 fn backup_file(root: &Path, path: &Path) -> Result<String> {
@@ -1054,6 +1203,43 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn parses_canonical_loc_document_with_global_analyzer() {
+        let document = parse_loc_document(
+            br#"{
+                "dynamicAnalyzer":"Studio.Project.Generator",
+                "tables":[{"key":"ui","path":"translator/UI.csv","istranslator":true}]
+            }"#,
+        )
+        .unwrap();
+
+        assert_eq!(document.dynamic_analyzer, "Studio.Project.Generator");
+        assert_eq!(document.tables.len(), 1);
+        assert_eq!(document.tables[0].key, "ui");
+    }
+
+    #[test]
+    fn defaults_canonical_and_legacy_loc_documents_to_global_analyzer() {
+        let canonical =
+            parse_loc_document(br#"{"tables":[{"key":"ui","path":"translator/UI.csv"}]}"#).unwrap();
+        let legacy = parse_loc_document(
+            br#"[{
+                "key":"ui",
+                "path":"translator/UI.csv",
+                "dynamicAnalyzer":"Ignored.One"
+            },{
+                "key":"items",
+                "path":"translator/Items.csv",
+                "dynamicAnalyzer":"Ignored.Two"
+            }]"#,
+        )
+        .unwrap();
+
+        assert_eq!(canonical.dynamic_analyzer, DEFAULT_DYNAMIC_ANALYZER);
+        assert_eq!(legacy.dynamic_analyzer, DEFAULT_DYNAMIC_ANALYZER);
+        assert_eq!(legacy.tables.len(), 2);
+    }
 
     #[test]
     fn reads_flat_style_collection() {
@@ -1220,6 +1406,7 @@ mod tests {
             root: PathBuf::new(),
             languages: languages.clone(),
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -1235,12 +1422,14 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
                     languages,
                     entries: BTreeMap::from([(
                         "play".to_string(),
                         StringEntry {
                             key: "play".to_string(),
                             id: "1".to_string(),
+                            is_dynamic: false,
                             values: BTreeMap::from([
                                 ("English(en)".to_string(), "Play".to_string()),
                                 ("French(fr)".to_string(), "  ".to_string()),
@@ -1260,5 +1449,88 @@ mod tests {
             rows[0].missing_languages,
             vec!["French(fr)".to_string(), "Japanese(ja)".to_string()]
         );
+    }
+
+    #[test]
+    fn loads_dynamic_column_without_using_it_as_a_language_fallback() {
+        let dir = dynamic_test_workspace(
+            "Key,Id,English(en),Dynamic\nmarked,,Hello,TrUe\ninvalid,,Bye,yes\nblank,,Static,\n",
+        );
+
+        let workspace = Workspace::load(dir.path()).unwrap();
+        let table = workspace.table("ui").unwrap();
+        assert!(table.has_dynamic_column);
+        assert!(table.entries["marked"].is_dynamic);
+        assert!(!table.entries["invalid"].is_dynamic);
+        assert!(!table.entries["blank"].is_dynamic);
+        assert_eq!(table.entries["marked"].values["French(fr)"], "Hello");
+        assert!(workspace.load_report.diagnostics.iter().any(|diagnostic| {
+            diagnostic.code == "invalid_dynamic_flag"
+                && diagnostic.key.as_deref() == Some("invalid")
+        }));
+    }
+
+    #[test]
+    fn sets_dynamic_rows_atomically_and_preserves_the_column() {
+        let dir =
+            dynamic_test_workspace("Key,Id,English(en),French(fr)\none,,One,Un\ntwo,,Two,Deux\n");
+        let mut workspace = Workspace::load(dir.path()).unwrap();
+        let csv_path = dir.path().join("translator/UITranslator.csv");
+        let before = fs::read_to_string(&csv_path).unwrap();
+
+        let error = set_translator_rows_dynamic(
+            &mut workspace,
+            "ui",
+            &["one".to_string(), "missing".to_string()],
+            true,
+        )
+        .unwrap_err();
+        assert!(error.to_string().contains("key missing not found"));
+        assert!(!workspace.entry("ui", "one").unwrap().is_dynamic);
+        assert_eq!(fs::read_to_string(&csv_path).unwrap(), before);
+
+        set_translator_rows_dynamic(
+            &mut workspace,
+            "ui",
+            &["one".to_string(), "two".to_string()],
+            true,
+        )
+        .unwrap();
+        assert!(workspace.entry("ui", "one").unwrap().is_dynamic);
+        assert!(workspace.entry("ui", "two").unwrap().is_dynamic);
+        let marked = fs::read_to_string(&csv_path).unwrap();
+        assert!(marked.lines().next().unwrap().ends_with(",Dynamic"));
+        assert!(marked.contains("one,,One,Un,true"));
+
+        set_translator_rows_dynamic(
+            &mut workspace,
+            "ui",
+            &["one".to_string(), "two".to_string()],
+            false,
+        )
+        .unwrap();
+        let unmarked = fs::read_to_string(&csv_path).unwrap();
+        assert!(unmarked.lines().next().unwrap().ends_with(",Dynamic"));
+        assert!(unmarked.contains("one,,One,Un,false"));
+        assert!(unmarked.contains("two,,Two,Deux,false"));
+    }
+
+    fn dynamic_test_workspace(csv: &str) -> tempfile::TempDir {
+        let dir = tempfile::tempdir().unwrap();
+        fs::create_dir_all(dir.path().join("translator")).unwrap();
+        fs::write(
+            dir.path().join("language.json"),
+            r#"["English(en)","French(fr)"]"#,
+        )
+        .unwrap();
+        fs::write(dir.path().join("ref.json"), "[]").unwrap();
+        fs::write(dir.path().join("style.json"), "{}").unwrap();
+        fs::write(
+            dir.path().join("loc.json"),
+            r#"[{"key":"ui","path":"translator/UITranslator.csv","istranslator":true}]"#,
+        )
+        .unwrap();
+        fs::write(dir.path().join("translator/UITranslator.csv"), csv).unwrap();
+        dir
     }
 }

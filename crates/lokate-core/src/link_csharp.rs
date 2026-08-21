@@ -605,6 +605,7 @@ mod tests {
             root: PathBuf::from("."),
             languages: Vec::new(),
             source_language: String::new(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),

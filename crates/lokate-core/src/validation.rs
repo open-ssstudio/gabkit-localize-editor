@@ -214,12 +214,17 @@ fn validate_placeholders(
     report: &mut DiagnosticReport,
     token_cache: &mut TextTokenCache,
 ) {
-    let dynamic_tables = workspace
-        .locs
-        .iter()
-        .filter(|metadata| metadata.is_dynamic)
-        .filter_map(|metadata| workspace.table(&metadata.key))
-        .map(|table| table.key.as_str())
+    let dynamic_entries = workspace
+        .tables
+        .values()
+        .filter(|table| table.is_translator)
+        .flat_map(|table| {
+            table
+                .entries
+                .values()
+                .filter(|entry| entry.is_dynamic)
+                .map(|entry| (table.key.as_str(), entry.key.as_str()))
+        })
         .collect::<BTreeSet<_>>();
     for table in workspace
         .tables
@@ -264,7 +269,9 @@ fn validate_placeholders(
                     );
                 }
                 for extra in target_set.difference(&source_set) {
-                    let diagnostic = if dynamic_tables.contains(table.key.as_str()) {
+                    let diagnostic = if dynamic_entries
+                        .contains(&(table.key.as_str(), entry.key.as_str()))
+                    {
                         Diagnostic::error(
                             "extra_placeholder",
                             format!("Translation contains placeholder {{{extra}}} not present in source"),

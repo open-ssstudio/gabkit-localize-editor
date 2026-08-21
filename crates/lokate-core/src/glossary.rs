@@ -119,6 +119,7 @@ mod tests {
             root: std::path::PathBuf::new(),
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: vec![],
             refs: vec![],
             styles: BTreeMap::new(),

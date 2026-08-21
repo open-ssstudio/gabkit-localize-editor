@@ -522,6 +522,7 @@ mod tests {
         let keyword_entry = StringEntry {
             key: "106".to_string(),
             id: "106".to_string(),
+            is_dynamic: false,
             values: keyword_values,
             format: None,
         };
@@ -534,6 +535,7 @@ mod tests {
         let format_entry = StringEntry {
             key: "line".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: format_values,
             format: None,
         };
@@ -547,6 +549,7 @@ mod tests {
             root: std::env::temp_dir(),
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),
@@ -563,6 +566,7 @@ mod tests {
                         is_resource: false,
                         stylize: true,
                         style: None,
+                        has_dynamic_column: false,
                         languages: vec!["English(en)".to_string()],
                         entries: keyword_entries.clone(),
                         order: vec!["106".to_string()],
@@ -579,6 +583,7 @@ mod tests {
                         is_resource: false,
                         stylize: false,
                         style: None,
+                        has_dynamic_column: false,
                         languages: vec!["English(en)".to_string()],
                         entries: keyword_entries,
                         order: vec!["106".to_string()],
@@ -595,6 +600,7 @@ mod tests {
                         is_resource: false,
                         stylize: false,
                         style: Some("info".to_string()),
+                        has_dynamic_column: false,
                         languages: vec!["English(en)".to_string()],
                         entries: format_entries,
                         order: vec!["line".to_string()],
@@ -612,6 +618,7 @@ mod tests {
         let spell_entry = StringEntry {
             key: "s_00017_name".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: spell_values,
             format: None,
         };
@@ -624,6 +631,7 @@ mod tests {
         let line_entry = StringEntry {
             key: "line".to_string(),
             id: String::new(),
+            is_dynamic: false,
             values: line_values,
             format: None,
         };
@@ -632,6 +640,7 @@ mod tests {
             root: std::env::temp_dir(),
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),
@@ -655,6 +664,7 @@ mod tests {
                         is_resource: false,
                         stylize: false,
                         style: None,
+                        has_dynamic_column: false,
                         languages: vec!["English(en)".to_string()],
                         entries: BTreeMap::from([(spell_entry.key.clone(), spell_entry)]),
                         order: vec!["s_00017_name".to_string()],
@@ -671,6 +681,7 @@ mod tests {
                         is_resource: false,
                         stylize: false,
                         style: None,
+                        has_dynamic_column: false,
                         languages: vec!["English(en)".to_string()],
                         entries: BTreeMap::from([(line_entry.key.clone(), line_entry)]),
                         order: vec!["line".to_string()],

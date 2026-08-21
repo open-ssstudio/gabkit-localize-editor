@@ -172,6 +172,8 @@ Key,Id,English(en),Vietnamese (Vietnam)(vi-VN)
 - `Key` identifies a localization row and must not be empty.
 - `Id` is optional project data. Leave it blank when unused.
 - Language columns should match `language.json`.
+- An optional `Dynamic` column marks individual keys for generated dynamic
+  metadata. `true` marks a key; missing, blank, or `false` values do not.
 - Missing language columns produce warnings.
 - `{item}` and `{keyword}` are named placeholders. Translated text should
   preserve the same placeholder names, although their order may change.
@@ -231,36 +233,45 @@ Manual configuration remains useful when reviewing changes in source control or
 using uncommon project-specific metadata. Create or edit `loc.json` directly:
 
 ```json
-[
-  {
-    "key": "item",
-    "path": "translator/ItemTranslator.csv",
-    "istranslator": true,
-    "linkable": {
-      "type": "item",
-      "idSource": "key"
+{
+  "dynamicAnalyzer": "Game.LocalizationGenerator",
+  "tables": [
+    {
+      "key": "item",
+      "path": "translator/ItemTranslator.csv",
+      "istranslator": true,
+      "linkable": {
+        "type": "item",
+        "idSource": "key"
+      }
+    },
+    {
+      "key": "keyword",
+      "path": "translator/KeywordTranslator.csv",
+      "istranslator": true,
+      "linkable": {
+        "type": "keyword",
+        "idSource": "key"
+      }
+    },
+    {
+      "key": "ItemLocalize",
+      "path": "format/ItemFormat.csv",
+      "output": "final/ItemLocalize.csv",
+      "linkSource": {
+        "type": "item",
+        "idPattern": "^Item(?P<id>[0-9]+)_(?:name|des)$"
+      }
     }
-  },
-  {
-    "key": "keyword",
-    "path": "translator/KeywordTranslator.csv",
-    "istranslator": true,
-    "linkable": {
-      "type": "keyword",
-      "idSource": "key"
-    }
-  },
-  {
-    "key": "ItemLocalize",
-    "path": "format/ItemFormat.csv",
-    "output": "final/ItemLocalize.csv",
-    "linkSource": {
-      "type": "item",
-      "idPattern": "^Item(?P<id>[0-9]+)_(?:name|des)$"
-    }
-  }
-]
+  ]
+}
 ```
+
+The canonical object contains one workspace-wide `dynamicAnalyzer` and a
+`tables` array. The analyzer defaults to `Game.LocalizationGenerator` when the
+field is omitted. Legacy files containing only the table array still load and
+receive the same default without being rewritten. Per-table `dynamicAnalyzer`
+fields from older workspaces are ignored.
 
 ### `loc.json` field reference
 
@@ -270,13 +281,15 @@ using uncommon project-specific metadata. Create or edit `loc.json` directly:
 | `path` | Yes | Input CSV path relative to the workspace |
 | `output` | No | Generated CSV path |
 | `istranslator` | No | Set to `true` for translator CSV files |
-| `isdynamic` | No | Generates parameter metadata for this translator table in one `.additionalfile` |
-| `dynamicAnalyzer` | No | Uses Unity's analyzer-specific filename instead of the generic filename; must equal the analyzer assembly name |
 | `stylize` | No | Enables legacy stylized-reference behavior |
 | `style` | No | Applies a configured rich-text style during generation |
 | `keyword` | No | Legacy linked-keyword CSV input |
 | `linkable` | No | Marks an alias as a normalized link target |
 | `linkSource` | No | Marks a format table as a normalized link source |
+
+The root `dynamicAnalyzer` field is optional and must be a non-empty safe
+analyzer assembly name without path separators. It controls the one dynamic
+artifact for the entire workspace.
 
 `linkable.idSource` accepts:
 
@@ -782,16 +795,20 @@ excluded. Font-atlas tooling should combine the selected language file with
 
 ### Generated dynamic localization schema
 
-Translator tables with `isdynamic: true` contribute rows containing at least
-one placeholder to `final/LokateDynamic.additionalfile`. Its payload is
-deterministic UTF-8 JSON and is replaced atomically during Generate. Removing
-the final dynamic opt-in clears previously known dynamic artifacts. Lokate does
-not emit a duplicate `LokateDynamic.schema.json`.
+Translator CSV rows with `Dynamic` set to `true` contribute to one workspace-level
+`final/LokateDynamic.[AnalyzerName].additionalfile`. With the default analyzer,
+the path is `final/LokateDynamic.Game.LocalizationGenerator.additionalfile`.
+Its payload is deterministic UTF-8 JSON and is replaced atomically during
+Generate. Marked rows without placeholders remain present with an empty
+`params` array. Removing the final marked key clears previously known dynamic
+artifacts. Lokate does not emit a generic duplicate or
+`LokateDynamic.schema.json`.
 
 For this source row:
 
 ```csv
-Key_1,,Deal {10.0} damage in {3} times.,Gây {10.0} sát thương trong {3} lần.
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Dynamic
+Key_1,,Deal {10.0} damage in {3} times.,Gây {10.0} sát thương trong {3} lần.,true
 ```
 
 the aggregate contains:
@@ -800,6 +817,7 @@ the aggregate contains:
 {
   "schemaVersion": 1,
   "sourceLanguage": "English(en)",
+  "unityAdditionalFile": "final/LokateDynamic.Game.LocalizationGenerator.additionalfile",
   "tables": [
     {
       "key": "combat",
@@ -825,25 +843,27 @@ Type inference in schema version 1 is deliberately narrow:
 - Signed whole samples that fit a 32-bit integer become `int`.
 - Finite decimal or exponent samples that fit a 32-bit float become `float`.
 - `true` and `false`, in any letter case, become `bool`.
-- Other samples become `unknown` and produce a warning without blocking output.
+- Ordinary textual samples become `string`.
+- Unsupported numeric-looking samples become `unknown` and produce a warning
+  without blocking output.
 
 Malformed braces, missing source values, and cross-language placeholder
 mismatches are errors. Even forced generation does not publish a dynamic schema
 affected by these errors.
 
-For a normal MSBuild Roslyn generator, register the generic additional file:
+For a normal MSBuild Roslyn generator, register the analyzer-specific file:
 
 ```xml
 <ItemGroup>
-  <AdditionalFiles Include="final/LokateDynamic.additionalfile" />
+  <AdditionalFiles Include="final/LokateDynamic.Game.LocalizationGenerator.additionalfile" />
 </ItemGroup>
 ```
 
-Unity does not preserve custom project-file items. Set `dynamicAnalyzer` to the
-exact analyzer assembly name instead; Lokate writes only
-`final/LokateDynamic.[AnalyzerName].additionalfile` and removes the generic
-file. The workspace must be under the Unity project's `Assets` folder for Unity
-to import it. The generator reads the JSON payload through
+Unity does not preserve custom project-file items. Set the root
+`dynamicAnalyzer` to the exact analyzer assembly name; Lokate writes only the
+matching `final/LokateDynamic.[AnalyzerName].additionalfile`. The workspace
+must be under the Unity project's `Assets` folder for Unity to import it. The
+generator reads the JSON payload through
 `AdditionalTextsProvider`, which participates in incremental change detection;
 the content does not need to be C#.
 
