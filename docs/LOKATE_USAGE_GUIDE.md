@@ -907,11 +907,14 @@ query it without parsing JSON:
 ```csharp
 using Lokate.Generated;
 
-ReadOnlySpan<string> keywords =
+ReadOnlySpan<int> keywords =
     LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
 ```
 
-This returns target ID `"106"` for the example.
+This returns target ID `106` for the example. A target type uses
+`ReadOnlySpan<int>` when all of its generated IDs fit a C# `int`; otherwise it
+uses `ReadOnlySpan<string>` and preserves the original keys. Regeneration can
+therefore change a numeric-only accessor from strings to integers.
 
 The source ID must fit a C# `int`. A nonnumeric source remains in
 `.link.json` but is skipped from the C# file with a warning.

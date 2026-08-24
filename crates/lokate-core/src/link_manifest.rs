@@ -649,8 +649,9 @@ mod tests {
         assert!(!link_text.contains("\"id\": \"999\""));
         let csharp_text = fs::read_to_string(root.path().join("final/LokateLinks.g.cs")).unwrap();
         assert!(csharp_text.contains("GetBuffTargets(LinkType sourceType, int sourceId)"));
-        assert!(csharp_text.contains("\"201\""));
-        assert!(!csharp_text.contains("\"999\""));
+        assert!(csharp_text.contains("private static readonly int[] BuffTargets"));
+        assert!(csharp_text.contains("            201,"));
+        assert!(!csharp_text.contains("            999,"));
         assert!(csharp_text.contains("private readonly struct LinkEntry"));
         assert!(!csharp_text.contains("TryGetSource"));
         assert_eq!(fs::read(&legacy_path).unwrap(), b"legacy-data\n");

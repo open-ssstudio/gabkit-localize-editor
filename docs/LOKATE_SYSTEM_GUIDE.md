@@ -578,13 +578,15 @@ Game code can read generated C# data without parsing JSON:
 ```csharp
 using Lokate.Generated;
 
-ReadOnlySpan<string> keywords =
+ReadOnlySpan<int> keywords =
     LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
 ```
 
 The C# API requires an integer source ID. Sources that cannot convert to a
-32-bit integer remain in JSON but are skipped from C# with a warning. Target
-IDs remain strings.
+32-bit integer remain in JSON but are skipped from C# with a warning. Each
+target type uses integer storage and `ReadOnlySpan<int>` when all of its IDs
+fit a signed 32-bit integer. Mixed, nonnumeric, out-of-range, and empty types
+use strings and retain their original values.
 
 ## 14. Translator Packages
 
