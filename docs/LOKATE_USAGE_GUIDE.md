@@ -241,8 +241,7 @@ using uncommon project-specific metadata. Create or edit `loc.json` directly:
       "path": "translator/ItemTranslator.csv",
       "istranslator": true,
       "linkable": {
-        "type": "item",
-        "idSource": "key"
+        "type": "item"
       }
     },
     {
@@ -250,8 +249,7 @@ using uncommon project-specific metadata. Create or edit `loc.json` directly:
       "path": "translator/KeywordTranslator.csv",
       "istranslator": true,
       "linkable": {
-        "type": "keyword",
-        "idSource": "key"
+        "type": "keyword"
       }
     },
     {
@@ -259,8 +257,7 @@ using uncommon project-specific metadata. Create or edit `loc.json` directly:
       "path": "format/ItemFormat.csv",
       "output": "final/ItemLocalize.csv",
       "linkSource": {
-        "type": "item",
-        "idPattern": "^Item(?P<id>[0-9]+)_(?:name|des)$"
+        "type": "item"
       }
     }
   ]
@@ -291,14 +288,14 @@ The root `dynamicAnalyzer` field is optional and must be a non-empty safe
 analyzer assembly name without path separators. It controls the one dynamic
 artifact for the entire workspace.
 
-`linkable.idSource` accepts:
+`linkable.type` is the project-defined target category. A resolved target always
+uses its CSV row `Key`; the `Id` column does not affect normalized links.
 
-- `key`: use the target CSV row's `Key`.
-- `id`: use the target CSV row's `Id`.
-
-`linkSource.idPattern` is a regular expression matched against format-row keys.
-It must contain a named capture group called `id`. The example maps both
-`Item1001_name` and `Item1001_des` to source item `1001`.
+`linkSource.type` is the project-defined source category. Lokate takes the first
+contiguous ASCII number from each format-row key as the source ID. For example,
+`Item1001_name`, `Item1001_des`, and `Item1001-1_des` all contribute to source
+item `1001`. Old `idSource` and `idPattern` properties still parse as unknown
+JSON fields but are ignored and should be removed.
 
 If keyword links are not needed, remove `linkable` and `linkSource`. The final
 localization CSV still generates.
@@ -1070,8 +1067,7 @@ Check:
 
 - The format table has an `output`.
 - It has a valid `linkSource`.
-- `idPattern` matches the format-row key.
-- The pattern contains `(?P<id>...)`.
+- Link-producing format-row keys contain the intended numeric source ID.
 - Referenced target aliases have `linkable`.
 - No blocking link validation error exists.
 

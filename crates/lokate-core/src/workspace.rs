@@ -80,20 +80,12 @@ fn default_dynamic_analyzer() -> String {
 pub struct LinkableMetadata {
     #[serde(rename = "type")]
     pub element_type: String,
-    #[serde(default = "default_link_id_source", rename = "idSource")]
-    pub id_source: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct LinkSourceMetadata {
     #[serde(rename = "type")]
     pub element_type: String,
-    #[serde(rename = "idPattern")]
-    pub id_pattern: String,
-}
-
-fn default_link_id_source() -> String {
-    "key".to_string()
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1203,6 +1195,31 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn link_metadata_is_type_only_and_ignores_legacy_identity_fields() {
+        let linkable: LinkableMetadata = serde_json::from_value(serde_json::json!({
+            "type": "keyword",
+            "idSource": "id"
+        }))
+        .unwrap();
+        let link_source: LinkSourceMetadata = serde_json::from_value(serde_json::json!({
+            "type": "perk",
+            "idPattern": "^perk_(?P<id>[0-9]+)_des$"
+        }))
+        .unwrap();
+
+        assert_eq!(linkable.element_type, "keyword");
+        assert_eq!(link_source.element_type, "perk");
+        assert_eq!(
+            serde_json::to_value(linkable).unwrap(),
+            serde_json::json!({"type": "keyword"})
+        );
+        assert_eq!(
+            serde_json::to_value(link_source).unwrap(),
+            serde_json::json!({"type": "perk"})
+        );
+    }
 
     #[test]
     fn parses_canonical_loc_document_with_global_analyzer() {

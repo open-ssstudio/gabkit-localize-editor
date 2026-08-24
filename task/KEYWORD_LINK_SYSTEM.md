@@ -37,14 +37,13 @@ A translator entry becomes a target provider by declaring `linkable`:
   "path": "translator/KeywordTranslator.csv",
   "istranslator": true,
   "linkable": {
-    "type": "keyword",
-    "idSource": "key"
+    "type": "keyword"
   }
 }
 ```
 
-`type` is the normalized link type. `idSource` describes where the target ID
-comes from. With `key`, Lokate uses the referenced translator key.
+`type` is the normalized link type. Lokate always uses the referenced CSV row
+key as the target ID; the row's `Id` column is not part of link identity.
 
 ### Marking a format table as a source
 
@@ -56,16 +55,15 @@ A non-translator entry becomes a source provider by declaring `linkSource`:
   "path": "format/ItemFormat.csv",
   "output": "final/ItemLocalize.csv",
   "linkSource": {
-    "type": "item",
-    "idPattern": "^Item(?P<id>[0-9]+)(?:-[0-9]+)?_(?:name|des)$"
+    "type": "item"
   }
 }
 ```
 
-`idPattern` is matched against each format-row key. It must contain a named
-`id` capture. In this example, `Item1001_name`, `Item1001_des`, and
-`Item1001-2_des` all belong to item `1001`. This lets multiple localization
-rows or variants contribute targets to one source element.
+Lokate uses the first contiguous ASCII number in each format-row key as its
+source ID. `Item1001_name`, `Item1001_des`, and `Item1001-2_des` therefore all
+belong to item `1001`. This lets multiple localization rows or variants
+contribute targets to one source element.
 
 ### Legacy compatibility
 
@@ -74,10 +72,10 @@ Existing projects remain supported:
 - A non-translator format entry with a `keyword` CSV path is inferred as a
   link source.
 - An alias with `stylize: true` is inferred as a linkable target.
-- A legacy source ID comes from the keyword CSV's first column, with numeric
-  format-row IDs as a fallback.
 - Explicit `linkable` and `linkSource` settings take precedence over inferred
   behavior.
+- Old `idSource` and `idPattern` properties are tolerated as unknown JSON fields
+  but ignored.
 
 Legacy keyword CSV files remain project inputs and are never overwritten by
 link generation.
@@ -257,10 +255,7 @@ same safe generation behavior as localization files.
 
 Blocking configuration or graph problems include:
 
-- A malformed source ID pattern.
-- A source ID pattern without the named `id` capture.
 - An unresolved or invalid link target.
-- An empty target ID obtained from its configured `idSource`.
 - Project link types that collide after conversion to C# enum/member names.
 - Generated output path collisions.
 - Invalid aggregate dependencies that prevent safe C# generation.
@@ -269,6 +264,8 @@ Nonblocking conditions include:
 
 - Exact self-links, which are omitted.
 - Direct references with no linkable owner.
+- Linkable references in source rows without a numeric source ID, which are
+  skipped with `unowned_link_reference`.
 - A link source that has no generated output path.
 - Source IDs that cannot be represented as a C# `int`; these emit
   `link_csharp_source_skipped`.

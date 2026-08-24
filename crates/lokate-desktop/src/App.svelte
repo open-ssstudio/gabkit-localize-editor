@@ -105,7 +105,6 @@
   let newTableOutputInput = null
   let newTableLinkableTypeInput = null
   let newTableLinkSourceTypeInput = null
-  let newTableLinkSourcePatternInput = null
   let newTableKind = 'translator'
   let newTableKey = ''
   let newTablePath = ''
@@ -115,10 +114,8 @@
   let newTableAdvancedOpen = false
   let newTableLinkableEnabled = false
   let newTableLinkableType = ''
-  let newTableLinkableIdSource = 'key'
   let newTableLinkSourceEnabled = false
   let newTableLinkSourceType = ''
-  let newTableLinkSourcePattern = ''
   let newTablePathEdited = false
   let newTableOutputEdited = false
   let newTableError = ''
@@ -1635,10 +1632,8 @@
     newTableAdvancedOpen = false
     newTableLinkableEnabled = false
     newTableLinkableType = ''
-    newTableLinkableIdSource = 'key'
     newTableLinkSourceEnabled = false
     newTableLinkSourceType = ''
-    newTableLinkSourcePattern = ''
     newTablePathEdited = false
     newTableOutputEdited = false
     newTableError = ''
@@ -1723,7 +1718,7 @@
   }
 
   async function revealNewTableError() {
-    if (['linkableType', 'linkSourceType', 'linkSourcePattern'].includes(newTableErrorField)) {
+    if (['linkableType', 'linkSourceType'].includes(newTableErrorField)) {
       newTableAdvancedOpen = true
     }
     await tick()
@@ -1734,8 +1729,7 @@
       path: newTablePathInput,
       output: newTableOutputInput,
       linkableType: newTableLinkableTypeInput,
-      linkSourceType: newTableLinkSourceTypeInput,
-      linkSourcePattern: newTableLinkSourcePatternInput
+      linkSourceType: newTableLinkSourceTypeInput
     }
     fields[newTableErrorField]?.focus()
   }
@@ -1749,7 +1743,6 @@
     }
     if (newTableKind === 'format' && newTableLinkSourceEnabled) {
       if (!newTableLinkSourceType.trim()) return { field: 'linkSourceType', message: 'Enter the link source type or turn off normalized link sources.' }
-      if (!newTableLinkSourcePattern.trim()) return { field: 'linkSourcePattern', message: 'Enter an ID pattern containing a named id capture.' }
     }
     return null
   }
@@ -1777,10 +1770,10 @@
           output: newTableOutputEnabled ? newTableOutput.trim() : '',
           style: newTableStyle,
           linkable: newTableKind === 'translator' && newTableLinkableEnabled
-            ? { type: newTableLinkableType.trim(), idSource: newTableLinkableIdSource }
+            ? { type: newTableLinkableType.trim() }
             : null,
           linkSource: newTableKind === 'format' && newTableLinkSourceEnabled
-            ? { type: newTableLinkSourceType.trim(), idPattern: newTableLinkSourcePattern.trim() }
+            ? { type: newTableLinkSourceType.trim() }
             : null
         }
       })
@@ -8410,13 +8403,6 @@
                         <span>Target type</span>
                         <input bind:this={newTableLinkableTypeInput} bind:value={newTableLinkableType} placeholder="item" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'linkableType'} aria-describedby={newTableErrorField === 'linkableType' ? 'new-table-error' : undefined} disabled={newTableSubmitting} />
                       </label>
-                      <label>
-                        <span>ID source</span>
-                        <select bind:value={newTableLinkableIdSource} disabled={newTableSubmitting}>
-                          <option value="key">Key column</option>
-                          <option value="id">Id column</option>
-                        </select>
-                      </label>
                     </div>
                   {/if}
                 </section>
@@ -8424,17 +8410,13 @@
                 <section class="new-table-link-settings" aria-labelledby="new-table-link-source-title">
                   <label class="check-row new-table-check">
                     <input type="checkbox" bind:checked={newTableLinkSourceEnabled} disabled={newTableSubmitting} />
-                    <span id="new-table-link-source-title"><strong>Normalized link source</strong><small>Extract generated relationships from matching format-row keys.</small></span>
+                    <span id="new-table-link-source-title"><strong>Normalized link source</strong><small>Extract relationships using the first number in each format-row key.</small></span>
                   </label>
                   {#if newTableLinkSourceEnabled}
                     <div class="new-table-grid advanced-grid">
                       <label>
                         <span>Source type</span>
                         <input bind:this={newTableLinkSourceTypeInput} bind:value={newTableLinkSourceType} placeholder="item" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'linkSourceType'} aria-describedby={newTableErrorField === 'linkSourceType' ? 'new-table-error' : undefined} disabled={newTableSubmitting} />
-                      </label>
-                      <label>
-                        <span>ID pattern</span>
-                        <input bind:this={newTableLinkSourcePatternInput} bind:value={newTableLinkSourcePattern} placeholder="^Item(?P<id>[0-9]+)_name$" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'linkSourcePattern'} aria-describedby={newTableErrorField === 'linkSourcePattern' ? 'new-table-error' : undefined} disabled={newTableSubmitting} />
                       </label>
                     </div>
                   {/if}

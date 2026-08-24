@@ -550,8 +550,7 @@ Mark a translator alias as linkable:
   "path": "translator/KeywordTranslator.csv",
   "istranslator": true,
   "linkable": {
-    "type": "keyword",
-    "idSource": "key"
+    "type": "keyword"
   }
 }
 ```
@@ -564,15 +563,15 @@ Mark a format table as a source:
   "path": "format/ItemFormat.csv",
   "output": "final/ItemLocalize.csv",
   "linkSource": {
-    "type": "item",
-    "idPattern": "^Item(?P<id>[0-9]+)(?:-[0-9]+)?_(?:name|des)$"
+    "type": "item"
   }
 }
 ```
 
-The `idPattern` must contain a named `id` capture. Generate scans direct
-linkable references in matching rows and writes
-`final/ItemLocalize.link.json`.
+Generate scans direct linkable references and writes
+`final/ItemLocalize.link.json`. Targets use their referenced row keys. Source
+IDs use the first contiguous ASCII number in each format-row key; rows with the
+same derived number are merged.
 
 Game code can read generated C# data without parsing JSON:
 
@@ -804,7 +803,7 @@ Check that:
 
 - The table has a nonempty `output`.
 - It is configured or inferred as a link source.
-- `linkSource.idPattern` matches the format-row key and contains `(?P<id>...)`.
+- Link-producing format-row keys contain the intended numeric source ID.
 - Referenced target aliases are configured as `linkable`.
 - Validation has no blocking link errors.
 
