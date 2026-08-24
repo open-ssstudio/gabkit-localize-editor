@@ -151,8 +151,7 @@ performance design, see
   "path": "translator/ItemTranslator.csv",
   "istranslator": true,
   "linkable": {
-    "type": "item",
-    "idSource": "key"
+    "type": "item"
   }
 }
 ```
@@ -160,9 +159,10 @@ performance design, see
 Existing projects do not have to add these fields immediately. For backward
 compatibility, a non-translator format entry with a `keyword` CSV path is
 treated as a link source, and `stylize: true` aliases are treated as linkable
-targets. Source IDs are inferred from the legacy keyword CSV's first column,
-falling back to numeric IDs in format-row keys. Explicit `linkable` and
-`linkSource` settings override this inference.
+targets. Explicit `linkable` and `linkSource` settings override this inference.
+Targets always use the referenced CSV row key. Sources use the first contiguous
+number in each format-row key, so name, description, and variant rows that share
+that number contribute to one source.
 
 ```json
 {
@@ -170,8 +170,7 @@ falling back to numeric IDs in format-row keys. Explicit `linkable` and
   "path": "format/ItemFormat.csv",
   "output": "final/ItemLocalize.csv",
   "linkSource": {
-    "type": "item",
-    "idPattern": "^Item(?P<id>[0-9]+)(?:-[0-9]+)?_(?:name|des)$"
+    "type": "item"
   }
 }
 ```

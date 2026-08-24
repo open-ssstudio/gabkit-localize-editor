@@ -3,7 +3,6 @@ use crate::workspace::{
 };
 use crate::Result;
 use csv::WriterBuilder;
-use regex::Regex;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::fs;
@@ -177,25 +176,14 @@ fn normalize_and_validate(
             return message("Link target settings are only valid for translation tables.");
         }
         linkable.element_type = linkable.element_type.trim().to_string();
-        linkable.id_source = linkable.id_source.trim().to_lowercase();
         validate_element_type("Link target type", &linkable.element_type)?;
-        if !matches!(linkable.id_source.as_str(), "key" | "id") {
-            return message("Link target ID source must be either 'key' or 'id'.");
-        }
     }
     if let Some(link_source) = &mut request.link_source {
         if request.kind != CreateTableKind::Format {
             return message("Link source settings are only valid for format tables.");
         }
         link_source.element_type = link_source.element_type.trim().to_string();
-        link_source.id_pattern = link_source.id_pattern.trim().to_string();
         validate_element_type("Link source type", &link_source.element_type)?;
-        let pattern = Regex::new(&link_source.id_pattern).map_err(|error| {
-            WorkspaceError::Message(format!("Link source ID pattern is invalid: {error}"))
-        })?;
-        if !pattern.capture_names().flatten().any(|name| name == "id") {
-            return message("Link source ID pattern must contain a named 'id' capture.");
-        }
     }
 
     Ok(request)
@@ -383,7 +371,6 @@ mod tests {
         input.keyword = "resource/keywords.csv".to_string();
         input.linkable = Some(LinkableMetadata {
             element_type: "item".to_string(),
-            id_source: "id".to_string(),
         });
 
         let result = create_table(&workspace, input).unwrap();
@@ -400,7 +387,8 @@ mod tests {
         assert_eq!(loc[1]["output"], "final/items.csv");
         assert_eq!(loc[1]["istranslator"], true);
         assert_eq!(loc[1]["stylize"], true);
-        assert_eq!(loc[1]["linkable"]["idSource"], "id");
+        assert_eq!(loc[1]["linkable"]["type"], "item");
+        assert_eq!(loc[1]["linkable"].as_object().unwrap().len(), 1);
         assert!(Path::new(&result.loc_backup).is_file());
         assert!(Workspace::load(directory.path()).is_ok());
     }
@@ -447,7 +435,6 @@ mod tests {
         input.output = "final/items.csv".to_string();
         input.link_source = Some(LinkSourceMetadata {
             element_type: "item".to_string(),
-            id_pattern: r"^Item(?P<id>[0-9]+)_name$".to_string(),
         });
 
         create_table(&workspace, input).unwrap();
@@ -460,6 +447,7 @@ mod tests {
             serde_json::from_slice(&fs::read(directory.path().join("loc.json")).unwrap()).unwrap();
         assert!(loc[1].get("istranslator").is_none());
         assert_eq!(loc[1]["linkSource"]["type"], "item");
+        assert_eq!(loc[1]["linkSource"].as_object().unwrap().len(), 1);
         assert!(Workspace::load(directory.path()).is_ok());
     }
 
@@ -524,20 +512,18 @@ mod tests {
         );
         incompatible.linkable = Some(LinkableMetadata {
             element_type: "item".to_string(),
-            id_source: "key".to_string(),
         });
         assert!(create_table(&workspace, incompatible).is_err());
 
-        let mut missing_capture = request(
+        let mut invalid_source_type = request(
             CreateTableKind::Format,
-            "missing_capture",
-            "format/missing_capture.csv",
+            "invalid_source_type",
+            "format/invalid_source_type.csv",
         );
-        missing_capture.link_source = Some(LinkSourceMetadata {
-            element_type: "item".to_string(),
-            id_pattern: r"^Item([0-9]+)$".to_string(),
+        invalid_source_type.link_source = Some(LinkSourceMetadata {
+            element_type: "123-item".to_string(),
         });
-        assert!(create_table(&workspace, missing_capture).is_err());
+        assert!(create_table(&workspace, invalid_source_type).is_err());
     }
 
     #[test]

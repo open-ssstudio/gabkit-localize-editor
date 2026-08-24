@@ -13,6 +13,9 @@ contracts, or syntax rules.
 - Generated `final/LokateLinks.g.cs` is a derived aggregate of those manifests.
   It exposes static readonly data through allocation-free span APIs and is
   never a canonical input.
+- Normalized link targets always use referenced CSV row keys. Link sources use
+  the first contiguous ASCII number in each format-row key, preserving the
+  generated C# API's integer source lookup without per-table ID expressions.
 - Generated `character-set/*.txt` files are derived Unicode glyph sets
   collected from resolved localization outputs. Per-language files contain
   letters and their combining marks; `symbol.txt` contains shared numbers,
