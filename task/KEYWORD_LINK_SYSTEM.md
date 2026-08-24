@@ -165,10 +165,10 @@ ID, then request only the target category they need:
 ```csharp
 using Lokate.Generated;
 
-ReadOnlySpan<string> keywords =
+ReadOnlySpan<int> keywords =
     LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
 
-ReadOnlySpan<string> linkedItems =
+ReadOnlySpan<int> linkedItems =
     LokateLinks.GetItemTargets(LinkType.Item, 1001);
 ```
 
@@ -193,9 +193,9 @@ private readonly struct LinkEntry
 }
 
 private static readonly LinkEntry[] Sources = { /* generated entries */ };
-private static readonly string[] ItemTargets = { /* generated IDs */ };
-private static readonly string[] KeywordTargets = { /* generated IDs */ };
-private static readonly string[] BuffTargets = { /* generated IDs */ };
+private static readonly int[] ItemTargets = { /* generated numeric IDs */ };
+private static readonly int[] KeywordTargets = { /* generated numeric IDs */ };
+private static readonly int[] BuffTargets = { /* generated numeric IDs */ };
 ```
 
 A generated enum-and-integer switch maps `(LinkType, sourceId)` to an index in
@@ -207,8 +207,8 @@ return KeywordTargets.AsSpan()[Sources[sourceIndex].KeywordTargets];
 
 The `Range` describes positions in the flattened target array, not a sequence
 of target IDs. For example, `2..5` means array positions 2, 3, and 4. The IDs
-stored at those positions may be `"106"`, `"9007"`, and `"special-key"`; they
-do not need to be consecutive or numeric.
+stored at those positions may be `106`, `9007`, and `42`; they do not need to
+be consecutive.
 
 `AsSpan()[range]` exposes the existing array storage without copying or
 allocating. The arrays are `private static readonly` because C# does not allow
@@ -227,7 +227,12 @@ source whose ID cannot be parsed as a 32-bit integer remains valid in JSON but
 is skipped from `LokateLinks.g.cs`. Its targets are not added to the generated
 C# target arrays. Other valid sources continue to generate.
 
-Target IDs remain strings because projects may use nonnumeric target keys.
+Target IDs are inferred independently for each project link type. A type with
+at least one target uses `int[]` and `ReadOnlySpan<int>` when every ID parses as
+a signed 32-bit integer. If any ID is nonnumeric or out of range, the whole
+type uses strings so every original key remains representable. Types with no
+target values also retain the string API. The normalized JSON model always
+keeps the original string spelling.
 
 ## Generation Pipeline
 
@@ -297,17 +302,17 @@ The per-table manifest contains:
 Game code reads only the target category it needs:
 
 ```csharp
-ReadOnlySpan<string> keywords =
+ReadOnlySpan<int> keywords =
     LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
-// ["106"]
+// [106]
 
-ReadOnlySpan<string> items =
+ReadOnlySpan<int> items =
     LokateLinks.GetItemTargets(LinkType.Item, 1001);
-// ["1002"]
+// [1002]
 
-ReadOnlySpan<string> buffs =
+ReadOnlySpan<int> buffs =
     LokateLinks.GetBuffTargets(LinkType.Item, 1001);
-// ["201"]
+// [201]
 ```
 
 No JSON parsing, dictionary construction, LINQ operation, or per-lookup
@@ -320,7 +325,8 @@ allocation is required at runtime.
 - Source lookup compiles to enum and integer switches.
 - Targets are stored in flattened, type-specific arrays.
 - A source stores only ranges into those arrays.
-- Consumers receive `ReadOnlySpan<string>` views over existing storage.
+- Consumers receive inferred `ReadOnlySpan<int>` or `ReadOnlySpan<string>`
+  views over existing storage.
 - A successful or empty lookup does not allocate.
 
 The main space tradeoff is that each generated `LinkEntry` has one `Range`

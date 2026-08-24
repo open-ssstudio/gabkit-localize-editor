@@ -206,10 +206,10 @@ array for every project link type. Consumers request one target type directly
 without retrieving a source entry or loading JSON:
 
 ```csharp
-ReadOnlySpan<string> keywords =
+ReadOnlySpan<int> keywords =
     LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
 
-ReadOnlySpan<string> linkedItems =
+ReadOnlySpan<int> linkedItems =
     LokateLinks.GetItemTargets(LinkType.Item, 1001);
 ```
 
@@ -217,9 +217,12 @@ The generated lookup uses enum and integer switches to find a private
 `LinkEntry`, then slices the requested type-specific target array through its
 generated `Range`. The span slice does not copy or allocate. Sources whose IDs
 do not fit a C# `int` are skipped with a validation warning; valid sources
-still generate normally. Target IDs remain strings, allowing project-defined
-nonnumeric keys. C# arrays cannot be `const`, so generated arrays are
-`private static readonly` and only read-only spans are exposed.
+still generate normally. Each target type uses `int[]` and `ReadOnlySpan<int>`
+when it has at least one target and every target ID fits a C# `int`; mixed,
+nonnumeric, out-of-range, and empty target types use strings and preserve their
+original IDs. C# arrays cannot be `const`, so generated arrays are `private
+static readonly` and only read-only spans are exposed. Regenerating can change
+a numeric-only accessor from `ReadOnlySpan<string>` to `ReadOnlySpan<int>`.
 
 ## Desktop App
 
