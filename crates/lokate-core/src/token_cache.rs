@@ -343,6 +343,7 @@ mod tests {
             StringEntry {
                 key: "hit".to_string(),
                 id: "1".to_string(),
+                is_dynamic: false,
                 values,
                 format: Some("Gain {0}".to_string()),
             },
@@ -351,6 +352,7 @@ mod tests {
             root: std::env::temp_dir(),
             languages: vec!["en".to_string(), "fr".to_string()],
             source_language: "en".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -366,6 +368,7 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
                     languages: vec!["en".to_string(), "fr".to_string()],
                     entries,
                     order: vec!["hit".to_string()],

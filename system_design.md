@@ -18,6 +18,13 @@ contracts, or syntax rules.
   letters and their combining marks; `symbol.txt` contains shared numbers,
   separators, punctuation, and symbols. Rich-text markup, controls, and format
   characters are excluded.
+- Generated `final/LokateDynamic.[AnalyzerName].additionalfile` is a derived,
+  versioned JSON aggregate of translator CSV rows whose optional `Dynamic`
+  column is true. All marked keys across all tables share this one artifact.
+  The workspace-wide `loc.json` `dynamicAnalyzer` setting defaults to
+  `Game.LocalizationGenerator`; legacy array-form files receive that default
+  without migration. Per-table analyzer fields are ignored. Lokate emits one
+  dynamic metadata file; it is never a canonical input.
 - `.lokate/history`, `.lokate/releases`, and `.lokate/ai` are tracked project
   metadata.
 - `.lokate/cache`, `.lokate/snapshots`, `.lokate/imports`, `.lokate/exports`,
@@ -32,7 +39,8 @@ contracts, or syntax rules.
 
 - `lokate-core`: pure workspace logic: loading, parsing, generation,
   validation, references, releases, history, cache keys, reusable indexes,
-  character sets, normalized link manifests, aggregate C# link.
+  character sets, normalized link manifests, aggregate C# link, and dynamic
+  localization schemas.
 - `lokate-ai`: provider-neutral prompt, structured-schema, and response shaping,
   plus the direct OpenAI Responses API transport. It should not own workspace
   mutation, authentication state, or UI policy.

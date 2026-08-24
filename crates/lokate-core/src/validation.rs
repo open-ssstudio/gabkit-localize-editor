@@ -1,4 +1,5 @@
 use crate::diagnostics::{Diagnostic, DiagnosticReport, Severity};
+use crate::dynamic_schema::build_dynamic_schema_report;
 use crate::glossary::{glossary_diagnostics, load_glossary};
 use crate::history::{ai_dir, source_text};
 use crate::link_csharp::build_link_csharp_report;
@@ -51,6 +52,9 @@ pub fn validate_workspace_with_reference_report(
     validate_syntax(workspace, &mut report, token_cache);
     validate_sprites(workspace, &mut report);
     validate_placeholders(workspace, &mut report, token_cache);
+    report
+        .diagnostics
+        .extend(build_dynamic_schema_report(workspace, token_cache).diagnostics);
     validate_references_from_report(refs, &mut report);
     let link_report = build_link_manifest_report(workspace, token_cache);
     let link_csharp_report = build_link_csharp_report(workspace, &link_report);
@@ -210,6 +214,18 @@ fn validate_placeholders(
     report: &mut DiagnosticReport,
     token_cache: &mut TextTokenCache,
 ) {
+    let dynamic_entries = workspace
+        .tables
+        .values()
+        .filter(|table| table.is_translator)
+        .flat_map(|table| {
+            table
+                .entries
+                .values()
+                .filter(|entry| entry.is_dynamic)
+                .map(|entry| (table.key.as_str(), entry.key.as_str()))
+        })
+        .collect::<BTreeSet<_>>();
     for table in workspace
         .tables
         .values()
@@ -253,13 +269,20 @@ fn validate_placeholders(
                     );
                 }
                 for extra in target_set.difference(&source_set) {
-                    report.push(
+                    let diagnostic = if dynamic_entries
+                        .contains(&(table.key.as_str(), entry.key.as_str()))
+                    {
+                        Diagnostic::error(
+                            "extra_placeholder",
+                            format!("Translation contains placeholder {{{extra}}} not present in source"),
+                        )
+                    } else {
                         Diagnostic::warning(
                             "extra_placeholder",
                             format!("Translation contains placeholder {{{extra}}} not present in source"),
                         )
-                        .at_entry(&table.key, &entry.key, Some(language)),
-                    );
+                    };
+                    report.push(diagnostic.at_entry(&table.key, &entry.key, Some(language)));
                 }
             }
         }

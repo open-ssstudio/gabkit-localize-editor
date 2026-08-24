@@ -13306,6 +13306,33 @@ main button.review-expand-toggle[aria-pressed='true']:hover:not(:disabled) {
   text-align: left;
 }
 
+.string-key-line {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.string-key-line > code {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dynamic-key-badge {
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--accent) 46%, var(--precision-divider));
+  border-radius: 999px;
+  background: var(--accent-soft);
+  padding: 2px 6px;
+  color: var(--text);
+  font-size: 9px;
+  font-weight: 680;
+  letter-spacing: .02em;
+  line-height: 1.3;
+}
+
 .string-row-shell.batch-selected > .row:not(.active) {
   border-bottom-color: color-mix(in srgb, var(--accent) 48%, var(--precision-divider));
   background: var(--selection-bg);
@@ -13334,6 +13361,71 @@ main button.review-expand-toggle[aria-pressed='true']:hover:not(:disabled) {
 
 .string-row-shell > .row.active :where(code, strong, span, small, em, b, mark) {
   color: var(--accent-contrast) !important;
+}
+
+.string-row-shell > .row.active .dynamic-key-badge {
+  border-color: color-mix(in srgb, var(--accent-contrast) 72%, transparent);
+  background: color-mix(in srgb, var(--accent-contrast) 18%, transparent);
+}
+
+.dynamic-localization-setting {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  border: 1px solid var(--precision-divider);
+  border-radius: 6px;
+  background: var(--field-bg);
+  padding: 9px 10px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.dynamic-localization-setting:hover:not(.read-only) {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--precision-divider));
+  background: var(--precision-hover);
+}
+
+.dynamic-localization-setting > input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.dynamic-localization-setting > span {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.dynamic-localization-setting strong {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.dynamic-localization-setting small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.dynamic-localization-setting em {
+  color: var(--muted);
+  font-size: 10px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.dynamic-localization-setting.read-only {
+  cursor: default;
+}
+
+.dynamic-localization-setting.read-only > input {
+  cursor: default;
 }
 
 .bulk-string-workspace {
@@ -13512,6 +13604,16 @@ main button.review-expand-toggle[aria-pressed='true']:hover:not(:disabled) {
   font-size: 10px;
 }
 
+.bulk-dynamic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bulk-dynamic-actions button {
+  flex: 1 1 140px;
+}
+
 @media (forced-colors: active) {
   .string-row-shell.batch-selected > .row {
     border-color: Highlight !important;
@@ -13521,6 +13623,11 @@ main button.review-expand-toggle[aria-pressed='true']:hover:not(:disabled) {
 
   .string-row-shell.batch-selected > .row :where(code, strong, span, small, em, b, mark) {
     color: HighlightText !important;
+  }
+
+  .dynamic-key-badge,
+  .dynamic-localization-setting {
+    border-color: CanvasText;
   }
 }
 

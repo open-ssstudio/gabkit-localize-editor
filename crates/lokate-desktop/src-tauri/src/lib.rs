@@ -13,12 +13,13 @@ use lokate_core::{
     import_package as core_import_package, import_preview as core_import_preview,
     init_history as core_init_history, inspect_lokate_gitignore, key_history as core_key_history,
     key_reference_report_from_report, list_ai_drafts as core_list_ai_drafts,
-    list_releases as core_list_releases, load_glossary as core_load_glossary,
+    list_releases as core_list_releases, load_glossary as core_load_glossary, parse_loc_document,
     preview_row_with_tokens as core_preview_row_with_tokens, read_content_index,
     read_history_state, read_release as core_read_release,
     reconcile_changes as core_reconcile_changes, reject_ai_draft as core_reject_ai_draft,
     release_diff as core_release_diff, resolve_value_with_tokens as core_resolve_value_with_tokens,
-    save_glossary as core_save_glossary, source_revision_for_entry,
+    save_glossary as core_save_glossary,
+    set_translator_rows_dynamic as core_set_translator_rows_dynamic, source_revision_for_entry,
     store_ai_draft as core_store_ai_draft, update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
     validate_workspace_with_reference_report as core_validate_workspace_with_reference_report,
@@ -211,6 +212,7 @@ struct UndoRowSnapshot {
     id: String,
     values: BTreeMap<String, String>,
     format: Option<String>,
+    is_dynamic: bool,
     is_translator: bool,
     order_index: usize,
 }
@@ -627,6 +629,7 @@ fn undo_row_snapshots_equal(
                 && left.id == right.id
                 && left.values == right.values
                 && left.format == right.format
+                && left.is_dynamic == right.is_dynamic
                 && left.is_translator == right.is_translator
                 && left.order_index == right.order_index
         }
@@ -903,6 +906,7 @@ fn undo_row_snapshot(
         id: entry.id.clone(),
         values: entry.values.clone(),
         format: entry.format.clone(),
+        is_dynamic: entry.is_dynamic,
         is_translator: table.is_translator,
         order_index: table
             .order
@@ -1073,6 +1077,7 @@ fn apply_undo_row_change(
             StringEntry {
                 key: replacement.key.clone(),
                 id: replacement.id.clone(),
+                is_dynamic: replacement.is_dynamic,
                 values: replacement.values.clone(),
                 format: replacement.format.clone(),
             },
@@ -1219,8 +1224,16 @@ fn add_metadata_deps(
     let Ok(bytes) = std::fs::read(root.join(metadata_path)) else {
         return;
     };
-    let Ok(items) = serde_json::from_slice::<Vec<FileMetadata>>(&bytes) else {
-        return;
+    let items = if metadata_path == "loc.json" {
+        let Ok(document) = parse_loc_document(&bytes) else {
+            return;
+        };
+        document.tables
+    } else {
+        let Ok(items) = serde_json::from_slice::<Vec<FileMetadata>>(&bytes) else {
+            return;
+        };
+        items
     };
     for item in items {
         if !item.path.trim().is_empty() {
@@ -2510,6 +2523,65 @@ fn update_translator_cell(
     )?;
     refresh_session(&state, &path, RefreshScope::Tables);
     Ok(result)
+}
+
+#[tauri::command]
+fn set_dynamic_keys(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+    keys: Vec<String>,
+    is_dynamic: bool,
+) -> Result<usize, String> {
+    let unique_keys = keys.into_iter().collect::<BTreeSet<_>>();
+    if unique_keys.is_empty() {
+        return Err("at least one key is required".to_string());
+    }
+    let mut ws = workspace_for_mutation(&state, &path)?;
+    let before = unique_keys
+        .iter()
+        .map(|key| require_undo_row_snapshot(&ws, &table, key))
+        .collect::<Result<Vec<_>, _>>()?;
+    let keys = unique_keys.into_iter().collect::<Vec<_>>();
+    core_set_translator_rows_dynamic(&mut ws, &table, &keys, is_dynamic)
+        .map_err(|err| err.to_string())?;
+    let after = keys
+        .iter()
+        .map(|key| require_undo_row_snapshot(&ws, &table, key))
+        .collect::<Result<Vec<_>, _>>()?;
+    let changed = before
+        .iter()
+        .zip(&after)
+        .filter(|(left, right)| !undo_row_snapshots_equal(Some(left), Some(right)))
+        .count();
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            if keys.len() == 1 {
+                format!(
+                    "{} dynamic localization for {}#{}",
+                    if is_dynamic { "Enable" } else { "Disable" },
+                    table,
+                    keys[0]
+                )
+            } else {
+                format!(
+                    "{} dynamic localization for {} keys",
+                    if is_dynamic { "Enable" } else { "Disable" },
+                    keys.len()
+                )
+            },
+            "dynamic_keys",
+            before
+                .into_iter()
+                .zip(after)
+                .map(|(before, after)| undo_row_change(Some(before), Some(after)))
+                .collect(),
+        ),
+    )?;
+    refresh_session(&state, &path, RefreshScope::Tables);
+    Ok(changed)
 }
 
 #[tauri::command]
@@ -3838,6 +3910,7 @@ pub fn run() {
             redo_last,
             generate_workspace,
             update_translator_cell,
+            set_dynamic_keys,
             update_format_row,
             create_translator_row,
             create_format_row,
@@ -3937,6 +4010,41 @@ mod starter_workspace_tests {
             "history/state.json"
         );
         assert!(warning.get("detail").is_none());
+    }
+
+    #[test]
+    fn cache_dependencies_include_tables_from_canonical_loc_envelope() {
+        let root = tempfile::tempdir().unwrap();
+        std::fs::write(
+            root.path().join("loc.json"),
+            br#"{
+                "dynamicAnalyzer":"Game.LocalizationGenerator",
+                "tables":[
+                    {"key":"ui","path":"translator/UI.csv"},
+                    {"key":"items","path":"format/Items.csv"}
+                ]
+            }"#,
+        )
+        .unwrap();
+        std::fs::write(
+            root.path().join("ref.json"),
+            br#"[{"key":"constants","path":"json/constants.json"}]"#,
+        )
+        .unwrap();
+
+        let dependencies = workspace_cache_dependencies(root.path())
+            .into_iter()
+            .map(|dependency| {
+                dependency
+                    .relative_path
+                    .to_string_lossy()
+                    .replace('\\', "/")
+            })
+            .collect::<BTreeSet<_>>();
+
+        assert!(dependencies.contains("translator/UI.csv"));
+        assert!(dependencies.contains("format/Items.csv"));
+        assert!(dependencies.contains("json/constants.json"));
     }
 }
 
@@ -4153,6 +4261,7 @@ mod undo_tests {
             root: PathBuf::new(),
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: lokate_core::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -4168,12 +4277,14 @@ mod undo_tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
                     languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
                     entries: BTreeMap::from([(
                         "alpha".to_string(),
                         StringEntry {
                             key: "alpha".to_string(),
                             id: "1".to_string(),
+                            is_dynamic: false,
                             values,
                             format: None,
                         },
@@ -4245,6 +4356,26 @@ mod undo_tests {
             }
             _ => panic!("expected compact row change"),
         }
+    }
+
+    #[test]
+    fn undo_row_change_restores_dynamic_state() {
+        let mut workspace = test_workspace();
+        let before = require_undo_row_snapshot(&workspace, "ui", "alpha").unwrap();
+        workspace
+            .table_mut("ui")
+            .unwrap()
+            .entries
+            .get_mut("alpha")
+            .unwrap()
+            .is_dynamic = true;
+        let after = require_undo_row_snapshot(&workspace, "ui", "alpha").unwrap();
+        assert!(!undo_row_snapshots_equal(Some(&before), Some(&after)));
+
+        apply_undo_row_change(&mut workspace, Some(&after), Some(&before)).unwrap();
+        assert!(!workspace.entry("ui", "alpha").unwrap().is_dynamic);
+        apply_undo_row_change(&mut workspace, Some(&before), Some(&after)).unwrap();
+        assert!(workspace.entry("ui", "alpha").unwrap().is_dynamic);
     }
 
     #[test]
