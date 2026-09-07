@@ -435,7 +435,10 @@ Style entries may define `color`, `style`, `size`, `start`, and `end`.
 - CSV files under `resource/` are loaded as resource tables.
 - JSON files are loaded through `ref.json`.
 - Sprite sheets can be discovered from project sprite data such as
-  `.tpsheet` files and their associated images.
+  TexturePacker `.tpsheet` files or sliced Unity `.png.meta` sidecars and their
+  associated images. Unity metadata wins when both formats describe the same
+  named sprite in the same PNG; unique entries from either format are kept.
+  Unity single-sprite textures (`spriteMode: 1`) are not cataloged.
 
 ## 9. Lokate Syntax v1
 

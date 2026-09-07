@@ -434,13 +434,21 @@ supported sprite metadata and associated image files, such as:
 ```text
 sprites/
 ├─ icon_keyword_spritesheet.png
-└─ icon_keyword_spritesheet.tpsheet
+├─ icon_keyword_spritesheet.tpsheet
+└─ icon_keyword_spritesheet.png.meta
 ```
+
+Lokate supports TexturePacker `.tpsheet` metadata and sliced Unity
+`.png.meta` texture metadata (`spriteMode: 2`). The Unity sidecar uses the PNG
+with the same name, such as `icon.png.meta` with `icon.png`. When both formats
+describe the same named sprite in the same image, the Unity rectangle is used;
+sprites present in only one format remain available. Unity single-sprite
+textures are not added to the sprite catalog.
 
 Use the repository example for a working sprite-sheet layout:
 
 ```text
-example/6p08/sprites/
+example/6p05/sprites/
 ```
 
 If the project has no sprites, the rest of the localization workflow still

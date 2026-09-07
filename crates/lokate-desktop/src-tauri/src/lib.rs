@@ -13,7 +13,8 @@ use lokate_core::{
     import_package as core_import_package, import_preview as core_import_preview,
     init_history as core_init_history, inspect_lokate_gitignore, key_history as core_key_history,
     key_reference_report_from_report, list_ai_drafts as core_list_ai_drafts,
-    list_releases as core_list_releases, load_glossary as core_load_glossary, parse_loc_document,
+    list_releases as core_list_releases, load_glossary as core_load_glossary,
+    load_sprite_catalog as core_load_sprite_catalog, parse_loc_document,
     preview_row_with_tokens as core_preview_row_with_tokens, read_content_index,
     read_history_state, read_release as core_read_release,
     reconcile_changes as core_reconcile_changes, reject_ai_draft as core_reject_ai_draft,
@@ -30,8 +31,8 @@ use lokate_core::{
     CreateTableRequest, CreateTableResult as CoreCreateTableResult, DiagnosticReport, ExportResult,
     FileMetadata, GenerateResult, Glossary, GlossaryTerm, HistoryInitResult, ImportResult,
     KeyHistory, KeyReferenceReport, LokateGitignoreWarning, PreviewResult, ReferenceReport,
-    ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary, StaleCell,
-    StaleReport, StringEntry, StyleEntry, TableSummary, TextTokenCache, Workspace,
+    ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary, SpriteEntry,
+    StaleCell, StaleReport, StringEntry, StyleEntry, TableSummary, TextTokenCache, Workspace,
     WorkspaceContentIndex, WorkspaceFingerprint,
 };
 use lokate_db::{LokateDb, RowWorkflow};
@@ -112,19 +113,6 @@ struct CompletionItem {
     label: String,
     value: String,
     preview: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-struct SpriteEntry {
-    name: String,
-    image_path: String,
-    sheet_path: String,
-    x: u32,
-    y: u32,
-    width: u32,
-    height: u32,
-    sheet_width: u32,
-    sheet_height: u32,
 }
 
 #[derive(Debug, Serialize)]
@@ -1821,36 +1809,23 @@ fn sprite_cache_dependencies(root: &Path) -> Vec<CacheDependency> {
     };
     for entry in entries.flatten() {
         let path = entry.path();
-        let Some(extension) = path.extension().and_then(|ext| ext.to_str()) else {
-            continue;
-        };
-        if extension != "tpsheet" && extension != "png" {
-            continue;
-        }
         let Some(file_name) = path.file_name().and_then(|file_name| file_name.to_str()) else {
             continue;
         };
+        let extension = path.extension().and_then(|ext| ext.to_str());
+        if extension != Some("tpsheet")
+            && extension != Some("png")
+            && !file_name.ends_with(".png.meta")
+        {
+            continue;
+        }
         add_optional_dep(&mut deps, format!("sprites/{file_name}"));
     }
     deps.into_values().collect()
 }
 
 fn build_sprite_catalog(root: &Path) -> Result<Vec<SpriteEntry>, String> {
-    let sprites_dir = root.join("sprites");
-    let mut sprites = Vec::new();
-    if !sprites_dir.exists() {
-        return Ok(sprites);
-    }
-    let entries = std::fs::read_dir(&sprites_dir).map_err(|err| err.to_string())?;
-    for entry in entries {
-        let sheet_path = entry.map_err(|err| err.to_string())?.path();
-        if sheet_path.extension().and_then(|ext| ext.to_str()) != Some("tpsheet") {
-            continue;
-        }
-        parse_tpsheet(root, &sheet_path, &mut sprites)?;
-    }
-    sprites.sort_by(|a, b| a.name.cmp(&b.name));
-    Ok(sprites)
+    core_load_sprite_catalog(root).map_err(|err| err.to_string())
 }
 
 fn normalize_workspace_root(path: &str) -> PathBuf {
@@ -4742,69 +4717,106 @@ fn csv_header_index(headers: &csv::StringRecord, names: &[&str]) -> Option<usize
         .position(|header| names.iter().any(|name| header.eq_ignore_ascii_case(name)))
 }
 
-fn parse_tpsheet(
-    root: &Path,
-    sheet_path: &Path,
-    sprites: &mut Vec<SpriteEntry>,
-) -> Result<(), String> {
-    let text = std::fs::read_to_string(sheet_path).map_err(|err| err.to_string())?;
-    let mut texture = None::<String>;
-    let mut sheet_width = 0u32;
-    let mut sheet_height = 0u32;
-    for line in text.lines().map(str::trim) {
-        if line.is_empty() || line.starts_with('#') {
-            continue;
-        }
-        if let Some(value) = line.strip_prefix(":texture=") {
-            texture = Some(value.trim().to_string());
-            continue;
-        }
-        if let Some(value) = line.strip_prefix(":size=") {
-            let mut parts = value.split('x');
-            sheet_width = parts.next().and_then(|item| item.parse().ok()).unwrap_or(0);
-            sheet_height = parts.next().and_then(|item| item.parse().ok()).unwrap_or(0);
-            continue;
-        }
-        if line.starts_with(':') {
-            continue;
-        }
-        let Some(texture) = texture.as_deref() else {
-            continue;
-        };
-        let fields = line.split(';').map(str::trim).collect::<Vec<_>>();
-        if fields.len() < 5 {
-            continue;
-        }
-        let Some(parent) = sheet_path.parent() else {
-            continue;
-        };
-        let image_path = parent.join(texture);
-        let image_path = image_path
-            .strip_prefix(root)
-            .unwrap_or(&image_path)
-            .to_string_lossy()
-            .replace('\\', "/");
-        let sheet_path = sheet_path
-            .strip_prefix(root)
-            .unwrap_or(sheet_path)
-            .to_string_lossy()
-            .replace('\\', "/");
-        sprites.push(SpriteEntry {
-            name: fields[0].to_string(),
-            image_path,
-            sheet_path,
-            x: fields[1].parse().unwrap_or(0),
-            y: fields[2].parse().unwrap_or(0),
-            width: fields[3].parse().unwrap_or(0),
-            height: fields[4].parse().unwrap_or(0),
-            sheet_width,
-            sheet_height,
-        });
-    }
-    Ok(())
-}
 mod codex_app_server;
 
 use codex_app_server::{
     AiModelDescriptor, ChatGptAccountStatus, ChatGptLoginStart, CodexAppServerState,
 };
+
+#[cfg(test)]
+mod sprite_catalog_tests {
+    use super::*;
+
+    #[test]
+    fn catalog_merges_sources_and_prefers_unity_metadata() {
+        let root = tempfile::tempdir().unwrap();
+        let sprites_dir = root.path().join("sprites");
+        std::fs::create_dir(&sprites_dir).unwrap();
+        std::fs::write(
+            sprites_dir.join("atlas.tpsheet"),
+            ":texture=atlas.png\n:size=32x32\nshared;1;2;3;4\nlegacy_only;2;3;4;5\n",
+        )
+        .unwrap();
+        std::fs::write(
+            sprites_dir.join("atlas.png.meta"),
+            r#"TextureImporter:
+  spriteMode: 2
+  spriteSheet:
+    sprites:
+    - serializedVersion: 2
+      name: shared
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 8
+        width: 9
+        height: 10
+    - serializedVersion: 2
+      name: unity_only
+      rect:
+        x: 11
+        y: 12
+        width: 13
+        height: 14
+"#,
+        )
+        .unwrap();
+        std::fs::write(sprites_dir.join("atlas.png"), png_header(64, 48)).unwrap();
+
+        let catalog = build_sprite_catalog(root.path()).unwrap();
+
+        assert_eq!(
+            catalog
+                .iter()
+                .map(|entry| entry.name.as_str())
+                .collect::<Vec<_>>(),
+            vec!["legacy_only", "shared", "unity_only"]
+        );
+        let shared = catalog.iter().find(|entry| entry.name == "shared").unwrap();
+        assert_eq!(
+            (shared.x, shared.y, shared.width, shared.height),
+            (7, 8, 9, 10)
+        );
+        assert_eq!((shared.sheet_width, shared.sheet_height), (64, 48));
+        assert_eq!(shared.image_path, "sprites/atlas.png");
+        assert_eq!(shared.sheet_path, "sprites/atlas.png.meta");
+    }
+
+    #[test]
+    fn cache_dependencies_include_unity_meta_sidecars() {
+        let root = tempfile::tempdir().unwrap();
+        let sprites_dir = root.path().join("sprites");
+        std::fs::create_dir(&sprites_dir).unwrap();
+        std::fs::write(sprites_dir.join("atlas.png.meta"), "TextureImporter:\n").unwrap();
+
+        let dependencies = sprite_cache_dependencies(root.path());
+        let dependency_paths = dependencies
+            .iter()
+            .map(|dependency| {
+                dependency
+                    .relative_path
+                    .to_string_lossy()
+                    .replace('\\', "/")
+            })
+            .collect::<Vec<_>>();
+        let before = fingerprint_files(root.path(), dependencies.clone()).unwrap();
+        std::fs::write(
+            sprites_dir.join("atlas.png.meta"),
+            "TextureImporter:\n  spriteMode: 2\n",
+        )
+        .unwrap();
+        let after = fingerprint_files(root.path(), dependencies).unwrap();
+
+        assert_eq!(dependency_paths, vec!["sprites/atlas.png.meta"]);
+        assert_ne!(before.hash, after.hash);
+    }
+
+    fn png_header(width: u32, height: u32) -> Vec<u8> {
+        let mut bytes = vec![
+            0x89, b'P', b'N', b'G', 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, b'I', b'H', b'D', b'R',
+        ];
+        bytes.extend_from_slice(&width.to_be_bytes());
+        bytes.extend_from_slice(&height.to_be_bytes());
+        bytes
+    }
+}
