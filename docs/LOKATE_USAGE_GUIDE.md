@@ -174,6 +174,9 @@ Key,Id,English(en),Vietnamese (Vietnam)(vi-VN)
 - Language columns should match `language.json`.
 - An optional `Dynamic` column marks individual keys for generated dynamic
   metadata. `true` marks a key; missing, blank, or `false` values do not.
+- An optional `IsLink` column controls rows in tables configured as `linkable`.
+  Missing or blank values inherit the table default (`true`); explicit `false`
+  keeps the row out of generated link JSON and C# data.
 - Missing language columns produce warnings.
 - `{item}` and `{keyword}` are named placeholders. Translated text should
   preserve the same placeholder names, although their order may change.
@@ -290,6 +293,13 @@ artifact for the entire workspace.
 
 `linkable.type` is the project-defined target category. A resolved target always
 uses its CSV row `Key`; the `Id` column does not affect normalized links.
+
+Every row in a linkable translator table is included by default. To exclude one
+row without removing its localization, add `IsLink` after the language and
+optional `Dynamic` columns and set that row to `false`. In the Strings
+inspector, developers can edit Dynamic and Link target state for one row or a
+multi-selection; a dash means the selection contains mixed values. These
+properties save immediately and each multi-row change is one Undo action.
 
 `linkSource.type` is the project-defined source category. Lokate takes the first
 contiguous ASCII number from each format-row key as the source ID. For example,
@@ -528,7 +538,8 @@ Editor is the main translation workspace:
 
 1. Select a translator table in the left pane.
 2. Search or select a row in the center pane.
-3. Select a language using the language buttons.
+3. Each newly opened table starts on English. Use the **Language** selector to
+   work in another language while that table remains active.
 4. Edit the value in the Inspector.
 5. Review **Rendered**, format arguments, styles, and diagnostics.
 6. Choose **Save translation**.

@@ -156,6 +156,9 @@ pub fn build_link_manifest_report(
                     );
                     continue;
                 };
+                if !target_entry.is_link.unwrap_or(true) {
+                    continue;
+                }
                 let target_id = target_entry.key.trim();
                 if target_id.is_empty() {
                     report.diagnostics.push(
@@ -747,9 +750,13 @@ mod tests {
             .iter()
             .find(|entry| entry.source.id == "1002")
             .unwrap();
-        assert!(item_1002.targets.contains(&LinkElement {
+        assert!(!item_1002.targets.contains(&LinkElement {
             element_type: "keyword".to_string(),
             id: "106".to_string(),
+        }));
+        assert!(item_1002.targets.contains(&LinkElement {
+            element_type: "item".to_string(),
+            id: "1012".to_string(),
         }));
     }
 
@@ -869,6 +876,53 @@ mod tests {
         assert_eq!(first_numeric_segment("shared_des"), None);
     }
 
+    #[test]
+    fn opted_out_targets_are_absent_from_manifests_and_csharp() {
+        let mut workspace = link_workspace();
+        workspace
+            .tables
+            .get_mut("item")
+            .unwrap()
+            .entries
+            .get_mut("1002")
+            .unwrap()
+            .is_link = Some(false);
+        workspace
+            .tables
+            .get_mut("buff")
+            .unwrap()
+            .entries
+            .get_mut("201")
+            .unwrap()
+            .is_link = Some(false);
+        let mut token_cache = TextTokenCache::from_workspace(&workspace);
+
+        let report = build_link_manifest_report(&workspace, &mut token_cache);
+        let manifest = report.artifacts[0].manifest.as_ref().unwrap();
+        let source = manifest
+            .entries
+            .iter()
+            .find(|entry| entry.source.id == "1001")
+            .unwrap();
+        assert!(source.targets.is_empty());
+        assert!(!report
+            .diagnostics
+            .iter()
+            .any(|diagnostic| diagnostic.code == "unresolved_link_target"));
+
+        let csharp = crate::build_link_csharp_report(&workspace, &report);
+        let generated = String::from_utf8(
+            csharp
+                .artifact
+                .unwrap()
+                .bytes
+                .expect("valid filtered report should generate C#"),
+        )
+        .unwrap();
+        assert!(!generated.contains("BuffTargets"));
+        assert!(!generated.contains("201"));
+    }
+
     fn link_workspace() -> Workspace {
         let locs = vec![
             metadata(
@@ -932,6 +986,7 @@ mod tests {
                 stylize: false,
                 style: None,
                 has_dynamic_column: false,
+                has_is_link_column: false,
                 languages: Vec::new(),
                 entries: format_entries,
                 order: vec![
@@ -993,6 +1048,7 @@ mod tests {
                         key: (*entry_key).to_string(),
                         id: String::new(),
                         is_dynamic: false,
+                        is_link: None,
                         values: BTreeMap::new(),
                         format: None,
                     },
@@ -1009,6 +1065,7 @@ mod tests {
             stylize: false,
             style: None,
             has_dynamic_column: false,
+            has_is_link_column: false,
             languages: Vec::new(),
             entries,
             order: keys.iter().map(|key| (*key).to_string()).collect(),
@@ -1020,6 +1077,7 @@ mod tests {
             key: key.to_string(),
             id: String::new(),
             is_dynamic: false,
+            is_link: None,
             values: BTreeMap::new(),
             format: Some(format.to_string()),
         }

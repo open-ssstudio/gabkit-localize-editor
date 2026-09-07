@@ -15,6 +15,8 @@
     jsonCompletionOptions as buildJsonCompletionOptions
   } from './lib/utils/jsonCompletion.js'
   import { findJsonPathPosition, findJsonSearchMatches, jsonSyntaxParts, lineAtOffset, parseJsonText, prettyJson } from './lib/utils/jsonEditor.js'
+  import { booleanSelectionState } from './lib/utils/entryProperties.js'
+  import { defaultTableLanguage } from './lib/utils/tableLanguage.js'
   import { virtualWindow } from './lib/utils/virtualList.js'
 
   const JSON_EDITOR_LINE_HEIGHT = 19.8
@@ -124,7 +126,6 @@
   let tables = []
   let selectedTable = ''
   let selectedLanguage = ''
-  let preferredLanguage = ''
   let renderLanguage = ''
   let composerRenderLanguage = ''
   let rows = []
@@ -439,7 +440,12 @@
   $: filteredRows = fuzzyFilter(filterEligibleRowSearchItems, query, 400)
   $: selectedStringRows = rows.filter((row) => selectedStringRowIds[row.key])
   $: selectedStringRowCount = selectedStringRows.length
-  $: selectedDynamicStringRowCount = selectedStringRows.filter((row) => row.is_dynamic).length
+  $: selectedDynamicState = booleanSelectionState(selectedStringRows, 'is_dynamic')
+  $: selectedLinkState = booleanSelectionState(selectedStringRows, 'is_link')
+  $: selectedDynamicStringRowCount = selectedDynamicState.enabled
+  $: selectedLinkStringRowCount = selectedLinkState.enabled
+  $: selectedDynamicStringRowsMixed = selectedDynamicState.mixed
+  $: selectedLinkStringRowsMixed = selectedLinkState.mixed
   $: multiStringSelectionActive = tab === 'editor' && selectedStringRowCount >= 2
   $: visibleSelectedStringCount = tab === 'editor'
     ? filteredRows.filter((row) => selectedStringRowIds[row.key]).length
@@ -1319,7 +1325,7 @@
       selectedTable = selectableTablesForTab(tab).find(Boolean)?.key || tables[0]?.key || ''
     }
     const active = tables.find((table) => table.key === selectedTable)
-    selectedLanguage = active?.languages?.includes(selectedLanguage) ? selectedLanguage : preferredTableLanguage(active)
+    selectedLanguage = active?.languages?.includes(selectedLanguage) ? selectedLanguage : tableDefaultLanguage(active)
     renderLanguage = active?.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
     styleDirty = false
     styleVersion += 1
@@ -1461,8 +1467,7 @@
     selectedTable = firstTable?.key || ''
     selectedLanguage = initialSelection.language && firstTable?.languages?.includes(initialSelection.language)
       ? initialSelection.language
-      : preferredTableLanguage(firstTable) || state.source_language || ''
-    preferredLanguage = selectedLanguage
+      : tableDefaultLanguage(firstTable) || state.source_language || ''
     renderLanguage = selectedLanguage || state.source_language || ''
     await loadRows({ selectionKey: initialSelection.key || '' })
     await loadAppSettings()
@@ -2224,7 +2229,7 @@
     if (!visible.some((table) => table.key === selectedTable)) {
       const first = visible[0]
       selectedTable = first?.key || ''
-      selectedLanguage = preferredTableLanguage(first)
+      selectedLanguage = tableDefaultLanguage(first)
       renderLanguage = first?.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
       selectedRow = null
       rows = []
@@ -2246,7 +2251,7 @@
   async function chooseTable(table, options = {}) {
     selectedTable = table.key
     tableBrowserOpen = false
-    selectedLanguage = preferredTableLanguage(table)
+    selectedLanguage = tableDefaultLanguage(table)
     renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
     rows = []
     rowsTable = selectedTable
@@ -2254,11 +2259,8 @@
     if (options.record !== false) recordNavigationHistory(currentNavigationLocation())
   }
 
-  function preferredTableLanguage(table) {
-    if (!table) return preferredLanguage || selectedLanguage || state?.source_language || ''
-    if (preferredLanguage && table.languages?.includes(preferredLanguage)) return preferredLanguage
-    if (selectedLanguage && table.languages?.includes(selectedLanguage)) return selectedLanguage
-    return table.languages?.find((language) => language !== state?.source_language) || table.languages?.[0] || state?.source_language || ''
+  function tableDefaultLanguage(table) {
+    return defaultTableLanguage(table?.languages, state?.source_language)
   }
 
   function metadataPathKey(value) {
@@ -2519,8 +2521,7 @@
     selectedTable = table.key
     selectedLanguage = location.language && table.languages?.includes(location.language)
       ? location.language
-      : preferredTableLanguage(table)
-    preferredLanguage = selectedLanguage
+      : tableDefaultLanguage(table)
     renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
     rows = await invoke('list_rows', {
       path: workspace,
@@ -3322,7 +3323,7 @@
         description: table.path || table.output || '',
         keywords: `${table.output || ''} ${table.is_format ? 'format' : 'translator'}`,
         disabled: !workspace,
-        run: () => openNavigationLocation({ table: table.key, language: preferredTableLanguage(table) }, true)
+        run: () => openNavigationLocation({ table: table.key, language: tableDefaultLanguage(table) }, true)
       }))
   }
 
@@ -3717,7 +3718,6 @@
 
   async function setSelectedLanguage(language) {
     selectedLanguage = language
-    preferredLanguage = language
     renderLanguage = language
     await loadRows({ keepSelection: true })
   }
@@ -3838,6 +3838,56 @@
 
   async function setSelectedRowsDynamic(isDynamic) {
     await updateDynamicKeys(selectedStringRows.map((row) => row.key), isDynamic)
+  }
+
+  async function updateLinkKeys(keys, isLink) {
+    const uniqueKeys = [...new Set((keys || []).filter(Boolean))]
+    if (!workspace || !selectedTable || !activeTable?.is_linkable || !uniqueKeys.length || !canEditStructure || busy) return false
+    let succeeded = false
+    await run(async () => {
+      const changed = await invoke('set_link_keys', {
+        path: workspace,
+        table: selectedTable,
+        keys: uniqueKeys,
+        isLink
+      })
+      await loadRows({ keepSelection: true, selectionKey: selectedRow?.key || '' })
+      await refreshUndoState()
+      const action = isLink ? 'Included' : 'Excluded'
+      log = changed
+        ? `${action} ${changed} key${changed === 1 ? '' : 's'} ${isLink ? 'as' : 'from'} generated link targets.`
+        : `${uniqueKeys.length === 1 ? 'This key is' : 'These keys are'} already ${isLink ? 'included' : 'excluded'}.`
+      succeeded = true
+    })
+    return succeeded
+  }
+
+  async function setSelectedRowLink(event) {
+    const checkbox = event.currentTarget
+    const key = selectedRow?.key
+    const nextValue = checkbox.checked
+    if (!key || !activeTable?.is_linkable || !canEditStructure || busy) {
+      checkbox.checked = !!selectedRow?.is_link
+      return
+    }
+    await updateLinkKeys([key], nextValue)
+    checkbox.checked = !!selectedRow?.is_link
+  }
+
+  async function setSelectedRowsDynamicFromCheckbox(event) {
+    const checkbox = event.currentTarget
+    const nextValue = selectedDynamicState.nextValue
+    checkbox.indeterminate = false
+    checkbox.checked = nextValue
+    await setSelectedRowsDynamic(nextValue)
+  }
+
+  async function setSelectedRowsLinkFromCheckbox(event) {
+    const checkbox = event.currentTarget
+    const nextValue = selectedLinkState.nextValue
+    checkbox.indeterminate = false
+    checkbox.checked = nextValue
+    await updateLinkKeys(selectedStringRows.map((row) => row.key), nextValue)
   }
 
   async function saveWorkflow() {
@@ -5468,8 +5518,7 @@
     createTableQuery = table.key
     createTablePickerOpen = false
     createTableIndex = 0
-    selectedLanguage = preferredTableLanguage(table)
-    preferredLanguage = selectedLanguage
+    selectedLanguage = tableDefaultLanguage(table)
     renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
     composerRenderLanguage = table.languages?.includes(composerRenderLanguage) ? composerRenderLanguage : selectedLanguage
     selectedRow = null
@@ -8922,6 +8971,49 @@
               </dl>
             </section>
 
+            <section class="bulk-entry-properties" aria-labelledby="bulk-entry-properties-title">
+              <div class="bulk-section-heading">
+                <div>
+                  <h3 id="bulk-entry-properties-title">Entry properties</h3>
+                  <p>Apply canonical row settings to the entire selection. Changes save immediately.</p>
+                </div>
+              </div>
+              <div class="entry-property-list">
+                <label class="entry-property-row" class:read-only={!canEditStructure}>
+                  <input
+                    type="checkbox"
+                    checked={selectedDynamicStringRowCount === selectedStringRowCount}
+                    use:setIndeterminate={selectedDynamicStringRowsMixed}
+                    aria-checked={selectedDynamicStringRowsMixed ? 'mixed' : selectedDynamicStringRowCount === selectedStringRowCount ? 'true' : 'false'}
+                    disabled={!canEditStructure || busy}
+                    on:change={setSelectedRowsDynamicFromCheckbox}
+                  />
+                  <span>
+                    <strong>Dynamic</strong>
+                    <small>Include selected keys in generated dynamic metadata.</small>
+                  </span>
+                  <em>{selectedDynamicStringRowCount}/{selectedStringRowCount}</em>
+                </label>
+                {#if activeTable?.is_linkable}
+                  <label class="entry-property-row" class:read-only={!canEditStructure}>
+                    <input
+                      type="checkbox"
+                      checked={selectedLinkStringRowCount === selectedStringRowCount}
+                      use:setIndeterminate={selectedLinkStringRowsMixed}
+                      aria-checked={selectedLinkStringRowsMixed ? 'mixed' : selectedLinkStringRowCount === selectedStringRowCount ? 'true' : 'false'}
+                      disabled={!canEditStructure || busy}
+                      on:change={setSelectedRowsLinkFromCheckbox}
+                    />
+                    <span>
+                      <strong>Link target</strong>
+                      <small>Allow generated relationship data to reference selected keys.</small>
+                    </span>
+                    <em>{selectedLinkStringRowCount}/{selectedStringRowCount}</em>
+                  </label>
+                {/if}
+              </div>
+            </section>
+
             <section class="bulk-ai-workspace" aria-labelledby="bulk-ai-title">
               <div class="bulk-section-heading">
                 <div>
@@ -8972,20 +9064,6 @@
               {/if}
             </section>
 
-            <section class="bulk-dynamic-workspace" aria-labelledby="bulk-dynamic-title">
-              <div class="bulk-section-heading">
-                <div>
-                  <h3 id="bulk-dynamic-title">Dynamic localization</h3>
-                  <p>Include selected keys in the single generated dynamic metadata file.</p>
-                </div>
-                <span>{selectedDynamicStringRowCount}/{selectedStringRowCount} marked</span>
-              </div>
-              <div class="bulk-dynamic-actions">
-                <button on:click={() => setSelectedRowsDynamic(true)} disabled={!canEditStructure || busy || selectedDynamicStringRowCount === selectedStringRowCount}>Mark dynamic</button>
-                <button on:click={() => setSelectedRowsDynamic(false)} disabled={!canEditStructure || busy || selectedDynamicStringRowCount === 0}>Unmark dynamic</button>
-              </div>
-            </section>
-
             <section class="bulk-selected-rows" aria-labelledby="bulk-selected-rows-title">
               <div class="bulk-section-heading">
                 <div>
@@ -9030,19 +9108,42 @@
             {/if}
           </div>
           {#if !isFormatTable}
-            <label class="dynamic-localization-setting" class:read-only={!canEditStructure}>
-              <input
-                type="checkbox"
-                checked={!!selectedRow.is_dynamic}
-                disabled={!canEditStructure || busy}
-                on:change={setSelectedRowDynamic}
-              />
-              <span>
-                <strong>Dynamic localization</strong>
-                <small>Include this key in the single generated dynamic metadata file.</small>
-              </span>
-              <em>{selectedRow.is_dynamic ? 'Marked' : 'Not marked'}</em>
-            </label>
+            <section class="entry-properties-panel" aria-labelledby="entry-properties-title">
+              <div class="entry-properties-heading">
+                <strong id="entry-properties-title">Entry properties</strong>
+                <small>Saved immediately</small>
+              </div>
+              <div class="entry-property-list">
+                <label class="entry-property-row" class:read-only={!canEditStructure}>
+                  <input
+                    type="checkbox"
+                    checked={!!selectedRow.is_dynamic}
+                    disabled={!canEditStructure || busy}
+                    on:change={setSelectedRowDynamic}
+                  />
+                  <span>
+                    <strong>Dynamic</strong>
+                    <small>Include this key in generated dynamic metadata.</small>
+                  </span>
+                  <em>{selectedRow.is_dynamic ? 'On' : 'Off'}</em>
+                </label>
+                {#if activeTable?.is_linkable}
+                  <label class="entry-property-row" class:read-only={!canEditStructure}>
+                    <input
+                      type="checkbox"
+                      checked={!!selectedRow.is_link}
+                      disabled={!canEditStructure || busy}
+                      on:change={setSelectedRowLink}
+                    />
+                    <span>
+                      <strong>Link target</strong>
+                      <small>Allow generated relationship data to reference this key.</small>
+                    </span>
+                    <em>{selectedRow.is_link ? 'Linked' : 'Excluded'}</em>
+                  </label>
+                {/if}
+              </div>
+            </section>
           {/if}
           {#if isFormatTable}
             <details class="inspector-details compact-details">

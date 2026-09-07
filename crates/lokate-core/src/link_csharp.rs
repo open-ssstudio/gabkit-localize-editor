@@ -643,7 +643,7 @@ mod tests {
         assert!(text.contains(
             "public static ReadOnlySpan<int> GetKeywordTargets(LinkType sourceType, int sourceId)"
         ));
-        assert!(text.contains("            106,"));
+        assert!(!text.contains("            106,"));
         assert!(text.contains("private readonly struct LinkEntry"));
         assert!(text.contains("KeywordTargets.AsSpan()[Sources[sourceIndex].KeywordTargets]"));
     }

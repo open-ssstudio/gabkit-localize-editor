@@ -45,6 +45,21 @@ A translator entry becomes a target provider by declaring `linkable`:
 `type` is the normalized link type. Lokate always uses the referenced CSV row
 key as the target ID; the row's `Id` column is not part of link identity.
 
+All rows exposed by a linkable alias are targets by default. A translator CSV
+may add an optional `IsLink` column for per-row exceptions:
+
+```csv
+Key,Id,English(en),IsLink
+106,,Water,false
+107,,Fire,
+```
+
+Missing and blank values inherit linked status. Case-insensitive `true`
+explicitly includes a row, while `false` excludes it from generated target
+lists. Invalid values produce a warning and inherit linked status so malformed
+project data cannot silently remove runtime links. The row remains available to
+ordinary localization and reference resolution.
+
 ### Marking a format table as a source
 
 A non-translator entry becomes a source provider by declaring `linkSource`:
@@ -85,6 +100,11 @@ link generation.
 Generate scans the configured non-translator format tables in `loc.json`.
 For each row that resolves to a source ID, Lokate collects direct references
 to linkable aliases.
+
+After a referenced target resolves, Lokate checks its effective `IsLink` state.
+An opted-out target contributes no edge and no unresolved-target diagnostic;
+the owning source still remains in the manifest when its target list becomes
+empty.
 
 A reference is direct when it appears in:
 

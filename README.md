@@ -164,6 +164,19 @@ Targets always use the referenced CSV row key. Sources use the first contiguous
 number in each format-row key, so name, description, and variant rows that share
 that number contribute to one source.
 
+Every row in a `linkable` translator table is a target by default. Add the
+optional `IsLink` column when one row must remain localizable but stay out of
+generated relationship data. Missing or blank values inherit linked status;
+only an explicit `false` opts out:
+
+```csv
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),IsLink
+106,,Water,Nước,false
+```
+
+Opted-out rows remain in ordinary localization output but are absent from both
+`.link.json` target lists and `LokateLinks.g.cs` target arrays.
+
 ```json
 {
   "key": "ItemLocalize",

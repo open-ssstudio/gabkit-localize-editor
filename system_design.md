@@ -16,6 +16,10 @@ contracts, or syntax rules.
 - Normalized link targets always use referenced CSV row keys. Link sources use
   the first contiguous ASCII number in each format-row key, preserving the
   generated C# API's integer source lookup without per-table ID expressions.
+- Rows in a linkable translator table are relationship targets by default. An
+  optional translator CSV `IsLink` value overrides that inherited state per
+  row; explicit `false` removes the row from JSON and C# link targets without
+  removing it from localization output.
 - Generated `character-set/*.txt` files are derived Unicode glyph sets
   collected from resolved localization outputs. Per-language files contain
   letters and their combining marks; `symbol.txt` contains shared numbers,

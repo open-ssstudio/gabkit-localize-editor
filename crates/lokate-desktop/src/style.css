@@ -13368,26 +13368,71 @@ main button.review-expand-toggle[aria-pressed='true']:hover:not(:disabled) {
   background: color-mix(in srgb, var(--accent-contrast) 18%, transparent);
 }
 
-.dynamic-localization-setting {
+.entry-properties-panel {
+  display: grid;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border: 1px solid var(--precision-divider);
+  border-radius: 6px;
+  background: var(--field-bg);
+}
+
+.entry-properties-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--precision-divider);
+  padding: 7px 10px;
+}
+
+.entry-properties-heading > strong {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.entry-properties-heading > small {
+  color: var(--muted);
+  font-size: 9.5px;
+}
+
+.entry-property-list {
+  display: grid;
+  overflow: hidden;
+}
+
+.bulk-entry-properties .entry-property-list {
+  border: 1px solid var(--precision-divider);
+  border-radius: 6px;
+  background: var(--field-bg);
+}
+
+.entry-property-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
-  border: 1px solid var(--precision-divider);
-  border-radius: 6px;
-  background: var(--field-bg);
-  padding: 9px 10px;
+  min-height: 44px;
+  padding: 8px 10px;
   color: var(--text);
   cursor: pointer;
 }
 
-.dynamic-localization-setting:hover:not(.read-only) {
-  border-color: color-mix(in srgb, var(--accent) 48%, var(--precision-divider));
+.entry-property-row + .entry-property-row {
+  border-top: 1px solid var(--precision-divider);
+}
+
+.entry-property-row:hover:not(.read-only) {
   background: var(--precision-hover);
 }
 
-.dynamic-localization-setting > input {
+.entry-property-row:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.entry-property-row > input {
   width: 16px;
   height: 16px;
   margin: 0;
@@ -13395,36 +13440,37 @@ main button.review-expand-toggle[aria-pressed='true']:hover:not(:disabled) {
   cursor: pointer;
 }
 
-.dynamic-localization-setting > span {
+.entry-property-row > span {
   display: grid;
   min-width: 0;
   gap: 2px;
 }
 
-.dynamic-localization-setting strong {
+.entry-property-row strong {
   color: var(--text);
   font-size: 11px;
   font-weight: 650;
 }
 
-.dynamic-localization-setting small {
+.entry-property-row small {
   color: var(--muted);
   font-size: 10px;
   line-height: 1.4;
 }
 
-.dynamic-localization-setting em {
+.entry-property-row em {
   color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 10px;
   font-style: normal;
   white-space: nowrap;
 }
 
-.dynamic-localization-setting.read-only {
+.entry-property-row.read-only {
   cursor: default;
 }
 
-.dynamic-localization-setting.read-only > input {
+.entry-property-row.read-only > input {
   cursor: default;
 }
 
@@ -13604,16 +13650,6 @@ main button.review-expand-toggle[aria-pressed='true']:hover:not(:disabled) {
   font-size: 10px;
 }
 
-.bulk-dynamic-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.bulk-dynamic-actions button {
-  flex: 1 1 140px;
-}
-
 @media (forced-colors: active) {
   .string-row-shell.batch-selected > .row {
     border-color: Highlight !important;
@@ -13626,8 +13662,13 @@ main button.review-expand-toggle[aria-pressed='true']:hover:not(:disabled) {
   }
 
   .dynamic-key-badge,
-  .dynamic-localization-setting {
+  .entry-properties-panel,
+  .bulk-entry-properties .entry-property-list {
     border-color: CanvasText;
+  }
+
+  .entry-property-row:focus-within {
+    outline-color: Highlight;
   }
 }
 
