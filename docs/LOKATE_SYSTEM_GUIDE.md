@@ -555,6 +555,19 @@ Mark a translator alias as linkable:
 }
 ```
 
+Rows inherit link-target status from that table configuration. Use the optional
+canonical `IsLink` CSV column only for exceptions:
+
+```csv
+Key,Id,English(en),IsLink
+106,,Water,false
+```
+
+Blank or missing values remain linked. `false` omits the row from normalized
+JSON targets and the derived C# arrays while leaving localization generation
+unchanged. The desktop Strings inspector exposes the same state as single- and
+multi-selection checkboxes; mixed selections use an indeterminate dash.
+
 Mark a format table as a source:
 
 ```json
@@ -807,6 +820,7 @@ Check that:
 - It is configured or inferred as a link source.
 - Link-producing format-row keys contain the intended numeric source ID.
 - Referenced target aliases are configured as `linkable`.
+- Referenced target rows are not explicitly opted out with `IsLink=false`.
 - Validation has no blocking link errors.
 
 The expected companion name is `<localization-base>.link.json`.

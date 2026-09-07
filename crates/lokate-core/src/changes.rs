@@ -1431,6 +1431,7 @@ mod tests {
                     key: key.to_string(),
                     id: key.to_string(),
                     is_dynamic: false,
+                    is_link: None,
                     values: BTreeMap::from([
                         ("English(en)".to_string(), source.to_string()),
                         ("French(fr)".to_string(), target.to_string()),
@@ -1460,6 +1461,7 @@ mod tests {
                     stylize: false,
                     style: None,
                     has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
                     entries,
                     order,
@@ -1493,6 +1495,7 @@ mod tests {
                     stylize: false,
                     style: None,
                     has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: vec![],
                     entries: BTreeMap::from([(
                         "coins".to_string(),
@@ -1500,6 +1503,7 @@ mod tests {
                             key: "coins".to_string(),
                             id: String::new(),
                             is_dynamic: false,
+                            is_link: None,
                             values: BTreeMap::new(),
                             format: Some(value.to_string()),
                         },

@@ -19,7 +19,8 @@ use lokate_core::{
     reconcile_changes as core_reconcile_changes, reject_ai_draft as core_reject_ai_draft,
     release_diff as core_release_diff, resolve_value_with_tokens as core_resolve_value_with_tokens,
     save_glossary as core_save_glossary,
-    set_translator_rows_dynamic as core_set_translator_rows_dynamic, source_revision_for_entry,
+    set_translator_rows_dynamic as core_set_translator_rows_dynamic,
+    set_translator_rows_link as core_set_translator_rows_link, source_revision_for_entry,
     store_ai_draft as core_store_ai_draft, update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
     validate_workspace_with_reference_report as core_validate_workspace_with_reference_report,
@@ -213,6 +214,7 @@ struct UndoRowSnapshot {
     values: BTreeMap<String, String>,
     format: Option<String>,
     is_dynamic: bool,
+    is_link: Option<bool>,
     is_translator: bool,
     order_index: usize,
 }
@@ -630,6 +632,7 @@ fn undo_row_snapshots_equal(
                 && left.values == right.values
                 && left.format == right.format
                 && left.is_dynamic == right.is_dynamic
+                && left.is_link == right.is_link
                 && left.is_translator == right.is_translator
                 && left.order_index == right.order_index
         }
@@ -907,6 +910,7 @@ fn undo_row_snapshot(
         values: entry.values.clone(),
         format: entry.format.clone(),
         is_dynamic: entry.is_dynamic,
+        is_link: entry.is_link,
         is_translator: table.is_translator,
         order_index: table
             .order
@@ -1078,6 +1082,7 @@ fn apply_undo_row_change(
                 key: replacement.key.clone(),
                 id: replacement.id.clone(),
                 is_dynamic: replacement.is_dynamic,
+                is_link: replacement.is_link,
                 values: replacement.values.clone(),
                 format: replacement.format.clone(),
             },
@@ -2585,6 +2590,65 @@ fn set_dynamic_keys(
 }
 
 #[tauri::command]
+fn set_link_keys(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+    keys: Vec<String>,
+    is_link: bool,
+) -> Result<usize, String> {
+    let unique_keys = keys.into_iter().collect::<BTreeSet<_>>();
+    if unique_keys.is_empty() {
+        return Err("at least one key is required".to_string());
+    }
+    let mut ws = workspace_for_mutation(&state, &path)?;
+    let before = unique_keys
+        .iter()
+        .map(|key| require_undo_row_snapshot(&ws, &table, key))
+        .collect::<Result<Vec<_>, _>>()?;
+    let keys = unique_keys.into_iter().collect::<Vec<_>>();
+    core_set_translator_rows_link(&mut ws, &table, &keys, is_link)
+        .map_err(|err| err.to_string())?;
+    let after = keys
+        .iter()
+        .map(|key| require_undo_row_snapshot(&ws, &table, key))
+        .collect::<Result<Vec<_>, _>>()?;
+    let changed = before
+        .iter()
+        .zip(&after)
+        .filter(|(left, right)| !undo_row_snapshots_equal(Some(left), Some(right)))
+        .count();
+    record_undo_transaction(
+        &state,
+        &path,
+        undo_transaction(
+            if keys.len() == 1 {
+                format!(
+                    "{} link target for {}#{}",
+                    if is_link { "Enable" } else { "Disable" },
+                    table,
+                    keys[0]
+                )
+            } else {
+                format!(
+                    "{} link targets for {} keys",
+                    if is_link { "Enable" } else { "Disable" },
+                    keys.len()
+                )
+            },
+            "link_keys",
+            before
+                .into_iter()
+                .zip(after)
+                .map(|(before, after)| undo_row_change(Some(before), Some(after)))
+                .collect(),
+        ),
+    )?;
+    refresh_session(&state, &path, RefreshScope::Tables);
+    Ok(changed)
+}
+
+#[tauri::command]
 fn update_format_row(
     state: State<'_, WorkspaceSessionStore>,
     path: String,
@@ -3911,6 +3975,7 @@ pub fn run() {
             generate_workspace,
             update_translator_cell,
             set_dynamic_keys,
+            set_link_keys,
             update_format_row,
             create_translator_row,
             create_format_row,
@@ -4278,6 +4343,7 @@ mod undo_tests {
                     stylize: false,
                     style: None,
                     has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
                     entries: BTreeMap::from([(
                         "alpha".to_string(),
@@ -4285,6 +4351,7 @@ mod undo_tests {
                             key: "alpha".to_string(),
                             id: "1".to_string(),
                             is_dynamic: false,
+                            is_link: None,
                             values,
                             format: None,
                         },
@@ -4376,6 +4443,26 @@ mod undo_tests {
         assert!(!workspace.entry("ui", "alpha").unwrap().is_dynamic);
         apply_undo_row_change(&mut workspace, Some(&before), Some(&after)).unwrap();
         assert!(workspace.entry("ui", "alpha").unwrap().is_dynamic);
+    }
+
+    #[test]
+    fn undo_row_change_restores_inherited_link_override() {
+        let mut workspace = test_workspace();
+        let before = require_undo_row_snapshot(&workspace, "ui", "alpha").unwrap();
+        workspace
+            .table_mut("ui")
+            .unwrap()
+            .entries
+            .get_mut("alpha")
+            .unwrap()
+            .is_link = Some(false);
+        let after = require_undo_row_snapshot(&workspace, "ui", "alpha").unwrap();
+        assert!(!undo_row_snapshots_equal(Some(&before), Some(&after)));
+
+        apply_undo_row_change(&mut workspace, Some(&after), Some(&before)).unwrap();
+        assert_eq!(workspace.entry("ui", "alpha").unwrap().is_link, None);
+        apply_undo_row_change(&mut workspace, Some(&before), Some(&after)).unwrap();
+        assert_eq!(workspace.entry("ui", "alpha").unwrap().is_link, Some(false));
     }
 
     #[test]
