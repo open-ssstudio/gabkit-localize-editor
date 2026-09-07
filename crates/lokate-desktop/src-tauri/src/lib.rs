@@ -880,6 +880,58 @@ fn invalidate_workspace(store: &State<'_, WorkspaceSessionStore>, path: &str) {
     }
 }
 
+fn explicitly_refreshed_workspace_session(
+    store: &WorkspaceSessionStore,
+    path: &str,
+) -> Result<(PathBuf, WorkspaceSession), String> {
+    ensure_workspace_can_open(store, path)?;
+    let root = normalize_workspace_root(path);
+    if store
+        .external_csv_edits
+        .lock()
+        .map_err(|error| error.to_string())?
+        .contains_key(&root)
+    {
+        return Err("Finish the external CSV edit before refreshing this workspace.".to_string());
+    }
+    let dependency_snapshot = workspace_dependency_snapshot(&root)?;
+    let session = load_workspace_session(root.clone(), dependency_snapshot)?;
+    Ok((root, session))
+}
+
+fn refresh_workspace_inner(
+    store: &WorkspaceSessionStore,
+    path: &str,
+) -> Result<OpenWorkspaceResult, String> {
+    let (root, mut session) = explicitly_refreshed_workspace_session(store, path)?;
+    let result = workspace_result(&mut session)?;
+    store
+        .sessions
+        .lock()
+        .map_err(|error| error.to_string())?
+        .insert(root, session);
+    Ok(result)
+}
+
+fn refresh_table_inner(
+    store: &WorkspaceSessionStore,
+    path: &str,
+    table: &str,
+    target_language: Option<&str>,
+) -> Result<Vec<RowSummary>, String> {
+    let (root, session) = explicitly_refreshed_workspace_session(store, path)?;
+    let rows = session
+        .workspace
+        .list_rows(table, target_language)
+        .map_err(|error| error.to_string())?;
+    store
+        .sessions
+        .lock()
+        .map_err(|error| error.to_string())?
+        .insert(root, session);
+    Ok(rows)
+}
+
 fn undo_row_snapshot(
     workspace: &Workspace,
     table_key: &str,
@@ -1893,6 +1945,24 @@ fn open_workspace(
 ) -> Result<OpenWorkspaceResult, String> {
     ensure_workspace_can_open(&state, &path)?;
     with_workspace(&state, &path, workspace_result)
+}
+
+#[tauri::command]
+fn refresh_workspace(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+) -> Result<OpenWorkspaceResult, String> {
+    refresh_workspace_inner(&state, &path)
+}
+
+#[tauri::command]
+fn refresh_table(
+    state: State<'_, WorkspaceSessionStore>,
+    path: String,
+    table: String,
+    target_language: Option<String>,
+) -> Result<Vec<RowSummary>, String> {
+    refresh_table_inner(&state, &path, &table, target_language.as_deref())
 }
 
 #[tauri::command]
@@ -3924,6 +3994,8 @@ pub fn run() {
             create_table,
             create_workspace_gitignore,
             open_workspace,
+            refresh_workspace,
+            refresh_table,
             validate_workspace,
             list_rows,
             get_row,
@@ -4473,6 +4545,109 @@ mod undo_tests {
         assert_eq!(created_items[0].key.as_deref(), Some("new_key"));
         assert!(created_items[0].created);
         assert!(!created_items[0].deleted);
+    }
+}
+
+#[cfg(test)]
+mod refresh_tests {
+    use super::*;
+
+    fn write_workspace(root: &Path, target: &str) {
+        std::fs::write(
+            root.join("language.json"),
+            b"[\"English(en)\",\"French(fr)\"]",
+        )
+        .unwrap();
+        std::fs::write(
+            root.join("loc.json"),
+            b"[{\"key\":\"ui\",\"path\":\"ui.csv\",\"istranslator\":true}]",
+        )
+        .unwrap();
+        std::fs::write(root.join("ref.json"), b"[]").unwrap();
+        std::fs::write(root.join("style.json"), b"{}").unwrap();
+        std::fs::write(
+            root.join("ui.csv"),
+            format!("Key,Id,English(en),French(fr)\nhello,1,Hello,{target}\n"),
+        )
+        .unwrap();
+    }
+
+    #[test]
+    fn explicit_table_refresh_replaces_the_cached_session_and_keeps_undo_history() {
+        let root = tempfile::tempdir().unwrap();
+        write_workspace(root.path(), "Bonjour");
+        let store = WorkspaceSessionStore::default();
+        let path = root.path().display().to_string();
+        with_workspace(&store, &path, |_| Ok(())).unwrap();
+        let normalized = normalize_workspace_root(&path);
+        store
+            .undo_sessions
+            .lock()
+            .unwrap()
+            .insert(normalized.clone(), UndoSession::default());
+        write_workspace(root.path(), "Salut");
+
+        let rows = refresh_table_inner(&store, &path, "ui", Some("French(fr)")).unwrap();
+
+        assert_eq!(rows[0].target.as_deref(), Some("Salut"));
+        assert!(store
+            .undo_sessions
+            .lock()
+            .unwrap()
+            .contains_key(&normalized));
+        let refreshed = with_workspace(&store, &path, |session| {
+            session
+                .workspace
+                .get_row("ui", "hello")
+                .map_err(|error| error.to_string())
+        })
+        .unwrap();
+        assert_eq!(refreshed.values["French(fr)"], "Salut");
+    }
+
+    #[test]
+    fn explicit_workspace_refresh_returns_fresh_workspace_state() {
+        let root = tempfile::tempdir().unwrap();
+        write_workspace(root.path(), "Bonjour");
+        let store = WorkspaceSessionStore::default();
+        let path = root.path().display().to_string();
+        with_workspace(&store, &path, |_| Ok(())).unwrap();
+        std::fs::write(
+            root.path().join("style.json"),
+            b"{\"warning\":{\"color\":\"#ff0000\"}}",
+        )
+        .unwrap();
+
+        let result = refresh_workspace_inner(&store, &path).unwrap();
+
+        assert!(result.styles.contains_key("warning"));
+    }
+
+    #[test]
+    fn explicit_refresh_rejects_a_frozen_external_csv_session() {
+        let root = tempfile::tempdir().unwrap();
+        write_workspace(root.path(), "Bonjour");
+        let store = WorkspaceSessionStore::default();
+        let path = root.path().display().to_string();
+        with_workspace(&store, &path, |_| Ok(())).unwrap();
+        store.external_csv_edits.lock().unwrap().insert(
+            normalize_workspace_root(&path),
+            ExternalCsvEditSession {
+                table: "ui".to_string(),
+                relative_path: "ui.csv".to_string(),
+                file_name: "ui.csv".to_string(),
+            },
+        );
+
+        let error = refresh_workspace_inner(&store, &path)
+            .expect_err("a frozen workspace must reject explicit refresh");
+
+        assert!(error.contains("external CSV"));
+        assert!(store
+            .sessions
+            .lock()
+            .unwrap()
+            .contains_key(&normalize_workspace_root(&path)));
     }
 }
 

@@ -1023,17 +1023,23 @@ paths, sprites, styles, and recent workspaces.
 Lokate uses one left-side Focus Rail for the complete workflow:
 
 - **Overview** shows workspace readiness and the next recommended action.
-- **Strings** (or **Translate** in Translator mode) opens the string index and
-  translation editor.
+- **Translation** opens the string index and translation editor.
 - **Quality** lists validation issues and available quick fixes.
 - **Review** compares changed translations and prepares releases in Developer
   mode.
-- **Tools** expands to Formats, References, JSON data, Style data, and Sprites.
+- **Tools** expands to Translation, Formats, References, JSON data, Style data,
+  and Sprites. It stays in the state you choose when you click elsewhere or
+  open a tool; click **Tools** again or press `Escape` from within it to close it.
 - **Settings** stays anchored at the bottom of the rail.
 
 At desktop widths the rail shows icons and labels. It switches to an icon rail
 in smaller windows, and its manual collapsed state is remembered locally.
-Select **Table** in Strings to open the searchable table browser. Select
+The refresh button beside the workspace name reloads the selected table while
+you are in Translation or Formats. In every other view it reloads the complete
+workspace. Lokate asks before refresh would discard unsaved work, and the
+control is unavailable while a CSV is open for external editing.
+
+Select **Table** in Translation to open the searchable table browser. Select
 **Context** beside a string to reveal validation, style usage, AI drafts, and
 workflow details. Context docks at wide widths, overlays the editor at medium
 widths, and becomes a bottom sheet in narrow windows.
