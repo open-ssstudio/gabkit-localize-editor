@@ -217,10 +217,9 @@ fn serialize_link_csharp(
                 (start, end),
             );
         }
-        let integer_targets = !target_values.is_empty()
-            && target_values
-                .iter()
-                .all(|target| target.parse::<i32>().is_ok());
+        let integer_targets = target_values
+            .iter()
+            .all(|target| target.parse::<i32>().is_ok());
         if integer_targets {
             integer_target_types.insert(target_type.clone());
         }
@@ -455,11 +454,11 @@ mod tests {
         assert!(text.contains("internal Range KeywordTargets"));
         assert!(text.contains("private static readonly int[] BuffTargets"));
         assert!(text.contains("private static readonly int[] ItemTargets"));
-        assert!(text.contains("private static readonly string[] KeywordTargets"));
+        assert!(text.contains("private static readonly int[] KeywordTargets"));
         assert!(text.contains("            1002,"));
         assert!(text.contains("            201,"));
         assert!(text.contains(
-            "public static ReadOnlySpan<string> GetKeywordTargets(LinkType sourceType, int sourceId)"
+            "public static ReadOnlySpan<int> GetKeywordTargets(LinkType sourceType, int sourceId)"
         ));
         assert!(text.contains("KeywordTargets.AsSpan()[Sources[sourceIndex].KeywordTargets]"));
         assert!(text.contains("case LinkType.Keyword:"));
@@ -619,8 +618,17 @@ mod tests {
         assert!(text.contains("public static ReadOnlySpan<string> GetWideTargets"));
         assert!(text.contains("\"2147483648\""));
 
-        assert!(text.contains("private static readonly string[] EmptyTargets"));
-        assert!(text.contains("public static ReadOnlySpan<string> GetEmptyTargets"));
+        assert!(
+            text.contains("private static readonly int[] EmptyTargets =\n        {\n        };")
+        );
+        assert!(text.contains(concat!(
+            "public static ReadOnlySpan<int> GetEmptyTargets(LinkType sourceType, int sourceId)\n",
+            "        {\n",
+            "            int sourceIndex = GetSourceIndex(sourceType, sourceId);\n",
+            "            if (sourceIndex < 0)\n",
+            "            {\n",
+            "                return ReadOnlySpan<int>.Empty;"
+        )));
     }
 
     #[test]
