@@ -1,5 +1,6 @@
 <script>
   import Icon from './Icon.svelte'
+  import { nextManualDisclosureState } from '../utils/manualDisclosure.js'
 
   export let activeTab = 'home'
   export let role = 'developer'
@@ -13,12 +14,29 @@
   export let onToggleCollapse = () => {}
 
   const toolTabs = ['editor', 'formats', 'references', 'json', 'styles', 'sprites']
+  let toolsOpen = false
+  let toolsSummary = null
   $: toolsActive = toolTabs.includes(activeTab)
 
   function titleFor(label) {
     return label
   }
+
+  function toggleTools(event) {
+    event.preventDefault()
+    toolsOpen = nextManualDisclosureState(toolsOpen, 'toggle')
+  }
+
+  function handleToolsKeydown(event) {
+    if (event.key !== 'Escape' || !toolsOpen || !event.target?.closest?.('.rail-tools')) return
+    event.preventDefault()
+    event.stopPropagation()
+    toolsOpen = nextManualDisclosureState(toolsOpen, 'escape')
+    toolsSummary?.focus()
+  }
 </script>
+
+<svelte:window on:keydown={handleToolsKeydown} />
 
 <aside class="focus-rail" class:collapsed aria-label="Application navigation">
   <div class="rail-top">
@@ -44,8 +62,8 @@
       {#if reviewCount}<b>{reviewCount}</b>{/if}
     </button>
 
-    <details class="rail-tools" data-dropdown open={toolsActive && !collapsed}>
-      <summary class:active={toolsActive} aria-current={toolsActive ? 'page' : undefined} aria-label="Workspace tools" title={titleFor('Tools')}>
+    <details class="rail-tools" open={toolsOpen}>
+      <summary bind:this={toolsSummary} class:active={toolsActive} aria-current={toolsActive ? 'page' : undefined} aria-expanded={toolsOpen} aria-label="Workspace tools" title={titleFor('Tools')} on:click={toggleTools}>
         <Icon name="tools" />
         <span>Tools</span>
         <Icon name="chevron-down" size={13} />
@@ -121,7 +139,7 @@
     width: 100%;
     height: auto;
     min-height: 0;
-    overflow-y: auto;
+    overflow: visible;
     border: 0;
     background: transparent;
     margin: 0;

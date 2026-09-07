@@ -16,6 +16,7 @@
   } from './lib/utils/jsonCompletion.js'
   import { findJsonPathPosition, findJsonSearchMatches, jsonSyntaxParts, lineAtOffset, parseJsonText, prettyJson } from './lib/utils/jsonEditor.js'
   import { booleanSelectionState } from './lib/utils/entryProperties.js'
+  import { affectedRefreshDrafts, contextualRefreshTarget, refreshedSelection, workflowHasChanges } from './lib/utils/refreshContext.js'
   import { defaultTableLanguage } from './lib/utils/tableLanguage.js'
   import { virtualWindow } from './lib/utils/virtualList.js'
 
@@ -91,6 +92,12 @@
   let externalCsvEditError = ''
   let externalCsvDecisionOpen = false
   let externalCsvDecisionDialog = null
+  let refreshConfirmationOpen = false
+  let refreshConfirmationDialog = null
+  let refreshTrigger = null
+  let pendingRefreshTarget = null
+  let pendingRefreshDrafts = []
+  let refreshing = false
   let starterWorkspaceOpen = false
   let starterWorkspaceDialog = null
   let starterWorkspaceTrigger = null
@@ -152,6 +159,7 @@
   let status = 'Todo'
   let comment = ''
   let context = ''
+  let savedWorkflow = { status: 'Todo', comment: '', context: '' }
   let query = ''
   let tableQuery = ''
   let tableSearchInput = null
@@ -269,7 +277,6 @@
   let commandPaletteCompletionQuery = ''
   let commandPaletteCompletionTimer = null
   let commandPaletteCompletionToken = 0
-  let navTools = null
   let workspaceActions = null
   let leftWidth = 300
   let rightWidth = 430
@@ -419,6 +426,11 @@
     || draftId !== (selectedRow.id || '')
     || draftValue !== editableValue
   )
+  $: workflowDirty = !!selectedRow && workflowHasChanges(savedWorkflow, { status, comment, context })
+  $: refreshTarget = contextualRefreshTarget(tab, selectedTable)
+  $: refreshActionLabel = refreshTarget.scope === 'table'
+    ? `Refresh current table: ${refreshTarget.table}`
+    : 'Refresh workspace'
   $: sessionChangedStringRowIds = new Set(
     undoHistoryItems
       .filter((item) => item.state === 'undoable')
@@ -714,31 +726,33 @@
     ? 'aiOperation'
     : externalCsvDecisionOpen
       ? 'externalCsvDecision'
-    : starterWorkspaceOpen
-      ? 'starterWorkspace'
-    : newTableDialogOpen
-      ? 'newTable'
-    : contextMenu
-      ? 'contextMenu'
-      : commandPaletteOpen
-      ? 'commandPalette'
-      : quickFixModalOpen
-        ? 'quickFix'
-            : publishModalOpen
-              ? 'publish'
-              : aliasExpandOpen
-                  ? 'aliasExpand'
-                  : createTablePickerOpen
-                    ? 'createTablePicker'
-                    : sourceRefOpen
-                      ? 'sourceRef'
-                      : referenceKeyOpen
-                        ? 'referenceKey'
-                        : editorContextOpen
-                          ? 'editorContext'
-                          : creatingKey
-                            ? 'composer'
-                            : 'app'
+      : refreshConfirmationOpen
+        ? 'refreshConfirmation'
+        : starterWorkspaceOpen
+          ? 'starterWorkspace'
+          : newTableDialogOpen
+            ? 'newTable'
+            : contextMenu
+              ? 'contextMenu'
+              : commandPaletteOpen
+                ? 'commandPalette'
+                : quickFixModalOpen
+                  ? 'quickFix'
+                  : publishModalOpen
+                    ? 'publish'
+                    : aliasExpandOpen
+                      ? 'aliasExpand'
+                      : createTablePickerOpen
+                        ? 'createTablePicker'
+                        : sourceRefOpen
+                          ? 'sourceRef'
+                          : referenceKeyOpen
+                            ? 'referenceKey'
+                            : editorContextOpen
+                              ? 'editorContext'
+                              : creatingKey
+                                ? 'composer'
+                                : 'app'
   $: rowStyleUsages = collectStyleUsages(
     [selectedRow?.values?.[sourceLanguage], draftValue, preview?.output_value].filter(Boolean).join('\n')
   )
@@ -1494,6 +1508,147 @@
     await run(() => activateWorkspace(requestedPath))
   }
 
+  function refreshDirtyState() {
+    return {
+      rowDirty: selectedRowDirty,
+      workflowDirty,
+      jsonDirty,
+      styleDirty,
+      appSettingsDirty,
+      glossaryDirty,
+      gameContextDirty,
+      referenceAliasDirty
+    }
+  }
+
+  function refreshDraftDescription(drafts) {
+    if (drafts.length === 1) return drafts[0]
+    if (drafts.length === 2) return drafts.join(' and ')
+    return `${drafts.slice(0, -1).join(', ')}, and ${drafts.at(-1)}`
+  }
+
+  async function requestContextualRefresh(event) {
+    if (!workspace || busy || workspaceWritesLocked) return
+    refreshTrigger = event?.currentTarget || document.activeElement
+    const target = {
+      ...refreshTarget,
+      targetLanguage: selectedLanguage
+    }
+    const drafts = affectedRefreshDrafts(target.scope, refreshDirtyState())
+    if (drafts.length) {
+      pendingRefreshTarget = target
+      pendingRefreshDrafts = drafts
+      refreshConfirmationOpen = true
+      await tick()
+      refreshConfirmationDialog?.focus()
+      return
+    }
+    await performContextualRefresh(target)
+  }
+
+  async function closeRefreshConfirmation({ restoreFocus = true } = {}) {
+    if (refreshing) return
+    refreshConfirmationOpen = false
+    pendingRefreshTarget = null
+    pendingRefreshDrafts = []
+    await tick()
+    if (restoreFocus) refreshTrigger?.focus()
+  }
+
+  function handleRefreshConfirmationKeydown(event) {
+    if (event.key !== 'Tab' || !refreshConfirmationDialog) return
+    const focusable = [...refreshConfirmationDialog.querySelectorAll('button:not([disabled])')]
+      .filter((element) => element.offsetParent !== null)
+    if (!focusable.length) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
+
+  async function confirmContextualRefresh() {
+    const target = pendingRefreshTarget
+    if (!target) return
+    refreshConfirmationOpen = false
+    pendingRefreshTarget = null
+    pendingRefreshDrafts = []
+    await performContextualRefresh(target)
+  }
+
+  async function performContextualRefresh(target) {
+    if (!target || refreshing) return
+    refreshing = true
+    await run(async () => {
+      if (target.scope === 'table') {
+        await refreshCurrentTable(target)
+      } else {
+        await refreshCurrentWorkspace()
+      }
+    })
+    refreshing = false
+    await tick()
+    refreshTrigger?.focus()
+  }
+
+  async function refreshCurrentTable(target) {
+    const previousKey = selectedRow?.key || ''
+    const nextRows = await invoke('refresh_table', {
+      path: workspace,
+      table: target.table,
+      targetLanguage: target.targetLanguage || null
+    })
+    if (selectedTable !== target.table) return
+    rows = nextRows
+    rowsTable = target.table
+    reconcileStringRowSelection(nextRows)
+    invalidateCompletionItems()
+    const refreshedSelection = previousKey ? nextRows.find((row) => row.key === previousKey) : null
+    if (refreshedSelection) {
+      await chooseRow(refreshedSelection, { record: false })
+    } else {
+      clearStringRowInspection()
+    }
+    await refreshUndoState()
+    log = `Refreshed ${target.table}.`
+    await refreshValidationBadge(workspace)
+  }
+
+  async function refreshCurrentWorkspace() {
+    const previousSprite = selectedSpriteName
+    const previousStyle = selectedStyleName
+    const previousJsonKey = selectedJsonKey
+    const refreshed = await invoke('refresh_workspace', { path: workspace })
+    spriteEntries = []
+    spriteEntriesLoaded = false
+    spriteEntriesLoading = null
+    spriteCatalogVersion += 1
+    await applyRefreshedWorkspace(refreshed)
+    await loadAppSettings({ refreshProvider: false })
+    await loadAiKnowledge()
+    if (tab === 'sprites') {
+      await ensureSpriteCatalog()
+      selectedSpriteName = refreshedSelection(previousSprite, spriteEntries.map((sprite) => sprite.name))
+    }
+    if (tab === 'styles') {
+      selectedStyleName = refreshedSelection(previousStyle, Object.keys(state?.styles || {}))
+    }
+    if (tab === 'json' && previousJsonKey && !jsonFiles.some((file) => file.key === previousJsonKey)) {
+      if (jsonFiles.length) selectJsonFile(jsonFiles[0])
+      else {
+        selectedJsonKey = ''
+        jsonDraft = null
+        jsonTextDraft = ''
+      }
+    }
+    log = 'Refreshed workspace.'
+    await refreshValidationBadge(workspace)
+  }
+
   async function chooseWorkspace() {
     if (workspaceWritesLocked) {
       log = 'Close the external CSV and reload it before switching workspaces.'
@@ -2174,6 +2329,7 @@
     status = workflow.status
     comment = workflow.comment
     context = workflow.context
+    savedWorkflow = { status, comment, context }
     preview = inspected.preview
     rowRefs = inspected.refs
     referenceFocus = { table: selectedTable, key: selectedRow.key }
@@ -2240,12 +2396,8 @@
   }
 
   async function openToolTab(nextTab) {
-    try {
-      if (nextTab === 'references') await analyzeRefs()
-      else await switchTab(nextTab)
-    } finally {
-      navTools?.removeAttribute('open')
-    }
+    if (nextTab === 'references') await analyzeRefs()
+    else await switchTab(nextTab)
   }
 
   async function chooseTable(table, options = {}) {
@@ -2693,6 +2845,7 @@
     else if (layer === 'quickFix') closeQuickFixModal()
     else if (layer === 'publish') publishModalOpen = false
     else if (layer === 'externalCsvDecision') externalCsvDecisionOpen = false
+    else if (layer === 'refreshConfirmation') closeRefreshConfirmation()
     else if (layer === 'starterWorkspace') closeStarterWorkspaceDialog()
     else if (layer === 'newTable') closeNewTableDialog()
     else if (layer === 'aliasExpand') closeAliasExpandPicker()
@@ -3905,6 +4058,7 @@
         updated_at: ''
       }
     })
+    savedWorkflow = { status, comment, context }
     log = `Saved workflow for ${selectedRow.key}`
   }
 
@@ -4905,12 +5059,12 @@
     })
   }
 
-  async function loadAppSettings() {
+  async function loadAppSettings(options = {}) {
     if (!workspace) return
     appSettings = await invoke('get_app_settings', { path: workspace })
     aiModel = selectedProviderModel() || 'gpt-5.4-mini'
     appSettingsDirty = false
-    await refreshAiProviderState()
+    if (options.refreshProvider !== false) await refreshAiProviderState()
   }
 
   async function loadAiKnowledge() {
@@ -5693,7 +5847,7 @@
     spriteEntriesLoaded = true
     spriteCatalogVersion += 1
     productionTextPartsCache.clear()
-    if (!selectedSpriteName && spriteEntries.length) selectedSpriteName = spriteEntries[0].name
+    selectedSpriteName = refreshedSelection(selectedSpriteName, spriteEntries.map((sprite) => sprite.name))
   }
 
   async function loadJsonFiles() {
@@ -8216,6 +8370,30 @@
     </div>
   {/if}
 
+  {#if refreshConfirmationOpen}
+    <div class="modal-backdrop nested-backdrop" data-input-layer="refreshConfirmation" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
+      <div bind:this={refreshConfirmationDialog} class="nested-modal external-csv-decision refresh-confirmation" role="dialog" aria-modal="true" aria-labelledby="refresh-confirmation-title" aria-describedby="refresh-confirmation-description" tabindex="-1" on:keydown={handleRefreshConfirmationKeydown} on:wheel|stopPropagation on:pointerdown|stopPropagation>
+        <div class="modal-header">
+          <div>
+            <h2 id="refresh-confirmation-title">Discard unsaved work and refresh?</h2>
+            <p id="refresh-confirmation-description">
+              {pendingRefreshTarget?.scope === 'table' ? pendingRefreshTarget.table : 'This workspace'} has unsaved {refreshDraftDescription(pendingRefreshDrafts)}.
+            </p>
+          </div>
+          <button on:click={() => closeRefreshConfirmation()}>Close</button>
+        </div>
+        <div class="external-csv-decision-copy">
+          <Icon name="refresh" size={20} />
+          <p>Refreshing replaces those drafts with the latest canonical files on disk. This cannot be undone.</p>
+        </div>
+        <div class="modal-actions external-csv-decision-actions">
+          <button class="danger" on:click={confirmContextualRefresh}>Discard &amp; refresh</button>
+          <button class="primary" on:click={() => closeRefreshConfirmation()}>Keep editing</button>
+        </div>
+      </div>
+    </div>
+  {/if}
+
   {#if starterWorkspaceOpen}
     <div
       class="modal-backdrop starter-workspace-backdrop"
@@ -8505,6 +8683,17 @@
       <button class="workspace-identity" on:click={() => switchTab('home')} title={openedWorkspacePath}>
         <span>{openedWorkspaceName}</span>
         <small>{workspaceRoleLabel()}</small>
+      </button>
+      <button
+        class="icon-button workspace-refresh"
+        class:refreshing
+        aria-label={refreshActionLabel}
+        aria-busy={refreshing}
+        title={workspaceWritesLocked ? 'Finish external CSV editing before refreshing' : refreshActionLabel}
+        on:click={requestContextualRefresh}
+        disabled={busy || workspaceWritesLocked}
+      >
+        <Icon name="refresh" />
       </button>
     {:else}
       <span class="workspace-empty-label">No workspace open</span>

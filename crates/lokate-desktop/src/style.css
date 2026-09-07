@@ -10930,6 +10930,33 @@ header {
   background: var(--precision-hover);
 }
 
+.workspace-refresh {
+  flex: 0 0 30px;
+  width: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.workspace-refresh:hover:not(:disabled),
+.workspace-refresh:focus-visible {
+  border-color: transparent;
+  background: var(--precision-hover);
+  color: var(--text);
+}
+
+.workspace-refresh.refreshing .icon {
+  animation: workspace-refresh-spin 760ms linear infinite;
+}
+
+@keyframes workspace-refresh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .command-trigger {
   min-height: 32px;
   border-color: var(--precision-divider-strong);
@@ -12290,6 +12317,12 @@ main button.review-expand-toggle[aria-pressed='true']:hover:not(:disabled) {
 
   .focus-editor-layout .toolbar > .toolbar-action {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-refresh.refreshing .icon {
+    animation: none;
   }
 }
 
