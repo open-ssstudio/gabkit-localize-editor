@@ -247,12 +247,11 @@ source whose ID cannot be parsed as a 32-bit integer remains valid in JSON but
 is skipped from `LokateLinks.g.cs`. Its targets are not added to the generated
 C# target arrays. Other valid sources continue to generate.
 
-Target IDs are inferred independently for each project link type. A type with
-at least one target uses `int[]` and `ReadOnlySpan<int>` when every ID parses as
-a signed 32-bit integer. If any ID is nonnumeric or out of range, the whole
-type uses strings so every original key remains representable. Types with no
-target values also retain the string API. The normalized JSON model always
-keeps the original string spelling.
+Target IDs are inferred independently for each project link type. A type uses
+`int[]` and `ReadOnlySpan<int>` when it has no targets or every ID parses as a
+signed 32-bit integer. If any ID is nonnumeric or out of range, the whole type
+uses strings so every original key remains representable. The normalized JSON
+model always keeps the original string spelling.
 
 ## Generation Pipeline
 

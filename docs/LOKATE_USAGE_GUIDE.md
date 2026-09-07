@@ -931,9 +931,10 @@ ReadOnlySpan<int> keywords =
 ```
 
 This returns target ID `106` for the example. A target type uses
-`ReadOnlySpan<int>` when all of its generated IDs fit a C# `int`; otherwise it
-uses `ReadOnlySpan<string>` and preserves the original keys. Regeneration can
-therefore change a numeric-only accessor from strings to integers.
+`ReadOnlySpan<int>` when it has no generated IDs or when all of its generated
+IDs fit a C# `int`; otherwise it uses `ReadOnlySpan<string>` and preserves the
+original keys. Regeneration can therefore change a numeric-only or empty
+accessor from strings to integers.
 
 The source ID must fit a C# `int`. A nonnumeric source remains in
 `.link.json` but is skipped from the C# file with a warning.

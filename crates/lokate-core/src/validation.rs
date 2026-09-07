@@ -537,6 +537,7 @@ mod sprite_validation_tests {
                     stylize: false,
                     style: None,
                     has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: vec!["English(en)".to_string()],
                     entries: BTreeMap::from([(
                         "row".to_string(),
@@ -544,6 +545,7 @@ mod sprite_validation_tests {
                             key: "row".to_string(),
                             id: String::new(),
                             is_dynamic: false,
+                            is_link: None,
                             values,
                             format: None,
                         },

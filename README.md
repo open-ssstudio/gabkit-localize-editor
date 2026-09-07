@@ -231,11 +231,11 @@ The generated lookup uses enum and integer switches to find a private
 generated `Range`. The span slice does not copy or allocate. Sources whose IDs
 do not fit a C# `int` are skipped with a validation warning; valid sources
 still generate normally. Each target type uses `int[]` and `ReadOnlySpan<int>`
-when it has at least one target and every target ID fits a C# `int`; mixed,
-nonnumeric, out-of-range, and empty target types use strings and preserve their
-original IDs. C# arrays cannot be `const`, so generated arrays are `private
-static readonly` and only read-only spans are exposed. Regenerating can change
-a numeric-only accessor from `ReadOnlySpan<string>` to `ReadOnlySpan<int>`.
+when it has no targets or every target ID fits a C# `int`; mixed, nonnumeric,
+and out-of-range target types use strings and preserve their original IDs. C#
+arrays cannot be `const`, so generated arrays are `private static readonly` and
+only read-only spans are exposed. Regenerating can change a numeric-only or
+empty accessor from `ReadOnlySpan<string>` to `ReadOnlySpan<int>`.
 
 ## Desktop App
 
