@@ -18,15 +18,10 @@ pub struct SpriteEntry {
 }
 
 pub fn load_sprite_catalog(root: &Path) -> std::io::Result<Vec<SpriteEntry>> {
-    let sprites_dir = root.join("sprites");
-    if !sprites_dir.exists() {
-        return Ok(Vec::new());
-    }
-
-    let mut paths = fs::read_dir(&sprites_dir)?
-        .filter_map(|entry| entry.ok().map(|entry| entry.path()))
+    let paths = sprite_catalog_dependency_paths(root)?
+        .into_iter()
+        .map(|path| root.join(path))
         .collect::<Vec<_>>();
-    paths.sort();
 
     let mut entries = BTreeMap::<(String, String), SpriteEntry>::new();
     for path in paths.iter().filter(|path| is_tpsheet(path)) {
@@ -48,6 +43,49 @@ pub fn load_sprite_catalog(root: &Path) -> std::io::Result<Vec<SpriteEntry>> {
             .then_with(|| a.sheet_path.cmp(&b.sheet_path))
     });
     Ok(catalog)
+}
+
+pub fn sprite_catalog_dependency_paths(root: &Path) -> std::io::Result<Vec<PathBuf>> {
+    let sprites_dir = root.join("sprites");
+    let metadata = match fs::symlink_metadata(&sprites_dir) {
+        Ok(metadata) => metadata,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(error) => return Err(error),
+    };
+    if metadata.file_type().is_symlink() {
+        return Ok(Vec::new());
+    }
+
+    let mut paths = Vec::new();
+    collect_sprite_dependency_paths(&sprites_dir, &mut paths)?;
+    for path in &mut paths {
+        *path = path.strip_prefix(root).unwrap_or(path).to_path_buf();
+    }
+    paths.sort();
+    Ok(paths)
+}
+
+fn collect_sprite_dependency_paths(dir: &Path, paths: &mut Vec<PathBuf>) -> std::io::Result<()> {
+    for entry in fs::read_dir(dir)? {
+        let entry = entry?;
+        let file_type = entry.file_type()?;
+        if file_type.is_symlink() {
+            continue;
+        }
+        let path = entry.path();
+        if file_type.is_dir() {
+            collect_sprite_dependency_paths(&path, paths)?;
+        } else if file_type.is_file() && is_sprite_dependency(&path) {
+            paths.push(path);
+        }
+    }
+    Ok(())
+}
+
+fn is_sprite_dependency(path: &Path) -> bool {
+    is_tpsheet(path)
+        || is_png_meta(path)
+        || path.extension().and_then(|extension| extension.to_str()) == Some("png")
 }
 
 fn is_tpsheet(path: &Path) -> bool {
@@ -457,6 +495,74 @@ mod tests {
         assert_eq!((shared.sheet_width, shared.sheet_height), (64, 48));
         assert_eq!(shared.image_path, "sprites/atlas.png");
         assert_eq!(shared.sheet_path, "sprites/atlas.png.meta");
+    }
+
+    #[test]
+    fn catalog_discovers_nested_unity_and_texturepacker_metadata() {
+        let root = tempfile::tempdir().unwrap();
+        let unity_dir = root.path().join("sprites/ui/icons");
+        let texturepacker_dir = root.path().join("sprites/legacy/items");
+        fs::create_dir_all(&unity_dir).unwrap();
+        fs::create_dir_all(&texturepacker_dir).unwrap();
+        fs::write(
+            unity_dir.join("atlas.png.meta"),
+            multiple_sprite_meta(
+                r#"    - name: nested_unity
+      rect:
+        x: 7
+        y: 8
+        width: 9
+        height: 10"#,
+            ),
+        )
+        .unwrap();
+        fs::write(unity_dir.join("atlas.png"), png_header(96, 80)).unwrap();
+        fs::write(
+            texturepacker_dir.join("items.tpsheet"),
+            ":texture=items.png\n:size=40x50\nnested_legacy;1;2;3;4\n",
+        )
+        .unwrap();
+
+        let catalog = load_sprite_catalog(root.path()).unwrap();
+
+        assert_eq!(
+            catalog
+                .iter()
+                .map(|entry| entry.name.as_str())
+                .collect::<Vec<_>>(),
+            vec!["nested_legacy", "nested_unity"]
+        );
+        assert_eq!(catalog[0].image_path, "sprites/legacy/items/items.png");
+        assert_eq!(catalog[0].sheet_path, "sprites/legacy/items/items.tpsheet");
+        assert_eq!(catalog[1].image_path, "sprites/ui/icons/atlas.png");
+        assert_eq!(catalog[1].sheet_path, "sprites/ui/icons/atlas.png.meta");
+        assert_eq!((catalog[1].sheet_width, catalog[1].sheet_height), (96, 80));
+    }
+
+    #[test]
+    fn dependency_paths_are_recursive_relative_filtered_and_sorted() {
+        let root = tempfile::tempdir().unwrap();
+        let nested_dir = root.path().join("sprites/ui/icons");
+        fs::create_dir_all(&nested_dir).unwrap();
+        fs::write(nested_dir.join("atlas.png.meta"), "TextureImporter:\n").unwrap();
+        fs::write(nested_dir.join("atlas.png"), png_header(64, 48)).unwrap();
+        fs::write(nested_dir.join("atlas.tpsheet"), ":texture=atlas.png\n").unwrap();
+        fs::write(nested_dir.join("notes.txt"), "not a sprite dependency").unwrap();
+
+        let paths = sprite_catalog_dependency_paths(root.path())
+            .unwrap()
+            .into_iter()
+            .map(|path| path.to_string_lossy().replace('\\', "/"))
+            .collect::<Vec<_>>();
+
+        assert_eq!(
+            paths,
+            vec![
+                "sprites/ui/icons/atlas.png",
+                "sprites/ui/icons/atlas.png.meta",
+                "sprites/ui/icons/atlas.tpsheet"
+            ]
+        );
     }
 
     #[test]

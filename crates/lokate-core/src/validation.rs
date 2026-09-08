@@ -493,8 +493,8 @@ mod sprite_validation_tests {
     #[test]
     fn validation_recognizes_unity_only_names_and_rejects_unknown_names() {
         let root = tempfile::tempdir().unwrap();
-        let sprites_dir = root.path().join("sprites");
-        std::fs::create_dir(&sprites_dir).unwrap();
+        let sprites_dir = root.path().join("sprites/ui/icons");
+        std::fs::create_dir_all(&sprites_dir).unwrap();
         std::fs::write(
             sprites_dir.join("atlas.png.meta"),
             r#"TextureImporter:

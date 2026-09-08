@@ -22,7 +22,8 @@ use lokate_core::{
     save_glossary as core_save_glossary,
     set_translator_rows_dynamic as core_set_translator_rows_dynamic,
     set_translator_rows_link as core_set_translator_rows_link, source_revision_for_entry,
-    store_ai_draft as core_store_ai_draft, update_format_row as core_update_format_row,
+    sprite_catalog_dependency_paths, store_ai_draft as core_store_ai_draft,
+    update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
     validate_workspace_with_reference_report as core_validate_workspace_with_reference_report,
     write_format_table, write_language_table, AiAcceptResult, AiContextPacket, AiDraft,
@@ -1832,7 +1833,7 @@ fn filter_completion_items(
 }
 
 fn cached_sprite_catalog(root: &Path) -> Result<Vec<SpriteEntry>, String> {
-    let deps = sprite_cache_dependencies(root);
+    let deps = sprite_cache_dependencies(root)?;
     if deps.is_empty() && !root.join("sprites").exists() {
         return Ok(Vec::new());
     }
@@ -1853,27 +1854,13 @@ fn cached_sprite_catalog(root: &Path) -> Result<Vec<SpriteEntry>, String> {
     Ok(sprites)
 }
 
-fn sprite_cache_dependencies(root: &Path) -> Vec<CacheDependency> {
+fn sprite_cache_dependencies(root: &Path) -> Result<Vec<CacheDependency>, String> {
     let mut deps = BTreeMap::<String, CacheDependency>::new();
-    let sprites_dir = root.join("sprites");
-    let Ok(entries) = std::fs::read_dir(sprites_dir) else {
-        return Vec::new();
-    };
-    for entry in entries.flatten() {
-        let path = entry.path();
-        let Some(file_name) = path.file_name().and_then(|file_name| file_name.to_str()) else {
-            continue;
-        };
-        let extension = path.extension().and_then(|ext| ext.to_str());
-        if extension != Some("tpsheet")
-            && extension != Some("png")
-            && !file_name.ends_with(".png.meta")
-        {
-            continue;
-        }
-        add_optional_dep(&mut deps, format!("sprites/{file_name}"));
+    let paths = sprite_catalog_dependency_paths(root).map_err(|error| error.to_string())?;
+    for path in paths {
+        add_optional_dep(&mut deps, path.to_string_lossy());
     }
-    deps.into_values().collect()
+    Ok(deps.into_values().collect())
 }
 
 fn build_sprite_catalog(root: &Path) -> Result<Vec<SpriteEntry>, String> {
@@ -4958,13 +4945,14 @@ mod sprite_catalog_tests {
     }
 
     #[test]
-    fn cache_dependencies_include_unity_meta_sidecars() {
+    fn cache_dependencies_include_nested_sprite_inputs() {
         let root = tempfile::tempdir().unwrap();
-        let sprites_dir = root.path().join("sprites");
-        std::fs::create_dir(&sprites_dir).unwrap();
+        let sprites_dir = root.path().join("sprites/ui/icons");
+        std::fs::create_dir_all(&sprites_dir).unwrap();
         std::fs::write(sprites_dir.join("atlas.png.meta"), "TextureImporter:\n").unwrap();
+        std::fs::write(sprites_dir.join("atlas.png"), png_header(64, 48)).unwrap();
 
-        let dependencies = sprite_cache_dependencies(root.path());
+        let dependencies = sprite_cache_dependencies(root.path()).unwrap();
         let dependency_paths = dependencies
             .iter()
             .map(|dependency| {
@@ -4982,8 +4970,43 @@ mod sprite_catalog_tests {
         .unwrap();
         let after = fingerprint_files(root.path(), dependencies).unwrap();
 
-        assert_eq!(dependency_paths, vec!["sprites/atlas.png.meta"]);
+        assert_eq!(
+            dependency_paths,
+            vec![
+                "sprites/ui/icons/atlas.png",
+                "sprites/ui/icons/atlas.png.meta"
+            ]
+        );
         assert_ne!(before.hash, after.hash);
+    }
+
+    #[test]
+    fn cache_fingerprint_changes_when_nested_png_changes() {
+        let root = tempfile::tempdir().unwrap();
+        let sprites_dir = root.path().join("sprites/ui/icons");
+        std::fs::create_dir_all(&sprites_dir).unwrap();
+        std::fs::write(sprites_dir.join("atlas.png.meta"), "TextureImporter:\n").unwrap();
+        std::fs::write(sprites_dir.join("atlas.png"), png_header(64, 48)).unwrap();
+
+        let dependencies = sprite_cache_dependencies(root.path()).unwrap();
+        let before = fingerprint_files(root.path(), dependencies.clone()).unwrap();
+        std::fs::write(sprites_dir.join("atlas.png"), png_header(96, 80)).unwrap();
+        let after = fingerprint_files(root.path(), dependencies).unwrap();
+
+        assert_ne!(before.hash, after.hash);
+    }
+
+    #[test]
+    fn cached_catalog_does_not_reuse_empty_cache_when_discovery_fails() {
+        let root = tempfile::tempdir().unwrap();
+        let sprites_path = root.path().join("sprites");
+        std::fs::create_dir(&sprites_path).unwrap();
+        assert!(cached_sprite_catalog(root.path()).unwrap().is_empty());
+
+        std::fs::remove_dir(&sprites_path).unwrap();
+        std::fs::write(&sprites_path, "not a directory").unwrap();
+
+        assert!(cached_sprite_catalog(root.path()).is_err());
     }
 
     fn png_header(width: u32, height: u32) -> Vec<u8> {
