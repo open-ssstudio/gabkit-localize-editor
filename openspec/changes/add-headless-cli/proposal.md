@@ -5,7 +5,7 @@ Lokate has no headless entry point. Every operation — validate, generate, impo
 - **CI.** A game repository that consumes `final/*.csv`, `character-set/*.txt`, and `final/LokateLinks.g.cs` cannot verify on a pull request that those generated outputs match their sources. Drift is found by a human, later.
 - **Coding agents.** Agents edit the canonical CSV and JSON files directly today, because those files are the source of truth and nothing stops them. They cannot validate the result or regenerate outputs, so an agent-authored localization change is unverified until someone opens the app.
 
-The work is small because the desktop crate is already a service layer wearing a Tauri hat. Across the 4571 lines of `crates/lokate-desktop/src-tauri/src/lib.rs` there are 72 `#[tauri::command]` attributes, 76 `State<'_, …>` parameters, and three lines of genuine Tauri (`Builder`, `generate_handler`, `generate_context`). There is no `AppHandle`, no `Manager`, no `Emitter`, no window handle. Command bodies are 1–50 lines of orchestration over `lokate-core` free functions.
+The desktop crate is largely a service layer wearing a Tauri hat. Across the original 4571 lines of `crates/lokate-desktop/src-tauri/src/lib.rs` there are 72 `#[tauri::command]` attributes and 76 `State<'_, …>` parameters. It has no `AppHandle`, `Manager`, `Emitter`, or window handle. Tauri setup and three opener effects remain in the desktop shell; the remaining command bodies orchestrate `lokate-core` free functions.
 
 ## What Changes
 

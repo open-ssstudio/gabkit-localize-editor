@@ -97,8 +97,18 @@ jobs:
       - name: Run Rust tests
         run: |
           cargo test -p lokate-core --target x86_64-pc-windows-gnu
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test -p lokate-ai --target x86_64-pc-windows-gnu
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test -p lokate-db --target x86_64-pc-windows-gnu
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test -p lokate-app --target x86_64-pc-windows-gnu
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test -p lokate-cli --target x86_64-pc-windows-gnu
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build headless CLI
+        run: cargo build -p lokate-cli --release --target x86_64-pc-windows-gnu
 
       - name: Build Tauri release
         working-directory: crates/lokate-desktop
@@ -111,6 +121,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path $packageDir | Out-Null
 
           Copy-Item -LiteralPath "target\x86_64-pc-windows-gnu\release\lokate-desktop.exe" -Destination (Join-Path $packageDir "lokate-desktop.exe")
+          Copy-Item -LiteralPath "target\x86_64-pc-windows-gnu\release\lokate.exe" -Destination (Join-Path $packageDir "lokate.exe")
 
           $loaderDll = Get-ChildItem -Path "target\x86_64-pc-windows-gnu\release\build" -Recurse -Filter "WebView2Loader.dll" |
             Where-Object { $_.FullName -match '\\out\\x64\\WebView2Loader\.dll$' } |

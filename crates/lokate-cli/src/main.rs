@@ -1,4 +1,5 @@
 use clap::{Parser, Subcommand};
+mod operations;
 use lokate_app::WorkspaceSessionStore;
 use lokate_core::{ImportPreview, Workspace};
 use serde::Serialize;
@@ -27,6 +28,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    #[command(flatten)]
+    Operations(operations::Operations),
     /// Report errors and warnings in canonical workspace files.
     Validate,
     /// Generate localization outputs, character sets, and link data.
@@ -146,6 +149,7 @@ fn execute(cli: &Cli) -> Result<Outcome, String> {
     let path = root.to_string_lossy().into_owned();
     let state = WorkspaceSessionStore::with_frontend("cli");
     match &cli.command {
+        Command::Operations(command) => operations::execute(command, &state, &root),
         Command::Unlock { force } => {
             let removed = lokate_app::unlock_workspace(&root, *force)?;
             let summary = match &removed {

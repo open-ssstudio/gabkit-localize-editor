@@ -3403,7 +3403,12 @@ pub fn ai_drafts(state: &WorkspaceSessionStore, path: String) -> Result<AiDraftL
 
 pub fn get_glossary(state: &WorkspaceSessionStore, path: String) -> Result<Glossary, String> {
     with_workspace(&state, &path, |session| {
-        core_load_glossary(&session.workspace).map_err(|err| err.to_string())
+        let file = session.workspace.root.join(".lokate/ai/glossary.json");
+        match std::fs::read(file) {
+            Ok(bytes) => serde_json::from_slice(&bytes).map_err(|err| err.to_string()),
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(Glossary::default()),
+            Err(err) => Err(err.to_string()),
+        }
     })
 }
 
@@ -3914,6 +3919,17 @@ mod undo_tests {
         drop(lock);
         assert!(delete_row(&state, path, "ui".into(), "missing".into()).is_err());
         assert!(workspace_lock_status(dir.path()).unwrap().is_none());
+    }
+
+    #[test]
+    fn glossary_read_under_lock_does_not_create_seed_files() {
+        let dir = tempfile::tempdir().unwrap();
+        write_external_csv_workspace(dir.path(), "Bonjour");
+        let state = WorkspaceSessionStore::default();
+        let _lock = WorkspaceLock::acquire(dir.path(), "cli").unwrap();
+        let glossary = get_glossary(&state, dir.path().to_string_lossy().into_owned()).unwrap();
+        assert!(glossary.terms.is_empty());
+        assert!(!dir.path().join(".lokate/ai/glossary.json").exists());
     }
 
     #[test]

@@ -1,4 +1,4 @@
-Each numbered section lands as its own pull request, stacked in order. Sections 1 and 2 are independently useful; 3 and 4 can be dropped without invalidating them.
+Each numbered section lands as its own reviewable commit on `feature/headless-cli`, in order. Sections 1 and 2 are independently useful; 3 and 4 build on them.
 
 ## 1. Extract The Orchestration Crate
 
@@ -8,7 +8,7 @@ Each numbered section lands as its own pull request, stacked in order. Sections 
 - [x] 1.4 Reduce the Tauri layer to macro-generated delegates, with explicit delegates for desktop-only opener effects. Keep the `generate_handler!` list and every command name and signature unchanged.
 - [x] 1.5 Keep `codex_app_server.rs` in `lokate-desktop` if it depends on Tauri process or window behavior; otherwise move it with the rest.
 - [x] 1.6 Run `cargo test -p lokate-app`, `cargo test -p lokate-core`, `cargo check -p lokate-desktop`, and `npm.cmd run build` in `crates/lokate-desktop`.
-- [ ] 1.7 Launch the desktop application, open `example/6p08`, and confirm open, validate, edit, undo, and generate behave as before.
+- [x] 1.7 Launch the desktop application, open `example/6p08`, and confirm open, validate, edit, undo, and generate behave as before.
 
 ## 2. Command-Line Binary
 
@@ -37,13 +37,13 @@ Each numbered section lands as its own pull request, stacked in order. Sections 
 
 ## 4. Remaining Operations And Documentation
 
-- [ ] 4.1 Expose the row mutators, references, JSON files, styles, workflow metadata, history, releases, and changes commands.
-- [ ] 4.2 Expose the AI context, glossary, game-context, and draft commands, authenticating from `OPENAI_API_KEY` and failing with an actionable message when it is absent.
-- [ ] 4.3 Confirm the file-explorer opener, browser sign-in, and external-CSV-edit commands are absent from the command tree.
-- [ ] 4.4 Document the command-line surface, exit codes, JSON output, locking, and the desktop-only operations in `docs/LOKATE_SYSTEM_GUIDE.md`, and add a CI usage example that validates and generates a workspace.
-- [ ] 4.5 Note in `docs/LOKATE_USAGE_GUIDE.md` that undo history now survives restarts and can include command-line changes.
-- [ ] 4.6 Update `README.md` for the new crates and correct `LOCALIZATION_WORKSPACE_TOOL_PLAN.md`, which claims a `lokate-cli` crate that has never existed.
-- [ ] 4.7 Add a `cargo build -p lokate-cli --target x86_64-pc-windows-gnu` step to `release-build.yml` and copy the binary into the existing package directory, keeping the artifact name, archive layout, and notification step unchanged.
-- [ ] 4.8 Document the continuous-integration recipe for a consuming game repository: check out, run `generate --check`, fail the build on drift.
-- [ ] 4.9 Run `cargo test --workspace`, `cargo check -p lokate-desktop`, and `npm.cmd run build`.
-- [ ] 4.10 Run `openspec validate add-headless-cli --strict` and write the implementation handoff to `.agent/handoffs/`.
+- [x] 4.1 Expose the row mutators, references, JSON files, styles, workflow metadata, history, releases, and changes commands.
+- [x] 4.2 Expose the AI context, glossary, game-context, and draft commands, authenticating from `OPENAI_API_KEY` and failing with an actionable message when it is absent.
+- [x] 4.3 Confirm the file-explorer opener, browser sign-in, and external-CSV-edit commands are absent from the command tree.
+- [x] 4.4 Document the command-line surface, exit codes, JSON output, locking, and the desktop-only operations in `docs/LOKATE_SYSTEM_GUIDE.md`, and add a CI usage example that validates and generates a workspace.
+- [x] 4.5 Note in `docs/LOKATE_USAGE_GUIDE.md` that undo history now survives restarts and can include command-line changes.
+- [x] 4.6 Update `README.md` for the new crates and correct `LOCALIZATION_WORKSPACE_TOOL_PLAN.md`, which claims a `lokate-cli` crate that has never existed.
+- [x] 4.7 Add a `cargo build -p lokate-cli --target x86_64-pc-windows-gnu` step to `release-build.yml` and copy the binary into the existing package directory, keeping the artifact name, archive layout, and notification step unchanged.
+- [x] 4.8 Document the continuous-integration recipe for a consuming game repository: check out, run `generate --check`, fail the build on drift.
+- [x] 4.9 Run `cargo test --workspace`, `cargo check -p lokate-desktop`, and `npm.cmd run build`.
+- [x] 4.10 Run `openspec validate add-headless-cli --strict` and write the implementation handoff to `.agent/handoffs/`.

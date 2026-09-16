@@ -323,6 +323,298 @@ fn separate_cli_processes_share_desktop_undo_redo_and_history() {
 }
 
 #[test]
+fn cli_row_mutations_are_undoable_by_desktop() {
+    let temp = fixture();
+    let root = temp.path();
+    let rows = run(root, &["rows", "general"], 0);
+    let key = rows[0]["key"].as_str().unwrap();
+    let original = run(root, &["get", "general", key], 0)["values"]["English(en)"].clone();
+    let input = serde_json::json!({"table":"general","key":key,"language":"English(en)","value":"CLI-origin edit"}).to_string();
+    run(root, &["row", "set", "--input-json", &input], 0);
+    let history = run(root, &["undo", "--history"], 0);
+    assert!(history["items"][0]["transaction"]["origin"]
+        .as_str()
+        .unwrap()
+        .contains("cli"));
+    let state = lokate_app::WorkspaceSessionStore::with_frontend("desktop");
+    lokate_app::undo_last(&state, root.display().to_string()).unwrap();
+    assert_eq!(
+        run(root, &["get", "general", key], 0)["values"]["English(en)"],
+        original
+    );
+    let input = serde_json::json!({"table":"general","key":"__cli_new","language":"English(en)","value":"Created by CLI"}).to_string();
+    run(root, &["row", "create", "--input-json", &input], 0);
+    run(
+        root,
+        &["row", "duplicate", "general", "__cli_new", "__cli_copy"],
+        0,
+    );
+    assert_eq!(
+        run(root, &["get", "general", "__cli_copy"], 0)["values"]["English(en)"],
+        "Created by CLI"
+    );
+    run(root, &["row", "delete", "general", "__cli_copy"], 0);
+    run(root, &["get", "general", "__cli_copy"], 2);
+    let workspace = lokate_core::Workspace::load(root).unwrap();
+    let format_table = workspace
+        .tables
+        .values()
+        .find(|table| !table.is_translator && !table.is_resource)
+        .unwrap()
+        .key
+        .clone();
+    let input =
+        serde_json::json!({"table":format_table,"key":"__cli_format","value":"Initial format"})
+            .to_string();
+    run(root, &["row", "create-format", "--input-json", &input], 0);
+    let input =
+        serde_json::json!({"table":format_table,"key":"__cli_format","value":"Updated format"})
+            .to_string();
+    run(root, &["row", "set-format", "--input-json", &input], 0);
+    assert_eq!(
+        run(root, &["get", &format_table, "__cli_format"], 0)["format"],
+        "Updated format"
+    );
+}
+
+#[test]
+fn structured_local_operations_round_trip() {
+    let temp = fixture();
+    let root = temp.path();
+    let input_file = tempfile::NamedTempFile::new().unwrap();
+    fs::write(
+        input_file.path(),
+        r#"{"terms":[{"source":"CLI term","meaning":"CLI meaning"}]}"#,
+    )
+    .unwrap();
+    let argument = format!("@{}", input_file.path().display());
+    run(root, &["glossary", "save", "--input-json", &argument], 0);
+    assert_eq!(
+        run(root, &["glossary", "get"], 0)["terms"][0]["meaning"],
+        "CLI meaning"
+    );
+    run(
+        root,
+        &["game-context", "save", "--input-json", "\"CLI context\""],
+        0,
+    );
+    assert_eq!(run(root, &["game-context", "get"], 0), "CLI context");
+    let rows = run(root, &["rows", "general"], 0);
+    let key = rows[0]["key"].as_str().unwrap();
+    let workflow = serde_json::json!({"table":"general","key":key,"language":"English(en)","status":"Done","comment":"CLI review","context":"","screenshot":"","updated_at":""}).to_string();
+    run(root, &["workflow", "set", "--input-json", &workflow], 0);
+    assert_eq!(
+        run(root, &["workflow", "get", "general", key, "English(en)"], 0)["comment"],
+        "CLI review"
+    );
+    let styles = run(root, &["style", "get"], 0);
+    run(
+        root,
+        &["style", "save", "--input-json", &styles.to_string()],
+        0,
+    );
+    assert_eq!(run(root, &["style", "get"], 0), styles);
+    let files = run(root, &["json", "list"], 0);
+    let file = &files[0];
+    run(
+        root,
+        &[
+            "json",
+            "save",
+            file["key"].as_str().unwrap(),
+            "--input-json",
+            &file["value"].to_string(),
+        ],
+        0,
+    );
+    run(root, &["refs", "report"], 0);
+    run(root, &["refs", "key", "general", key], 0);
+    let aliases = run(root, &["refs", "aliases"], 0);
+    run(
+        root,
+        &["refs", "save-aliases", "--input-json", &aliases.to_string()],
+        0,
+    );
+    assert_eq!(run(root, &["refs", "aliases"], 0), aliases);
+    run(root, &["history", "init"], 0);
+    run(root, &["history", "key", "general", key], 0);
+    run(root, &["release", "create", "99.0.1"], 0);
+    run(root, &["release", "list"], 0);
+    run(root, &["release", "diff", "99.0.1"], 0);
+    run(root, &["changes", "summary"], 0);
+    run(
+        root,
+        &[
+            "changes",
+            "reconcile",
+            "--mode",
+            "mark_current",
+            "--input-json",
+            &serde_json::json!([{"table":"general","key":key,"language":"French(fr)"}]).to_string(),
+        ],
+        0,
+    );
+    run(
+        root,
+        &[
+            "changes",
+            "rows",
+            "--input-json",
+            &serde_json::json!([{"table":"general","key":key}]).to_string(),
+        ],
+        0,
+    );
+    run(root, &["ai", "context", "general", key, "French(fr)"], 0);
+    run(root, &["ai", "prompt", "general", key, "French(fr)"], 0);
+    run(root, &["ai", "drafts"], 0);
+    run(root, &["style", "save", "--input-json", "invalid JSON"], 2);
+}
+
+#[test]
+fn ai_network_commands_require_environment_key() {
+    let temp = fixture();
+    let root = temp.path();
+    let rows = run(root, &["rows", "general"], 0);
+    let key = rows[0]["key"].as_str().unwrap();
+    let batch =
+        serde_json::json!([{"table":"general","key":key,"language":"French(fr)"}]).to_string();
+    for args in [
+        vec!["ai", "suggest", "general", key, "French(fr)"],
+        vec!["ai", "batch", "--input-json", &batch],
+        vec!["glossary", "generate", "--input-json", r#"{"terms":[]}"#],
+        vec!["glossary", "translate", "--input-json", r#"{"terms":[]}"#],
+        vec!["game-context", "generate", "--input-json", "{}"],
+    ] {
+        let output = Command::new(env!("CARGO_BIN_EXE_lokate"))
+            .env_remove("OPENAI_API_KEY")
+            .arg("--workspace")
+            .arg(root)
+            .arg("--json")
+            .args(&args)
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(2), "{args:?}");
+        let result: Value = serde_json::from_slice(&output.stdout).unwrap();
+        assert!(
+            result["error"].as_str().unwrap().contains("OPENAI_API_KEY"),
+            "{args:?}: {result}"
+        );
+    }
+}
+
+#[test]
+fn reference_catalogs_and_api_models_are_headless() {
+    let temp = fixture();
+    let root = temp.path();
+    let items = run(
+        root,
+        &["refs", "complete", "--query", "general", "--limit", "3"],
+        0,
+    );
+    assert!(!items.as_array().unwrap().is_empty());
+    assert!(items.as_array().unwrap().len() <= 3);
+    assert!(run(root, &["refs", "sprites"], 0).is_array());
+    fs::create_dir_all(root.join(".lokate/ai")).unwrap();
+    fs::write(
+        root.join(".lokate/ai/local_settings.json"),
+        r#"{"ai_provider":"chatgpt_subscription"}"#,
+    )
+    .unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_lokate"))
+        .env("LOKATE_CODEX_BIN", root.join("missing-codex.exe"))
+        .env_remove("OPENAI_API_KEY")
+        .arg("--workspace")
+        .arg(root)
+        .args(["--json", "ai", "models"])
+        .output()
+        .unwrap();
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&output.stdout)
+    );
+    let models: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(models["provider"], "openai_api");
+    assert!(!models["models"].as_array().unwrap().is_empty());
+}
+
+#[test]
+fn malformed_glossary_and_styles_do_not_overwrite_saved_data() {
+    let temp = fixture();
+    let root = temp.path();
+    run(
+        root,
+        &[
+            "glossary",
+            "save",
+            "--input-json",
+            r#"{"terms":[{"source":"keep me","meaning":"retain"}]}"#,
+        ],
+        0,
+    );
+    run(
+        root,
+        &[
+            "style",
+            "save",
+            "--input-json",
+            r##"{"strong":{"color":"#ffffff","start":"<b>","end":"</b>"}}"##,
+        ],
+        0,
+    );
+    let before = snapshot(root);
+    for input in [
+        r#"{"term":[]}"#,
+        "{}",
+        r#"{"terms":[{"source":"keep me","meanng":"typo"}]}"#,
+    ] {
+        for action in ["save", "generate", "translate"] {
+            assert!(
+                run(root, &["glossary", action, "--input-json", input], 2)["error"].is_string()
+            );
+            assert_unchanged(root, &before);
+        }
+        let nested = format!(r#"{{"glossary":{input}}}"#);
+        assert!(run(
+            root,
+            &["game-context", "generate", "--input-json", &nested],
+            2
+        )["error"]
+            .is_string());
+        assert_unchanged(root, &before);
+    }
+    run(
+        root,
+        &[
+            "style",
+            "save",
+            "--input-json",
+            r#"{"strong":{"colour":"red"}}"#,
+        ],
+        2,
+    );
+    assert_unchanged(root, &before);
+    run(
+        root,
+        &["glossary", "save", "--input-json", r#"{"terms":[]}"#],
+        0,
+    );
+    assert_eq!(
+        run(root, &["glossary", "get"], 0)["terms"],
+        serde_json::json!([])
+    );
+    run(
+        root,
+        &["style", "save", "--input-json", r#"{"strong":{}}"#],
+        0,
+    );
+    assert_eq!(run(root, &["style", "get"], 0)["strong"]["color"], "");
+    run(root, &["style", "save", "--input-json", "{}"], 0);
+    assert_eq!(run(root, &["style", "get"], 0), serde_json::json!({}));
+}
+
+#[test]
 fn package_round_trip_and_conflict_checks() {
     let temp = fixture();
     let root = temp.path();

@@ -36,15 +36,17 @@ contracts, or syntax rules.
   mutation, authentication state, or UI policy.
 - `lokate-db`: local SQLite workflow metadata only. It is not canonical
   translation storage.
-- `lokate-desktop`: owns AI provider selection and transport orchestration. API
-  key requests call `lokate-ai` directly. ChatGPT subscription requests use a
-  process-scoped Codex App Server client with an isolated `CODEX_HOME`, ephemeral
-  read-only threads, network-disabled turns, and dynamically fetched
-  `model/list` results.
-- `lokate-desktop/src-tauri`: Tauri command surface, workspace session cache,
-  local app settings, filesystem orchestration, and command response shaping.
+- `lokate-app`: shared workspace sessions, undo history, filesystem
+  orchestration, command result types, and AI provider orchestration. API key
+  requests call `lokate-ai`; ChatGPT subscription requests use a process-scoped
+  Codex App Server client with an isolated `CODEX_HOME`, ephemeral read-only
+  threads, network-disabled turns, and dynamically fetched `model/list` results.
+- `lokate-desktop/src-tauri`: Tauri command delegates and desktop-only opener
+  effects. It preserves the existing frontend command names and wire shapes.
 - `lokate-desktop/src`: UI shell, feature views, state stores, command palette,
   notifications, and API wrapper.
+- `lokate-cli`: one-shot argument parsing, human or JSON output, and exit-code
+  policy. It loads each workspace from disk and does not depend on Tauri.
 
 ## Cache Policy
 
