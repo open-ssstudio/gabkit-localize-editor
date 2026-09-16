@@ -2132,6 +2132,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "lokate-app"
+version = "0.1.0"
+dependencies = [
+ "csv",
+ "lokate-ai",
+ "lokate-core",
+ "lokate-db",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
 name = "lokate-core"
 version = "0.1.0"
 dependencies = [
@@ -2164,6 +2177,7 @@ version = "0.1.0"
 dependencies = [
  "csv",
  "lokate-ai",
+ "lokate-app",
  "lokate-core",
  "lokate-db",
  "serde",
