@@ -58,6 +58,18 @@ enum Command {
     },
     /// Report translations that are stale against current source text.
     Stale,
+    /// Clear a stale write lock, or explicitly override a current lock.
+    Unlock {
+        #[arg(long)]
+        force: bool,
+    },
+    /// Undo the latest edit, or inspect persisted undo and redo history.
+    Undo {
+        #[arg(long)]
+        history: bool,
+    },
+    /// Reapply the latest undone edit.
+    Redo,
     /// Exchange translator packages.
     Package {
         #[command(subcommand)]
@@ -132,8 +144,56 @@ fn execute(cli: &Cli) -> Result<Outcome, String> {
     let root = fs::canonicalize(&cli.workspace)
         .map_err(|e| format!("{}: {e}", cli.workspace.display()))?;
     let path = root.to_string_lossy().into_owned();
-    let state = WorkspaceSessionStore::default();
+    let state = WorkspaceSessionStore::with_frontend("cli");
     match &cli.command {
+        Command::Unlock { force } => {
+            let removed = lokate_app::unlock_workspace(&root, *force)?;
+            let summary = match &removed {
+                Some(holder) => format!(
+                    "Removed {} lock held by {} (pid {}, since {})",
+                    if holder.stale { "stale" } else { "workspace" },
+                    holder.frontend,
+                    holder.pid,
+                    holder.timestamp
+                ),
+                None => "No workspace lock exists".into(),
+            };
+            outcome(removed, 0, summary)
+        }
+        Command::Undo { history: true } => {
+            let result = serde_json::to_value(lokate_app::undo_history(&state, path, None)?)
+                .map_err(|e| e.to_string())?;
+            let items = result["items"]
+                .as_array()
+                .ok_or("Invalid undo history result")?;
+            let summary = if items.is_empty() {
+                "No undo or redo history".into()
+            } else {
+                items
+                    .iter()
+                    .map(|item| {
+                        format!(
+                            "{}: {} ({})",
+                            item["state"].as_str().unwrap_or_default(),
+                            item["transaction"]["label"].as_str().unwrap_or_default(),
+                            item["transaction"]["origin"].as_str().unwrap_or_default()
+                        )
+                    })
+                    .collect::<Vec<_>>()
+                    .join("\n")
+            };
+            outcome(result, 0, summary)
+        }
+        Command::Undo { history: false } => outcome(
+            lokate_app::undo_last(&state, path)?,
+            0,
+            "Undid the latest edit",
+        ),
+        Command::Redo => outcome(
+            lokate_app::redo_last(&state, path)?,
+            0,
+            "Redid the latest edit",
+        ),
         Command::Validate => {
             let report = lokate_core::validate_workspace(&load(&root)?);
             let summary = diagnostic_summary(&report);

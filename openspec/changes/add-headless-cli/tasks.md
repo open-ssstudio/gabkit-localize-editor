@@ -25,15 +25,15 @@ Each numbered section lands as its own pull request, stacked in order. Sections 
 
 ## 3. Locking And Persistent Undo
 
-- [ ] 3.1 Add an advisory workspace lock at `.lokate/cache/lock` recording pid, frontend name, and an ISO timestamp; take it around every mutation entry point in `lokate-app` and release it on both success and failure.
-- [ ] 3.2 Refuse a mutation while another frontend holds the lock, with a message naming the holder, and leave read-only operations unaffected.
-- [ ] 3.3 Add `lokate unlock`, reporting and clearing a lock older than the staleness threshold and refusing to clear a fresh one without an explicit override.
-- [ ] 3.4 Serialize the undo and redo stacks to `.lokate/cache/undo.json` on mutation, load them on first access, and treat a missing, empty, or malformed file as an empty history.
-- [ ] 3.5 Record the originating frontend on each transaction and surface it in the undo history listing.
-- [ ] 3.6 Apply the existing stack limit to the persisted history, discarding the oldest transactions first.
-- [ ] 3.7 Add `lokate undo`, `lokate redo`, and `lokate undo --history`.
-- [ ] 3.8 Add tests for lock acquisition and refusal, stale-lock clearing, persistence round trip, malformed-file recovery, limit trimming, and cross-frontend undo of a command-line mutation.
-- [ ] 3.9 Confirm `REQUIRED_PATTERNS` in `crates/lokate-core/src/gitignore.rs` is unchanged and that opening an existing workspace reports no new missing-pattern warning.
+- [x] 3.1 Add an advisory workspace lock at `.lokate/cache/lock` recording pid, frontend name, and an ISO timestamp; take it around every mutation entry point in `lokate-app` and release it on both success and failure.
+- [x] 3.2 Refuse a mutation while another frontend holds the lock, with a message naming the holder, and leave read-only operations unaffected.
+- [x] 3.3 Add `lokate unlock`, reporting and clearing a lock older than the staleness threshold and refusing to clear a fresh one without an explicit override.
+- [x] 3.4 Serialize the undo and redo stacks to `.lokate/cache/undo.json` on mutation, load them on first access, and treat a missing, empty, or malformed file as an empty history.
+- [x] 3.5 Record the originating frontend on each transaction and surface it in the undo history listing.
+- [x] 3.6 Apply the existing stack limit to the persisted history, discarding the oldest transactions first.
+- [x] 3.7 Add `lokate undo`, `lokate redo`, and `lokate undo --history`.
+- [x] 3.8 Add tests for lock acquisition and refusal, stale-lock clearing, persistence round trip, malformed-file recovery, limit trimming, and cross-frontend undo of a command-line mutation.
+- [x] 3.9 Confirm `REQUIRED_PATTERNS` in `crates/lokate-core/src/gitignore.rs` is unchanged and that opening an existing workspace reports no new missing-pattern warning.
 
 ## 4. Remaining Operations And Documentation
 

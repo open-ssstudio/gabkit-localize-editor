@@ -1,3 +1,6 @@
+mod workspace_lock;
+pub use workspace_lock::*;
+
 use lokate_core::{
     accept_ai_draft as core_accept_ai_draft, ai_prompt_text, atomic_write,
     build_ai_context_with_tokens as core_build_ai_context_with_tokens, build_changes_summary,
@@ -130,6 +133,28 @@ pub struct WorkspaceSessionStore {
     sessions: Mutex<BTreeMap<PathBuf, WorkspaceSession>>,
     undo_sessions: Mutex<BTreeMap<PathBuf, UndoSession>>,
     external_csv_edits: Mutex<BTreeMap<PathBuf, ExternalCsvEditSession>>,
+    frontend: Option<String>,
+}
+
+impl WorkspaceSessionStore {
+    /// Identify the caller for locks and undo history. The desktop uses the default store.
+    pub fn with_frontend(frontend: impl Into<String>) -> Self {
+        Self {
+            frontend: Some(frontend.into()),
+            ..Self::default()
+        }
+    }
+    fn frontend(&self) -> &str {
+        self.frontend.as_deref().unwrap_or("desktop")
+    }
+}
+
+fn acquire_workspace_mutation(
+    store: &WorkspaceSessionStore,
+    path: &str,
+) -> Result<WorkspaceLock, String> {
+    ensure_workspace_writable(store, path)?;
+    WorkspaceLock::acquire(&normalize_workspace_root(path), store.frontend())
 }
 
 pub struct WorkspaceSession {
@@ -151,11 +176,14 @@ pub struct WorkspaceSession {
     last_used_at: String,
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct UndoSession {
     undo_stack: Vec<UndoTransaction>,
     redo_stack: Vec<UndoTransaction>,
+    #[serde(skip)]
     active_group: Option<UndoGroup>,
+    #[serde(skip)]
+    disk_contents: Option<Vec<u8>>,
 }
 
 #[derive(Debug, Clone)]
@@ -167,7 +195,7 @@ pub struct UndoGroup {
     changes: Vec<UndoChange>,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct UndoTransaction {
     id: String,
     label: String,
@@ -176,7 +204,7 @@ pub struct UndoTransaction {
     changes: Vec<UndoChange>,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum UndoChange {
     Row {
         before: Option<UndoRowSnapshot>,
@@ -477,24 +505,64 @@ fn undo_transaction(
     }
 }
 
+fn reload_undo_session<'a>(
+    sessions: &'a mut BTreeMap<PathBuf, UndoSession>,
+    root: &Path,
+) -> Result<&'a mut UndoSession, String> {
+    let contents = match std::fs::read(root.join(".lokate/cache/undo.json")) {
+        Ok(bytes) => Some(bytes),
+        Err(_) => None,
+    };
+    let session = sessions.entry(root.to_path_buf()).or_default();
+    if contents != session.disk_contents {
+        let mut loaded: UndoSession = contents
+            .as_ref()
+            .and_then(|bytes| serde_json::from_slice(bytes).ok())
+            .unwrap_or_default();
+        trim_undo_stack(&mut loaded.undo_stack);
+        trim_undo_stack(&mut loaded.redo_stack);
+        loaded.active_group = session.active_group.take();
+        loaded.disk_contents = contents;
+        *session = loaded;
+    }
+    Ok(session)
+}
+
+fn persist_undo_session(root: &Path, session: &mut UndoSession) -> Result<(), String> {
+    trim_undo_stack(&mut session.undo_stack);
+    trim_undo_stack(&mut session.redo_stack);
+    let contents = serde_json::to_vec(session).map_err(|err| err.to_string())?;
+    atomic_write(&root.join(".lokate/cache/undo.json"), &contents)
+        .map_err(|err| format!("Cannot persist undo history: {err}"))?;
+    session.disk_contents = Some(contents);
+    Ok(())
+}
+
 fn record_undo_transaction(
     store: &WorkspaceSessionStore,
     path: &str,
-    transaction: UndoTransaction,
+    mut transaction: UndoTransaction,
 ) -> Result<(), String> {
     if transaction.changes.is_empty() {
         return Ok(());
     }
     let root = normalize_workspace_root(path);
     let mut sessions = store.undo_sessions.lock().map_err(|err| err.to_string())?;
-    let session = sessions.entry(root).or_default();
+    let session = reload_undo_session(&mut sessions, &root)?;
+    if store.frontend.is_some() {
+        transaction.origin = store.frontend().to_string();
+    }
     if let Some(group) = session.active_group.as_mut() {
         group.changes.extend(transaction.changes);
         return Ok(());
     }
     session.undo_stack.push(transaction);
     session.redo_stack.clear();
-    trim_undo_stack(&mut session.undo_stack);
+    if let Err(error) = persist_undo_session(&root, session) {
+        // The canonical edit has already succeeded. Undo metadata is disposable,
+        // so a damaged cache must not turn that edit into a reported failure.
+        eprintln!("{error}");
+    }
     Ok(())
 }
 
@@ -628,8 +696,8 @@ fn undo_row_snapshots_equal(
 
 fn undo_status_for(store: &WorkspaceSessionStore, path: &str) -> Result<UndoStatus, String> {
     let root = normalize_workspace_root(path);
-    let sessions = store.undo_sessions.lock().map_err(|err| err.to_string())?;
-    let session = sessions.get(&root).cloned().unwrap_or_default();
+    let mut sessions = store.undo_sessions.lock().map_err(|err| err.to_string())?;
+    let session = reload_undo_session(&mut sessions, &root)?;
     Ok(UndoStatus {
         can_undo: session.undo_stack.last().is_some(),
         can_redo: session.redo_stack.last().is_some(),
@@ -935,7 +1003,11 @@ fn apply_undo_transaction(
     transaction: &UndoTransaction,
     direction: UndoDirection,
 ) -> Result<(), String> {
-    let mut workspace = workspace_for_mutation(store, path)?;
+    // Undo can be triggered by a session that predates another frontend's edit.
+    // Load the canonical files while holding the workspace lock rather than
+    // trusting timestamp and size based session fingerprints.
+    let mut workspace =
+        Workspace::load(normalize_workspace_root(path)).map_err(|err| err.to_string())?;
     let root = workspace.root.clone();
     let ordered_changes: Vec<&UndoChange> = match direction {
         UndoDirection::Undo => transaction.changes.iter().rev().collect(),
@@ -1864,6 +1936,7 @@ pub fn create_workspace_gitignore(
     state: &WorkspaceSessionStore,
     path: String,
 ) -> Result<String, String> {
+    let _lock = acquire_workspace_mutation(state, &path)?;
     with_workspace(&state, &path, |session| {
         core_create_lokate_gitignore(&session.root)
             .map(|created| created.display().to_string())
@@ -2103,7 +2176,7 @@ pub fn save_json_file(
     key: String,
     value: Value,
 ) -> Result<String, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let (root, relative_path, before) = with_workspace(&state, &path, |session| {
         let reference = session
             .workspace
@@ -2150,7 +2223,7 @@ pub fn save_styles(
     path: String,
     styles: BTreeMap<String, StyleEntry>,
 ) -> Result<String, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let before = with_workspace(&state, &path, |session| {
         serde_json::to_value(&session.workspace.styles).map_err(|err| err.to_string())
     })?;
@@ -2202,7 +2275,7 @@ pub fn save_reference_aliases(
     path: String,
     aliases: Vec<ReferenceAlias>,
 ) -> Result<String, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let root = normalize_workspace_root(&path);
     let alias_path = reference_aliases_path(&root);
     let before = std::fs::read_to_string(&alias_path).unwrap_or_default();
@@ -2242,8 +2315,8 @@ pub fn undo_history(
     limit: Option<usize>,
 ) -> Result<UndoHistoryResult, String> {
     let root = normalize_workspace_root(&path);
-    let sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
-    let session = sessions.get(&root).cloned().unwrap_or_default();
+    let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+    let session = reload_undo_session(&mut sessions, &root)?;
     let limit = limit.unwrap_or(30).min(200);
     let mut items = Vec::new();
     for transaction in session.undo_stack.iter().rev().take(limit) {
@@ -2272,18 +2345,22 @@ pub fn undo_begin_group(
     label: String,
     origin: Option<String>,
 ) -> Result<UndoStatus, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let root = normalize_workspace_root(&path);
     {
         let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
-        let session = sessions.entry(root).or_default();
+        let session = reload_undo_session(&mut sessions, &root)?;
         if session.active_group.is_some() {
             return Err("An undo group is already active.".to_string());
         }
         session.active_group = Some(UndoGroup {
             id: new_undo_id(),
             label: label.trim().to_string(),
-            origin: origin.unwrap_or_else(|| "manual".to_string()),
+            origin: state
+                .frontend
+                .clone()
+                .or(origin)
+                .unwrap_or_else(|| "manual".to_string()),
             occurred_at: now_stamp(),
             changes: Vec::new(),
         });
@@ -2292,12 +2369,12 @@ pub fn undo_begin_group(
 }
 
 pub fn undo_end_group(state: &WorkspaceSessionStore, path: String) -> Result<UndoStatus, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let root = normalize_workspace_root(&path);
     let mut had_group = false;
     {
         let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
-        let session = sessions.entry(root).or_default();
+        let session = reload_undo_session(&mut sessions, &root)?;
         if let Some(group) = session.active_group.take() {
             had_group = true;
             let changes = compact_undo_changes(group.changes);
@@ -2314,7 +2391,10 @@ pub fn undo_end_group(state: &WorkspaceSessionStore, path: String) -> Result<Und
             }
         }
     }
-    let _ = had_group;
+    if had_group {
+        let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        persist_undo_session(&root, sessions.get_mut(&root).unwrap())?;
+    }
     undo_status_for(&state, &path)
 }
 
@@ -2322,7 +2402,7 @@ pub fn undo_cancel_group(
     state: &WorkspaceSessionStore,
     path: String,
 ) -> Result<UndoStatus, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let root = normalize_workspace_root(&path);
     {
         let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
@@ -2334,10 +2414,11 @@ pub fn undo_cancel_group(
 }
 
 pub fn undo_last(state: &WorkspaceSessionStore, path: String) -> Result<UndoCommandResult, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let root = normalize_workspace_root(&path);
     let transaction = {
-        let sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        reload_undo_session(&mut sessions, &root)?;
         sessions
             .get(&root)
             .and_then(|session| session.undo_stack.last())
@@ -2347,7 +2428,7 @@ pub fn undo_last(state: &WorkspaceSessionStore, path: String) -> Result<UndoComm
     apply_undo_transaction(&state, &path, &transaction, UndoDirection::Undo)?;
     {
         let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
-        let session = sessions.entry(root).or_default();
+        let session = reload_undo_session(&mut sessions, &root)?;
         let Some(popped) = session.undo_stack.pop() else {
             return Err("Undo stack changed before the operation completed.".to_string());
         };
@@ -2356,6 +2437,7 @@ pub fn undo_last(state: &WorkspaceSessionStore, path: String) -> Result<UndoComm
             return Err("Undo stack changed before the operation completed.".to_string());
         }
         session.redo_stack.push(transaction.clone());
+        persist_undo_session(&root, session)?;
     }
     Ok(UndoCommandResult {
         action: "undo".to_string(),
@@ -2365,10 +2447,11 @@ pub fn undo_last(state: &WorkspaceSessionStore, path: String) -> Result<UndoComm
 }
 
 pub fn redo_last(state: &WorkspaceSessionStore, path: String) -> Result<UndoCommandResult, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let root = normalize_workspace_root(&path);
     let transaction = {
-        let sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
+        reload_undo_session(&mut sessions, &root)?;
         sessions
             .get(&root)
             .and_then(|session| session.redo_stack.last())
@@ -2378,7 +2461,7 @@ pub fn redo_last(state: &WorkspaceSessionStore, path: String) -> Result<UndoComm
     apply_undo_transaction(&state, &path, &transaction, UndoDirection::Redo)?;
     {
         let mut sessions = state.undo_sessions.lock().map_err(|err| err.to_string())?;
-        let session = sessions.entry(root).or_default();
+        let session = reload_undo_session(&mut sessions, &root)?;
         let Some(popped) = session.redo_stack.pop() else {
             return Err("Redo stack changed before the operation completed.".to_string());
         };
@@ -2387,7 +2470,7 @@ pub fn redo_last(state: &WorkspaceSessionStore, path: String) -> Result<UndoComm
             return Err("Redo stack changed before the operation completed.".to_string());
         }
         session.undo_stack.push(transaction.clone());
-        trim_undo_stack(&mut session.undo_stack);
+        persist_undo_session(&root, session)?;
     }
     Ok(UndoCommandResult {
         action: "redo".to_string(),
@@ -2401,7 +2484,7 @@ pub fn generate_workspace(
     path: String,
     ignore_errors: Option<bool>,
 ) -> Result<GenerateResult, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     with_workspace(&state, &path, |session| {
         let validation = session_validation(session);
         let result = core_generate_workspace_with_validation_report(
@@ -2426,6 +2509,7 @@ pub fn update_translator_cell(
     language: String,
     value: String,
 ) -> Result<String, String> {
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let mut ws = workspace_for_mutation(&state, &path)?;
     let before = require_undo_row_snapshot(&ws, &table, &key)?;
     let result =
@@ -2453,6 +2537,7 @@ pub fn update_format_row(
     new_key: String,
     value: String,
 ) -> Result<String, String> {
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let mut ws = workspace_for_mutation(&state, &path)?;
     let before = require_undo_row_snapshot(&ws, &table, &key)?;
     let result = core_update_format_row(&mut ws, &table, &key, &new_key, &value)
@@ -2480,6 +2565,7 @@ pub fn create_translator_row(
     language: String,
     value: String,
 ) -> Result<String, String> {
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let mut ws = workspace_for_mutation(&state, &path)?;
     let before = undo_row_snapshot(&ws, &table, &key)?;
     let result = core_create_translator_row(&mut ws, &table, &key, &id, &language, &value)
@@ -2505,6 +2591,7 @@ pub fn create_format_row(
     key: String,
     value: String,
 ) -> Result<String, String> {
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let mut ws = workspace_for_mutation(&state, &path)?;
     let before = undo_row_snapshot(&ws, &table, &key)?;
     let result =
@@ -2529,6 +2616,7 @@ pub fn delete_row(
     table: String,
     key: String,
 ) -> Result<String, String> {
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let mut ws = workspace_for_mutation(&state, &path)?;
     let before = require_undo_row_snapshot(&ws, &table, &key)?;
     let result = core_delete_row(&mut ws, &table, &key).map_err(|err| err.to_string())?;
@@ -2552,6 +2640,7 @@ pub fn duplicate_row(
     key: String,
     new_key: String,
 ) -> Result<String, String> {
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let mut ws = workspace_for_mutation(&state, &path)?;
     let before = undo_row_snapshot(&ws, &table, &new_key)?;
     let result =
@@ -2640,7 +2729,7 @@ pub fn start_external_csv_edit(
     table: String,
     opener: impl FnOnce(&Path) -> Result<(), String>,
 ) -> Result<ExternalCsvEditSession, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let root = normalize_workspace_root(&path);
     let edit = with_workspace(&state, &path, |session| {
         let summary = session
@@ -2722,6 +2811,7 @@ fn finish_external_csv_edit_inner(
     path: &str,
 ) -> Result<ExternalCsvReloadResult, String> {
     let root = normalize_workspace_root(path);
+    let _lock = WorkspaceLock::acquire(&root, state.frontend())?;
     let edit = state
         .external_csv_edits
         .lock()
@@ -2737,6 +2827,7 @@ fn finish_external_csv_edit_inner(
         .lock()
         .map_err(|err| err.to_string())?
         .insert(root.clone(), refreshed);
+    persist_undo_session(&root, &mut UndoSession::default())?;
     state
         .undo_sessions
         .lock()
@@ -2760,6 +2851,7 @@ pub fn export_translator_package(
     language: String,
     out_dir: String,
 ) -> Result<ExportResult, String> {
+    let _lock = acquire_workspace_mutation(state, &path)?;
     with_workspace(&state, &path, |session| {
         core_export_package(&session.workspace, &table, &language, out_dir)
             .map_err(|err| err.to_string())
@@ -2771,6 +2863,7 @@ pub fn import_translator_package(
     path: String,
     package_dir: String,
 ) -> Result<ImportResult, String> {
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let mut ws = workspace_for_mutation(&state, &path)?;
     let result = core_import_package(&mut ws, package_dir).map_err(|err| err.to_string())?;
     refresh_session(&state, &path, RefreshScope::Tables);
@@ -2779,8 +2872,8 @@ pub fn import_translator_package(
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct MergePackagesResult {
-    imported: Vec<ImportResult>,
-    skipped: Vec<String>,
+    pub imported: Vec<ImportResult>,
+    pub skipped: Vec<String>,
 }
 
 pub fn merge_translator_packages(
@@ -2788,7 +2881,7 @@ pub fn merge_translator_packages(
     path: String,
     packages_dir: String,
 ) -> Result<MergePackagesResult, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let package_dirs =
         discover_package_dirs(Path::new(&packages_dir)).map_err(|err| err.to_string())?;
     let mut imported = Vec::new();
@@ -2838,7 +2931,7 @@ pub fn set_workflow(
     path: String,
     workflow: RowWorkflow,
 ) -> Result<(), String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let db = LokateDb::open(path).map_err(|err| err.to_string())?;
     db.set_row_workflow(&workflow)
         .map_err(|err| err.to_string())
@@ -2848,7 +2941,7 @@ pub fn history_init(
     state: &WorkspaceSessionStore,
     path: String,
 ) -> Result<HistoryInitResult, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let result = with_workspace(&state, &path, |session| {
         core_init_history(&session.workspace).map_err(|err| err.to_string())
     })?;
@@ -2877,7 +2970,7 @@ pub fn create_release(
     version: String,
     note: Option<String>,
 ) -> Result<ReleaseCreateResult, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     with_workspace(&state, &path, |session| {
         core_create_release(&session.workspace, &version, note.as_deref())
             .map_err(|err| err.to_string())
@@ -2972,7 +3065,7 @@ pub fn changes_reconcile(
     mode: String,
     cells: Vec<ChangesReconcileCell>,
 ) -> Result<ChangesReconcileResult, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let result = with_workspace(&state, &path, |session| {
         core_reconcile_changes(&session.workspace, &mode, &cells).map_err(|err| err.to_string())
     })?;
@@ -3035,7 +3128,7 @@ pub fn ai_suggest(
     language: String,
     model: Option<String>,
 ) -> Result<AiDraft, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let (workspace, context) = with_workspace(&state, &path, |session| {
         let start = Instant::now();
         let context = core_build_ai_context_with_tokens(
@@ -3056,7 +3149,7 @@ pub fn ai_suggest(
             context.table, context.key, context.source_language
         ));
     }
-    let settings = read_app_settings(Path::new(&path)).map_err(|err| err.to_string())?;
+    let settings = ai_settings_for_store(state, Path::new(&path))?;
     let (suggestion, response_model, token_usage, provider) = match settings.ai_provider {
         AiProviderKind::OpenAiApi => {
             let config =
@@ -3101,7 +3194,7 @@ pub fn ai_suggest_batch(
     cells: Vec<AiSuggestBatchCell>,
     model: Option<String>,
 ) -> Result<AiDraftBatchCommandResult, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     if cells.is_empty() {
         return Ok(AiDraftBatchCommandResult {
             drafts: Vec::new(),
@@ -3137,7 +3230,7 @@ pub fn ai_suggest_batch(
         perf_log_token_stats(&session.token_cache);
         Ok((session.workspace.clone(), contexts))
     })?;
-    let settings = read_app_settings(Path::new(&path)).map_err(|err| err.to_string())?;
+    let settings = ai_settings_for_store(state, Path::new(&path))?;
     let selected_provider = settings.ai_provider;
     let selected_model = match selected_provider {
         AiProviderKind::OpenAiApi => model
@@ -3245,6 +3338,7 @@ pub fn ai_accept(
     path: String,
     draft_id: String,
 ) -> Result<AiAcceptResult, String> {
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let mut ws = workspace_for_mutation(&state, &path)?;
     let draft_before = core_list_ai_drafts(&ws)
         .map_err(|err| err.to_string())?
@@ -3294,7 +3388,7 @@ pub fn ai_reject(
     draft_id: String,
     note: Option<String>,
 ) -> Result<AiDraft, String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     with_workspace(&state, &path, |session| {
         core_reject_ai_draft(&session.workspace, &draft_id, note.as_deref())
             .map_err(|err| err.to_string())
@@ -3318,7 +3412,7 @@ pub fn save_glossary(
     path: String,
     glossary: Glossary,
 ) -> Result<(), String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let before = with_workspace(&state, &path, |session| {
         let glossary = core_load_glossary(&session.workspace).map_err(|err| err.to_string())?;
         serde_json::to_value(&glossary).map_err(|err| err.to_string())
@@ -3346,17 +3440,11 @@ pub fn save_glossary(
     result
 }
 
-pub fn get_game_context(state: &WorkspaceSessionStore, path: String) -> Result<String, String> {
+pub fn get_game_context(_state: &WorkspaceSessionStore, path: String) -> Result<String, String> {
     let root = PathBuf::from(&path);
     let context_path = root.join(".lokate").join("ai").join("game_context.md");
     if !context_path.exists() {
-        ensure_workspace_writable(&state, &path)?;
-        std::fs::create_dir_all(root.join(".lokate").join("ai")).map_err(|err| err.to_string())?;
-        atomic_write(
-            &context_path,
-            b"# Game Context\n\nDescribe the game, tone, setting, UI voice, and translation rules here.\n",
-        )
-        .map_err(|err| err.to_string())?;
+        return Ok("# Game Context\n\nDescribe the game, tone, setting, UI voice, and translation rules here.\n".to_string());
     }
     std::fs::read_to_string(context_path).map_err(|err| err.to_string())
 }
@@ -3366,7 +3454,7 @@ pub fn save_game_context(
     path: String,
     text: String,
 ) -> Result<(), String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let root = PathBuf::from(&path);
     std::fs::create_dir_all(root.join(".lokate").join("ai")).map_err(|err| err.to_string())?;
     let context_path = root.join(".lokate").join("ai").join("game_context.md");
@@ -3400,7 +3488,7 @@ pub fn ai_generate_glossary(
     let input = with_workspace(&state, &path, |session| {
         Ok(ai_knowledge_input(&session.workspace, glossary))
     })?;
-    let settings = read_app_settings(Path::new(&path)).map_err(|err| err.to_string())?;
+    let settings = ai_settings_for_store(state, Path::new(&path))?;
     let (glossary, token_usage) = match settings.ai_provider {
         AiProviderKind::OpenAiApi => {
             let config =
@@ -3436,7 +3524,7 @@ pub fn ai_translate_glossary(
     let input = with_workspace(&state, &path, |session| {
         Ok(ai_knowledge_input(&session.workspace, glossary))
     })?;
-    let settings = read_app_settings(Path::new(&path)).map_err(|err| err.to_string())?;
+    let settings = ai_settings_for_store(state, Path::new(&path))?;
     let (glossary, token_usage) = match settings.ai_provider {
         AiProviderKind::OpenAiApi => {
             let config =
@@ -3474,7 +3562,7 @@ pub fn ai_generate_game_context(
         Ok(ai_knowledge_input(&session.workspace, glossary))
     })?;
     input.existing_game_context = current_context;
-    let settings = read_app_settings(Path::new(&path)).map_err(|err| err.to_string())?;
+    let settings = ai_settings_for_store(state, Path::new(&path))?;
     let (text, token_usage) = match settings.ai_provider {
         AiProviderKind::OpenAiApi => {
             let config =
@@ -3531,7 +3619,7 @@ pub fn save_app_settings(
     path: String,
     settings: AppSettings,
 ) -> Result<(), String> {
-    ensure_workspace_writable(&state, &path)?;
+    let _lock = acquire_workspace_mutation(state, &path)?;
     let root = PathBuf::from(path);
     std::fs::create_dir_all(root.join(".lokate").join("ai")).map_err(|err| err.to_string())?;
     let normalized = AppSettings {
@@ -3770,6 +3858,192 @@ mod undo_tests {
             relative_path: "ui.csv".to_string(),
             file_name: "ui.csv".to_string(),
         }
+    }
+
+    #[test]
+    fn desktop_can_undo_a_persisted_cli_row_edit() {
+        let dir = tempfile::tempdir().unwrap();
+        write_external_csv_workspace(dir.path(), "Bonjour");
+        let path = dir.path().to_string_lossy().into_owned();
+        let desktop = WorkspaceSessionStore::default();
+        // Prime the desktop session before another frontend changes its files.
+        get_row(&desktop, path.clone(), "ui".into(), "hello".into()).unwrap();
+        update_translator_cell(
+            &WorkspaceSessionStore::with_frontend("cli"),
+            path.clone(),
+            "ui".into(),
+            "hello".into(),
+            "hello".into(),
+            "1".into(),
+            "French(fr)".into(),
+            "Salut from CLI".into(),
+        )
+        .unwrap();
+        assert_eq!(
+            undo_history(&desktop, path.clone(), None).unwrap().items[0]
+                .transaction
+                .origin,
+            "cli"
+        );
+        undo_last(&desktop, path.clone()).unwrap();
+        assert_eq!(
+            get_row(&desktop, path.clone(), "ui".into(), "hello".into())
+                .unwrap()
+                .values["French(fr)"],
+            "Bonjour"
+        );
+        redo_last(&WorkspaceSessionStore::with_frontend("cli"), path).unwrap();
+        assert!(std::fs::read_to_string(dir.path().join("ui.csv"))
+            .unwrap()
+            .contains("Salut from CLI"));
+    }
+
+    #[test]
+    fn locked_workspace_allows_reads_and_releases_after_failed_mutation() {
+        let dir = tempfile::tempdir().unwrap();
+        write_external_csv_workspace(dir.path(), "Bonjour");
+        let path = dir.path().to_string_lossy().into_owned();
+        let state = WorkspaceSessionStore::default();
+        let lock = WorkspaceLock::acquire(dir.path(), "cli").unwrap();
+        assert!(validate_workspace(&state, path.clone()).is_ok());
+        assert!(get_game_context(&state, path.clone()).is_ok());
+        assert!(save_game_context(&state, path.clone(), "Blocked".into())
+            .unwrap_err()
+            .contains("cli"));
+        assert!(!dir.path().join(".lokate/ai/game_context.md").exists());
+        drop(lock);
+        assert!(delete_row(&state, path, "ui".into(), "missing".into()).is_err());
+        assert!(workspace_lock_status(dir.path()).unwrap().is_none());
+    }
+
+    #[test]
+    fn undo_recovers_bad_files_trims_and_records_cli_origin() {
+        let dir = tempfile::tempdir().unwrap();
+        write_external_csv_workspace(dir.path(), "Bonjour");
+        let path = dir.path().to_string_lossy().into_owned();
+        let file = dir.path().join(".lokate/cache/undo.json");
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        let state = WorkspaceSessionStore::with_frontend("cli");
+        for bad in ["", "{broken", "null"] {
+            std::fs::write(&file, bad).unwrap();
+            assert!(!undo_status(&state, path.clone()).unwrap().can_undo);
+            save_game_context(&state, path.clone(), bad.to_string() + "context").unwrap();
+            assert_eq!(
+                undo_status(&state, path.clone())
+                    .unwrap()
+                    .undo
+                    .unwrap()
+                    .origin,
+                "cli"
+            );
+        }
+        let mut session: UndoSession =
+            serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
+        let transaction = session.undo_stack[0].clone();
+        session.undo_stack = (0..205)
+            .map(|index| {
+                let mut item = transaction.clone();
+                item.id = index.to_string();
+                item
+            })
+            .collect();
+        // Loading oversized histories also enforces the limit.
+        std::fs::write(&file, serde_json::to_vec(&session).unwrap()).unwrap();
+        assert_eq!(
+            undo_history(&state, path.clone(), Some(200))
+                .unwrap()
+                .items
+                .len(),
+            200
+        );
+        save_game_context(&state, path, "Latest".into()).unwrap();
+        let persisted: UndoSession =
+            serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
+        assert_eq!(persisted.undo_stack.len(), 200);
+        assert_eq!(persisted.undo_stack[0].id, "6");
+        assert!(persisted.redo_stack.is_empty());
+    }
+
+    #[test]
+    fn active_undo_group_is_process_local_and_persists_on_end() {
+        let dir = tempfile::tempdir().unwrap();
+        write_external_csv_workspace(dir.path(), "Bonjour");
+        let path = dir.path().to_string_lossy().into_owned();
+        let state = WorkspaceSessionStore::with_frontend("cli");
+        undo_begin_group(&state, path.clone(), "Group".into(), None).unwrap();
+        save_game_context(&state, path.clone(), "First".into()).unwrap();
+        save_game_context(&state, path.clone(), "Second".into()).unwrap();
+        assert!(
+            !undo_status(&WorkspaceSessionStore::default(), path.clone())
+                .unwrap()
+                .can_undo
+        );
+        undo_end_group(&state, path.clone()).unwrap();
+        let other = WorkspaceSessionStore::default();
+        assert_eq!(
+            undo_history(&other, path.clone(), None)
+                .unwrap()
+                .items
+                .len(),
+            1
+        );
+        undo_last(&other, path).unwrap();
+    }
+
+    #[test]
+    fn unreadable_undo_history_starts_empty() {
+        let dir = tempfile::tempdir().unwrap();
+        write_external_csv_workspace(dir.path(), "Bonjour");
+        let history_path = dir.path().join(".lokate/cache/undo.json");
+        std::fs::create_dir_all(&history_path).unwrap();
+        let state = WorkspaceSessionStore::default();
+        assert!(
+            !undo_status(&state, dir.path().to_string_lossy().into_owned())
+                .unwrap()
+                .can_undo
+        );
+        save_game_context(
+            &state,
+            dir.path().to_string_lossy().into_owned(),
+            "Updated despite unreadable undo history".into(),
+        )
+        .unwrap();
+        assert!(
+            std::fs::read_to_string(dir.path().join(".lokate/ai/game_context.md"))
+                .unwrap()
+                .contains("Updated despite unreadable undo history")
+        );
+    }
+
+    #[test]
+    fn undo_cache_needs_no_new_gitignore_pattern() {
+        let dir = tempfile::tempdir().unwrap();
+        write_external_csv_workspace(dir.path(), "Bonjour");
+        core_create_lokate_gitignore(dir.path()).unwrap();
+        let path = dir.path().to_string_lossy().into_owned();
+        let state = WorkspaceSessionStore::default();
+        save_game_context(&state, path.clone(), "Context".into()).unwrap();
+        assert!(dir.path().join(".lokate/cache/undo.json").exists());
+        assert!(open_workspace(&state, path)
+            .unwrap()
+            .gitignore_warning
+            .is_none());
+    }
+
+    #[test]
+    fn undo_history_survives_a_new_store_and_reloads_after_writes() {
+        let dir = tempfile::tempdir().unwrap();
+        write_external_csv_workspace(dir.path(), "Bonjour");
+        let path = dir.path().to_string_lossy().into_owned();
+        let first = WorkspaceSessionStore::default();
+        let second = WorkspaceSessionStore::default();
+        assert!(!undo_status(&second, path.clone()).unwrap().can_undo);
+        save_game_context(&first, path.clone(), "New context".into()).unwrap();
+        assert!(undo_status(&second, path.clone()).unwrap().can_undo);
+        undo_last(&second, path.clone()).unwrap();
+        assert!(undo_status(&first, path.clone()).unwrap().can_redo);
+        redo_last(&WorkspaceSessionStore::default(), path.clone()).unwrap();
+        assert_eq!(get_game_context(&first, path).unwrap(), "New context");
     }
 
     #[test]
@@ -4090,6 +4364,82 @@ fn read_app_settings(root: &Path) -> std::io::Result<AppSettings> {
     let data = std::fs::read(path)?;
     let settings = serde_json::from_slice(&data).unwrap_or_default();
     Ok(settings)
+}
+
+fn ai_settings_for_store(
+    store: &WorkspaceSessionStore,
+    root: &Path,
+) -> Result<AppSettings, String> {
+    let settings = read_app_settings(root).map_err(|err| err.to_string())?;
+    configure_ai_settings_for_frontend(store, settings, || std::env::var("OPENAI_API_KEY").ok())
+}
+
+fn configure_ai_settings_for_frontend(
+    store: &WorkspaceSessionStore,
+    mut settings: AppSettings,
+    environment_key: impl FnOnce() -> Option<String>,
+) -> Result<AppSettings, String> {
+    if store.frontend() == "cli" {
+        let key = environment_key().unwrap_or_default().trim().to_string();
+        if key.is_empty() {
+            return Err(
+                "Set OPENAI_API_KEY to a non-empty API key before running an AI command.".into(),
+            );
+        }
+        settings.ai_provider = AiProviderKind::OpenAiApi;
+        settings.openai_api_key = key;
+    }
+    Ok(settings)
+}
+
+#[cfg(test)]
+mod cli_ai_settings_tests {
+    use super::*;
+
+    fn desktop_settings() -> AppSettings {
+        AppSettings {
+            ai_provider: AiProviderKind::ChatGptSubscription,
+            openai_api_key: "saved-desktop-key".into(),
+            openai_model: "saved-model".into(),
+            ..AppSettings::default()
+        }
+    }
+
+    #[test]
+    fn cli_ai_settings_use_environment_key_and_api_provider() {
+        let store = WorkspaceSessionStore::with_frontend("cli");
+        let settings = configure_ai_settings_for_frontend(&store, desktop_settings(), || {
+            Some("  environment-key  ".into())
+        })
+        .unwrap();
+        assert_eq!(settings.ai_provider, AiProviderKind::OpenAiApi);
+        let config = openai_config_for_settings(settings, None).unwrap();
+        assert_eq!(config.api_key, "environment-key");
+        assert_eq!(config.model, "saved-model");
+    }
+
+    #[test]
+    fn cli_ai_settings_reject_missing_or_blank_environment_key() {
+        let store = WorkspaceSessionStore::with_frontend("cli");
+        for key in [None, Some(String::new()), Some(" \t\n".into())] {
+            let error =
+                configure_ai_settings_for_frontend(&store, desktop_settings(), || key).unwrap_err();
+            assert!(error.contains("OPENAI_API_KEY"));
+            assert!(error.contains("Set"));
+        }
+    }
+
+    #[test]
+    fn desktop_ai_settings_preserve_saved_provider_and_key() {
+        let settings = configure_ai_settings_for_frontend(
+            &WorkspaceSessionStore::default(),
+            desktop_settings(),
+            || panic!("desktop configuration must not inspect CLI credentials"),
+        )
+        .unwrap();
+        assert_eq!(settings.ai_provider, AiProviderKind::ChatGptSubscription);
+        assert_eq!(settings.openai_api_key, "saved-desktop-key");
+    }
 }
 
 fn openai_config_for_settings(

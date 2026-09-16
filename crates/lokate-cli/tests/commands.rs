@@ -252,6 +252,77 @@ fn check_and_ignore_errors_are_usage_errors_before_workspace_loading() {
 }
 
 #[test]
+fn locks_refuse_writes_allow_reads_and_unlock_with_explicit_override() {
+    let temp = fixture();
+    let root = temp.path();
+    let lock = lokate_app::WorkspaceLock::acquire(root, "desktop-test").unwrap();
+    let before = snapshot(root);
+    let error = run(root, &["generate"], 2);
+    assert!(error["error"].as_str().unwrap().contains("desktop-test"));
+    run(root, &["validate"], 0);
+    run(root, &["undo", "--history"], 0);
+    run(root, &["unlock"], 2);
+    assert_unchanged(root, &before);
+    let removed = run(root, &["unlock", "--force"], 0);
+    assert_eq!(removed["frontend"], "desktop-test");
+    assert!(!root.join(".lokate/cache/lock").exists());
+    drop(lock);
+    assert!(run(root, &["unlock"], 0).is_null());
+    fs::write(root.join(".lokate/cache/lock"), serde_json::to_vec(&serde_json::json!({"pid": 1,"frontend":"expired-test","timestamp":"2000-01-01T00:00:00Z"})).unwrap()).unwrap();
+    let removed = run(root, &["unlock"], 0);
+    assert_eq!(removed["stale"], true);
+    assert_eq!(removed["frontend"], "expired-test");
+}
+
+#[test]
+fn separate_cli_processes_share_desktop_undo_redo_and_history() {
+    let temp = fixture();
+    let root = temp.path();
+    let rows = run(root, &["rows", "general"], 0);
+    let key = rows[0]["key"].as_str().unwrap();
+    let original = run(root, &["get", "general", key], 0)["values"]["English(en)"].clone();
+    let state = lokate_app::WorkspaceSessionStore::with_frontend("desktop");
+    lokate_app::update_translator_cell(
+        &state,
+        root.display().to_string(),
+        "general".into(),
+        key.into(),
+        key.into(),
+        rows[0]["id"].as_str().unwrap().into(),
+        "English(en)".into(),
+        "Persistent desktop edit".into(),
+    )
+    .unwrap();
+    drop(state);
+    let history = run(root, &["undo", "--history"], 0);
+    assert_eq!(history["items"][0]["state"], "undoable");
+    assert!(history["items"][0]["transaction"]["origin"]
+        .as_str()
+        .unwrap()
+        .contains("desktop"));
+    let undone = run(root, &["undo"], 0);
+    assert_eq!(undone["action"], "undo");
+    assert_eq!(
+        run(root, &["get", "general", key], 0)["values"]["English(en)"],
+        original
+    );
+    assert_eq!(
+        run(root, &["undo", "--history"], 0)["items"][0]["state"],
+        "redoable"
+    );
+    let redone = run(root, &["redo"], 0);
+    assert_eq!(redone["action"], "redo");
+    assert_eq!(
+        run(root, &["get", "general", key], 0)["values"]["English(en)"],
+        "Persistent desktop edit"
+    );
+    assert_eq!(
+        run(root, &["undo", "--history"], 0)["items"][0]["state"],
+        "undoable"
+    );
+}
+
+#[test]
 fn package_round_trip_and_conflict_checks() {
     let temp = fixture();
     let root = temp.path();
