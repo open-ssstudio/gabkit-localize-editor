@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
+use std::path::{Component, Path};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GeneratedFile {
@@ -38,6 +39,50 @@ pub fn generate_workspace(
     generate_workspace_with_tokens(workspace, ignore_errors, &mut token_cache)
 }
 
+fn validate_alternate_destination_paths(workspace: &Workspace) -> crate::workspace::Result<()> {
+    for table in workspace.tables.values().filter(|table| !table.is_resource) {
+        let Some(output) = table.output_path() else {
+            continue;
+        };
+        let path = Path::new(output);
+        if path.is_absolute()
+            || path.components().any(|component| {
+                matches!(
+                    component,
+                    Component::ParentDir | Component::RootDir | Component::Prefix(_)
+                )
+            })
+        {
+            return Err(WorkspaceError::Message(format!(
+                "alternate generation output path {output:?} must be a safe relative path"
+            )));
+        }
+    }
+    Ok(())
+}
+
+/// Generates workspace artifacts beneath `destination_root` without modifying the source workspace.
+///
+/// References and legacy linked keyword CSV files are still read from `workspace.root`.
+/// Existing files in the destination are overwritten without creating workspace snapshots.
+pub fn generate_workspace_to(
+    workspace: &Workspace,
+    destination_root: &Path,
+    ignore_errors: bool,
+) -> crate::workspace::Result<GenerateResult> {
+    validate_alternate_destination_paths(workspace)?;
+    let mut token_cache = TextTokenCache::from_workspace(workspace);
+    let report = validate_workspace_with_tokens(workspace, &mut token_cache);
+    generate_workspace_to_with_validation_report(
+        workspace,
+        destination_root,
+        ignore_errors,
+        &mut token_cache,
+        &report,
+        false,
+    )
+}
+
 pub fn generate_workspace_with_tokens(
     workspace: &Workspace,
     ignore_errors: bool,
@@ -52,6 +97,24 @@ pub fn generate_workspace_with_validation_report(
     ignore_errors: bool,
     token_cache: &mut TextTokenCache,
     report: &DiagnosticReport,
+) -> crate::workspace::Result<GenerateResult> {
+    generate_workspace_to_with_validation_report(
+        workspace,
+        &workspace.root,
+        ignore_errors,
+        token_cache,
+        report,
+        true,
+    )
+}
+
+fn generate_workspace_to_with_validation_report(
+    workspace: &Workspace,
+    destination_root: &Path,
+    ignore_errors: bool,
+    token_cache: &mut TextTokenCache,
+    report: &DiagnosticReport,
+    snapshot_existing: bool,
 ) -> crate::workspace::Result<GenerateResult> {
     if report
         .diagnostics
@@ -133,8 +196,8 @@ pub fn generate_workspace_with_validation_report(
         let bytes = writer.into_inner().map_err(|err| {
             WorkspaceError::Message(format!("failed to finish csv writer: {}", err.error()))
         })?;
-        let full_path = workspace.root.join(output);
-        if full_path.exists() {
+        let full_path = destination_root.join(output);
+        if snapshot_existing && full_path.exists() {
             snapshot_file(workspace, &full_path)?;
         }
         atomic_write(&full_path, &bytes)?;
@@ -144,7 +207,13 @@ pub fn generate_workspace_with_validation_report(
             kind: "localization".to_string(),
         });
     }
-    write_character_sets(workspace, character_sets, &mut result)?;
+    write_character_sets(
+        workspace,
+        destination_root,
+        character_sets,
+        &mut result,
+        snapshot_existing,
+    )?;
 
     let link_report = build_link_manifest_report(workspace, token_cache);
     let link_csharp_report = build_link_csharp_report(workspace, &link_report);
@@ -177,8 +246,8 @@ pub fn generate_workspace_with_validation_report(
             .as_ref()
             .expect("checked link manifest presence");
         let bytes = serialize_link_manifest(manifest)?;
-        let full_path = workspace.root.join(&artifact.relative_path);
-        if full_path.exists() {
+        let full_path = destination_root.join(&artifact.relative_path);
+        if snapshot_existing && full_path.exists() {
             snapshot_file(workspace, &full_path)?;
         }
         atomic_write(&full_path, &bytes)?;
@@ -195,8 +264,8 @@ pub fn generate_workspace_with_validation_report(
                 .push(format!("link_csharp_skipped: {}", artifact.relative_path));
             return Ok(result);
         };
-        let full_path = workspace.root.join(&artifact.relative_path);
-        if full_path.exists() {
+        let full_path = destination_root.join(&artifact.relative_path);
+        if snapshot_existing && full_path.exists() {
             snapshot_file(workspace, &full_path)?;
         }
         atomic_write(&full_path, &bytes)?;
@@ -248,10 +317,12 @@ fn collect_visible_characters(value: &str, characters: &mut BTreeSet<char>) {
 
 fn write_character_sets(
     workspace: &Workspace,
+    destination_root: &Path,
     character_sets: BTreeMap<String, BTreeSet<char>>,
     result: &mut GenerateResult,
+    snapshot_existing: bool,
 ) -> crate::workspace::Result<()> {
-    let output_dir = workspace.root.join("character-set");
+    let output_dir = destination_root.join("character-set");
     let mut used_stems = BTreeSet::new();
     for language in &workspace.languages {
         let base_stem = language_file_stem(language);
@@ -267,7 +338,7 @@ fn write_character_sets(
             .into_iter()
             .flat_map(|characters| characters.iter())
             .collect::<String>();
-        if full_path.exists() {
+        if snapshot_existing && full_path.exists() {
             snapshot_file(workspace, &full_path)?;
         }
         atomic_write(&full_path, content.as_bytes())?;
@@ -958,6 +1029,193 @@ mod tests {
         let characters = fs::read_to_string(workspace.root.join("character-set/en.txt")).unwrap();
         assert!(characters.contains('F'));
         assert!(characters.contains('3'));
+    }
+
+    #[test]
+    fn alternate_root_generation_keeps_source_unchanged_and_reads_legacy_keywords() {
+        let source_root = tempfile::tempdir().unwrap();
+        let destination_root = tempfile::tempdir().unwrap();
+        let source_output = source_root.path().join("final/ItemLocalize.csv");
+        fs::create_dir_all(source_output.parent().unwrap()).unwrap();
+        fs::write(&source_output, "source output\n").unwrap();
+        fs::create_dir_all(source_root.path().join("keyword")).unwrap();
+        fs::write(
+            source_root.path().join("keyword/ItemLinkedKeyword.csv"),
+            "Key\nAlpha\n",
+        )
+        .unwrap();
+        fs::create_dir_all(destination_root.path().join("final")).unwrap();
+        fs::write(
+            destination_root.path().join("final/ItemLocalize.csv"),
+            "previous destination output\n",
+        )
+        .unwrap();
+        fs::write(
+            destination_root.path().join("final/ItemLocalize.link.json"),
+            "previous destination manifest\n",
+        )
+        .unwrap();
+        fs::create_dir_all(destination_root.path().join("character-set")).unwrap();
+        fs::write(
+            destination_root.path().join("character-set/en.txt"),
+            "previous destination character set\n",
+        )
+        .unwrap();
+
+        let item_entry = StringEntry {
+            key: "1001".to_string(),
+            id: String::new(),
+            values: BTreeMap::from([("English(en)".to_string(), "Sword".to_string())]),
+            format: None,
+        };
+        let format_entry = StringEntry {
+            key: "ItemAlpha_name".to_string(),
+            id: String::new(),
+            values: BTreeMap::new(),
+            format: Some("[item#1001]".to_string()),
+        };
+        let tables = BTreeMap::from([
+            (
+                "item".to_string(),
+                StringTable {
+                    key: "item".to_string(),
+                    path: Some("translator/Item.csv".to_string()),
+                    output: None,
+                    keyword: None,
+                    is_translator: true,
+                    is_resource: false,
+                    stylize: false,
+                    style: None,
+                    languages: vec!["English(en)".to_string()],
+                    entries: BTreeMap::from([(item_entry.key.clone(), item_entry)]),
+                    order: vec!["1001".to_string()],
+                },
+            ),
+            (
+                "itemlocalize".to_string(),
+                StringTable {
+                    key: "itemlocalize".to_string(),
+                    path: Some("format/ItemFormat.csv".to_string()),
+                    output: Some("final/ItemLocalize.csv".to_string()),
+                    keyword: Some("keyword/ItemLinkedKeyword.csv".to_string()),
+                    is_translator: false,
+                    is_resource: false,
+                    stylize: false,
+                    style: None,
+                    languages: Vec::new(),
+                    entries: BTreeMap::from([(format_entry.key.clone(), format_entry)]),
+                    order: vec!["ItemAlpha_name".to_string()],
+                },
+            ),
+        ]);
+        let workspace = Workspace {
+            root: source_root.path().to_path_buf(),
+            languages: vec!["English(en)".to_string()],
+            source_language: "English(en)".to_string(),
+            locs: vec![
+                FileMetadata {
+                    key: "item".to_string(),
+                    path: "translator/Item.csv".to_string(),
+                    output: String::new(),
+                    keyword: String::new(),
+                    stylize: false,
+                    style: String::new(),
+                    is_translator: true,
+                    linkable: Some(crate::workspace::LinkableMetadata {
+                        element_type: "item".to_string(),
+                        id_source: "key".to_string(),
+                    }),
+                    link_source: None,
+                },
+                FileMetadata {
+                    key: "ItemLocalize".to_string(),
+                    path: "format/ItemFormat.csv".to_string(),
+                    output: "final/ItemLocalize.csv".to_string(),
+                    keyword: "keyword/ItemLinkedKeyword.csv".to_string(),
+                    stylize: false,
+                    style: String::new(),
+                    is_translator: false,
+                    linkable: None,
+                    link_source: None,
+                },
+            ],
+            refs: Vec::new(),
+            styles: BTreeMap::new(),
+            json_sources: BTreeMap::new(),
+            tables,
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        };
+
+        let result = generate_workspace_to(&workspace, destination_root.path(), false).unwrap();
+
+        assert_eq!(
+            fs::read_to_string(source_output).unwrap(),
+            "source output\n"
+        );
+        assert!(!source_root.path().join(".lokate/snapshots").exists());
+        assert!(destination_root
+            .path()
+            .join("final/ItemLocalize.csv")
+            .exists());
+        assert_ne!(
+            fs::read_to_string(destination_root.path().join("final/ItemLocalize.csv")).unwrap(),
+            "previous destination output\n"
+        );
+        let manifest =
+            fs::read_to_string(destination_root.path().join("final/ItemLocalize.link.json"))
+                .unwrap();
+        assert!(manifest.contains("\"id\": \"Alpha\""), "{manifest}");
+        assert!(manifest.contains("\"id\": \"1001\""));
+        assert!(result.generated_files.iter().all(|file| file
+            .path
+            .starts_with(destination_root.path().to_str().unwrap())));
+    }
+
+    #[test]
+    fn alternate_root_generation_rejects_output_paths_that_escape_destination() {
+        let source_root = tempfile::tempdir().unwrap();
+        let destination_root = tempfile::tempdir().unwrap();
+        let outside_root = tempfile::tempdir().unwrap();
+        let output = outside_root.path().join("escaped.csv");
+        let entry = StringEntry {
+            key: "hello".to_string(),
+            id: String::new(),
+            values: BTreeMap::from([("English(en)".to_string(), "Hello".to_string())]),
+            format: None,
+        };
+        let workspace = Workspace {
+            root: source_root.path().to_path_buf(),
+            languages: vec!["English(en)".to_string()],
+            source_language: "English(en)".to_string(),
+            locs: Vec::new(),
+            refs: Vec::new(),
+            styles: BTreeMap::new(),
+            json_sources: BTreeMap::new(),
+            tables: BTreeMap::from([(
+                "ui".to_string(),
+                StringTable {
+                    key: "ui".to_string(),
+                    path: None,
+                    output: Some(output.display().to_string()),
+                    keyword: None,
+                    is_translator: true,
+                    is_resource: false,
+                    stylize: false,
+                    style: None,
+                    languages: vec!["English(en)".to_string()],
+                    entries: BTreeMap::from([(entry.key.clone(), entry)]),
+                    order: vec!["hello".to_string()],
+                },
+            )]),
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        };
+
+        let result = generate_workspace_to(&workspace, destination_root.path(), false);
+
+        assert!(result.is_err());
+        assert!(!output.exists());
     }
 
     #[test]

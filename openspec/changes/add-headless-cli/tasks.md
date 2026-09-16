@@ -12,16 +12,16 @@ Each numbered section lands as its own pull request, stacked in order. Sections 
 
 ## 2. Command-Line Binary
 
-- [ ] 2.1 Add `crates/lokate-cli` with a `clap` derive command tree, a global `--json` flag, and a global workspace path argument.
-- [ ] 2.2 Implement `validate`, exiting non-zero when the diagnostic report contains errors and zero when it contains only warnings.
-- [ ] 2.3 Implement `generate` with `--ignore-errors`, refusing to write when validation reports errors and no force flag is given.
-- [ ] 2.4 Implement `generate --check`: validate first, regenerate into a temporary directory, compare every configured output byte-for-byte against the workspace copy, write nothing, and exit non-zero listing differing or missing paths.
-- [ ] 2.5 Implement `path <table>`, printing the configured source path and never the generated output path.
-- [ ] 2.6 Implement `rows`, `get`, `preview`, and `stale` over the existing orchestration entry points.
-- [ ] 2.7 Implement `package export`, `package preview`, `package import`, and `package merge`, moving `discover_package_dirs` and the merge loop into `lokate-app`. Exit non-zero when a preview reports stale sources, target conflicts, or unknown keys.
-- [ ] 2.8 Emit the frontend's structured result as JSON on standard output under `--json`, keeping all human-facing text on standard error.
-- [ ] 2.9 Add integration tests that run `validate`, `generate`, `generate --check` in both the current and stale cases, `path`, and a package round trip against a copy of `example/6p08` in a temporary directory, asserting exit codes, generated file presence, and that check mode leaves the copy unmodified.
-- [ ] 2.10 Run `cargo test -p lokate-cli` and `cargo build -p lokate-cli` on a checkout with no Node or Tauri toolchain available.
+- [x] 2.1 Add `crates/lokate-cli` with a `clap` derive command tree, a global `--json` flag, and a global workspace path argument.
+- [x] 2.2 Implement `validate`, exiting non-zero when the diagnostic report contains errors and zero when it contains only warnings.
+- [x] 2.3 Implement `generate` with `--ignore-errors`, refusing to write when validation reports errors and no force flag is given.
+- [x] 2.4 Implement `generate --check`: validate first, regenerate into a temporary directory, compare every configured output byte-for-byte against the workspace copy, write nothing, and exit non-zero listing differing or missing paths.
+- [x] 2.5 Implement `path <table>`, printing the configured source path and never the generated output path.
+- [x] 2.6 Implement `rows`, `get`, `preview`, and `stale` over the existing orchestration entry points.
+- [x] 2.7 Implement `package export`, `package preview`, `package import`, and `package merge`, moving `discover_package_dirs` and the merge loop into `lokate-app`. Exit non-zero when a preview reports stale sources, target conflicts, or unknown keys.
+- [x] 2.8 Emit the frontend's structured result as JSON on standard output under `--json`, keeping all human-facing text on standard error.
+- [x] 2.9 Add integration tests that run `validate`, `generate`, `generate --check` in both the current and stale cases, `path`, and a package round trip against a copy of `example/6p08` in a temporary directory, asserting exit codes, generated file presence, and that check mode leaves the copy unmodified.
+- [x] 2.10 Run `cargo test -p lokate-cli` and `cargo build -p lokate-cli` on a checkout with no Node or Tauri toolchain available.
 
 ## 3. Locking And Persistent Undo
 
