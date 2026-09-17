@@ -37,14 +37,28 @@ A translator entry becomes a target provider by declaring `linkable`:
   "path": "translator/KeywordTranslator.csv",
   "istranslator": true,
   "linkable": {
-    "type": "keyword",
-    "idSource": "key"
+    "type": "keyword"
   }
 }
 ```
 
-`type` is the normalized link type. `idSource` describes where the target ID
-comes from. With `key`, Lokate uses the referenced translator key.
+`type` is the normalized link type. Lokate always uses the referenced CSV row
+key as the target ID; the row's `Id` column is not part of link identity.
+
+All rows exposed by a linkable alias are targets by default. A translator CSV
+may add an optional `IsLink` column for per-row exceptions:
+
+```csv
+Key,Id,English(en),IsLink
+106,,Water,false
+107,,Fire,
+```
+
+Missing and blank values inherit linked status. Case-insensitive `true`
+explicitly includes a row, while `false` excludes it from generated target
+lists. Invalid values produce a warning and inherit linked status so malformed
+project data cannot silently remove runtime links. The row remains available to
+ordinary localization and reference resolution.
 
 ### Marking a format table as a source
 
@@ -56,16 +70,15 @@ A non-translator entry becomes a source provider by declaring `linkSource`:
   "path": "format/ItemFormat.csv",
   "output": "final/ItemLocalize.csv",
   "linkSource": {
-    "type": "item",
-    "idPattern": "^Item(?P<id>[0-9]+)(?:-[0-9]+)?_(?:name|des)$"
+    "type": "item"
   }
 }
 ```
 
-`idPattern` is matched against each format-row key. It must contain a named
-`id` capture. In this example, `Item1001_name`, `Item1001_des`, and
-`Item1001-2_des` all belong to item `1001`. This lets multiple localization
-rows or variants contribute targets to one source element.
+Lokate uses the first contiguous ASCII number in each format-row key as its
+source ID. `Item1001_name`, `Item1001_des`, and `Item1001-2_des` therefore all
+belong to item `1001`. This lets multiple localization rows or variants
+contribute targets to one source element.
 
 ### Legacy compatibility
 
@@ -74,10 +87,10 @@ Existing projects remain supported:
 - A non-translator format entry with a `keyword` CSV path is inferred as a
   link source.
 - An alias with `stylize: true` is inferred as a linkable target.
-- A legacy source ID comes from the keyword CSV's first column, with numeric
-  format-row IDs as a fallback.
 - Explicit `linkable` and `linkSource` settings take precedence over inferred
   behavior.
+- Old `idSource` and `idPattern` properties are tolerated as unknown JSON fields
+  but ignored.
 
 Legacy keyword CSV files remain project inputs and are never overwritten by
 link generation.
@@ -87,6 +100,11 @@ link generation.
 Generate scans the configured non-translator format tables in `loc.json`.
 For each row that resolves to a source ID, Lokate collects direct references
 to linkable aliases.
+
+After a referenced target resolves, Lokate checks its effective `IsLink` state.
+An opted-out target contributes no edge and no unresolved-target diagnostic;
+the owning source still remains in the manifest when its target list becomes
+empty.
 
 A reference is direct when it appears in:
 
@@ -167,10 +185,10 @@ ID, then request only the target category they need:
 ```csharp
 using Lokate.Generated;
 
-ReadOnlySpan<string> keywords =
+ReadOnlySpan<int> keywords =
     LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
 
-ReadOnlySpan<string> linkedItems =
+ReadOnlySpan<int> linkedItems =
     LokateLinks.GetItemTargets(LinkType.Item, 1001);
 ```
 
@@ -195,9 +213,9 @@ private readonly struct LinkEntry
 }
 
 private static readonly LinkEntry[] Sources = { /* generated entries */ };
-private static readonly string[] ItemTargets = { /* generated IDs */ };
-private static readonly string[] KeywordTargets = { /* generated IDs */ };
-private static readonly string[] BuffTargets = { /* generated IDs */ };
+private static readonly int[] ItemTargets = { /* generated numeric IDs */ };
+private static readonly int[] KeywordTargets = { /* generated numeric IDs */ };
+private static readonly int[] BuffTargets = { /* generated numeric IDs */ };
 ```
 
 A generated enum-and-integer switch maps `(LinkType, sourceId)` to an index in
@@ -209,8 +227,8 @@ return KeywordTargets.AsSpan()[Sources[sourceIndex].KeywordTargets];
 
 The `Range` describes positions in the flattened target array, not a sequence
 of target IDs. For example, `2..5` means array positions 2, 3, and 4. The IDs
-stored at those positions may be `"106"`, `"9007"`, and `"special-key"`; they
-do not need to be consecutive or numeric.
+stored at those positions may be `106`, `9007`, and `42`; they do not need to
+be consecutive.
 
 `AsSpan()[range]` exposes the existing array storage without copying or
 allocating. The arrays are `private static readonly` because C# does not allow
@@ -229,7 +247,11 @@ source whose ID cannot be parsed as a 32-bit integer remains valid in JSON but
 is skipped from `LokateLinks.g.cs`. Its targets are not added to the generated
 C# target arrays. Other valid sources continue to generate.
 
-Target IDs remain strings because projects may use nonnumeric target keys.
+Target IDs are inferred independently for each project link type. A type uses
+`int[]` and `ReadOnlySpan<int>` when it has no targets or every ID parses as a
+signed 32-bit integer. If any ID is nonnumeric or out of range, the whole type
+uses strings so every original key remains representable. The normalized JSON
+model always keeps the original string spelling.
 
 ## Generation Pipeline
 
@@ -257,10 +279,7 @@ same safe generation behavior as localization files.
 
 Blocking configuration or graph problems include:
 
-- A malformed source ID pattern.
-- A source ID pattern without the named `id` capture.
 - An unresolved or invalid link target.
-- An empty target ID obtained from its configured `idSource`.
 - Project link types that collide after conversion to C# enum/member names.
 - Generated output path collisions.
 - Invalid aggregate dependencies that prevent safe C# generation.
@@ -269,6 +288,8 @@ Nonblocking conditions include:
 
 - Exact self-links, which are omitted.
 - Direct references with no linkable owner.
+- Linkable references in source rows without a numeric source ID, which are
+  skipped with `unowned_link_reference`.
 - A link source that has no generated output path.
 - Source IDs that cannot be represented as a C# `int`; these emit
   `link_csharp_source_skipped`.
@@ -300,17 +321,17 @@ The per-table manifest contains:
 Game code reads only the target category it needs:
 
 ```csharp
-ReadOnlySpan<string> keywords =
+ReadOnlySpan<int> keywords =
     LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
-// ["106"]
+// [106]
 
-ReadOnlySpan<string> items =
+ReadOnlySpan<int> items =
     LokateLinks.GetItemTargets(LinkType.Item, 1001);
-// ["1002"]
+// [1002]
 
-ReadOnlySpan<string> buffs =
+ReadOnlySpan<int> buffs =
     LokateLinks.GetBuffTargets(LinkType.Item, 1001);
-// ["201"]
+// [201]
 ```
 
 No JSON parsing, dictionary construction, LINQ operation, or per-lookup
@@ -323,7 +344,8 @@ allocation is required at runtime.
 - Source lookup compiles to enum and integer switches.
 - Targets are stored in flattened, type-specific arrays.
 - A source stores only ranges into those arrays.
-- Consumers receive `ReadOnlySpan<string>` views over existing storage.
+- Consumers receive inferred `ReadOnlySpan<int>` or `ReadOnlySpan<string>`
+  views over existing storage.
 - A successful or empty lookup does not allocate.
 
 The main space tradeoff is that each generated `LinkEntry` has one `Range`

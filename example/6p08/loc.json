@@ -50,8 +50,7 @@
     "stylize": true,
     "istranslator": true,
     "linkable": {
-      "type": "keyword",
-      "idSource": "key"
+      "type": "keyword"
     }
   },
   {
@@ -60,8 +59,7 @@
     "stylize": true,
     "istranslator": true,
     "linkable": {
-      "type": "item",
-      "idSource": "key"
+      "type": "item"
     }
   },
     {
@@ -81,8 +79,7 @@
     "output": "final/ItemLocalize.csv",
     "keyword": "keyword/ItemLinkedKeyword.csv",
     "linkSource": {
-      "type": "item",
-      "idPattern": "^Item(?P<id>[0-9]+)(?:-[0-9]+)?_(?:name|des)$"
+      "type": "item"
     },
     "style": "info"
   },
@@ -92,8 +89,7 @@
     "output": "final/SpellLocalize.csv",
     "keyword": "keyword/SpellLinkedKeyword.csv",
     "linkSource": {
-      "type": "spell",
-      "idPattern": "^spell_(?:name|des)_(?P<id>[0-9]+)$"
+      "type": "spell"
     },
     "style": "info"
   },
@@ -103,8 +99,7 @@
     "output": "final/PerkCurseLocalize.csv",
     "keyword": "keyword/PerkCurseLinkedKeyword.csv",
     "linkSource": {
-      "type": "perk_curse",
-      "idPattern": "^(?:Curse)?(?P<id>[0-9]+)(?:_passive)?_(?:name|des)$"
+      "type": "perk_curse"
     },
     "style": "info"
   },
@@ -119,8 +114,7 @@
     "output": "final/IntentLocalize.csv",
     "keyword": "keyword/IntentLinkedKeyword.csv",
     "linkSource": {
-      "type": "intent",
-      "idPattern": "^intent_(?P<id>[0-9]+)_(?:name|des)$"
+      "type": "intent"
     },
     "style": "tooltip"
   },
@@ -130,8 +124,7 @@
     "output": "final/KeywordLocalize.csv",
     "keyword": "keyword/KeywordLinkedKeyword.csv",
     "linkSource": {
-      "type": "keyword",
-      "idPattern": "^keyword(?P<id>[0-9]+)_(?:name|des)$"
+      "type": "keyword"
     },
     "style": "tooltip"
   },

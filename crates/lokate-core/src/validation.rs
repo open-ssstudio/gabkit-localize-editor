@@ -1,16 +1,17 @@
 use crate::diagnostics::{Diagnostic, DiagnosticReport, Severity};
+use crate::dynamic_schema::build_dynamic_schema_report;
 use crate::glossary::{glossary_diagnostics, load_glossary};
 use crate::history::{ai_dir, source_text};
 use crate::link_csharp::build_link_csharp_report;
 use crate::link_manifest::build_link_manifest_report;
 use crate::references::{build_reference_report_with_tokens, ReferenceReport};
+use crate::sprites::load_sprite_catalog;
 use crate::token_cache::{
     placeholder_set_from_analysis, TextTokenCache, TokenAnalysis, TokenLocation,
 };
 use crate::workspace::Workspace;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
-use std::fs;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PreviewResult {
@@ -51,6 +52,9 @@ pub fn validate_workspace_with_reference_report(
     validate_syntax(workspace, &mut report, token_cache);
     validate_sprites(workspace, &mut report);
     validate_placeholders(workspace, &mut report, token_cache);
+    report
+        .diagnostics
+        .extend(build_dynamic_schema_report(workspace, token_cache).diagnostics);
     validate_references_from_report(refs, &mut report);
     let link_report = build_link_manifest_report(workspace, token_cache);
     let link_csharp_report = build_link_csharp_report(workspace, &link_report);
@@ -210,6 +214,18 @@ fn validate_placeholders(
     report: &mut DiagnosticReport,
     token_cache: &mut TextTokenCache,
 ) {
+    let dynamic_entries = workspace
+        .tables
+        .values()
+        .filter(|table| table.is_translator)
+        .flat_map(|table| {
+            table
+                .entries
+                .values()
+                .filter(|entry| entry.is_dynamic)
+                .map(|entry| (table.key.as_str(), entry.key.as_str()))
+        })
+        .collect::<BTreeSet<_>>();
     for table in workspace
         .tables
         .values()
@@ -253,13 +269,20 @@ fn validate_placeholders(
                     );
                 }
                 for extra in target_set.difference(&source_set) {
-                    report.push(
+                    let diagnostic = if dynamic_entries
+                        .contains(&(table.key.as_str(), entry.key.as_str()))
+                    {
+                        Diagnostic::error(
+                            "extra_placeholder",
+                            format!("Translation contains placeholder {{{extra}}} not present in source"),
+                        )
+                    } else {
                         Diagnostic::warning(
                             "extra_placeholder",
                             format!("Translation contains placeholder {{{extra}}} not present in source"),
                         )
-                        .at_entry(&table.key, &entry.key, Some(language)),
-                    );
+                    };
+                    report.push(diagnostic.at_entry(&table.key, &entry.key, Some(language)));
                 }
             }
         }
@@ -316,34 +339,11 @@ fn validate_value_sprites(
 }
 
 fn sprite_names(workspace: &Workspace) -> BTreeSet<String> {
-    let mut names = BTreeSet::new();
-    let sprites_dir = workspace.root.join("sprites");
-    let Ok(entries) = fs::read_dir(sprites_dir) else {
-        return names;
-    };
-    for entry in entries.flatten() {
-        let path = entry.path();
-        if path.extension().and_then(|ext| ext.to_str()) != Some("tpsheet") {
-            continue;
-        }
-        let Ok(text) = fs::read_to_string(path) else {
-            continue;
-        };
-        for line in text.lines().map(str::trim) {
-            if line.is_empty() || line.starts_with(':') || line.starts_with('#') {
-                continue;
-            }
-            if let Some(name) = line
-                .split(';')
-                .next()
-                .map(str::trim)
-                .filter(|name| !name.is_empty())
-            {
-                names.insert(name.to_string());
-            }
-        }
-    }
-    names
+    load_sprite_catalog(&workspace.root)
+        .unwrap_or_default()
+        .into_iter()
+        .map(|entry| entry.name)
+        .collect()
 }
 
 fn sprite_references(value: &str) -> Vec<(String, (usize, usize))> {
@@ -482,4 +482,88 @@ fn placeholder_mappings(source: &TokenAnalysis) -> Vec<PlaceholderMapping> {
             value: format!("{{{placeholder}}}"),
         })
         .collect()
+}
+
+#[cfg(test)]
+mod sprite_validation_tests {
+    use super::*;
+    use crate::workspace::{StringEntry, StringTable};
+    use std::collections::BTreeMap;
+
+    #[test]
+    fn validation_recognizes_unity_only_names_and_rejects_unknown_names() {
+        let root = tempfile::tempdir().unwrap();
+        let sprites_dir = root.path().join("sprites/ui/icons");
+        std::fs::create_dir_all(&sprites_dir).unwrap();
+        std::fs::write(
+            sprites_dir.join("atlas.png.meta"),
+            r#"TextureImporter:
+  spriteMode: 2
+  spriteSheet:
+    sprites:
+    - serializedVersion: 2
+      name: unity_only
+      rect:
+        x: 1
+        y: 2
+        width: 3
+        height: 4
+"#,
+        )
+        .unwrap();
+
+        let values = BTreeMap::from([(
+            "English(en)".to_string(),
+            "<sprite name=unity_only> <sprite name=missing>".to_string(),
+        )]);
+        let workspace = Workspace {
+            root: root.path().to_path_buf(),
+            languages: vec!["English(en)".to_string()],
+            source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            locs: Vec::new(),
+            refs: Vec::new(),
+            styles: BTreeMap::new(),
+            json_sources: BTreeMap::new(),
+            tables: BTreeMap::from([(
+                "ui".to_string(),
+                StringTable {
+                    key: "ui".to_string(),
+                    path: None,
+                    output: None,
+                    keyword: None,
+                    is_translator: true,
+                    is_resource: false,
+                    stylize: false,
+                    style: None,
+                    has_dynamic_column: false,
+                    has_is_link_column: false,
+                    languages: vec!["English(en)".to_string()],
+                    entries: BTreeMap::from([(
+                        "row".to_string(),
+                        StringEntry {
+                            key: "row".to_string(),
+                            id: String::new(),
+                            is_dynamic: false,
+                            is_link: None,
+                            values,
+                            format: None,
+                        },
+                    )]),
+                    order: vec!["row".to_string()],
+                },
+            )]),
+            aliases: BTreeMap::new(),
+            load_report: DiagnosticReport::default(),
+        };
+
+        let missing = validate_workspace(&workspace)
+            .diagnostics
+            .into_iter()
+            .filter(|diagnostic| diagnostic.code == "missing_sprite")
+            .collect::<Vec<_>>();
+
+        assert_eq!(missing.len(), 1);
+        assert!(missing[0].message.contains("missing"));
+    }
 }

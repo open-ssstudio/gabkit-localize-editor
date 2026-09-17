@@ -13,9 +13,25 @@ contracts, or syntax rules.
 - Generated `final/LokateLinks.g.cs` is a derived aggregate of those manifests.
   It exposes static readonly data through allocation-free span APIs and is
   never a canonical input.
-- Generated `character-set/*.txt` files are derived, per-language Unicode
-  character sets collected from resolved localization outputs. Rich-text
-  markup and control characters are excluded.
+- Normalized link targets always use referenced CSV row keys. Link sources use
+  the first contiguous ASCII number in each format-row key, preserving the
+  generated C# API's integer source lookup without per-table ID expressions.
+- Rows in a linkable translator table are relationship targets by default. An
+  optional translator CSV `IsLink` value overrides that inherited state per
+  row; explicit `false` removes the row from JSON and C# link targets without
+  removing it from localization output.
+- Generated `character-set/*.txt` files are derived Unicode glyph sets
+  collected from resolved localization outputs. Per-language files contain
+  letters and their combining marks; `symbol.txt` contains shared numbers,
+  separators, punctuation, and symbols. Rich-text markup, controls, and format
+  characters are excluded.
+- Generated `final/LokateDynamic.[AnalyzerName].additionalfile` is a derived,
+  versioned JSON aggregate of translator CSV rows whose optional `Dynamic`
+  column is true. All marked keys across all tables share this one artifact.
+  The workspace-wide `loc.json` `dynamicAnalyzer` setting defaults to
+  `Game.LocalizationGenerator`; legacy array-form files receive that default
+  without migration. Per-table analyzer fields are ignored. Lokate emits one
+  dynamic metadata file; it is never a canonical input.
 - `.lokate/history`, `.lokate/releases`, and `.lokate/ai` are tracked project
   metadata.
 - `.lokate/cache`, `.lokate/snapshots`, `.lokate/imports`, `.lokate/exports`,
@@ -30,7 +46,8 @@ contracts, or syntax rules.
 
 - `lokate-core`: pure workspace logic: loading, parsing, generation,
   validation, references, releases, history, cache keys, reusable indexes,
-  character sets, normalized link manifests, aggregate C# link.
+  character sets, normalized link manifests, aggregate C# link, and dynamic
+  localization schemas.
 - `lokate-ai`: provider-neutral prompt, structured-schema, and response shaping,
   plus the direct OpenAI Responses API transport. It should not own workspace
   mutation, authentication state, or UI policy.

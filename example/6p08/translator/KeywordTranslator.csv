@@ -1,4 +1,4 @@
-Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh-Hans),Chinese (Traditional)(zh-Hant),French(fr),Japanese(ja)
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Chinese (Simplified)(zh-Hans),Chinese (Traditional)(zh-Hant),French(fr),Japanese(ja),IsLink
 always_has,,"This unit always has at least {number1} {effect1}, {number2} {effect2} and {number3} {effect3}","Đơn vị này luôn có ít nhất {number1} {effect1}, {number2} {effect2} và {number3} {effect3}",该单位始终拥有至少{number1}{effect1}、{number2}{effect2}和{number3}{effect3},此單位始終擁有至少{number1}{effect1}、{number2}{effect2}和{number3}{effect3},"Cette unité a toujours au moins {number1} {effect1}, {number2} {effect2} et {number3} {effect3}",このユニットは常に{number1} {effect1}、{number2} {effect2}および{number3} {effect3}を最低限保持する
 gain_two_buff,,Gain {number1} {effect1} and {number2} {effect2},Nhận {number1} {effect1} và {number2} {effect2},获得{number1}{effect1}并获得{number2}{effect2},獲得{number1}{effect1}並獲得{number2}{effect2},Gagnez {number1} {effect1} et {number2} {effect2},{number1} {effect1}を獲得してから、{number2} {effect2}を獲得する
 inflict_attacker,,"Every {percent} {icon_hp} this unit loses when it gets hit in turn, inflict {number} {effect} on attacker","Mỗi {percent} {icon_hp} mà đơn vị này mất đi khi bị tấn công trong lượt, gây ra {number} {effect} cho kẻ tấn công",该单位每次在回合中受到攻击时，每损失{percent}{icon_hp}，就对攻击者施加{number}{effect},此單位每次在回合中受到攻擊時，每損失{percent}{icon_hp}，就對攻擊者施加{number}{effect},"Chaque {percent} {icon_hp} que cette unité perd lorsqu'elle se fait frapper à son tour, inflige {number} {effect} à l'attaquant.",このユニットがターン中に被弾して{percent} {icon_hp}を失うごとに、攻撃者へ{number} {effect}を付与する
@@ -289,7 +289,7 @@ turn_thorn_stance,,"Whenever this unit lost more than {percent} {icon_maxhp} in 
 103,,<sprite name=icon_keyword_103> Pierce,<sprite name=icon_keyword_103> Xuyên Giáp,<sprite name=icon_keyword_103> 穿透,<sprite name=icon_keyword_103> 穿透,<sprite name=icon_keyword_103> Pierce,<sprite name=icon_keyword_103> 貫通
 104,,<sprite name=icon_keyword_102> Mana,<sprite name=icon_keyword_102> Năng lượng,<sprite name=icon_keyword_102> 法力,<sprite name=icon_keyword_102> 法力,<sprite name=icon_keyword_102> Mana,<sprite name=icon_keyword_102> マナ
 105,,<sprite name=icon_keyword_102> Crit,<sprite name=icon_keyword_102> Chí mạng,<sprite name=icon_keyword_102> 暴击,<sprite name=icon_keyword_102> 暴擊,<sprite name=icon_keyword_102> CRIT,<sprite name=icon_keyword_102> 会心
-106,,Water,Nước,水,水,L'eau,水
+106,,Water,Nước,水,水,L'eau,水,false
 107,,Metal,Kim loại,金属,金屬,Métal,金属
 108,,<sprite name=icon_keyword_108> Magic,<sprite name=icon_keyword_108> Phép thuật,<sprite name=icon_keyword_108> 魔法,<sprite name=icon_keyword_108> 魔法,<sprite name=icon_keyword_108> Magie,<sprite name=icon_keyword_108> 魔法
 109,,<sprite name=icon_keyword_109> Execute,<sprite name=icon_keyword_109> Kết liễu,<sprite name=icon_keyword_109> 即死,<sprite name=icon_keyword_109> 即死,<sprite name=icon_keyword_109> Exécuter,<sprite name=icon_keyword_109> 処刑

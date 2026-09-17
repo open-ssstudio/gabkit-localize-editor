@@ -7,7 +7,7 @@ use lokate_core::{
     build_content_index, build_reference_report_with_tokens, content_index_path,
     create_format_row as core_create_format_row,
     create_lokate_gitignore as core_create_lokate_gitignore, create_release as core_create_release,
-    create_starter_workspace as core_create_starter_workspace,
+    create_starter_workspace as core_create_starter_workspace, create_table as core_create_table,
     create_translator_row as core_create_translator_row, delete_row as core_delete_row,
     duplicate_row as core_duplicate_row, ensure_content_baseline, entry_uid_for_table,
     export_package as core_export_package, fingerprint_files,
@@ -17,22 +17,27 @@ use lokate_core::{
     init_history as core_init_history, inspect_lokate_gitignore, key_history as core_key_history,
     key_reference_report_from_report, list_ai_drafts as core_list_ai_drafts,
     list_releases as core_list_releases, load_glossary as core_load_glossary,
+    load_sprite_catalog as core_load_sprite_catalog, parse_loc_document,
     preview_row_with_tokens as core_preview_row_with_tokens, read_content_index,
     read_history_state, read_release as core_read_release,
     reconcile_changes as core_reconcile_changes, reject_ai_draft as core_reject_ai_draft,
     release_diff as core_release_diff, resolve_value_with_tokens as core_resolve_value_with_tokens,
-    save_glossary as core_save_glossary, source_revision_for_entry,
-    store_ai_draft as core_store_ai_draft, update_format_row as core_update_format_row,
+    save_glossary as core_save_glossary,
+    set_translator_rows_dynamic as core_set_translator_rows_dynamic,
+    set_translator_rows_link as core_set_translator_rows_link, source_revision_for_entry,
+    sprite_catalog_dependency_paths, store_ai_draft as core_store_ai_draft,
+    update_format_row as core_update_format_row,
     update_translator_row as core_update_translator_row,
     validate_workspace_with_reference_report as core_validate_workspace_with_reference_report,
     write_format_table, write_language_table, AiAcceptResult, AiContextPacket, AiDraft,
     AiDraftList, AiTokenUsage, CacheDependency, CacheKey, CacheStore, ChangesReconcileCell,
     ChangesReconcileResult, ChangesRowValueRequest, ChangesRowValues, ChangesSummary,
-    DiagnosticReport, ExportResult, FileMetadata, GenerateResult, Glossary, GlossaryTerm,
-    HistoryInitResult, ImportResult, KeyHistory, KeyReferenceReport, LokateGitignoreWarning,
-    PreviewResult, ReferenceReport, ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail,
-    RowSummary, StaleCell, StaleReport, StringEntry, StyleEntry, TableSummary, TextTokenCache,
-    Workspace, WorkspaceContentIndex, WorkspaceFingerprint,
+    CreateTableRequest, CreateTableResult as CoreCreateTableResult, DiagnosticReport, ExportResult,
+    FileMetadata, GenerateResult, Glossary, GlossaryTerm, HistoryInitResult, ImportResult,
+    KeyHistory, KeyReferenceReport, LokateGitignoreWarning, PreviewResult, ReferenceReport,
+    ReleaseCreateResult, ReleaseDiff, ReleaseListItem, RowDetail, RowSummary, SpriteEntry,
+    StaleCell, StaleReport, StringEntry, StyleEntry, TableSummary, TextTokenCache, Workspace,
+    WorkspaceContentIndex, WorkspaceFingerprint,
 };
 use lokate_db::{LokateDb, RowWorkflow};
 use serde::{Deserialize, Serialize};
@@ -62,6 +67,12 @@ pub struct OpenWorkspaceResult {
 #[derive(Debug, Serialize)]
 pub struct CreateStarterWorkspaceResult {
     path: String,
+}
+
+#[derive(Debug, Serialize)]
+pub struct CreateTableCommandResult {
+    workspace: OpenWorkspaceResult,
+    table: CoreCreateTableResult,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -105,19 +116,6 @@ pub struct CompletionItem {
     label: String,
     value: String,
     preview: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct SpriteEntry {
-    name: String,
-    image_path: String,
-    sheet_path: String,
-    x: u32,
-    y: u32,
-    width: u32,
-    height: u32,
-    sheet_width: u32,
-    sheet_height: u32,
 }
 
 #[derive(Debug, Serialize)]
@@ -231,6 +229,10 @@ pub struct UndoRowSnapshot {
     id: String,
     values: BTreeMap<String, String>,
     format: Option<String>,
+    #[serde(default)]
+    is_dynamic: bool,
+    #[serde(default)]
+    is_link: Option<bool>,
     is_translator: bool,
     order_index: usize,
 }
@@ -687,6 +689,8 @@ fn undo_row_snapshots_equal(
                 && left.id == right.id
                 && left.values == right.values
                 && left.format == right.format
+                && left.is_dynamic == right.is_dynamic
+                && left.is_link == right.is_link
                 && left.is_translator == right.is_translator
                 && left.order_index == right.order_index
         }
@@ -940,6 +944,58 @@ fn invalidate_workspace(store: &WorkspaceSessionStore, path: &str) {
     }
 }
 
+fn explicitly_refreshed_workspace_session(
+    store: &WorkspaceSessionStore,
+    path: &str,
+) -> Result<(PathBuf, WorkspaceSession), String> {
+    ensure_workspace_can_open(store, path)?;
+    let root = normalize_workspace_root(path);
+    if store
+        .external_csv_edits
+        .lock()
+        .map_err(|error| error.to_string())?
+        .contains_key(&root)
+    {
+        return Err("Finish the external CSV edit before refreshing this workspace.".to_string());
+    }
+    let dependency_snapshot = workspace_dependency_snapshot(&root)?;
+    let session = load_workspace_session(root.clone(), dependency_snapshot)?;
+    Ok((root, session))
+}
+
+fn refresh_workspace_inner(
+    store: &WorkspaceSessionStore,
+    path: &str,
+) -> Result<OpenWorkspaceResult, String> {
+    let (root, mut session) = explicitly_refreshed_workspace_session(store, path)?;
+    let result = workspace_result(&mut session)?;
+    store
+        .sessions
+        .lock()
+        .map_err(|error| error.to_string())?
+        .insert(root, session);
+    Ok(result)
+}
+
+fn refresh_table_inner(
+    store: &WorkspaceSessionStore,
+    path: &str,
+    table: &str,
+    target_language: Option<&str>,
+) -> Result<Vec<RowSummary>, String> {
+    let (root, session) = explicitly_refreshed_workspace_session(store, path)?;
+    let rows = session
+        .workspace
+        .list_rows(table, target_language)
+        .map_err(|error| error.to_string())?;
+    store
+        .sessions
+        .lock()
+        .map_err(|error| error.to_string())?
+        .insert(root, session);
+    Ok(rows)
+}
+
 fn undo_row_snapshot(
     workspace: &Workspace,
     table_key: &str,
@@ -957,6 +1013,8 @@ fn undo_row_snapshot(
         id: entry.id.clone(),
         values: entry.values.clone(),
         format: entry.format.clone(),
+        is_dynamic: entry.is_dynamic,
+        is_link: entry.is_link,
         is_translator: table.is_translator,
         order_index: table
             .order
@@ -1131,6 +1189,8 @@ fn apply_undo_row_change(
             StringEntry {
                 key: replacement.key.clone(),
                 id: replacement.id.clone(),
+                is_dynamic: replacement.is_dynamic,
+                is_link: replacement.is_link,
                 values: replacement.values.clone(),
                 format: replacement.format.clone(),
             },
@@ -1277,8 +1337,16 @@ fn add_metadata_deps(
     let Ok(bytes) = std::fs::read(root.join(metadata_path)) else {
         return;
     };
-    let Ok(items) = serde_json::from_slice::<Vec<FileMetadata>>(&bytes) else {
-        return;
+    let items = if metadata_path == "loc.json" {
+        let Ok(document) = parse_loc_document(&bytes) else {
+            return;
+        };
+        document.tables
+    } else {
+        let Ok(items) = serde_json::from_slice::<Vec<FileMetadata>>(&bytes) else {
+            return;
+        };
+        items
     };
     for item in items {
         if !item.path.trim().is_empty() {
@@ -1832,7 +1900,7 @@ fn filter_completion_items(
 }
 
 fn cached_sprite_catalog(root: &Path) -> Result<Vec<SpriteEntry>, String> {
-    let deps = sprite_cache_dependencies(root);
+    let deps = sprite_cache_dependencies(root)?;
     if deps.is_empty() && !root.join("sprites").exists() {
         return Ok(Vec::new());
     }
@@ -1853,44 +1921,17 @@ fn cached_sprite_catalog(root: &Path) -> Result<Vec<SpriteEntry>, String> {
     Ok(sprites)
 }
 
-fn sprite_cache_dependencies(root: &Path) -> Vec<CacheDependency> {
+fn sprite_cache_dependencies(root: &Path) -> Result<Vec<CacheDependency>, String> {
     let mut deps = BTreeMap::<String, CacheDependency>::new();
-    let sprites_dir = root.join("sprites");
-    let Ok(entries) = std::fs::read_dir(sprites_dir) else {
-        return Vec::new();
-    };
-    for entry in entries.flatten() {
-        let path = entry.path();
-        let Some(extension) = path.extension().and_then(|ext| ext.to_str()) else {
-            continue;
-        };
-        if extension != "tpsheet" && extension != "png" {
-            continue;
-        }
-        let Some(file_name) = path.file_name().and_then(|file_name| file_name.to_str()) else {
-            continue;
-        };
-        add_optional_dep(&mut deps, format!("sprites/{file_name}"));
+    let paths = sprite_catalog_dependency_paths(root).map_err(|error| error.to_string())?;
+    for path in paths {
+        add_optional_dep(&mut deps, path.to_string_lossy());
     }
-    deps.into_values().collect()
+    Ok(deps.into_values().collect())
 }
 
 fn build_sprite_catalog(root: &Path) -> Result<Vec<SpriteEntry>, String> {
-    let sprites_dir = root.join("sprites");
-    let mut sprites = Vec::new();
-    if !sprites_dir.exists() {
-        return Ok(sprites);
-    }
-    let entries = std::fs::read_dir(&sprites_dir).map_err(|err| err.to_string())?;
-    for entry in entries {
-        let sheet_path = entry.map_err(|err| err.to_string())?.path();
-        if sheet_path.extension().and_then(|ext| ext.to_str()) != Some("tpsheet") {
-            continue;
-        }
-        parse_tpsheet(root, &sheet_path, &mut sprites)?;
-    }
-    sprites.sort_by(|a, b| a.name.cmp(&b.name));
-    Ok(sprites)
+    core_load_sprite_catalog(root).map_err(|err| err.to_string())
 }
 
 fn normalize_workspace_root(path: &str) -> PathBuf {
@@ -1956,6 +1997,35 @@ pub fn open_workspace(
 ) -> Result<OpenWorkspaceResult, String> {
     ensure_workspace_can_open(&state, &path)?;
     with_workspace(&state, &path, workspace_result)
+}
+
+pub fn refresh_workspace(
+    state: &WorkspaceSessionStore,
+    path: String,
+) -> Result<OpenWorkspaceResult, String> {
+    refresh_workspace_inner(state, &path)
+}
+
+pub fn refresh_table(
+    state: &WorkspaceSessionStore,
+    path: String,
+    table: String,
+    target_language: Option<String>,
+) -> Result<Vec<RowSummary>, String> {
+    refresh_table_inner(state, &path, &table, target_language.as_deref())
+}
+
+pub fn create_table(
+    state: &WorkspaceSessionStore,
+    path: String,
+    table: CreateTableRequest,
+) -> Result<CreateTableCommandResult, String> {
+    let _lock = acquire_workspace_mutation(state, &path)?;
+    let workspace = workspace_for_mutation(state, &path)?;
+    let table = core_create_table(&workspace, table).map_err(|error| error.to_string())?;
+    refresh_session(state, &path, RefreshScope::All);
+    let workspace = with_workspace(state, &path, workspace_result)?;
+    Ok(CreateTableCommandResult { workspace, table })
 }
 
 pub fn validate_workspace(
@@ -2527,6 +2597,124 @@ pub fn update_translator_cell(
     )?;
     refresh_session(&state, &path, RefreshScope::Tables);
     Ok(result)
+}
+
+pub fn set_dynamic_keys(
+    state: &WorkspaceSessionStore,
+    path: String,
+    table: String,
+    keys: Vec<String>,
+    is_dynamic: bool,
+) -> Result<usize, String> {
+    let unique_keys = keys.into_iter().collect::<BTreeSet<_>>();
+    if unique_keys.is_empty() {
+        return Err("at least one key is required".to_string());
+    }
+    let _lock = acquire_workspace_mutation(state, &path)?;
+    let mut ws = workspace_for_mutation(state, &path)?;
+    let before = unique_keys
+        .iter()
+        .map(|key| require_undo_row_snapshot(&ws, &table, key))
+        .collect::<Result<Vec<_>, _>>()?;
+    let keys = unique_keys.into_iter().collect::<Vec<_>>();
+    core_set_translator_rows_dynamic(&mut ws, &table, &keys, is_dynamic)
+        .map_err(|err| err.to_string())?;
+    let after = keys
+        .iter()
+        .map(|key| require_undo_row_snapshot(&ws, &table, key))
+        .collect::<Result<Vec<_>, _>>()?;
+    let changed = before
+        .iter()
+        .zip(&after)
+        .filter(|(left, right)| !undo_row_snapshots_equal(Some(left), Some(right)))
+        .count();
+    record_undo_transaction(
+        state,
+        &path,
+        undo_transaction(
+            if keys.len() == 1 {
+                format!(
+                    "{} dynamic localization for {}#{}",
+                    if is_dynamic { "Enable" } else { "Disable" },
+                    table,
+                    keys[0]
+                )
+            } else {
+                format!(
+                    "{} dynamic localization for {} keys",
+                    if is_dynamic { "Enable" } else { "Disable" },
+                    keys.len()
+                )
+            },
+            "dynamic_keys",
+            before
+                .into_iter()
+                .zip(after)
+                .map(|(before, after)| undo_row_change(Some(before), Some(after)))
+                .collect(),
+        ),
+    )?;
+    refresh_session(state, &path, RefreshScope::Tables);
+    Ok(changed)
+}
+
+pub fn set_link_keys(
+    state: &WorkspaceSessionStore,
+    path: String,
+    table: String,
+    keys: Vec<String>,
+    is_link: bool,
+) -> Result<usize, String> {
+    let unique_keys = keys.into_iter().collect::<BTreeSet<_>>();
+    if unique_keys.is_empty() {
+        return Err("at least one key is required".to_string());
+    }
+    let _lock = acquire_workspace_mutation(state, &path)?;
+    let mut ws = workspace_for_mutation(state, &path)?;
+    let before = unique_keys
+        .iter()
+        .map(|key| require_undo_row_snapshot(&ws, &table, key))
+        .collect::<Result<Vec<_>, _>>()?;
+    let keys = unique_keys.into_iter().collect::<Vec<_>>();
+    core_set_translator_rows_link(&mut ws, &table, &keys, is_link)
+        .map_err(|err| err.to_string())?;
+    let after = keys
+        .iter()
+        .map(|key| require_undo_row_snapshot(&ws, &table, key))
+        .collect::<Result<Vec<_>, _>>()?;
+    let changed = before
+        .iter()
+        .zip(&after)
+        .filter(|(left, right)| !undo_row_snapshots_equal(Some(left), Some(right)))
+        .count();
+    record_undo_transaction(
+        state,
+        &path,
+        undo_transaction(
+            if keys.len() == 1 {
+                format!(
+                    "{} link target for {}#{}",
+                    if is_link { "Enable" } else { "Disable" },
+                    table,
+                    keys[0]
+                )
+            } else {
+                format!(
+                    "{} link targets for {} keys",
+                    if is_link { "Enable" } else { "Disable" },
+                    keys.len()
+                )
+            },
+            "link_keys",
+            before
+                .into_iter()
+                .zip(after)
+                .map(|(before, after)| undo_row_change(Some(before), Some(after)))
+                .collect(),
+        ),
+    )?;
+    refresh_session(state, &path, RefreshScope::Tables);
+    Ok(changed)
 }
 
 pub fn update_format_row(
@@ -3830,6 +4018,35 @@ mod starter_workspace_tests {
         );
         assert!(warning.get("detail").is_none());
     }
+
+    #[test]
+    fn cache_dependencies_include_tables_from_canonical_loc_envelope() {
+        let root = tempfile::tempdir().unwrap();
+        std::fs::write(
+            root.path().join("loc.json"),
+            br#"{"dynamicAnalyzer":"Game.LocalizationGenerator","tables":[{"key":"ui","path":"translator/UI.csv"},{"key":"items","path":"format/Items.csv"}]}"#,
+        )
+        .unwrap();
+        std::fs::write(
+            root.path().join("ref.json"),
+            br#"[{"key":"constants","path":"json/constants.json"}]"#,
+        )
+        .unwrap();
+
+        let dependencies = workspace_cache_dependencies(root.path())
+            .into_iter()
+            .map(|dependency| {
+                dependency
+                    .relative_path
+                    .to_string_lossy()
+                    .replace('\\', "/")
+            })
+            .collect::<BTreeSet<_>>();
+
+        assert!(dependencies.contains("translator/UI.csv"));
+        assert!(dependencies.contains("format/Items.csv"));
+        assert!(dependencies.contains("json/constants.json"));
+    }
 }
 
 #[cfg(test)]
@@ -4242,6 +4459,7 @@ mod undo_tests {
             root: PathBuf::new(),
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: lokate_core::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -4257,12 +4475,16 @@ mod undo_tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
                     entries: BTreeMap::from([(
                         "alpha".to_string(),
                         StringEntry {
                             key: "alpha".to_string(),
                             id: "1".to_string(),
+                            is_dynamic: false,
+                            is_link: None,
                             values,
                             format: None,
                         },
@@ -4299,6 +4521,34 @@ mod undo_tests {
             table.entries["alpha"].values["French(fr)"],
             "Alpha FR".to_string()
         );
+    }
+
+    #[test]
+    fn undo_row_change_restores_dynamic_and_link_state() {
+        let mut workspace = test_workspace();
+        let before = require_undo_row_snapshot(&workspace, "ui", "alpha").unwrap();
+        {
+            let entry = workspace
+                .table_mut("ui")
+                .unwrap()
+                .entries
+                .get_mut("alpha")
+                .unwrap();
+            entry.is_dynamic = true;
+            entry.is_link = Some(false);
+        }
+        let after = require_undo_row_snapshot(&workspace, "ui", "alpha").unwrap();
+        assert!(!undo_row_snapshots_equal(Some(&before), Some(&after)));
+
+        apply_undo_row_change(&mut workspace, Some(&after), Some(&before)).unwrap();
+        let restored = workspace.entry("ui", "alpha").unwrap();
+        assert!(!restored.is_dynamic);
+        assert_eq!(restored.is_link, None);
+
+        apply_undo_row_change(&mut workspace, Some(&before), Some(&after)).unwrap();
+        let reapplied = workspace.entry("ui", "alpha").unwrap();
+        assert!(reapplied.is_dynamic);
+        assert_eq!(reapplied.is_link, Some(false));
     }
 
     #[test]
@@ -4689,69 +4939,191 @@ fn csv_header_index(headers: &csv::StringRecord, names: &[&str]) -> Option<usize
         .position(|header| names.iter().any(|name| header.eq_ignore_ascii_case(name)))
 }
 
-fn parse_tpsheet(
-    root: &Path,
-    sheet_path: &Path,
-    sprites: &mut Vec<SpriteEntry>,
-) -> Result<(), String> {
-    let text = std::fs::read_to_string(sheet_path).map_err(|err| err.to_string())?;
-    let mut texture = None::<String>;
-    let mut sheet_width = 0u32;
-    let mut sheet_height = 0u32;
-    for line in text.lines().map(str::trim) {
-        if line.is_empty() || line.starts_with('#') {
-            continue;
-        }
-        if let Some(value) = line.strip_prefix(":texture=") {
-            texture = Some(value.trim().to_string());
-            continue;
-        }
-        if let Some(value) = line.strip_prefix(":size=") {
-            let mut parts = value.split('x');
-            sheet_width = parts.next().and_then(|item| item.parse().ok()).unwrap_or(0);
-            sheet_height = parts.next().and_then(|item| item.parse().ok()).unwrap_or(0);
-            continue;
-        }
-        if line.starts_with(':') {
-            continue;
-        }
-        let Some(texture) = texture.as_deref() else {
-            continue;
-        };
-        let fields = line.split(';').map(str::trim).collect::<Vec<_>>();
-        if fields.len() < 5 {
-            continue;
-        }
-        let Some(parent) = sheet_path.parent() else {
-            continue;
-        };
-        let image_path = parent.join(texture);
-        let image_path = image_path
-            .strip_prefix(root)
-            .unwrap_or(&image_path)
-            .to_string_lossy()
-            .replace('\\', "/");
-        let sheet_path = sheet_path
-            .strip_prefix(root)
-            .unwrap_or(sheet_path)
-            .to_string_lossy()
-            .replace('\\', "/");
-        sprites.push(SpriteEntry {
-            name: fields[0].to_string(),
-            image_path,
-            sheet_path,
-            x: fields[1].parse().unwrap_or(0),
-            y: fields[2].parse().unwrap_or(0),
-            width: fields[3].parse().unwrap_or(0),
-            height: fields[4].parse().unwrap_or(0),
-            sheet_width,
-            sheet_height,
-        });
-    }
-    Ok(())
-}
 mod codex_app_server;
 
 pub use codex_app_server::{
     AiModelDescriptor, ChatGptAccountStatus, ChatGptLoginStart, CodexAppServerState,
 };
+
+#[cfg(test)]
+mod refresh_tests {
+    use super::*;
+
+    fn write_workspace(root: &Path, target: &str) {
+        std::fs::write(
+            root.join("language.json"),
+            b"[\"English(en)\",\"French(fr)\"]",
+        )
+        .unwrap();
+        std::fs::write(
+            root.join("loc.json"),
+            b"[{\"key\":\"ui\",\"path\":\"ui.csv\",\"istranslator\":true}]",
+        )
+        .unwrap();
+        std::fs::write(root.join("ref.json"), b"[]").unwrap();
+        std::fs::write(root.join("style.json"), b"{}").unwrap();
+        std::fs::write(
+            root.join("ui.csv"),
+            format!("Key,Id,English(en),French(fr)\nhello,1,Hello,{target}\n"),
+        )
+        .unwrap();
+    }
+
+    #[test]
+    fn explicit_table_refresh_replaces_cached_values_and_keeps_undo_history() {
+        let root = tempfile::tempdir().unwrap();
+        write_workspace(root.path(), "Bonjour");
+        let store = WorkspaceSessionStore::default();
+        let path = root.path().display().to_string();
+        with_workspace(&store, &path, |_| Ok(())).unwrap();
+        let normalized = normalize_workspace_root(&path);
+        store
+            .undo_sessions
+            .lock()
+            .unwrap()
+            .insert(normalized.clone(), UndoSession::default());
+        write_workspace(root.path(), "Salut");
+
+        let rows = refresh_table_inner(&store, &path, "ui", Some("French(fr)")).unwrap();
+
+        assert_eq!(rows[0].target.as_deref(), Some("Salut"));
+        assert!(store
+            .undo_sessions
+            .lock()
+            .unwrap()
+            .contains_key(&normalized));
+        let refreshed = with_workspace(&store, &path, |session| {
+            session
+                .workspace
+                .get_row("ui", "hello")
+                .map_err(|error| error.to_string())
+        })
+        .unwrap();
+        assert_eq!(refreshed.values["French(fr)"], "Salut");
+    }
+
+    #[test]
+    fn explicit_workspace_refresh_returns_fresh_styles() {
+        let root = tempfile::tempdir().unwrap();
+        write_workspace(root.path(), "Bonjour");
+        let store = WorkspaceSessionStore::default();
+        let path = root.path().display().to_string();
+        with_workspace(&store, &path, |_| Ok(())).unwrap();
+        std::fs::write(
+            root.path().join("style.json"),
+            b"{\"warning\":{\"color\":\"#ff0000\"}}",
+        )
+        .unwrap();
+
+        let result = refresh_workspace_inner(&store, &path).unwrap();
+
+        assert!(result.styles.contains_key("warning"));
+    }
+
+    #[test]
+    fn explicit_refresh_rejects_a_frozen_external_csv_session() {
+        let root = tempfile::tempdir().unwrap();
+        write_workspace(root.path(), "Bonjour");
+        let store = WorkspaceSessionStore::default();
+        let path = root.path().display().to_string();
+        with_workspace(&store, &path, |_| Ok(())).unwrap();
+        store.external_csv_edits.lock().unwrap().insert(
+            normalize_workspace_root(&path),
+            ExternalCsvEditSession {
+                table: "ui".to_string(),
+                relative_path: "ui.csv".to_string(),
+                file_name: "ui.csv".to_string(),
+            },
+        );
+
+        let error = refresh_workspace_inner(&store, &path).unwrap_err();
+
+        assert!(error.contains("external CSV"));
+        assert!(store
+            .sessions
+            .lock()
+            .unwrap()
+            .contains_key(&normalize_workspace_root(&path)));
+    }
+}
+
+#[cfg(test)]
+mod sprite_catalog_tests {
+    use super::*;
+
+    fn png_header(width: u32, height: u32) -> Vec<u8> {
+        let mut bytes = vec![
+            0x89, b'P', b'N', b'G', 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, b'I', b'H', b'D', b'R',
+        ];
+        bytes.extend_from_slice(&width.to_be_bytes());
+        bytes.extend_from_slice(&height.to_be_bytes());
+        bytes
+    }
+
+    #[test]
+    fn cached_catalog_uses_unity_metadata_and_tracks_nested_files() {
+        let root = tempfile::tempdir().unwrap();
+        let sprites_dir = root.path().join("sprites/ui/icons");
+        std::fs::create_dir_all(&sprites_dir).unwrap();
+        std::fs::write(sprites_dir.join("atlas.png"), png_header(64, 48)).unwrap();
+        std::fs::write(
+            sprites_dir.join("atlas.png.meta"),
+            r#"TextureImporter:
+  spriteMode: 2
+  spriteSheet:
+    sprites:
+    - serializedVersion: 2
+      name: icon
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 8
+        width: 9
+        height: 10
+"#,
+        )
+        .unwrap();
+
+        let dependencies = sprite_cache_dependencies(root.path()).unwrap();
+        let paths = dependencies
+            .iter()
+            .map(|dependency| {
+                dependency
+                    .relative_path
+                    .to_string_lossy()
+                    .replace('\\', "/")
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(
+            paths,
+            vec![
+                "sprites/ui/icons/atlas.png",
+                "sprites/ui/icons/atlas.png.meta"
+            ]
+        );
+        let before = fingerprint_files(root.path(), dependencies.clone()).unwrap();
+        let catalog = cached_sprite_catalog(root.path()).unwrap();
+        assert_eq!(catalog[0].name, "icon");
+        assert_eq!((catalog[0].x, catalog[0].y), (7, 8));
+
+        std::fs::write(sprites_dir.join("atlas.png"), png_header(96, 80)).unwrap();
+        let after = fingerprint_files(root.path(), dependencies).unwrap();
+        assert_ne!(before.hash, after.hash);
+        let refreshed = cached_sprite_catalog(root.path()).unwrap();
+        assert_eq!(
+            (refreshed[0].sheet_width, refreshed[0].sheet_height),
+            (96, 80)
+        );
+    }
+
+    #[test]
+    fn failed_sprite_discovery_does_not_reuse_empty_cache() {
+        let root = tempfile::tempdir().unwrap();
+        let sprites_path = root.path().join("sprites");
+        std::fs::create_dir(&sprites_path).unwrap();
+        assert!(cached_sprite_catalog(root.path()).unwrap().is_empty());
+        std::fs::remove_dir(&sprites_path).unwrap();
+        std::fs::write(&sprites_path, "not a directory").unwrap();
+        assert!(cached_sprite_catalog(root.path()).is_err());
+    }
+}

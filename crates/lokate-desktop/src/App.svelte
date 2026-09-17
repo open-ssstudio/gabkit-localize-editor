@@ -15,6 +15,9 @@
     jsonCompletionOptions as buildJsonCompletionOptions
   } from './lib/utils/jsonCompletion.js'
   import { findJsonPathPosition, findJsonSearchMatches, jsonSyntaxParts, lineAtOffset, parseJsonText, prettyJson } from './lib/utils/jsonEditor.js'
+  import { booleanSelectionState } from './lib/utils/entryProperties.js'
+  import { affectedRefreshDrafts, contextualRefreshTarget, refreshedSelection, workflowHasChanges } from './lib/utils/refreshContext.js'
+  import { defaultTableLanguage } from './lib/utils/tableLanguage.js'
   import { virtualWindow } from './lib/utils/virtualList.js'
 
   const JSON_EDITOR_LINE_HEIGHT = 19.8
@@ -89,6 +92,12 @@
   let externalCsvEditError = ''
   let externalCsvDecisionOpen = false
   let externalCsvDecisionDialog = null
+  let refreshConfirmationOpen = false
+  let refreshConfirmationDialog = null
+  let refreshTrigger = null
+  let pendingRefreshTarget = null
+  let pendingRefreshDrafts = []
+  let refreshing = false
   let starterWorkspaceOpen = false
   let starterWorkspaceDialog = null
   let starterWorkspaceTrigger = null
@@ -97,10 +106,33 @@
   let starterWorkspaceParent = ''
   let starterWorkspaceError = ''
   let starterWorkspaceCreating = false
+  let newTableDialogOpen = false
+  let newTableDialog = null
+  let newTableTrigger = null
+  let newTableKeyInput = null
+  let newTablePathInput = null
+  let newTableOutputInput = null
+  let newTableLinkableTypeInput = null
+  let newTableLinkSourceTypeInput = null
+  let newTableKind = 'translator'
+  let newTableKey = ''
+  let newTablePath = ''
+  let newTableOutputEnabled = false
+  let newTableOutput = ''
+  let newTableStyle = ''
+  let newTableAdvancedOpen = false
+  let newTableLinkableEnabled = false
+  let newTableLinkableType = ''
+  let newTableLinkSourceEnabled = false
+  let newTableLinkSourceType = ''
+  let newTablePathEdited = false
+  let newTableOutputEdited = false
+  let newTableError = ''
+  let newTableErrorField = ''
+  let newTableSubmitting = false
   let tables = []
   let selectedTable = ''
   let selectedLanguage = ''
-  let preferredLanguage = ''
   let renderLanguage = ''
   let composerRenderLanguage = ''
   let rows = []
@@ -127,6 +159,7 @@
   let status = 'Todo'
   let comment = ''
   let context = ''
+  let savedWorkflow = { status: 'Todo', comment: '', context: '' }
   let query = ''
   let tableQuery = ''
   let tableSearchInput = null
@@ -244,7 +277,6 @@
   let commandPaletteCompletionQuery = ''
   let commandPaletteCompletionTimer = null
   let commandPaletteCompletionToken = 0
-  let navTools = null
   let workspaceActions = null
   let leftWidth = 300
   let rightWidth = 430
@@ -394,6 +426,11 @@
     || draftId !== (selectedRow.id || '')
     || draftValue !== editableValue
   )
+  $: workflowDirty = !!selectedRow && workflowHasChanges(savedWorkflow, { status, comment, context })
+  $: refreshTarget = contextualRefreshTarget(tab, selectedTable)
+  $: refreshActionLabel = refreshTarget.scope === 'table'
+    ? `Refresh current table: ${refreshTarget.table}`
+    : 'Refresh workspace'
   $: sessionChangedStringRowIds = new Set(
     undoHistoryItems
       .filter((item) => item.state === 'undoable')
@@ -406,13 +443,21 @@
   )
   $: missingStringRowCount = rows.filter((row) => row.missing_languages?.length).length
   $: changedSessionStringRowCount = rows.filter((row) => sessionChangedStringRowIds.has(row.key)).length
+  $: dynamicStringRowCount = rows.filter((row) => row.is_dynamic).length
   $: filterEligibleRowSearchItems = rowSearchItems.filter(({ item }) => tab !== 'editor'
     || stringRowFilter === 'all'
     || (stringRowFilter === 'missing' && item.missing_languages?.length)
-    || (stringRowFilter === 'session' && sessionChangedStringRowIds.has(item.key)))
+    || (stringRowFilter === 'session' && sessionChangedStringRowIds.has(item.key))
+    || (stringRowFilter === 'dynamic' && item.is_dynamic))
   $: filteredRows = fuzzyFilter(filterEligibleRowSearchItems, query, 400)
   $: selectedStringRows = rows.filter((row) => selectedStringRowIds[row.key])
   $: selectedStringRowCount = selectedStringRows.length
+  $: selectedDynamicState = booleanSelectionState(selectedStringRows, 'is_dynamic')
+  $: selectedLinkState = booleanSelectionState(selectedStringRows, 'is_link')
+  $: selectedDynamicStringRowCount = selectedDynamicState.enabled
+  $: selectedLinkStringRowCount = selectedLinkState.enabled
+  $: selectedDynamicStringRowsMixed = selectedDynamicState.mixed
+  $: selectedLinkStringRowsMixed = selectedLinkState.mixed
   $: multiStringSelectionActive = tab === 'editor' && selectedStringRowCount >= 2
   $: visibleSelectedStringCount = tab === 'editor'
     ? filteredRows.filter((row) => selectedStringRowIds[row.key]).length
@@ -681,29 +726,33 @@
     ? 'aiOperation'
     : externalCsvDecisionOpen
       ? 'externalCsvDecision'
-    : starterWorkspaceOpen
-      ? 'starterWorkspace'
-    : contextMenu
-      ? 'contextMenu'
-      : commandPaletteOpen
-      ? 'commandPalette'
-      : quickFixModalOpen
-        ? 'quickFix'
-            : publishModalOpen
-              ? 'publish'
-              : aliasExpandOpen
-                  ? 'aliasExpand'
-                  : createTablePickerOpen
-                    ? 'createTablePicker'
-                    : sourceRefOpen
-                      ? 'sourceRef'
-                      : referenceKeyOpen
-                        ? 'referenceKey'
-                        : editorContextOpen
-                          ? 'editorContext'
-                          : creatingKey
-                            ? 'composer'
-                            : 'app'
+      : refreshConfirmationOpen
+        ? 'refreshConfirmation'
+        : starterWorkspaceOpen
+          ? 'starterWorkspace'
+          : newTableDialogOpen
+            ? 'newTable'
+            : contextMenu
+              ? 'contextMenu'
+              : commandPaletteOpen
+                ? 'commandPalette'
+                : quickFixModalOpen
+                  ? 'quickFix'
+                  : publishModalOpen
+                    ? 'publish'
+                    : aliasExpandOpen
+                      ? 'aliasExpand'
+                      : createTablePickerOpen
+                        ? 'createTablePicker'
+                        : sourceRefOpen
+                          ? 'sourceRef'
+                          : referenceKeyOpen
+                            ? 'referenceKey'
+                            : editorContextOpen
+                              ? 'editorContext'
+                              : creatingKey
+                                ? 'composer'
+                                : 'app'
   $: rowStyleUsages = collectStyleUsages(
     [selectedRow?.values?.[sourceLanguage], draftValue, preview?.output_value].filter(Boolean).join('\n')
   )
@@ -1290,7 +1339,7 @@
       selectedTable = selectableTablesForTab(tab).find(Boolean)?.key || tables[0]?.key || ''
     }
     const active = tables.find((table) => table.key === selectedTable)
-    selectedLanguage = active?.languages?.includes(selectedLanguage) ? selectedLanguage : preferredTableLanguage(active)
+    selectedLanguage = active?.languages?.includes(selectedLanguage) ? selectedLanguage : tableDefaultLanguage(active)
     renderLanguage = active?.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
     styleDirty = false
     styleVersion += 1
@@ -1432,8 +1481,7 @@
     selectedTable = firstTable?.key || ''
     selectedLanguage = initialSelection.language && firstTable?.languages?.includes(initialSelection.language)
       ? initialSelection.language
-      : preferredTableLanguage(firstTable) || state.source_language || ''
-    preferredLanguage = selectedLanguage
+      : tableDefaultLanguage(firstTable) || state.source_language || ''
     renderLanguage = selectedLanguage || state.source_language || ''
     await loadRows({ selectionKey: initialSelection.key || '' })
     await loadAppSettings()
@@ -1458,6 +1506,147 @@
       return
     }
     await run(() => activateWorkspace(requestedPath))
+  }
+
+  function refreshDirtyState() {
+    return {
+      rowDirty: selectedRowDirty,
+      workflowDirty,
+      jsonDirty,
+      styleDirty,
+      appSettingsDirty,
+      glossaryDirty,
+      gameContextDirty,
+      referenceAliasDirty
+    }
+  }
+
+  function refreshDraftDescription(drafts) {
+    if (drafts.length === 1) return drafts[0]
+    if (drafts.length === 2) return drafts.join(' and ')
+    return `${drafts.slice(0, -1).join(', ')}, and ${drafts.at(-1)}`
+  }
+
+  async function requestContextualRefresh(event) {
+    if (!workspace || busy || workspaceWritesLocked) return
+    refreshTrigger = event?.currentTarget || document.activeElement
+    const target = {
+      ...refreshTarget,
+      targetLanguage: selectedLanguage
+    }
+    const drafts = affectedRefreshDrafts(target.scope, refreshDirtyState())
+    if (drafts.length) {
+      pendingRefreshTarget = target
+      pendingRefreshDrafts = drafts
+      refreshConfirmationOpen = true
+      await tick()
+      refreshConfirmationDialog?.focus()
+      return
+    }
+    await performContextualRefresh(target)
+  }
+
+  async function closeRefreshConfirmation({ restoreFocus = true } = {}) {
+    if (refreshing) return
+    refreshConfirmationOpen = false
+    pendingRefreshTarget = null
+    pendingRefreshDrafts = []
+    await tick()
+    if (restoreFocus) refreshTrigger?.focus()
+  }
+
+  function handleRefreshConfirmationKeydown(event) {
+    if (event.key !== 'Tab' || !refreshConfirmationDialog) return
+    const focusable = [...refreshConfirmationDialog.querySelectorAll('button:not([disabled])')]
+      .filter((element) => element.offsetParent !== null)
+    if (!focusable.length) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
+
+  async function confirmContextualRefresh() {
+    const target = pendingRefreshTarget
+    if (!target) return
+    refreshConfirmationOpen = false
+    pendingRefreshTarget = null
+    pendingRefreshDrafts = []
+    await performContextualRefresh(target)
+  }
+
+  async function performContextualRefresh(target) {
+    if (!target || refreshing) return
+    refreshing = true
+    await run(async () => {
+      if (target.scope === 'table') {
+        await refreshCurrentTable(target)
+      } else {
+        await refreshCurrentWorkspace()
+      }
+    })
+    refreshing = false
+    await tick()
+    refreshTrigger?.focus()
+  }
+
+  async function refreshCurrentTable(target) {
+    const previousKey = selectedRow?.key || ''
+    const nextRows = await invoke('refresh_table', {
+      path: workspace,
+      table: target.table,
+      targetLanguage: target.targetLanguage || null
+    })
+    if (selectedTable !== target.table) return
+    rows = nextRows
+    rowsTable = target.table
+    reconcileStringRowSelection(nextRows)
+    invalidateCompletionItems()
+    const refreshedSelection = previousKey ? nextRows.find((row) => row.key === previousKey) : null
+    if (refreshedSelection) {
+      await chooseRow(refreshedSelection, { record: false })
+    } else {
+      clearStringRowInspection()
+    }
+    await refreshUndoState()
+    log = `Refreshed ${target.table}.`
+    await refreshValidationBadge(workspace)
+  }
+
+  async function refreshCurrentWorkspace() {
+    const previousSprite = selectedSpriteName
+    const previousStyle = selectedStyleName
+    const previousJsonKey = selectedJsonKey
+    const refreshed = await invoke('refresh_workspace', { path: workspace })
+    spriteEntries = []
+    spriteEntriesLoaded = false
+    spriteEntriesLoading = null
+    spriteCatalogVersion += 1
+    await applyRefreshedWorkspace(refreshed)
+    await loadAppSettings({ refreshProvider: false })
+    await loadAiKnowledge()
+    if (tab === 'sprites') {
+      await ensureSpriteCatalog()
+      selectedSpriteName = refreshedSelection(previousSprite, spriteEntries.map((sprite) => sprite.name))
+    }
+    if (tab === 'styles') {
+      selectedStyleName = refreshedSelection(previousStyle, Object.keys(state?.styles || {}))
+    }
+    if (tab === 'json' && previousJsonKey && !jsonFiles.some((file) => file.key === previousJsonKey)) {
+      if (jsonFiles.length) selectJsonFile(jsonFiles[0])
+      else {
+        selectedJsonKey = ''
+        jsonDraft = null
+        jsonTextDraft = ''
+      }
+    }
+    log = 'Refreshed workspace.'
+    await refreshValidationBadge(workspace)
   }
 
   async function chooseWorkspace() {
@@ -1573,6 +1762,211 @@
       event.preventDefault()
       first.focus()
     }
+  }
+
+  function newTablePathStem(value = newTableKey) {
+    return value
+      .trim()
+      .replace(/[\\/:*?"<>|]+/g, '-')
+      .replace(/\s+/g, '-')
+      .replace(/^-+|-+$/g, '')
+  }
+
+  function refreshNewTablePathSuggestions() {
+    const stem = newTablePathStem()
+    if (!newTablePathEdited) {
+      newTablePath = stem ? `${newTableKind === 'format' ? 'format' : 'translator'}/${stem}.csv` : ''
+    }
+    if (!newTableOutputEdited) {
+      newTableOutput = stem ? `final/${stem}.csv` : ''
+    }
+  }
+
+  function resetNewTableForm(kind = tab === 'formats' ? 'format' : 'translator') {
+    newTableKind = kind
+    newTableKey = ''
+    newTablePath = ''
+    newTableOutputEnabled = false
+    newTableOutput = ''
+    newTableStyle = ''
+    newTableAdvancedOpen = false
+    newTableLinkableEnabled = false
+    newTableLinkableType = ''
+    newTableLinkSourceEnabled = false
+    newTableLinkSourceType = ''
+    newTablePathEdited = false
+    newTableOutputEdited = false
+    newTableError = ''
+    newTableErrorField = ''
+  }
+
+  async function openNewTableDialog(event) {
+    if (!workspace || role !== 'developer' || workspaceWritesLocked || busy) return
+    newTableTrigger = event?.currentTarget || document.activeElement
+    resetNewTableForm()
+    newTableDialogOpen = true
+    await tick()
+    newTableKeyInput?.focus()
+  }
+
+  async function closeNewTableDialog({ restoreFocus = true } = {}) {
+    if (newTableSubmitting) return
+    newTableDialogOpen = false
+    newTableError = ''
+    newTableErrorField = ''
+    await tick()
+    if (restoreFocus) newTableTrigger?.focus()
+  }
+
+  function selectNewTableKind(kind) {
+    if (newTableSubmitting || kind === newTableKind) return
+    newTableKind = kind
+    refreshNewTablePathSuggestions()
+    newTableError = ''
+    newTableErrorField = ''
+  }
+
+  function handleNewTableKeyInput(event) {
+    newTableKey = event.currentTarget.value
+    refreshNewTablePathSuggestions()
+    newTableError = ''
+    newTableErrorField = ''
+  }
+
+  function handleNewTablePathInput(event) {
+    newTablePathEdited = true
+    newTablePath = event.currentTarget.value
+    newTableError = ''
+    newTableErrorField = ''
+  }
+
+  function handleNewTableOutputInput(event) {
+    newTableOutputEdited = true
+    newTableOutput = event.currentTarget.value
+    newTableError = ''
+    newTableErrorField = ''
+  }
+
+  async function toggleNewTableOutput() {
+    if (newTableSubmitting) return
+    newTableOutputEnabled = !newTableOutputEnabled
+    if (newTableOutputEnabled && !newTableOutput) refreshNewTablePathSuggestions()
+    if (newTableErrorField === 'output') {
+      newTableError = ''
+      newTableErrorField = ''
+    }
+    if (newTableOutputEnabled) {
+      await tick()
+      newTableOutputInput?.focus()
+    }
+  }
+
+  function handleNewTableDialogKeydown(event) {
+    if (event.key !== 'Tab' || !newTableDialog) return
+    const focusable = [...newTableDialog.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), summary')]
+      .filter((element) => element.offsetParent !== null)
+    if (!focusable.length) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
+
+  async function revealNewTableError() {
+    if (['linkableType', 'linkSourceType'].includes(newTableErrorField)) {
+      newTableAdvancedOpen = true
+    }
+    await tick()
+    const error = newTableDialog?.querySelector('.new-table-error')
+    error?.scrollIntoView({ block: 'nearest' })
+    const fields = {
+      key: newTableKeyInput,
+      path: newTablePathInput,
+      output: newTableOutputInput,
+      linkableType: newTableLinkableTypeInput,
+      linkSourceType: newTableLinkSourceTypeInput
+    }
+    fields[newTableErrorField]?.focus()
+  }
+
+  function validateNewTableForm() {
+    if (!newTableKey.trim()) return { field: 'key', message: 'Enter the reference key used to identify this table.' }
+    if (!newTablePath.trim()) return { field: 'path', message: 'Enter a workspace-relative CSV path.' }
+    if (newTableOutputEnabled && !newTableOutput.trim()) return { field: 'output', message: 'Enter the generated output CSV path or turn off generated output.' }
+    if (newTableKind === 'translator' && newTableLinkableEnabled && !newTableLinkableType.trim()) {
+      return { field: 'linkableType', message: 'Enter the link target type or turn off normalized link targets.' }
+    }
+    if (newTableKind === 'format' && newTableLinkSourceEnabled) {
+      if (!newTableLinkSourceType.trim()) return { field: 'linkSourceType', message: 'Enter the link source type or turn off normalized link sources.' }
+    }
+    return null
+  }
+
+  async function submitNewTable() {
+    const validationError = validateNewTableForm()
+    if (validationError) {
+      newTableError = validationError.message
+      newTableErrorField = validationError.field
+      await revealNewTableError()
+      return
+    }
+
+    newTableSubmitting = true
+    newTableError = ''
+    newTableErrorField = ''
+    let result
+    try {
+      result = await invoke('create_table', {
+        path: workspace,
+        table: {
+          kind: newTableKind,
+          key: newTableKey.trim(),
+          path: newTablePath.trim(),
+          output: newTableOutputEnabled ? newTableOutput.trim() : '',
+          style: newTableStyle,
+          linkable: newTableKind === 'translator' && newTableLinkableEnabled
+            ? { type: newTableLinkableType.trim() }
+            : null,
+          linkSource: newTableKind === 'format' && newTableLinkSourceEnabled
+            ? { type: newTableLinkSourceType.trim() }
+            : null
+        }
+      })
+    } catch (error) {
+      newTableSubmitting = false
+      newTableError = String(error).replace(/^Error:\s*/i, '')
+      newTableErrorField = /key/i.test(newTableError) ? 'key' : /output/i.test(newTableError) ? 'output' : /path|csv/i.test(newTableError) ? 'path' : ''
+      log = newTableError
+      lastNotifiedLog = log
+      await revealNewTableError()
+      return
+    }
+
+    const destination = result.table.kind === 'format' ? 'formats' : 'editor'
+    let activationError = ''
+    try {
+      gitignoreNotice = result.workspace.gitignore_warning || null
+      await applyRefreshedWorkspace(result.workspace)
+      await switchTab(destination, { record: false })
+      const createdTable = tables.find((table) => table.key.toLocaleLowerCase() === result.table.key.toLocaleLowerCase())
+      if (!createdTable) throw new Error(`The table was created, but ${result.table.key} was not available after refresh.`)
+      await chooseTable(createdTable, { record: false })
+      await startCreateKey()
+    } catch (error) {
+      activationError = String(error).replace(/^Error:\s*/i, '')
+    }
+
+    newTableSubmitting = false
+    await closeNewTableDialog({ restoreFocus: false })
+    log = activationError
+      ? `Created ${result.table.key} at ${result.table.path}, but Lokate could not open it automatically: ${activationError} Reopen the workspace to continue.`
+      : `Created ${result.table.key} at ${result.table.path}. Add its first ${destination === 'formats' ? 'format' : 'string'}.`
+    if (activationError) lastNotifiedLog = log
   }
 
   async function requestOpenActiveCsv() {
@@ -1935,6 +2329,7 @@
     status = workflow.status
     comment = workflow.comment
     context = workflow.context
+    savedWorkflow = { status, comment, context }
     preview = inspected.preview
     rowRefs = inspected.refs
     referenceFocus = { table: selectedTable, key: selectedRow.key }
@@ -1990,7 +2385,7 @@
     if (!visible.some((table) => table.key === selectedTable)) {
       const first = visible[0]
       selectedTable = first?.key || ''
-      selectedLanguage = preferredTableLanguage(first)
+      selectedLanguage = tableDefaultLanguage(first)
       renderLanguage = first?.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
       selectedRow = null
       rows = []
@@ -2001,18 +2396,14 @@
   }
 
   async function openToolTab(nextTab) {
-    try {
-      if (nextTab === 'references') await analyzeRefs()
-      else await switchTab(nextTab)
-    } finally {
-      navTools?.removeAttribute('open')
-    }
+    if (nextTab === 'references') await analyzeRefs()
+    else await switchTab(nextTab)
   }
 
   async function chooseTable(table, options = {}) {
     selectedTable = table.key
     tableBrowserOpen = false
-    selectedLanguage = preferredTableLanguage(table)
+    selectedLanguage = tableDefaultLanguage(table)
     renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
     rows = []
     rowsTable = selectedTable
@@ -2020,11 +2411,8 @@
     if (options.record !== false) recordNavigationHistory(currentNavigationLocation())
   }
 
-  function preferredTableLanguage(table) {
-    if (!table) return preferredLanguage || selectedLanguage || state?.source_language || ''
-    if (preferredLanguage && table.languages?.includes(preferredLanguage)) return preferredLanguage
-    if (selectedLanguage && table.languages?.includes(selectedLanguage)) return selectedLanguage
-    return table.languages?.find((language) => language !== state?.source_language) || table.languages?.[0] || state?.source_language || ''
+  function tableDefaultLanguage(table) {
+    return defaultTableLanguage(table?.languages, state?.source_language)
   }
 
   function metadataPathKey(value) {
@@ -2285,8 +2673,7 @@
     selectedTable = table.key
     selectedLanguage = location.language && table.languages?.includes(location.language)
       ? location.language
-      : preferredTableLanguage(table)
-    preferredLanguage = selectedLanguage
+      : tableDefaultLanguage(table)
     renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
     rows = await invoke('list_rows', {
       path: workspace,
@@ -2458,7 +2845,9 @@
     else if (layer === 'quickFix') closeQuickFixModal()
     else if (layer === 'publish') publishModalOpen = false
     else if (layer === 'externalCsvDecision') externalCsvDecisionOpen = false
+    else if (layer === 'refreshConfirmation') closeRefreshConfirmation()
     else if (layer === 'starterWorkspace') closeStarterWorkspaceDialog()
+    else if (layer === 'newTable') closeNewTableDialog()
     else if (layer === 'aliasExpand') closeAliasExpandPicker()
     else if (layer === 'createTablePicker') createTablePickerOpen = false
     else if (layer === 'sourceRef') sourceRefOpen = false
@@ -3087,7 +3476,7 @@
         description: table.path || table.output || '',
         keywords: `${table.output || ''} ${table.is_format ? 'format' : 'translator'}`,
         disabled: !workspace,
-        run: () => openNavigationLocation({ table: table.key, language: preferredTableLanguage(table) }, true)
+        run: () => openNavigationLocation({ table: table.key, language: tableDefaultLanguage(table) }, true)
       }))
   }
 
@@ -3482,7 +3871,6 @@
 
   async function setSelectedLanguage(language) {
     selectedLanguage = language
-    preferredLanguage = language
     renderLanguage = language
     await loadRows({ keepSelection: true })
   }
@@ -3556,13 +3944,103 @@
       const linkCount = generatedFiles.filter((file) => file.kind === 'link_manifest').length
       const csharpCount = generatedFiles.filter((file) => file.kind === 'link_csharp').length
       const localizationCount = generatedFiles.filter((file) => file.kind === 'localization').length
+      const characterSetCount = generatedFiles.filter((file) => file.kind === 'character_set').length
+      const dynamicMetadataCount = generatedFiles.filter((file) => file.kind === 'dynamic_additional_file').length
       const warningText = result.warnings?.length ? ` ${result.warnings.length} warning(s).` : ''
-      log = `Generated ${localizationCount} localization file(s), ${linkCount} link manifest(s), and ${csharpCount} C# link file(s).${warningText}`
+      log = `Generated ${localizationCount} localization file(s), ${characterSetCount} character-set file(s), ${linkCount} link manifest(s), ${csharpCount} C# link file(s), and ${dynamicMetadataCount} dynamic metadata file(s).${warningText}`
       if (shouldIgnoreErrors) {
         const report = await invoke('validate_workspace', { path: workspace })
         state = { ...state, validation: report }
       }
     })
+  }
+
+  async function updateDynamicKeys(keys, isDynamic) {
+    const uniqueKeys = [...new Set((keys || []).filter(Boolean))]
+    if (!workspace || !selectedTable || !uniqueKeys.length || !canEditStructure || busy) return false
+    let succeeded = false
+    await run(async () => {
+      const changed = await invoke('set_dynamic_keys', {
+        path: workspace,
+        table: selectedTable,
+        keys: uniqueKeys,
+        isDynamic
+      })
+      await loadRows({ keepSelection: true, selectionKey: selectedRow?.key || '' })
+      await refreshUndoState()
+      const action = isDynamic ? 'Marked' : 'Unmarked'
+      log = changed
+        ? `${action} ${changed} key${changed === 1 ? '' : 's'} for dynamic localization.`
+        : `${uniqueKeys.length === 1 ? 'This key is' : 'These keys are'} already ${isDynamic ? 'marked' : 'unmarked'}.`
+      succeeded = true
+    })
+    return succeeded
+  }
+
+  async function setSelectedRowDynamic(event) {
+    const checkbox = event.currentTarget
+    const key = selectedRow?.key
+    const nextValue = checkbox.checked
+    if (!key || !canEditStructure || busy) {
+      checkbox.checked = !!selectedRow?.is_dynamic
+      return
+    }
+    await updateDynamicKeys([key], nextValue)
+    checkbox.checked = !!selectedRow?.is_dynamic
+  }
+
+  async function setSelectedRowsDynamic(isDynamic) {
+    await updateDynamicKeys(selectedStringRows.map((row) => row.key), isDynamic)
+  }
+
+  async function updateLinkKeys(keys, isLink) {
+    const uniqueKeys = [...new Set((keys || []).filter(Boolean))]
+    if (!workspace || !selectedTable || !activeTable?.is_linkable || !uniqueKeys.length || !canEditStructure || busy) return false
+    let succeeded = false
+    await run(async () => {
+      const changed = await invoke('set_link_keys', {
+        path: workspace,
+        table: selectedTable,
+        keys: uniqueKeys,
+        isLink
+      })
+      await loadRows({ keepSelection: true, selectionKey: selectedRow?.key || '' })
+      await refreshUndoState()
+      const action = isLink ? 'Included' : 'Excluded'
+      log = changed
+        ? `${action} ${changed} key${changed === 1 ? '' : 's'} ${isLink ? 'as' : 'from'} generated link targets.`
+        : `${uniqueKeys.length === 1 ? 'This key is' : 'These keys are'} already ${isLink ? 'included' : 'excluded'}.`
+      succeeded = true
+    })
+    return succeeded
+  }
+
+  async function setSelectedRowLink(event) {
+    const checkbox = event.currentTarget
+    const key = selectedRow?.key
+    const nextValue = checkbox.checked
+    if (!key || !activeTable?.is_linkable || !canEditStructure || busy) {
+      checkbox.checked = !!selectedRow?.is_link
+      return
+    }
+    await updateLinkKeys([key], nextValue)
+    checkbox.checked = !!selectedRow?.is_link
+  }
+
+  async function setSelectedRowsDynamicFromCheckbox(event) {
+    const checkbox = event.currentTarget
+    const nextValue = selectedDynamicState.nextValue
+    checkbox.indeterminate = false
+    checkbox.checked = nextValue
+    await setSelectedRowsDynamic(nextValue)
+  }
+
+  async function setSelectedRowsLinkFromCheckbox(event) {
+    const checkbox = event.currentTarget
+    const nextValue = selectedLinkState.nextValue
+    checkbox.indeterminate = false
+    checkbox.checked = nextValue
+    await updateLinkKeys(selectedStringRows.map((row) => row.key), nextValue)
   }
 
   async function saveWorkflow() {
@@ -3580,6 +4058,7 @@
         updated_at: ''
       }
     })
+    savedWorkflow = { status, comment, context }
     log = `Saved workflow for ${selectedRow.key}`
   }
 
@@ -4580,12 +5059,12 @@
     })
   }
 
-  async function loadAppSettings() {
+  async function loadAppSettings(options = {}) {
     if (!workspace) return
     appSettings = await invoke('get_app_settings', { path: workspace })
     aiModel = selectedProviderModel() || 'gpt-5.4-mini'
     appSettingsDirty = false
-    await refreshAiProviderState()
+    if (options.refreshProvider !== false) await refreshAiProviderState()
   }
 
   async function loadAiKnowledge() {
@@ -5193,8 +5672,7 @@
     createTableQuery = table.key
     createTablePickerOpen = false
     createTableIndex = 0
-    selectedLanguage = preferredTableLanguage(table)
-    preferredLanguage = selectedLanguage
+    selectedLanguage = tableDefaultLanguage(table)
     renderLanguage = table.languages?.includes(renderLanguage) ? renderLanguage : selectedLanguage
     composerRenderLanguage = table.languages?.includes(composerRenderLanguage) ? composerRenderLanguage : selectedLanguage
     selectedRow = null
@@ -5369,7 +5847,7 @@
     spriteEntriesLoaded = true
     spriteCatalogVersion += 1
     productionTextPartsCache.clear()
-    if (!selectedSpriteName && spriteEntries.length) selectedSpriteName = spriteEntries[0].name
+    selectedSpriteName = refreshedSelection(selectedSpriteName, spriteEntries.map((sprite) => sprite.name))
   }
 
   async function loadJsonFiles() {
@@ -7892,6 +8370,30 @@
     </div>
   {/if}
 
+  {#if refreshConfirmationOpen}
+    <div class="modal-backdrop nested-backdrop" data-input-layer="refreshConfirmation" role="presentation" on:wheel|preventDefault|stopPropagation on:pointerdown|stopPropagation on:click|stopPropagation>
+      <div bind:this={refreshConfirmationDialog} class="nested-modal external-csv-decision refresh-confirmation" role="dialog" aria-modal="true" aria-labelledby="refresh-confirmation-title" aria-describedby="refresh-confirmation-description" tabindex="-1" on:keydown={handleRefreshConfirmationKeydown} on:wheel|stopPropagation on:pointerdown|stopPropagation>
+        <div class="modal-header">
+          <div>
+            <h2 id="refresh-confirmation-title">Discard unsaved work and refresh?</h2>
+            <p id="refresh-confirmation-description">
+              {pendingRefreshTarget?.scope === 'table' ? pendingRefreshTarget.table : 'This workspace'} has unsaved {refreshDraftDescription(pendingRefreshDrafts)}.
+            </p>
+          </div>
+          <button on:click={() => closeRefreshConfirmation()}>Close</button>
+        </div>
+        <div class="external-csv-decision-copy">
+          <Icon name="refresh" size={20} />
+          <p>Refreshing replaces those drafts with the latest canonical files on disk. This cannot be undone.</p>
+        </div>
+        <div class="modal-actions external-csv-decision-actions">
+          <button class="danger" on:click={confirmContextualRefresh}>Discard &amp; refresh</button>
+          <button class="primary" on:click={() => closeRefreshConfirmation()}>Keep editing</button>
+        </div>
+      </div>
+    </div>
+  {/if}
+
   {#if starterWorkspaceOpen}
     <div
       class="modal-backdrop starter-workspace-backdrop"
@@ -7991,6 +8493,187 @@
     </div>
   {/if}
 
+  {#if newTableDialogOpen}
+    <div
+      class="modal-backdrop new-table-backdrop"
+      data-input-layer="newTable"
+      role="presentation"
+      on:wheel|preventDefault|stopPropagation
+      on:pointerdown|stopPropagation
+      on:click={(event) => { if (event.target === event.currentTarget) closeNewTableDialog() }}
+    >
+      <div
+        bind:this={newTableDialog}
+        class="create-modal new-table-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="new-table-title"
+        aria-describedby="new-table-description"
+        aria-busy={newTableSubmitting}
+        tabindex="-1"
+        on:keydown={handleNewTableDialogKeydown}
+        on:wheel|stopPropagation
+        on:pointerdown|stopPropagation
+        on:click|stopPropagation
+      >
+        <form class="new-table-form-shell" on:submit|preventDefault={submitNewTable}>
+        <div class="modal-header new-table-header">
+          <div>
+            <h2 id="new-table-title">New table</h2>
+            <p id="new-table-description">Create the source CSV and register it in <code>loc.json</code> in one step.</p>
+          </div>
+          <button type="button" class="icon-button new-table-close" aria-label="Close create table dialog" title="Close" on:click={closeNewTableDialog} disabled={newTableSubmitting}>
+            <Icon name="close" />
+          </button>
+        </div>
+
+        <div class="create-panel new-table-form">
+          <fieldset class="new-table-kind">
+            <legend>Table type</legend>
+            <div class="new-table-kind-options" role="group" aria-label="Table type">
+              <button type="button" class:active={newTableKind === 'translator'} aria-pressed={newTableKind === 'translator'} on:click={() => selectNewTableKind('translator')} disabled={newTableSubmitting}>
+                <Icon name="languages" size={18} />
+                <span><strong>Translation</strong><small>Key, ID, and every workspace language</small></span>
+                <em>Editor</em>
+              </button>
+              <button type="button" class:active={newTableKind === 'format'} aria-pressed={newTableKind === 'format'} on:click={() => selectNewTableKind('format')} disabled={newTableSubmitting}>
+                <Icon name="formats" size={18} />
+                <span><strong>Format</strong><small>Key and reusable format expression</small></span>
+                <em>Formats</em>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="new-table-section-heading">
+            <strong>Name and files</strong>
+            <small>Paths stay editable after Lokate suggests them from the table key.</small>
+          </div>
+          <div class="new-table-grid">
+            <label class="new-table-key-field">
+              <span>Table key</span>
+              <input
+                bind:this={newTableKeyInput}
+                value={newTableKey}
+                on:input={handleNewTableKeyInput}
+                placeholder="items"
+                autocomplete="off"
+                spellcheck="false"
+                aria-invalid={newTableErrorField === 'key'}
+                aria-describedby={`new-table-key-help${newTableErrorField === 'key' ? ' new-table-error' : ''}`}
+                disabled={newTableSubmitting}
+              />
+              <small id="new-table-key-help">Case-insensitive reference alias, for example <code>[items#item_name]</code>.</small>
+            </label>
+
+            <label>
+              <span>Source CSV</span>
+              <input bind:this={newTablePathInput} value={newTablePath} on:input={handleNewTablePathInput} placeholder={newTableKind === 'format' ? 'format/items.csv' : 'translator/items.csv'} autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'path'} aria-describedby={newTableErrorField === 'path' ? 'new-table-source-help new-table-error' : 'new-table-source-help'} disabled={newTableSubmitting} />
+              <small id="new-table-source-help">A new workspace-relative file. Existing files are never overwritten.</small>
+            </label>
+
+            <div class="new-table-output-control">
+              <button
+                type="button"
+                class="new-table-output-toggle"
+                role="switch"
+                aria-checked={newTableOutputEnabled}
+                aria-controls="new-table-output-path"
+                on:click={toggleNewTableOutput}
+                disabled={newTableSubmitting}
+              >
+                <span class="new-table-toggle-track" aria-hidden="true"><span></span></span>
+                <span class="new-table-output-copy"><strong>Generated output</strong><small>Add an output path for Generate.</small></span>
+              </button>
+              {#if newTableOutputEnabled}
+                <label id="new-table-output-path">
+                  <span>Output CSV</span>
+                  <input bind:this={newTableOutputInput} value={newTableOutput} on:input={handleNewTableOutputInput} placeholder="final/items.csv" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'output'} aria-describedby={newTableErrorField === 'output' ? 'new-table-output-help new-table-error' : 'new-table-output-help'} disabled={newTableSubmitting} />
+                  <small id="new-table-output-help">This file is created later when you run Generate.</small>
+                </label>
+              {/if}
+            </div>
+          </div>
+
+          <div class="new-table-result-preview" aria-live="polite">
+            <span>Creates</span>
+            <code>{newTablePath || (newTableKind === 'format' ? 'format/<key>.csv' : 'translator/<key>.csv')}</code>
+            <b aria-hidden="true">+</b>
+            <code>loc.json → {newTableKey.trim() || '<key>'}</code>
+          </div>
+
+          <details class="new-table-advanced" bind:open={newTableAdvancedOpen}>
+            <summary>
+              <span>Advanced <small>Style and normalized link metadata</small></span>
+              <Icon name="chevron-down" size={14} />
+            </summary>
+            <div class="new-table-advanced-content">
+              <label class="new-table-style-field">
+                <span>Generated style <em>optional</em></span>
+                <select bind:value={newTableStyle} disabled={newTableSubmitting}>
+                  <option value="">No configured style</option>
+                  {#each allStyles as style}
+                    <option value={style.name}>{style.name}</option>
+                  {/each}
+                </select>
+                <small>Apply one style from <code>style.json</code> during generation.</small>
+              </label>
+
+              {#if newTableKind === 'translator'}
+                <section class="new-table-link-settings" aria-labelledby="new-table-linkable-title">
+                  <label class="check-row new-table-check">
+                    <input type="checkbox" bind:checked={newTableLinkableEnabled} disabled={newTableSubmitting} />
+                    <span id="new-table-linkable-title"><strong>Normalized link target</strong><small>Allow generated relationship data to point to rows in this table.</small></span>
+                  </label>
+                  {#if newTableLinkableEnabled}
+                    <div class="new-table-grid advanced-grid">
+                      <label>
+                        <span>Target type</span>
+                        <input bind:this={newTableLinkableTypeInput} bind:value={newTableLinkableType} placeholder="item" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'linkableType'} aria-describedby={newTableErrorField === 'linkableType' ? 'new-table-error' : undefined} disabled={newTableSubmitting} />
+                      </label>
+                    </div>
+                  {/if}
+                </section>
+              {:else}
+                <section class="new-table-link-settings" aria-labelledby="new-table-link-source-title">
+                  <label class="check-row new-table-check">
+                    <input type="checkbox" bind:checked={newTableLinkSourceEnabled} disabled={newTableSubmitting} />
+                    <span id="new-table-link-source-title"><strong>Normalized link source</strong><small>Extract relationships using the first number in each format-row key.</small></span>
+                  </label>
+                  {#if newTableLinkSourceEnabled}
+                    <div class="new-table-grid advanced-grid">
+                      <label>
+                        <span>Source type</span>
+                        <input bind:this={newTableLinkSourceTypeInput} bind:value={newTableLinkSourceType} placeholder="item" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'linkSourceType'} aria-describedby={newTableErrorField === 'linkSourceType' ? 'new-table-error' : undefined} disabled={newTableSubmitting} />
+                      </label>
+                    </div>
+                  {/if}
+                </section>
+              {/if}
+            </div>
+          </details>
+
+          {#if newTableError}
+            <div id="new-table-error" class="new-table-error" role="alert" tabindex="-1">
+              <strong>Table not created</strong>
+              <span>{newTableError}</span>
+            </div>
+          {/if}
+        </div>
+
+        <div class="modal-actions new-table-actions">
+          <span>Next: {newTableKind === 'format' ? 'add the first format' : 'add the first string'} in {newTableKind === 'format' ? 'Formats' : 'Editor'}</span>
+          <div>
+            <button type="button" on:click={closeNewTableDialog} disabled={newTableSubmitting}>Cancel</button>
+            <button class="primary" type="submit" disabled={newTableSubmitting || !newTableKey.trim() || !newTablePath.trim()}>
+              {newTableSubmitting ? 'Creating table…' : `Create ${newTableKind === 'format' ? 'format' : 'translation'} table`}
+            </button>
+          </div>
+        </div>
+        </form>
+      </div>
+    </div>
+  {/if}
+
   <header>
     <div class="brand">
       <span class="brand-mark">L</span>
@@ -8000,6 +8683,17 @@
       <button class="workspace-identity" on:click={() => switchTab('home')} title={openedWorkspacePath}>
         <span>{openedWorkspaceName}</span>
         <small>{workspaceRoleLabel()}</small>
+      </button>
+      <button
+        class="icon-button workspace-refresh"
+        class:refreshing
+        aria-label={refreshActionLabel}
+        aria-busy={refreshing}
+        title={workspaceWritesLocked ? 'Finish external CSV editing before refreshing' : refreshActionLabel}
+        on:click={requestContextualRefresh}
+        disabled={busy || workspaceWritesLocked}
+      >
+        <Icon name="refresh" />
       </button>
     {:else}
       <span class="workspace-empty-label">No workspace open</span>
@@ -8274,37 +8968,51 @@
         <div class="table-search">
           <input bind:this={tableSearchInput} aria-label={tab === 'formats' ? 'Search format groups' : 'Search string tables'} placeholder={tab === 'formats' ? 'Find a format group' : 'Search tables, source, output'} bind:value={tableQuery} />
         </div>
-        {#each tableCategories as group}
-          <button class="category-title" aria-expanded={!collapsedCategories[group.category]} on:click={() => toggleCategory(group.category)}>
-            <span>
-              <Icon name={collapsedCategories[group.category] ? 'chevron-right' : 'chevron-down'} size={14} />
-              {group.category}
-            </span>
-            <em>{group.tables.length}</em>
-          </button>
-          {#if !collapsedCategories[group.category]}
-            <div class="category-items" role="listbox" aria-label={`${group.category} tables`} tabindex="-1" on:keydown={handleArrowScopeKeydown}>
-              {#each group.tables as table}
-                <button class="table" data-arrow-item role="option" aria-selected={table.key === selectedTable} style={`--level: ${tableDepth(table)}`} class:active={table.key === selectedTable} on:click={() => chooseTable(table)} on:contextmenu={(event) => openTableContextMenu(event, table)}>
-                  <span class="tree-line"></span>
-                  <span class="table-main">
-                    <strong>{table.key}</strong>
-                    <small>{table.path || 'no source file'}</small>
-                    {#if table.output}<small class="output">final: {table.output}</small>{/if}
-                  </span>
-                  <span class="table-meta">
-                    <b>{table.rows}</b>
-                  </span>
-                </button>
-              {/each}
+        <div class="table-browser-list">
+          {#each tableCategories as group}
+            <button class="category-title" aria-expanded={!collapsedCategories[group.category]} on:click={() => toggleCategory(group.category)}>
+              <span>
+                <Icon name={collapsedCategories[group.category] ? 'chevron-right' : 'chevron-down'} size={14} />
+                {group.category}
+              </span>
+              <em>{group.tables.length}</em>
+            </button>
+            {#if !collapsedCategories[group.category]}
+              <div class="category-items" role="listbox" aria-label={`${group.category} tables`} tabindex="-1" on:keydown={handleArrowScopeKeydown}>
+                {#each group.tables as table}
+                  <button class="table" data-arrow-item role="option" aria-selected={table.key === selectedTable} style={`--level: ${tableDepth(table)}`} class:active={table.key === selectedTable} on:click={() => chooseTable(table)} on:contextmenu={(event) => openTableContextMenu(event, table)}>
+                    <span class="tree-line"></span>
+                    <span class="table-main">
+                      <strong>{table.key}</strong>
+                      <small>{table.path || 'no source file'}</small>
+                      {#if table.output}<small class="output">final: {table.output}</small>{/if}
+                    </span>
+                    <span class="table-meta">
+                      <b>{table.rows}</b>
+                    </span>
+                  </button>
+                {/each}
+              </div>
+            {/if}
+          {:else}
+            <div class="empty-state compact pane-empty-state">
+              <strong>{tableQuery ? 'No matching tables' : tab === 'formats' ? 'No format groups yet' : 'No string tables yet'}</strong>
+              <p>{tableQuery ? 'Try a broader search.' : 'Create a table to begin this workspace.'}</p>
             </div>
-          {/if}
-        {:else}
-          <div class="empty-state compact pane-empty-state">
-            <strong>{tableQuery ? 'No matching tables' : tab === 'formats' ? 'No format groups yet' : 'No string tables yet'}</strong>
-            <p>{tableQuery ? 'Try a broader search.' : 'Open a workspace to browse its localization tables.'}</p>
-          </div>
-        {/each}
+          {/each}
+        </div>
+        <div class="table-browser-footer">
+          <button
+            class="new-table-action"
+            aria-haspopup="dialog"
+            disabled={!workspace || role !== 'developer' || workspaceWritesLocked || busy}
+            title={role !== 'developer' ? 'Switch to Developer mode to create tables' : workspaceWritesLocked ? 'Close the externally edited CSV before creating a table' : busy ? 'Wait for the current action to finish' : 'Create a new translation or format table'}
+            on:click={openNewTableDialog}
+          >
+            <span>New table</span>
+            <small>{role !== 'developer' ? 'Developer mode required' : workspaceWritesLocked ? 'External CSV is open' : tab === 'formats' ? 'Format preset' : 'Translation preset'}</small>
+          </button>
+        </div>
       </aside>
 
       <button class="splitter table-browser-splitter" aria-label="Resize table pane" on:pointerdown={(event) => resizePane('left', event)}></button>
@@ -8351,6 +9059,7 @@
                 <option value="all">All strings</option>
                 <option value="missing">Missing localization ({missingStringRowCount})</option>
                 <option value="session">Changed this session ({changedSessionStringRowCount})</option>
+                <option value="dynamic">Dynamic ({dynamicStringRowCount})</option>
               </select>
             </label>
           {/if}
@@ -8378,7 +9087,10 @@
                 on:dblclick={() => editRowFromGrid(row)}
                 on:contextmenu={(event) => openRowContextMenu(event, row)}
               >
-                <code>{row.key}</code>
+                <span class="string-key-line">
+                  <code>{row.key}</code>
+                  {#if row.is_dynamic}<span class="dynamic-key-badge">Dynamic</span>{/if}
+                </span>
                 <span class="syntax-line">
                   {#each syntaxParts(row.target || row.source) as part}
                     <mark class="syntax-{part.type}">{part.value}</mark>
@@ -8446,6 +9158,49 @@
                 <div><dt>Rows</dt><dd>{selectedStringRowCount}</dd></div>
                 <div><dt>Target cells</dt><dd>{bulkAiCells.length}</dd></div>
               </dl>
+            </section>
+
+            <section class="bulk-entry-properties" aria-labelledby="bulk-entry-properties-title">
+              <div class="bulk-section-heading">
+                <div>
+                  <h3 id="bulk-entry-properties-title">Entry properties</h3>
+                  <p>Apply canonical row settings to the entire selection. Changes save immediately.</p>
+                </div>
+              </div>
+              <div class="entry-property-list">
+                <label class="entry-property-row" class:read-only={!canEditStructure}>
+                  <input
+                    type="checkbox"
+                    checked={selectedDynamicStringRowCount === selectedStringRowCount}
+                    use:setIndeterminate={selectedDynamicStringRowsMixed}
+                    aria-checked={selectedDynamicStringRowsMixed ? 'mixed' : selectedDynamicStringRowCount === selectedStringRowCount ? 'true' : 'false'}
+                    disabled={!canEditStructure || busy}
+                    on:change={setSelectedRowsDynamicFromCheckbox}
+                  />
+                  <span>
+                    <strong>Dynamic</strong>
+                    <small>Include selected keys in generated dynamic metadata.</small>
+                  </span>
+                  <em>{selectedDynamicStringRowCount}/{selectedStringRowCount}</em>
+                </label>
+                {#if activeTable?.is_linkable}
+                  <label class="entry-property-row" class:read-only={!canEditStructure}>
+                    <input
+                      type="checkbox"
+                      checked={selectedLinkStringRowCount === selectedStringRowCount}
+                      use:setIndeterminate={selectedLinkStringRowsMixed}
+                      aria-checked={selectedLinkStringRowsMixed ? 'mixed' : selectedLinkStringRowCount === selectedStringRowCount ? 'true' : 'false'}
+                      disabled={!canEditStructure || busy}
+                      on:change={setSelectedRowsLinkFromCheckbox}
+                    />
+                    <span>
+                      <strong>Link target</strong>
+                      <small>Allow generated relationship data to reference selected keys.</small>
+                    </span>
+                    <em>{selectedLinkStringRowCount}/{selectedStringRowCount}</em>
+                  </label>
+                {/if}
+              </div>
             </section>
 
             <section class="bulk-ai-workspace" aria-labelledby="bulk-ai-title">
@@ -8541,6 +9296,44 @@
               </label>
             {/if}
           </div>
+          {#if !isFormatTable}
+            <section class="entry-properties-panel" aria-labelledby="entry-properties-title">
+              <div class="entry-properties-heading">
+                <strong id="entry-properties-title">Entry properties</strong>
+                <small>Saved immediately</small>
+              </div>
+              <div class="entry-property-list">
+                <label class="entry-property-row" class:read-only={!canEditStructure}>
+                  <input
+                    type="checkbox"
+                    checked={!!selectedRow.is_dynamic}
+                    disabled={!canEditStructure || busy}
+                    on:change={setSelectedRowDynamic}
+                  />
+                  <span>
+                    <strong>Dynamic</strong>
+                    <small>Include this key in generated dynamic metadata.</small>
+                  </span>
+                  <em>{selectedRow.is_dynamic ? 'On' : 'Off'}</em>
+                </label>
+                {#if activeTable?.is_linkable}
+                  <label class="entry-property-row" class:read-only={!canEditStructure}>
+                    <input
+                      type="checkbox"
+                      checked={!!selectedRow.is_link}
+                      disabled={!canEditStructure || busy}
+                      on:change={setSelectedRowLink}
+                    />
+                    <span>
+                      <strong>Link target</strong>
+                      <small>Allow generated relationship data to reference this key.</small>
+                    </span>
+                    <em>{selectedRow.is_link ? 'Linked' : 'Excluded'}</em>
+                  </label>
+                {/if}
+              </div>
+            </section>
+          {/if}
           {#if isFormatTable}
             <details class="inspector-details compact-details">
               <summary><span>File and maintenance</span><small>Advanced</small></summary>

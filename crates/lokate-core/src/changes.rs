@@ -1430,6 +1430,8 @@ mod tests {
                 StringEntry {
                     key: key.to_string(),
                     id: key.to_string(),
+                    is_dynamic: false,
+                    is_link: None,
                     values: BTreeMap::from([
                         ("English(en)".to_string(), source.to_string()),
                         ("French(fr)".to_string(), target.to_string()),
@@ -1442,6 +1444,7 @@ mod tests {
             root: dir,
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: vec![],
             refs: vec![],
             styles: BTreeMap::new(),
@@ -1457,6 +1460,8 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
                     entries,
                     order,
@@ -1473,6 +1478,7 @@ mod tests {
             root: dir,
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: vec![],
             refs: vec![],
             styles: BTreeMap::new(),
@@ -1488,12 +1494,16 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: vec![],
                     entries: BTreeMap::from([(
                         "coins".to_string(),
                         StringEntry {
                             key: "coins".to_string(),
                             id: String::new(),
+                            is_dynamic: false,
+                            is_link: None,
                             values: BTreeMap::new(),
                             format: Some(value.to_string()),
                         },
@@ -1587,8 +1597,7 @@ mod tests {
         let baseline = read_content_index(&current.root).unwrap().unwrap();
         let index = build_content_index(&current);
         let state = read_history_state(&current.root).unwrap();
-        let before =
-            build_changes_summary(&current, &index, Some(&baseline), Some(&state), None);
+        let before = build_changes_summary(&current, &index, Some(&baseline), Some(&state), None);
         assert_eq!(baseline.workspace_hash, index.workspace_hash);
         assert_eq!(before.stale, 1);
 
@@ -1597,8 +1606,7 @@ mod tests {
 
         let baseline = read_content_index(&current.root).unwrap().unwrap();
         let state = read_history_state(&current.root).unwrap();
-        let after =
-            build_changes_summary(&current, &index, Some(&baseline), Some(&state), None);
+        let after = build_changes_summary(&current, &index, Some(&baseline), Some(&state), None);
         assert_eq!(after.stale, 0);
         assert!(after.stale_cells.is_empty());
     }

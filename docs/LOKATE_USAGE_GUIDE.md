@@ -54,6 +54,7 @@ pocket-garden-localization/
 ├─ style.json
 ├─ translator/
 │  ├─ BasicsTranslator.csv
+│  ├─ CombatTranslator.csv
 │  └─ PlantsTranslator.csv
 ├─ json/
 │  └─ GardenConfig.json
@@ -61,9 +62,9 @@ pocket-garden-localization/
 ```
 
 It demonstrates English and Vietnamese translator columns, a `{plant}`
-placeholder, `[json.garden_config.daily_water]`, and
-`<style.highlight>...</style>`. Its `style.json` uses the current flat style
-schema:
+placeholder, dynamic sample placeholders such as `{10.0}` and `{3}`,
+`[json.garden_config.daily_water]`, and `<style.highlight>...</style>`. Its
+`style.json` uses the current flat style schema:
 
 ```json
 {
@@ -171,6 +172,11 @@ Key,Id,English(en),Vietnamese (Vietnam)(vi-VN)
 - `Key` identifies a localization row and must not be empty.
 - `Id` is optional project data. Leave it blank when unused.
 - Language columns should match `language.json`.
+- An optional `Dynamic` column marks individual keys for generated dynamic
+  metadata. `true` marks a key; missing, blank, or `false` values do not.
+- An optional `IsLink` column controls rows in tables configured as `linkable`.
+  Missing or blank values inherit the table default (`true`); explicit `false`
+  keeps the row out of generated link JSON and C# data.
 - Missing language columns produce warnings.
 - `{item}` and `{keyword}` are named placeholders. Translated text should
   preserve the same placeholder names, although their order may change.
@@ -208,39 +214,64 @@ their translated outputs are resolved through translator references.
 
 ## 7. Register Tables in `loc.json`
 
-Create `loc.json`:
+For an open workspace, Developer mode can create and register a table without
+editing files by hand:
+
+1. Open **Editor** or **Formats**, then open the table browser.
+2. Choose **New table** at the bottom of the browser.
+3. Select **Translation** or **Format**, enter the reference key, and review the
+   suggested source path. Turn on **Generated output** only when the table needs
+   an output path for the Generate workflow.
+4. Expand **Advanced** only when the table needs a generated style or normalized
+   link metadata.
+5. Choose **Create table**. Lokate creates a new source CSV, appends its entry to
+   `loc.json`, selects it in the matching view, and opens the first-row form.
+
+Translation tables start with `Key`, `Id`, and every workspace language.
+Format tables start with `Key` and `Format`. Lokate never overwrites an existing
+source CSV. When **Generated output** is enabled, its configured file is not
+created until **Generate** runs.
+
+Manual configuration remains useful when reviewing changes in source control or
+using uncommon project-specific metadata. Create or edit `loc.json` directly:
 
 ```json
-[
-  {
-    "key": "item",
-    "path": "translator/ItemTranslator.csv",
-    "istranslator": true,
-    "linkable": {
-      "type": "item",
-      "idSource": "key"
+{
+  "dynamicAnalyzer": "Game.LocalizationGenerator",
+  "tables": [
+    {
+      "key": "item",
+      "path": "translator/ItemTranslator.csv",
+      "istranslator": true,
+      "linkable": {
+        "type": "item"
+      }
+    },
+    {
+      "key": "keyword",
+      "path": "translator/KeywordTranslator.csv",
+      "istranslator": true,
+      "linkable": {
+        "type": "keyword"
+      }
+    },
+    {
+      "key": "ItemLocalize",
+      "path": "format/ItemFormat.csv",
+      "output": "final/ItemLocalize.csv",
+      "linkSource": {
+        "type": "item"
+      }
     }
-  },
-  {
-    "key": "keyword",
-    "path": "translator/KeywordTranslator.csv",
-    "istranslator": true,
-    "linkable": {
-      "type": "keyword",
-      "idSource": "key"
-    }
-  },
-  {
-    "key": "ItemLocalize",
-    "path": "format/ItemFormat.csv",
-    "output": "final/ItemLocalize.csv",
-    "linkSource": {
-      "type": "item",
-      "idPattern": "^Item(?P<id>[0-9]+)_(?:name|des)$"
-    }
-  }
-]
+  ]
+}
 ```
+
+The canonical object contains one workspace-wide `dynamicAnalyzer` and a
+`tables` array. The analyzer defaults to `Game.LocalizationGenerator` when the
+field is omitted. Legacy files containing only the table array still load and
+receive the same default without being rewritten. Per-table `dynamicAnalyzer`
+fields from older workspaces are ignored.
 
 ### `loc.json` field reference
 
@@ -256,14 +287,25 @@ Create `loc.json`:
 | `linkable` | No | Marks an alias as a normalized link target |
 | `linkSource` | No | Marks a format table as a normalized link source |
 
-`linkable.idSource` accepts:
+The root `dynamicAnalyzer` field is optional and must be a non-empty safe
+analyzer assembly name without path separators. It controls the one dynamic
+artifact for the entire workspace.
 
-- `key`: use the target CSV row's `Key`.
-- `id`: use the target CSV row's `Id`.
+`linkable.type` is the project-defined target category. A resolved target always
+uses its CSV row `Key`; the `Id` column does not affect normalized links.
 
-`linkSource.idPattern` is a regular expression matched against format-row keys.
-It must contain a named capture group called `id`. The example maps both
-`Item1001_name` and `Item1001_des` to source item `1001`.
+Every row in a linkable translator table is included by default. To exclude one
+row without removing its localization, add `IsLink` after the language and
+optional `Dynamic` columns and set that row to `false`. In the Strings
+inspector, developers can edit Dynamic and Link target state for one row or a
+multi-selection; a dash means the selection contains mixed values. These
+properties save immediately and each multi-row change is one Undo action.
+
+`linkSource.type` is the project-defined source category. Lokate takes the first
+contiguous ASCII number from each format-row key as the source ID. For example,
+`Item1001_name`, `Item1001_des`, and `Item1001-1_des` all contribute to source
+item `1001`. Old `idSource` and `idPattern` properties still parse as unknown
+JSON fields but are ignored and should be removed.
 
 If keyword links are not needed, remove `linkable` and `linkSource`. The final
 localization CSV still generates.
@@ -391,14 +433,26 @@ supported sprite metadata and associated image files, such as:
 
 ```text
 sprites/
-├─ icon_keyword_spritesheet.png
-└─ icon_keyword_spritesheet.tpsheet
+└─ ui/
+   └─ icons/
+      ├─ icon_keyword_spritesheet.png
+      ├─ icon_keyword_spritesheet.tpsheet
+      └─ icon_keyword_spritesheet.png.meta
 ```
+
+Lokate supports TexturePacker `.tpsheet` metadata and sliced Unity
+`.png.meta` texture metadata (`spriteMode: 2`). The Unity sidecar uses the PNG
+with the same name, such as `icon.png.meta` with `icon.png`. Both metadata
+formats and their images can be organized at any directory depth beneath
+`sprites/`; Lokate preserves those workspace-relative paths in its catalog.
+When both formats describe the same named sprite in the same image, the Unity
+rectangle is used; sprites present in only one format remain available. Unity
+single-sprite textures are not added to the sprite catalog.
 
 Use the repository example for a working sprite-sheet layout:
 
 ```text
-example/6p08/sprites/
+example/6p05/sprites/
 ```
 
 If the project has no sprites, the rest of the localization workflow still
@@ -496,7 +550,8 @@ Editor is the main translation workspace:
 
 1. Select a translator table in the left pane.
 2. Search or select a row in the center pane.
-3. Select a language using the language buttons.
+3. Each newly opened table starts on English. Use the **Language** selector to
+   work in another language while that table remains active.
 4. Edit the value in the Inspector.
 5. Review **Rendered**, format arguments, styles, and diagnostics.
 6. Choose **Save translation**.
@@ -725,7 +780,8 @@ workspace/
 │  └─ LokateLinks.g.cs
 └─ character-set/
    ├─ en.txt
-   └─ vi-VN.txt
+   ├─ vi-VN.txt
+   └─ symbol.txt
 ```
 
 ### Generated localization CSV
@@ -746,15 +802,92 @@ configuration.
 
 ### Generated character sets
 
-`character-set/` contains one UTF-8 text file per configured language.
-Lokate uses the final parenthesized language code as the filename, so
-`English(en)` produces `en.txt` and `Vietnamese (Vietnam)(vi-VN)` produces
-`vi-VN.txt`.
+`character-set/` contains one UTF-8 letter file per configured language plus a
+shared `symbol.txt`. Lokate uses the final parenthesized language code as the
+filename, so `English(en)` produces `en.txt` and
+`Vietnamese (Vietnam)(vi-VN)` produces `vi-VN.txt`.
 
-Each file contains the sorted unique Unicode characters visible in that
-language across all fully resolved generated localization values. Rich-text
-tags and control characters are excluded, making the files suitable as custom
-character inputs for font-atlas tooling.
+Language files contain sorted unique Unicode letters and their combining marks
+from fully resolved generated localization values. `symbol.txt` always includes
+ASCII digits and printable ASCII punctuation, then adds numbers, separators,
+punctuation, symbols, emoji, and private-use glyphs discovered across every
+language. Rich-text tags, controls, format characters, and line breaks are
+excluded. Font-atlas tooling should combine the selected language file with
+`symbol.txt`.
+
+### Generated dynamic localization schema
+
+Translator CSV rows with `Dynamic` set to `true` contribute to one workspace-level
+`final/LokateDynamic.[AnalyzerName].additionalfile`. With the default analyzer,
+the path is `final/LokateDynamic.Game.LocalizationGenerator.additionalfile`.
+Its payload is deterministic UTF-8 JSON and is replaced atomically during
+Generate. Marked rows without placeholders remain present with an empty
+`params` array. Removing the final marked key clears previously known dynamic
+artifacts. Lokate does not emit a generic duplicate or
+`LokateDynamic.schema.json`.
+
+For this source row:
+
+```csv
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Dynamic
+Key_1,,Deal {10.0} damage in {3} times.,Gây {10.0} sát thương trong {3} lần.,true
+```
+
+the aggregate contains:
+
+```json
+{
+  "schemaVersion": 1,
+  "sourceLanguage": "English(en)",
+  "unityAdditionalFile": "final/LokateDynamic.Game.LocalizationGenerator.additionalfile",
+  "tables": [
+    {
+      "key": "combat",
+      "source": "translator/CombatTranslator.csv",
+      "output": "final/CombatLocalize.csv",
+      "entries": [
+        {
+          "key": "Key_1",
+          "value": "Deal {0} damage in {1} times.",
+          "params": [
+            { "index": 0, "sourceToken": "10.0", "dataType": "float" },
+            { "index": 1, "sourceToken": "3", "dataType": "int" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Type inference in schema version 1 is deliberately narrow:
+
+- Signed whole samples that fit a 32-bit integer become `int`.
+- Finite decimal or exponent samples that fit a 32-bit float become `float`.
+- `true` and `false`, in any letter case, become `bool`.
+- Ordinary textual samples become `string`.
+- Unsupported numeric-looking samples become `unknown` and produce a warning
+  without blocking output.
+
+Malformed braces, missing source values, and cross-language placeholder
+mismatches are errors. Even forced generation does not publish a dynamic schema
+affected by these errors.
+
+For a normal MSBuild Roslyn generator, register the analyzer-specific file:
+
+```xml
+<ItemGroup>
+  <AdditionalFiles Include="final/LokateDynamic.Game.LocalizationGenerator.additionalfile" />
+</ItemGroup>
+```
+
+Unity does not preserve custom project-file items. Set the root
+`dynamicAnalyzer` to the exact analyzer assembly name; Lokate writes only the
+matching `final/LokateDynamic.[AnalyzerName].additionalfile`. The workspace
+must be under the Unity project's `Assets` folder for Unity to import it. The
+generator reads the JSON payload through
+`AdditionalTextsProvider`, which participates in incremental change detection;
+the content does not need to be C#.
 
 ### Generated link manifest
 
@@ -799,11 +932,15 @@ query it without parsing JSON:
 ```csharp
 using Lokate.Generated;
 
-ReadOnlySpan<string> keywords =
+ReadOnlySpan<int> keywords =
     LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
 ```
 
-This returns target ID `"106"` for the example.
+This returns target ID `106` for the example. A target type uses
+`ReadOnlySpan<int>` when it has no generated IDs or when all of its generated
+IDs fit a C# `int`; otherwise it uses `ReadOnlySpan<string>` and preserves the
+original keys. Regeneration can therefore change a numeric-only or empty
+accessor from strings to integers.
 
 The source ID must fit a C# `int`. A nonnumeric source remains in
 `.link.json` but is skipped from the C# file with a warning.
@@ -892,17 +1029,23 @@ paths, sprites, styles, and recent workspaces.
 Lokate uses one left-side Focus Rail for the complete workflow:
 
 - **Overview** shows workspace readiness and the next recommended action.
-- **Strings** (or **Translate** in Translator mode) opens the string index and
-  translation editor.
+- **Translation** opens the string index and translation editor.
 - **Quality** lists validation issues and available quick fixes.
 - **Review** compares changed translations and prepares releases in Developer
   mode.
-- **Tools** expands to Formats, References, JSON data, Style data, and Sprites.
+- **Tools** expands to Translation, Formats, References, JSON data, Style data,
+  and Sprites. It stays in the state you choose when you click elsewhere or
+  open a tool; click **Tools** again or press `Escape` from within it to close it.
 - **Settings** stays anchored at the bottom of the rail.
 
 At desktop widths the rail shows icons and labels. It switches to an icon rail
 in smaller windows, and its manual collapsed state is remembered locally.
-Select **Table** in Strings to open the searchable table browser. Select
+The refresh button beside the workspace name reloads the selected table while
+you are in Translation or Formats. In every other view it reloads the complete
+workspace. Lokate asks before refresh would discard unsaved work, and the
+control is unavailable while a CSV is open for external editing.
+
+Select **Table** in Translation to open the searchable table browser. Select
 **Context** beside a string to reveal validation, style usage, AI drafts, and
 workflow details. Context docks at wide widths, overlays the editor at medium
 widths, and becomes a bottom sheet in narrow windows.
@@ -959,8 +1102,7 @@ Check:
 
 - The format table has an `output`.
 - It has a valid `linkSource`.
-- `idPattern` matches the format-row key.
-- The pattern contains `(?P<id>...)`.
+- Link-producing format-row keys contain the intended numeric source ID.
 - Referenced target aliases have `linkable`.
 - No blocking link validation error exists.
 

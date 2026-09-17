@@ -539,7 +539,12 @@ Style entries may define `color`, `style`, `size`, `start`, and `end`.
 - CSV files under `resource/` are loaded as resource tables.
 - JSON files are loaded through `ref.json`.
 - Sprite sheets can be discovered from project sprite data such as
-  `.tpsheet` files and their associated images.
+  TexturePacker `.tpsheet` files or sliced Unity `.png.meta` sidecars and their
+  associated images. Lokate recursively scans physical directories beneath
+  `sprites/` without following symlinks or junctions, so atlases may be grouped
+  into nested folders. Unity metadata wins when both formats describe the same
+  named sprite in the same PNG; unique entries from either format are kept.
+  Unity single-sprite textures (`spriteMode: 1`) are not cataloged.
 
 ## 9. Lokate Syntax v1
 
@@ -617,7 +622,8 @@ workspace/
 │  └─ LokateLinks.g.cs
 └─ character-set/
    ├─ en.txt
-   └─ vi-VN.txt
+   ├─ vi-VN.txt
+   └─ symbol.txt
 ```
 
 Output roles are:
@@ -625,15 +631,19 @@ Output roles are:
 | Output | Role |
 | --- | --- |
 | `*.csv` | Final generated localization tables |
-| `character-set/*.txt` | Sorted unique visible characters for each language |
+| `character-set/<language>.txt` | Sorted unique letters and combining marks for one language |
+| `character-set/symbol.txt` | Shared ASCII baseline and discovered numbers, punctuation, separators, and symbols |
 | `*.link.json` | Normalized source-to-target link manifest for one output table |
 | `LokateLinks.g.cs` | Aggregate type-safe C# runtime data for all valid manifests |
 
-All character-set and link files are derived data. Character sets use the final
-parenthesized language code for their filename, collect fully resolved output
-text across every generated localization table, and omit rich-text markup and
-control characters. Edit the format and translator inputs, then regenerate
-instead of modifying these files manually.
+All character-set and link files are derived data. Language character sets use
+the final parenthesized language code for their filename and contain only
+letters and combining marks. The shared `symbol.txt` contains a printable ASCII
+baseline plus non-letter glyphs discovered across every language. Both collect
+fully resolved output text across every generated localization table and omit
+rich-text markup, controls, format characters, and line breaks. Font atlases
+must combine one language file with `symbol.txt`. Edit the format and translator
+inputs, then regenerate instead of modifying these files manually.
 
 For the complete keyword/link configuration, normalized schema, validation
 rules, and C# API, see
@@ -649,11 +659,23 @@ Mark a translator alias as linkable:
   "path": "translator/KeywordTranslator.csv",
   "istranslator": true,
   "linkable": {
-    "type": "keyword",
-    "idSource": "key"
+    "type": "keyword"
   }
 }
 ```
+
+Rows inherit link-target status from that table configuration. Use the optional
+canonical `IsLink` CSV column only for exceptions:
+
+```csv
+Key,Id,English(en),IsLink
+106,,Water,false
+```
+
+Blank or missing values remain linked. `false` omits the row from normalized
+JSON targets and the derived C# arrays while leaving localization generation
+unchanged. The desktop Strings inspector exposes the same state as single- and
+multi-selection checkboxes; mixed selections use an indeterminate dash.
 
 Mark a format table as a source:
 
@@ -663,28 +685,30 @@ Mark a format table as a source:
   "path": "format/ItemFormat.csv",
   "output": "final/ItemLocalize.csv",
   "linkSource": {
-    "type": "item",
-    "idPattern": "^Item(?P<id>[0-9]+)(?:-[0-9]+)?_(?:name|des)$"
+    "type": "item"
   }
 }
 ```
 
-The `idPattern` must contain a named `id` capture. Generate scans direct
-linkable references in matching rows and writes
-`final/ItemLocalize.link.json`.
+Generate scans direct linkable references and writes
+`final/ItemLocalize.link.json`. Targets use their referenced row keys. Source
+IDs use the first contiguous ASCII number in each format-row key; rows with the
+same derived number are merged.
 
 Game code can read generated C# data without parsing JSON:
 
 ```csharp
 using Lokate.Generated;
 
-ReadOnlySpan<string> keywords =
+ReadOnlySpan<int> keywords =
     LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
 ```
 
 The C# API requires an integer source ID. Sources that cannot convert to a
-32-bit integer remain in JSON but are skipped from C# with a warning. Target
-IDs remain strings.
+32-bit integer remain in JSON but are skipped from C# with a warning. Each
+target type uses integer storage and `ReadOnlySpan<int>` when it has no IDs or
+when all of its IDs fit a signed 32-bit integer. Mixed, nonnumeric, and
+out-of-range types use strings and retain their original values.
 
 ## 14. Translator Packages
 
@@ -903,8 +927,9 @@ Check that:
 
 - The table has a nonempty `output`.
 - It is configured or inferred as a link source.
-- `linkSource.idPattern` matches the format-row key and contains `(?P<id>...)`.
+- Link-producing format-row keys contain the intended numeric source ID.
 - Referenced target aliases are configured as `linkable`.
+- Referenced target rows are not explicitly opted out with `IsLink=false`.
 - Validation has no blocking link errors.
 
 The expected companion name is `<localization-base>.link.json`.

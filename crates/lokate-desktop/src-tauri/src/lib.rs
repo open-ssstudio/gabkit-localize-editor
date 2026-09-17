@@ -1,10 +1,10 @@
 use lokate_app::*;
 use lokate_core::{
     AiAcceptResult, AiContextPacket, AiDraft, AiDraftList, ChangesReconcileCell,
-    ChangesReconcileResult, ChangesRowValueRequest, ChangesRowValues, DiagnosticReport,
-    ExportResult, GenerateResult, Glossary, HistoryInitResult, ImportResult, KeyHistory,
-    KeyReferenceReport, PreviewResult, ReferenceReport, ReleaseCreateResult, ReleaseDiff,
-    ReleaseListItem, RowDetail, RowSummary, StaleReport, StyleEntry,
+    ChangesReconcileResult, ChangesRowValueRequest, ChangesRowValues, CreateTableRequest,
+    DiagnosticReport, ExportResult, GenerateResult, Glossary, HistoryInitResult, ImportResult,
+    KeyHistory, KeyReferenceReport, PreviewResult, ReferenceReport, ReleaseCreateResult,
+    ReleaseDiff, ReleaseListItem, RowDetail, RowSummary, SpriteEntry, StaleReport, StyleEntry,
 };
 use lokate_db::RowWorkflow;
 use serde_json::Value;
@@ -21,8 +21,11 @@ macro_rules! delegate {
 }
 
 delegate! { fn create_starter_workspace(parent: String, name: String) -> Result<CreateStarterWorkspaceResult, String>; parent, name }
+delegate! { fn create_table(state: State<'_, WorkspaceSessionStore>, path: String, table: CreateTableRequest) -> Result<CreateTableCommandResult, String>; &state, path, table }
 delegate! { fn create_workspace_gitignore(state: State<'_, WorkspaceSessionStore>, path: String) -> Result<String, String>; &state, path }
 delegate! { fn open_workspace(state: State<'_, WorkspaceSessionStore>, path: String) -> Result<OpenWorkspaceResult, String>; &state, path }
+delegate! { fn refresh_workspace(state: State<'_, WorkspaceSessionStore>, path: String) -> Result<OpenWorkspaceResult, String>; &state, path }
+delegate! { fn refresh_table(state: State<'_, WorkspaceSessionStore>, path: String, table: String, target_language: Option<String>) -> Result<Vec<RowSummary>, String>; &state, path, table, target_language }
 delegate! { fn validate_workspace(state: State<'_, WorkspaceSessionStore>, path: String) -> Result<DiagnosticReport, String>; &state, path }
 delegate! { fn list_rows(state: State<'_, WorkspaceSessionStore>, path: String, table: String, target_language: Option<String>) -> Result<Vec<RowSummary>, String>; &state, path, table, target_language }
 delegate! { fn get_row(state: State<'_, WorkspaceSessionStore>, path: String, table: String, key: String) -> Result<RowDetail, String>; &state, path, table, key }
@@ -48,6 +51,8 @@ delegate! { fn undo_last(state: State<'_, WorkspaceSessionStore>, path: String) 
 delegate! { fn redo_last(state: State<'_, WorkspaceSessionStore>, path: String) -> Result<UndoCommandResult, String>; &state, path }
 delegate! { fn generate_workspace(state: State<'_, WorkspaceSessionStore>, path: String, ignore_errors: Option<bool>) -> Result<GenerateResult, String>; &state, path, ignore_errors }
 delegate! { fn update_translator_cell(state: State<'_, WorkspaceSessionStore>, path: String, table: String, key: String, new_key: String, id: String, language: String, value: String) -> Result<String, String>; &state, path, table, key, new_key, id, language, value }
+delegate! { fn set_dynamic_keys(state: State<'_, WorkspaceSessionStore>, path: String, table: String, keys: Vec<String>, is_dynamic: bool) -> Result<usize, String>; &state, path, table, keys, is_dynamic }
+delegate! { fn set_link_keys(state: State<'_, WorkspaceSessionStore>, path: String, table: String, keys: Vec<String>, is_link: bool) -> Result<usize, String>; &state, path, table, keys, is_link }
 delegate! { fn update_format_row(state: State<'_, WorkspaceSessionStore>, path: String, table: String, key: String, new_key: String, value: String) -> Result<String, String>; &state, path, table, key, new_key, value }
 delegate! { fn create_translator_row(state: State<'_, WorkspaceSessionStore>, path: String, table: String, key: String, id: String, language: String, value: String) -> Result<String, String>; &state, path, table, key, id, language, value }
 delegate! { fn create_format_row(state: State<'_, WorkspaceSessionStore>, path: String, table: String, key: String, value: String) -> Result<String, String>; &state, path, table, key, value }
@@ -123,8 +128,11 @@ pub fn run() {
         .manage(CodexAppServerState::default())
         .invoke_handler(tauri::generate_handler![
             create_starter_workspace,
+            create_table,
             create_workspace_gitignore,
             open_workspace,
+            refresh_workspace,
+            refresh_table,
             validate_workspace,
             list_rows,
             get_row,
@@ -150,6 +158,8 @@ pub fn run() {
             redo_last,
             generate_workspace,
             update_translator_cell,
+            set_dynamic_keys,
+            set_link_keys,
             update_format_row,
             create_translator_row,
             create_format_row,

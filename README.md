@@ -26,9 +26,11 @@ Lokate currently reads a compatibility-first workspace containing:
 - configured translator and format CSV files
 - configured JSON reference files
 - generated `final/*.csv` outputs
-- generated `character-set/*.txt` per-language character sets
+- generated `character-set/*.txt` per-language letter sets and shared symbols
 - optional generated `final/*.link.json` normalized relationship manifests
 - optional generated `final/LokateLinks.g.cs` compiled relationship data
+- optional generated `final/LokateDynamic.[AnalyzerName].additionalfile`
+  dynamic localization metadata
 - `.lokate/lokate.db` and `.lokate/snapshots/` after initialization or edits
 
 The first language in `language.json` is treated as the source language.
@@ -47,12 +49,14 @@ The first language in `language.json` is treated as the source language.
 - Validates malformed syntax, missing translations, placeholder mismatches,
   broken CSV/JSON/style references, unused keys, and reference cycles.
 - Generates final translator CSV files from configured outputs.
-- Generates deterministic UTF-8 character sets from resolved visible text for
-  every configured language.
+- Generates deterministic UTF-8 per-language letter sets plus a shared
+  `character-set/symbol.txt` from resolved visible text.
 - Scans configured format tables for project-defined linkable references and
   generates normalized `.json` companions.
 - Aggregates all link manifests into `final/LokateLinks.g.cs` for allocation-free
   C# access by source type and integer source ID.
+- Generates a versioned aggregate schema for per-key dynamic translator strings,
+  including compiled source values and inferred positional parameter types.
 - Creates snapshots before overwriting generated or edited CSV files.
 - Exports one translator table/language as a package with `translate.csv` and
   `manifest.json`.
@@ -70,7 +74,67 @@ The first language in `language.json` is treated as the source language.
   validating issues, exporting/importing packages, merging packages, reviewing
   changes, generating AI drafts, and generating outputs.
 - Creates a safe English/Vietnamese starter workspace with small CSV, JSON
-  reference, and flat rich-text style examples directly from the welcome screen.
+  reference, flat rich-text style, and dynamic localization examples directly
+  from the welcome screen.
+
+## Dynamic Localization Schema
+
+Set the optional `Dynamic` CSV column to `true` for each key that downstream
+tools should consume. Missing, blank, or `false` values are not included. All
+marked keys across all translator tables are aggregated into one additional
+file. `dynamicAnalyzer` is one workspace setting in the canonical `loc.json`
+object. It defaults to `Game.LocalizationGenerator` when omitted, including for
+legacy array-form workspaces:
+
+```json
+{
+  "dynamicAnalyzer": "Game.LocalizationGenerator",
+  "tables": [
+    {
+      "key": "combat",
+      "path": "translator/CombatTranslator.csv",
+      "output": "final/CombatLocalize.csv",
+      "istranslator": true
+    }
+  ]
+}
+```
+
+```csv
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Dynamic
+Key_1,,Deal {10.0} damage in {3} times.,Gây {10.0} sát thương trong {3} lần.,true
+```
+
+Given source text `Deal {10.0} damage in {3} times.`, Generate writes the
+following JSON entry inside the dynamic `.additionalfile`:
+
+```json
+{
+  "key": "Key_1",
+  "value": "Deal {0} damage in {1} times.",
+  "params": [
+    { "index": 0, "sourceToken": "10.0", "dataType": "float" },
+    { "index": 1, "sourceToken": "3", "dataType": "int" }
+  ]
+}
+```
+
+Version 1 infers signed 32-bit whole samples as `int`, finite decimal or exponent
+samples as `float`, case-insensitive `true`/`false` samples as `bool`, and
+ordinary text samples as `string`. Unsupported numeric-looking samples remain
+in the schema as `unknown` and produce a validation warning. Marked rows without
+placeholders remain in the schema with an empty `params` array. Repeated
+identical samples use one positional parameter, matching translator CSV
+generation.
+
+Malformed syntax and source/translation placeholder mismatches remain blocking.
+Lokate always uses Unity's required `Filename.[AnalyzerName].additionalfile`
+convention and writes
+`final/LokateDynamic.Game.LocalizationGenerator.additionalfile` with the
+default setting. It does not write a generic duplicate or `.schema.json`. A
+Roslyn incremental generator can observe content changes through
+`AdditionalTextsProvider`; the payload remains JSON despite its compiler-facing
+extension.
 
 ## Normalized Link Manifests
 
@@ -87,8 +151,7 @@ performance design, see
   "path": "translator/ItemTranslator.csv",
   "istranslator": true,
   "linkable": {
-    "type": "item",
-    "idSource": "key"
+    "type": "item"
   }
 }
 ```
@@ -96,9 +159,23 @@ performance design, see
 Existing projects do not have to add these fields immediately. For backward
 compatibility, a non-translator format entry with a `keyword` CSV path is
 treated as a link source, and `stylize: true` aliases are treated as linkable
-targets. Source IDs are inferred from the legacy keyword CSV's first column,
-falling back to numeric IDs in format-row keys. Explicit `linkable` and
-`linkSource` settings override this inference.
+targets. Explicit `linkable` and `linkSource` settings override this inference.
+Targets always use the referenced CSV row key. Sources use the first contiguous
+number in each format-row key, so name, description, and variant rows that share
+that number contribute to one source.
+
+Every row in a `linkable` translator table is a target by default. Add the
+optional `IsLink` column when one row must remain localizable but stay out of
+generated relationship data. Missing or blank values inherit linked status;
+only an explicit `false` opts out:
+
+```csv
+Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),IsLink
+106,,Water,Nước,false
+```
+
+Opted-out rows remain in ordinary localization output but are absent from both
+`.link.json` target lists and `LokateLinks.g.cs` target arrays.
 
 ```json
 {
@@ -106,8 +183,7 @@ falling back to numeric IDs in format-row keys. Explicit `linkable` and
   "path": "format/ItemFormat.csv",
   "output": "final/ItemLocalize.csv",
   "linkSource": {
-    "type": "item",
-    "idPattern": "^Item(?P<id>[0-9]+)(?:-[0-9]+)?_(?:name|des)$"
+    "type": "item"
   }
 }
 ```
@@ -143,10 +219,10 @@ array for every project link type. Consumers request one target type directly
 without retrieving a source entry or loading JSON:
 
 ```csharp
-ReadOnlySpan<string> keywords =
+ReadOnlySpan<int> keywords =
     LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
 
-ReadOnlySpan<string> linkedItems =
+ReadOnlySpan<int> linkedItems =
     LokateLinks.GetItemTargets(LinkType.Item, 1001);
 ```
 
@@ -154,9 +230,12 @@ The generated lookup uses enum and integer switches to find a private
 `LinkEntry`, then slices the requested type-specific target array through its
 generated `Range`. The span slice does not copy or allocate. Sources whose IDs
 do not fit a C# `int` are skipped with a validation warning; valid sources
-still generate normally. Target IDs remain strings, allowing project-defined
-nonnumeric keys. C# arrays cannot be `const`, so generated arrays are
-`private static readonly` and only read-only spans are exposed.
+still generate normally. Each target type uses `int[]` and `ReadOnlySpan<int>`
+when it has no targets or every target ID fits a C# `int`; mixed, nonnumeric,
+and out-of-range target types use strings and preserve their original IDs. C#
+arrays cannot be `const`, so generated arrays are `private static readonly` and
+only read-only spans are exposed. Regenerating can change a numeric-only or
+empty accessor from `ReadOnlySpan<string>` to `ReadOnlySpan<int>`.
 
 ## Desktop App
 

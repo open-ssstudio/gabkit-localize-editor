@@ -3,7 +3,6 @@ use crate::generation::resolve_reference_key_with_tokens;
 use crate::parser::Token;
 use crate::token_cache::{CsvTokenRef, TextTokenCache};
 use crate::workspace::{FileMetadata, Workspace};
-use regex::Regex;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Component, Path};
@@ -43,23 +42,15 @@ pub struct LinkManifestReport {
     pub diagnostics: Vec<Diagnostic>,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-enum LinkIdSource {
-    Key,
-    Id,
-}
-
 #[derive(Debug, Clone)]
 struct LinkableDefinition {
     element_type: String,
-    id_source: LinkIdSource,
 }
 
 #[derive(Debug)]
 struct SourceDefinition<'a> {
     metadata: &'a FileMetadata,
     element_type: String,
-    id_pattern: Option<Regex>,
     relative_path: String,
     has_errors: bool,
 }
@@ -78,15 +69,6 @@ pub fn build_link_manifest_report(
     validate_output_collisions(workspace, &mut sources, &mut report.diagnostics);
 
     for source in sources {
-        let Some(pattern) = source.id_pattern else {
-            report.artifacts.push(LinkManifestArtifact {
-                table: source.metadata.key.to_lowercase(),
-                relative_path: source.relative_path,
-                manifest: None,
-                has_errors: true,
-            });
-            continue;
-        };
         let Some(table) = workspace.table(&source.metadata.key) else {
             report.diagnostics.push(
                 Diagnostic::error(
@@ -125,18 +107,12 @@ pub fn build_link_manifest_report(
                 })
                 .collect::<Vec<_>>();
 
-            let captured_id = pattern
-                .captures(row_key)
-                .and_then(|captures| captures.name("id"))
-                .map(|capture| capture.as_str().trim().to_string())
-                .filter(|id| !id.is_empty());
-
-            let Some(source_id) = captured_id else {
+            let Some(source_id) = first_numeric_segment(row_key) else {
                 if !link_references.is_empty() {
                     report.diagnostics.push(
                         Diagnostic::warning(
                             "unowned_link_reference",
-                            "Row contains a linkable reference but its key does not match the link-source ID pattern",
+                            "Row contains a linkable reference but its key has no numeric source ID",
                         )
                         .at_entry(&table.key, row_key, None),
                     );
@@ -180,16 +156,16 @@ pub fn build_link_manifest_report(
                     );
                     continue;
                 };
-                let target_id = match definition.id_source {
-                    LinkIdSource::Key => target_entry.key.trim(),
-                    LinkIdSource::Id => target_entry.id.trim(),
-                };
+                if !target_entry.is_link.unwrap_or(true) {
+                    continue;
+                }
+                let target_id = target_entry.key.trim();
                 if target_id.is_empty() {
                     report.diagnostics.push(
                         Diagnostic::error(
                             "empty_link_target_id",
                             format!(
-                                "Link target {}#{} has an empty configured ID",
+                                "Link target {}#{} has an empty key",
                                 reference.table, resolved_key
                             ),
                         )
@@ -250,7 +226,6 @@ fn build_linkable_registry(
     diagnostics: &mut Vec<Diagnostic>,
 ) -> BTreeMap<String, LinkableDefinition> {
     let mut registry = BTreeMap::<String, LinkableDefinition>::new();
-    let mut type_sources = BTreeMap::<String, LinkIdSource>::new();
     for metadata in &workspace.locs {
         let inferred;
         let config = if let Some(config) = &metadata.linkable {
@@ -258,7 +233,6 @@ fn build_linkable_registry(
         } else if metadata.stylize {
             inferred = crate::workspace::LinkableMetadata {
                 element_type: inferred_element_type(&metadata.key),
-                id_source: "key".to_string(),
             };
             &inferred
         } else {
@@ -278,48 +252,12 @@ fn build_linkable_registry(
             );
             continue;
         }
-        let id_source = match config.id_source.trim().to_ascii_lowercase().as_str() {
-            "key" => LinkIdSource::Key,
-            "id" => LinkIdSource::Id,
-            other => {
-                diagnostics.push(
-                    Diagnostic::error(
-                        "invalid_link_id_source",
-                        format!(
-                            "Linkable table {} uses unsupported idSource {other:?}; expected \"key\" or \"id\"",
-                            metadata.key
-                        ),
-                    )
-                    .at_entry(&metadata.key, "", None),
-                );
-                continue;
-            }
-        };
-        if let Some(existing) = type_sources.get(element_type) {
-            if existing != &id_source {
-                diagnostics.push(
-                    Diagnostic::error(
-                        "conflicting_link_type",
-                        format!(
-                            "Link type {element_type:?} is configured with conflicting ID sources"
-                        ),
-                    )
-                    .at_entry(&metadata.key, "", None),
-                );
-                continue;
-            }
-        } else {
-            type_sources.insert(element_type.to_string(), id_source.clone());
-        }
         let alias = metadata.key.to_lowercase();
         let definition = LinkableDefinition {
             element_type: element_type.to_string(),
-            id_source,
         };
         if let Some(existing) = registry.get(&alias) {
-            if existing.element_type != definition.element_type
-                || existing.id_source != definition.id_source
-            {
+            if existing.element_type != definition.element_type {
                 diagnostics.push(
                     Diagnostic::error(
                         "conflicting_link_alias",
@@ -395,42 +333,9 @@ fn build_source_definitions<'a>(
             );
             has_errors = true;
         }
-        let id_pattern_text = metadata
-            .link_source
-            .as_ref()
-            .map(|config| config.id_pattern.clone())
-            .unwrap_or_else(|| inferred_source_pattern(workspace, metadata));
-        let id_pattern = match Regex::new(&id_pattern_text) {
-            Ok(pattern) if pattern.capture_names().flatten().any(|name| name == "id") => {
-                Some(pattern)
-            }
-            Ok(_) => {
-                diagnostics.push(
-                    Diagnostic::error(
-                        "link_pattern_missing_id",
-                        "linkSource.idPattern must contain a named capture group called \"id\"",
-                    )
-                    .at_entry(&metadata.key, "", None),
-                );
-                has_errors = true;
-                None
-            }
-            Err(error) => {
-                diagnostics.push(
-                    Diagnostic::error(
-                        "invalid_link_id_pattern",
-                        format!("Invalid linkSource.idPattern: {error}"),
-                    )
-                    .at_entry(&metadata.key, "", None),
-                );
-                has_errors = true;
-                None
-            }
-        };
         sources.push(SourceDefinition {
             metadata,
             element_type,
-            id_pattern,
             relative_path,
             has_errors,
         });
@@ -548,36 +453,13 @@ fn inferred_element_type(key: &str) -> String {
     }
 }
 
-fn inferred_source_pattern(workspace: &Workspace, metadata: &FileMetadata) -> String {
-    let legacy_ids = legacy_link_ids(workspace, metadata);
-    if !legacy_ids.is_empty() {
-        let alternatives = legacy_ids
-            .into_iter()
-            .map(|id| regex::escape(&id))
-            .collect::<Vec<_>>()
-            .join("|");
-        return format!(r"(?i)(?P<id>{alternatives})");
-    }
-    r"(?P<id>[0-9]+(?:-[0-9]+)?)".to_string()
-}
-
-fn legacy_link_ids(workspace: &Workspace, metadata: &FileMetadata) -> Vec<String> {
-    if metadata.keyword.trim().is_empty() {
-        return Vec::new();
-    }
-    let path = workspace.root.join(&metadata.keyword);
-    let Ok(mut reader) = csv::ReaderBuilder::new().flexible(true).from_path(path) else {
-        return Vec::new();
-    };
-    let mut ids = reader
-        .records()
-        .filter_map(Result::ok)
-        .filter_map(|record| record.get(0).map(str::trim).map(str::to_string))
-        .filter(|id| !id.is_empty())
-        .collect::<Vec<_>>();
-    ids.sort_by(|left, right| right.len().cmp(&left.len()).then_with(|| left.cmp(right)));
-    ids.dedup();
-    ids
+fn first_numeric_segment(key: &str) -> Option<String> {
+    let start = key.find(|character: char| character.is_ascii_digit())?;
+    let digits = key[start..]
+        .chars()
+        .take_while(|character| character.is_ascii_digit())
+        .collect::<String>();
+    (!digits.is_empty()).then_some(digits)
 }
 
 fn safe_relative_path(path: &str) -> bool {
@@ -713,6 +595,14 @@ mod tests {
         let mut workspace = link_workspace();
         workspace.root = root.path().to_path_buf();
         workspace
+            .tables
+            .get_mut("buff")
+            .unwrap()
+            .entries
+            .get_mut("201")
+            .unwrap()
+            .id = "999".to_string();
+        workspace
             .locs
             .iter_mut()
             .find(|metadata| metadata.key == "ItemLocalize")
@@ -758,9 +648,13 @@ mod tests {
         let link_text =
             fs::read_to_string(root.path().join("final/ItemLocalize.link.json")).unwrap();
         assert!(link_text.contains("\"type\": \"buff\""));
+        assert!(link_text.contains("\"id\": \"201\""));
+        assert!(!link_text.contains("\"id\": \"999\""));
         let csharp_text = fs::read_to_string(root.path().join("final/LokateLinks.g.cs")).unwrap();
         assert!(csharp_text.contains("GetBuffTargets(LinkType sourceType, int sourceId)"));
-        assert!(csharp_text.contains("\"201\""));
+        assert!(csharp_text.contains("private static readonly int[] BuffTargets"));
+        assert!(csharp_text.contains("            201,"));
+        assert!(!csharp_text.contains("            999,"));
         assert!(csharp_text.contains("private readonly struct LinkEntry"));
         assert!(!csharp_text.contains("TryGetSource"));
         assert_eq!(fs::read(&legacy_path).unwrap(), b"legacy-data\n");
@@ -775,6 +669,10 @@ mod tests {
         assert_eq!(
             fs::read_to_string(root.path().join("final/ItemLocalize.link.json")).unwrap(),
             link_text
+        );
+        assert_eq!(
+            fs::read_to_string(root.path().join("final/LokateLinks.g.cs")).unwrap(),
+            csharp_text
         );
         assert!(fs::read_dir(root.path().join(".lokate/snapshots"))
             .unwrap()
@@ -852,16 +750,19 @@ mod tests {
             .iter()
             .find(|entry| entry.source.id == "1002")
             .unwrap();
-        assert!(item_1002.targets.contains(&LinkElement {
+        assert!(!item_1002.targets.contains(&LinkElement {
             element_type: "keyword".to_string(),
             id: "106".to_string(),
+        }));
+        assert!(item_1002.targets.contains(&LinkElement {
+            element_type: "item".to_string(),
+            id: "1012".to_string(),
         }));
     }
 
     #[test]
-    fn reports_invalid_patterns_unresolved_targets_and_output_collisions() {
+    fn reports_unresolved_targets_and_output_collisions() {
         let mut workspace = link_workspace();
-        workspace.locs[2].link_source.as_mut().unwrap().id_pattern = "(".to_string();
         let mut duplicate = workspace.locs[2].clone();
         duplicate.key = "OtherLocalize".to_string();
         workspace.locs.push(duplicate);
@@ -880,15 +781,9 @@ mod tests {
         assert!(report
             .diagnostics
             .iter()
-            .any(|diagnostic| diagnostic.code == "invalid_link_id_pattern"));
-        assert!(report
-            .diagnostics
-            .iter()
             .any(|diagnostic| diagnostic.code == "link_output_collision"));
 
         workspace.locs.pop();
-        workspace.locs[2].link_source.as_mut().unwrap().id_pattern =
-            r"^Item(?P<id>[0-9]+)_(?:name|des)$".to_string();
         let mut token_cache = TextTokenCache::from_workspace(&workspace);
         let report = build_link_manifest_report(&workspace, &mut token_cache);
         assert!(report
@@ -899,18 +794,133 @@ mod tests {
     }
 
     #[test]
-    fn reports_empty_target_ids_when_id_source_is_selected() {
+    fn always_uses_target_key_even_when_id_is_populated() {
         let mut workspace = link_workspace();
-        workspace.locs[1].linkable.as_mut().unwrap().id_source = "id".to_string();
+        let buff = workspace.tables.get_mut("buff").unwrap();
+        let mut entry = buff.entries.remove("201").unwrap();
+        entry.key = "buff_201_name".to_string();
+        entry.id = "999".to_string();
+        buff.entries.insert(entry.key.clone(), entry);
+        buff.order = vec!["buff_201_name".to_string()];
+        workspace
+            .tables
+            .get_mut("itemlocalize")
+            .unwrap()
+            .entries
+            .get_mut("Item1001_des")
+            .unwrap()
+            .format = Some("[buff#buff_201_name]".to_string());
         let mut token_cache = TextTokenCache::from_workspace(&workspace);
 
         let report = build_link_manifest_report(&workspace, &mut token_cache);
 
-        assert!(report
+        assert!(!report.artifacts[0].has_errors, "{:#?}", report.diagnostics);
+        assert_eq!(
+            report.artifacts[0].manifest.as_ref().unwrap().entries[0].targets,
+            vec![LinkElement {
+                element_type: "buff".to_string(),
+                id: "buff_201_name".to_string(),
+            }]
+        );
+    }
+
+    #[test]
+    fn first_number_groups_variants_and_warns_only_for_unowned_links() {
+        let mut workspace = link_workspace();
+        let table = workspace.tables.get_mut("itemlocalize").unwrap();
+        table.entries.insert(
+            "Item1001-1_des".to_string(),
+            format_entry("Item1001-1_des", "[buff#201]"),
+        );
+        table.entries.insert(
+            "shared_des".to_string(),
+            format_entry("shared_des", "[buff#201]"),
+        );
+        table.entries.insert(
+            "ordinary_template".to_string(),
+            format_entry("ordinary_template", "[item_format#describe]"),
+        );
+        table.order.extend([
+            "Item1001-1_des".to_string(),
+            "shared_des".to_string(),
+            "ordinary_template".to_string(),
+        ]);
+        let mut token_cache = TextTokenCache::from_workspace(&workspace);
+
+        let report = build_link_manifest_report(&workspace, &mut token_cache);
+        let manifest = report.artifacts[0].manifest.as_ref().unwrap();
+
+        assert_eq!(
+            manifest
+                .entries
+                .iter()
+                .filter(|entry| entry.source.id == "1001")
+                .count(),
+            1
+        );
+        let warnings = report
             .diagnostics
             .iter()
-            .any(|diagnostic| diagnostic.code == "empty_link_target_id"));
-        assert!(report.artifacts[0].has_errors);
+            .filter(|diagnostic| diagnostic.code == "unowned_link_reference")
+            .collect::<Vec<_>>();
+        assert_eq!(warnings.len(), 1);
+        assert_eq!(warnings[0].key.as_deref(), Some("shared_des"));
+        assert_eq!(
+            first_numeric_segment("perk_1002_des_1").as_deref(),
+            Some("1002")
+        );
+        assert_eq!(
+            first_numeric_segment("Item1001-1_des").as_deref(),
+            Some("1001")
+        );
+        assert_eq!(first_numeric_segment("shared_des"), None);
+    }
+
+    #[test]
+    fn opted_out_targets_are_absent_from_manifests_and_csharp() {
+        let mut workspace = link_workspace();
+        workspace
+            .tables
+            .get_mut("item")
+            .unwrap()
+            .entries
+            .get_mut("1002")
+            .unwrap()
+            .is_link = Some(false);
+        workspace
+            .tables
+            .get_mut("buff")
+            .unwrap()
+            .entries
+            .get_mut("201")
+            .unwrap()
+            .is_link = Some(false);
+        let mut token_cache = TextTokenCache::from_workspace(&workspace);
+
+        let report = build_link_manifest_report(&workspace, &mut token_cache);
+        let manifest = report.artifacts[0].manifest.as_ref().unwrap();
+        let source = manifest
+            .entries
+            .iter()
+            .find(|entry| entry.source.id == "1001")
+            .unwrap();
+        assert!(source.targets.is_empty());
+        assert!(!report
+            .diagnostics
+            .iter()
+            .any(|diagnostic| diagnostic.code == "unresolved_link_target"));
+
+        let csharp = crate::build_link_csharp_report(&workspace, &report);
+        let generated = String::from_utf8(
+            csharp
+                .artifact
+                .unwrap()
+                .bytes
+                .expect("valid filtered report should generate C#"),
+        )
+        .unwrap();
+        assert!(!generated.contains("BuffTargets"));
+        assert!(!generated.contains("201"));
     }
 
     fn link_workspace() -> Workspace {
@@ -939,7 +949,6 @@ mod tests {
                 None,
                 Some(LinkSourceMetadata {
                     element_type: "item".to_string(),
-                    id_pattern: r"^Item(?P<id>[0-9]+)_(?:name|des)$".to_string(),
                 }),
             ),
         ];
@@ -976,6 +985,8 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
+                has_is_link_column: false,
                 languages: Vec::new(),
                 entries: format_entries,
                 order: vec![
@@ -989,6 +1000,7 @@ mod tests {
             root: PathBuf::from("."),
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs,
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -1023,7 +1035,6 @@ mod tests {
     fn linkable(element_type: &str) -> LinkableMetadata {
         LinkableMetadata {
             element_type: element_type.to_string(),
-            id_source: "key".to_string(),
         }
     }
 
@@ -1036,6 +1047,8 @@ mod tests {
                     StringEntry {
                         key: (*entry_key).to_string(),
                         id: String::new(),
+                        is_dynamic: false,
+                        is_link: None,
                         values: BTreeMap::new(),
                         format: None,
                     },
@@ -1051,6 +1064,8 @@ mod tests {
             is_resource: false,
             stylize: false,
             style: None,
+            has_dynamic_column: false,
+            has_is_link_column: false,
             languages: Vec::new(),
             entries,
             order: keys.iter().map(|key| (*key).to_string()).collect(),
@@ -1061,6 +1076,8 @@ mod tests {
         StringEntry {
             key: key.to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: BTreeMap::new(),
             format: Some(format.to_string()),
         }

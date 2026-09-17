@@ -1,4 +1,8 @@
 use crate::diagnostics::{DiagnosticReport, Severity};
+use crate::dynamic_schema::{
+    build_dynamic_schema_report, is_known_dynamic_additional_file, serialize_dynamic_schema,
+    DYNAMIC_SCHEMA_RELATIVE_PATH,
+};
 use crate::link_csharp::build_link_csharp_report;
 use crate::link_manifest::{build_link_manifest_report, serialize_link_manifest};
 use crate::parser::Token;
@@ -12,6 +16,9 @@ use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Component, Path};
+use unicode_general_category::{get_general_category, GeneralCategory};
+
+const COMMON_SYMBOLS: &str = " !\"#$%&'()*+,-./0123456789:;<=>?@[\\]^_`{|}~";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GeneratedFile {
@@ -150,6 +157,7 @@ fn generate_workspace_to_with_validation_report(
         .iter()
         .map(|language| (language.clone(), BTreeSet::new()))
         .collect::<BTreeMap<_, _>>();
+    let mut symbol_characters = common_symbol_characters();
     for table in workspace.tables.values().filter(|table| !table.is_resource) {
         let Some(output) = table.output_path() else {
             continue;
@@ -187,7 +195,7 @@ fn generate_workspace_to_with_validation_report(
                 let value =
                     resolve_value_with_tokens(workspace, token_cache, &table.key, &value, language);
                 if let Some(characters) = character_sets.get_mut(language) {
-                    collect_visible_characters(&value, characters);
+                    collect_visible_characters(&value, characters, &mut symbol_characters);
                 }
                 record.push(value);
             }
@@ -211,6 +219,16 @@ fn generate_workspace_to_with_validation_report(
         workspace,
         destination_root,
         character_sets,
+        symbol_characters,
+        &mut result,
+        snapshot_existing,
+    )?;
+    write_dynamic_metadata(
+        workspace,
+        destination_root,
+        token_cache,
+        report,
+        ignore_errors,
         &mut result,
         snapshot_existing,
     )?;
@@ -278,20 +296,37 @@ fn generate_workspace_to_with_validation_report(
     Ok(result)
 }
 
-fn collect_visible_characters(value: &str, characters: &mut BTreeSet<char>) {
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum CharacterSetTarget {
+    Language,
+    Symbol,
+}
+
+fn common_symbol_characters() -> BTreeSet<char> {
+    COMMON_SYMBOLS.chars().collect()
+}
+
+fn collect_visible_characters(
+    value: &str,
+    language_characters: &mut BTreeSet<char>,
+    symbol_characters: &mut BTreeSet<char>,
+) {
     let mut remaining = value;
+    let mut previous_target = None;
     while let Some(tag_start) = remaining.find('<') {
-        characters.extend(
-            remaining[..tag_start]
-                .chars()
-                .filter(|character| !character.is_control()),
+        collect_visible_segment(
+            &remaining[..tag_start],
+            language_characters,
+            symbol_characters,
+            &mut previous_target,
         );
         let possible_tag = &remaining[tag_start + 1..];
         let Some(tag_end) = possible_tag.find('>') else {
-            characters.extend(
-                remaining[tag_start..]
-                    .chars()
-                    .filter(|character| !character.is_control()),
+            collect_visible_segment(
+                &remaining[tag_start..],
+                language_characters,
+                symbol_characters,
+                &mut previous_target,
             );
             return;
         };
@@ -302,36 +337,87 @@ fn collect_visible_characters(value: &str, characters: &mut BTreeSet<char>) {
             .next()
             .is_some_and(|character| character.is_ascii_alphabetic());
         if !is_rich_text_tag {
-            characters.insert('<');
+            collect_character(
+                '<',
+                language_characters,
+                symbol_characters,
+                &mut previous_target,
+            );
             remaining = possible_tag;
             continue;
         }
         remaining = &possible_tag[tag_end + 1..];
     }
-    characters.extend(
-        remaining
-            .chars()
-            .filter(|character| !character.is_control()),
+    collect_visible_segment(
+        remaining,
+        language_characters,
+        symbol_characters,
+        &mut previous_target,
     );
+}
+
+fn collect_visible_segment(
+    segment: &str,
+    language_characters: &mut BTreeSet<char>,
+    symbol_characters: &mut BTreeSet<char>,
+    previous_target: &mut Option<CharacterSetTarget>,
+) {
+    for character in segment.chars() {
+        collect_character(
+            character,
+            language_characters,
+            symbol_characters,
+            previous_target,
+        );
+    }
+}
+
+fn collect_character(
+    character: char,
+    language_characters: &mut BTreeSet<char>,
+    symbol_characters: &mut BTreeSet<char>,
+    previous_target: &mut Option<CharacterSetTarget>,
+) {
+    use GeneralCategory::*;
+
+    let target = match get_general_category(character) {
+        UppercaseLetter | LowercaseLetter | TitlecaseLetter | ModifierLetter | OtherLetter => {
+            Some(CharacterSetTarget::Language)
+        }
+        NonspacingMark | SpacingMark | EnclosingMark => {
+            Some(previous_target.unwrap_or(CharacterSetTarget::Language))
+        }
+        Control | Format | LineSeparator | ParagraphSeparator | Surrogate | Unassigned => None,
+        _ => Some(CharacterSetTarget::Symbol),
+    };
+
+    match target {
+        Some(CharacterSetTarget::Language) => {
+            language_characters.insert(character);
+        }
+        Some(CharacterSetTarget::Symbol) => {
+            symbol_characters.insert(character);
+        }
+        None => {
+            *previous_target = None;
+            return;
+        }
+    }
+    *previous_target = target;
 }
 
 fn write_character_sets(
     workspace: &Workspace,
     destination_root: &Path,
     character_sets: BTreeMap<String, BTreeSet<char>>,
+    symbol_characters: BTreeSet<char>,
     result: &mut GenerateResult,
     snapshot_existing: bool,
 ) -> crate::workspace::Result<()> {
     let output_dir = destination_root.join("character-set");
-    let mut used_stems = BTreeSet::new();
+    let mut used_stems = BTreeSet::from(["symbol".to_string()]);
     for language in &workspace.languages {
-        let base_stem = language_file_stem(language);
-        let mut stem = base_stem.clone();
-        let mut suffix = 2;
-        while !used_stems.insert(stem.to_ascii_lowercase()) {
-            stem = format!("{base_stem}-{suffix}");
-            suffix += 1;
-        }
+        let stem = unique_language_file_stem(language, &mut used_stems);
         let full_path = output_dir.join(format!("{stem}.txt"));
         let content = character_sets
             .get(language)
@@ -348,6 +434,160 @@ fn write_character_sets(
             kind: "character_set".to_string(),
         });
     }
+
+    let full_path = output_dir.join("symbol.txt");
+    let content = symbol_characters.into_iter().collect::<String>();
+    if snapshot_existing && full_path.exists() {
+        snapshot_file(workspace, &full_path)?;
+    }
+    atomic_write(&full_path, content.as_bytes())?;
+    result.generated_files.push(GeneratedFile {
+        key: "symbol".to_string(),
+        path: full_path.display().to_string(),
+        kind: "character_set".to_string(),
+    });
+    Ok(())
+}
+
+fn unique_language_file_stem(language: &str, used_stems: &mut BTreeSet<String>) -> String {
+    let base_stem = language_file_stem(language);
+    let mut stem = base_stem.clone();
+    let mut suffix = 2;
+    while !used_stems.insert(stem.to_ascii_lowercase()) {
+        stem = format!("{base_stem}-{suffix}");
+        suffix += 1;
+    }
+    stem
+}
+
+fn write_dynamic_metadata(
+    workspace: &Workspace,
+    destination_root: &Path,
+    token_cache: &mut TextTokenCache,
+    validation_report: &DiagnosticReport,
+    ignore_errors: bool,
+    result: &mut GenerateResult,
+    snapshot_existing: bool,
+) -> crate::workspace::Result<()> {
+    let dynamic_report = build_dynamic_schema_report(workspace, token_cache);
+    if dynamic_report.schema.is_none() {
+        clear_known_dynamic_artifacts(workspace, destination_root, None, snapshot_existing)?;
+        return Ok(());
+    }
+
+    if !ignore_errors {
+        result.warnings.extend(
+            dynamic_report
+                .diagnostics
+                .iter()
+                .filter(|diagnostic| diagnostic.severity == Severity::Warning)
+                .map(format_diagnostic_warning),
+        );
+    }
+
+    let dynamic_entry_has_errors = validation_report.diagnostics.iter().any(|diagnostic| {
+        diagnostic.severity == Severity::Error
+            && diagnostic.table.as_ref().is_some_and(|table| {
+                diagnostic.key.as_ref().is_some_and(|key| {
+                    dynamic_report
+                        .dynamic_entries
+                        .contains(&(table.to_ascii_lowercase(), key.clone()))
+                })
+            })
+    });
+    if dynamic_report.has_errors() || dynamic_entry_has_errors {
+        clear_known_dynamic_artifacts(workspace, destination_root, None, snapshot_existing)?;
+        result.warnings.push(
+            "dynamic_metadata_skipped: opted-in dynamic localization has validation errors"
+                .to_string(),
+        );
+        return Ok(());
+    }
+
+    let schema = dynamic_report
+        .schema
+        .as_ref()
+        .expect("checked dynamic schema presence");
+    let bytes = serialize_dynamic_schema(schema)?;
+    let relative_path = schema
+        .unity_additional_file
+        .as_deref()
+        .expect("validated dynamic schema must use the global analyzer filename");
+    clear_known_dynamic_artifacts(
+        workspace,
+        destination_root,
+        Some(relative_path),
+        snapshot_existing,
+    )?;
+
+    let full_path = destination_root.join(relative_path);
+    if snapshot_existing && full_path.exists() {
+        snapshot_file(workspace, &full_path)?;
+    }
+    atomic_write(&full_path, &bytes)?;
+    result.generated_files.push(GeneratedFile {
+        key: "lokate_dynamic".to_string(),
+        path: full_path.display().to_string(),
+        kind: "dynamic_additional_file".to_string(),
+    });
+    Ok(())
+}
+
+fn format_diagnostic_warning(diagnostic: &crate::Diagnostic) -> String {
+    let location = match (&diagnostic.table, &diagnostic.key, &diagnostic.language) {
+        (Some(table), Some(key), Some(language)) if !key.is_empty() => {
+            format!(" ({table}#{key} {language})")
+        }
+        (Some(table), Some(key), None) if !key.is_empty() => format!(" ({table}#{key})"),
+        (Some(table), _, _) => format!(" ({table})"),
+        _ => String::new(),
+    };
+    format!("{}: {}{}", diagnostic.code, diagnostic.message, location)
+}
+
+fn clear_known_dynamic_artifacts(
+    workspace: &Workspace,
+    destination_root: &Path,
+    keep_additional_file: Option<&str>,
+    snapshot_existing: bool,
+) -> crate::workspace::Result<()> {
+    let schema_path = destination_root.join(DYNAMIC_SCHEMA_RELATIVE_PATH);
+    remove_dynamic_artifact(workspace, &schema_path, snapshot_existing)?;
+
+    let final_directory = destination_root.join("final");
+    if !final_directory.exists() {
+        return Ok(());
+    }
+    for entry in fs::read_dir(final_directory)? {
+        let entry = entry?;
+        if !entry.file_type()?.is_file() {
+            continue;
+        }
+        let relative_path = format!("final/{}", entry.file_name().to_string_lossy());
+        if !is_known_dynamic_additional_file(&relative_path) {
+            continue;
+        }
+        let should_keep = keep_additional_file
+            .is_some_and(|keep| keep.replace('\\', "/").eq_ignore_ascii_case(&relative_path));
+        if !should_keep {
+            remove_dynamic_artifact(workspace, &entry.path(), snapshot_existing)?;
+        }
+    }
+    Ok(())
+}
+
+fn remove_dynamic_artifact(
+    workspace: &Workspace,
+    path: &std::path::Path,
+    snapshot_existing: bool,
+) -> crate::workspace::Result<()> {
+    if !path.exists() {
+        return Ok(());
+    }
+    if snapshot_existing {
+        snapshot_file(workspace, path)?;
+    }
+    fs::remove_file(path)?;
     Ok(())
 }
 
@@ -675,7 +915,7 @@ fn resolve_reference_key_internal(
     output
 }
 
-fn source_placeholder_map_with_tokens(
+pub(crate) fn source_placeholder_map_with_tokens(
     source: &str,
     token_cache: &mut TextTokenCache,
 ) -> BTreeMap<String, String> {
@@ -693,7 +933,7 @@ fn source_placeholder_map_with_tokens(
     map
 }
 
-fn compile_placeholders(value: &str, map: &BTreeMap<String, String>) -> String {
+pub(crate) fn compile_placeholders(value: &str, map: &BTreeMap<String, String>) -> String {
     let mut output = value.to_string();
     for (raw, indexed) in map {
         output = output.replace(raw, indexed);
@@ -916,21 +1156,42 @@ mod tests {
     }
 
     #[test]
-    fn character_sets_keep_visible_unicode_and_remove_rich_text_markup() {
-        let mut characters = BTreeSet::new();
+    fn character_sets_split_language_glyphs_from_visible_symbols() {
+        let mut language_characters = BTreeSet::new();
+        let mut symbol_characters = common_symbol_characters();
+        let expected_common_symbols = (' '..='~')
+            .filter(|character| !character.is_ascii_alphabetic())
+            .collect::<BTreeSet<_>>();
+        assert_eq!(symbol_characters, expected_common_symbols);
 
         collect_visible_characters(
-            "Add <color=#40800c>Épée 火</color>\nHP < 5",
-            &mut characters,
+            "E\u{301} <zzzz=#40800c>\u{706b}</zzzz>\n\u{2028}< 5 \u{2192} \u{1f600}\u{fe0f} \u{e000}\u{2060}",
+            &mut language_characters,
+            &mut symbol_characters,
         );
+        collect_visible_characters("\u{2192}", &mut language_characters, &mut symbol_characters);
 
-        assert!(characters.contains(&'É'));
-        assert!(characters.contains(&'火'));
-        assert!(characters.contains(&'<'));
-        assert!(characters.contains(&'5'));
-        assert!(!characters.contains(&'\n'));
-        assert!(!characters.contains(&'#'));
-        assert!(!characters.contains(&'='));
+        assert_eq!(
+            language_characters,
+            BTreeSet::from(['E', '\u{301}', '\u{706b}'])
+        );
+        assert!(!language_characters.contains(&'z'));
+        assert!(COMMON_SYMBOLS
+            .chars()
+            .all(|character| symbol_characters.contains(&character)));
+        for character in ['5', '<', '\u{2192}', '\u{1f600}', '\u{fe0f}', '\u{e000}'] {
+            assert!(symbol_characters.contains(&character));
+        }
+        assert_eq!(
+            symbol_characters
+                .iter()
+                .filter(|character| **character == '\u{2192}')
+                .count(),
+            1
+        );
+        assert!(!symbol_characters.contains(&'\n'));
+        assert!(!symbol_characters.contains(&'\u{2028}'));
+        assert!(!symbol_characters.contains(&'\u{2060}'));
     }
 
     #[test]
@@ -938,6 +1199,16 @@ mod tests {
         assert_eq!(language_file_stem("Vietnamese (Vietnam)(vi-VN)"), "vi-VN");
         assert_eq!(language_file_stem("English(en)"), "en");
         assert_eq!(language_file_stem("Custom language"), "Custom-language");
+
+        let mut used_stems = BTreeSet::from(["symbol".to_string()]);
+        assert_eq!(
+            unique_language_file_stem("Symbols(symbol)", &mut used_stems),
+            "symbol-2"
+        );
+        assert_eq!(
+            unique_language_file_stem("Symbols again(symbol)", &mut used_stems),
+            "symbol-3"
+        );
     }
 
     #[test]
@@ -1023,16 +1294,28 @@ mod tests {
 
         let result = generate_workspace(&workspace, false).unwrap();
         assert_eq!(generated_kind_count(&result, "localization"), 1);
-        assert_eq!(generated_kind_count(&result, "character_set"), 1);
+        assert_eq!(generated_kind_count(&result, "character_set"), 2);
         let output = fs::read_to_string(workspace.root.join("final/MinionLocalize.csv")).unwrap();
         assert!(output.contains("End Turn: Cast 3 Fire Pill on allies on the same row"));
         let characters = fs::read_to_string(workspace.root.join("character-set/en.txt")).unwrap();
         assert!(characters.contains('F'));
-        assert!(characters.contains('3'));
+        assert!(!characters.contains('3'));
+        let symbols = fs::read_to_string(workspace.root.join("character-set/symbol.txt")).unwrap();
+        assert!(symbols.contains('3'));
+
+        generate_workspace(&workspace, false).unwrap();
+        let snapshot_dir = workspace.root.join(".lokate/snapshots");
+        assert!(fs::read_dir(snapshot_dir).unwrap().any(|entry| {
+            entry
+                .unwrap()
+                .file_name()
+                .to_string_lossy()
+                .ends_with("-symbol.txt")
+        }));
     }
 
     #[test]
-    fn alternate_root_generation_keeps_source_unchanged_and_reads_legacy_keywords() {
+    fn alternate_root_generation_keeps_source_and_legacy_keywords_unchanged() {
         let source_root = tempfile::tempdir().unwrap();
         let destination_root = tempfile::tempdir().unwrap();
         let source_output = source_root.path().join("final/ItemLocalize.csv");
@@ -1065,12 +1348,16 @@ mod tests {
         let item_entry = StringEntry {
             key: "1001".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: BTreeMap::from([("English(en)".to_string(), "Sword".to_string())]),
             format: None,
         };
         let format_entry = StringEntry {
-            key: "ItemAlpha_name".to_string(),
+            key: "Item1002_name".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: BTreeMap::new(),
             format: Some("[item#1001]".to_string()),
         };
@@ -1086,6 +1373,8 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: vec!["English(en)".to_string()],
                     entries: BTreeMap::from([(item_entry.key.clone(), item_entry)]),
                     order: vec!["1001".to_string()],
@@ -1102,9 +1391,11 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: Vec::new(),
                     entries: BTreeMap::from([(format_entry.key.clone(), format_entry)]),
-                    order: vec!["ItemAlpha_name".to_string()],
+                    order: vec!["Item1002_name".to_string()],
                 },
             ),
         ]);
@@ -1112,6 +1403,7 @@ mod tests {
             root: source_root.path().to_path_buf(),
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::workspace::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: vec![
                 FileMetadata {
                     key: "item".to_string(),
@@ -1123,7 +1415,6 @@ mod tests {
                     is_translator: true,
                     linkable: Some(crate::workspace::LinkableMetadata {
                         element_type: "item".to_string(),
-                        id_source: "key".to_string(),
                     }),
                     link_source: None,
                 },
@@ -1165,8 +1456,12 @@ mod tests {
         let manifest =
             fs::read_to_string(destination_root.path().join("final/ItemLocalize.link.json"))
                 .unwrap();
-        assert!(manifest.contains("\"id\": \"Alpha\""), "{manifest}");
+        assert!(manifest.contains("\"id\": \"1002\""), "{manifest}");
         assert!(manifest.contains("\"id\": \"1001\""));
+        assert_eq!(
+            fs::read_to_string(source_root.path().join("keyword/ItemLinkedKeyword.csv")).unwrap(),
+            "Key\nAlpha\n"
+        );
         assert!(result.generated_files.iter().all(|file| file
             .path
             .starts_with(destination_root.path().to_str().unwrap())));
@@ -1181,6 +1476,8 @@ mod tests {
         let entry = StringEntry {
             key: "hello".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: BTreeMap::from([("English(en)".to_string(), "Hello".to_string())]),
             format: None,
         };
@@ -1188,6 +1485,7 @@ mod tests {
             root: source_root.path().to_path_buf(),
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::workspace::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -1203,6 +1501,8 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: vec!["English(en)".to_string()],
                     entries: BTreeMap::from([(entry.key.clone(), entry)]),
                     order: vec!["hello".to_string()],
@@ -1227,6 +1527,8 @@ mod tests {
         let entry = StringEntry {
             key: "hello".to_string(),
             id: "1".to_string(),
+            is_dynamic: false,
+            is_link: None,
             values,
             format: None,
         };
@@ -1241,6 +1543,8 @@ mod tests {
             is_resource: false,
             stylize: false,
             style: None,
+            has_dynamic_column: false,
+            has_is_link_column: false,
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             entries,
             order: vec!["hello".to_string()],
@@ -1251,6 +1555,7 @@ mod tests {
             root: root.path().to_path_buf(),
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),
@@ -1263,12 +1568,26 @@ mod tests {
         assert!(generate_workspace(&workspace, false).is_err());
         let result = generate_workspace(&workspace, true).unwrap();
         assert_eq!(generated_kind_count(&result, "localization"), 1);
-        assert_eq!(generated_kind_count(&result, "character_set"), 2);
+        assert_eq!(generated_kind_count(&result, "character_set"), 3);
         assert!(result
             .warnings
             .iter()
             .any(|warning| warning.contains("missing_placeholder")));
         assert!(root.path().join("generated.csv").exists());
+        let english = fs::read_to_string(root.path().join("character-set/en.txt")).unwrap();
+        let french = fs::read_to_string(root.path().join("character-set/fr.txt")).unwrap();
+        let symbols = fs::read_to_string(root.path().join("character-set/symbol.txt")).unwrap();
+        assert!(english.chars().all(char::is_alphabetic));
+        assert!(french.chars().all(char::is_alphabetic));
+        assert_eq!(symbols.matches('9').count(), 1);
+        assert!(COMMON_SYMBOLS
+            .chars()
+            .all(|character| symbols.contains(character)));
+        assert!(result.generated_files.iter().any(|file| {
+            file.kind == "character_set"
+                && file.key == "symbol"
+                && file.path.ends_with("symbol.txt")
+        }));
     }
 
     #[test]
@@ -1286,12 +1605,16 @@ mod tests {
         let format_entry = StringEntry {
             key: "hit".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: format_values,
             format: None,
         };
         let final_entry = StringEntry {
             key: "item_hit".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: BTreeMap::new(),
             format: Some("[:[item_format#hit]::10:]".to_string()),
         };
@@ -1312,6 +1635,8 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
+                has_is_link_column: false,
                 languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
                 entries: format_entries,
                 order: vec!["hit".to_string()],
@@ -1328,6 +1653,8 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
+                has_is_link_column: false,
                 languages: Vec::new(),
                 entries: final_entries,
                 order: vec!["item_hit".to_string()],
@@ -1337,6 +1664,7 @@ mod tests {
             root: root.path().to_path_buf(),
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),
@@ -1348,7 +1676,7 @@ mod tests {
 
         let result = generate_workspace(&workspace, false).unwrap();
         assert_eq!(generated_kind_count(&result, "localization"), 1);
-        assert_eq!(generated_kind_count(&result, "character_set"), 2);
+        assert_eq!(generated_kind_count(&result, "character_set"), 3);
         let output = fs::read_to_string(root.path().join("final/ItemLocalize.csv")).unwrap();
         assert!(output.contains("item_hit,,Deal 10 damage,Inflige 10 degats"));
     }
@@ -1363,12 +1691,15 @@ mod tests {
 
         let result = generate_workspace(&workspace, false).unwrap();
         assert_eq!(generated_kind_count(&result, "localization"), 1);
-        assert_eq!(generated_kind_count(&result, "character_set"), 1);
+        assert_eq!(generated_kind_count(&result, "character_set"), 2);
         let output = fs::read_to_string(workspace.root.join("final/ItemLocalize.csv")).unwrap();
         assert!(output.contains("Add <color=#40800c>Wet Fluffy</color>"));
         let characters = fs::read_to_string(workspace.root.join("character-set/en.txt")).unwrap();
         assert!(!characters.contains('#'));
         assert!(!characters.contains('='));
+        let symbols = fs::read_to_string(workspace.root.join("character-set/symbol.txt")).unwrap();
+        assert!(symbols.contains('#'));
+        assert!(symbols.contains('='));
     }
 
     #[test]
@@ -1421,6 +1752,8 @@ mod tests {
         let item_entry = StringEntry {
             key: "1012".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: item_values,
             format: None,
         };
@@ -1430,6 +1763,8 @@ mod tests {
         let format_entry = StringEntry {
             key: "add_item".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: format_values,
             format: None,
         };
@@ -1437,6 +1772,8 @@ mod tests {
         let final_entry = StringEntry {
             key: "item_hit".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: BTreeMap::new(),
             format: Some(final_format.to_string()),
         };
@@ -1460,6 +1797,8 @@ mod tests {
                 is_resource: false,
                 stylize: true,
                 style: None,
+                has_dynamic_column: false,
+                has_is_link_column: false,
                 languages: vec!["English(en)".to_string()],
                 entries: item_entries,
                 order: vec!["1012".to_string()],
@@ -1476,6 +1815,8 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
+                has_is_link_column: false,
                 languages: vec!["English(en)".to_string()],
                 entries: format_entries,
                 order: vec!["add_item".to_string()],
@@ -1492,6 +1833,8 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: output_style.map(str::to_string),
+                has_dynamic_column: false,
+                has_is_link_column: false,
                 languages: Vec::new(),
                 entries: final_entries,
                 order: vec!["item_hit".to_string()],
@@ -1502,6 +1845,7 @@ mod tests {
             root,
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles,
@@ -1524,6 +1868,8 @@ mod tests {
         let minion_entry = StringEntry {
             key: "m04017_des_r2".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: minion_values,
             format: None,
         };
@@ -1533,6 +1879,8 @@ mod tests {
         let keyword_entry = StringEntry {
             key: "end_turn".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: keyword_values,
             format: None,
         };
@@ -1542,6 +1890,8 @@ mod tests {
         let spell_entry = StringEntry {
             key: "s_00017_name".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: spell_values,
             format: None,
         };
@@ -1550,6 +1900,8 @@ mod tests {
         let final_entry = StringEntry {
             key: "m04017_final".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: BTreeMap::new(),
             format: Some(final_value.to_string()),
         };
@@ -1566,6 +1918,8 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: languages.clone(),
                     entries: BTreeMap::from([(minion_entry.key.clone(), minion_entry)]),
                     order: vec!["m04017_des_r2".to_string()],
@@ -1582,6 +1936,8 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: languages.clone(),
                     entries: BTreeMap::from([(keyword_entry.key.clone(), keyword_entry)]),
                     order: vec!["end_turn".to_string()],
@@ -1598,6 +1954,8 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: languages.clone(),
                     entries: BTreeMap::from([(spell_entry.key.clone(), spell_entry)]),
                     order: vec!["s_00017_name".to_string()],
@@ -1614,6 +1972,8 @@ mod tests {
                     is_resource: false,
                     stylize: false,
                     style: None,
+                    has_dynamic_column: false,
+                    has_is_link_column: false,
                     languages: Vec::new(),
                     entries: BTreeMap::from([(final_entry.key.clone(), final_entry)]),
                     order: vec!["m04017_final".to_string()],
@@ -1625,6 +1985,7 @@ mod tests {
             root,
             languages,
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),
@@ -1658,6 +2019,8 @@ mod tests {
         let format_entry = StringEntry {
             key: "buff".to_string(),
             id: String::new(),
+            is_dynamic: false,
+            is_link: None,
             values: format_values,
             format: None,
         };
@@ -1676,6 +2039,8 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
+                has_is_link_column: false,
                 languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
                 entries: format_entries,
                 order: vec!["buff".to_string()],
@@ -1692,6 +2057,8 @@ mod tests {
                 is_resource: false,
                 stylize: false,
                 style: None,
+                has_dynamic_column: false,
+                has_is_link_column: false,
                 languages: Vec::new(),
                 entries: BTreeMap::new(),
                 order: Vec::new(),
@@ -1702,6 +2069,7 @@ mod tests {
             root,
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),

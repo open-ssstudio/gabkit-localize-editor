@@ -203,6 +203,7 @@ fn serialize_link_csharp(
     }
 
     let mut target_ranges = BTreeMap::<(String, i32, String), (usize, usize)>::new();
+    let mut integer_target_types = BTreeSet::<String>::new();
     for (target_type, member) in enum_members {
         let mut target_values = Vec::<String>::new();
         for ((source_type, source_id), targets_by_type) in sources {
@@ -216,13 +217,28 @@ fn serialize_link_csharp(
                 (start, end),
             );
         }
-        output.push_str("        private static readonly string[] ");
+        let integer_targets = target_values
+            .iter()
+            .all(|target| target.parse::<i32>().is_ok());
+        if integer_targets {
+            integer_target_types.insert(target_type.clone());
+        }
+        output.push_str("        private static readonly ");
+        output.push_str(if integer_targets {
+            "int[] "
+        } else {
+            "string[] "
+        });
         output.push_str(member);
         output.push_str("Targets =\n");
         output.push_str("        {\n");
         for target in target_values {
             output.push_str("            ");
-            push_csharp_string_literal(&mut output, &target);
+            if integer_targets {
+                output.push_str(&target.parse::<i32>().unwrap().to_string());
+            } else {
+                push_csharp_string_literal(&mut output, &target);
+            }
             output.push_str(",\n");
         }
         output.push_str("        };\n\n");
@@ -253,15 +269,24 @@ fn serialize_link_csharp(
         source_indices.insert(source.clone(), index);
     }
 
-    for member in enum_members.values() {
-        output.push_str("        public static ReadOnlySpan<string> Get");
+    for (target_type, member) in enum_members {
+        let target_value_type = if integer_target_types.contains(target_type) {
+            "int"
+        } else {
+            "string"
+        };
+        output.push_str("        public static ReadOnlySpan<");
+        output.push_str(target_value_type);
+        output.push_str("> Get");
         output.push_str(member);
         output.push_str("Targets(LinkType sourceType, int sourceId)\n");
         output.push_str("        {\n");
         output.push_str("            int sourceIndex = GetSourceIndex(sourceType, sourceId);\n");
         output.push_str("            if (sourceIndex < 0)\n");
         output.push_str("            {\n");
-        output.push_str("                return ReadOnlySpan<string>.Empty;\n");
+        output.push_str("                return ReadOnlySpan<");
+        output.push_str(target_value_type);
+        output.push_str(">.Empty;\n");
         output.push_str("            }\n\n");
         output.push_str("            return ");
         output.push_str(member);
@@ -427,11 +452,13 @@ mod tests {
         assert!(text.contains("private readonly struct LinkEntry"));
         assert!(text.contains("private static readonly LinkEntry[] Sources"));
         assert!(text.contains("internal Range KeywordTargets"));
-        assert!(text.contains("private static readonly string[] BuffTargets"));
-        assert!(text.contains("\"1002\""));
-        assert!(text.contains("\"201\""));
+        assert!(text.contains("private static readonly int[] BuffTargets"));
+        assert!(text.contains("private static readonly int[] ItemTargets"));
+        assert!(text.contains("private static readonly int[] KeywordTargets"));
+        assert!(text.contains("            1002,"));
+        assert!(text.contains("            201,"));
         assert!(text.contains(
-            "public static ReadOnlySpan<string> GetKeywordTargets(LinkType sourceType, int sourceId)"
+            "public static ReadOnlySpan<int> GetKeywordTargets(LinkType sourceType, int sourceId)"
         ));
         assert!(text.contains("KeywordTargets.AsSpan()[Sources[sourceIndex].KeywordTargets]"));
         assert!(text.contains("case LinkType.Keyword:"));
@@ -462,8 +489,10 @@ mod tests {
         let report = build_link_csharp_report(&workspace, &link_report);
         let text = String::from_utf8(report.artifact.unwrap().bytes.unwrap()).unwrap();
 
-        assert_eq!(text.matches("\"201\"").count(), 1);
-        assert_eq!(text.matches("\"106\"").count(), 1);
+        assert_eq!(text.matches("            201,\n").count(), 1);
+        assert_eq!(text.matches("            106,\n").count(), 1);
+        assert!(text.contains("private static readonly int[] BuffTargets"));
+        assert!(text.contains("private static readonly int[] KeywordTargets"));
     }
 
     #[test]
@@ -513,8 +542,8 @@ mod tests {
         assert!(!artifact.has_errors);
         let text = String::from_utf8(artifact.bytes.unwrap()).unwrap();
         assert!(text.contains("case 1001:"));
-        assert!(text.contains("\"201\""));
-        assert!(!text.contains("\"999\""));
+        assert!(text.contains("            201,"));
+        assert!(!text.contains("            999,"));
         assert!(report.diagnostics.iter().any(|diagnostic| {
             diagnostic.code == "link_csharp_source_skipped"
                 && diagnostic.severity == crate::diagnostics::Severity::Warning
@@ -548,6 +577,61 @@ mod tests {
     }
 
     #[test]
+    fn infers_target_value_types_per_project_link_type() {
+        let workspace = empty_workspace();
+        let link_report = LinkManifestReport {
+            artifacts: vec![artifact(
+                "item",
+                vec![
+                    entry(
+                        "item",
+                        "1001",
+                        &[
+                            ("numeric", "001"),
+                            ("numeric", "-2"),
+                            ("mixed", "12"),
+                            ("mixed", "custom"),
+                            ("wide", "2147483648"),
+                        ],
+                    ),
+                    entry("empty", "2000", &[]),
+                ],
+            )],
+            diagnostics: Vec::new(),
+        };
+
+        let report = build_link_csharp_report(&workspace, &link_report);
+        assert!(report.diagnostics.is_empty(), "{:?}", report.diagnostics);
+        let text = String::from_utf8(report.artifact.unwrap().bytes.unwrap()).unwrap();
+
+        assert!(text.contains("private static readonly int[] NumericTargets"));
+        assert!(text.contains("public static ReadOnlySpan<int> GetNumericTargets"));
+        assert!(text.contains("            1,"));
+        assert!(text.contains("            -2,"));
+
+        assert!(text.contains("private static readonly string[] MixedTargets"));
+        assert!(text.contains("public static ReadOnlySpan<string> GetMixedTargets"));
+        assert!(text.contains("\"12\""));
+        assert!(text.contains("\"custom\""));
+
+        assert!(text.contains("private static readonly string[] WideTargets"));
+        assert!(text.contains("public static ReadOnlySpan<string> GetWideTargets"));
+        assert!(text.contains("\"2147483648\""));
+
+        assert!(
+            text.contains("private static readonly int[] EmptyTargets =\n        {\n        };")
+        );
+        assert!(text.contains(concat!(
+            "public static ReadOnlySpan<int> GetEmptyTargets(LinkType sourceType, int sourceId)\n",
+            "        {\n",
+            "            int sourceIndex = GetSourceIndex(sourceType, sourceId);\n",
+            "            if (sourceIndex < 0)\n",
+            "            {\n",
+            "                return ReadOnlySpan<int>.Empty;"
+        )));
+    }
+
+    #[test]
     fn configured_sample_generates_aggregate_csharp_data() {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../example/6p08");
         let workspace = Workspace::load(root).unwrap();
@@ -565,9 +649,9 @@ mod tests {
         assert!(text.contains("Keyword,"));
         assert!(text.contains("PerkCurse,"));
         assert!(text.contains(
-            "public static ReadOnlySpan<string> GetKeywordTargets(LinkType sourceType, int sourceId)"
+            "public static ReadOnlySpan<int> GetKeywordTargets(LinkType sourceType, int sourceId)"
         ));
-        assert!(text.contains("\"106\""));
+        assert!(!text.contains("            106,"));
         assert!(text.contains("private readonly struct LinkEntry"));
         assert!(text.contains("KeywordTargets.AsSpan()[Sources[sourceIndex].KeywordTargets]"));
     }
@@ -605,6 +689,7 @@ mod tests {
             root: PathBuf::from("."),
             languages: Vec::new(),
             source_language: String::new(),
+            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),
