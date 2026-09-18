@@ -7,8 +7,9 @@ local-workspace version of Lokate.
 
 Implemented pieces:
 
-- Cargo workspace with `lokate-core`, `lokate-cli`, `lokate-db`, and
-  `lokate-desktop`.
+- Cargo workspace with `lokate-core`, `lokate-ai`, `lokate-db`, `lokate-app`,
+  `lokate-cli`, and `lokate-desktop`. The app and CLI share orchestration through
+  `lokate-app`.
 - Compatibility loader for `language.json`, `loc.json`, `ref.json`,
   `style.json`, configured CSV tables, `resource/*.csv`, and JSON references.
 - Inline syntax parser for placeholders, CSV references, JSON references,

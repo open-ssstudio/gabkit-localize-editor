@@ -3,12 +3,16 @@ members = [
   "crates/lokate-core",
   "crates/lokate-ai",
   "crates/lokate-db",
+  "crates/lokate-app",
+  "crates/lokate-cli",
   "crates/lokate-desktop/src-tauri",
 ]
 default-members = [
   "crates/lokate-core",
   "crates/lokate-ai",
   "crates/lokate-db",
+  "crates/lokate-app",
+  "crates/lokate-cli",
 ]
 resolver = "2"
 

@@ -29,10 +29,12 @@ flowchart LR
     C --> V["Validation, preview, references, generation"]
     C --> G["Generated CSV, .link.json, and C# files"]
     C --> H["History, releases, glossary, and AI context"]
-    D["lokate-db"] --> B["Tauri backend"]
+    D["lokate-db"] --> B["lokate-app orchestration"]
     A["lokate-ai"] --> B
     C --> B
-    B <--> U["Svelte desktop UI"]
+    B --> T["Tauri backend"]
+    B --> L["Headless CLI"]
+    T <--> U["Svelte desktop UI"]
 ```
 
 The main components are:
@@ -42,7 +44,9 @@ The main components are:
 | `lokate-core` | Workspace loading, parsing, validation, references, preview, generation, history, releases, staleness, caches, link manifests, and C# link generation |
 | `lokate-ai` | OpenAI request and response shaping for reviewable localization drafts |
 | `lokate-db` | Machine-local SQLite workflow metadata |
-| `lokate-desktop/src-tauri` | Tauri commands, workspace sessions, filesystem orchestration, and local settings |
+| `lokate-app` | Shared workspace sessions, filesystem orchestration, undo history, AI provider flow, and command results |
+| `lokate-cli` | One-shot workspace commands, JSON output, and exit codes; no Tauri or Node dependency |
+| `lokate-desktop/src-tauri` | Tauri command delegates and desktop-only opener actions |
 | `lokate-desktop/src` | Svelte UI, editor views, command palette, settings, notifications, and frontend state |
 
 ## 3. Repository Layout
@@ -53,6 +57,8 @@ lokate/
 │  ├─ lokate-core/
 │  ├─ lokate-ai/
 │  ├─ lokate-db/
+│  ├─ lokate-app/
+│  ├─ lokate-cli/
 │  └─ lokate-desktop/
 │     ├─ src/                 Svelte frontend
 │     └─ src-tauri/           Tauri Rust backend
@@ -84,6 +90,10 @@ Tauri uses WebView2 to render the desktop UI on Windows. WebView2 is normally
 already available on current Windows installations. See the official
 [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) if it is
 missing.
+
+The headless `lokate-cli` binary needs only the Rust toolchain to build. It
+does not compile the Tauri crate or require Node.js, WebView2, or MSYS2 on a
+platform with a working Rust compiler.
 
 Rust should be installed through
 [rustup](https://rust-lang.github.io/rustup/installation/). Lokate uses the GNU
@@ -172,6 +182,89 @@ example/6p08
 The selected folder must contain `language.json`, `loc.json`, `ref.json`, and
 `style.json` at its root.
 
+### Run the headless CLI
+
+From the repository root, build the CLI without building the desktop app:
+
+```powershell
+cargo build -p lokate-cli
+cargo run -p lokate-cli -- --workspace example/6p08 validate
+```
+
+Use `--json` for a structured result on standard output. Exit code `0` means
+success, `1` means validation errors, generated-output drift, or package
+conflicts, and `2` means invalid arguments or an operational error. Human
+diagnostics go to standard error when `--json` is set.
+
+| Task | Commands |
+| --- | --- |
+| Check a workspace | `validate`, `generate`, `generate --check`, `stale` |
+| Inspect source data | `path <table>`, `rows <table>`, `get <table> <key>`, `preview <table> <key> <language>` |
+| Exchange packages | `package export`, `package preview`, `package import`, `package merge` |
+| Edit rows | `row set`, `row create`, `row set-format`, `row create-format`, `row delete`, `row duplicate` |
+| Inspect references and metadata | `refs`, `json`, `style`, `workflow`, `history`, `release`, `changes` subcommands |
+| Work with AI content | `ai`, `glossary`, `game-context` subcommands |
+| Recover or reverse changes | `unlock`, `undo`, `undo --history`, `redo` |
+
+Use `lokate <group> --help` for positional arguments and subcommands. Commands
+that save a structured value take `--input-json` with a JSON literal or
+`@filename` to read a UTF-8 JSON file. For example, this `edit.json` changes
+one translator cell:
+
+```json
+{"table":"general","key":"available-class","language":"French(fr)","value":"Classes disponibles"}
+```
+
+```powershell
+lokate --workspace path/to/localization row set --input-json @edit.json
+lokate --workspace path/to/localization --json undo --history
+```
+
+To verify committed generated files in a consuming game repository, check out
+that repository and run:
+
+```powershell
+lokate --workspace path/to/localization generate --check
+```
+
+For example, place the released `lokate.exe` at `tools/lokate.exe` in the
+game repository and add this GitHub Actions job:
+
+```yaml
+jobs:
+  localization:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check generated localization
+        shell: pwsh
+        run: |
+          .\tools\lokate.exe --workspace .\Localization validate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\tools\lokate.exe --workspace .\Localization generate --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+```
+
+Check mode validates first, generates every configured output in a temporary
+directory, and compares the resulting bytes with the workspace files. It
+reports missing or differing paths, exits `1` on drift, and leaves the
+workspace unchanged. Run `generate` without `--check` to write outputs;
+`--ignore-errors` permits generation when validation errors are present.
+
+Each CLI invocation reloads the workspace from disk. Network AI requests use
+`OPENAI_API_KEY` and do not use the desktop's ChatGPT browser
+sign-in. The file-explorer opener and external CSV edit session are also
+desktop-only. `ai suggest` stores a reviewable draft; glossary and game-context
+generation return proposals that can be saved with their respective `save`
+commands.
+
+Mutations acquire the advisory `.lokate/cache/lock`. A competing writer gets
+an error naming the holder; readers continue normally. `lokate --workspace
+path/to/localization unlock` clears a lock older than one hour, and `--force`
+is required for a fresh or malformed lock. Undo and redo history lives in
+`.lokate/cache/undo.json`, survives process exit, and is shared with the
+desktop app. Both files are machine-local and covered by existing ignore rules.
+
 ## 6. Build Lokate
 
 ### Build the frontend only
@@ -195,6 +288,15 @@ From the repository root:
 cargo check -p lokate-desktop
 ```
 
+### Build the CLI
+
+```powershell
+cargo build -p lokate-cli --release
+```
+
+On Windows, this produces `target/release/lokate.exe`. The crate is also
+buildable on machines that cannot build the desktop app.
+
 ### Build the release executable
 
 ```powershell
@@ -211,8 +313,8 @@ target/x86_64-pc-windows-gnu/release/lokate-desktop.exe
 `bundle.active` is currently `false` in `tauri.conf.json`, so this build
 produces the application executable rather than an MSI or installer bundle.
 
-The packaged CI artifact also includes `WebView2Loader.dll` and the `example`
-folder.
+The packaged CI artifact also includes `lokate.exe`, `WebView2Loader.dll`, and
+the `example` folder.
 
 ### Important Windows build constraints
 
@@ -245,6 +347,8 @@ Run the narrowest relevant command first:
 cargo test -p lokate-core
 cargo test -p lokate-ai
 cargo test -p lokate-db
+cargo test -p lokate-app
+cargo test -p lokate-cli
 cargo check -p lokate-desktop
 ```
 

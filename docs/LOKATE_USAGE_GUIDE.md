@@ -695,7 +695,9 @@ Changes shows:
 - Release differences.
 - Pending AI drafts.
 - Per-key history.
-- Session undo and redo history.
+- Undo and redo history that survives application restarts and includes changes
+  made through the command line. Each entry identifies its originating
+  frontend.
 
 Initialize history the first time this workflow is used. After publishing a
 release, use the release selector to compare current content with that

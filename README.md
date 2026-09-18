@@ -276,6 +276,25 @@ On Windows, Lokate prefers the native executable from an npm-installed
 Startup errors include the resolved command, process exit status, and recent
 Codex diagnostics.
 
+## Headless CLI
+
+Build the command-line binary without the desktop frontend:
+
+```sh
+cargo build -p lokate-cli
+```
+
+Run validation or check generated outputs without opening the app:
+
+```sh
+cargo run -p lokate-cli -- --workspace example/6p08 validate
+cargo run -p lokate-cli -- --workspace example/6p08 generate --check
+```
+
+`--json` emits machine-readable results. Validation errors and generated-output
+drift exit non-zero, making these commands usable as CI gates. The desktop and
+CLI share the same workspace orchestration in `lokate-app`.
+
 ## Windows Build Notes
 
 This repository is currently set up for the Windows GNU Rust toolchain. The
@@ -300,9 +319,9 @@ MSVC host can produce `resource.lib`, which the MinGW linker rejects.
 ## CI/CD
 
 The GitHub Actions workflow in `.github/workflows/release-build.yml` runs on
-pushes to `main` and manual dispatch. It builds the Windows release executable,
-uploads a zipped artifact, generates a changelog from the pushed commit range,
-and posts the build result to Discord.
+pushes to `main` and manual dispatch. It builds the Windows desktop and CLI
+executables, uploads them together in a zipped artifact, generates a changelog
+from the pushed commit range, and posts the build result to Discord.
 
 Set the repository secret `DISCORD_WEBHOOK` to the Discord channel webhook URL
 before relying on notifications.
@@ -311,7 +330,11 @@ before relying on notifications.
 
 - `lokate-core`: workspace loading, parsing, validation, reference analysis,
   preview, generation, package export/import, and CSV writes.
+- `lokate-ai`: OpenAI request and response shaping for reviewable drafts.
 - `lokate-db`: SQLite metadata for row workflow state and package history.
+- `lokate-app`: shared workspace sessions, orchestration, and undo history.
+- `lokate-cli`: headless commands for validation, generation, exchange, and
+  automation.
 - `lokate-desktop`: Tauri backend plus Svelte frontend.
 
 ## Current Limitations

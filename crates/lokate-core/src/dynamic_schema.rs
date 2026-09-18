@@ -554,6 +554,44 @@ mod tests {
     }
 
     #[test]
+    fn alternate_root_generation_keeps_dynamic_metadata_in_the_destination() {
+        let (root, workspace) = load_dynamic_workspace(
+            &[("Key_1", "Deal {3} damage.", "Gây {3} sát thương.")],
+            None,
+        );
+        let destination = tempfile::tempdir().unwrap();
+        let relative_path = "final/LokateDynamic.Game.LocalizationGenerator.additionalfile";
+        fs::create_dir_all(root.path().join("final")).unwrap();
+        fs::write(root.path().join(relative_path), b"original source artifact").unwrap();
+        fs::write(
+            root.path().join(DYNAMIC_SCHEMA_RELATIVE_PATH),
+            b"legacy source artifact",
+        )
+        .unwrap();
+
+        let result = crate::generate_workspace_to(&workspace, destination.path(), false).unwrap();
+
+        assert_eq!(
+            fs::read(root.path().join(relative_path)).unwrap(),
+            b"original source artifact"
+        );
+        assert_eq!(
+            fs::read(root.path().join(DYNAMIC_SCHEMA_RELATIVE_PATH)).unwrap(),
+            b"legacy source artifact"
+        );
+        assert!(destination.path().join(relative_path).is_file());
+        assert!(!destination
+            .path()
+            .join(DYNAMIC_SCHEMA_RELATIVE_PATH)
+            .exists());
+        assert!(!root.path().join(".lokate/snapshots").exists());
+        assert!(result
+            .generated_files
+            .iter()
+            .all(|file| file.path.starts_with(destination.path().to_str().unwrap())));
+    }
+
+    #[test]
     fn aggregates_marked_keys_from_multiple_tables_into_one_file() {
         let (root, mut workspace) = load_dynamic_workspace(
             &[("Combat", "Deal {3} damage.", "Gây {3} sát thương.")],

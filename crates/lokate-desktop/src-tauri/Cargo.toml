@@ -15,6 +15,7 @@ tauri-build = { version = "2.0", features = [] }
 lokate-core = { path = "../../lokate-core" }
 lokate-ai = { path = "../../lokate-ai" }
 lokate-db = { path = "../../lokate-db" }
+lokate-app = { path = "../../lokate-app" }
 serde.workspace = true
 serde_json.workspace = true
 csv.workspace = true
