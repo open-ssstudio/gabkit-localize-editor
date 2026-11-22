@@ -34,13 +34,18 @@ Arguments are deduplicated by (source, spec) per row, in the order the source la
 meets them. A translator row numbers them after its own placeholders. A format row has
 no own placeholders, so it starts at 1 + the highest `{d}` its source text already holds
 (its `[:format::arg:]` arguments), or 0. Every language of a row must use the source
-language's set of references (`gabkit_json_argument_mismatch`): GabKit has one argument
-list per key.
+language's references, counted as a multiset: every `{k}` / `{k:SPEC}` of the final
+text must appear in each translation as often as in the source
+(`gabkit_json_argument_mismatch`), because GabKit has one argument list per key and
+compares counts. Icons and links are compared the same way. A dynamic row whose text
+uses an argument index with no parameter is `gabkit_dynamic_parameter_gap`.
 
 ### Types
 
-`dataType` follows the JSON value (i64 int, other number float, bool, string); there is
-no promotion. Null, object, array and oversized numbers are `gabkit_json_argument_type`.
+`dataType` follows the JSON value (i64 int, other number float, bool, string). A number
+with an `F`, `P` or `N` spec is always `float`, so the accessor is stable when a value goes
+from 1 to 1.5; `D` and `O` stay `int`. Author-placeholder ints are i64 too. Null, object,
+array and whole numbers outside i64 are `gabkit_json_argument_type`.
 A number spec on a string or bool, or `D`/`O` on a decimal, is
 `gabkit_json_argument_spec`. Author placeholders infer their type from the sample as
 before and get `gabkit_argument_spec_type` for the same misuse.
@@ -54,15 +59,25 @@ sequential replace corrupted a row whose own placeholders were swapped (`{1}` be
 
 When a translation's placeholder differs from the source only by spec,
 validation reports one `gabkit_argument_spec_mismatch` instead of a missing and an
-extra placeholder.
+extra placeholder, and the placeholder maps to the source's index (no bogus
+`gabkit_unescaped_character`). `NumberSpec::parse` matches GabKit's `Spec.parse` exactly
+(its bad-spec list is a unit test). Preview rounding uses the exact binary value of a
+float (`1.005` with `F2` is `1.00`), and a number with no spec prints like GabKit
+(`1.0` is `1`). In a format expression a template placeholder with a spec is found by its
+base index and keeps the spec.
+
+Known limitation: `<uppercase>` / `<lowercase>` around a string JSON argument cannot
+change the runtime value, so only the preview sample is converted.
 
 ### Number symbols
 
 `languages.json` locales get `number` from a built-in table (`number_symbols`), looked
-up by the full lowercase code, then the primary subtag, using CLDR values only where
-certain. Unknown languages omit `number` (GabKit defaults). Not modelled: the minimum
-grouping digits of es and pl, pt-PT's space group, de-CH. French uses U+202F (CLDR) and
-needs a font that has it.
+up by the exact lowercase code (a bare language or a listed region), using CLDR values
+only where certain. Unlisted regions (pt-PT, de-CH, fr-CA, ...) and Hindi omit `number`
+(GabKit defaults) rather than guess. Not modelled: the minimum grouping digits of es, pl
+and pt-PT. French uses group U+202F and percent `{}` NBSP `%`, and needs a font that has
+U+202F. Symbols follow the baker: no ASCII digits or control characters, and
+`decimal` differs from `group`.
 
 ### Link manifests
 

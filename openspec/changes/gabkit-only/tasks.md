@@ -16,6 +16,8 @@
 - [x] 3.4 Write `source` and the inferred `dataType` in `dynamic.json`; write `number` on locales.
 - [x] 3.5 Validate: spec mismatch, spec type, JSON argument mismatch, type and spec.
 
+- [x] 3.6 Review fixes: multiset argument, icon and link counts; exact `Spec.parse`; `gabkit_dynamic_parameter_gap`; exact-binary preview rounding; spec-aware format templates; `missing_json_path` at export; `gabkit_duplicate_key`; dynamic entries with errors are skipped alone; symbol table limited to certain CLDR values; `"gabkit": null` loads as default.
+
 ## 4. Tests and samples
 
 - [x] 4.1 Port the output, safety and CLI tests; remove the Unity ones.

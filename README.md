@@ -36,9 +36,12 @@ The editor reads a compatibility-first workspace containing:
 
 The first language in `language.json` is treated as the source language.
 Workspaces written for the Unity-era Lokate still load: `dynamicAnalyzer`, a
-table's `output` and `keyword` paths and any `final/` or `character-set/` files
-are ignored (a table's `output` still names its export, see below), and each
-ignored setting is reported as a `deprecated_setting` warning.
+table's `output` path and any `final/` or `character-set/` files are ignored (a
+table's `output` still names its export, see below, and its directory stays off
+limits to the GabKit output), and each ignored setting is reported as a
+`deprecated_setting` warning. A table's `keyword` path is still read: it marks a
+format table as a link source (see Normalized Link Manifests). `"gabkit": null`
+loads as no `gabkit` setting.
 
 ## Implemented Features
 
@@ -135,16 +138,32 @@ printed as it is. In `dynamic.json` such a parameter looks like:
 ```
 
 `sourceToken` is the value in the JSON file now (it is also the preview sample)
-and `dataType` follows that value: a whole number is `int`, another number
-`float`, then `bool` or `string`. The JSON file must still be a reference in
-`ref.json`. A reference used twice with the same format shares one index. All
-languages of a row must use the same JSON references (the source's set); a
-translation that drops or adds one is `gabkit_json_argument_mismatch`. A
-reference to null, an object, an array or a very large number is
+and `dataType` follows that value: a whole number is `int` (64-bit signed), another
+number `float`, then `bool` or `string`. A reference with a `:F`, `:P` or `:N`
+format is always `float` (so the accessor does not change when a value goes from
+1 to 1.5); `:D` and `:O` stay `int`. The JSON file must still be a reference in
+`ref.json`. A reference used twice with the same format shares one index. Every
+language of a row must use each JSON reference (with its format) as often as the
+source does: the arguments are compared as a multiset, so a translation that
+drops, adds or repeats one is `gabkit_json_argument_mismatch`. The same counting
+applies to icons and links (`gabkit_icon_mismatch`, `gabkit_link_mismatch`). A
+reference to null, an object, an array or a whole number outside the 64-bit signed
+range is
 `gabkit_json_argument_type`; a bad format, or a number format on a string, or
-`:D`/`:O` on a decimal is `gabkit_json_argument_spec`. CSV references
-(`{table#key}`) still resolve at export, and the preview shows the final text
-with the current JSON value formatted for the preview language.
+`:D`/`:O` on a decimal is `gabkit_json_argument_spec`. A reference whose
+path is not in the JSON file is `missing_json_path` (or `missing_json_file`), in
+the preview and at export. CSV references (`{table#key}`) still resolve at export,
+and the preview shows the final text with the current JSON value formatted for the
+preview language, rounded from the exact binary value as GabKit does (`1.005`
+with `F2` is `1.00`). A number with no format previews as GabKit prints it, so a
+JSON `1.0` shows `1`. In a format expression, a template placeholder that has a
+format (`{0:P}`) keeps it and applies it to the JSON reference that fills it.
+
+A dynamic row whose text uses an argument index that has no parameter (a literal
+`{0}` next to JSON references numbered from 1, say) is
+`gabkit_dynamic_parameter_gap`. Known limitation: `<uppercase>` or `<lowercase>`
+around a string JSON argument cannot change the runtime value, so it applies to
+the sample only.
 
 ### Number formats
 
@@ -153,25 +172,32 @@ Author placeholders take the same specifiers: `{10.0:F1}` exports as
 `F<d>` (fixed, d 0 to 6), `P` / `P<d>` (percent), `N` / `N<d>` (grouped),
 `D<w>` (zero padded integer, w 1 to 9) and `O<k>` (signed integer offset). A
 translation must keep the source's specifier for each argument
-(`gabkit_argument_spec_mismatch`), and a specifier needs a number sample
-(`gabkit_argument_spec_type`; `D` and `O` need a whole number).
+(`gabkit_argument_spec_mismatch`; the translation is still mapped to the source's
+index), and a specifier needs a number sample (`gabkit_argument_spec_type`; `D` and
+`O` need a whole number). The specifier grammar is GabKit's own, byte for byte
+(`F01`, `D03`, `O+2` and `O-0` are errors). An `F`, `P` or `N` argument is a
+`float` in `dynamic.json` even when its sample is a whole number.
 
 `languages.json` carries the symbols GabKit formats with, from a table built into
-the editor (looked up by the full language code, then its primary subtag):
+the editor (looked up by the exact lowercase language code):
 
 | Languages | decimal | group | percent |
 | --- | --- | --- | --- |
-| en, ja, ko, zh, th, hi, ms, es-MX | `.` | `,` | `{}%` |
+| en, ja, ko, zh, th, ms, es-MX | `.` | `,` | `{}%` |
 | vi, id, it, pt, nl | `,` | `.` | `{}%` |
 | de, da, es | `,` | `.` | `{}` NBSP `%` |
 | tr | `,` | `.` | `%{}` |
-| fr | `,` | U+202F | `{}` U+202F `%` |
+| fr | `,` | U+202F | `{}` NBSP `%` |
 | ru | `,` | NBSP | `{}` NBSP `%` |
 | pl | `,` | NBSP | `{}%` |
 
-Not modelled: the minimum grouping digits of es and pl (CLDR groups 4-digit
-numbers only from 5 digits), the Portugal variant of pt (it uses a space as the
-group separator), and de-CH. A language outside the table gets no `number`.
+A bare language (`fr`) and a listed region (`fr-FR`, `pt-BR`, `es-MX`) get their
+symbols. A region that is not listed (pt-PT, de-CH, fr-CA, es-AR, ...) gets no
+`number`, so GabKit uses its defaults rather than a guess. Hindi is not modelled
+either (its digit grouping is not every three digits). The minimum grouping digits
+of es, pl and pt-PT (CLDR groups 4-digit numbers only from 5 digits) are not
+modelled. The symbols follow the GabKit baker's rules: no digits or control
+characters, and `decimal` differs from `group`.
 The French narrow no-break space needs a font that has U+202F.
 
 ### Directory safety
@@ -223,8 +249,15 @@ reported once, without a language). Every `gabkit_*` code:
 | `gabkit_argument_spec` | error | a number specifier GabKit does not have, such as `{0:Q}` |
 | `gabkit_argument_spec_mismatch` | error | a translation writes another specifier than the source for the same argument |
 | `gabkit_argument_spec_type` | error | a number specifier on a string or bool sample, or `D`/`O` on a decimal |
-| `gabkit_json_argument_mismatch` | error | a translation uses other JSON references than the source |
-| `gabkit_json_argument_type` | error | a JSON reference to a null, object, array or oversized value |
+| `gabkit_json_argument_mismatch` | error | a translation uses a JSON reference (with its format) a different number of times than the source |
+| `gabkit_icon_mismatch`, `gabkit_link_mismatch` | error | a translation uses an icon or link a different number of times than the source |
+| `gabkit_duplicate_key` | error | the same key twice in one table; `loc-bake` rejects it and the second row is skipped |
+| `gabkit_dynamic_parameter_gap` | error | a dynamic row uses an argument index that has no parameter |
+| `gabkit_dynamic_skipped` | warning | a dynamic entry with errors is left out of `dynamic.json` (the rest of the file is still written) |
+| `missing_json_path`, `missing_json_file` | error | a JSON reference that does not resolve |
+| `link_source_without_export` | warning | a link source has no `export`, so no `.links.json` is written |
+| `invalid_link_export` | error | a link source's export is not a GabKit table name |
+| `gabkit_json_argument_type` | error | a JSON reference to a null, object, array or a whole number outside 64 bits |
 | `gabkit_json_argument_spec` | error | a JSON reference format that does not fit the value |
 | `gabkit_unescaped_character` | error | a `{name}` placeholder or a `<` that starts an unclosed tag; write `\{` or `\<` in the source |
 | `gabkit_invalid_tag` | error | a tag with a bad or missing value: color, size, name, sprite |
@@ -236,7 +269,7 @@ reported once, without a language). Every `gabkit_*` code:
 | `gabkit_dynamic_table_without_output` | error | a table with dynamic rows has no export |
 | `gabkit_dynamic_parameter_type` | error | a dynamic parameter has no int, float, bool or string type |
 | `gabkit_invalid_style_name` | error | a style name GabKit cannot use |
-| `gabkit_serialize`, `gabkit_dynamic_serialize` | error | a GabKit JSON file could not be serialised |
+| `gabkit_serialize` | error | a GabKit JSON file could not be serialised |
 | `gabkit_style_custom_markup` | warning | a style `start`/`end` that `styles.json` cannot carry |
 | `gabkit_style_invalid_color` | warning | a style color that is not `#RRGGBB(AA)` |
 | `gabkit_style_unsupported_property` | warning | a style property other than bold or italic |
@@ -276,7 +309,7 @@ Key_1,,Deal {10.0} damage in {3} times.,Gây {10.0} sát thương trong {3} lầ
 }
 ```
 
-Signed 32-bit whole samples are `int`, finite decimal or exponent samples `float`,
+Signed 64-bit whole samples are `int`, finite decimal or exponent samples `float`,
 case-insensitive `true`/`false` samples `bool`, and ordinary text `string`.
 Unsupported numeric-looking samples are `unknown` and an error
 (`gabkit_dynamic_parameter_type`). Repeated identical samples use one positional

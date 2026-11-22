@@ -25,14 +25,25 @@ with `"source": "json.file.path"`, `sourceToken` equal to the current JSON value
 
 #### Scenario: Translation drops a reference
 
-- **WHEN** a translation uses other JSON references than the source
+- **WHEN** a translation uses a JSON reference (with its format) a different number of times
+  than the source
 - **THEN** Validate reports `gabkit_json_argument_mismatch` for that language
+
+#### Scenario: Argument index without a parameter
+
+- **WHEN** a dynamic row uses `{0}` but its JSON references are numbered from 1
+- **THEN** Validate reports `gabkit_dynamic_parameter_gap`
 
 #### Scenario: Unusable value or format
 
-- **WHEN** a reference points to null, an object or an array, or a number format on a string,
-  or `:D`/`:O` on a decimal
+- **WHEN** a reference points to null, an object, an array or a whole number outside i64, or
+  has a number format on a string, or `:D`/`:O` on a decimal
 - **THEN** Validate reports `gabkit_json_argument_type` or `gabkit_json_argument_spec`
+
+#### Scenario: Missing path
+
+- **WHEN** a reference's path is not in its JSON file
+- **THEN** Validate reports `missing_json_path`
 
 #### Scenario: Preview
 
@@ -63,7 +74,7 @@ require a translation to keep the source's specifier for each argument.
 ### Requirement: Locales carry number symbols
 
 The system SHALL write `"number": {"decimal", "group", "percent"}` on each `languages.json`
-locale whose language is in the built-in table, looked up by full code then primary subtag,
+locale whose language is in the built-in table, looked up by its exact lowercase code,
 and SHALL omit `number` for other languages.
 
 #### Scenario: Known language

@@ -269,8 +269,8 @@ using uncommon project-specific metadata. Create or edit `loc.json` directly:
 
 The canonical object contains an optional `gabkit` object and a `tables` array.
 Legacy files containing only the table array still load without being
-rewritten. Unity-era settings (`dynamicAnalyzer`, per-table `dynamicAnalyzer`)
-are ignored and reported as `deprecated_setting` warnings.
+rewritten. The Unity-era `dynamicAnalyzer` setting
+is ignored and reported as `deprecated_setting` warnings.
 
 ### `loc.json` field reference
 
