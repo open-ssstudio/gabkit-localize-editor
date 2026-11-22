@@ -55,13 +55,17 @@ translator cannot blank a non-empty source on purpose; that needs a marker later
 ### A dedicated directory and list-driven cleanup
 
 The GabKit directory belongs to Lokate. `gabkit.output` is rejected when it is `resource`, under
-`.lokate/`, `character-set/` or `resource/`, or the parent directory of any workspace-owned file
+`.lokate/`, `character-set/` or `resource/`, has a symbolic link on its path, or is the parent directory of any workspace-owned file
 (table sources and outputs, resource tables, keyword sources, derived link manifests, `ref.json`
-JSON sources, the dynamic and link artifacts), so a GabKit file cannot land on one. Cleanup is driven
-by what Lokate wrote: before writing, the existing `languages.json` is read, and only if it has
-`version` and `tables`; `<T>.csv` and `<T>.links.json` are removed for a listed `T` that the new
-run does not produce, by exact name (a case-only rename on a case-insensitive filesystem is
-skipped when both names are one file). Symlinks are never followed and the directory is never
+JSON sources, the dynamic and link artifacts), so a GabKit file cannot land on one. As defence in depth, before each write the file's canonical
+path is compared with the canonical paths of the owned files (a symlinked file would otherwise lead
+there), and such a write is dropped with a `gabkit_output_invalid` warning. Cleanup is driven
+by what Lokate wrote: before writing, the existing `languages.json` is read, and trusted only if it
+has `version` and `"generator": "lokate"` (a hand-written file is not); `<T>.csv` and `<T>.links.json` are removed for a listed `T` that the new
+run does not produce, by exact name; `<T>.links.json` goes too for a listed `T` that stays but has
+no manifest this run (no link source, or skipped for errors). A listed name that equals a new table
+under `eq_ignore_ascii_case` is never removed, on any filesystem. `dynamic.json` is removed only
+when the previous file is marked; otherwise it is kept with a `gabkit_stale_kept` warning. Symlinks are never followed and the directory is never
 scanned, so an unlisted file survives. `languages.json` is read from the workspace even for
 `generate --check`, which reports the stale files in `stale_files` instead of removing them.
 Rejected: sweeping every `*.csv`, which deleted user files when the directory held sources.

@@ -38,7 +38,7 @@ pub struct GenerateResult {
     pub warnings: Vec<String>,
     /// GabKit files of tables that no longer exist, relative to the workspace. Generate removes
     /// them in place; into another destination it only reports them.
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub stale_files: Vec<String>,
 }
 

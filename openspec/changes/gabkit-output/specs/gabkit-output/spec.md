@@ -47,6 +47,16 @@ have nothing deleted from it.
 - **WHEN** `gabkit.output` is `final/gabkit`
 - **THEN** it is accepted
 
+#### Scenario: Symbolic link
+
+- **WHEN** `gabkit.output`, or any existing directory on its path, is a symbolic link (for example `gabkit` linked to `final`)
+- **THEN** Validate reports `gabkit_output_invalid` and no GabKit file is written
+
+#### Scenario: A file that resolves to an owned file
+
+- **WHEN** a GabKit file's real path, through a symlink, is a workspace-owned file
+- **THEN** that file is not written and Generate warns `gabkit_output_invalid`
+
 ### Requirement: Generate writes the GabKit files
 
 In GabKit mode the system SHALL write UTF-8 files without BOM and with LF line endings
@@ -57,7 +67,7 @@ source, and `styles.json`.
 #### Scenario: Languages
 
 - **WHEN** `language.json` lists `English(en)` then `Vietnamese (Vietnam)(vi-VN)`
-- **THEN** `languages.json` has `source` `en` and locales `en` and `vi-VN` with names
+- **THEN** `languages.json` has `"generator": "lokate"`, `source` `en` and locales `en` and `vi-VN` with names
   `English` and `Vietnamese (Vietnam)`, source first
 - **AND** it has `tables`, the sorted names of the table files written
 
@@ -94,15 +104,28 @@ source, and `styles.json`.
 
 #### Scenario: Renamed table
 
-- **WHEN** the previous `languages.json` in the GabKit directory lists table `T`, and this run does not produce `T`
+- **WHEN** the previous `languages.json` in the GabKit directory has `"generator": "lokate"` and lists table `T`, and this run does not produce `T`
 - **THEN** Generate removes `T.csv` and `T.links.json` from that directory
 - **AND** `generate --check` reports them as stale without removing them
 
+#### Scenario: Table that stops producing links
+
+- **WHEN** the previous marked `languages.json` lists `T`, `T` is still produced, and no `T.links.json` is produced (no link source, or the manifest was skipped for errors)
+- **THEN** Generate removes `T.links.json` and `generate --check` reports it as stale
+
 #### Scenario: Nothing else is removed
 
-- **WHEN** the directory holds a file that no previous `languages.json` lists, a symlink, a
-  subdirectory file, or a `languages.json` that is not GabKit's
+- **WHEN** the directory holds a file that no marked `languages.json` lists, a symlink, a
+  subdirectory file, a name that differs from a new table only in case, or a `languages.json`
+  without the Lokate marker
 - **THEN** Generate leaves it alone, and it never scans the directory for stale files
+
+#### Scenario: dynamic.json
+
+- **WHEN** no dynamic entries remain and the previous `languages.json` is marked
+- **THEN** Generate removes `dynamic.json`
+- **WHEN** that `languages.json` is missing or unmarked
+- **THEN** it keeps `dynamic.json` and warns `gabkit_stale_kept`
 
 ### Requirement: Cells are converted to GabKit rich text
 
@@ -223,5 +246,5 @@ The system SHALL give every GabKit diagnostic one of the documented codes.
 
 #### Scenario: Generate warnings
 
-- **WHEN** Generate skips `dynamic.json` because of dynamic errors, or removes a stale table file
-- **THEN** it reports the warning `gabkit_dynamic_skipped` or `gabkit_stale_removed`
+- **WHEN** Generate skips `dynamic.json` because of dynamic errors, removes a stale table file, or keeps an undescribed `dynamic.json`
+- **THEN** it reports the warning `gabkit_dynamic_skipped`, `gabkit_stale_removed` or `gabkit_stale_kept`

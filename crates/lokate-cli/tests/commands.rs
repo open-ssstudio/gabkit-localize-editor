@@ -77,6 +77,13 @@ fn validates_generates_and_checks_without_writes() {
     assert!(report["diagnostics"].is_array());
     let generated = run(root, &["generate"], 0);
     assert!(!generated["generated_files"].as_array().unwrap().is_empty());
+    // Outside GabKit mode the JSON has exactly the fields it always had.
+    assert_eq!(
+        generated.as_object().unwrap().keys().collect::<Vec<_>>(),
+        ["generated_files", "warnings"]
+    );
+    let checked = run(root, &["generate", "--check"], 0);
+    assert!(checked.get("stale_files").is_none());
     for file in generated["generated_files"].as_array().unwrap() {
         assert!(root.join(file["path"].as_str().unwrap()).is_file());
     }
@@ -787,5 +794,36 @@ fn generate_check_reports_stale_gabkit_table_files_and_generate_removes_them() {
         .any(|w| w == "gabkit_stale_removed: gabkit/UI.csv"));
     let after = run(root, &["generate", "--check"], 0);
     assert_eq!(after["current"], true);
-    assert_eq!(after["stale_files"], serde_json::json!([]));
+    assert!(after.get("stale_files").is_none());
+}
+
+#[test]
+fn generate_check_reports_a_stale_links_file() {
+    let temp = tempfile::tempdir().unwrap();
+    let root = temp.path();
+    copy_dir(
+        &Path::new(env!("CARGO_MANIFEST_DIR")).join("../../example/gabkit-demo"),
+        root,
+    );
+    run(root, &["generate"], 0);
+    let mut loc: Value = serde_json::from_slice(&fs::read(root.join("loc.json")).unwrap()).unwrap();
+    for table in loc["tables"].as_array_mut().unwrap() {
+        if table["key"] == "ItemLocalize" {
+            table.as_object_mut().unwrap().remove("linkSource");
+        }
+    }
+    fs::write(
+        root.join("loc.json"),
+        serde_json::to_vec_pretty(&loc).unwrap(),
+    )
+    .unwrap();
+    let drift = run(root, &["generate", "--check"], 1);
+    assert_eq!(
+        drift["stale_files"],
+        serde_json::json!(["gabkit/Item.links.json"])
+    );
+    assert!(root.join("gabkit/Item.links.json").exists());
+    run(root, &["generate"], 0);
+    assert!(!root.join("gabkit/Item.links.json").exists());
+    run(root, &["generate", "--check"], 0);
 }

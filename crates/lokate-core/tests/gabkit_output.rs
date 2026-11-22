@@ -495,7 +495,7 @@ fn only_exact_listed_names_are_removed_and_symlinks_are_not_followed() {
     // A languages.json from an earlier run, with names the new run does not write.
     fs::write(
         dir.join("languages.json"),
-        r#"{"version":1,"source":"en","locales":[],"tables":["Item","UI","Old","Link","../final/ItemLocalize","ui"]}"#,
+        r#"{"version":1,"generator":"lokate","source":"en","locales":[],"tables":["Item","UI","Old","Link","../final/ItemLocalize","ui"]}"#,
     )
     .unwrap();
     generate(temp.path(), false);
@@ -514,7 +514,9 @@ fn only_exact_listed_names_are_removed_and_symlinks_are_not_followed() {
         );
         assert_eq!(fs::read(temp.path().join("target.txt")).unwrap(), b"target");
     }
-    // The freshly written table is never the one removed for a case-only difference.
+    // A listed name that differs from a new table only in case is skipped on any filesystem, and
+    // the freshly written table is never the one removed.
+    assert!(dir.join("ui.csv").exists());
     assert!(dir.join("UI.csv").exists());
 }
 
@@ -624,4 +626,199 @@ fn dynamic_json_names_languages_by_code_and_styles_keep_alpha_and_em() {
         styles["styles"]["glow"],
         json!({ "color": "#ffd70080", "size": "1.5em" })
     );
+}
+
+fn unity_ui_output(root: &Path) {
+    // Unity's CSV of table ui is exactly where GabKit's UI.csv would go.
+    write_loc(root, |loc| {
+        loc["tables"][0]["output"] = json!("final/UI.csv");
+    });
+}
+
+fn assert_unity_ui_intact(root: &Path) {
+    let unity = fs::read_to_string(root.join("final/UI.csv")).unwrap();
+    assert!(unity.contains("<color="), "Unity CSV was replaced: {unity}");
+    assert!(
+        !unity.contains("<style="),
+        "Unity CSV holds GabKit text: {unity}"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn a_symlinked_output_directory_never_reaches_unity_outputs() {
+    use std::os::unix::fs::symlink;
+    // gabkit -> final, and a nested link: a/gabkit with a -> final.
+    for (output, link, target) in [("gabkit", "gabkit", "final"), ("a/gabkit", "a", "final")] {
+        let temp = workspace_copy("gabkit-demo", Some(output));
+        unity_ui_output(temp.path());
+        generate(temp.path(), true);
+        fs::remove_dir_all(temp.path().join(link)).ok();
+        symlink(temp.path().join(target), temp.path().join(link)).unwrap();
+        let found = errors(temp.path());
+        let invalid = found
+            .iter()
+            .find(|d| d.code == "gabkit_output_invalid")
+            .unwrap_or_else(|| panic!("{output}: {found:#?}"));
+        assert!(
+            invalid.message.contains("symbolic link"),
+            "{}",
+            invalid.message
+        );
+        assert!(generate_workspace(&Workspace::load(temp.path()).unwrap(), false).is_err());
+        generate(temp.path(), true);
+        assert_unity_ui_intact(temp.path());
+        assert!(!temp.path().join("final/languages.json").exists());
+        assert!(!temp.path().join("final/styles.json").exists());
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn a_symlinked_gabkit_file_cannot_overwrite_an_owned_file() {
+    use std::os::unix::fs::symlink;
+    let temp = workspace_copy("gabkit-demo", Some("gabkit"));
+    unity_ui_output(temp.path());
+    generate(temp.path(), true);
+    // gabkit/UI.csv is now a symlink to Unity's final/UI.csv.
+    fs::remove_file(temp.path().join("gabkit/UI.csv")).unwrap();
+    symlink("../final/UI.csv", temp.path().join("gabkit/UI.csv")).unwrap();
+    let before = fs::read(temp.path().join("final/UI.csv")).unwrap();
+    let workspace = Workspace::load(temp.path()).unwrap();
+    let result = generate_workspace(&workspace, true).unwrap();
+    assert!(
+        result
+            .warnings
+            .iter()
+            .any(|warning| warning.starts_with("gabkit_output_invalid: gabkit/UI.csv")),
+        "{:?}",
+        result.warnings
+    );
+    assert_unity_ui_intact(temp.path());
+    assert_eq!(fs::read(temp.path().join("final/UI.csv")).unwrap(), before);
+    // The other GabKit files are still written.
+    assert!(temp.path().join("gabkit/Item.csv").exists());
+}
+
+fn drop_link_source(root: &Path) {
+    write_loc(root, |loc| {
+        let tables = loc["tables"].as_array_mut().unwrap();
+        for table in tables {
+            if table["key"] == "ItemLocalize" {
+                table.as_object_mut().unwrap().remove("linkSource");
+            }
+        }
+    });
+}
+
+#[test]
+fn a_stale_links_file_goes_when_a_listed_table_stops_producing_links() {
+    let temp = workspace_copy("gabkit-demo", Some("gabkit"));
+    generate(temp.path(), false);
+    let links = temp.path().join("gabkit/Item.links.json");
+    assert!(links.exists());
+    fs::write(temp.path().join("gabkit/Other.links.json"), "{}").unwrap();
+    drop_link_source(temp.path());
+    let workspace = Workspace::load(temp.path()).unwrap();
+    let result = generate_workspace(&workspace, true).unwrap();
+    assert!(!links.exists());
+    assert!(temp.path().join("gabkit/Item.csv").exists());
+    assert!(
+        temp.path().join("gabkit/Other.links.json").exists(),
+        "unlisted"
+    );
+    assert!(result
+        .warnings
+        .iter()
+        .any(|warning| warning == "gabkit_stale_removed: gabkit/Item.links.json"));
+}
+
+#[test]
+fn a_links_file_is_stale_when_its_manifest_is_skipped_for_errors() {
+    let temp = workspace_copy("gabkit-demo", Some("gabkit"));
+    generate(temp.path(), false);
+    let links = temp.path().join("gabkit/Item.links.json");
+    assert!(links.exists());
+    // An unknown link target type makes the manifest invalid while the tables still generate.
+    write_loc(temp.path(), |loc| {
+        for table in loc["tables"].as_array_mut().unwrap() {
+            if table["key"] == "ItemLocalize" {
+                table["linkSource"]["type"] = json!("9bad type");
+            }
+        }
+    });
+    generate(temp.path(), true);
+    assert!(!links.exists());
+}
+
+#[test]
+fn only_a_lokate_marked_languages_file_is_trusted() {
+    // Without "generator": "lokate", nothing it lists is removed, even in a dedicated directory.
+    let temp = workspace_copy("gabkit-demo", Some("gabkit"));
+    generate(temp.path(), false);
+    let path = temp.path().join("gabkit/languages.json");
+    let mut value: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    value["tables"] = json!(["Item", "UI", "Old"]);
+    value.as_object_mut().unwrap().remove("generator");
+    fs::write(&path, serde_json::to_vec(&value).unwrap()).unwrap();
+    fs::write(temp.path().join("gabkit/Old.csv"), "hand made").unwrap();
+    fs::write(
+        temp.path().join("gabkit/Item.links.json"),
+        "hand made links",
+    )
+    .unwrap();
+    drop_link_source(temp.path());
+    generate(temp.path(), true);
+    assert!(temp.path().join("gabkit/Old.csv").exists());
+    assert!(temp.path().join("gabkit/Item.links.json").exists());
+    // A wrong marker is the same. A marked file is trusted.
+    let after: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    assert_eq!(after["generator"], "lokate");
+    let mut value = after;
+    value["tables"] = json!(["Item", "UI", "Old"]);
+    fs::write(&path, serde_json::to_vec(&value).unwrap()).unwrap();
+    generate(temp.path(), true);
+    assert!(!temp.path().join("gabkit/Old.csv").exists());
+}
+
+fn drop_dynamic_marking(root: &Path) {
+    let path = root.join("translator/UITranslator.csv");
+    let text = fs::read_to_string(&path).unwrap();
+    fs::write(&path, text.replace(",true\n", ",\n")).unwrap();
+}
+
+#[test]
+fn dynamic_json_is_removed_only_when_the_languages_file_is_lokates() {
+    let marked = workspace_copy("gabkit-demo", Some("gabkit"));
+    generate(marked.path(), false);
+    assert!(marked.path().join("gabkit/dynamic.json").exists());
+    drop_dynamic_marking(marked.path());
+    generate(marked.path(), false);
+    assert!(!marked.path().join("gabkit/dynamic.json").exists());
+
+    let unmarked = workspace_copy("gabkit-demo", Some("gabkit"));
+    generate(unmarked.path(), false);
+    let path = unmarked.path().join("gabkit/languages.json");
+    let mut value: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    value.as_object_mut().unwrap().remove("generator");
+    fs::write(&path, serde_json::to_vec(&value).unwrap()).unwrap();
+    drop_dynamic_marking(unmarked.path());
+    let result = generate_workspace(&Workspace::load(unmarked.path()).unwrap(), false).unwrap();
+    assert!(unmarked.path().join("gabkit/dynamic.json").exists());
+    assert!(
+        result
+            .warnings
+            .iter()
+            .any(|warning| warning.starts_with("gabkit_stale_kept: gabkit/dynamic.json")),
+        "{:?}",
+        result.warnings
+    );
+
+    // No languages.json at all: also kept.
+    let bare = workspace_copy("gabkit-demo", Some("gabkit"));
+    fs::create_dir_all(bare.path().join("gabkit")).unwrap();
+    fs::write(bare.path().join("gabkit/dynamic.json"), "{}").unwrap();
+    drop_dynamic_marking(bare.path());
+    generate(bare.path(), false);
+    assert!(bare.path().join("gabkit/dynamic.json").exists());
 }

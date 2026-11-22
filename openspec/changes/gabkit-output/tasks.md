@@ -26,6 +26,8 @@
 - [x] 4.3 Case mapping across tags, Turkish and Azeri `i`; whitespace-only cells; format-row issues once.
 - [x] 4.4 Clear error for a malformed `gabkit` value that leaves the typed `loc.json` parse in charge; `sourceLanguage` as language code; `\{0}` is an error.
 
+- [x] 4.5 Symlinked output rejected plus a per-file canonical guard; stale links files; `generator` marker; case-insensitive skip; `stale_files` only when not empty.
+
 ## 5. Documentation
 
 - [x] 5.1 Document the mode and every `gabkit_*` code in the README and usage guide.

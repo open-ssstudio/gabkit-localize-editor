@@ -396,11 +396,12 @@ fn check_outputs(workspace: &Workspace) -> Result<Outcome, String> {
                 .join("\n")
         )
     };
-    outcome(
-        json!({"generated_files": generated.generated_files, "warnings": generated.warnings, "differing_files": differing, "missing_files": missing, "stale_files": stale, "current": current}),
-        u8::from(!current),
-        summary,
-    )
+    let mut json = json!({"generated_files": generated.generated_files, "warnings": generated.warnings, "differing_files": differing, "missing_files": missing, "current": current});
+    if !stale.is_empty() {
+        // Only GabKit mode can have stale files; keep the other output as it was.
+        json["stale_files"] = json!(stale);
+    }
+    outcome(json, u8::from(!current), summary)
 }
 
 fn print_json(value: &Value) -> io::Result<()> {

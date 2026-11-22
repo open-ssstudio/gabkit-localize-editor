@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "generator": "lokate",
   "source": "en",
   "locales": [
     {

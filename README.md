@@ -255,8 +255,9 @@ byte-identical either way:
 `output` is a directory relative to the workspace root and defaults to
 `gabkit`. Generate then writes, as UTF-8 without BOM and with LF line endings:
 
-- `languages.json`: the locale list, source first, and `tables`, the sorted
-  names of the table files written beside it. The code is the trailing
+- `languages.json`: `"generator": "lokate"` (the marker that lets a later run trust the
+  file), the locale list, source first, and `tables`, the sorted names of the table files
+  written beside it. The code is the trailing
   `(code)` of the `language.json` entry and the name is the rest.
 - `<Table>.csv` for every table with an `output`; the table name is the Unity
   output stem without `Localize` (`final/UILocalize.csv` becomes `UI.csv`).
@@ -274,13 +275,19 @@ byte-identical either way:
 
 The GabKit directory is Lokate's: it must be dedicated to this output. Generate rejects
 (`gabkit_output_invalid`) `resource`, anything under `.lokate/`, `character-set/` or `resource/`,
-and any directory that holds a table source, a resource table, a Unity output, a link or
-dynamic file or a JSON source from `ref.json`; `final/gabkit` is fine, `final` is not.
-Generate deletes only what an earlier run wrote: `<T>.csv` and `<T>.links.json` for a table `T`
-that the previous `languages.json` in that directory lists and the new one does not. It never
-removes an unlisted file or a symlink and never scans the directory, so a renamed table leaves
-no stale file and a hand-made file beside the output is safe. `generate --check` reports such a
-listed-but-stale file as drift (`stale_files`) without deleting it.
+any directory that holds a table source, a resource table, a Unity output, a link or
+dynamic file or a JSON source from `ref.json`, and any output whose path has a symbolic link in it;
+`final/gabkit` is fine, `final` is not. Before each write it also checks that the real path of
+the file is not a workspace-owned file (a symlinked `gabkit/UI.csv` pointing at a Unity output is
+skipped with a `gabkit_output_invalid` warning).
+Generate deletes only what an earlier run wrote, found through the previous `languages.json`, and
+only when that file has `"generator": "lokate"`: `<T>.csv` and `<T>.links.json` for a table `T` it
+lists that this run no longer produces, and `<T>.links.json` for a listed table that stays but has
+no link manifest this run. It also removes `dynamic.json` only then; otherwise it keeps it and warns
+`gabkit_stale_kept`. It never removes an unlisted file or a symlink and never scans the directory, so
+a renamed table leaves no stale file and a hand-made file beside the output is safe. A name that
+differs from a new table only in case is left alone. `generate --check` reports such a listed
+stale file as drift (`stale_files`, present only when not empty) without deleting it.
 
 Cells use GabKit's strict rich-text grammar: `<b> <i> <style=name> <color=...>
 <size=N%|Nem> <icon=name/> <link=id> <fx=name> <nobr>`, `{0}` to `{9}`
@@ -321,8 +328,9 @@ has everywhere is reported once, without a language). Every `gabkit_*` code:
 | `gabkit_style_invalid_size` | warning | a style size that is not `N%` or `Nem` |
 
 Generate also reports the warnings `gabkit_dynamic_skipped` (dynamic errors
-blocked `dynamic.json`) and `gabkit_stale_removed` (a stale table file was
-removed). `generate --check` reports drift in the GabKit files too, and listed stale table files. A `gabkit` value in `loc.json` that is not an object with a
+blocked `dynamic.json`), `gabkit_stale_removed` (a stale table file was
+removed) and `gabkit_stale_kept` (a `dynamic.json` that no Lokate `languages.json` describes
+was kept). `generate --check` reports drift in the GabKit files too, and listed stale table files. A `gabkit` value in `loc.json` that is not an object with a
 string `output` fails to load with a message that names it.
 `example/gabkit-demo` covers styles, sprites, dynamic entries, links, missing
 translations and escapes, and its `gabkit/` folder is the golden output.
