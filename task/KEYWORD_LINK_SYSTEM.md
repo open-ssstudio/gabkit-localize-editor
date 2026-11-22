@@ -1,5 +1,10 @@
 # Keyword and Link System Design
 
+> **Superseded in part.** The `.link.json` companion and the `LokateLinks.g.cs` C# output
+> described here were removed with the Unity output. Generate now writes `<Table>.links.json`
+> into the GabKit output directory (the source table needs an `export`); discovery and
+> normalization below are unchanged. See the README, "GabKit Output".
+
 ## Purpose
 
 Lokate derives project-specific relationships from localization format rows.

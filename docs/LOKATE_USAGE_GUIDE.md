@@ -1,17 +1,17 @@
-# Lokate Usage Guide
+# GabKit Localize Editor Usage Guide
 
 ## 1. Purpose of This Guide
 
 This guide explains how to prepare a localization workspace, open it in
-Lokate, navigate the application, edit and validate localization data, and
+GabKit Localize Editor, navigate the application, edit and validate localization data, and
 generate the final files used by a project.
 
-For instructions on compiling Lokate itself, see the
-[Lokate System Guide](LOKATE_SYSTEM_GUIDE.md).
+For instructions on compiling GabKit Localize Editor itself, see the
+[GabKit Localize Editor System Guide](LOKATE_SYSTEM_GUIDE.md).
 
 ## 2. What You Need
 
-Before opening Lokate, prepare one workspace folder containing at least:
+Before opening GabKit Localize Editor, prepare one workspace folder containing at least:
 
 ```text
 my-game-localization/
@@ -31,13 +31,13 @@ my-game-localization/
 ├─ json/         Project data referenced by localization
 ├─ resource/     Automatically loaded resource CSV files
 ├─ sprites/      Sprite sheets and metadata
-├─ final/        Generated localization outputs
+├─ gabkit/       Generated GabKit files (name set by gabkit.output)
 └─ .lokate/      History, releases, settings, cache, and local metadata
 ```
 
-For the fastest first run, choose **Create starter workspace** on Lokate's
+For the fastest first run, choose **Create starter workspace** on GabKit Localize Editor's
 welcome screen, select a parent folder, and create the suggested Pocket Garden
-project. Lokate opens the result with one Vietnamese value selected for your
+project. The editor opens the result with one Vietnamese value selected for your
 first edit. You can still copy the repository's larger
 [`example/6p08`](../example/6p08) workspace when you need a production-sized
 reference.
@@ -58,7 +58,7 @@ pocket-garden-localization/
 │  └─ PlantsTranslator.csv
 ├─ json/
 │  └─ GardenConfig.json
-└─ final/
+└─ gabkit/        (written by Generate)
 ```
 
 It demonstrates English and Vietnamese translator columns, a `{plant}`
@@ -95,7 +95,7 @@ All paths in configuration files are relative to the workspace folder.
 ## 3. Complete Small Example
 
 The following files form a small but functional workspace with English and
-Vietnamese, generated item localization, a JSON reference, one style, and
+Vietnamese, an exported item table, a JSON reference, one style, and
 keyword-link output.
 
 ### Folder structure
@@ -113,10 +113,10 @@ my-game-localization/
 │  └─ ItemFormat.csv
 ├─ json/
 │  └─ ItemConst.json
-└─ final/
+└─ gabkit/
 ```
 
-The `final` folder may be empty before the first Generate action.
+The `gabkit` folder does not exist before the first Generate action.
 
 ## 4. Set Up Languages
 
@@ -220,24 +220,24 @@ editing files by hand:
 1. Open **Editor** or **Formats**, then open the table browser.
 2. Choose **New table** at the bottom of the browser.
 3. Select **Translation** or **Format**, enter the reference key, and review the
-   suggested source path. Turn on **Generated output** only when the table needs
-   an output path for the Generate workflow.
+   suggested source path. Turn on **GabKit export** only when the table needs
+   a GabKit table file; its name becomes `<name>.csv` in the output directory.
 4. Expand **Advanced** only when the table needs a generated style or normalized
    link metadata.
-5. Choose **Create table**. Lokate creates a new source CSV, appends its entry to
+5. Choose **Create table**. GabKit Localize Editor creates a new source CSV, appends its entry to
    `loc.json`, selects it in the matching view, and opens the first-row form.
 
 Translation tables start with `Key`, `Id`, and every workspace language.
-Format tables start with `Key` and `Format`. Lokate never overwrites an existing
-source CSV. When **Generated output** is enabled, its configured file is not
-created until **Generate** runs.
+Format tables start with `Key` and `Format`. GabKit Localize Editor never overwrites an existing
+source CSV. When **GabKit export** is enabled, the table file is not created
+until **Generate** runs.
 
 Manual configuration remains useful when reviewing changes in source control or
 using uncommon project-specific metadata. Create or edit `loc.json` directly:
 
 ```json
 {
-  "dynamicAnalyzer": "Game.LocalizationGenerator",
+  "gabkit": { "output": "gabkit" },
   "tables": [
     {
       "key": "item",
@@ -258,7 +258,7 @@ using uncommon project-specific metadata. Create or edit `loc.json` directly:
     {
       "key": "ItemLocalize",
       "path": "format/ItemFormat.csv",
-      "output": "final/ItemLocalize.csv",
+      "export": "Item",
       "linkSource": {
         "type": "item"
       }
@@ -267,11 +267,10 @@ using uncommon project-specific metadata. Create or edit `loc.json` directly:
 }
 ```
 
-The canonical object contains one workspace-wide `dynamicAnalyzer` and a
-`tables` array. The analyzer defaults to `Game.LocalizationGenerator` when the
-field is omitted. Legacy files containing only the table array still load and
-receive the same default without being rewritten. Per-table `dynamicAnalyzer`
-fields from older workspaces are ignored.
+The canonical object contains an optional `gabkit` object and a `tables` array.
+Legacy files containing only the table array still load without being
+rewritten. Unity-era settings (`dynamicAnalyzer`, per-table `dynamicAnalyzer`)
+are ignored and reported as `deprecated_setting` warnings.
 
 ### `loc.json` field reference
 
@@ -279,23 +278,20 @@ fields from older workspaces are ignored.
 | --- | --- | --- |
 | `key` | Yes | Case-insensitive alias used in references |
 | `path` | Yes | Input CSV path relative to the workspace |
-| `output` | No | Generated CSV path |
+| `export` | No | GabKit table name: Generate writes `<export>.csv` (letters, digits, `_`, `-`) |
+| `output` | No | Legacy Unity output path; ignored except that its file stem minus `Localize` names the export when `export` is absent |
 | `istranslator` | No | Set to `true` for translator CSV files |
 | `stylize` | No | Enables legacy stylized-reference behavior |
-| `style` | No | Applies a configured rich-text style during generation |
+| `style` | No | Applies a configured rich-text style to the table's cells |
 | `keyword` | No | Legacy linked-keyword CSV input |
 | `linkable` | No | Marks an alias as a normalized link target |
 | `linkSource` | No | Marks a format table as a normalized link source |
 
-The root `dynamicAnalyzer` field is optional and must be a non-empty safe
-analyzer assembly name without path separators. It controls the one dynamic
-artifact for the entire workspace.
-
-The root `gabkit` object is optional. `"gabkit": { "output": "gabkit" }` turns on
-GabKit output mode: Generate also writes GabKit rich-text tables, a dynamic
-schema, link manifests, `languages.json` and `styles.json` into that directory
-(default `gabkit`), and Validate checks every cell against GabKit's rich-text
-rules. The Unity outputs are unchanged. See "GabKit Output Mode" in the README.
+The root `gabkit` object is optional. `"gabkit": { "output": "gabkit" }` names the
+directory Generate writes the GabKit rich-text tables, `dynamic.json`, link
+manifests, `languages.json` and `styles.json` into (default `gabkit`), and
+Validate checks every cell against GabKit's rich-text rules. The directory must be
+dedicated to this output. See "GabKit Output" in the README.
 
 `linkable.type` is the project-defined target category. A resolved target always
 uses its CSV row `Key`; the `Id` column does not affect normalized links.
@@ -307,14 +303,14 @@ inspector, developers can edit Dynamic and Link target state for one row or a
 multi-selection; a dash means the selection contains mixed values. These
 properties save immediately and each multi-row change is one Undo action.
 
-`linkSource.type` is the project-defined source category. Lokate takes the first
+`linkSource.type` is the project-defined source category. GabKit Localize Editor takes the first
 contiguous ASCII number from each format-row key as the source ID. For example,
 `Item1001_name`, `Item1001_des`, and `Item1001-1_des` all contribute to source
 item `1001`. Old `idSource` and `idPattern` properties still parse as unknown
 JSON fields but are ignored and should be removed.
 
-If keyword links are not needed, remove `linkable` and `linkSource`. The final
-localization CSV still generates.
+If keyword links are not needed, remove `linkable` and `linkSource`. The
+table's GabKit CSV still generates.
 
 ## 8. Register JSON Files in `ref.json`
 
@@ -406,13 +402,13 @@ If the project does not use styles, create:
 ```
 
 Styles can also be viewed and edited from **Tools → Style data**. Style names
-live directly at the top level; Lokate does not use separate style themes. A
+live directly at the top level; GabKit Localize Editor does not use separate style themes. A
 legacy file with one wrapper object still loads, and saving it from Style data
 rewrites it in the flat format.
 
 ## 10. Optional Resource CSV Files
 
-Lokate automatically loads every `.csv` file directly under `resource/`.
+GabKit Localize Editor automatically loads every `.csv` file directly under `resource/`.
 The filename becomes the lowercase table key.
 
 For example, create `resource/Rarity.csv`:
@@ -429,7 +425,7 @@ Reference it as:
 [rarity#rare]
 ```
 
-The resource folder is optional. When it is absent, Lokate reports that no
+The resource folder is optional. When it is absent, GabKit Localize Editor reports that no
 automatic resource tables were loaded.
 
 ## 11. Optional Sprite Materials
@@ -446,11 +442,11 @@ sprites/
       └─ icon_keyword_spritesheet.png.meta
 ```
 
-Lokate supports TexturePacker `.tpsheet` metadata and sliced Unity
+GabKit Localize Editor supports TexturePacker `.tpsheet` metadata and sliced Unity
 `.png.meta` texture metadata (`spriteMode: 2`). The Unity sidecar uses the PNG
 with the same name, such as `icon.png.meta` with `icon.png`. Both metadata
 formats and their images can be organized at any directory depth beneath
-`sprites/`; Lokate preserves those workspace-relative paths in its catalog.
+`sprites/`; GabKit Localize Editor preserves those workspace-relative paths in its catalog.
 When both formats describe the same named sprite in the same image, the Unity
 rectangle is used; sprites present in only one format remain available. Unity
 single-sprite textures are not added to the sprite catalog.
@@ -464,7 +460,7 @@ example/6p05/sprites/
 If the project has no sprites, the rest of the localization workflow still
 works.
 
-## 12. Lokate Syntax Quick Reference
+## 12. GabKit Localize Editor Syntax Quick Reference
 
 | Syntax | Example | Result |
 | --- | --- | --- |
@@ -495,7 +491,7 @@ selected **Preview language**, including values loaded from JSON references.
 
 ## 13. Open a Workspace
 
-Start Lokate, then:
+Start GabKit Localize Editor, then:
 
 1. Select **Home**.
 2. Choose **Browse workspace**, or paste the workspace path into the path
@@ -584,7 +580,7 @@ removes it from the session filter. Choose **All strings** to clear the filter.
 When two or more strings are selected, **Translation details** becomes **Bulk
 actions**. Choose an AI model and one target language or **All target
 languages**, preview the representative effective context if needed, then
-generate drafts for the displayed target-cell count. Lokate opens **Review**
+generate drafts for the displayed target-cell count. GabKit Localize Editor opens **Review**
 with the new drafts selected; no draft changes the CSV files until it is kept
 there. Developers can also delete the selected strings after a count-specific
 confirmation. Successful deletions are grouped into one Undo action, and any
@@ -612,23 +608,23 @@ Translation and Formats include **Open CSV** in the table toolbar. It opens
 the active table's configured source CSV in your operating system's default
 CSV application; generated output files are never opened by this action.
 
-If the selected Lokate row has an unsaved key or value, choose whether to save
-it, discard it, or cancel before continuing. After the CSV opens, Lokate keeps
+If the selected GabKit Localize Editor row has an unsaved key or value, choose whether to save
+it, discard it, or cancel before continuing. After the CSV opens, GabKit Localize Editor keeps
 the workspace on its last loaded state and makes workspace-changing actions
 read-only. You can still navigate, search, preview, validate, and inspect
 references without loading intermediate CSV saves.
 
 When you have saved and closed the CSV:
 
-1. Return to Lokate.
+1. Return to GabKit Localize Editor.
 2. Choose **I closed it — Reload** in the top bar.
-3. Lokate reloads the workspace and restores the active table and row when
+3. GabKit Localize Editor reloads the workspace and restores the active table and row when
    they still exist.
 
 If reload reports malformed or missing CSV data, the previous workspace stays
 available read-only. Choose **Reopen CSV**, fix and close the file, then choose
 **Try reload**. Direct CSV changes appear in Changes as external edits and do
-not become Lokate undo entries.
+not become GabKit Localize Editor undo entries.
 
 ### References
 
@@ -656,7 +652,7 @@ Use it to:
 - Revert unsaved changes.
 - Save valid JSON with backups.
 
-Lokate disables Save while the JSON text is invalid.
+GabKit Localize Editor disables Save while the JSON text is invalid.
 
 ### Style data
 
@@ -755,7 +751,7 @@ For a new workspace:
 3. Translate the selected `ready_to_grow` Vietnamese value.
 4. Select **Validate** and confirm the intentional missing-translation warning is cleared.
 5. Open JSON and Style data to inspect the reference and flat style examples.
-6. Select **Generate** and check both CSV files under `final/`.
+6. Select **Generate** and check the table files under `gabkit/`.
 7. Replace the Pocket Garden rows with project data and add formats, resources, or sprites as needed.
 8. Initialize Changes/history if the project will track staleness.
 9. Publish a release baseline when the localization is ready.
@@ -774,63 +770,84 @@ For ongoing translation:
 6. Generate.
 7. Publish the next release.
 
-## 18. Final Output
+## 18. Generated Output
 
 For the small example, Generate writes:
 
 ```text
 workspace/
-├─ final/
-│  ├─ ItemLocalize.csv
-│  ├─ ItemLocalize.link.json
-│  └─ LokateLinks.g.cs
-└─ character-set/
-   ├─ en.txt
-   ├─ vi-VN.txt
-   └─ symbol.txt
+└─ gabkit/
+   ├─ languages.json
+   ├─ Item.csv
+   ├─ Item.links.json
+   ├─ dynamic.json
+   └─ styles.json
 ```
 
-### Generated localization CSV
+### Generated table CSV
 
-`final/ItemLocalize.csv` contains resolved output for every configured
-language. Conceptually:
+`gabkit/Item.csv` contains the resolved text of every configured language, with
+the language code as the column header. Conceptually:
 
 ```csv
-Key,English(en),Vietnamese (Vietnam)(vi-VN)
-Item1001_name,Iron Sword,Kiếm Sắt
-Item1001_des,Use Iron Sword to gain Burning.,Dùng Kiếm Sắt để nhận Thiêu Đốt.
-Item1002_name,Fire Shield,Khiên Lửa
-Item1002_des,Power: 20,Power: 20
+Key,en,vi-VN
+Item1001_name,<style=info>Iron Sword</style>,<style=info>Kiếm Sắt</style>
+Item1001_des,Deals {0} damage.,Deals {0} damage.
 ```
 
-The exact quoting and rich-text output depend on the project values and style
-configuration.
+Cells are GabKit rich text: `<style=name>` stays a style reference, sprites are
+`<icon=name/>`, and arguments are `{0}` to `{9}`. An empty cell is a missing
+translation; `\e` is an intentionally empty string.
 
-### Generated character sets
+### JSON references are runtime arguments
 
-`character-set/` contains one UTF-8 letter file per configured language plus a
-shared `symbol.txt`. Lokate uses the final parenthesized language code as the
-filename, so `English(en)` produces `en.txt` and
-`Vietnamese (Vietnam)(vi-VN)` produces `vi-VN.txt`.
+`[json.item_const.item_1001.Amount]` is not baked into the text. It becomes a
+runtime argument after the row's own placeholders (here `{0}`), so the game
+formats the value from its data when it runs. A format after the path maps one to
+one: `:P` percent, `:D3` three digits, `:O1` offset by one.
 
-Language files contain sorted unique Unicode letters and their combining marks
-from fully resolved generated localization values. `symbol.txt` always includes
-ASCII digits and printable ASCII punctuation, then adds numbers, separators,
-punctuation, symbols, emoji, and private-use glyphs discovered across every
-language. Rich-text tags, controls, format characters, and line breaks are
-excluded. Font-atlas tooling should combine the selected language file with
-`symbol.txt`.
+```csv
+Key,English(en)
+Item1001_crit,Crit chance [json.item_const.item_1001.Chance:P] for [json.item_const.item_1001.Amount:D3] hits.
+```
 
-### Generated dynamic localization schema
+exports as `Crit chance {0:P} for {1:D3} hits.` and the row appears in
+`dynamic.json` with the argument's source and type:
 
-Translator CSV rows with `Dynamic` set to `true` contribute to one workspace-level
-`final/LokateDynamic.[AnalyzerName].additionalfile`. With the default analyzer,
-the path is `final/LokateDynamic.Game.LocalizationGenerator.additionalfile`.
-Its payload is deterministic UTF-8 JSON and is replaced atomically during
-Generate. Marked rows without placeholders remain present with an empty
-`params` array. Removing the final marked key clears previously known dynamic
-artifacts. Lokate does not emit a generic duplicate or
-`LokateDynamic.schema.json`.
+```json
+{
+  "key": "Item1001_crit",
+  "value": "Crit chance {0:P} for {1:D3} hits.",
+  "params": [
+    { "index": 0, "sourceToken": "0.25", "dataType": "float", "source": "json.item_const.item_1001.Chance" },
+    { "index": 1, "sourceToken": "5", "dataType": "int", "source": "json.item_const.item_1001.Amount" }
+  ]
+}
+```
+
+`sourceToken` is the current value in the JSON file and the preview sample, and
+`dataType` follows it. The JSON file must stay registered in `ref.json`. The
+preview and the Strings editor show the final text with the current JSON value.
+Every language of a row must use the same JSON references as the source.
+
+### Number formats
+
+Your own placeholders take number formats too: `{12.34:F1}` exports as `{0:F1}`
+with `12.34` as its sample and mark the row dynamic when you set `Dynamic`. The
+formats are `F<d>`, `P`, `P<d>`, `N`, `N<d>`, `D<w>` and `O<k>`; a translation
+must keep the source's format for each argument. `languages.json` gives each
+language its decimal separator, group separator and percent pattern from a table
+built into the editor (a language outside the table gets none and GabKit uses its
+defaults). The preview does not apply a format to your own placeholders; it shows
+the sample you type.
+
+### Generated dynamic schema
+
+Translator CSV rows with `Dynamic` set to `true`, and every row that reads JSON
+data, contribute to one workspace-level `gabkit/dynamic.json`. Its payload is
+deterministic UTF-8 JSON and is replaced atomically during Generate. Marked rows
+without placeholders remain present with an empty `params` array. Removing the
+last dynamic row removes a `dynamic.json` this editor wrote earlier.
 
 For this source row:
 
@@ -839,18 +856,17 @@ Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),Dynamic
 Key_1,,Deal {10.0} damage in {3} times.,Gây {10.0} sát thương trong {3} lần.,true
 ```
 
-the aggregate contains:
+the schema contains:
 
 ```json
 {
   "schemaVersion": 1,
-  "sourceLanguage": "English(en)",
-  "unityAdditionalFile": "final/LokateDynamic.Game.LocalizationGenerator.additionalfile",
+  "sourceLanguage": "en",
   "tables": [
     {
       "key": "combat",
       "source": "translator/CombatTranslator.csv",
-      "output": "final/CombatLocalize.csv",
+      "output": "Combat.csv",
       "entries": [
         {
           "key": "Key_1",
@@ -866,61 +882,34 @@ the aggregate contains:
 }
 ```
 
-Type inference in schema version 1 is deliberately narrow:
+Type inference for your own placeholders is deliberately narrow:
 
 - Signed whole samples that fit a 32-bit integer become `int`.
 - Finite decimal or exponent samples that fit a 32-bit float become `float`.
 - `true` and `false`, in any letter case, become `bool`.
 - Ordinary textual samples become `string`.
-- Unsupported numeric-looking samples become `unknown` and produce a warning
-  without blocking output.
+- Unsupported numeric-looking samples become `unknown`, an error
+  (`gabkit_dynamic_parameter_type`).
 
 Malformed braces, missing source values, and cross-language placeholder
 mismatches are errors. Even forced generation does not publish a dynamic schema
-affected by these errors.
-
-For a normal MSBuild Roslyn generator, register the analyzer-specific file:
-
-```xml
-<ItemGroup>
-  <AdditionalFiles Include="final/LokateDynamic.Game.LocalizationGenerator.additionalfile" />
-</ItemGroup>
-```
-
-Unity does not preserve custom project-file items. Set the root
-`dynamicAnalyzer` to the exact analyzer assembly name; Lokate writes only the
-matching `final/LokateDynamic.[AnalyzerName].additionalfile`. The workspace
-must be under the Unity project's `Assets` folder for Unity to import it. The
-generator reads the JSON payload through
-`AdditionalTextsProvider`, which participates in incremental change detection;
-the content does not need to be C#.
+affected by these errors. A dynamic row needs a table with an `export` name.
 
 ### Generated link manifest
 
-`final/ItemLocalize.link.json` contains normalized links discovered in the
-format rows:
+`gabkit/Item.links.json` contains normalized links discovered in the format rows
+of the link source table `Item`:
 
 ```json
 {
   "version": 1,
   "entries": [
     {
-      "source": {
-        "type": "item",
-        "id": "1001"
-      },
-      "targets": [
-        {
-          "type": "keyword",
-          "id": "106"
-        }
-      ]
+      "source": { "type": "item", "id": "1001" },
+      "targets": [ { "type": "keyword", "id": "106" } ]
     },
     {
-      "source": {
-        "type": "item",
-        "id": "1002"
-      },
+      "source": { "type": "item", "id": "1002" },
       "targets": []
     }
   ]
@@ -929,27 +918,6 @@ format rows:
 
 The direct references from item `1001` back to item `1001` are exact
 self-links and are omitted. Keyword `106` remains as a target.
-
-### Generated C# link data
-
-`final/LokateLinks.g.cs` aggregates all valid link manifests. C# game code can
-query it without parsing JSON:
-
-```csharp
-using Lokate.Generated;
-
-ReadOnlySpan<int> keywords =
-    LokateLinks.GetKeywordTargets(LinkType.Item, 1001);
-```
-
-This returns target ID `106` for the example. A target type uses
-`ReadOnlySpan<int>` when it has no generated IDs or when all of its generated
-IDs fit a C# `int`; otherwise it uses `ReadOnlySpan<string>` and preserves the
-original keys. Regeneration can therefore change a numeric-only or empty
-accessor from strings to integers.
-
-The source ID must fit a C# `int`. A nonnumeric source remains in
-`.link.json` but is skipped from the C# file with a warning.
 
 ### Translator package output
 
@@ -962,9 +930,9 @@ manifest.json
 
 The package is for translation exchange, not game runtime input.
 
-### Lokate project metadata
+### GabKit Localize Editor project metadata
 
-As the tools are used, Lokate may create:
+As the tools are used, GabKit Localize Editor may create:
 
 ```text
 .lokate/
@@ -984,7 +952,7 @@ machine-local and should not be committed.
 Keep that policy beside the metadata by adding `.lokate/.gitignore`:
 
 ```gitignore
-# Ignore machine-local Lokate state.
+# Ignore machine-local GabKit Localize Editor state.
 lokate.db
 lokate.db-*
 cache/
@@ -1004,11 +972,11 @@ ai/local_settings.json
 ai/secrets.json
 ```
 
-Lokate checks this file when a workspace opens. If the file is missing,
+GabKit Localize Editor checks this file when a workspace opens. If the file is missing,
 incomplete, unreadable, or hides tracked project metadata, a persistent notice
 shows the corrective block. When the file is missing, select **OK** to create it
 with the displayed rules. If a file already exists but needs corrections, OK
-only dismisses the notice so Lokate never overwrites user-authored rules. A
+only dismisses the notice so GabKit Localize Editor never overwrites user-authored rules. A
 failed creation keeps the notice open and reports the error. Guidance returns
 the next time the workspace is explicitly opened until its rules are compliant.
 
@@ -1032,7 +1000,7 @@ paths, sprites, styles, and recent workspaces.
 
 ### Focus Rail navigation
 
-Lokate uses one left-side Focus Rail for the complete workflow:
+GabKit Localize Editor uses one left-side Focus Rail for the complete workflow:
 
 - **Overview** shows workspace readiness and the next recommended action.
 - **Translation** opens the string index and translation editor.
@@ -1048,7 +1016,7 @@ At desktop widths the rail shows icons and labels. It switches to an icon rail
 in smaller windows, and its manual collapsed state is remembered locally.
 The refresh button beside the workspace name reloads the selected table while
 you are in Translation or Formats. In every other view it reloads the complete
-workspace. Lokate asks before refresh would discard unsaved work, and the
+workspace. GabKit Localize Editor asks before refresh would discard unsaved work, and the
 control is unavailable while a CSV is open for external editing.
 
 Select **Table** in Translation to open the searchable table browser. Select
@@ -1066,7 +1034,7 @@ widths, and becomes a bottom sheet in narrow windows.
 - At narrow window sizes, the Focus Rail remains available as an icon rail,
   multi-pane tools reflow vertically, contextual detail becomes a bottom
   sheet, and dialogs fit within the available viewport.
-- Lokate follows the operating system's reduced-motion and increased-contrast
+- GabKit Localize Editor follows the operating system's reduced-motion and increased-contrast
   preferences. The Appearance settings continue to provide all supported dark
   and light themes.
 
@@ -1102,21 +1070,15 @@ Check:
 
 Use References and Issues to locate the failure.
 
-### Generate creates CSV but no `.link.json`
+### Generate creates CSV but no `.links.json`
 
 Check:
 
-- The format table has an `output`.
+- The format table has an `export` name.
 - It has a valid `linkSource`.
 - Link-producing format-row keys contain the intended numeric source ID.
 - Referenced target aliases have `linkable`.
 - No blocking link validation error exists.
-
-### The C# file does not contain one source
-
-The source ID probably cannot convert to a signed 32-bit integer. It remains
-available in `.link.json` but is intentionally skipped from
-`LokateLinks.g.cs`.
 
 ### A translation became stale
 
@@ -1131,8 +1093,8 @@ AI output is a draft until it is explicitly accepted.
 
 ## 21. Related Documentation
 
-- [Lokate System Guide](LOKATE_SYSTEM_GUIDE.md)
+- [System Guide](LOKATE_SYSTEM_GUIDE.md)
 - [Keyword and Link System Design](../task/KEYWORD_LINK_SYSTEM.md)
 - [AI Localization Workflow](../task/AI_LOCALIZATION_WORKFLOW.md)
-- [Example Workspace](../example/6p08)
+- [Example Workspace](../example/gabkit-demo)
 

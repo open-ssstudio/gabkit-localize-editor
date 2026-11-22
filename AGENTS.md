@@ -1,7 +1,9 @@
-# Agent Guide For Lokate
+# Agent Guide For GabKit Localize Editor
 
-This repository is a Rust workspace with a Tauri/Svelte desktop app for
-localization workflows. Agents should treat it as a product codebase with a
+This repository is the GabKit Localize Editor (crates `lokate-*`, binary
+`lokate`; the old names stay on purpose). It is a Rust workspace with a
+Tauri/Svelte desktop app for localization workflows whose only output is
+GabKit's `gabkit/` file set (no Unity, TMP or C# output). Agents should treat it as a product codebase with a
 spec-driven planning and coordination under `openspec/`.
 
 ## First Read

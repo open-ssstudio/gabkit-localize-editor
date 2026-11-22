@@ -77,3 +77,6 @@ Thumbs.db
 .impeccable/live/deferred-svelte-component-accepts.json
 .impeccable/live/*.png
 # impeccable-ignore-end
+
+# Local generated data (never committed)
+/artifacts/
