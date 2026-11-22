@@ -2,7 +2,7 @@ use crate::parser::{parse_text, Token};
 use crate::workspace::Workspace;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum TokenLocationKind {
@@ -270,8 +270,14 @@ pub fn analyze_text(text: &str) -> TokenAnalysis {
     }
 }
 
-pub fn placeholder_set_from_analysis(analysis: &TokenAnalysis) -> BTreeSet<String> {
-    analysis.placeholders.iter().cloned().collect()
+/// How many times each placeholder is used. GabKit compares translations with their source by
+/// count, so `{hp} and {hp}` is not `{hp}`.
+pub fn placeholder_counts_from_analysis(analysis: &TokenAnalysis) -> BTreeMap<String, usize> {
+    let mut counts = BTreeMap::new();
+    for placeholder in &analysis.placeholders {
+        *counts.entry(placeholder.clone()).or_default() += 1;
+    }
+    counts
 }
 
 fn text_hash(text: &str) -> String {

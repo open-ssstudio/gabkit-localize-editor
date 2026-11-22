@@ -301,7 +301,10 @@ pub fn analyze_value_references_from_analysis_with_tokens(
             }
             Token::StyleOpen { .. } => {}
             Token::FormatExpression {
-                format, raw, span, ..
+                format,
+                args,
+                raw,
+                span,
             } => {
                 edges.push(ReferenceEdge {
                     from: from.clone(),
@@ -313,6 +316,32 @@ pub fn analyze_value_references_from_analysis_with_tokens(
                     span: *span,
                     status: "ok".to_string(),
                 });
+                // The template and its arguments hold references of their own, and a broken one
+                // there breaks the text just the same.
+                for part in std::iter::once(format).chain(args.iter()) {
+                    if !contains_nested_syntax(part) {
+                        continue;
+                    }
+                    let nested_analysis = token_cache.analysis_for_text(part);
+                    let nested = analyze_value_references_from_analysis_with_tokens(
+                        workspace,
+                        table,
+                        key,
+                        language,
+                        &nested_analysis,
+                        token_cache,
+                    );
+                    edges.extend(
+                        nested
+                            .into_iter()
+                            .filter(|edge| matches!(edge.kind.as_str(), "csv" | "json"))
+                            .map(|mut edge| {
+                                // The nested text has its own offsets; point at the expression.
+                                edge.span = *span;
+                                edge
+                            }),
+                    );
+                }
             }
             Token::Placeholder { name, raw, span } => {
                 edges.push(ReferenceEdge {

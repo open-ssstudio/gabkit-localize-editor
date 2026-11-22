@@ -13,7 +13,6 @@ use crate::validation::validate_workspace_with_tokens;
 use crate::workspace::{Workspace, WorkspaceError};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::BTreeSet;
 use std::fs;
 use std::path::Path;
 
@@ -216,7 +215,6 @@ pub(crate) struct JsonArgument {
 pub(crate) struct JsonArguments {
     base: usize,
     pub args: Vec<JsonArgument>,
-    used: BTreeSet<usize>,
     /// Problems found while rendering, as `(code, message)`.
     pub issues: Vec<(&'static str, String)>,
 }
@@ -230,7 +228,7 @@ impl JsonArguments {
     }
 
     fn register(&mut self, source: String, spec: Option<String>, value: ArgValue) -> usize {
-        let index = match self
+        match self
             .args
             .iter()
             .position(|arg| arg.source == source && arg.spec == spec)
@@ -246,9 +244,7 @@ impl JsonArguments {
                 });
                 index
             }
-        };
-        self.used.insert(index);
-        index
+        }
     }
 
     fn issue(&mut self, code: &'static str, message: String) {
@@ -257,14 +253,9 @@ impl JsonArguments {
         }
     }
 
-    /// The argument indices used since the last call.
-    pub fn take_used(&mut self) -> BTreeSet<usize> {
-        std::mem::take(&mut self.used)
-    }
-
-    pub fn describe(&self, indices: &BTreeSet<usize>) -> String {
+    pub fn describe<'a>(&self, indices: impl IntoIterator<Item = &'a usize>) -> String {
         indices
-            .iter()
+            .into_iter()
             .filter_map(|index| self.args.iter().find(|arg| arg.index == *index))
             .map(|arg| match &arg.spec {
                 Some(spec) => format!("[{}:{spec}]", arg.source),
@@ -278,16 +269,23 @@ impl JsonArguments {
 pub const CODE_JSON_ARGUMENT_TYPE: &str = "gabkit_json_argument_type";
 pub const CODE_JSON_ARGUMENT_SPEC: &str = "gabkit_json_argument_spec";
 
-/// The value as a typed argument. Numbers are `i64` when they fit, else `f64`.
-fn argument_value(value: &Value) -> Option<ArgValue> {
+/// The value as a typed argument, or why it cannot be one. Numbers are `i64`, or `f64` for a
+/// decimal; a whole number outside `i64` has no GabKit type.
+fn argument_value(value: &Value) -> Result<ArgValue, &'static str> {
     match value {
-        Value::Bool(flag) => Some(ArgValue::Bool(*flag)),
-        Value::String(text) => Some(ArgValue::Text(text.clone())),
+        Value::Bool(flag) => Ok(ArgValue::Bool(*flag)),
+        Value::String(text) => Ok(ArgValue::Text(text.clone())),
+        Value::Number(number) if number.is_u64() && !number.is_i64() => {
+            Err("a whole number outside the 64-bit signed range")
+        }
         Value::Number(number) => number
             .as_i64()
             .map(ArgValue::Int)
-            .or_else(|| number.as_f64().map(ArgValue::Float)),
-        _ => None,
+            .or_else(|| number.as_f64().map(ArgValue::Float))
+            .ok_or("a number that is not finite"),
+        Value::Null => Err("null"),
+        Value::Array(_) => Err("an array"),
+        Value::Object(_) => Err("an object"),
     }
 }
 
@@ -305,6 +303,14 @@ fn render_json_reference(
         .get(file)
         .and_then(|value| json_path(value, path))
     else {
+        if let JsonMode::Arguments(arguments) = json {
+            let code = if workspace.json_sources.contains_key(file) {
+                "missing_json_path"
+            } else {
+                "missing_json_file"
+            };
+            arguments.issue(code, format!("Broken json reference {raw}"));
+        }
         return format!("<ERR_JSON#{raw}>");
     };
     match json {
@@ -315,12 +321,15 @@ fn render_json_reference(
         JsonMode::Arguments(arguments) => {
             let source = format!("json.{file}.{}", path.join("."));
             let fallback = json_to_string(value);
-            let Some(argument) = argument_value(value) else {
-                arguments.issue(
-                    CODE_JSON_ARGUMENT_TYPE,
-                    format!("{raw} is {}, not a number, bool or string, so it cannot be a runtime argument", json_kind(value)),
-                );
-                return fallback;
+            let argument = match argument_value(value) {
+                Ok(argument) => argument,
+                Err(why) => {
+                    arguments.issue(
+                        CODE_JSON_ARGUMENT_TYPE,
+                        format!("{raw} is {why}, not an int, float, bool or string, so it cannot be a runtime argument"),
+                    );
+                    return fallback;
+                }
             };
             let spec = match format.map(NumberSpec::parse) {
                 None => None,
@@ -371,26 +380,31 @@ fn json_kind(value: &Value) -> &'static str {
     }
 }
 
-/// A value for the preview: formatted with the specifier and the language's symbols, or as is
-/// when it cannot be.
+/// A value for the preview, printed the way the runtime prints the argument: a number with no
+/// format as GabKit does (`1.0` is `1`), a number with a format formatted with the language's
+/// symbols. Anything that cannot be formatted stays as it is.
 fn sample_text(value: &Value, format: Option<&str>, symbols: &NumberSymbols) -> String {
     let plain = json_to_string(value);
-    let Some(spec) = format.and_then(|format| NumberSpec::parse(format).ok()) else {
-        return plain;
+    let spec = match format.map(NumberSpec::parse) {
+        None => None,
+        Some(Ok(spec)) => Some(spec),
+        Some(Err(_)) => return plain,
     };
     let argument = match value {
-        Value::Number(_) | Value::String(_) => {
-            // A string that holds a number formats like the number, as it always did.
-            plain
-                .parse::<i64>()
-                .map(ArgValue::Int)
-                .or_else(|_| plain.parse::<f64>().map(ArgValue::Float))
-                .ok()
-        }
+        Value::Number(number) => number
+            .as_i64()
+            .map(ArgValue::Int)
+            .or_else(|| number.as_f64().map(ArgValue::Float)),
+        // A string that holds a number formats like the number, as it always did.
+        Value::String(_) if spec.is_some() => plain
+            .parse::<i64>()
+            .map(ArgValue::Int)
+            .or_else(|_| plain.parse::<f64>().map(ArgValue::Float))
+            .ok(),
         _ => None,
     };
     argument
-        .and_then(|argument| format_argument(&argument, Some(spec), symbols).ok())
+        .and_then(|argument| format_argument(&argument, spec, symbols).ok())
         .unwrap_or(plain)
 }
 
@@ -507,10 +521,33 @@ fn resolve_value_internal(
                         depth + 1,
                     )
                 };
-                let resolved_args = args
-                    .iter()
-                    .map(|arg| {
-                        resolve_value_internal(
+                // A template placeholder with a specifier (`{0:F1}`) formats its argument, so a JSON
+                // reference that is the whole argument takes it as its own format.
+                let hints = template_specs(&template, &source_template, args.len(), token_cache);
+                let mut resolved_args = Vec::with_capacity(args.len());
+                for (position, arg) in args.iter().enumerate() {
+                    let hint = hints.get(position).and_then(Option::as_deref);
+                    let analysis = token_cache.analysis_for_text(arg);
+                    let resolved = match (hint, analysis.tokens.as_slice()) {
+                        (
+                            Some(hint),
+                            [Token::JsonReference {
+                                file,
+                                path,
+                                format: None,
+                                raw,
+                                ..
+                            }],
+                        ) => render_json_reference(
+                            workspace,
+                            json,
+                            file,
+                            path,
+                            Some(hint),
+                            raw,
+                            language,
+                        ),
+                        _ => resolve_value_internal(
                             workspace,
                             token_cache,
                             resolving_table,
@@ -519,9 +556,10 @@ fn resolve_value_internal(
                             language,
                             json,
                             depth + 1,
-                        )
-                    })
-                    .collect::<Vec<_>>();
+                        ),
+                    };
+                    resolved_args.push(resolved);
+                }
                 output.push_str(&apply_format_args_with_source_template(
                     &template,
                     &source_template,
@@ -681,7 +719,11 @@ pub(crate) struct OwnPlaceholder {
 
 impl OwnPlaceholder {
     fn replacement(&self) -> String {
-        match &self.spec {
+        self.replacement_with(self.spec.as_deref())
+    }
+
+    fn replacement_with(&self, spec: Option<&str>) -> String {
+        match spec {
             Some(spec) => format!("{{{}:{spec}}}", self.index),
             None => format!("{{{}}}", self.index),
         }
@@ -696,21 +738,27 @@ pub(crate) struct PlaceholderMap {
 
 impl PlaceholderMap {
     /// Rewrites each placeholder of `value` to its indexed argument, in one pass so that a
-    /// placeholder named `{1}` that becomes `{0}` is never rewritten again.
+    /// placeholder named `{1}` that becomes `{0}` is never rewritten again. A translation that
+    /// writes another specifier for a source placeholder (`{12.5:F2}` for `{12.5:F1}`) is mapped
+    /// to the source's index and keeps its own specifier; validation reports the difference.
     pub fn compile(&self, value: &str, token_cache: &mut TextTokenCache) -> String {
         if self.placeholders.is_empty() {
             return value.to_string();
         }
         let mut output = String::with_capacity(value.len());
         for token in token_cache.analysis_for_text(value).tokens {
-            match &token {
-                Token::Placeholder { raw, .. } => {
-                    match self.placeholders.iter().find(|known| known.raw == *raw) {
-                        Some(known) => output.push_str(&known.replacement()),
-                        None => output.push_str(raw),
-                    }
-                }
-                other => output.push_str(other.raw()),
+            let Token::Placeholder { raw, name, .. } = &token else {
+                output.push_str(token.raw());
+                continue;
+            };
+            if let Some(known) = self.placeholders.iter().find(|known| known.raw == *raw) {
+                output.push_str(&known.replacement());
+                continue;
+            }
+            let (base, spec) = split_spec(name.trim());
+            match self.placeholders.iter().find(|known| known.token == base) {
+                Some(known) => output.push_str(&known.replacement_with(spec)),
+                None => output.push_str(raw),
             }
         }
         output
@@ -747,46 +795,97 @@ fn apply_format_args(template: &str, args: &[String]) -> String {
 }
 
 /// Substitutes the format arguments into `template` in one pass, so an argument that itself
-/// reads `{0}` (a runtime argument) is never substituted again.
+/// reads `{0}` (a runtime argument) is never substituted again. A placeholder is found by its
+/// name without the specifier (`{0:F1}` is argument 0); a bare runtime argument `{k}` that
+/// fills it takes the specifier (`{k:F1}`).
 fn apply_format_args_with_source_template(
     template: &str,
     source_template: &str,
     args: &[String],
     token_cache: &mut TextTokenCache,
 ) -> String {
-    let mut names = ordered_placeholder_names(source_template, token_cache);
-    for name in ordered_placeholder_names(template, token_cache) {
-        if !names.contains(&name) {
-            names.push(name);
-        }
-    }
+    let names = format_names(template, source_template, token_cache);
     let mut output = String::with_capacity(template.len());
     for token in token_cache.analysis_for_text(template).tokens {
         let Token::Placeholder { name, raw, .. } = &token else {
             output.push_str(token.raw());
             continue;
         };
-        let by_index = name.parse::<usize>().ok().and_then(|index| args.get(index));
-        let by_name = || {
-            names
-                .iter()
-                .position(|known| known == name)
-                .and_then(|position| args.get(position))
-        };
-        match by_index.or_else(by_name) {
-            Some(arg) => output.push_str(arg),
+        let (base, spec) = split_spec(name);
+        match template_argument(base, &names, args.len()).and_then(|position| args.get(position)) {
+            Some(arg) => match (spec, bare_slot_index(arg)) {
+                (Some(spec), Some(index)) => output.push_str(&format!("{{{index}:{spec}}}")),
+                _ => output.push_str(arg),
+            },
             None => output.push_str(raw),
         }
     }
     output
 }
 
+/// The digit of `{k}` when `text` is exactly that one runtime argument.
+fn bare_slot_index(text: &str) -> Option<char> {
+    match text.as_bytes() {
+        [b'{', digit, b'}'] if digit.is_ascii_digit() => Some(char::from(*digit)),
+        _ => None,
+    }
+}
+
+/// The argument a template placeholder (without its specifier) names: its own number, else its
+/// position among the template's named placeholders.
+fn template_argument(base: &str, names: &[String], arg_count: usize) -> Option<usize> {
+    base.parse::<usize>()
+        .ok()
+        .filter(|index| *index < arg_count)
+        .or_else(|| names.iter().position(|known| known == base))
+}
+
+/// The specifier each template placeholder puts on its argument, by argument position.
+fn template_specs(
+    template: &str,
+    source_template: &str,
+    arg_count: usize,
+    token_cache: &mut TextTokenCache,
+) -> Vec<Option<String>> {
+    let names = format_names(template, source_template, token_cache);
+    let mut specs = vec![None; arg_count];
+    for token in token_cache.analysis_for_text(template).tokens {
+        let Token::Placeholder { name, .. } = &token else {
+            continue;
+        };
+        let (base, spec) = split_spec(name);
+        let slot =
+            template_argument(base, &names, arg_count).and_then(|index| specs.get_mut(index));
+        if let (Some(slot), Some(spec)) = (slot, spec) {
+            slot.get_or_insert_with(|| spec.to_string());
+        }
+    }
+    specs
+}
+
+/// The named placeholders of a format template, in order: the source language's first.
+fn format_names(
+    template: &str,
+    source_template: &str,
+    token_cache: &mut TextTokenCache,
+) -> Vec<String> {
+    let mut names = ordered_placeholder_names(source_template, token_cache);
+    for name in ordered_placeholder_names(template, token_cache) {
+        if !names.contains(&name) {
+            names.push(name);
+        }
+    }
+    names
+}
+
+/// The placeholder names of a template without their specifiers, each once, in order.
 fn ordered_placeholder_names(template: &str, token_cache: &mut TextTokenCache) -> Vec<String> {
     let mut names = Vec::new();
     for token in token_cache.analysis_for_text(template).tokens {
         if let Token::Placeholder { name, .. } = token {
-            if !names.contains(&name) {
-                names.push(name);
+            let base = split_spec(&name).0.to_string();
+            if !names.contains(&base) {
+                names.push(base);
             }
         }
     }
@@ -1047,15 +1146,88 @@ mod tests {
             "English(en)",
             &mut arguments,
         );
-        assert_eq!(arguments.issues.len(), 4);
+        assert_eq!(arguments.issues.len(), 5);
         assert!(arguments
             .issues
             .iter()
             .any(|(code, _)| *code == CODE_JSON_ARGUMENT_TYPE));
+        assert!(arguments
+            .issues
+            .iter()
+            .any(|(code, message)| *code == "missing_json_path" && message.contains("data.gone")));
         // Only the plain string became an argument; a missing path stays an error marker.
         assert!(rendered.contains("{0}"));
         assert!(rendered.contains("<ERR_JSON#[json.data.gone]>"));
         assert_eq!(arguments.args.len(), 1);
+    }
+
+    #[test]
+    fn export_rejects_a_whole_number_outside_i64() {
+        let mut workspace = nested_json_key_workspace();
+        workspace.json_sources.insert(
+            "data".to_string(),
+            serde_json::json!({"huge": 18446744073709551615u64, "big": 9223372036854775807i64, "f": 1.0}),
+        );
+        let mut token_cache = TextTokenCache::new();
+        let mut arguments = JsonArguments::new(0);
+        resolve_value_exporting(
+            &workspace,
+            &mut token_cache,
+            "minionlocalize",
+            "[json.data.huge] [json.data.big] [json.data.f]",
+            "English(en)",
+            &mut arguments,
+        );
+        assert_eq!(arguments.issues.len(), 1);
+        assert_eq!(arguments.issues[0].0, CODE_JSON_ARGUMENT_TYPE);
+        assert!(arguments.issues[0].1.contains("64-bit"));
+        assert_eq!(arguments.args.len(), 2);
+    }
+
+    #[test]
+    fn a_template_placeholder_with_a_specifier_formats_its_argument() {
+        let mut workspace = nested_json_key_workspace();
+        workspace.json_sources.insert(
+            "data".to_string(),
+            serde_json::json!({"ratio": 0.256, "n": 5}),
+        );
+        let mut token_cache = TextTokenCache::new();
+        let input = "[:{1} then {0:P}::[json.data.ratio]::[json.data.n]:]";
+        // Preview: the value is formatted by the template's specifier.
+        let sample = resolve_value_with_tokens(
+            &workspace,
+            &mut token_cache,
+            "minionlocalize",
+            input,
+            "English(en)",
+        );
+        assert_eq!(sample, "5 then 25.6%");
+        // Export: the specifier lands on the argument.
+        let mut arguments = JsonArguments::new(0);
+        let rendered = resolve_value_exporting(
+            &workspace,
+            &mut token_cache,
+            "minionlocalize",
+            input,
+            "English(en)",
+            &mut arguments,
+        );
+        assert_eq!(rendered, "{1} then {0:P}");
+        assert_eq!(arguments.args[0].spec.as_deref(), Some("P"));
+        // A bare runtime argument takes the specifier too.
+        assert_eq!(apply_format_args("{0:F1}", &["{3}".to_string()]), "{3:F1}");
+    }
+
+    #[test]
+    fn a_translation_with_another_specifier_maps_to_the_sources_index() {
+        let mut token_cache = TextTokenCache::new();
+        let map = source_placeholder_map_with_tokens("Heal {12.5:F1} and {3}", &mut token_cache);
+        assert_eq!(
+            map.compile("Hồi {12.5:F2} và {3}", &mut token_cache),
+            "Hồi {0:F2} và {1}"
+        );
+        assert_eq!(map.compile("Hồi {12.5}", &mut token_cache), "Hồi {0}");
+        assert_eq!(map.compile("Hồi {9}", &mut token_cache), "Hồi {9}");
     }
 
     fn nested_json_key_workspace() -> Workspace {

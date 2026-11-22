@@ -5,7 +5,7 @@ use crate::link_manifest::build_link_manifest_report;
 use crate::references::{build_reference_report_with_tokens, ReferenceReport};
 use crate::sprites::load_sprite_catalog;
 use crate::token_cache::{
-    placeholder_set_from_analysis, TextTokenCache, TokenAnalysis, TokenLocation,
+    placeholder_counts_from_analysis, TextTokenCache, TokenAnalysis, TokenLocation,
 };
 use crate::workspace::Workspace;
 use serde::{Deserialize, Serialize};
@@ -235,7 +235,7 @@ fn validate_placeholders(
                 &TokenLocation::language(&table.key, &entry.key, &workspace.source_language),
                 source,
             );
-            let source_set = placeholder_set_from_analysis(&source_analysis);
+            let source_counts = placeholder_counts_from_analysis(&source_analysis);
             for language in &workspace.languages {
                 if language == &workspace.source_language {
                     continue;
@@ -254,30 +254,45 @@ fn validate_placeholders(
                     &TokenLocation::language(&table.key, &entry.key, language),
                     target,
                 );
-                let target_set = placeholder_set_from_analysis(&target_analysis);
-                let mut missing_set = source_set
-                    .difference(&target_set)
-                    .cloned()
-                    .collect::<Vec<_>>();
-                let mut extra_set = target_set
-                    .difference(&source_set)
-                    .cloned()
-                    .collect::<Vec<_>>();
+                let target_counts = placeholder_counts_from_analysis(&target_analysis);
+                // A translation uses each placeholder as often as the source does.
+                let mut missing_set = Vec::<(String, usize, usize)>::new();
+                let mut extra_set = Vec::<(String, usize, usize)>::new();
+                let names = source_counts
+                    .keys()
+                    .chain(target_counts.keys())
+                    .collect::<BTreeSet<_>>();
+                for name in names {
+                    let wanted = source_counts.get(name).copied().unwrap_or(0);
+                    let found = target_counts.get(name).copied().unwrap_or(0);
+                    match found.cmp(&wanted) {
+                        std::cmp::Ordering::Less => missing_set.push((name.clone(), wanted, found)),
+                        std::cmp::Ordering::Greater => {
+                            extra_set.push((name.clone(), wanted, found))
+                        }
+                        std::cmp::Ordering::Equal => {}
+                    }
+                }
                 // A translation keeps the source's number format per argument: the same sample
                 // with another specifier is one mistake, not a missing and an extra placeholder.
                 for missing in std::mem::take(&mut missing_set) {
-                    let base = crate::number_format::split_spec(&missing).0;
-                    match extra_set
-                        .iter()
-                        .position(|extra| crate::number_format::split_spec(extra).0 == base)
-                    {
+                    let base = crate::number_format::split_spec(&missing.0).0;
+                    let pair = (missing.2 == 0)
+                        .then(|| {
+                            extra_set.iter().position(|extra| {
+                                extra.1 == 0 && crate::number_format::split_spec(&extra.0).0 == base
+                            })
+                        })
+                        .flatten();
+                    match pair {
                         Some(position) => {
-                            let extra = extra_set.remove(position);
+                            let extra = extra_set.remove(position).0;
                             report.push(
                                 Diagnostic::error(
                                     "gabkit_argument_spec_mismatch",
                                     format!(
-                                        "Translation writes {{{extra}}} but the source has {{{missing}}}; keep the source's number format."
+                                        "Translation writes {{{extra}}} but the source has {{{}}}; keep the source's number format.",
+                                        missing.0
                                     ),
                                 )
                                 .at_entry(&table.key, &entry.key, Some(language)),
@@ -286,29 +301,36 @@ fn validate_placeholders(
                         None => missing_set.push(missing),
                     }
                 }
-                for missing in &missing_set {
-                    report.push(
-                        Diagnostic::error(
-                            "missing_placeholder",
-                            format!("Translation is missing required placeholder {{{missing}}}"),
-                        )
-                        .at_entry(&table.key, &entry.key, Some(language)),
-                    );
-                }
-                for extra in &extra_set {
-                    let diagnostic = if dynamic_entries
-                        .contains(&(table.key.as_str(), entry.key.as_str()))
-                    {
-                        Diagnostic::error(
-                            "extra_placeholder",
-                            format!("Translation contains placeholder {{{extra}}} not present in source"),
-                        )
+                for (missing, wanted, found) in &missing_set {
+                    let message = if *found == 0 {
+                        format!("Translation is missing required placeholder {{{missing}}}")
                     } else {
-                        Diagnostic::warning(
-                            "extra_placeholder",
-                            format!("Translation contains placeholder {{{extra}}} not present in source"),
+                        format!(
+                            "Translation uses placeholder {{{missing}}} {found} time(s), but the source uses it {wanted}"
                         )
                     };
+                    report.push(Diagnostic::error("missing_placeholder", message).at_entry(
+                        &table.key,
+                        &entry.key,
+                        Some(language),
+                    ));
+                }
+                for (extra, wanted, found) in &extra_set {
+                    let message = if *wanted == 0 {
+                        format!(
+                            "Translation contains placeholder {{{extra}}} not present in source"
+                        )
+                    } else {
+                        format!(
+                            "Translation uses placeholder {{{extra}}} {found} time(s), but the source uses it {wanted}"
+                        )
+                    };
+                    let diagnostic =
+                        if dynamic_entries.contains(&(table.key.as_str(), entry.key.as_str())) {
+                            Diagnostic::error("extra_placeholder", message)
+                        } else {
+                            Diagnostic::warning("extra_placeholder", message)
+                        };
                     report.push(diagnostic.at_entry(&table.key, &entry.key, Some(language)));
                 }
             }

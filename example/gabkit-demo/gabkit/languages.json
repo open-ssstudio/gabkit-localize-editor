@@ -27,7 +27,7 @@
       "number": {
         "decimal": ",",
         "group": " ",
-        "percent": "{} %"
+        "percent": "{} %"
       }
     }
   ],

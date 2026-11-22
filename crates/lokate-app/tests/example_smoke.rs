@@ -29,12 +29,31 @@ fn shared_desktop_operations_smoke_example_workspace() {
 
     open_workspace(&session, path.clone()).unwrap();
     let report = validate_workspace(&session, path.clone()).unwrap();
-    // The sample's text was written for another renderer; only GabKit's own checks object.
-    assert!(report
-        .diagnostics
-        .iter()
-        .filter(|diagnostic| diagnostic.severity == lokate_core::Severity::Error)
-        .all(|diagnostic| diagnostic.code.starts_with("gabkit_")));
+    // The sample's text was written for another renderer, so it has known errors. Pin every code
+    // and count: a new or vanished error is a behaviour change to review.
+    let mut errors = std::collections::BTreeMap::<&str, usize>::new();
+    for diagnostic in &report.diagnostics {
+        if diagnostic.severity == lokate_core::Severity::Error {
+            *errors.entry(diagnostic.code.as_str()).or_default() += 1;
+        }
+    }
+    let expected = std::collections::BTreeMap::from([
+        // Rows `loc-bake` rejects: the same key twice in a table (Intent, Spell x2).
+        ("gabkit_duplicate_key", 3),
+        // Item1179 (x2 rows, 5 languages) uses an argument the source does not.
+        ("gabkit_json_argument_mismatch", 10),
+        // Curse2041, Perk1049 and Perk1072 lose an icon in zh-Hans and zh-Hant.
+        ("gabkit_icon_mismatch", 6),
+        // Translator rows written for another renderer: `{name}` slots and stray tags.
+        ("gabkit_invalid_tag", 24),
+        ("gabkit_unbalanced_tag", 14),
+        ("gabkit_unsupported_tag", 18),
+        ("gabkit_unescaped_character", 10),
+        // References the sample's JSON and tables do not hold.
+        ("missing_json_path", 34),
+        ("missing_key", 2),
+    ]);
+    assert_eq!(errors, expected);
 
     let original = serde_json::to_value(
         get_row(

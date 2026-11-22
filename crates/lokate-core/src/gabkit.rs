@@ -11,7 +11,8 @@ use crate::dynamic_schema::{
     DynamicLocalizationSchema, DynamicParameterSchema, DynamicTableSchema, DYNAMIC_SCHEMA_VERSION,
 };
 use crate::gabkit_text::{
-    check_gkrt, is_valid_name, is_valid_size, normalize_color, tmp_to_gkrt, GkrtIssue,
+    argument_slots, check_gkrt, is_valid_name, is_valid_size, markup_tokens, normalize_color,
+    tmp_to_gkrt, GkrtIssue, MarkupTokens,
 };
 use crate::generation::{
     resolve_value_exporting, resolve_value_with_tokens, snapshot_file,
@@ -55,8 +56,8 @@ pub struct GabkitFile {
 pub struct GabkitOutput {
     pub files: Vec<GabkitFile>,
     pub diagnostics: Vec<Diagnostic>,
-    /// `(table key, entry key)` of every dynamic entry, for the "skip on errors" rule.
-    pub dynamic_entries: BTreeSet<(String, String)>,
+    /// The `dynamic.json` content. Generate drops the entries that have validation errors.
+    pub(crate) dynamic: Option<DynamicLocalizationSchema>,
     /// The validated output directory; None when `gabkit.output` is rejected.
     pub(crate) dir: Option<String>,
     /// The table names in this run's `languages.json`.
@@ -189,19 +190,96 @@ fn json_bytes<T: Serialize>(value: &T) -> Result<Vec<u8>, serde_json::Error> {
     Ok(bytes)
 }
 
-/// True when an error diagnostic belongs to one of the `(table, key)` dynamic entries.
-pub(crate) fn dynamic_entries_have_errors(
-    validation_report: &DiagnosticReport,
-    dynamic_entries: &BTreeSet<(String, String)>,
-) -> bool {
+/// True when an error diagnostic belongs to the dynamic entry `(table, key)`.
+fn entry_has_errors(validation_report: &DiagnosticReport, table: &str, key: &str) -> bool {
     validation_report.diagnostics.iter().any(|diagnostic| {
         diagnostic.severity == crate::diagnostics::Severity::Error
-            && diagnostic.table.as_ref().is_some_and(|table| {
-                diagnostic.key.as_ref().is_some_and(|key| {
-                    dynamic_entries.contains(&(table.to_ascii_lowercase(), key.clone()))
-                })
-            })
+            && diagnostic.key.as_deref() == Some(key)
+            && diagnostic
+                .table
+                .as_ref()
+                .is_some_and(|name| name.eq_ignore_ascii_case(table))
     })
+}
+
+/// Says how a translation's icon or link counts differ from the source's.
+fn describe_name_difference(
+    source: &BTreeMap<String, usize>,
+    target: &BTreeMap<String, usize>,
+) -> String {
+    let names = source.keys().chain(target.keys()).collect::<BTreeSet<_>>();
+    let (mut missing, mut added, mut changed) = (Vec::new(), Vec::new(), Vec::new());
+    for name in names {
+        match (source.get(name), target.get(name)) {
+            (Some(wanted), Some(found)) if wanted != found => {
+                changed.push(format!("{name} {found} time(s), the source {wanted}"));
+            }
+            (Some(_), None) => missing.push(name.as_str()),
+            (None, Some(_)) => added.push(name.as_str()),
+            _ => {}
+        }
+    }
+    let mut parts = Vec::new();
+    if !missing.is_empty() {
+        parts.push(format!("is missing {}", missing.join(", ")));
+    }
+    if !added.is_empty() {
+        parts.push(format!(
+            "adds {}, which the source does not use",
+            added.join(", ")
+        ));
+    }
+    if !changed.is_empty() {
+        parts.push(format!("uses {}", changed.join("; ")));
+    }
+    parts.join(" and ")
+}
+
+/// How many times each JSON argument of `arguments` appears in the finished `text`.
+fn json_argument_counts(text: &str, arguments: &JsonArguments) -> BTreeMap<usize, usize> {
+    let mut counts = BTreeMap::new();
+    for (index, _) in argument_slots(text) {
+        if arguments.args.iter().any(|arg| arg.index == index) {
+            *counts.entry(index).or_default() += 1;
+        }
+    }
+    counts
+}
+
+/// Says how a translation's JSON argument counts differ from the source's.
+fn describe_count_difference(
+    arguments: &JsonArguments,
+    source: &BTreeMap<usize, usize>,
+    target: &BTreeMap<usize, usize>,
+) -> String {
+    let indices = source.keys().chain(target.keys()).collect::<BTreeSet<_>>();
+    let (mut missing, mut added, mut changed) = (Vec::new(), Vec::new(), Vec::new());
+    for index in indices {
+        let (wanted, found) = (source.get(index).copied(), target.get(index).copied());
+        let name = arguments.describe([index]);
+        match (wanted, found) {
+            (Some(wanted), Some(found)) if wanted != found => {
+                changed.push(format!("{name} {found} time(s), the source {wanted}"));
+            }
+            (Some(_), None) => missing.push(name),
+            (None, Some(_)) => added.push(name),
+            _ => {}
+        }
+    }
+    let mut parts = Vec::new();
+    if !missing.is_empty() {
+        parts.push(format!("is missing {}", missing.join(", ")));
+    }
+    if !added.is_empty() {
+        parts.push(format!(
+            "adds {}, which the source does not use",
+            added.join(", ")
+        ));
+    }
+    if !changed.is_empty() {
+        parts.push(format!("uses {}", changed.join("; ")));
+    }
+    parts.join(" and ")
 }
 
 /// The highest `{n}` or `{n:SPEC}` argument in `text`, skipping escapes.
@@ -225,7 +303,17 @@ fn highest_argument(text: &str) -> Option<usize> {
     highest
 }
 
-fn data_type_of(value: &ArgValue) -> DynamicDataType {
+/// The type of a runtime argument. A decimal-formatting specifier (`F`, `P`, `N`) makes it a float
+/// whatever the value is, so the accessor the game binds does not change when a value goes from
+/// 1 to 1.5; `D` and `O` stay integers.
+fn data_type_of(value: &ArgValue, spec: Option<&str>) -> DynamicDataType {
+    if let Some(NumberSpec::Fixed(_) | NumberSpec::Percent(_) | NumberSpec::Grouped(_)) =
+        spec.and_then(|spec| NumberSpec::parse(spec).ok())
+    {
+        if value.is_number() {
+            return DynamicDataType::Float;
+        }
+    }
     match value {
         ArgValue::Int(_) => DynamicDataType::Int,
         ArgValue::Float(_) => DynamicDataType::Float,
@@ -368,10 +456,25 @@ pub fn build_gabkit_output(
         header.extend(locales.iter().map(|(code, _)| code.clone()));
         writer.write_record(&header).expect("write to memory");
         let mut dynamic_entries = Vec::<DynamicEntrySchema>::new();
+        let mut seen_keys = BTreeSet::new();
         for key in &table.order {
             let Some(entry) = table.entries.get(key) else {
                 continue;
             };
+            if !seen_keys.insert(key.as_str()) {
+                // The baker rejects a key twice in one table; the loaded row is the last one.
+                out.diagnostics.push(
+                    Diagnostic::error(
+                        "gabkit_duplicate_key",
+                        format!(
+                            "Key {key} appears more than once in {}; GabKit needs unique keys per table.",
+                            table.key
+                        ),
+                    )
+                    .at_entry(&table.key, key, None),
+                );
+                continue;
+            }
             let source = entry
                 .values
                 .get(&workspace.source_language)
@@ -398,7 +501,8 @@ pub fn build_gabkit_output(
                 highest_argument(&sample).map_or(0, |highest| highest + 1)
             };
             let mut arguments = JsonArguments::new(base);
-            let mut source_used = BTreeSet::new();
+            let mut source_counts = BTreeMap::new();
+            let mut source_markup = MarkupTokens::default();
             let mut texts = Vec::with_capacity(workspace.languages.len());
             let mut cell_issues = Vec::new();
             for (index, language) in workspace.languages.iter().enumerate() {
@@ -418,39 +522,59 @@ pub fn build_gabkit_output(
                     language,
                     &mut arguments,
                 );
-                let used = arguments.take_used();
+                let mut conversion = tmp_to_gkrt(&resolved, &known_style, &locales[index].0);
+                if conversion.issues.is_empty() {
+                    if let Err(issue) = check_gkrt(&conversion.text) {
+                        conversion.issues.push(issue);
+                    }
+                }
+                // GabKit compares every translation with the source argument by argument, with
+                // counts: each JSON reference must appear as often as it does in the source.
+                let counts = json_argument_counts(&conversion.text, &arguments);
                 if index == 0 {
-                    source_used = used;
-                } else if !blank && used != source_used {
-                    let (missing, extra): (BTreeSet<usize>, BTreeSet<usize>) = (
-                        source_used.difference(&used).copied().collect(),
-                        used.difference(&source_used).copied().collect(),
-                    );
-                    let mut parts = Vec::new();
-                    if !missing.is_empty() {
-                        parts.push(format!("is missing {}", arguments.describe(&missing)));
-                    }
-                    if !extra.is_empty() {
-                        parts.push(format!(
-                            "adds {}, which the source does not use",
-                            arguments.describe(&extra)
-                        ));
-                    }
+                    source_counts = counts;
+                } else if !blank && counts != source_counts {
                     cell_issues.push((
                         index,
                         GkrtIssue {
                             code: "gabkit_json_argument_mismatch",
                             message: format!(
-                                "The translation must use the same JSON references as the source, but it {}",
-                                parts.join(" and ")
+                                "The translation must use the same JSON references as the source, as often, but it {}",
+                                describe_count_difference(&arguments, &source_counts, &counts)
                             ),
                         },
                     ));
                 }
-                let mut conversion = tmp_to_gkrt(&resolved, &known_style, &locales[index].0);
-                if conversion.issues.is_empty() {
-                    if let Err(issue) = check_gkrt(&conversion.text) {
-                        conversion.issues.push(issue);
+                let markup = markup_tokens(&conversion.text);
+                if index == 0 {
+                    source_markup = markup;
+                } else if !blank {
+                    for (code, what, wanted, found) in [
+                        (
+                            "gabkit_icon_mismatch",
+                            "icons",
+                            &source_markup.icons,
+                            &markup.icons,
+                        ),
+                        (
+                            "gabkit_link_mismatch",
+                            "links",
+                            &source_markup.links,
+                            &markup.links,
+                        ),
+                    ] {
+                        if wanted != found {
+                            cell_issues.push((
+                                index,
+                                GkrtIssue {
+                                    code,
+                                    message: format!(
+                                        "The translation must use the same {what} as the source, as often, but it {}",
+                                        describe_name_difference(wanted, found)
+                                    ),
+                                },
+                            ));
+                        }
                     }
                 }
                 cell_issues.extend(conversion.issues.into_iter().map(|issue| (index, issue)));
@@ -482,14 +606,23 @@ pub fn build_gabkit_output(
                     }
                 }
                 for (issue, languages) in grouped {
-                    let language = (languages.len() < workspace.languages.len())
-                        .then(|| &workspace.languages[*languages.first().expect("non-empty")]);
-                    out.diagnostics
-                        .push(Diagnostic::error(issue.code, issue.message).at_entry(
-                            &table.key,
-                            &entry.key,
-                            language.map(String::as_str),
-                        ));
+                    if languages.len() == workspace.languages.len() {
+                        out.diagnostics.push(
+                            Diagnostic::error(issue.code, issue.message)
+                                .at_entry(&table.key, &entry.key, None),
+                        );
+                    } else {
+                        // An issue that only some languages have is reported for each of them.
+                        for index in languages {
+                            out.diagnostics.push(
+                                Diagnostic::error(issue.code, issue.message.clone()).at_entry(
+                                    &table.key,
+                                    &entry.key,
+                                    Some(&workspace.languages[index]),
+                                ),
+                            );
+                        }
+                    }
                 }
             }
 
@@ -509,12 +642,13 @@ pub fn build_gabkit_output(
                         .at_entry(&table.key, &entry.key, Some(&workspace.source_language)),
                     );
                 }
+                let inferred = data_type.clone();
                 if let Some(spec) = placeholder
                     .spec
                     .as_deref()
                     .and_then(|spec| NumberSpec::parse(spec).ok())
                 {
-                    if let Some(problem) = spec_type_problem(spec, &data_type) {
+                    if let Some(problem) = spec_type_problem(spec, &inferred) {
                         out.diagnostics.push(
                             Diagnostic::error(
                                 "gabkit_argument_spec_type",
@@ -527,6 +661,19 @@ pub fn build_gabkit_output(
                         );
                     }
                 }
+                let data_type = match (&inferred, placeholder.spec.as_deref()) {
+                    (DynamicDataType::Int | DynamicDataType::Float, Some(spec)) => {
+                        match NumberSpec::parse(spec) {
+                            Ok(
+                                NumberSpec::Fixed(_)
+                                | NumberSpec::Percent(_)
+                                | NumberSpec::Grouped(_),
+                            ) => DynamicDataType::Float,
+                            _ => inferred.clone(),
+                        }
+                    }
+                    _ => inferred.clone(),
+                };
                 params.push(DynamicParameterSchema {
                     index: placeholder.index,
                     source_token: placeholder.token.clone(),
@@ -538,14 +685,33 @@ pub fn build_gabkit_output(
                 params.push(DynamicParameterSchema {
                     index: argument.index,
                     source_token: sample_token(&argument.value),
-                    data_type: data_type_of(&argument.value),
+                    data_type: data_type_of(&argument.value, argument.spec.as_deref()),
                     source: Some(argument.source.clone()),
                 });
             }
             let is_dynamic = entry.is_dynamic || !arguments.args.is_empty();
             if is_dynamic {
-                out.dynamic_entries
-                    .insert((table.key.clone(), entry.key.clone()));
+                // Every argument the text uses needs a parameter, or GabKit cannot type it.
+                let known = params
+                    .iter()
+                    .map(|param| param.index)
+                    .collect::<BTreeSet<_>>();
+                let gaps = argument_slots(&texts[0])
+                    .into_iter()
+                    .map(|(index, _)| index)
+                    .filter(|index| !known.contains(index))
+                    .collect::<BTreeSet<_>>();
+                for index in gaps {
+                    out.diagnostics.push(
+                        Diagnostic::error(
+                            "gabkit_dynamic_parameter_gap",
+                            format!(
+                                "The text uses argument {{{index}}}, but the dynamic entry has no parameter {index}; every argument of a dynamic row must be a placeholder like {{10.0}} or a JSON reference."
+                            ),
+                        )
+                        .at_entry(&table.key, &entry.key, Some(&workspace.source_language)),
+                    );
+                }
                 if table.is_translator && !entry.values.contains_key(&workspace.source_language) {
                     out.diagnostics.push(
                         Diagnostic::error(
@@ -604,26 +770,14 @@ pub fn build_gabkit_output(
         });
     }
 
-    // dynamic.json
+    // dynamic.json: written by Generate, which leaves out the entries that have errors.
     if !dynamic_tables.is_empty() {
-        let schema = DynamicLocalizationSchema {
+        out.dynamic = Some(DynamicLocalizationSchema {
             schema_version: DYNAMIC_SCHEMA_VERSION,
             // The GabKit file names languages by code, as languages.json does.
             source_language: locales[0].0.clone(),
             tables: dynamic_tables.into_values().collect(),
-        };
-        match serialize_dynamic_schema(&schema) {
-            Ok(bytes) => out.files.push(GabkitFile {
-                kind: KIND_DYNAMIC,
-                key: "lokate_dynamic".to_string(),
-                relative_path: format!("{dir}/{DYNAMIC_FILE}"),
-                bytes,
-            }),
-            Err(error) => out.diagnostics.push(Diagnostic::error(
-                "gabkit_dynamic_serialize",
-                error.to_string(),
-            )),
-        }
+        });
     }
 
     // <Table>.links.json
@@ -878,12 +1032,7 @@ fn listed_tables(directory: &Path) -> Option<Vec<String>> {
         tables
             .iter()
             .filter_map(|name| name.as_str())
-            .filter(|name| {
-                !name.is_empty()
-                    && name
-                        .bytes()
-                        .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'-')
-            })
+            .filter(|name| is_valid_table_name(name))
             .map(str::to_string)
             .collect(),
     )
@@ -976,19 +1125,36 @@ pub(crate) fn write_gabkit_outputs(
         })
         .unwrap_or_default();
     let owned = canonical_owned_files(workspace, destination_root);
-    let dynamic_blocked = dynamic_entries_have_errors(validation_report, &output.dynamic_entries);
-    let mut wrote_dynamic = false;
-    for file in &output.files {
-        if file.kind == KIND_DYNAMIC {
-            if dynamic_blocked {
-                result.warnings.push(
-                    "gabkit_dynamic_skipped: opted-in dynamic localization has validation errors"
-                        .to_string(),
-                );
-                continue;
-            }
-            wrote_dynamic = true;
+    let mut files = output.files.iter().collect::<Vec<_>>();
+    let dynamic_file;
+    if let Some(mut schema) = output.dynamic.clone() {
+        for table in &mut schema.tables {
+            table.entries.retain(|entry| {
+                let failing = entry_has_errors(validation_report, &table.key, &entry.key);
+                if failing {
+                    result.warnings.push(format!(
+                        "gabkit_dynamic_skipped: {}#{} has validation errors and is left out of {DYNAMIC_FILE}",
+                        table.key, entry.key
+                    ));
+                }
+                !failing
+            });
         }
+        schema.tables.retain(|table| !table.entries.is_empty());
+        if !schema.tables.is_empty() {
+            let bytes = serialize_dynamic_schema(&schema)
+                .map_err(|error| WorkspaceError::Message(error.to_string()))?;
+            dynamic_file = GabkitFile {
+                kind: KIND_DYNAMIC,
+                key: "lokate_dynamic".to_string(),
+                relative_path: format!("{dir}/{DYNAMIC_FILE}"),
+                bytes,
+            };
+            files.push(&dynamic_file);
+        }
+    }
+    let wrote_dynamic = files.iter().any(|file| file.kind == KIND_DYNAMIC);
+    for file in files {
         let full_path = destination_root.join(&file.relative_path);
         // Defence in depth: a symlink must never lead a GabKit file onto a workspace-owned file.
         if let Some(target) = resolves_to_owned(&full_path, &owned) {

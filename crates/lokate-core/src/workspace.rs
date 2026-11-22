@@ -54,9 +54,16 @@ pub struct FileMetadata {
 #[serde(rename_all = "camelCase")]
 pub struct LocDocument {
     /// Where Generate writes, for example `"gabkit": { "output": "gabkit" }`; absent means the default.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "gabkit_or_default")]
     pub gabkit: GabkitConfig,
     pub tables: Vec<FileMetadata>,
+}
+
+/// `"gabkit": null` is the same as no `gabkit` setting.
+fn gabkit_or_default<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<GabkitConfig, D::Error> {
+    Ok(Option::<GabkitConfig>::deserialize(deserializer)?.unwrap_or_default())
 }
 
 pub const DEFAULT_GABKIT_OUTPUT: &str = "gabkit";
@@ -95,6 +102,7 @@ fn check_gabkit_value(document: &Value) -> Result<()> {
         return Ok(());
     };
     let message = match gabkit {
+        Value::Null => return Ok(()),
         Value::Object(object) => match object.get("output") {
             None | Some(Value::String(_)) => return Ok(()),
             Some(other) => format!(

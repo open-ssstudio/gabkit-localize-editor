@@ -62,7 +62,7 @@ pub fn serialize_dynamic_schema(
     Ok(bytes)
 }
 
-/// The type of a placeholder sample: whole 32-bit numbers are `int`, other finite numbers are
+/// The type of a placeholder sample: whole 64-bit numbers are `int`, other finite numbers are
 /// `float`, `true`/`false` are `bool`, other text is `string`, and numeric-looking text that
 /// does not parse is `unknown`.
 pub(crate) fn infer_data_type(sample: &str) -> DynamicDataType {
@@ -70,14 +70,14 @@ pub(crate) fn infer_data_type(sample: &str) -> DynamicDataType {
         return DynamicDataType::Bool;
     }
     if is_integer_literal(sample) {
-        return if sample.parse::<i32>().is_ok() {
+        return if sample.parse::<i64>().is_ok() {
             DynamicDataType::Int
         } else {
             DynamicDataType::Unknown
         };
     }
     if looks_like_numeric_sample(sample) {
-        if let Ok(value) = sample.parse::<f32>() {
+        if let Ok(value) = sample.parse::<f64>() {
             if value.is_finite() {
                 return DynamicDataType::Float;
             }
@@ -117,7 +117,12 @@ mod tests {
         assert_eq!(infer_data_type("10.0"), DynamicDataType::Float);
         assert_eq!(infer_data_type("1e3"), DynamicDataType::Float);
         assert_eq!(infer_data_type("TRUE"), DynamicDataType::Bool);
-        assert_eq!(infer_data_type("2147483648"), DynamicDataType::Unknown);
+        assert_eq!(infer_data_type("2147483648"), DynamicDataType::Int);
+        assert_eq!(infer_data_type("9223372036854775807"), DynamicDataType::Int);
+        assert_eq!(
+            infer_data_type("9223372036854775808"),
+            DynamicDataType::Unknown
+        );
         assert_eq!(infer_data_type("NaN"), DynamicDataType::Unknown);
         assert_eq!(infer_data_type("damage"), DynamicDataType::String);
         assert_eq!(infer_data_type("hero_name"), DynamicDataType::String);

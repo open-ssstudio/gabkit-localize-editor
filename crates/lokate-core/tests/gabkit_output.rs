@@ -346,6 +346,57 @@ fn gabkit_output_must_be_a_directory_dedicated_to_lokate() {
     }
 }
 
+/// A table that still carries a legacy Unity `output` keeps that file's directory off limits:
+/// the file is the user's, and GabKit output beside it would be mistaken for it.
+#[test]
+fn a_legacy_table_output_makes_its_directory_off_limits() {
+    for (dir, legacy) in [
+        ("final", "final/UILocalize.csv"),
+        ("Final", "final/UILocalize.csv"),
+        ("final", "Final/UILocalize.csv"),
+        ("character-set", "character-set/UILocalize.csv"),
+        ("final/", "final/UILocalize.csv"),
+    ] {
+        let temp = workspace_copy("gabkit-demo", dir);
+        write_loc(temp.path(), |loc| {
+            loc["tables"][0]["output"] = json!(legacy);
+        });
+        let legacy_path = temp.path().join(legacy);
+        fs::create_dir_all(legacy_path.parent().unwrap()).unwrap();
+        fs::write(&legacy_path, "legacy").unwrap();
+        let planted = plant(temp.path(), dir);
+        let before = files(temp.path(), &["loc.json", ".lokate"]);
+        let found = errors(temp.path());
+        let invalid = found
+            .iter()
+            .find(|d| d.code == "gabkit_output_invalid")
+            .unwrap_or_else(|| panic!("{dir} / {legacy}: {found:#?}"));
+        assert!(
+            invalid.message.contains("dedicated to the GabKit output")
+                && invalid.message.contains("legacy output of table ui"),
+            "{dir} / {legacy}: {}",
+            invalid.message
+        );
+        assert!(generate_workspace(&Workspace::load(temp.path()).unwrap(), false).is_err());
+        generate(temp.path(), true);
+        for path in &planted {
+            assert!(temp.path().join(path).exists(), "{dir}: {path} was removed");
+        }
+        assert_eq!(fs::read_to_string(&legacy_path).unwrap(), "legacy");
+        let after = files(temp.path(), &["loc.json", ".lokate"]);
+        for (path, bytes) in &before {
+            assert!(
+                after.get(path) == Some(bytes),
+                "{dir} / {legacy}: {path} changed or vanished"
+            );
+        }
+        assert!(
+            !after.keys().any(|path| path.ends_with("styles.json")),
+            "{dir} / {legacy}: GabKit files were written"
+        );
+    }
+}
+
 #[test]
 fn snapshots_survive_a_gabkit_output_aimed_at_them() {
     let temp = workspace_copy("gabkit-demo", ".lokate/snapshots");
@@ -487,7 +538,6 @@ fn a_malformed_gabkit_value_has_a_clear_error() {
         (json!(true), "loc.json gabkit must be an object"),
         (json!("gabkit"), "loc.json gabkit must be an object"),
         (json!([]), "loc.json gabkit must be an object"),
-        (json!(null), "loc.json gabkit must be an object"),
         (
             json!({ "output": 3 }),
             "gabkit.output must be a directory name string",
@@ -499,6 +549,14 @@ fn a_malformed_gabkit_value_has_a_clear_error() {
         assert!(error.contains(expected), "{value}: {error}");
         assert!(!error.contains("untagged"), "{error}");
     }
+}
+
+#[test]
+fn a_null_gabkit_value_is_the_default() {
+    let temp = workspace_copy("gabkit-demo", "gabkit");
+    write_loc(temp.path(), |loc| loc["gabkit"] = json!(null));
+    let workspace = Workspace::load(temp.path()).unwrap();
+    assert_eq!(workspace.gabkit.output, "gabkit");
 }
 
 #[test]
@@ -856,9 +914,7 @@ fn a_translation_must_keep_the_sources_number_format_and_json_references() {
     let found = errors(temp.path());
     let spec = found
         .iter()
-        .filter(|d| {
-            d.key.as_deref() == Some("spec_drift") && d.code != "gabkit_unescaped_character"
-        })
+        .filter(|d| d.key.as_deref() == Some("spec_drift"))
         .collect::<Vec<_>>();
     // One mismatch, not a missing and an extra placeholder.
     assert_eq!(spec.len(), 1, "{found:#?}");
@@ -943,4 +999,154 @@ fn unity_settings_in_an_existing_workspace_load_with_warnings() {
     generate(temp.path(), false);
     assert!(temp.path().join("gabkit/UI.csv").exists());
     assert!(!temp.path().join("final/UILocalize.csv").exists());
+}
+
+fn errors_of(root: &Path, key: &str) -> Vec<(String, Option<String>)> {
+    errors(root)
+        .into_iter()
+        .filter(|d| d.key.as_deref() == Some(key))
+        .map(|d| (d.code, d.language))
+        .collect()
+}
+
+#[test]
+fn json_references_are_compared_as_multisets() {
+    let temp = workspace_copy("gabkit-demo", "gabkit");
+    append_ui_rows(
+        temp.path(),
+        "twice,,[json.item_const.item_1001.Amount] hits,[json.item_const.item_1001.Amount] hits,[json.item_const.item_1001.Amount] and [json.item_const.item_1001.Amount],\n\
+         same_twice,,[json.item_const.item_1001.Amount] [json.item_const.item_1001.Amount],[json.item_const.item_1001.Amount] [json.item_const.item_1001.Amount],[json.item_const.item_1001.Amount] [json.item_const.item_1001.Amount],\n",
+    );
+    assert_eq!(
+        errors_of(temp.path(), "twice"),
+        [(
+            "gabkit_json_argument_mismatch".to_string(),
+            Some("French(fr)".to_string())
+        )]
+    );
+    assert!(errors_of(temp.path(), "same_twice").is_empty());
+}
+
+#[test]
+fn a_dynamic_row_cannot_skip_an_argument_index() {
+    let temp = workspace_copy("gabkit-demo", "gabkit");
+    let path = temp.path().join("format/ItemFormat.csv");
+    let mut text = fs::read_to_string(&path).unwrap();
+    // `{0}` stays a literal slot, while the two JSON references become `{1}` and `{2}`.
+    text.push_str(
+        "gap,[:{0} x {1} [json.item_const.item_1001.Chance:P]::[json.item_const.item_1001.Amount]::{0}:]\n",
+    );
+    fs::write(path, text).unwrap();
+    let found = errors_of(temp.path(), "gap");
+    assert!(
+        found
+            .iter()
+            .any(|(code, _)| code == "gabkit_dynamic_parameter_gap"),
+        "{found:?}"
+    );
+}
+
+#[test]
+fn a_spec_drift_maps_to_the_sources_index_without_a_bogus_brace_error() {
+    let temp = workspace_copy("gabkit-demo", "gabkit");
+    append_ui_rows(
+        temp.path(),
+        "spec_only,,Heal {12.5:F1} HP,Soin {12.5:F2} PV,Soin {12.5:F1} PV,true\n",
+    );
+    let found = errors_of(temp.path(), "spec_only");
+    assert_eq!(
+        found,
+        [(
+            "gabkit_argument_spec_mismatch".to_string(),
+            Some("Vietnamese (Vietnam)(vi-VN)".to_string())
+        )]
+    );
+}
+
+#[test]
+fn a_json_integer_outside_i64_is_not_an_argument() {
+    let temp = workspace_copy("gabkit-demo", "gabkit");
+    fs::write(
+        temp.path().join("json/ItemConst.json"),
+        r#"{"item_1001":{"Amount":5,"Chance":0.25,"Huge":18446744073709551615}}"#,
+    )
+    .unwrap();
+    append_ui_rows(
+        temp.path(),
+        "huge,,[json.item_const.item_1001.Huge],[json.item_const.item_1001.Huge],[json.item_const.item_1001.Huge],\n",
+    );
+    let found = errors_of(temp.path(), "huge");
+    assert!(
+        found
+            .iter()
+            .all(|(code, _)| code == "gabkit_json_argument_type"),
+        "{found:?}"
+    );
+    assert!(!found.is_empty());
+}
+
+#[test]
+fn a_decimal_specifier_makes_its_argument_a_float_and_d_stays_int() {
+    let temp = workspace_copy("gabkit-demo", "gabkit");
+    append_ui_rows(
+        temp.path(),
+        "kinds,,{3:F1} {4:D2} {5:P} {6:O1},{3:F1} {4:D2} {5:P} {6:O1},{3:F1} {4:D2} {5:P} {6:O1},true\n",
+    );
+    generate(temp.path(), false);
+    let dynamic: Value =
+        serde_json::from_slice(&fs::read(temp.path().join("gabkit/dynamic.json")).unwrap())
+            .unwrap();
+    let ui = dynamic["tables"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|table| table["output"] == "UI.csv")
+        .unwrap();
+    let kinds = ui["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|entry| entry["key"] == "kinds")
+        .unwrap();
+    let types = kinds["params"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|param| param["dataType"].as_str().unwrap())
+        .collect::<Vec<_>>();
+    assert_eq!(types, ["float", "int", "float", "int"]);
+}
+
+#[test]
+fn a_missing_json_path_and_a_duplicate_key_are_editor_errors() {
+    let temp = workspace_copy("gabkit-demo", "gabkit");
+    append_ui_rows(
+        temp.path(),
+        "gone,,[json.item_const.item_1001.Nope],[json.item_const.item_1001.Nope],[json.item_const.item_1001.Nope],\n\
+         title,,again,again,again,\n",
+    );
+    assert!(errors_of(temp.path(), "gone")
+        .iter()
+        .any(|(code, _)| code == "missing_json_path"));
+    assert!(errors_of(temp.path(), "title")
+        .iter()
+        .any(|(code, _)| code == "gabkit_duplicate_key"));
+}
+
+#[test]
+fn icons_and_links_must_appear_as_often_as_in_the_source() {
+    let temp = workspace_copy("gabkit-demo", "gabkit");
+    append_ui_rows(
+        temp.path(),
+        "icons,,<icon=coin/> pay,<icon=coin/> <icon=coin/> payer,payer,\n",
+    );
+    let found = errors_of(temp.path(), "icons");
+    assert_eq!(
+        found
+            .iter()
+            .filter(|(code, _)| code == "gabkit_icon_mismatch")
+            .count(),
+        2,
+        "{found:?}"
+    );
 }

@@ -682,6 +682,70 @@ pub fn check_gkrt(source: &str) -> Result<(), GkrtIssue> {
     }
 }
 
+/// The argument slots of finished GKRT, `{n}` or `{n:SPEC}`, in order, as `(index, spec)`.
+pub fn argument_slots(source: &str) -> Vec<(usize, Option<String>)> {
+    let bytes = source.as_bytes();
+    let mut slots = Vec::new();
+    let mut i = 0;
+    while i < bytes.len() {
+        match bytes[i] {
+            b'\\' => i += 2,
+            b'{' => {
+                if bytes.len() >= i + 3 && bytes[i + 1].is_ascii_digit() && bytes[i + 2] == b'}' {
+                    slots.push((usize::from(bytes[i + 1] - b'0'), None));
+                    i += 3;
+                } else if let Some(end) = argument_with_spec(&source[i..]) {
+                    slots.push((
+                        usize::from(bytes[i + 1] - b'0'),
+                        Some(source[i + 3..i + end - 1].to_string()),
+                    ));
+                    i += end;
+                } else {
+                    i += 1;
+                }
+            }
+            _ => i += 1,
+        }
+    }
+    slots
+}
+
+/// The icons and links of finished GKRT, each name with how often it appears. GabKit compares a
+/// translation's icons and links with its source's by count, like its arguments.
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub struct MarkupTokens {
+    pub icons: std::collections::BTreeMap<String, usize>,
+    pub links: std::collections::BTreeMap<String, usize>,
+}
+
+pub fn markup_tokens(source: &str) -> MarkupTokens {
+    let bytes = source.as_bytes();
+    let mut tokens = MarkupTokens::default();
+    let mut i = 0;
+    while i < bytes.len() {
+        match bytes[i] {
+            b'\\' => i += 2,
+            b'<' => {
+                let Some(stop) = source[i + 1..].find('>') else {
+                    break;
+                };
+                let raw = &source[i + 1..i + 1 + stop];
+                if let Some(name) = raw
+                    .strip_prefix("icon=")
+                    .and_then(|name| name.strip_suffix('/'))
+                {
+                    *tokens.icons.entry(name.to_string()).or_default() += 1;
+                } else if let Some(name) = raw.strip_prefix("link=") {
+                    *tokens.links.entry(name.to_string()).or_default() += 1;
+                }
+                i += stop + 2;
+            }
+            _ => i += 1,
+        }
+    }
+    tokens
+}
+
 /// The length of `{n:SPEC}` at the start of `rest`, when its specifier is valid.
 fn argument_with_spec(rest: &str) -> Option<usize> {
     let bytes = rest.as_bytes();
@@ -792,6 +856,23 @@ mod tests {
             .iter()
             .map(|issue| issue.code)
             .collect()
+    }
+
+    #[test]
+    fn markup_tokens_count_icons_and_links() {
+        let tokens = markup_tokens(r"<icon=a/> x <icon=a/><link=7>y</link>\<icon=b/> <b>z</b>");
+        assert_eq!(tokens.icons.get("a"), Some(&2));
+        assert!(!tokens.icons.contains_key("b"));
+        assert_eq!(tokens.links.get("7"), Some(&1));
+    }
+
+    #[test]
+    fn argument_slots_skip_escapes_and_read_specs() {
+        assert_eq!(
+            argument_slots(r"\{0} {1} {2:F1} {3:Q} <b>{0}</b> \\{1}"),
+            vec![(1, None), (2, Some("F1".to_string())), (0, None), (1, None)]
+        );
+        assert!(argument_slots("no é arguments \\é {x}").is_empty());
     }
 
     #[test]
