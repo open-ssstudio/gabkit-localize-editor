@@ -462,7 +462,8 @@ pub fn build_gabkit_output(
                 continue;
             };
             if !seen_keys.insert(key.as_str()) {
-                // The baker rejects a key twice in one table; the loaded row is the last one.
+                // The baker rejects a key twice in one table. The loader keeps the last row's content at the
+                // first row's position, so that is the row written here (last wins).
                 out.diagnostics.push(
                     Diagnostic::error(
                         "gabkit_duplicate_key",
@@ -691,22 +692,33 @@ pub fn build_gabkit_output(
             }
             let is_dynamic = entry.is_dynamic || !arguments.args.is_empty();
             if is_dynamic {
-                // Every argument the text uses needs a parameter, or GabKit cannot type it.
+                // The text and the parameters must name the same arguments: a slot with no
+                // parameter cannot be typed, and a parameter with no slot is rejected by the baker.
                 let known = params
                     .iter()
                     .map(|param| param.index)
                     .collect::<BTreeSet<_>>();
-                let gaps = argument_slots(&texts[0])
+                let used = argument_slots(&texts[0])
                     .into_iter()
                     .map(|(index, _)| index)
-                    .filter(|index| !known.contains(index))
                     .collect::<BTreeSet<_>>();
-                for index in gaps {
+                for index in used.difference(&known) {
                     out.diagnostics.push(
                         Diagnostic::error(
                             "gabkit_dynamic_parameter_gap",
                             format!(
                                 "The text uses argument {{{index}}}, but the dynamic entry has no parameter {index}; every argument of a dynamic row must be a placeholder like {{10.0}} or a JSON reference."
+                            ),
+                        )
+                        .at_entry(&table.key, &entry.key, Some(&workspace.source_language)),
+                    );
+                }
+                for index in known.difference(&used) {
+                    out.diagnostics.push(
+                        Diagnostic::error(
+                            "gabkit_dynamic_parameter_unused",
+                            format!(
+                                "The dynamic entry has a parameter {index}, but the source text has no {{{index}}} for it."
                             ),
                         )
                         .at_entry(&table.key, &entry.key, Some(&workspace.source_language)),

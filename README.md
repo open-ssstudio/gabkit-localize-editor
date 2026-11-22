@@ -159,7 +159,9 @@ with `F2` is `1.00`). A number with no format previews as GabKit prints it, so a
 JSON `1.0` shows `1`. In a format expression, a template placeholder that has a
 format (`{0:P}`) keeps it and applies it to the JSON reference that fills it.
 
-A dynamic row whose text uses an argument index that has no parameter (a literal
+The JSON references of a format template (`[:{0} at [json.x:P]::[json.y]:]`) are resolved after the
+arguments are filled in, so the preview and the export give the same text. A dynamic row whose text
+uses an argument index that has no parameter (a literal
 `{0}` next to JSON references numbered from 1, say) is
 `gabkit_dynamic_parameter_gap`. Known limitation: `<uppercase>` or `<lowercase>`
 around a string JSON argument cannot change the runtime value, so it applies to
@@ -253,6 +255,7 @@ reported once, without a language). Every `gabkit_*` code:
 | `gabkit_icon_mismatch`, `gabkit_link_mismatch` | error | a translation uses an icon or link a different number of times than the source |
 | `gabkit_duplicate_key` | error | the same key twice in one table; `loc-bake` rejects it and the second row is skipped |
 | `gabkit_dynamic_parameter_gap` | error | a dynamic row uses an argument index that has no parameter |
+| `gabkit_dynamic_parameter_unused` | error | a dynamic entry has a parameter whose `{k}` is not in the source text |
 | `gabkit_dynamic_skipped` | warning | a dynamic entry with errors is left out of `dynamic.json` (the rest of the file is still written) |
 | `missing_json_path`, `missing_json_file` | error | a JSON reference that does not resolve |
 | `link_source_without_export` | warning | a link source has no `export`, so no `.links.json` is written |

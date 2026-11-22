@@ -1150,3 +1150,105 @@ fn icons_and_links_must_appear_as_often_as_in_the_source() {
         "{found:?}"
     );
 }
+
+fn append_format_rows(root: &Path, rows: &str) {
+    let path = root.join("format/ItemFormat.csv");
+    let mut text = fs::read_to_string(&path).unwrap();
+    text.push_str(rows);
+    fs::write(path, text).unwrap();
+}
+
+#[test]
+fn json_references_inside_a_format_template_are_exported_once() {
+    let temp = workspace_copy("gabkit-demo", "gabkit");
+    let amount = "[json.item_const.item_1001.Amount]";
+    let chance = "[json.item_const.item_1001.Chance:P]";
+    append_format_rows(
+        temp.path(),
+        &format!(
+            "t_one,[:{{0}} at {chance}::{amount}:]\n\
+             t_same,[:{{0}} at {chance}::{chance}:]\n\
+             t_two,[:{{0}}/{{1}} at {chance}::{amount}::{amount}:]\n\
+             t_first,[:{chance} then {{0}}::{amount}:]\n\
+             t_mid,[:{{0}} at {chance} for {amount}::{amount}:]\n"
+        ),
+    );
+    assert!(errors(temp.path()).is_empty(), "{:#?}", errors(temp.path()));
+    generate(temp.path(), false);
+    let item = rows_of(&temp.path().join("gabkit/Item.csv"));
+    for (key, expected) in [
+        ("t_one", "{0} at {1:P}"),
+        ("t_same", "{0:P} at {0:P}"),
+        ("t_two", "{0}/{0} at {1:P}"),
+        ("t_first", "{1:P} then {0}"),
+        ("t_mid", "{0} at {1:P} for {0}"),
+    ] {
+        // Every language gets the same text, because a format row has one text for all of them.
+        assert!(
+            item[key].iter().skip(1).all(|cell| cell == expected),
+            "{key}: {:?}",
+            item[key]
+        );
+        assert_eq!(item[key][0], expected, "{key}");
+    }
+    // The parameters carry the same indexes as the slots.
+    let dynamic: Value =
+        serde_json::from_slice(&fs::read(temp.path().join("gabkit/dynamic.json")).unwrap())
+            .unwrap();
+    let entry = |key: &str| {
+        dynamic["tables"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .flat_map(|table| table["entries"].as_array().unwrap())
+            .find(|entry| entry["key"] == key)
+            .unwrap_or_else(|| panic!("{key} is not dynamic"))
+            .clone()
+    };
+    let sources = |key: &str| {
+        entry(key)["params"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|param| {
+                param["source"]
+                    .as_str()
+                    .unwrap()
+                    .rsplit('.')
+                    .next()
+                    .unwrap()
+                    .to_string()
+            })
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(sources("t_one"), ["Amount", "Chance"]);
+    assert_eq!(sources("t_same"), ["Chance"]);
+    assert_eq!(sources("t_first"), ["Amount", "Chance"]);
+    // The preview shows what the arguments will print.
+    let workspace = Workspace::load(temp.path()).unwrap();
+    let preview = lokate_core::resolve_value_with_tokens(
+        &workspace,
+        &mut lokate_core::TextTokenCache::new(),
+        "itemlocalize",
+        &format!("[:{{0}} at {chance} for {amount}::{amount}:]"),
+        "English(en)",
+    );
+    assert_eq!(preview, "5 at 25% for 5");
+}
+
+#[test]
+fn a_parameter_with_no_slot_in_the_text_is_reported() {
+    let temp = workspace_copy("gabkit-demo", "gabkit");
+    // The template has no `{0}`, so the argument becomes a parameter nothing uses.
+    append_format_rows(
+        temp.path(),
+        "unused,[:fixed text::[json.item_const.item_1001.Amount]:]\n",
+    );
+    let found = errors_of(temp.path(), "unused");
+    assert!(
+        found
+            .iter()
+            .any(|(code, _)| code == "gabkit_dynamic_parameter_unused"),
+        "{found:?}"
+    );
+}

@@ -192,6 +192,9 @@ pub(crate) fn resolve_value_exporting(
 
 /// How a JSON reference in visible text is rendered.
 enum JsonMode<'a> {
+    /// Leaves each reference as written, for a format template whose JSON references are
+    /// resolved once, after its arguments are in (see `finish_json_references`).
+    Keep,
     /// The formatted current value (preview).
     Sample,
     /// A runtime argument `{k}` or `{k:SPEC}` (export).
@@ -298,6 +301,9 @@ fn render_json_reference(
     raw: &str,
     language: &str,
 ) -> String {
+    if matches!(json, JsonMode::Keep) {
+        return raw.to_string();
+    }
     let Some(value) = workspace
         .json_sources
         .get(file)
@@ -314,6 +320,7 @@ fn render_json_reference(
         return format!("<ERR_JSON#{raw}>");
     };
     match json {
+        JsonMode::Keep => unreachable!("a kept reference returns before it is looked up"),
         JsonMode::Sample => {
             let symbols = symbols_for(&language_code_and_name(language).0);
             sample_text(value, format, &symbols)
@@ -495,6 +502,9 @@ fn resolve_value_internal(
                 language,
             )),
             Token::FormatExpression { format, args, .. } => {
+                // The template's own JSON references stay as written until its arguments are in:
+                // resolving them first would put `{k}` slots into it that the argument pass
+                // would take for its own numbered slots.
                 let template = resolve_value_internal(
                     workspace,
                     token_cache,
@@ -502,7 +512,7 @@ fn resolve_value_internal(
                     style_table,
                     &format,
                     language,
-                    json,
+                    &mut JsonMode::Keep,
                     depth + 1,
                 );
                 // Only the order of the template's named placeholders is read from the source
@@ -560,11 +570,18 @@ fn resolve_value_internal(
                     };
                     resolved_args.push(resolved);
                 }
-                output.push_str(&apply_format_args_with_source_template(
+                let filled = apply_format_args_with_source_template(
                     &template,
                     &source_template,
                     &resolved_args,
                     token_cache,
+                );
+                output.push_str(&finish_json_references(
+                    workspace,
+                    token_cache,
+                    &filled,
+                    language,
+                    json,
                 ));
             }
             Token::StyleOpen { style, raw, .. } => {
@@ -588,6 +605,45 @@ fn resolve_value_internal(
                 }
             }
             Token::Malformed { raw, .. } => output.push_str(&raw),
+        }
+    }
+    output
+}
+
+/// Resolves the JSON references left in `text` and copies everything else as it is.
+fn finish_json_references(
+    workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
+    text: &str,
+    language: &str,
+    json: &mut JsonMode<'_>,
+) -> String {
+    if !text.contains("[json.") {
+        return text.to_string();
+    }
+    let mut output = String::with_capacity(text.len());
+    for token in token_cache.analysis_for_text(text).tokens {
+        match token {
+            // The marker an unresolved argument left (`<ERR_JSON#[json.x]>`) is final text.
+            Token::JsonReference { raw, .. } if output.ends_with("<ERR_JSON#") => {
+                output.push_str(&raw)
+            }
+            Token::JsonReference {
+                file,
+                path,
+                format,
+                raw,
+                ..
+            } => output.push_str(&render_json_reference(
+                workspace,
+                json,
+                &file,
+                &path,
+                format.as_deref(),
+                &raw,
+                language,
+            )),
+            other => output.push_str(other.raw()),
         }
     }
     output
