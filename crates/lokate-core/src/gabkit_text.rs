@@ -1,8 +1,8 @@
 //! TMP-style resolved text to GabKit rich text (GKRT source grammar).
 //!
 //! The grammar and its escapes are defined by GabKit's `ui/src/text/rich.zig`: the tags
-//! `b i style color size icon link fx nobr`, `{0}`..`{9}` arguments, and the escapes `\<`, `\{`
-//! and `\\`. Lokate keeps style names (`<style=name>`), turns `<sprite name=X>` into
+//! `b i style color size icon link fx nobr`, `{0}`..`{9}` arguments (each with an optional number
+//! specifier, `{0:F1}`), and the escapes `\<`, `\{` and `\\`. Lokate keeps style names (`<style=name>`), turns `<sprite name=X>` into
 //! `<icon=X/>` and `<br>` into a newline, and applies `<uppercase>` / `<lowercase>` to the
 //! text. Everything GKRT cannot express is reported, never passed through.
 //!
@@ -10,10 +10,13 @@
 //! through; any other backslash is a literal backslash and is doubled. TMP's colour shorthand
 //! `<#RRGGBB>` becomes `<color=#RRGGBB>`, closed by `</color>`.
 
+use crate::number_format::NumberSpec;
+
 pub const CODE_UNSUPPORTED_TAG: &str = "gabkit_unsupported_tag";
 pub const CODE_UNBALANCED_TAG: &str = "gabkit_unbalanced_tag";
 pub const CODE_UNKNOWN_STYLE: &str = "gabkit_unknown_style";
 pub const CODE_ARGUMENT_INDEX: &str = "gabkit_argument_index";
+pub const CODE_ARGUMENT_SPEC: &str = "gabkit_argument_spec";
 pub const CODE_UNESCAPED: &str = "gabkit_unescaped_character";
 pub const CODE_INVALID_TAG: &str = "gabkit_invalid_tag";
 pub const CODE_INVALID_OUTPUT: &str = "gabkit_invalid_output";
@@ -250,6 +253,18 @@ impl Converter<'_> {
         if bytes.len() >= 3 && bytes[1].is_ascii_digit() && bytes[2] == b'}' {
             self.emit(&rest[..3]);
             return 3;
+        }
+        if bytes.len() >= 4 && bytes[1].is_ascii_digit() && bytes[2] == b':' {
+            if let Some(end) = rest.find('}') {
+                if let Err(why) = NumberSpec::parse(&rest[3..end]) {
+                    self.issues.push(GkrtIssue::new(
+                        CODE_ARGUMENT_SPEC,
+                        format!("argument {}: {why}", &rest[..=end]),
+                    ));
+                }
+                self.emit(&rest[..=end]);
+                return end + 1;
+            }
         }
         if let Some(end) = rest.find('}') {
             let body = &rest[1..end];
@@ -643,6 +658,8 @@ pub fn check_gkrt(source: &str) -> Result<(), GkrtIssue> {
             b'{' => {
                 if bytes.len() >= i + 3 && bytes[i + 1].is_ascii_digit() && bytes[i + 2] == b'}' {
                     i += 3;
+                } else if let Some(end) = argument_with_spec(&source[i..]) {
+                    i += end;
                 } else {
                     return Err(invalid_output(i, "bad argument"));
                 }
@@ -663,6 +680,16 @@ pub fn check_gkrt(source: &str) -> Result<(), GkrtIssue> {
     } else {
         Err(invalid_output(source.len(), "unclosed tag"))
     }
+}
+
+/// The length of `{n:SPEC}` at the start of `rest`, when its specifier is valid.
+fn argument_with_spec(rest: &str) -> Option<usize> {
+    let bytes = rest.as_bytes();
+    if bytes.len() < 4 || !bytes[1].is_ascii_digit() || bytes[2] != b':' {
+        return None;
+    }
+    let end = rest.find('}')?;
+    NumberSpec::parse(&rest[3..end]).ok().map(|_| end + 1)
 }
 
 fn invalid_output(offset: usize, why: &str) -> GkrtIssue {

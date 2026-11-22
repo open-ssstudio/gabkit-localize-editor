@@ -1,5 +1,4 @@
 {
-  "dynamicAnalyzer": "Game.LocalizationGenerator",
   "gabkit": {
     "output": "gabkit"
   },
@@ -7,7 +6,7 @@
     {
       "key": "ui",
       "path": "translator/UITranslator.csv",
-      "output": "final/UILocalize.csv",
+      "export": "UI",
       "istranslator": true
     },
     {
@@ -31,7 +30,7 @@
     {
       "key": "ItemLocalize",
       "path": "format/ItemFormat.csv",
-      "output": "final/ItemLocalize.csv",
+      "export": "Item",
       "linkSource": {
         "type": "item"
       },

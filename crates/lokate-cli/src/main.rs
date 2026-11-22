@@ -32,7 +32,7 @@ enum Command {
     Operations(operations::Operations),
     /// Report errors and warnings in canonical workspace files.
     Validate,
-    /// Generate localization outputs, character sets, and link data.
+    /// Generate the GabKit localization files (tables, dynamic.json, links, styles).
     Generate {
         /// Generate despite validation errors (cannot be combined with --check).
         #[arg(long, conflicts_with = "check")]
@@ -398,7 +398,7 @@ fn check_outputs(workspace: &Workspace) -> Result<Outcome, String> {
     };
     let mut json = json!({"generated_files": generated.generated_files, "warnings": generated.warnings, "differing_files": differing, "missing_files": missing, "current": current});
     if !stale.is_empty() {
-        // Only GabKit mode can have stale files; keep the other output as it was.
+        // Files of tables that no longer exist; Generate would remove them.
         json["stale_files"] = json!(stale);
     }
     outcome(json, u8::from(!current), summary)

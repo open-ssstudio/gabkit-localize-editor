@@ -1,26 +1,25 @@
-//! GabKit output mode: rich-text localization tables for GabKit's `gabkit.loc` baker.
+//! GabKit output: rich-text localization tables for GabKit's `gabkit.loc` baker.
 //!
-//! Opt-in per workspace through `loc.json` (`"gabkit": { "output": "gabkit" }`). Beside the
-//! Unity outputs, which are not affected, Generate writes into the output directory:
+//! Generate writes into the output directory (`gabkit` by default, `loc.json` `gabkit.output`):
 //! `languages.json`, `<Table>.csv`, `dynamic.json`, `<Table>.links.json` and `styles.json`.
-//! Every table cell is GabKit rich text (see `gabkit_text`); validation reports each cell GabKit
-//! would reject.
+//! Every table cell is GabKit rich text (see `gabkit_text`), and every JSON game-data reference
+//! is a runtime argument (`{k:SPEC}`); validation reports each cell GabKit would reject.
 
 use crate::diagnostics::{Diagnostic, DiagnosticReport};
 use crate::dynamic_schema::{
-    build_dynamic_schema_report_for_mode, dynamic_additional_file_relative_path,
-    serialize_dynamic_schema, DynamicDataType, DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH,
-    DYNAMIC_SCHEMA_RELATIVE_PATH,
+    infer_data_type, serialize_dynamic_schema, DynamicDataType, DynamicEntrySchema,
+    DynamicLocalizationSchema, DynamicParameterSchema, DynamicTableSchema, DYNAMIC_SCHEMA_VERSION,
 };
 use crate::gabkit_text::{
     check_gkrt, is_valid_name, is_valid_size, normalize_color, tmp_to_gkrt, GkrtIssue,
 };
 use crate::generation::{
-    compile_placeholders, dynamic_entries_have_errors, language_file_stem, resolve_value_for_mode,
-    snapshot_file, source_placeholder_map_with_tokens, GenerateResult, GeneratedFile, RenderMode,
+    resolve_value_exporting, resolve_value_with_tokens, snapshot_file,
+    source_placeholder_map_with_tokens, GenerateResult, GeneratedFile, JsonArguments,
+    PlaceholderMap,
 };
-use crate::link_csharp::LINK_CSHARP_RELATIVE_PATH;
 use crate::link_manifest::{build_link_manifest_report, serialize_link_manifest};
+use crate::number_format::{number_symbols, ArgValue, NumberSpec};
 use crate::token_cache::TextTokenCache;
 use crate::workspace::{atomic_write, Workspace, WorkspaceError};
 use csv::WriterBuilder;
@@ -79,6 +78,17 @@ struct LanguagesFile {
 struct Locale {
     code: String,
     name: String,
+    /// The language's number symbols; absent for a language the built-in table does not know,
+    /// which GabKit then formats with its defaults (`.`, `,`, `{}%`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    number: Option<NumberOut>,
+}
+
+#[derive(Serialize)]
+struct NumberOut {
+    decimal: &'static str,
+    group: &'static str,
+    percent: &'static str,
 }
 
 #[derive(Serialize)]
@@ -102,6 +112,30 @@ struct StyleOut {
 /// `"Vietnamese (Vietnam)(vi-VN)"` is `("vi-VN", "Vietnamese (Vietnam)")`. A name without a
 /// trailing `(code)` is its own name and, sanitised, its code.
 pub fn language_code_and_name(language: &str) -> (String, String) {
+    let candidate = language
+        .strip_suffix(')')
+        .and_then(|without_closing| without_closing.rsplit_once('('))
+        .map(|(_, code)| code)
+        .filter(|code| !code.trim().is_empty())
+        .unwrap_or(language);
+    let code = candidate
+        .trim()
+        .chars()
+        .map(|character| {
+            if character.is_ascii_alphanumeric() || character == '-' || character == '_' {
+                character
+            } else {
+                '-'
+            }
+        })
+        .collect::<String>()
+        .trim_matches('-')
+        .to_string();
+    let code = if code.is_empty() {
+        "language".to_string()
+    } else {
+        code
+    };
     let name = language
         .strip_suffix(')')
         .and_then(|without_closing| without_closing.rsplit_once('('))
@@ -109,23 +143,32 @@ pub fn language_code_and_name(language: &str) -> (String, String) {
         .map(|(name, _)| name.trim())
         .filter(|name| !name.is_empty())
         .unwrap_or(language.trim());
-    (language_file_stem(language), name.to_string())
+    (code, name.to_string())
 }
 
-/// The GabKit table name for a Unity output path: the stem minus `Localize`.
-pub fn gabkit_table_name(output: &str) -> Option<String> {
-    let normalized = output.replace('\\', "/");
-    let file = normalized.rsplit('/').next()?;
+/// True for a name `<Table>.csv` can carry: letters, digits, `_` and `-`.
+pub fn is_valid_table_name(name: &str) -> bool {
+    !name.is_empty()
+        && name
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'-')
+}
+
+/// The table name a legacy Unity `output` path stands for: its stem minus `Localize`, or the
+/// text itself when that is not a valid name (so validation can name it).
+pub fn legacy_export_name(output: &str) -> String {
+    let normalized = output.trim().replace('\\', "/");
+    let file = normalized.rsplit('/').next().unwrap_or_default();
     let stem = file.rsplit_once('.').map_or(file, |(stem, _)| stem);
     let name = stem
         .strip_suffix("Localize")
-        .filter(|n| !n.is_empty())
+        .filter(|name| !name.is_empty())
         .unwrap_or(stem);
-    (!name.is_empty()
-        && name
-            .bytes()
-            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'-'))
-    .then(|| name.to_string())
+    if is_valid_table_name(name) {
+        name.to_string()
+    } else {
+        normalized
+    }
 }
 
 fn safe_output_dir(output: &str) -> Option<String> {
@@ -146,12 +189,76 @@ fn json_bytes<T: Serialize>(value: &T) -> Result<Vec<u8>, serde_json::Error> {
     Ok(bytes)
 }
 
-/// Builds every GabKit file and the validation diagnostics. None when the mode is off.
+/// True when an error diagnostic belongs to one of the `(table, key)` dynamic entries.
+pub(crate) fn dynamic_entries_have_errors(
+    validation_report: &DiagnosticReport,
+    dynamic_entries: &BTreeSet<(String, String)>,
+) -> bool {
+    validation_report.diagnostics.iter().any(|diagnostic| {
+        diagnostic.severity == crate::diagnostics::Severity::Error
+            && diagnostic.table.as_ref().is_some_and(|table| {
+                diagnostic.key.as_ref().is_some_and(|key| {
+                    dynamic_entries.contains(&(table.to_ascii_lowercase(), key.clone()))
+                })
+            })
+    })
+}
+
+/// The highest `{n}` or `{n:SPEC}` argument in `text`, skipping escapes.
+fn highest_argument(text: &str) -> Option<usize> {
+    let bytes = text.as_bytes();
+    let mut highest = None;
+    let mut i = 0;
+    while i < bytes.len() {
+        match bytes[i] {
+            b'\\' => i += 2,
+            b'{' if bytes.get(i + 1).is_some_and(u8::is_ascii_digit)
+                && matches!(bytes.get(i + 2), Some(b'}' | b':')) =>
+            {
+                let index = usize::from(bytes[i + 1] - b'0');
+                highest = highest.max(Some(index));
+                i += 3;
+            }
+            _ => i += 1,
+        }
+    }
+    highest
+}
+
+fn data_type_of(value: &ArgValue) -> DynamicDataType {
+    match value {
+        ArgValue::Int(_) => DynamicDataType::Int,
+        ArgValue::Float(_) => DynamicDataType::Float,
+        ArgValue::Bool(_) => DynamicDataType::Bool,
+        ArgValue::Text(_) => DynamicDataType::String,
+    }
+}
+
+fn sample_token(value: &ArgValue) -> String {
+    match value {
+        ArgValue::Int(number) => number.to_string(),
+        ArgValue::Float(number) => number.to_string(),
+        ArgValue::Bool(flag) => flag.to_string(),
+        ArgValue::Text(text) => text.clone(),
+    }
+}
+
+/// An error naming `what` when a number specifier cannot apply to an argument of this type.
+fn spec_type_problem(spec: NumberSpec, data_type: &DynamicDataType) -> Option<&'static str> {
+    match data_type {
+        DynamicDataType::Int => None,
+        DynamicDataType::Float if !spec.needs_integer() => None,
+        DynamicDataType::Float => Some("needs a whole number, but the sample is a decimal"),
+        _ => Some("needs a number, but the sample is not one"),
+    }
+}
+
+/// Builds every GabKit file and the validation diagnostics.
 pub fn build_gabkit_output(
     workspace: &Workspace,
     token_cache: &mut TextTokenCache,
-) -> Option<GabkitOutput> {
-    let config = workspace.gabkit.as_ref()?;
+) -> GabkitOutput {
+    let config = &workspace.gabkit;
     let mut out = GabkitOutput::default();
     let Some(dir) = safe_output_dir(&config.output) else {
         out.diagnostics.push(
@@ -164,31 +271,31 @@ pub fn build_gabkit_output(
             )
             .at_file("loc.json"),
         );
-        return Some(out);
+        return out;
     };
     if let Some(reason) = reserved_dir_reason(&dir, &workspace_owned_paths(workspace)) {
         out.diagnostics.push(
             Diagnostic::error(
                 "gabkit_output_invalid",
                 format!(
-                    "gabkit.output {dir:?} must be a directory dedicated to Lokate's GabKit output, but {reason}."
+                    "gabkit.output {dir:?} must be a directory dedicated to the GabKit output, but {reason}."
                 ),
             )
             .at_file("loc.json"),
         );
-        return Some(out);
+        return out;
     };
     if let Some(link) = symlinked_component(&workspace.root, &dir) {
         out.diagnostics.push(
             Diagnostic::error(
                 "gabkit_output_invalid",
                 format!(
-                    "gabkit.output {dir:?} must be a directory dedicated to Lokate's GabKit output, but {link} is a symbolic link."
+                    "gabkit.output {dir:?} must be a directory dedicated to the GabKit output, but {link} is a symbolic link."
                 ),
             )
             .at_file("loc.json"),
         );
-        return Some(out);
+        return out;
     }
     out.dir = Some(dir.clone());
     let known_style = |name: &str| workspace.styles.contains_key(name);
@@ -214,22 +321,33 @@ pub fn build_gabkit_output(
     // <Table>.csv
     let mut table_names = BTreeMap::<String, String>::new();
     let mut produced_tables = BTreeSet::<String>::new();
+    let mut dynamic_tables = BTreeMap::<String, DynamicTableSchema>::new();
     for table in workspace.tables.values().filter(|table| !table.is_resource) {
-        let Some(output) = table.output_path() else {
+        let Some(export) = table.export_name() else {
+            if table.entries.values().any(|entry| entry.is_dynamic) {
+                out.diagnostics.push(
+                    Diagnostic::error(
+                        "gabkit_dynamic_table_without_output",
+                        "Dynamic entries need a table with an \"export\" name for GabKit to find their keys.",
+                    )
+                    .at_entry(&table.key, "", None),
+                );
+            }
             continue;
         };
-        let Some(name) = gabkit_table_name(output) else {
+        if !is_valid_table_name(export) {
             out.diagnostics.push(
                 Diagnostic::error(
                     "gabkit_invalid_table_name",
                     format!(
-                        "Output {output} does not give a GabKit table name (letters, digits, _ and - only)."
+                        "Export {export:?} is not a GabKit table name (letters, digits, _ and - only)."
                     ),
                 )
                 .at_entry(&table.key, "", None),
             );
             continue;
-        };
+        }
+        let name = export.to_string();
         if let Some(other) = table_names.insert(name.to_ascii_lowercase(), table.key.clone()) {
             out.diagnostics.push(
                 Diagnostic::error(
@@ -249,6 +367,7 @@ pub fn build_gabkit_output(
         let mut header = vec!["Key".to_string()];
         header.extend(locales.iter().map(|(code, _)| code.clone()));
         writer.write_record(&header).expect("write to memory");
+        let mut dynamic_entries = Vec::<DynamicEntrySchema>::new();
         for key in &table.order {
             let Some(entry) = table.entries.get(key) else {
                 continue;
@@ -262,8 +381,24 @@ pub fn build_gabkit_output(
             let placeholder_map = if table.is_translator {
                 source_placeholder_map_with_tokens(source, token_cache)
             } else {
-                BTreeMap::new()
+                PlaceholderMap::default()
             };
+            // JSON arguments follow the row's own arguments.
+            let base = if table.is_translator {
+                placeholder_map.placeholders.len()
+            } else {
+                let compiled = placeholder_map.compile(source, token_cache);
+                let sample = resolve_value_with_tokens(
+                    workspace,
+                    token_cache,
+                    &table.key,
+                    &compiled,
+                    &workspace.source_language,
+                );
+                highest_argument(&sample).map_or(0, |highest| highest + 1)
+            };
+            let mut arguments = JsonArguments::new(base);
+            let mut source_used = BTreeSet::new();
             let mut texts = Vec::with_capacity(workspace.languages.len());
             let mut cell_issues = Vec::new();
             for (index, language) in workspace.languages.iter().enumerate() {
@@ -273,15 +408,45 @@ pub fn build_gabkit_output(
                     .cloned()
                     .or_else(|| entry.format.clone())
                     .unwrap_or_default();
-                let value = compile_placeholders(&value, &placeholder_map);
-                let resolved = resolve_value_for_mode(
+                let blank = value.trim().is_empty();
+                let value = placeholder_map.compile(&value, token_cache);
+                let resolved = resolve_value_exporting(
                     workspace,
                     token_cache,
                     &table.key,
                     &value,
                     language,
-                    RenderMode::Gabkit,
+                    &mut arguments,
                 );
+                let used = arguments.take_used();
+                if index == 0 {
+                    source_used = used;
+                } else if !blank && used != source_used {
+                    let (missing, extra): (BTreeSet<usize>, BTreeSet<usize>) = (
+                        source_used.difference(&used).copied().collect(),
+                        used.difference(&source_used).copied().collect(),
+                    );
+                    let mut parts = Vec::new();
+                    if !missing.is_empty() {
+                        parts.push(format!("is missing {}", arguments.describe(&missing)));
+                    }
+                    if !extra.is_empty() {
+                        parts.push(format!(
+                            "adds {}, which the source does not use",
+                            arguments.describe(&extra)
+                        ));
+                    }
+                    cell_issues.push((
+                        index,
+                        GkrtIssue {
+                            code: "gabkit_json_argument_mismatch",
+                            message: format!(
+                                "The translation must use the same JSON references as the source, but it {}",
+                                parts.join(" and ")
+                            ),
+                        },
+                    ));
+                }
                 let mut conversion = tmp_to_gkrt(&resolved, &known_style, &locales[index].0);
                 if conversion.issues.is_empty() {
                     if let Err(issue) = check_gkrt(&conversion.text) {
@@ -290,6 +455,10 @@ pub fn build_gabkit_output(
                 }
                 cell_issues.extend(conversion.issues.into_iter().map(|issue| (index, issue)));
                 texts.push(conversion.text);
+            }
+            for (code, message) in std::mem::take(&mut arguments.issues) {
+                out.diagnostics
+                    .push(Diagnostic::error(code, message).at_entry(&table.key, &entry.key, None));
             }
             if table.is_translator {
                 for (index, issue) in cell_issues {
@@ -323,6 +492,83 @@ pub fn build_gabkit_output(
                         ));
                 }
             }
+
+            // The row's runtime arguments: its own placeholders, then the JSON data.
+            let mut params = Vec::new();
+            for placeholder in &placeholder_map.placeholders {
+                let data_type = infer_data_type(&placeholder.token);
+                if data_type == DynamicDataType::Unknown {
+                    out.diagnostics.push(
+                        Diagnostic::error(
+                            "gabkit_dynamic_parameter_type",
+                            format!(
+                                "Placeholder {{{}}} has no int, float, bool or string type GabKit can use.",
+                                placeholder.token
+                            ),
+                        )
+                        .at_entry(&table.key, &entry.key, Some(&workspace.source_language)),
+                    );
+                }
+                if let Some(spec) = placeholder
+                    .spec
+                    .as_deref()
+                    .and_then(|spec| NumberSpec::parse(spec).ok())
+                {
+                    if let Some(problem) = spec_type_problem(spec, &data_type) {
+                        out.diagnostics.push(
+                            Diagnostic::error(
+                                "gabkit_argument_spec_type",
+                                format!(
+                                    "{} {problem}; write a number such as {{10.5}} or {{3}} as the sample.",
+                                    placeholder.raw
+                                ),
+                            )
+                            .at_entry(&table.key, &entry.key, Some(&workspace.source_language)),
+                        );
+                    }
+                }
+                params.push(DynamicParameterSchema {
+                    index: placeholder.index,
+                    source_token: placeholder.token.clone(),
+                    data_type,
+                    source: None,
+                });
+            }
+            for argument in &arguments.args {
+                params.push(DynamicParameterSchema {
+                    index: argument.index,
+                    source_token: sample_token(&argument.value),
+                    data_type: data_type_of(&argument.value),
+                    source: Some(argument.source.clone()),
+                });
+            }
+            let is_dynamic = entry.is_dynamic || !arguments.args.is_empty();
+            if is_dynamic {
+                out.dynamic_entries
+                    .insert((table.key.clone(), entry.key.clone()));
+                if table.is_translator && !entry.values.contains_key(&workspace.source_language) {
+                    out.diagnostics.push(
+                        Diagnostic::error(
+                            "dynamic_source_value_missing",
+                            format!(
+                                "Dynamic entry is missing source language {}.",
+                                workspace.source_language
+                            ),
+                        )
+                        .at_entry(
+                            &table.key,
+                            &entry.key,
+                            Some(&workspace.source_language),
+                        ),
+                    );
+                } else {
+                    dynamic_entries.push(DynamicEntrySchema {
+                        key: entry.key.clone(),
+                        value: texts[0].clone(),
+                        params,
+                    });
+                }
+            }
             // Lokate has no explicit "empty on purpose": an empty source is the intended text, and
             // so is an empty translation of it. Any other empty cell is a missing translation.
             let source_is_empty = texts[0].is_empty();
@@ -338,6 +584,18 @@ pub fn build_gabkit_output(
             }));
             writer.write_record(&record).expect("write to memory");
         }
+        if !dynamic_entries.is_empty() {
+            dynamic_entries.sort_by(|left, right| left.key.cmp(&right.key));
+            dynamic_tables.insert(
+                table.key.to_ascii_lowercase(),
+                DynamicTableSchema {
+                    key: table.key.clone(),
+                    source: table.path.clone().unwrap_or_default(),
+                    output: format!("{name}.csv"),
+                    entries: dynamic_entries,
+                },
+            );
+        }
         out.files.push(GabkitFile {
             kind: KIND_LOCALIZATION,
             key: table.key.clone(),
@@ -347,49 +605,13 @@ pub fn build_gabkit_output(
     }
 
     // dynamic.json
-    let dynamic_report =
-        build_dynamic_schema_report_for_mode(workspace, token_cache, RenderMode::Gabkit);
-    out.dynamic_entries = dynamic_report.dynamic_entries.clone();
-    let dynamic_has_errors = dynamic_report.has_errors();
-    if let Some(mut schema) = dynamic_report.schema.filter(|_| !dynamic_has_errors) {
-        // The GabKit file names languages by code, as languages.json does.
-        schema.source_language = locales[0].0.clone();
-        for table in &mut schema.tables {
-            let name = workspace
-                .table(&table.key)
-                .and_then(|table| table.output_path())
-                .and_then(gabkit_table_name);
-            match name {
-                Some(name) => table.output = format!("{name}.csv"),
-                None => {
-                    table.output = String::new();
-                    out.diagnostics.push(
-                        Diagnostic::error(
-                            "gabkit_dynamic_table_without_output",
-                            "Dynamic entries need a table with a localization output for GabKit to find their keys.",
-                        )
-                        .at_entry(&table.key, "", None),
-                    );
-                }
-            }
-            for entry in &mut table.entries {
-                entry.value = tmp_to_gkrt(&entry.value, &known_style, &locales[0].0).text;
-                for parameter in &entry.params {
-                    if parameter.data_type == DynamicDataType::Unknown {
-                        out.diagnostics.push(
-                            Diagnostic::error(
-                                "gabkit_dynamic_parameter_type",
-                                format!(
-                                    "Dynamic parameter {{{}}} has no int, float, bool or string type GabKit can use.",
-                                    parameter.source_token
-                                ),
-                            )
-                            .at_entry(&table.key, &entry.key, Some(&workspace.source_language)),
-                        );
-                    }
-                }
-            }
-        }
+    if !dynamic_tables.is_empty() {
+        let schema = DynamicLocalizationSchema {
+            schema_version: DYNAMIC_SCHEMA_VERSION,
+            // The GabKit file names languages by code, as languages.json does.
+            source_language: locales[0].0.clone(),
+            tables: dynamic_tables.into_values().collect(),
+        };
         match serialize_dynamic_schema(&schema) {
             Ok(bytes) => out.files.push(GabkitFile {
                 kind: KIND_DYNAMIC,
@@ -405,26 +627,16 @@ pub fn build_gabkit_output(
     }
 
     // <Table>.links.json
-    for artifact in build_link_manifest_report(workspace, token_cache).artifacts {
+    let link_report = build_link_manifest_report(workspace, token_cache);
+    for artifact in link_report.artifacts {
         let (Some(manifest), false) = (&artifact.manifest, artifact.has_errors) else {
-            continue;
-        };
-        let file = artifact
-            .relative_path
-            .rsplit('/')
-            .next()
-            .unwrap_or_default();
-        let Some(name) = file
-            .strip_suffix(".link.json")
-            .and_then(|stem| gabkit_table_name(&format!("{stem}.csv")))
-        else {
             continue;
         };
         if let Ok(bytes) = serialize_link_manifest(manifest) {
             out.files.push(GabkitFile {
                 kind: KIND_LINKS,
                 key: artifact.table.clone(),
-                relative_path: format!("{dir}/{name}.links.json"),
+                relative_path: format!("{dir}/{}.links.json", artifact.export),
                 bytes,
             });
         }
@@ -524,13 +736,18 @@ pub fn build_gabkit_output(
                 .map(|(code, name)| Locale {
                     code: code.clone(),
                     name: name.clone(),
+                    number: number_symbols(code).map(|symbols| NumberOut {
+                        decimal: symbols.decimal,
+                        group: symbols.group,
+                        percent: symbols.percent,
+                    }),
                 })
                 .collect(),
             tables: produced_tables.iter().cloned().collect(),
         },
     );
     out.tables = produced_tables.into_iter().collect();
-    Some(out)
+    out
 }
 
 fn normalize_path(path: &str) -> String {
@@ -538,7 +755,7 @@ fn normalize_path(path: &str) -> String {
     path.strip_prefix("./").unwrap_or(&path).to_string()
 }
 
-/// Everything under the workspace that Unity generation, sources or tooling owns.
+/// Everything under the workspace that its sources or tooling own.
 /// Keys are lowercase; values are the path as written and a description.
 fn workspace_owned_paths(workspace: &Workspace) -> BTreeMap<String, (String, String)> {
     let mut owned = BTreeMap::new();
@@ -557,19 +774,11 @@ fn workspace_owned_paths(workspace: &Workspace) -> BTreeMap<String, (String, Str
             &metadata.path,
             format!("the source of table {}", metadata.key),
         );
+        // A legacy Unity output may still sit in the workspace; never write over it.
         add(
             &metadata.output,
-            format!("the Unity output of table {}", metadata.key),
+            format!("the legacy output of table {}", metadata.key),
         );
-        if !metadata.output.trim().is_empty() {
-            let link = Path::new(&metadata.output).with_extension("link.json");
-            add(
-                &link.to_string_lossy(),
-                format!("the link manifest of table {}", metadata.key),
-            );
-        }
-    }
-    for metadata in &workspace.locs {
         add(
             &metadata.keyword,
             format!("the keyword source of table {}", metadata.key),
@@ -583,22 +792,6 @@ fn workspace_owned_paths(workspace: &Workspace) -> BTreeMap<String, (String, Str
     for metadata in &workspace.refs {
         add(&metadata.path, format!("the JSON source {}", metadata.key));
     }
-    add(
-        DYNAMIC_SCHEMA_RELATIVE_PATH,
-        "the dynamic schema".to_string(),
-    );
-    add(
-        DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH,
-        "the dynamic metadata file".to_string(),
-    );
-    add(
-        &dynamic_additional_file_relative_path(&workspace.dynamic_analyzer),
-        "the dynamic metadata file".to_string(),
-    );
-    add(
-        LINK_CSHARP_RELATIVE_PATH,
-        "the generated link C# file".to_string(),
-    );
     owned
 }
 
@@ -623,11 +816,11 @@ fn symlinked_component(root: &Path, dir: &str) -> Option<String> {
 
 /// Why a directory cannot hold GabKit output. Generate removes files there that it wrote on an
 /// earlier run, so the directory must hold nothing else the workspace uses: not a table source, a
-/// resource table, a Unity output, a JSON source, a snapshot or a character set.
+/// resource table, a JSON source or a snapshot.
 fn reserved_dir_reason(dir: &str, owned: &BTreeMap<String, (String, String)>) -> Option<String> {
     let dir = normalize_path(dir);
     let first = dir.split('/').next().unwrap_or_default();
-    if matches!(first, ".lokate" | "character-set" | "resource") {
+    if matches!(first, ".lokate" | "resource") {
         return Some(format!("{first} is managed by Lokate"));
     }
     owned
@@ -659,11 +852,9 @@ fn push_json<T: Serialize>(
     }
 }
 
-/// Validation diagnostics for a workspace in GabKit mode; empty when the mode is off.
+/// Validation diagnostics for the GabKit output of a workspace.
 pub fn validate_gabkit(workspace: &Workspace, token_cache: &mut TextTokenCache) -> Vec<Diagnostic> {
-    build_gabkit_output(workspace, token_cache)
-        .map(|output| output.diagnostics)
-        .unwrap_or_default()
+    build_gabkit_output(workspace, token_cache).diagnostics
 }
 
 /// The `tables` of the `languages.json` that an earlier run of this generator wrote, or None when
@@ -755,9 +946,7 @@ pub(crate) fn write_gabkit_outputs(
     result: &mut GenerateResult,
     snapshot_existing: bool,
 ) -> crate::workspace::Result<()> {
-    let Some(output) = build_gabkit_output(workspace, token_cache) else {
-        return Ok(());
-    };
+    let output = build_gabkit_output(workspace, token_cache);
     let Some(dir) = output.dir.clone() else {
         return Ok(());
     };

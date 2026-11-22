@@ -21,8 +21,9 @@ pub struct CreateTableRequest {
     pub kind: CreateTableKind,
     pub key: String,
     pub path: String,
+    /// The GabKit table name (`<export>.csv` in the output directory); empty means not exported.
     #[serde(default)]
-    pub output: String,
+    pub export: String,
     #[serde(default)]
     pub stylize: bool,
     #[serde(default)]
@@ -116,7 +117,7 @@ fn normalize_and_validate(
 ) -> Result<CreateTableRequest> {
     request.key = request.key.trim().to_string();
     request.path = normalize_relative_path(&request.path);
-    request.output = normalize_relative_path(&request.output);
+    request.export = request.export.trim().to_string();
     request.style = request.style.trim().to_string();
     request.keyword = normalize_relative_path(&request.keyword);
 
@@ -133,10 +134,22 @@ fn normalize_and_validate(
     }
 
     validate_csv_path("CSV path", &request.path, true)?;
-    validate_csv_path("Output path", &request.output, false)?;
     validate_csv_path("Keyword path", &request.keyword, false)?;
-    if !request.output.is_empty() && request.output.eq_ignore_ascii_case(&request.path) {
-        return message("Output path must be different from the source CSV path.");
+    if !request.export.is_empty() {
+        if !crate::gabkit::is_valid_table_name(&request.export) {
+            return message(
+                "Export name must use only letters, numbers, '-' or '_' (it names <name>.csv).",
+            );
+        }
+        if workspace.locs.iter().any(|entry| {
+            crate::workspace::export_of(entry)
+                .is_some_and(|export| export.eq_ignore_ascii_case(&request.export))
+        }) {
+            return message(format!(
+                "Export name '{}' is already used by another table.",
+                request.export
+            ));
+        }
     }
     for entry in &workspace.locs {
         for (configured_kind, configured_path) in
@@ -147,15 +160,6 @@ fn normalize_and_validate(
                 return message(format!(
                     "CSV path '{}' is already used as a configured {configured_kind} path.",
                     request.path
-                ));
-            }
-            if !request.output.is_empty()
-                && !configured_path.is_empty()
-                && configured_path.eq_ignore_ascii_case(&request.output)
-            {
-                return message(format!(
-                    "Output path '{}' is already used as a configured {configured_kind} path.",
-                    request.output
                 ));
             }
         }
@@ -238,8 +242,8 @@ fn request_json(request: &CreateTableRequest) -> Value {
     let mut entry = Map::new();
     entry.insert("key".to_string(), Value::String(request.key.clone()));
     entry.insert("path".to_string(), Value::String(request.path.clone()));
-    if !request.output.is_empty() {
-        entry.insert("output".to_string(), Value::String(request.output.clone()));
+    if !request.export.is_empty() {
+        entry.insert("export".to_string(), Value::String(request.export.clone()));
     }
     if request.kind == CreateTableKind::Translator {
         entry.insert("istranslator".to_string(), Value::Bool(true));
@@ -352,7 +356,7 @@ mod tests {
             kind,
             key: key.to_string(),
             path: path.to_string(),
-            output: String::new(),
+            export: String::new(),
             stylize: false,
             style: String::new(),
             keyword: String::new(),
@@ -365,7 +369,7 @@ mod tests {
     fn creates_translator_csv_and_preserves_unknown_loc_fields() {
         let (directory, workspace) = workspace_fixture();
         let mut input = request(CreateTableKind::Translator, "items", "translator/items.csv");
-        input.output = "final/items.csv".to_string();
+        input.export = "Items".to_string();
         input.stylize = true;
         input.style = "highlight".to_string();
         input.keyword = "resource/keywords.csv".to_string();
@@ -384,7 +388,7 @@ mod tests {
             serde_json::from_slice(&fs::read(directory.path().join("loc.json")).unwrap()).unwrap();
         assert_eq!(loc[0]["futureSetting"]["kept"], true);
         assert_eq!(loc[1]["key"], "items");
-        assert_eq!(loc[1]["output"], "final/items.csv");
+        assert_eq!(loc[1]["export"], "Items");
         assert_eq!(loc[1]["istranslator"], true);
         assert_eq!(loc[1]["stylize"], true);
         assert_eq!(loc[1]["linkable"]["type"], "item");
@@ -432,7 +436,7 @@ mod tests {
     fn creates_format_csv_with_link_source() {
         let (directory, workspace) = workspace_fixture();
         let mut input = request(CreateTableKind::Format, "items", "format/items.csv");
-        input.output = "final/items.csv".to_string();
+        input.export = "Items".to_string();
         input.link_source = Some(LinkSourceMetadata {
             element_type: "item".to_string(),
         });
@@ -483,6 +487,12 @@ mod tests {
                 "final/existing.csv",
             ),
         ];
+        let mut bad_export = request(CreateTableKind::Translator, "new", "translator/new.csv");
+        bad_export.export = "has space".to_string();
+        // The fixture's legacy output names its table "existing".
+        let mut taken_export = request(CreateTableKind::Translator, "new", "translator/new.csv");
+        taken_export.export = "Existing".to_string();
+        let cases = cases.into_iter().chain([bad_export, taken_export]);
         let original_loc = fs::read(directory.path().join("loc.json")).unwrap();
         for input in cases {
             assert!(create_table(&workspace, input).is_err());
@@ -578,7 +588,7 @@ mod tests {
             "kind": "translator",
             "key": "items",
             "path": "translator/items.csv",
-            "output": "",
+            "export": "",
             "style": "",
             "linkable": null,
             "linkSource": null
@@ -588,7 +598,7 @@ mod tests {
         assert_eq!(input.kind, CreateTableKind::Translator);
         assert!(!input.stylize);
         assert!(input.keyword.is_empty());
-        assert!(input.output.is_empty());
+        assert!(input.export.is_empty());
     }
 
     #[test]

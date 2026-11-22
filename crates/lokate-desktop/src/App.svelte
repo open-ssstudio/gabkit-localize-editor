@@ -28,7 +28,7 @@
   const CHANGE_GRID_ROW_HEIGHT = 112
   const CHANGE_GRID_OVERSCAN = 8
   const themeOptions = [
-    { id: 'lokate-studio', label: 'Lokate Studio' },
+    { id: 'lokate-studio', label: 'Studio' },
     { id: 'catppuccin', label: 'Catppuccin Mocha' },
     { id: 'catppuccin-macchiato', label: 'Catppuccin Macchiato' },
     { id: 'catppuccin-frappe', label: 'Catppuccin Frappe' },
@@ -400,7 +400,7 @@
   $: tableSearchItems = selectableTablesForTab(tab)
     .map((table) => ({
       item: table,
-      search: `${table.key} ${table.path || ''} ${table.output || ''}`.toLowerCase()
+      search: `${table.key} ${table.path || ''} ${table.export || ''}`.toLowerCase()
     }))
   $: visibleTables = fuzzyFilter(tableSearchItems, tableQuery, 600)
   $: tableCategories = groupTablesByCategory(visibleTables)
@@ -1657,7 +1657,7 @@
     const selected = await open({
       directory: true,
       multiple: false,
-      title: 'Choose Lokate workspace folder'
+      title: 'Choose GabKit Localize Editor workspace folder'
     })
     if (typeof selected === 'string') {
       await openWorkspace(selected)
@@ -1715,7 +1715,7 @@
       return
     }
     if (!starterWorkspaceParent) {
-      starterWorkspaceError = 'Choose the parent folder where Lokate should create the workspace.'
+      starterWorkspaceError = 'Choose the parent folder where GabKit Localize Editor should create the workspace.'
       return
     }
 
@@ -1738,7 +1738,7 @@
     } catch (error) {
       const detail = String(error).replace(/^Error:\s*/i, '')
       starterWorkspaceError = createdPath
-        ? `The workspace was created at ${createdPath}, but Lokate could not open it: ${detail}`
+        ? `The workspace was created at ${createdPath}, but GabKit Localize Editor could not open it: ${detail}`
         : detail
       log = starterWorkspaceError
       lastNotifiedLog = log
@@ -1778,7 +1778,7 @@
       newTablePath = stem ? `${newTableKind === 'format' ? 'format' : 'translator'}/${stem}.csv` : ''
     }
     if (!newTableOutputEdited) {
-      newTableOutput = stem ? `final/${stem}.csv` : ''
+      newTableOutput = stem.replace(/[^A-Za-z0-9_-]+/g, '')
     }
   }
 
@@ -1851,7 +1851,7 @@
     if (newTableSubmitting) return
     newTableOutputEnabled = !newTableOutputEnabled
     if (newTableOutputEnabled && !newTableOutput) refreshNewTablePathSuggestions()
-    if (newTableErrorField === 'output') {
+    if (newTableErrorField === 'export') {
       newTableError = ''
       newTableErrorField = ''
     }
@@ -1887,7 +1887,7 @@
     const fields = {
       key: newTableKeyInput,
       path: newTablePathInput,
-      output: newTableOutputInput,
+      export: newTableOutputInput,
       linkableType: newTableLinkableTypeInput,
       linkSourceType: newTableLinkSourceTypeInput
     }
@@ -1897,7 +1897,7 @@
   function validateNewTableForm() {
     if (!newTableKey.trim()) return { field: 'key', message: 'Enter the reference key used to identify this table.' }
     if (!newTablePath.trim()) return { field: 'path', message: 'Enter a workspace-relative CSV path.' }
-    if (newTableOutputEnabled && !newTableOutput.trim()) return { field: 'output', message: 'Enter the generated output CSV path or turn off generated output.' }
+    if (newTableOutputEnabled && !newTableOutput.trim()) return { field: 'export', message: 'Enter the GabKit table name or turn off GabKit export.' }
     if (newTableKind === 'translator' && newTableLinkableEnabled && !newTableLinkableType.trim()) {
       return { field: 'linkableType', message: 'Enter the link target type or turn off normalized link targets.' }
     }
@@ -1927,7 +1927,7 @@
           kind: newTableKind,
           key: newTableKey.trim(),
           path: newTablePath.trim(),
-          output: newTableOutputEnabled ? newTableOutput.trim() : '',
+          export: newTableOutputEnabled ? newTableOutput.trim() : '',
           style: newTableStyle,
           linkable: newTableKind === 'translator' && newTableLinkableEnabled
             ? { type: newTableLinkableType.trim() }
@@ -1940,7 +1940,7 @@
     } catch (error) {
       newTableSubmitting = false
       newTableError = String(error).replace(/^Error:\s*/i, '')
-      newTableErrorField = /key/i.test(newTableError) ? 'key' : /output/i.test(newTableError) ? 'output' : /path|csv/i.test(newTableError) ? 'path' : ''
+      newTableErrorField = /key/i.test(newTableError) ? 'key' : /export/i.test(newTableError) ? 'export' : /path|csv/i.test(newTableError) ? 'path' : ''
       log = newTableError
       lastNotifiedLog = log
       await revealNewTableError()
@@ -1964,7 +1964,7 @@
     newTableSubmitting = false
     await closeNewTableDialog({ restoreFocus: false })
     log = activationError
-      ? `Created ${result.table.key} at ${result.table.path}, but Lokate could not open it automatically: ${activationError} Reopen the workspace to continue.`
+      ? `Created ${result.table.key} at ${result.table.path}, but GabKit Localize Editor could not open it automatically: ${activationError} Reopen the workspace to continue.`
       : `Created ${result.table.key} at ${result.table.path}. Add its first ${destination === 'formats' ? 'format' : 'string'}.`
     if (activationError) lastNotifiedLog = log
   }
@@ -1990,7 +1990,7 @@
       externalCsvEditError = ''
       closeFloatingPanels()
       closeContextMenu()
-      log = `Opened ${externalCsvEdit.file_name}. Lokate is read-only until you close the CSV and reload it.`
+      log = `Opened ${externalCsvEdit.file_name}. GabKit Localize Editor is read-only until you close the CSV and reload it.`
     })
   }
 
@@ -2032,7 +2032,7 @@
       await refreshExternalCsvDependentState()
       await refreshUndoState()
       void refreshValidationBadge(workspace)
-      log = `Reloaded ${result.session.file_name}. External CSV edits are now available in Lokate.`
+      log = `Reloaded ${result.session.file_name}. External CSV edits are now available in GabKit Localize Editor.`
     })
   }
 
@@ -2423,7 +2423,7 @@
     if (!left || !right || left.key === right.key) return false
     return metadataPathKey(left.path) === metadataPathKey(right.path)
       && !!left.is_translator === !!right.is_translator
-      && metadataPathKey(left.output) === metadataPathKey(right.output)
+      && metadataPathKey(left.export) === metadataPathKey(right.export)
       && metadataPathKey(left.keyword) === metadataPathKey(right.keyword)
       && (left.style || '').toLowerCase() === (right.style || '').toLowerCase()
   }
@@ -3473,8 +3473,8 @@
   function tableCommandItems() {
     return visibleTables
       .map((table) => commandItem(`table:${table.key}`, 'Tables', table.key, {
-        description: table.path || table.output || '',
-        keywords: `${table.output || ''} ${table.is_format ? 'format' : 'translator'}`,
+        description: table.path || table.export || '',
+        keywords: `${table.export || ''} ${table.is_format ? 'format' : 'translator'}`,
         disabled: !workspace,
         run: () => openNavigationLocation({ table: table.key, language: tableDefaultLanguage(table) }, true)
       }))
@@ -3941,13 +3941,9 @@
     await run(async () => {
       const result = await invoke('generate_workspace', { path: workspace, ignoreErrors: shouldIgnoreErrors })
       const generatedFiles = result.generated_files || []
-      const linkCount = generatedFiles.filter((file) => file.kind === 'link_manifest').length
-      const csharpCount = generatedFiles.filter((file) => file.kind === 'link_csharp').length
-      const localizationCount = generatedFiles.filter((file) => file.kind === 'localization').length
-      const characterSetCount = generatedFiles.filter((file) => file.kind === 'character_set').length
-      const dynamicMetadataCount = generatedFiles.filter((file) => file.kind === 'dynamic_additional_file').length
+      const count = (kind) => generatedFiles.filter((file) => file.kind === kind).length
       const warningText = result.warnings?.length ? ` ${result.warnings.length} warning(s).` : ''
-      log = `Generated ${localizationCount} localization file(s), ${characterSetCount} character-set file(s), ${linkCount} link manifest(s), ${csharpCount} C# link file(s), and ${dynamicMetadataCount} dynamic metadata file(s).${warningText}`
+      log = `Generated ${count('gabkit_localization')} GabKit table(s), ${count('gabkit_dynamic')} dynamic.json, ${count('gabkit_link_manifest')} link manifest(s), languages.json and styles.json.${warningText}`
       if (shouldIgnoreErrors) {
         const report = await invoke('validate_workspace', { path: workspace })
         state = { ...state, validation: report }
@@ -4410,7 +4406,7 @@
     }
     await runAi(
       `Generating ${cells.length} draft${cells.length === 1 ? '' : 's'} for ${selectedRow.key}`,
-      `Lokate is translating every remaining target language and validating the structured responses.`,
+      `GabKit Localize Editor is translating every remaining target language and validating the structured responses.`,
       async () => {
         const result = await invoke('ai_suggest_batch', {
           path: workspace,
@@ -4446,7 +4442,7 @@
     }
     await runAi(
       `Generating ${cells.length} AI draft${cells.length === 1 ? '' : 's'}`,
-      `Lokate is processing the ${label} localization cells in batches. Larger selections can take a little longer.`,
+      `GabKit Localize Editor is processing the ${label} localization cells in batches. Larger selections can take a little longer.`,
       async () => {
         log = `Requesting ${cells.length} ${label} AI draft(s) with ${effectiveAiModel()}.`
         const result = await invoke('ai_suggest_batch', {
@@ -5162,7 +5158,7 @@
       await invoke('chatgpt_login_start')
       chatgptLoginPending = true
       chatgptLoginPollAttempt = 0
-      log = 'ChatGPT sign-in opened in your browser. Lokate will detect completion automatically.'
+      log = 'ChatGPT sign-in opened in your browser. GabKit Localize Editor will detect completion automatically.'
       window.setTimeout(pollChatGptLogin, 1500)
     })
   }
@@ -5194,7 +5190,7 @@
       aiModelOptions = appSettings.chatgpt_model
         ? [{ id: appSettings.chatgpt_model, label: `${appSettings.chatgpt_model} (saved)` }]
         : []
-      log = 'Signed out of ChatGPT for Lokate.'
+      log = 'Signed out of ChatGPT for GabKit Localize Editor.'
     })
   }
 
@@ -5315,7 +5311,7 @@
     if (!workspace) return
     await runAi(
       'Building the localization glossary',
-      'Lokate is analyzing workspace terminology and preparing a reviewable glossary draft.',
+      'GabKit Localize Editor is analyzing workspace terminology and preparing a reviewable glossary draft.',
       async () => {
         log = `Asking AI to build glossary with ${effectiveAiModel()}.`
         const result = await invoke('ai_generate_glossary', {
@@ -5342,7 +5338,7 @@
     const scopeLabel = selectedSet ? `${requestGlossary.terms.length} selected term(s)` : 'all glossary terms'
     await runAi(
       `Translating ${scopeLabel}`,
-      'Lokate is translating terminology across the configured workspace languages.',
+      'GabKit Localize Editor is translating terminology across the configured workspace languages.',
       async () => {
         log = `Asking AI to translate ${scopeLabel} with ${effectiveAiModel()}.`
         const result = await invoke('ai_translate_glossary', {
@@ -5375,7 +5371,7 @@
     if (!workspace) return
     await runAi(
       'Generating game context',
-      'Lokate is synthesizing the workspace glossary and current context into a reviewable AI draft.',
+      'GabKit Localize Editor is synthesizing the workspace glossary and current context into a reviewable AI draft.',
       async () => {
         log = `Asking AI to draft game context with ${effectiveAiModel()}.`
         const result = await invoke('ai_generate_game_context', {
@@ -5698,7 +5694,7 @@
     return fuzzyFilter(
       targets.map((table) => ({
         item: table,
-        search: `${table.key} ${table.path || ''} ${table.output || ''} ${table.is_format ? 'format' : 'translator'}`
+        search: `${table.key} ${table.path || ''} ${table.export || ''} ${table.is_format ? 'format' : 'translator'}`
       })),
       q,
       80
@@ -7833,7 +7829,7 @@
 
   function tableCategory(table) {
     if (table.is_translator) return 'Source files'
-    if (table.is_format && table.output) return 'Final generators'
+    if (table.is_format && table.export) return 'Exported formats'
     if (table.is_format) return 'Format sources'
     if (table.stylize) return 'Styled reference dictionaries'
     return 'Other tables'
@@ -7848,7 +7844,7 @@
   function groupTablesByCategory(items) {
     const order = [
       'Source files',
-      'Final generators',
+      'Exported formats',
       'Styled reference dictionaries',
       'Format sources',
       'Other tables'
@@ -8256,7 +8252,7 @@
         <span>{aiOperation.provider}</span>
         <span>{aiOperation.model}</span>
       </div>
-      <p class="ai-operation-lock-note">Other actions are temporarily locked. Keep Lokate open until this request finishes.</p>
+      <p class="ai-operation-lock-note">Other actions are temporarily locked. Keep GabKit Localize Editor open until this request finishes.</p>
     </div>
   </div>
 {/if}
@@ -8359,7 +8355,7 @@
         </div>
         <div class="external-csv-decision-copy">
           <Icon name="file" size={20} />
-          <p>Save the draft first, discard it, or keep editing in Lokate. External editing makes this workspace read-only until you reload the CSV.</p>
+          <p>Save the draft first, discard it, or keep editing in GabKit Localize Editor. External editing makes this workspace read-only until you reload the CSV.</p>
         </div>
         <div class="modal-actions external-csv-decision-actions">
           <button class="primary" on:click={saveAndOpenExternalCsv}>Save &amp; open</button>
@@ -8421,7 +8417,7 @@
           <div class="modal-header starter-workspace-header">
             <div>
               <h2 id="starter-workspace-title">Create a starter workspace</h2>
-              <p id="starter-workspace-description">Choose a name and location. Lokate will add a small, ready-to-edit example project.</p>
+              <p id="starter-workspace-description">Choose a name and location. GabKit Localize Editor will add a small, ready-to-edit example project.</p>
             </div>
             <button
               class="starter-workspace-close"
@@ -8546,7 +8542,7 @@
 
           <div class="new-table-section-heading">
             <strong>Name and files</strong>
-            <small>Paths stay editable after Lokate suggests them from the table key.</small>
+            <small>Paths stay editable after GabKit Localize Editor suggests them from the table key.</small>
           </div>
           <div class="new-table-grid">
             <label class="new-table-key-field">
@@ -8582,13 +8578,13 @@
                 disabled={newTableSubmitting}
               >
                 <span class="new-table-toggle-track" aria-hidden="true"><span></span></span>
-                <span class="new-table-output-copy"><strong>Generated output</strong><small>Add an output path for Generate.</small></span>
+                <span class="new-table-output-copy"><strong>GabKit export</strong><small>Name the GabKit table Generate writes.</small></span>
               </button>
               {#if newTableOutputEnabled}
                 <label id="new-table-output-path">
-                  <span>Output CSV</span>
-                  <input bind:this={newTableOutputInput} value={newTableOutput} on:input={handleNewTableOutputInput} placeholder="final/items.csv" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'output'} aria-describedby={newTableErrorField === 'output' ? 'new-table-output-help new-table-error' : 'new-table-output-help'} disabled={newTableSubmitting} />
-                  <small id="new-table-output-help">This file is created later when you run Generate.</small>
+                  <span>GabKit table name</span>
+                  <input bind:this={newTableOutputInput} value={newTableOutput} on:input={handleNewTableOutputInput} placeholder="Items" autocomplete="off" spellcheck="false" aria-invalid={newTableErrorField === 'export'} aria-describedby={newTableErrorField === 'export' ? 'new-table-output-help new-table-error' : 'new-table-output-help'} disabled={newTableSubmitting} />
+                  <small id="new-table-output-help">Generate writes it as &lt;name&gt;.csv in the GabKit output directory.</small>
                 </label>
               {/if}
             </div>
@@ -8676,8 +8672,8 @@
 
   <header>
     <div class="brand">
-      <span class="brand-mark">L</span>
-      <strong>Lokate</strong>
+      <span class="brand-mark">G</span>
+      <strong>GabKit Localize Editor</strong>
     </div>
     {#if state}
       <button class="workspace-identity" on:click={() => switchTab('home')} title={openedWorkspacePath}>
@@ -8725,7 +8721,7 @@
           <span class="external-csv-status-file">
             <Icon name="file" />
             <span>
-              <small>Editing externally · Lokate read-only</small>
+              <small>Editing externally · GabKit Localize Editor read-only</small>
               <strong>{externalCsvEdit.file_name}</strong>
             </span>
           </span>
@@ -8910,7 +8906,7 @@
           </div>
         </div>
 
-        <div class="getting-started-flow" aria-label="Lokate workflow">
+        <div class="getting-started-flow" aria-label="GabKit Localize Editor workflow">
           <div><span>1</span><strong>Create or open</strong><small>Start fresh or choose your localization workspace.</small></div>
           <div><span>2</span><strong>Edit</strong><small>Translate strings with source context.</small></div>
           <div><span>3</span><strong>Review</strong><small>Check issues and changed content.</small></div>
@@ -8966,7 +8962,7 @@
           </div>
         </div>
         <div class="table-search">
-          <input bind:this={tableSearchInput} aria-label={tab === 'formats' ? 'Search format groups' : 'Search string tables'} placeholder={tab === 'formats' ? 'Find a format group' : 'Search tables, source, output'} bind:value={tableQuery} />
+          <input bind:this={tableSearchInput} aria-label={tab === 'formats' ? 'Search format groups' : 'Search string tables'} placeholder={tab === 'formats' ? 'Find a format group' : 'Search tables, source, export'} bind:value={tableQuery} />
         </div>
         <div class="table-browser-list">
           {#each tableCategories as group}
@@ -8985,7 +8981,7 @@
                     <span class="table-main">
                       <strong>{table.key}</strong>
                       <small>{table.path || 'no source file'}</small>
-                      {#if table.output}<small class="output">final: {table.output}</small>{/if}
+                      {#if table.export}<small class="output">GabKit: {table.export}</small>{/if}
                     </span>
                     <span class="table-meta">
                       <b>{table.rows}</b>
@@ -9179,7 +9175,7 @@
                   />
                   <span>
                     <strong>Dynamic</strong>
-                    <small>Include selected keys in generated dynamic metadata.</small>
+                    <small>Mark selected keys as dynamic: GabKit gets their argument types in dynamic.json.</small>
                   </span>
                   <em>{selectedDynamicStringRowCount}/{selectedStringRowCount}</em>
                 </label>
@@ -9312,7 +9308,7 @@
                   />
                   <span>
                     <strong>Dynamic</strong>
-                    <small>Include this key in generated dynamic metadata.</small>
+                    <small>Mark this key as dynamic: GabKit gets its argument types in dynamic.json.</small>
                   </span>
                   <em>{selectedRow.is_dynamic ? 'On' : 'Off'}</em>
                 </label>
@@ -9341,9 +9337,9 @@
                 <div class="table-info" role="button" tabindex="0" aria-label="Format file actions" on:click={(event) => activeTable && openTableContextMenu(event, activeTable)} on:keydown={handleTableInfoKeydown} on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
                   <span>Format file</span>
                   <code>{activeTable?.path || '-'}</code>
-                  {#if activeTable?.output}
-                    <span>Generated output</span>
-                    <code>{activeTable.output}</code>
+                  {#if activeTable?.export}
+                    <span>GabKit table</span>
+                    <code>{activeTable.export}</code>
                   {/if}
                 </div>
                 <button class="danger" on:click={deleteSelectedRow} disabled={!canEditStructure}>Delete format</button>
@@ -9353,9 +9349,9 @@
             <div class="table-info" role="button" tabindex="0" aria-label="Source file actions" on:click={(event) => activeTable && openTableContextMenu(event, activeTable)} on:keydown={handleTableInfoKeydown} on:contextmenu={(event) => activeTable && openTableContextMenu(event, activeTable)}>
               <span>Source file</span>
               <code>{activeTable?.path || '-'}</code>
-              {#if activeTable?.output}
-                <span>Final output</span>
-                <code>{activeTable.output}</code>
+              {#if activeTable?.export}
+                <span>GabKit table</span>
+                <code>{activeTable.export}</code>
               {/if}
             </div>
           {/if}
@@ -9653,7 +9649,7 @@
         {/if}
         {#if changesSummary?.external_edits}
           <div class="compact-notice action-notice">
-            <span>{changesSummary.external_edits} direct CSV edit{changesSummary.external_edits === 1 ? '' : 's'} detected since Lokate last scanned this workspace.</span>
+            <span>{changesSummary.external_edits} direct CSV edit{changesSummary.external_edits === 1 ? '' : 's'} detected since GabKit Localize Editor last scanned this workspace.</span>
             <button on:click={updateScannedBaseline} disabled={busy}>Update scanned baseline</button>
           </div>
         {/if}
@@ -9978,11 +9974,11 @@
               <div class="style-markup-fields">
                 <label>
                   <span>Opening markup</span>
-                  <textarea rows="3" value={selectedStyle.config.start || ''} placeholder="Optional custom opening output" spellcheck="false" on:input={(event) => updateStyleEntry(selectedStyle.name, { start: event.currentTarget.value })}></textarea>
+                  <textarea rows="3" value={selectedStyle.config.start || ''} placeholder="Optional custom opening markup" spellcheck="false" on:input={(event) => updateStyleEntry(selectedStyle.name, { start: event.currentTarget.value })}></textarea>
                 </label>
                 <label>
                   <span>Closing markup</span>
-                  <textarea rows="3" value={selectedStyle.config.end || ''} placeholder="Optional custom closing output" spellcheck="false" on:input={(event) => updateStyleEntry(selectedStyle.name, { end: event.currentTarget.value })}></textarea>
+                  <textarea rows="3" value={selectedStyle.config.end || ''} placeholder="Optional custom closing markup" spellcheck="false" on:input={(event) => updateStyleEntry(selectedStyle.name, { end: event.currentTarget.value })}></textarea>
                 </label>
               </div>
 
@@ -10358,7 +10354,7 @@
                 <div class="settings-help-card">
                   <div>
                     <strong>ChatGPT subscription authentication</strong>
-                    <span>Lokate runs an isolated Codex App Server session for sign-in, model discovery, and structured AI requests. It does not reuse or alter your normal Codex CLI login.</span>
+                    <span>GabKit Localize Editor runs an isolated Codex App Server session for sign-in, model discovery, and structured AI requests. It does not reuse or alter your normal Codex CLI login.</span>
                   </div>
                   <div class="row-actions">
                     <button on:click={refreshChatGptAccount} disabled={busy}>Refresh status</button>
@@ -10390,7 +10386,7 @@
                 </label>
                 <div class="settings-note">
                   <strong>Subscription scope</strong>
-                  <span>All Lokate AI features use this provider after you save settings. Availability and limits follow the signed-in ChatGPT plan.</span>
+                  <span>All GabKit Localize Editor AI features use this provider after you save settings. Availability and limits follow the signed-in ChatGPT plan.</span>
                 </div>
               {:else}
                 <label>

@@ -24,13 +24,17 @@ pub enum WorkspaceError {
 
 pub type Result<T> = std::result::Result<T, WorkspaceError>;
 
-pub const DEFAULT_DYNAMIC_ANALYZER: &str = "Game.LocalizationGenerator";
-
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FileMetadata {
     pub key: String,
     pub path: String,
-    #[serde(default)]
+    /// The GabKit table name this table is exported as, for example `"UI"`. A table without one
+    /// is authoring-only: it is read by references but has no `<Table>.csv` of its own.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub export: String,
+    /// Legacy Unity output path (`final/UILocalize.csv`). Only its file stem, minus `Localize`,
+    /// still means something: it names the exported table when `export` is not set.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
     pub output: String,
     #[serde(default)]
     pub keyword: String,
@@ -49,22 +53,28 @@ pub struct FileMetadata {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LocDocument {
-    #[serde(default = "default_dynamic_analyzer")]
-    pub dynamic_analyzer: String,
-    /// Opt-in GabKit output, for example `"gabkit": { "output": "gabkit" }`.
+    /// Where Generate writes, for example `"gabkit": { "output": "gabkit" }`; absent means the default.
     #[serde(default)]
-    pub gabkit: Option<GabkitConfig>,
+    pub gabkit: GabkitConfig,
     pub tables: Vec<FileMetadata>,
 }
 
 pub const DEFAULT_GABKIT_OUTPUT: &str = "gabkit";
 
-/// Presence of this object in `loc.json` turns GabKit output mode on for the workspace.
+/// The output directory setting of `loc.json`.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct GabkitConfig {
     /// Output directory relative to the workspace root.
     #[serde(default = "default_gabkit_output")]
     pub output: String,
+}
+
+impl Default for GabkitConfig {
+    fn default() -> Self {
+        Self {
+            output: default_gabkit_output(),
+        }
+    }
 }
 
 fn default_gabkit_output() -> String {
@@ -85,7 +95,6 @@ fn check_gabkit_value(document: &Value) -> Result<()> {
         return Ok(());
     };
     let message = match gabkit {
-        Value::Null => return Ok(()),
         Value::Object(object) => match object.get("output") {
             None | Some(Value::String(_)) => return Ok(()),
             Some(other) => format!(
@@ -114,7 +123,7 @@ fn json_kind(value: &Value) -> &'static str {
 
 pub fn parse_loc_document(data: &[u8]) -> Result<LocDocument> {
     let data = strip_bom(data);
-    // The typed parse decides what loads, so Unity-only documents behave as before; the untyped
+    // The typed parse decides what loads, so Unity-only fields are simply not read; the untyped
     // read only rejects a malformed `gabkit` value, by name, before the typed error is returned.
     let parsed = serde_json::from_slice::<LocDocumentFormat>(data);
     if let Ok(value) = serde_json::from_slice::<Value>(data) {
@@ -124,15 +133,48 @@ pub fn parse_loc_document(data: &[u8]) -> Result<LocDocument> {
     Ok(match document {
         LocDocumentFormat::Canonical(document) => document,
         LocDocumentFormat::Legacy(tables) => LocDocument {
-            dynamic_analyzer: default_dynamic_analyzer(),
-            gabkit: None,
+            gabkit: GabkitConfig::default(),
             tables,
         },
     })
 }
 
-fn default_dynamic_analyzer() -> String {
-    DEFAULT_DYNAMIC_ANALYZER.to_string()
+/// Settings of a Lokate (Unity) workspace that the GabKit localize editor no longer reads.
+/// Each is reported once as a `deprecated_setting` warning and otherwise ignored.
+fn deprecated_loc_settings(data: &[u8]) -> Vec<String> {
+    let Ok(value) = serde_json::from_slice::<Value>(strip_bom(data)) else {
+        return Vec::new();
+    };
+    let mut notes = Vec::new();
+    if value.get("dynamicAnalyzer").is_some() {
+        notes.push(
+            "loc.json dynamicAnalyzer is ignored: there is no Roslyn additional file any more; Generate writes gabkit/dynamic.json"
+                .to_string(),
+        );
+    }
+    let tables = value
+        .as_array()
+        .or_else(|| value.get("tables").and_then(Value::as_array));
+    for table in tables.into_iter().flatten() {
+        let key = table.get("key").and_then(Value::as_str).unwrap_or("?");
+        if let Some(output) = table.get("output").and_then(Value::as_str) {
+            if !output.trim().is_empty() {
+                let has_export = table
+                    .get("export")
+                    .and_then(Value::as_str)
+                    .is_some_and(|export| !export.trim().is_empty());
+                notes.push(if has_export {
+                    format!("table {key}: output {output:?} is ignored; the file is no longer written")
+                } else {
+                    format!(
+                        "table {key}: output {output:?} is a Unity setting; only its file name still names the exported table, so write \"export\": \"{}\" instead",
+                        crate::gabkit::legacy_export_name(output)
+                    )
+                });
+            }
+        }
+    }
+    notes
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -166,10 +208,8 @@ pub struct Workspace {
     pub root: PathBuf,
     pub languages: Vec<String>,
     pub source_language: String,
-    #[serde(default = "default_dynamic_analyzer")]
-    pub dynamic_analyzer: String,
     #[serde(default)]
-    pub gabkit: Option<GabkitConfig>,
+    pub gabkit: GabkitConfig,
     pub locs: Vec<FileMetadata>,
     pub refs: Vec<FileMetadata>,
     pub styles: BTreeMap<String, StyleEntry>,
@@ -184,7 +224,8 @@ pub struct Workspace {
 pub struct StringTable {
     pub key: String,
     pub path: Option<String>,
-    pub output: Option<String>,
+    /// The GabKit table name this table is exported as, when it is exported.
+    pub export: Option<String>,
     pub keyword: Option<String>,
     pub is_translator: bool,
     pub is_resource: bool,
@@ -215,7 +256,7 @@ pub struct StringEntry {
 pub struct TableSummary {
     pub key: String,
     pub path: Option<String>,
-    pub output: Option<String>,
+    pub export: Option<String>,
     pub keyword: Option<String>,
     pub stylize: bool,
     pub style: Option<String>,
@@ -263,8 +304,11 @@ impl Workspace {
             ));
         }
         let source_language = languages[0].clone();
-        let loc_document = parse_loc_document(&fs::read(root.join("loc.json"))?)?;
-        let dynamic_analyzer = loc_document.dynamic_analyzer;
+        let loc_bytes = fs::read(root.join("loc.json"))?;
+        let loc_document = parse_loc_document(&loc_bytes)?;
+        for note in deprecated_loc_settings(&loc_bytes) {
+            load_report.push(Diagnostic::warning("deprecated_setting", note).at_file("loc.json"));
+        }
         let gabkit = loc_document.gabkit;
         let locs = loc_document.tables;
         let refs: Vec<FileMetadata> = read_json(root.join("ref.json"))?;
@@ -307,7 +351,6 @@ impl Workspace {
             root,
             languages,
             source_language,
-            dynamic_analyzer,
             gabkit,
             locs,
             refs,
@@ -362,7 +405,7 @@ impl Workspace {
             .map(|table| TableSummary {
                 key: table.key.clone(),
                 path: table.path.clone(),
-                output: table.output.clone(),
+                export: table.export.clone(),
                 keyword: table.keyword.clone(),
                 stylize: table.stylize,
                 style: table.style.clone(),
@@ -453,9 +496,20 @@ impl Workspace {
 }
 
 impl StringTable {
-    pub fn output_path(&self) -> Option<&str> {
-        self.output.as_deref().filter(|v| !v.is_empty())
+    /// The GabKit table name, when this table is exported.
+    pub fn export_name(&self) -> Option<&str> {
+        self.export.as_deref().filter(|v| !v.is_empty())
     }
+}
+
+/// The export name of a table: `export`, else the legacy `output` stem.
+pub(crate) fn export_of(metadata: &FileMetadata) -> Option<String> {
+    let export = metadata.export.trim();
+    if !export.is_empty() {
+        return Some(export.to_string());
+    }
+    let output = metadata.output.trim();
+    (!output.is_empty()).then(|| crate::gabkit::legacy_export_name(output))
 }
 
 fn read_json<T: for<'de> Deserialize<'de>>(path: impl AsRef<Path>) -> Result<T> {
@@ -569,7 +623,7 @@ fn table_alias_signature(metadata: &FileMetadata) -> String {
     [
         normalize_metadata_path(&metadata.path),
         metadata.is_translator.to_string(),
-        normalize_metadata_path(&metadata.output),
+        export_of(metadata).unwrap_or_default().to_lowercase(),
         normalize_metadata_path(&metadata.keyword),
         metadata.style.to_lowercase(),
         metadata.stylize.to_string(),
@@ -662,7 +716,7 @@ fn load_language_table(
                 .and_then(|v| v.to_str())
                 .map(|v| format!("resource/{v}"))
         }),
-        output: metadata.map(|m| m.output.clone()).filter(|v| !v.is_empty()),
+        export: metadata.and_then(export_of),
         keyword: metadata
             .map(|m| m.keyword.clone())
             .filter(|v| !v.is_empty()),
@@ -710,7 +764,7 @@ fn load_format_table(key: &str, path: &Path, metadata: &FileMetadata) -> Result<
     Ok(StringTable {
         key: key.to_string(),
         path: Some(metadata.path.clone()),
-        output: (!metadata.output.is_empty()).then(|| metadata.output.clone()),
+        export: export_of(metadata),
         keyword: (!metadata.keyword.is_empty()).then(|| metadata.keyword.clone()),
         is_translator: false,
         is_resource: false,
@@ -1436,22 +1490,30 @@ mod tests {
     }
 
     #[test]
-    fn parses_canonical_loc_document_with_global_analyzer() {
+    fn parses_canonical_loc_document_and_ignores_unity_settings() {
         let document = parse_loc_document(
             br#"{
                 "dynamicAnalyzer":"Studio.Project.Generator",
+                "gabkit":{"output":"out"},
                 "tables":[{"key":"ui","path":"translator/UI.csv","istranslator":true}]
             }"#,
         )
         .unwrap();
 
-        assert_eq!(document.dynamic_analyzer, "Studio.Project.Generator");
+        assert_eq!(document.gabkit.output, "out");
         assert_eq!(document.tables.len(), 1);
         assert_eq!(document.tables[0].key, "ui");
+        assert_eq!(
+            deprecated_loc_settings(
+                br#"{"dynamicAnalyzer":"X","tables":[{"key":"ui","path":"a.csv","output":"final/UILocalize.csv"}]}"#
+            )
+            .len(),
+            2
+        );
     }
 
     #[test]
-    fn defaults_canonical_and_legacy_loc_documents_to_global_analyzer() {
+    fn defaults_canonical_and_legacy_loc_documents_to_the_gabkit_directory() {
         let canonical =
             parse_loc_document(br#"{"tables":[{"key":"ui","path":"translator/UI.csv"}]}"#).unwrap();
         let legacy = parse_loc_document(
@@ -1467,8 +1529,8 @@ mod tests {
         )
         .unwrap();
 
-        assert_eq!(canonical.dynamic_analyzer, DEFAULT_DYNAMIC_ANALYZER);
-        assert_eq!(legacy.dynamic_analyzer, DEFAULT_DYNAMIC_ANALYZER);
+        assert_eq!(canonical.gabkit.output, DEFAULT_GABKIT_OUTPUT);
+        assert_eq!(legacy.gabkit.output, DEFAULT_GABKIT_OUTPUT);
         assert_eq!(legacy.tables.len(), 2);
     }
 
@@ -1585,8 +1647,8 @@ mod tests {
         assert_eq!(
             workspace
                 .table("uitranslator")
-                .and_then(|table| table.output.as_deref()),
-            Some("final/UILocalize.csv")
+                .and_then(|table| table.export.as_deref()),
+            Some("UI")
         );
     }
 
@@ -1637,8 +1699,7 @@ mod tests {
             root: PathBuf::new(),
             languages: languages.clone(),
             source_language: "English(en)".to_string(),
-            dynamic_analyzer: DEFAULT_DYNAMIC_ANALYZER.to_string(),
-            gabkit: None,
+            gabkit: Default::default(),
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -1648,7 +1709,7 @@ mod tests {
                 StringTable {
                     key: "ui".to_string(),
                     path: Some("ui.csv".to_string()),
-                    output: None,
+                    export: None,
                     keyword: None,
                     is_translator: true,
                     is_resource: false,
@@ -1817,6 +1878,7 @@ mod tests {
         workspace.locs.push(FileMetadata {
             key: "ui_alias".to_string(),
             path: "translator/UITranslator.csv".to_string(),
+            export: String::new(),
             output: String::new(),
             keyword: String::new(),
             stylize: false,

@@ -1,5 +1,6 @@
 {
   "item_1001": {
-    "Amount": 5
+    "Amount": 5,
+    "Chance": 0.25
   }
 }

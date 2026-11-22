@@ -4459,8 +4459,7 @@ mod undo_tests {
             root: PathBuf::new(),
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
-            dynamic_analyzer: lokate_core::DEFAULT_DYNAMIC_ANALYZER.to_string(),
-            gabkit: None,
+            gabkit: Default::default(),
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -4470,7 +4469,7 @@ mod undo_tests {
                 lokate_core::StringTable {
                     key: "ui".to_string(),
                     path: Some("ui.csv".to_string()),
-                    output: None,
+                    export: None,
                     keyword: None,
                     is_translator: true,
                     is_resource: false,

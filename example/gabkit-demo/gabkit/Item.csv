@@ -1,4 +1,5 @@
 Key,en,vi-VN,fr
 Item1001_name,<style=info>Sun Blade</style>,<style=info>Kiếm Mặt Trời</style>,<style=info>Lame du soleil</style>
-Item1001_des,Deals 5 damage with <style=info><icon=icon_keyword_101/>Burn</style> and guards <style=info>Moon Shield</style>.,Deals 5 damage with <style=info><icon=icon_keyword_101/>Cháy</style> and guards <style=info>Khiên Mặt Trăng</style>.,Deals 5 damage with <style=info><icon=icon_keyword_101/>Brûlure</style> and guards <style=info>Bouclier de lune</style>.
+Item1001_des,Deals {0} damage with <style=info><icon=icon_keyword_101/>Burn</style> and guards <style=info>Moon Shield</style>.,Deals {0} damage with <style=info><icon=icon_keyword_101/>Cháy</style> and guards <style=info>Khiên Mặt Trăng</style>.,Deals {0} damage with <style=info><icon=icon_keyword_101/>Brûlure</style> and guards <style=info>Bouclier de lune</style>.
+Item1001_crit,Crit chance {0:P} for {1:D3} hits.,Crit chance {0:P} for {1:D3} hits.,Crit chance {0:P} for {1:D3} hits.
 Item1002_name,<style=info>Moon Shield</style>,<style=info>Khiên Mặt Trăng</style>,<style=info>Bouclier de lune</style>

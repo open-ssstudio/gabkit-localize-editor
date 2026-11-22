@@ -353,8 +353,7 @@ mod tests {
             root: std::env::temp_dir(),
             languages: vec!["en".to_string(), "fr".to_string()],
             source_language: "en".to_string(),
-            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
-            gabkit: None,
+            gabkit: Default::default(),
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -364,7 +363,7 @@ mod tests {
                 StringTable {
                     key: "skill".to_string(),
                     path: None,
-                    output: None,
+                    export: None,
                     keyword: None,
                     is_translator: true,
                     is_resource: false,

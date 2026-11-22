@@ -76,7 +76,7 @@
   {
     "key": "ItemLocalize",
     "path": "format/ItemFormat.csv",
-    "output": "final/ItemLocalize.csv",
+    "export": "Item",
     "keyword": "keyword/ItemLinkedKeyword.csv",
     "linkSource": {
       "type": "item"
@@ -86,7 +86,7 @@
     {
     "key": "SpellLocalize",
     "path": "format/SpellFormat.csv",
-    "output": "final/SpellLocalize.csv",
+    "export": "Spell",
     "keyword": "keyword/SpellLinkedKeyword.csv",
     "linkSource": {
       "type": "spell"
@@ -96,7 +96,7 @@
   {
     "key": "PerCurseLocalize",
     "path": "format/PerkCurseFormat.csv",
-    "output": "final/PerkCurseLocalize.csv",
+    "export": "PerkCurse",
     "keyword": "keyword/PerkCurseLinkedKeyword.csv",
     "linkSource": {
       "type": "perk_curse"
@@ -106,12 +106,12 @@
    {
     "key": "EquipmnentLocalize",
     "path": "format/EquipmentFormat.csv",
-    "output": "final/EquipmentLocalize.csv"
+    "export": "Equipment"
   },
   {
     "key": "IntentTranslator",
     "path": "format/IntentFormat.csv",
-    "output": "final/IntentLocalize.csv",
+    "export": "Intent",
     "keyword": "keyword/IntentLinkedKeyword.csv",
     "linkSource": {
       "type": "intent"
@@ -121,7 +121,7 @@
   {
     "key": "KeywordTranslator",
     "path": "format/KeywordFormat.csv",
-    "output": "final/KeywordLocalize.csv",
+    "export": "Keyword",
     "keyword": "keyword/KeywordLinkedKeyword.csv",
     "linkSource": {
       "type": "keyword"
@@ -131,50 +131,50 @@
   {
     "key": "UITranslator",
     "path": "translator/UITranslator.csv",
-    "output": "final/UILocalize.csv",
+    "export": "UI",
     "istranslator": true
   },
    {
     "key": "MailTranslator",
     "path": "translator/MailTranslator.csv",
-    "output": "final/MailLocalize.csv",
+    "export": "Mail",
      "istranslator": true
   },
   {
     "key": "StageEventTranslator",
     "path": "translator/StageEventTranslator.csv",
-    "output": "final/StageEventLocalize.csv",
+    "export": "StageEvent",
     "style": "stageevent1",
     "istranslator": true
   },
   {
     "key": "QuestTranslator",
     "path": "translator/QuestTranslator.csv",
-    "output": "final/QuestLocalize.csv",
+    "export": "Quest",
     "istranslator": true
   },
   {
     "key": "TutorialTranslator",
     "path": "translator/TutorialTranslator.csv",
-    "output": "final/TutorialLocalize.csv",
+    "export": "Tutorial",
     "istranslator": true
   },
   {
     "key": "GameModeTranslator",
     "path": "translator/GameModeTranslator.csv",
-    "output": "final/GameModeLocalize.csv",
+    "export": "GameMode",
     "istranslator": true
   },
    {
     "key": "AccountSystemTranslator",
     "path": "translator/AccountSystemTranslator.csv",
-    "output": "final/AccountSystemLocalize.csv",
+    "export": "AccountSystem",
      "istranslator": true
   },
    {
     "key": "OtherNameTranslator",
     "path": "translator/OtherNameTranslator.csv",
-    "output": "final/OtherNameTranslatorLocalize.csv",
+    "export": "OtherNameTranslator",
      "istranslator": true
   }
 ]

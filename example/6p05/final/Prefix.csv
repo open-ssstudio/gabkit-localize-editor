@@ -1,9 +1,0 @@
-Key,Id,English(en),Vietnamese (Vietnam)(vi-VN)
-eh_tag,33302192128,{0}. Added by {1},{0}. Thêm bởi {1}
-eff_stack,33327357952,{0} (x{1}),{0} (x{1})
-m01021_at_demise_r0,33327357953,Demise: Summon an exact copy of that ally,Tử vong: Triệu hồi một bản sao của đồng minh đó
-m01021_at_demise_r1,33327357954,Demise: Summon that ally and double its stats,Tử vong: Triệu hồi một bản sao của đồng minh đó và gấp đôi chỉ số của nó
-m01021_at_demise_r2,33327357955,Demise: Summon that ally and tripple its stats,Tử vong: Triệu hồi một bản sao của đồng minh đó và gấp ba chỉ số của nó
-daily_prefix,,Daily,Ngày
-weekly_prefix,,Weekly,Tuần
-objective_prefix,,Objective,Mục tiêu

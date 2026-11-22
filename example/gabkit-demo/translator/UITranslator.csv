@@ -1,6 +1,7 @@
 Key,Id,English(en),Vietnamese (Vietnam)(vi-VN),French(fr),Dynamic
 title,,Hero <style.hot>Guild</style>,<style.hot>Hội</style> anh hùng,<style.hot>Guilde</style> des héros,
 deal_damage,,Deal {10.0} damage in {3} times.,Gây {10.0} sát thương trong {3} lần.,Infligez {10.0} dégâts en {3} fois.,true
+heal,,Heal {12.34:F1} HP,Hồi {12.34:F1} máu,Soigne {12.34:F1} PV,true
 shout,,<uppercase>level up!</uppercase> <sprite name=icon_gold>,<uppercase>lên cấp!</uppercase> <sprite name=icon_gold>,<uppercase>niveau supérieur !</uppercase> <sprite name=icon_gold>,
 quiet,,<lowercase>SHH</lowercase> now,<lowercase>IM</lowercase> nào,<lowercase>CHUT</lowercase> maintenant,
 two_lines,,First line<br>Second line,Dòng một<br>Dòng hai,Première ligne<br>Deuxième ligne,

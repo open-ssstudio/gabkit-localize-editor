@@ -5,15 +5,30 @@
   "locales": [
     {
       "code": "en",
-      "name": "English"
+      "name": "English",
+      "number": {
+        "decimal": ".",
+        "group": ",",
+        "percent": "{}%"
+      }
     },
     {
       "code": "vi-VN",
-      "name": "Vietnamese (Vietnam)"
+      "name": "Vietnamese (Vietnam)",
+      "number": {
+        "decimal": ",",
+        "group": ".",
+        "percent": "{}%"
+      }
     },
     {
       "code": "fr",
-      "name": "French"
+      "name": "French",
+      "number": {
+        "decimal": ",",
+        "group": " ",
+        "percent": "{} %"
+      }
     }
   ],
   "tables": [

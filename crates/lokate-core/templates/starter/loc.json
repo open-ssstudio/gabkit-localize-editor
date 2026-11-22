@@ -1,22 +1,22 @@
 {
-  "dynamicAnalyzer": "Game.LocalizationGenerator",
+  "gabkit": { "output": "gabkit" },
   "tables": [
     {
       "key": "basics",
       "path": "translator/BasicsTranslator.csv",
-      "output": "final/BasicsLocalize.csv",
+      "export": "Basics",
       "istranslator": true
     },
     {
       "key": "plants",
       "path": "translator/PlantsTranslator.csv",
-      "output": "final/PlantsLocalize.csv",
+      "export": "Plants",
       "istranslator": true
     },
     {
       "key": "combat",
       "path": "translator/CombatTranslator.csv",
-      "output": "final/CombatLocalize.csv",
+      "export": "Combat",
       "istranslator": true
     }
   ]

@@ -1,8 +1,6 @@
 use crate::diagnostics::{Diagnostic, DiagnosticReport, Severity};
-use crate::dynamic_schema::build_dynamic_schema_report;
 use crate::glossary::{glossary_diagnostics, load_glossary};
 use crate::history::{ai_dir, source_text};
-use crate::link_csharp::build_link_csharp_report;
 use crate::link_manifest::build_link_manifest_report;
 use crate::references::{build_reference_report_with_tokens, ReferenceReport};
 use crate::sprites::load_sprite_catalog;
@@ -52,14 +50,9 @@ pub fn validate_workspace_with_reference_report(
     validate_syntax(workspace, &mut report, token_cache);
     validate_sprites(workspace, &mut report);
     validate_placeholders(workspace, &mut report, token_cache);
-    report
-        .diagnostics
-        .extend(build_dynamic_schema_report(workspace, token_cache).diagnostics);
     validate_references_from_report(refs, &mut report);
     let link_report = build_link_manifest_report(workspace, token_cache);
-    let link_csharp_report = build_link_csharp_report(workspace, &link_report);
     report.diagnostics.extend(link_report.diagnostics);
-    report.diagnostics.extend(link_csharp_report.diagnostics);
     validate_glossary_terms(workspace, &mut report);
     report
         .diagnostics
@@ -262,7 +255,38 @@ fn validate_placeholders(
                     target,
                 );
                 let target_set = placeholder_set_from_analysis(&target_analysis);
-                for missing in source_set.difference(&target_set) {
+                let mut missing_set = source_set
+                    .difference(&target_set)
+                    .cloned()
+                    .collect::<Vec<_>>();
+                let mut extra_set = target_set
+                    .difference(&source_set)
+                    .cloned()
+                    .collect::<Vec<_>>();
+                // A translation keeps the source's number format per argument: the same sample
+                // with another specifier is one mistake, not a missing and an extra placeholder.
+                for missing in std::mem::take(&mut missing_set) {
+                    let base = crate::number_format::split_spec(&missing).0;
+                    match extra_set
+                        .iter()
+                        .position(|extra| crate::number_format::split_spec(extra).0 == base)
+                    {
+                        Some(position) => {
+                            let extra = extra_set.remove(position);
+                            report.push(
+                                Diagnostic::error(
+                                    "gabkit_argument_spec_mismatch",
+                                    format!(
+                                        "Translation writes {{{extra}}} but the source has {{{missing}}}; keep the source's number format."
+                                    ),
+                                )
+                                .at_entry(&table.key, &entry.key, Some(language)),
+                            );
+                        }
+                        None => missing_set.push(missing),
+                    }
+                }
+                for missing in &missing_set {
                     report.push(
                         Diagnostic::error(
                             "missing_placeholder",
@@ -271,7 +295,7 @@ fn validate_placeholders(
                         .at_entry(&table.key, &entry.key, Some(language)),
                     );
                 }
-                for extra in target_set.difference(&source_set) {
+                for extra in &extra_set {
                     let diagnostic = if dynamic_entries
                         .contains(&(table.key.as_str(), entry.key.as_str()))
                     {
@@ -523,8 +547,7 @@ mod sprite_validation_tests {
             root: root.path().to_path_buf(),
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
-            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
-            gabkit: None,
+            gabkit: Default::default(),
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -534,7 +557,7 @@ mod sprite_validation_tests {
                 StringTable {
                     key: "ui".to_string(),
                     path: None,
-                    output: None,
+                    export: None,
                     keyword: None,
                     is_translator: true,
                     is_resource: false,

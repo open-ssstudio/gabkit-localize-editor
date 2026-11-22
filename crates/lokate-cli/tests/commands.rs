@@ -17,6 +17,16 @@ fn copy_dir(from: &Path, to: &Path) {
         }
     }
 }
+/// The demo workspace: GabKit-clean, so validate and generate succeed.
+fn demo_fixture() -> tempfile::TempDir {
+    let temp = tempfile::tempdir().unwrap();
+    copy_dir(
+        &Path::new(env!("CARGO_MANIFEST_DIR")).join("../../example/gabkit-demo"),
+        temp.path(),
+    );
+    temp
+}
+
 fn fixture() -> tempfile::TempDir {
     let temp = tempfile::tempdir().unwrap();
     copy_dir(
@@ -71,13 +81,12 @@ fn assert_unchanged(root: &Path, before: &BTreeMap<PathBuf, Vec<u8>>) {
 }
 #[test]
 fn validates_generates_and_checks_without_writes() {
-    let temp = fixture();
+    let temp = demo_fixture();
     let root = temp.path();
     let report = run(root, &["validate"], 0);
     assert!(report["diagnostics"].is_array());
     let generated = run(root, &["generate"], 0);
     assert!(!generated["generated_files"].as_array().unwrap().is_empty());
-    // Outside GabKit mode the JSON has exactly the fields it always had.
     assert_eq!(
         generated.as_object().unwrap().keys().collect::<Vec<_>>(),
         ["generated_files", "warnings"]
@@ -260,7 +269,7 @@ fn check_and_ignore_errors_are_usage_errors_before_workspace_loading() {
 
 #[test]
 fn locks_refuse_writes_allow_reads_and_unlock_with_explicit_override() {
-    let temp = fixture();
+    let temp = demo_fixture();
     let root = temp.path();
     let lock = lokate_app::WorkspaceLock::acquire(root, "desktop-test").unwrap();
     let before = snapshot(root);
@@ -772,7 +781,7 @@ fn generate_check_reports_stale_gabkit_table_files_and_generate_removes_them() {
     // Table ui is renamed to Menu: UI.csv is listed by the last run but no longer produced.
     let loc = fs::read_to_string(root.join("loc.json"))
         .unwrap()
-        .replace("final/UILocalize.csv", "final/MenuLocalize.csv");
+        .replace("\"export\": \"UI\"", "\"export\": \"Menu\"");
     fs::write(root.join("loc.json"), loc).unwrap();
     fs::write(root.join("gabkit/mine.csv"), "hand made").unwrap();
     let drift = run(root, &["generate", "--check"], 1);

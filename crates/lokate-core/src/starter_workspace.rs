@@ -166,16 +166,16 @@ mod tests {
         assert_eq!(workspace.source_language, ENGLISH);
         assert_eq!(workspace.tables.len(), 3);
         assert_eq!(
-            workspace.table("basics").unwrap().output_path(),
-            Some("final/BasicsLocalize.csv")
+            workspace.table("basics").unwrap().export_name(),
+            Some("Basics")
         );
         assert_eq!(
-            workspace.table("plants").unwrap().output_path(),
-            Some("final/PlantsLocalize.csv")
+            workspace.table("plants").unwrap().export_name(),
+            Some("Plants")
         );
         assert_eq!(
-            workspace.table("combat").unwrap().output_path(),
-            Some("final/CombatLocalize.csv")
+            workspace.table("combat").unwrap().export_name(),
+            Some("Combat")
         );
         assert_eq!(workspace.json_sources["garden_config"]["daily_water"], 3);
         assert_eq!(workspace.styles["highlight"].color, "#5fd6a1");
@@ -194,7 +194,7 @@ mod tests {
         let first_sprout = &workspace.entry("basics", "first_sprout").unwrap().values[ENGLISH];
         assert_eq!(
             resolve_value(&workspace, "basics", first_sprout, ENGLISH),
-            "<color=#5fd6a1><b>First sprout!</b></color>"
+            "<style=highlight>First sprout!</style>"
         );
         assert_eq!(
             workspace.entry("basics", "water_plant").unwrap().values[VIETNAMESE],
@@ -218,32 +218,15 @@ mod tests {
             .any(|diagnostic| diagnostic.severity == Severity::Error));
 
         let generated = generate_workspace(&workspace, false).unwrap();
-        let localization_files = generated
-            .generated_files
-            .iter()
-            .filter(|file| file.kind == "localization")
-            .count();
+        let localization_files = generated_kind_count(&generated, "gabkit_localization");
         assert_eq!(localization_files, 3);
-        assert_eq!(generated_kind_count(&generated, "dynamic_schema"), 0);
-        assert_eq!(
-            generated_kind_count(&generated, "dynamic_additional_file"),
-            1
-        );
-        let basics_output =
-            fs::read_to_string(result.path.join("final/BasicsLocalize.csv")).unwrap();
-        assert!(basics_output.contains("Water 3 plants today."));
-        assert!(basics_output.contains("<color=#5fd6a1><b>First sprout!</b></color>"));
-        let dynamic_schema = fs::read_to_string(result.path.join(
-            crate::dynamic_additional_file_relative_path(crate::DEFAULT_DYNAMIC_ANALYZER),
-        ))
-        .unwrap();
-        assert!(!result
-            .path
-            .join(crate::DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH)
-            .exists());
-        assert!(dynamic_schema.contains("\"value\": \"Deal {0} damage in {1} times.\""));
-        assert!(dynamic_schema.contains("\"sourceToken\": \"10.0\""));
-        assert!(dynamic_schema.contains("\"dataType\": \"float\""));
+        let basics_output = fs::read_to_string(result.path.join("gabkit/Basics.csv")).unwrap();
+        assert!(basics_output.contains("Water {0} plants today."));
+        assert!(basics_output.contains("<style=highlight>First sprout!</style>"));
+        // The pocket-garden daily_goal reads its count from game data, so it is a runtime argument.
+        let dynamic_schema = fs::read_to_string(result.path.join("gabkit/dynamic.json")).unwrap();
+        assert!(dynamic_schema.contains("\"source\": \"json.garden_config.daily_water\""));
+        assert!(dynamic_schema.contains("\"dataType\": \"int\""));
     }
 
     #[test]

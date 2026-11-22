@@ -1,6 +1,7 @@
 Key,en,vi-VN,fr
 title,Hero <style=hot>Guild</style>,<style=hot>Hội</style> anh hùng,<style=hot>Guilde</style> des héros
 deal_damage,Deal {0} damage in {1} times.,Gây {0} sát thương trong {1} lần.,Infligez {0} dégâts en {1} fois.
+heal,Heal {0:F1} HP,Hồi {0:F1} máu,Soigne {0:F1} PV
 shout,LEVEL UP! <icon=icon_gold/>,LÊN CẤP! <icon=icon_gold/>,NIVEAU SUPÉRIEUR ! <icon=icon_gold/>
 quiet,shh now,im nào,chut maintenant
 two_lines,"First line

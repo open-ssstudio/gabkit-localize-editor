@@ -4,8 +4,7 @@ use crate::parser::Token;
 use crate::token_cache::{CsvTokenRef, TextTokenCache};
 use crate::workspace::{FileMetadata, Workspace};
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, BTreeSet};
-use std::path::{Component, Path};
+use std::collections::BTreeMap;
 
 pub const LINK_MANIFEST_VERSION: u32 = 1;
 
@@ -31,7 +30,8 @@ pub struct LinkManifest {
 #[derive(Debug, Clone)]
 pub struct LinkManifestArtifact {
     pub table: String,
-    pub relative_path: String,
+    /// The GabKit table name: the manifest is `<export>.links.json`.
+    pub export: String,
     pub manifest: Option<LinkManifest>,
     pub has_errors: bool,
 }
@@ -51,7 +51,7 @@ struct LinkableDefinition {
 struct SourceDefinition<'a> {
     metadata: &'a FileMetadata,
     element_type: String,
-    relative_path: String,
+    export: String,
     has_errors: bool,
 }
 
@@ -65,8 +65,7 @@ pub fn build_link_manifest_report(
         .diagnostics
         .iter()
         .any(|diagnostic| diagnostic.severity == Severity::Error);
-    let mut sources = build_source_definitions(workspace, &mut report.diagnostics);
-    validate_output_collisions(workspace, &mut sources, &mut report.diagnostics);
+    let sources = build_source_definitions(workspace, &mut report.diagnostics);
 
     for source in sources {
         let Some(table) = workspace.table(&source.metadata.key) else {
@@ -82,7 +81,7 @@ pub fn build_link_manifest_report(
             );
             report.artifacts.push(LinkManifestArtifact {
                 table: source.metadata.key.to_lowercase(),
-                relative_path: source.relative_path,
+                export: source.export,
                 manifest: None,
                 has_errors: true,
             });
@@ -201,7 +200,7 @@ pub fn build_link_manifest_report(
             .any(|diagnostic| diagnostic.severity == Severity::Error);
         report.artifacts.push(LinkManifestArtifact {
             table: table.key.clone(),
-            relative_path: source.relative_path,
+            export: source.export,
             manifest: Some(LinkManifest {
                 version: LINK_MANIFEST_VERSION,
                 entries,
@@ -313,21 +312,21 @@ fn build_source_definitions<'a>(
             );
             has_errors = true;
         }
-        let Some(relative_path) = derived_link_path(&metadata.output) else {
+        let Some(export) = crate::workspace::export_of(metadata) else {
             diagnostics.push(
                 Diagnostic::warning(
-                    "link_source_without_output",
-                    "Link source has no localization output; no .link.json companion will be generated",
+                    "link_source_without_export",
+                    "Link source has no \"export\" table name; no .links.json will be generated",
                 )
                 .at_entry(&metadata.key, "", None),
             );
             continue;
         };
-        if !safe_relative_path(&relative_path) {
+        if !crate::gabkit::is_valid_table_name(&export) {
             diagnostics.push(
                 Diagnostic::error(
-                    "unsafe_link_output_path",
-                    format!("Derived link output path {relative_path:?} is unsafe"),
+                    "invalid_link_export",
+                    format!("Link source export {export:?} is not a table name"),
                 )
                 .at_entry(&metadata.key, "", None),
             );
@@ -336,58 +335,11 @@ fn build_source_definitions<'a>(
         sources.push(SourceDefinition {
             metadata,
             element_type,
-            relative_path,
+            export,
             has_errors,
         });
     }
     sources
-}
-
-fn validate_output_collisions(
-    workspace: &Workspace,
-    sources: &mut [SourceDefinition<'_>],
-    diagnostics: &mut Vec<Diagnostic>,
-) {
-    let mut configured_paths = BTreeSet::new();
-    for metadata in workspace.locs.iter().chain(workspace.refs.iter()) {
-        configured_paths.insert(normalize_path(&metadata.path));
-        if !metadata.output.is_empty() {
-            configured_paths.insert(normalize_path(&metadata.output));
-        }
-    }
-    let mut outputs = BTreeMap::<String, usize>::new();
-    for index in 0..sources.len() {
-        let path = normalize_path(&sources[index].relative_path);
-        if configured_paths.contains(&path) {
-            diagnostics.push(
-                Diagnostic::error(
-                    "link_output_collision",
-                    format!(
-                        "Derived link output {:?} collides with a configured workspace path",
-                        sources[index].relative_path
-                    ),
-                )
-                .at_entry(&sources[index].metadata.key, "", None),
-            );
-            sources[index].has_errors = true;
-        }
-        if let Some(previous) = outputs.insert(path, index) {
-            diagnostics.push(
-                Diagnostic::error(
-                    "link_output_collision",
-                    format!(
-                        "Derived link output {:?} is shared by {} and {}",
-                        sources[index].relative_path,
-                        sources[previous].metadata.key,
-                        sources[index].metadata.key
-                    ),
-                )
-                .at_entry(&sources[index].metadata.key, "", None),
-            );
-            sources[index].has_errors = true;
-            sources[previous].has_errors = true;
-        }
-    }
 }
 
 fn direct_csv_references(text: &str, token_cache: &mut TextTokenCache) -> Vec<CsvTokenRef> {
@@ -429,15 +381,6 @@ fn collect_direct_csv_references(
     }
 }
 
-fn derived_link_path(output: &str) -> Option<String> {
-    if output.trim().is_empty() {
-        return None;
-    }
-    let mut path = Path::new(output).to_path_buf();
-    path.set_extension("link.json");
-    Some(path.to_string_lossy().replace('\\', "/"))
-}
-
 fn inferred_element_type(key: &str) -> String {
     let mut value = key.trim().to_ascii_lowercase();
     for suffix in ["localize", "translator", "format"] {
@@ -460,21 +403,6 @@ fn first_numeric_segment(key: &str) -> Option<String> {
         .take_while(|character| character.is_ascii_digit())
         .collect::<String>();
     (!digits.is_empty()).then_some(digits)
-}
-
-fn safe_relative_path(path: &str) -> bool {
-    let path = Path::new(path);
-    !path.is_absolute()
-        && path.components().all(|component| {
-            !matches!(
-                component,
-                Component::ParentDir | Component::RootDir | Component::Prefix(_)
-            )
-        })
-}
-
-fn normalize_path(path: &str) -> String {
-    path.replace('\\', "/").to_lowercase()
 }
 
 fn valid_element_type(value: &str) -> bool {
@@ -512,7 +440,7 @@ mod tests {
             report.diagnostics
         );
         let artifact = &report.artifacts[0];
-        assert_eq!(artifact.relative_path, "final/ItemLocalize.link.json");
+        assert_eq!(artifact.export, "Item");
         assert_eq!(
             artifact.manifest.as_ref().unwrap(),
             &LinkManifest {
@@ -590,7 +518,7 @@ mod tests {
     }
 
     #[test]
-    fn generation_writes_link_companion_and_preserves_legacy_keyword_csv() {
+    fn generation_writes_gabkit_links_and_preserves_legacy_keyword_csv() {
         let root = tempfile::tempdir().unwrap();
         let mut workspace = link_workspace();
         workspace.root = root.path().to_path_buf();
@@ -625,7 +553,7 @@ mod tests {
             result
                 .generated_files
                 .iter()
-                .filter(|file| file.kind == "localization")
+                .filter(|file| file.kind == "gabkit_localization")
                 .count(),
             1
         );
@@ -633,30 +561,14 @@ mod tests {
             result
                 .generated_files
                 .iter()
-                .filter(|file| file.kind == "link_manifest")
+                .filter(|file| file.kind == "gabkit_link_manifest")
                 .count(),
             1
         );
-        assert_eq!(
-            result
-                .generated_files
-                .iter()
-                .filter(|file| file.kind == "link_csharp")
-                .count(),
-            1
-        );
-        let link_text =
-            fs::read_to_string(root.path().join("final/ItemLocalize.link.json")).unwrap();
+        let link_text = fs::read_to_string(root.path().join("gabkit/Item.links.json")).unwrap();
         assert!(link_text.contains("\"type\": \"buff\""));
         assert!(link_text.contains("\"id\": \"201\""));
         assert!(!link_text.contains("\"id\": \"999\""));
-        let csharp_text = fs::read_to_string(root.path().join("final/LokateLinks.g.cs")).unwrap();
-        assert!(csharp_text.contains("GetBuffTargets(LinkType sourceType, int sourceId)"));
-        assert!(csharp_text.contains("private static readonly int[] BuffTargets"));
-        assert!(csharp_text.contains("            201,"));
-        assert!(!csharp_text.contains("            999,"));
-        assert!(csharp_text.contains("private readonly struct LinkEntry"));
-        assert!(!csharp_text.contains("TryGetSource"));
         assert_eq!(fs::read(&legacy_path).unwrap(), b"legacy-data\n");
 
         generate_workspace_with_validation_report(
@@ -667,27 +579,9 @@ mod tests {
         )
         .unwrap();
         assert_eq!(
-            fs::read_to_string(root.path().join("final/ItemLocalize.link.json")).unwrap(),
+            fs::read_to_string(root.path().join("gabkit/Item.links.json")).unwrap(),
             link_text
         );
-        assert_eq!(
-            fs::read_to_string(root.path().join("final/LokateLinks.g.cs")).unwrap(),
-            csharp_text
-        );
-        assert!(fs::read_dir(root.path().join(".lokate/snapshots"))
-            .unwrap()
-            .filter_map(Result::ok)
-            .any(|entry| entry
-                .file_name()
-                .to_string_lossy()
-                .ends_with("ItemLocalize.link.json")));
-        assert!(fs::read_dir(root.path().join(".lokate/snapshots"))
-            .unwrap()
-            .filter_map(Result::ok)
-            .any(|entry| entry
-                .file_name()
-                .to_string_lossy()
-                .ends_with("LokateLinks.g.cs")));
     }
 
     #[test]
@@ -708,15 +602,9 @@ mod tests {
             report
                 .artifacts
                 .iter()
-                .map(|artifact| artifact.relative_path.as_str())
+                .map(|artifact| artifact.export.as_str())
                 .collect::<Vec<_>>(),
-            vec![
-                "final/ItemLocalize.link.json",
-                "final/SpellLocalize.link.json",
-                "final/PerkCurseLocalize.link.json",
-                "final/IntentLocalize.link.json",
-                "final/KeywordLocalize.link.json",
-            ]
+            vec!["Item", "Spell", "PerkCurse", "Intent", "Keyword",]
         );
     }
 
@@ -742,7 +630,7 @@ mod tests {
         let item_manifest = report
             .artifacts
             .iter()
-            .find(|artifact| artifact.relative_path == "final/ItemLocalize.link.json")
+            .find(|artifact| artifact.export == "Item")
             .and_then(|artifact| artifact.manifest.as_ref())
             .unwrap();
         let item_1002 = item_manifest
@@ -761,11 +649,8 @@ mod tests {
     }
 
     #[test]
-    fn reports_unresolved_targets_and_output_collisions() {
+    fn reports_unresolved_targets() {
         let mut workspace = link_workspace();
-        let mut duplicate = workspace.locs[2].clone();
-        duplicate.key = "OtherLocalize".to_string();
-        workspace.locs.push(duplicate);
         workspace
             .tables
             .get_mut("itemlocalize")
@@ -776,15 +661,6 @@ mod tests {
             .format = Some("[buff#999]".to_string());
         let mut token_cache = TextTokenCache::from_workspace(&workspace);
 
-        let report = build_link_manifest_report(&workspace, &mut token_cache);
-
-        assert!(report
-            .diagnostics
-            .iter()
-            .any(|diagnostic| diagnostic.code == "link_output_collision"));
-
-        workspace.locs.pop();
-        let mut token_cache = TextTokenCache::from_workspace(&workspace);
         let report = build_link_manifest_report(&workspace, &mut token_cache);
         assert!(report
             .diagnostics
@@ -909,18 +785,6 @@ mod tests {
             .diagnostics
             .iter()
             .any(|diagnostic| diagnostic.code == "unresolved_link_target"));
-
-        let csharp = crate::build_link_csharp_report(&workspace, &report);
-        let generated = String::from_utf8(
-            csharp
-                .artifact
-                .unwrap()
-                .bytes
-                .expect("valid filtered report should generate C#"),
-        )
-        .unwrap();
-        assert!(!generated.contains("BuffTargets"));
-        assert!(!generated.contains("201"));
     }
 
     fn link_workspace() -> Workspace {
@@ -945,7 +809,7 @@ mod tests {
                 "ItemLocalize",
                 "format/ItemFormat.csv",
                 false,
-                Some("final/ItemLocalize.csv"),
+                Some("Item"),
                 None,
                 Some(LinkSourceMetadata {
                     element_type: "item".to_string(),
@@ -979,7 +843,7 @@ mod tests {
             StringTable {
                 key: "itemlocalize".to_string(),
                 path: Some("format/ItemFormat.csv".to_string()),
-                output: Some("final/ItemLocalize.csv".to_string()),
+                export: Some("Item".to_string()),
                 keyword: None,
                 is_translator: false,
                 is_resource: false,
@@ -1000,8 +864,7 @@ mod tests {
             root: PathBuf::from("."),
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
-            dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
-            gabkit: None,
+            gabkit: Default::default(),
             locs,
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -1016,14 +879,15 @@ mod tests {
         key: &str,
         path: &str,
         is_translator: bool,
-        output: Option<&str>,
+        export: Option<&str>,
         linkable: Option<LinkableMetadata>,
         link_source: Option<LinkSourceMetadata>,
     ) -> FileMetadata {
         FileMetadata {
             key: key.to_string(),
             path: path.to_string(),
-            output: output.unwrap_or_default().to_string(),
+            export: export.unwrap_or_default().to_string(),
+            output: String::new(),
             keyword: String::new(),
             stylize: false,
             style: String::new(),
@@ -1059,7 +923,7 @@ mod tests {
         StringTable {
             key: key.to_string(),
             path: None,
-            output: None,
+            export: None,
             keyword: None,
             is_translator: true,
             is_resource: false,
