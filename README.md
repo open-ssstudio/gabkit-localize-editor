@@ -255,37 +255,76 @@ byte-identical either way:
 `output` is a directory relative to the workspace root and defaults to
 `gabkit`. Generate then writes, as UTF-8 without BOM and with LF line endings:
 
-- `languages.json`: the locale list, source first. The code is the trailing
+- `languages.json`: the locale list, source first, and `tables`, the sorted
+  names of the table files written beside it. The code is the trailing
   `(code)` of the `language.json` entry and the name is the rest.
 - `<Table>.csv` for every table with an `output`; the table name is the Unity
   output stem without `Localize` (`final/UILocalize.csv` becomes `UI.csv`).
   The header is `Key,<code>,...`. An empty cell is a missing translation and
   `\e` is an intentionally empty string: Lokate has no explicit marker, so a
   cell is `\e` when its source text is empty and empty when only the
-  translation is.
-- `dynamic.json`: the version 1 dynamic schema with `output` pointing at the
-  GabKit table file and `value` in GabKit rich text.
+  translation is. A whitespace-only cell is kept as it is.
+- `dynamic.json`: the version 1 dynamic schema with `sourceLanguage` as the
+  language code (`en`), `output` pointing at the GabKit table file and `value`
+  in GabKit rich text.
 - `<Table>.links.json`: the `.link.json` manifest of each link source table.
 - `styles.json`: `style.json` as `{ "version": 1, "styles": { name: { color,
-  bold, italic, size } } }`.
+  bold, italic, size } } }`; `color` is `#RRGGBB` or `#RRGGBBAA` and `size` is
+  `N%` or `Nem`.
+
+Generate removes every `*.csv` and `*.links.json` at the top level of the
+GabKit directory that this run did not write, so a deleted table leaves no
+stale file, and it never removes anything else. A GabKit file may not replace a
+workspace-owned path: the Unity outputs, table and JSON sources, the dynamic
+and link files, `character-set/` and the root `*.json`. Such a file is not
+written and validation reports `gabkit_output_collision`.
 
 Cells use GabKit's strict rich-text grammar: `<b> <i> <style=name> <color=...>
 <size=N%|Nem> <icon=name/> <link=id> <fx=name> <nobr>`, `{0}` to `{9}`
 arguments, and `\<`, `\{`, `\\` escapes. Lokate styles stay as
 `<style=name>` rather than expanding to colors, `<sprite name=X>` becomes
-`<icon=X/>`, `<br>` becomes a newline, `<uppercase>` and `<lowercase>` are
-applied to the text, and literal `<`, `{` and `\` in prose are escaped.
-References resolve as for Unity, and `[[directive]]` text passes through.
+`<icon=X/>`, `<br>` becomes a newline, TMP's `<#RRGGBB>` becomes
+`<color=#RRGGBB>` (closed by `</color>`), and `<uppercase>` and `<lowercase>`
+are applied to the text (`tr` and `az` columns use the dotted and dotless `i`).
+In the source text a `\<`, `\{` or `\\` is already the GabKit escape and
+passes through; any other backslash is doubled, and a literal `<` or `{` in
+prose is escaped. References resolve as for Unity, and `[[directive]]` text
+passes through.
 
 `lokate validate` adds one error per bad cell in this mode, with the table,
-key and language: `gabkit_unsupported_tag`, `gabkit_unbalanced_tag`,
-`gabkit_unknown_style`, `gabkit_argument_index` (above `{9}`),
-`gabkit_unescaped_character` (a `{name}` or an unclosed `<` that needs `\{` or
-`\<`) and `gabkit_invalid_tag` (a bad color, size or name). Style definitions
-GabKit cannot carry are warnings (`gabkit_style_*`). `generate --check`
-reports drift in the GabKit files too. `example/gabkit-demo` covers styles,
-sprites, dynamic entries, links, missing translations and escapes, and its
-`gabkit/` folder is the golden output.
+key and language (a format row has one text for every language, so an issue it
+has everywhere is reported once, without a language). Every `gabkit_*` code:
+
+| Code | Level | Meaning |
+| --- | --- | --- |
+| `gabkit_unsupported_tag` | error | a tag GabKit rich text does not have |
+| `gabkit_unbalanced_tag` | error | an unclosed, unopened or badly nested tag |
+| `gabkit_unknown_style` | error | `<style=x>` with no `x` in `style.json` |
+| `gabkit_argument_index` | error | an argument above `{9}` |
+| `gabkit_unescaped_character` | error | a `{name}` placeholder or a `<` that starts an unclosed tag; write `\{` or `\<` in the source |
+| `gabkit_invalid_tag` | error | a tag with a bad or missing value: color, size, name, sprite |
+| `gabkit_invalid_output` | error | the converted cell fails the GabKit parser check (a Lokate defect) |
+| `gabkit_output_invalid` | error | `gabkit.output` is empty, absolute or leaves the workspace |
+| `gabkit_output_collision` | error | a GabKit file would overwrite a workspace-owned path |
+| `gabkit_duplicate_language` | error | two languages give the same code |
+| `gabkit_invalid_table_name` | error | an output stem is not a GabKit table name |
+| `gabkit_table_name_collision` | error | two tables give the same GabKit table name |
+| `gabkit_dynamic_table_without_output` | error | a dynamic table has no localization output |
+| `gabkit_dynamic_parameter_type` | error | a dynamic parameter has no int, float, bool or string type |
+| `gabkit_invalid_style_name` | error | a style name GabKit cannot use |
+| `gabkit_serialize`, `gabkit_dynamic_serialize` | error | a GabKit JSON file could not be serialised |
+| `gabkit_style_custom_markup` | warning | a style `start`/`end` that `styles.json` cannot carry |
+| `gabkit_style_invalid_color` | warning | a style color that is not `#RRGGBB(AA)` |
+| `gabkit_style_unsupported_property` | warning | a style property other than bold or italic |
+| `gabkit_style_invalid_size` | warning | a style size that is not `N%` or `Nem` |
+
+Generate also reports the warnings `gabkit_dynamic_skipped` (dynamic errors
+blocked `dynamic.json`) and `gabkit_stale_removed` (a stale table file was
+removed). `generate --check` reports drift in the GabKit files too, but not a
+stale table file. A `gabkit` value in `loc.json` that is not an object with a
+string `output` fails to load with a message that names it.
+`example/gabkit-demo` covers styles, sprites, dynamic entries, links, missing
+translations and escapes, and its `gabkit/` folder is the golden output.
 
 ## Desktop App
 

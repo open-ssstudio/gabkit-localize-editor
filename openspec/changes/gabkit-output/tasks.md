@@ -19,13 +19,20 @@
 - [x] 3.3 Test per-cell validation, generation blocking, output path safety and
   `generate --check` drift.
 
-## 4. Documentation
+## 4. Review fixes
 
-- [x] 4.1 Document the mode in the README and usage guide.
+- [x] 4.1 Path collisions: `gabkit_output_collision`, stale table sweep, `tables` in `languages.json`.
+- [x] 4.2 Source escapes pass through; `<#RRGGBB>` shorthand; `</b >`; sprite name message.
+- [x] 4.3 Case mapping across tags, Turkish and Azeri `i`; whitespace-only cells; format-row issues once.
+- [x] 4.4 Clear error for a malformed `gabkit` value; `sourceLanguage` as language code.
 
-## 5. Verification
+## 5. Documentation
 
-- [x] 5.1 Run `cargo test` for `lokate-core`, `lokate-ai`, `lokate-db`, `lokate-app`
+- [x] 5.1 Document the mode and every `gabkit_*` code in the README and usage guide.
+
+## 6. Verification
+
+- [x] 6.1 Run `cargo test` for `lokate-core`, `lokate-ai`, `lokate-db`, `lokate-app`
   and `lokate-cli`.
-- [x] 5.2 Run `openspec validate gabkit-output --strict` and `git diff --check`.
-- [x] 5.3 Generate GabKit output for the 6p10 workspace and review it.
+- [x] 6.2 Run `openspec validate gabkit-output --strict` and `git diff --check`.
+- [x] 6.3 Generate GabKit output for the 6p10 workspace and review it.

@@ -8,5 +8,9 @@
     "style": "bold,italic",
     "size": "90%"
   },
+  "glow": {
+    "color": "#ffd70080",
+    "size": "1.5em"
+  },
   "plain": {}
 }

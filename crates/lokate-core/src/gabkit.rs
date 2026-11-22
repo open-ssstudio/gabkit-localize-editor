@@ -8,13 +8,18 @@
 
 use crate::diagnostics::{Diagnostic, DiagnosticReport};
 use crate::dynamic_schema::{
-    build_dynamic_schema_report_for_mode, serialize_dynamic_schema, DynamicDataType,
+    build_dynamic_schema_report_for_mode, dynamic_additional_file_relative_path,
+    serialize_dynamic_schema, DynamicDataType, DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH,
+    DYNAMIC_SCHEMA_RELATIVE_PATH,
 };
-use crate::gabkit_text::{check_gkrt, is_valid_name, is_valid_size, normalize_color, tmp_to_gkrt};
+use crate::gabkit_text::{
+    check_gkrt, is_valid_name, is_valid_size, normalize_color, tmp_to_gkrt, GkrtIssue,
+};
 use crate::generation::{
     compile_placeholders, dynamic_entries_have_errors, language_file_stem, resolve_value_for_mode,
     snapshot_file, source_placeholder_map_with_tokens, GenerateResult, GeneratedFile, RenderMode,
 };
+use crate::link_csharp::LINK_CSHARP_RELATIVE_PATH;
 use crate::link_manifest::{build_link_manifest_report, serialize_link_manifest};
 use crate::token_cache::TextTokenCache;
 use crate::workspace::{atomic_write, Workspace, WorkspaceError};
@@ -51,6 +56,10 @@ pub struct GabkitOutput {
     pub diagnostics: Vec<Diagnostic>,
     /// `(table key, entry key)` of every dynamic entry, for the "skip on errors" rule.
     pub dynamic_entries: BTreeSet<(String, String)>,
+    /// Lowercase workspace paths that Unity outputs, sources and the like own, `/`-separated.
+    owned_paths: BTreeSet<String>,
+    /// A GabKit file would have overwritten a workspace-owned path and was dropped.
+    has_collision: bool,
 }
 
 #[derive(Serialize)]
@@ -58,6 +67,8 @@ struct LanguagesFile {
     version: u32,
     source: String,
     locales: Vec<Locale>,
+    /// Every table file written beside this one, so a baker can tell a stale `*.csv` from a table.
+    tables: Vec<String>,
 }
 
 #[derive(Serialize)]
@@ -171,26 +182,9 @@ pub fn build_gabkit_output(
             );
         }
     }
-    push_json(
-        &mut out,
-        KIND_LANGUAGES,
-        "languages",
-        format!("{dir}/languages.json"),
-        &LanguagesFile {
-            version: GABKIT_FORMAT_VERSION,
-            source: locales[0].0.clone(),
-            locales: locales
-                .iter()
-                .map(|(code, name)| Locale {
-                    code: code.clone(),
-                    name: name.clone(),
-                })
-                .collect(),
-        },
-    );
-
     // <Table>.csv
     let mut table_names = BTreeMap::<String, String>::new();
+    let mut produced_tables = BTreeSet::<String>::new();
     for table in workspace.tables.values().filter(|table| !table.is_resource) {
         let Some(output) = table.output_path() else {
             continue;
@@ -220,6 +214,7 @@ pub fn build_gabkit_output(
             );
             continue;
         }
+        produced_tables.insert(name.clone());
 
         let mut writer = WriterBuilder::new().from_writer(Vec::new());
         let mut header = vec!["Key".to_string()];
@@ -241,7 +236,8 @@ pub fn build_gabkit_output(
                 BTreeMap::new()
             };
             let mut texts = Vec::with_capacity(workspace.languages.len());
-            for language in &workspace.languages {
+            let mut cell_issues = Vec::new();
+            for (index, language) in workspace.languages.iter().enumerate() {
                 let value = entry
                     .values
                     .get(language)
@@ -257,28 +253,53 @@ pub fn build_gabkit_output(
                     language,
                     RenderMode::Gabkit,
                 );
-                let mut conversion = tmp_to_gkrt(&resolved, &known_style);
+                let mut conversion = tmp_to_gkrt(&resolved, &known_style, &locales[index].0);
                 if conversion.issues.is_empty() {
                     if let Err(issue) = check_gkrt(&conversion.text) {
                         conversion.issues.push(issue);
                     }
                 }
-                for issue in conversion.issues {
+                cell_issues.extend(conversion.issues.into_iter().map(|issue| (index, issue)));
+                texts.push(conversion.text);
+            }
+            if table.is_translator {
+                for (index, issue) in cell_issues {
                     out.diagnostics
                         .push(Diagnostic::error(issue.code, issue.message).at_entry(
                             &table.key,
                             &entry.key,
-                            Some(language),
+                            Some(&workspace.languages[index]),
                         ));
                 }
-                texts.push(conversion.text);
+            } else {
+                // A format row is one text for every language: report an issue it has everywhere
+                // once, without a language, and one it has only through a reference per language.
+                let mut grouped: Vec<(GkrtIssue, BTreeSet<usize>)> = Vec::new();
+                for (index, issue) in cell_issues {
+                    match grouped.iter_mut().find(|(known, _)| *known == issue) {
+                        Some((_, languages)) => {
+                            languages.insert(index);
+                        }
+                        None => grouped.push((issue, BTreeSet::from([index]))),
+                    }
+                }
+                for (issue, languages) in grouped {
+                    let language = (languages.len() < workspace.languages.len())
+                        .then(|| &workspace.languages[*languages.first().expect("non-empty")]);
+                    out.diagnostics
+                        .push(Diagnostic::error(issue.code, issue.message).at_entry(
+                            &table.key,
+                            &entry.key,
+                            language.map(String::as_str),
+                        ));
+                }
             }
             // Lokate has no explicit "empty on purpose": an empty source is the intended text, and
             // so is an empty translation of it. Any other empty cell is a missing translation.
-            let source_is_empty = texts[0].trim().is_empty();
+            let source_is_empty = texts[0].is_empty();
             let mut record = vec![entry.key.clone()];
             record.extend(texts.into_iter().map(|text| {
-                if !text.trim().is_empty() {
+                if !text.is_empty() {
                     text
                 } else if source_is_empty {
                     GABKIT_EMPTY_CELL.to_string()
@@ -302,6 +323,8 @@ pub fn build_gabkit_output(
     out.dynamic_entries = dynamic_report.dynamic_entries.clone();
     let dynamic_has_errors = dynamic_report.has_errors();
     if let Some(mut schema) = dynamic_report.schema.filter(|_| !dynamic_has_errors) {
+        // The GabKit file names languages by code, as languages.json does.
+        schema.source_language = locales[0].0.clone();
         for table in &mut schema.tables {
             let name = workspace
                 .table(&table.key)
@@ -321,7 +344,7 @@ pub fn build_gabkit_output(
                 }
             }
             for entry in &mut table.entries {
-                entry.value = tmp_to_gkrt(&entry.value, &known_style).text;
+                entry.value = tmp_to_gkrt(&entry.value, &known_style, &locales[0].0).text;
                 for parameter in &entry.params {
                     if parameter.data_type == DynamicDataType::Unknown {
                         out.diagnostics.push(
@@ -456,7 +479,119 @@ pub fn build_gabkit_output(
             styles,
         },
     );
+
+    // languages.json comes last because it lists the tables.
+    push_json(
+        &mut out,
+        KIND_LANGUAGES,
+        "languages",
+        format!("{dir}/languages.json"),
+        &LanguagesFile {
+            version: GABKIT_FORMAT_VERSION,
+            source: locales[0].0.clone(),
+            locales: locales
+                .iter()
+                .map(|(code, name)| Locale {
+                    code: code.clone(),
+                    name: name.clone(),
+                })
+                .collect(),
+            tables: produced_tables.into_iter().collect(),
+        },
+    );
+
+    drop_colliding_files(workspace, &mut out);
     Some(out)
+}
+
+fn normalize_path(path: &str) -> String {
+    let path = path.trim().replace('\\', "/").to_lowercase();
+    path.strip_prefix("./").unwrap_or(&path).to_string()
+}
+
+/// Everything under the workspace that Unity generation, sources or tooling owns.
+fn workspace_owned_paths(workspace: &Workspace) -> BTreeMap<String, String> {
+    let mut owned = BTreeMap::new();
+    let mut add = |path: &str, what: String| {
+        if !path.trim().is_empty() {
+            owned.entry(normalize_path(path)).or_insert(what);
+        }
+    };
+    for name in ["language.json", "loc.json", "ref.json", "style.json"] {
+        add(name, format!("the workspace file {name}"));
+    }
+    for metadata in &workspace.locs {
+        add(
+            &metadata.path,
+            format!("the source of table {}", metadata.key),
+        );
+        add(
+            &metadata.output,
+            format!("the Unity output of table {}", metadata.key),
+        );
+        if !metadata.output.trim().is_empty() {
+            let link = Path::new(&metadata.output).with_extension("link.json");
+            add(
+                &link.to_string_lossy(),
+                format!("the link manifest of table {}", metadata.key),
+            );
+        }
+    }
+    for metadata in &workspace.refs {
+        add(&metadata.path, format!("the JSON source {}", metadata.key));
+    }
+    add(
+        DYNAMIC_SCHEMA_RELATIVE_PATH,
+        "the dynamic schema".to_string(),
+    );
+    add(
+        DYNAMIC_ADDITIONAL_FILE_RELATIVE_PATH,
+        "the dynamic metadata file".to_string(),
+    );
+    add(
+        &dynamic_additional_file_relative_path(&workspace.dynamic_analyzer),
+        "the dynamic metadata file".to_string(),
+    );
+    add(
+        LINK_CSHARP_RELATIVE_PATH,
+        "the generated link C# file".to_string(),
+    );
+    owned
+}
+
+const CHARACTER_SET_DIR: &str = "character-set/";
+
+/// A GabKit file must never replace a Unity output or a source: report it and do not write it.
+fn drop_colliding_files(workspace: &Workspace, out: &mut GabkitOutput) {
+    let owned = workspace_owned_paths(workspace);
+    let mut collisions = Vec::new();
+    out.files.retain(|file| {
+        let path = normalize_path(&file.relative_path);
+        let what = owned.get(&path).cloned().or_else(|| {
+            path.starts_with(CHARACTER_SET_DIR)
+                .then(|| "the generated character sets".to_string())
+        });
+        match what {
+            Some(what) => {
+                collisions.push((file.relative_path.clone(), what));
+                false
+            }
+            None => true,
+        }
+    });
+    out.has_collision = !collisions.is_empty();
+    for (path, what) in collisions {
+        out.diagnostics.push(
+            Diagnostic::error(
+                "gabkit_output_collision",
+                format!(
+                    "GabKit output {path} would overwrite {what}; choose another gabkit.output directory."
+                ),
+            )
+            .at_file(&path),
+        );
+    }
+    out.owned_paths = owned.into_keys().collect();
 }
 
 fn push_json<T: Serialize>(
@@ -507,7 +642,9 @@ pub(crate) fn write_gabkit_outputs(
     };
     let dynamic_blocked = dynamic_entries_have_errors(validation_report, &output.dynamic_entries);
     let mut wrote_dynamic = false;
-    for file in output.files {
+    let mut produced = BTreeSet::new();
+    for file in &output.files {
+        produced.insert(normalize_path(&file.relative_path));
         if file.kind == KIND_DYNAMIC {
             if dynamic_blocked {
                 result.warnings.push(
@@ -521,20 +658,65 @@ pub(crate) fn write_gabkit_outputs(
         let full_path = destination_root.join(&file.relative_path);
         write_if_changed(workspace, &full_path, &file.bytes, snapshot_existing)?;
         result.generated_files.push(GeneratedFile {
-            key: file.key,
+            key: file.key.clone(),
             path: full_path.display().to_string(),
             kind: file.kind.to_string(),
         });
     }
+    // Never remove anything while a path collides: the directory may hold Unity outputs.
+    if output.has_collision {
+        return Ok(());
+    }
+    let removable = |relative: &str| {
+        let relative = normalize_path(relative);
+        !output.owned_paths.contains(&relative) && !relative.starts_with(CHARACTER_SET_DIR)
+    };
     if !wrote_dynamic {
-        let stale = destination_root.join(format!("{dir}/{DYNAMIC_FILE}"));
-        if stale.exists() {
-            if snapshot_existing {
-                snapshot_file(workspace, &stale)?;
-            }
-            fs::remove_file(stale)?;
+        let relative = format!("{dir}/{DYNAMIC_FILE}");
+        let stale = destination_root.join(&relative);
+        if removable(&relative) && stale.exists() {
+            remove_stale(workspace, &stale, snapshot_existing)?;
         }
     }
+    // A table that no longer exists leaves its `<Table>.csv` and `<Table>.links.json` behind.
+    // Only the top level of the GabKit directory is cleaned, and never a path this run produced.
+    let Ok(entries) = fs::read_dir(destination_root.join(&dir)) else {
+        return Ok(());
+    };
+    let mut stale_files = Vec::new();
+    for entry in entries {
+        let entry = entry?;
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let lower = name.to_lowercase();
+        if !(lower.ends_with(".csv") || lower.ends_with(".links.json"))
+            || !entry.file_type()?.is_file()
+        {
+            continue;
+        }
+        let relative = format!("{dir}/{name}");
+        if !produced.contains(&normalize_path(&relative)) && removable(&relative) {
+            stale_files.push((relative, entry.path()));
+        }
+    }
+    stale_files.sort();
+    for (relative, path) in stale_files {
+        remove_stale(workspace, &path, snapshot_existing)?;
+        result
+            .warnings
+            .push(format!("gabkit_stale_removed: {relative}"));
+    }
+    Ok(())
+}
+
+fn remove_stale(
+    workspace: &Workspace,
+    path: &Path,
+    snapshot_existing: bool,
+) -> Result<(), WorkspaceError> {
+    if snapshot_existing {
+        snapshot_file(workspace, path)?;
+    }
+    fs::remove_file(path)?;
     Ok(())
 }
 

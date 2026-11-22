@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceLanguage": "English(en)",
+  "sourceLanguage": "en",
   "tables": [
     {
       "key": "ui",

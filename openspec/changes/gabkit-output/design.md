@@ -25,15 +25,22 @@ Unity mode. Rejected: converting expanded TMP back to style names, which loses t
 
 `gabkit_text::tmp_to_gkrt` is a single pass over the resolved string with a frame stack.
 It maps sprite, br, uppercase and lowercase, validates every tag the way the Zig parser
-does, and returns issues. Case frames are applied to the text run in place when closed or
-when a tag interrupts, so tag names, icon names and argument digits are never case-mapped.
+does, and returns issues. A case frame maps all of its text as one string when it closes, with markup replaced by a
+case-ignorable sentinel, so context rules such as final sigma see across tags while tag
+names, icon names and argument digits are never mapped. Text an inner case frame already
+mapped is protected from the outer one. `tr` and `az` columns use the dotted and dotless `i`;
+the converter takes the column's language code.
 A rejected open tag still opens a frame, so its close does not cascade into a second
 error. A small `check_gkrt` mirrors the Zig parser and runs on clean output as a guard.
 
 ### Escaping rules
 
-Literal `\` is always escaped. `<` not followed by a letter, or `/` and a letter, is
-prose and is escaped. A `<` that starts a tag-looking token with no `>` is an error. `{d}`
+A source `\<`, `\{` or `\\` is already the GKRT escape of that character and passes
+through, so a translator has a way to write a literal `<` that looks like a tag. Any other
+`\` is a literal backslash and is doubled. `<` not followed by a letter, `#`, or `/` and a
+letter is prose and is escaped. `<#RRGGBB>` (also `#RGB`, `#RGBA`, `#RRGGBBAA`) is TMP's
+colour shorthand: it opens a `color` frame closed by `</color>`, and a bad value is an
+invalid tag, never prose. A `<` that starts a tag-looking token with no `>` is an error. `{d}`
 is an argument. `{...}` with a name-like body (`{amount}`) and any index above 9 are errors
 rather than silent escapes, because they are almost always an unresolved placeholder.
 Other `{` are escaped.
@@ -45,6 +52,17 @@ an empty source is accepted silently. A cell is therefore `\e` when its source t
 empty and empty (missing) when only the translation is. No source syntax is added, so a
 translator cannot blank a non-empty source on purpose; that needs a marker later.
 
+### Path safety and stale files
+
+Every GabKit file path is compared, case-insensitively, with the workspace-owned paths
+(table sources and outputs, derived link manifests, JSON sources, the dynamic and link
+artifacts, `character-set/`, the root `*.json`). A colliding file is reported as
+`gabkit_output_collision` and dropped, so even a forced Generate cannot replace it. The
+stale sweep removes only top-level `*.csv` and `*.links.json` of the GabKit directory that
+this run did not write, skips workspace-owned paths, and does nothing when any path
+collides. `languages.json` carries `tables`, so a consumer can tell a table from a stale file.
+`generate --check` does not report an extra stale file; it compares only what Generate writes.
+
 ### Files and drift
 
 `build_gabkit_output` builds every file and the diagnostics in memory. Validate uses the
@@ -52,13 +70,15 @@ diagnostics, Generate writes the files (skipping unchanged ones, so mtimes hold)
 `generate_workspace_to` puts them under the temp root, so `generate --check` compares
 them with no CLI change. `dynamic.json` follows Unity's skip-on-errors rule and a stale
 one is removed. Link manifests reuse the existing report; the file name uses the GabKit
-table name. Table names are the output stem minus `Localize`; duplicates are errors.
+table name. `dynamic.json` is the GabKit builder's own copy of the schema, so its
+`sourceLanguage` is the language code (`en`), as in `languages.json`; the Unity schema is
+unchanged. Table names are the output stem minus `Localize`; duplicates are errors.
 
 ## Risks / Trade-offs
 
 - Legacy workspaces report many errors when enabled (`<size=30>`, `{name}` in format
   rows, broken references). That is the point of the mode; it is off by default.
 - Format tables hold one text for every language, so GabKit gets the same prose in each
-  locale column, as the Unity CSV does.
+  locale column, as the Unity CSV does, and their issues are reported once, without a language.
 - Style `start`/`end` markup cannot be carried to `styles.json`; it is a warning and
   GabKit uses the color, style and size fields only.

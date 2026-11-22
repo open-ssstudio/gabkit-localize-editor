@@ -5,6 +5,10 @@
 //! and `\\`. Lokate keeps style names (`<style=name>`), turns `<sprite name=X>` into
 //! `<icon=X/>` and `<br>` into a newline, and applies `<uppercase>` / `<lowercase>` to the
 //! text. Everything GKRT cannot express is reported, never passed through.
+//!
+//! Source escapes: a source `\<`, `\{` or `\\` is already the GKRT escape of that character and passes
+//! through; any other backslash is a literal backslash and is doubled. TMP's colour shorthand
+//! `<#RRGGBB>` becomes `<color=#RRGGBB>`, closed by `</color>`.
 
 pub const CODE_UNSUPPORTED_TAG: &str = "gabkit_unsupported_tag";
 pub const CODE_UNBALANCED_TAG: &str = "gabkit_unbalanced_tag";
@@ -80,13 +84,20 @@ pub fn is_valid_name(value: &str) -> bool {
 }
 
 /// Converts resolved TMP-style text. `known_style` reports whether `style.json` defines a name.
-pub fn tmp_to_gkrt(input: &str, known_style: &dyn Fn(&str) -> bool) -> GkrtConversion {
+/// `language` is the column's language code; `tr` and `az` get the dotted and dotless `i` case rules.
+pub fn tmp_to_gkrt(
+    input: &str,
+    known_style: &dyn Fn(&str) -> bool,
+    language: &str,
+) -> GkrtConversion {
+    let primary = language.split(['-', '_']).next().unwrap_or_default();
     let mut converter = Converter {
         out: String::with_capacity(input.len() + 16),
-        run_start: 0,
         stack: Vec::new(),
+        protected: Vec::new(),
         issues: Vec::new(),
         known_style,
+        turkic: primary.eq_ignore_ascii_case("tr") || primary.eq_ignore_ascii_case("az"),
     };
     converter.run(input);
     GkrtConversion {
@@ -95,14 +106,27 @@ pub fn tmp_to_gkrt(input: &str, known_style: &dyn Fn(&str) -> bool) -> GkrtConve
     }
 }
 
+/// Sits where markup was while a case frame's text is mapped as one string. It is a format
+/// character, so the case rules look through it (final sigma), and it is never case-mapped.
+const SENTINEL: char = '\u{2060}';
+
+struct Open {
+    frame: Frame,
+    /// Whether the open tag was written, so its close is too.
+    written: bool,
+    /// Start in `out` of everything inside the frame.
+    start: usize,
+}
+
 struct Converter<'a> {
     out: String,
-    /// Start in `out` of the current text run, which `flush` case-maps when a case frame is open.
-    run_start: usize,
-    /// Open frames; the flag records whether the open tag was written, so its close is too.
-    stack: Vec<(Frame, bool)>,
+    stack: Vec<Open>,
+    /// Byte ranges of `out` that case frames must not touch: markup and text an inner case frame
+    /// already mapped. Only recorded while a case frame is open.
+    protected: Vec<(usize, usize)>,
     issues: Vec<GkrtIssue>,
     known_style: &'a dyn Fn(&str) -> bool,
+    turkic: bool,
 }
 
 impl Converter<'_> {
@@ -115,10 +139,18 @@ impl Converter<'_> {
             match ch {
                 '<' => i += self.angle(rest),
                 '{' => i += self.brace(rest),
-                '\\' => {
-                    self.out.push_str("\\\\");
-                    i += 1;
-                }
+                '\\' => match chars.next() {
+                    // Already a GKRT escape.
+                    Some(next @ ('<' | '{' | '\\')) => {
+                        self.out.push('\\');
+                        self.out.push(next);
+                        i += 2;
+                    }
+                    _ => {
+                        self.out.push_str("\\\\");
+                        i += 1;
+                    }
+                },
                 '\r' => {
                     self.out.push('\n');
                     i += if rest.starts_with("\r\n") { 2 } else { 1 };
@@ -129,45 +161,69 @@ impl Converter<'_> {
                 }
             }
         }
-        self.flush();
-        while let Some((frame, written)) = self.stack.pop() {
+        while let Some(open) = self.stack.pop() {
             self.issues.push(GkrtIssue::new(
                 CODE_UNBALANCED_TAG,
-                format!("tag <{}> is never closed", frame.tag()),
+                format!("tag <{}> is never closed", open.frame.tag()),
             ));
-            if written {
-                self.out.push_str(&format!("</{}>", frame.tag()));
+            if open.written {
+                self.emit(&format!("</{}>", open.frame.tag()));
+            } else if !open.frame.emits_tag() {
+                self.apply_case(open.frame, open.start);
             }
         }
     }
 
-    fn case_frame(&self) -> Option<Frame> {
-        self.stack
-            .iter()
-            .rev()
-            .map(|(frame, _)| *frame)
-            .find(|frame| !frame.emits_tag())
-    }
-
-    /// Applies the innermost open case frame to the text written since the last tag.
-    fn flush(&mut self) {
-        if let Some(frame) = self.case_frame() {
-            let run = &self.out[self.run_start..];
-            let mapped = match frame {
-                Frame::Upper => run.to_uppercase(),
-                _ => run.to_lowercase(),
-            };
-            self.out.truncate(self.run_start);
-            self.out.push_str(&mapped);
-        }
-        self.run_start = self.out.len();
+    fn in_case(&self) -> bool {
+        self.stack.iter().any(|open| !open.frame.emits_tag())
     }
 
     /// Writes markup that must not be case-mapped.
     fn emit(&mut self, markup: &str) {
-        self.flush();
+        let start = self.out.len();
         self.out.push_str(markup);
-        self.run_start = self.out.len();
+        if self.in_case() {
+            self.protected.push((start, self.out.len()));
+        }
+    }
+
+    /// Case-maps everything written since `start`, except protected ranges, as one string so that
+    /// context rules such as final sigma see across tags.
+    fn apply_case(&mut self, frame: Frame, start: usize) {
+        let first = self.protected.partition_point(|&(from, _)| from < start);
+        let inner = self.protected.split_off(first);
+        let tail = self.out.split_off(start);
+        let mut plain = Vec::with_capacity(inner.len() + 1);
+        let mut kept = Vec::with_capacity(inner.len());
+        let mut at = 0;
+        for &(from, to) in &inner {
+            plain.push(&tail[at..from - start]);
+            kept.push(&tail[from - start..to - start]);
+            at = to - start;
+        }
+        plain.push(&tail[at..]);
+        let upper = frame == Frame::Upper;
+        let mapped: Vec<String> = if tail.contains(SENTINEL) {
+            plain
+                .iter()
+                .map(|text| map_case(text, upper, self.turkic))
+                .collect()
+        } else {
+            let joined = plain.join(&SENTINEL.to_string());
+            map_case(&joined, upper, self.turkic)
+                .split(SENTINEL)
+                .map(str::to_string)
+                .collect()
+        };
+        debug_assert_eq!(mapped.len(), kept.len() + 1);
+        self.out.push_str(&mapped[0]);
+        for (markup, text) in kept.iter().zip(&mapped[1..]) {
+            self.out.push_str(markup);
+            self.out.push_str(text);
+        }
+        if self.in_case() {
+            self.protected.push((start, self.out.len()));
+        }
     }
 
     /// Returns the bytes consumed.
@@ -191,7 +247,7 @@ impl Converter<'_> {
                     self.issues.push(GkrtIssue::new(
                         CODE_UNESCAPED,
                         format!(
-                            "{{{body}}} is not a GabKit argument ({{0}} to {{9}}); write \\{{ for a literal brace"
+                            "{{{body}}} is not a GabKit argument ({{0}} to {{9}}); write \\{{ in the source for a literal brace"
                         ),
                     ));
                 }
@@ -204,7 +260,8 @@ impl Converter<'_> {
     /// Returns the bytes consumed.
     fn angle(&mut self, rest: &str) -> usize {
         let after = rest[1..].strip_prefix('/').unwrap_or(&rest[1..]);
-        if !after.starts_with(|c: char| c.is_ascii_alphabetic()) {
+        let shorthand = rest[1..].starts_with('#');
+        if !shorthand && !after.starts_with(|c: char| c.is_ascii_alphabetic()) {
             // Prose such as "HP < 50": a literal character.
             self.out.push_str("\\<");
             return 1;
@@ -225,12 +282,15 @@ impl Converter<'_> {
     fn unterminated(&mut self) {
         self.issues.push(GkrtIssue::new(
             CODE_UNESCAPED,
-            "'<' starts a tag that is never closed with '>'; write \\< for a literal '<'",
+            "'<' starts a tag that is never closed with '>'; write \\< in the source for a literal '<'",
         ));
         self.out.push_str("\\<");
     }
 
     fn tag(&mut self, raw: &str) {
+        if raw.starts_with('#') {
+            return self.color_shorthand(raw);
+        }
         let closing = raw.starts_with('/');
         let body = &raw[usize::from(closing)..];
         let self_closing = body.ends_with('/');
@@ -256,7 +316,7 @@ impl Converter<'_> {
         };
         if let Some(frame) = frame {
             if closing {
-                self.close(frame, rest, self_closing, raw);
+                self.close(frame, rest.trim(), self_closing, raw);
             } else {
                 self.open(frame, rest, self_closing, raw);
             }
@@ -285,26 +345,49 @@ impl Converter<'_> {
             self.bad_tag(raw, "a closing tag takes no value");
             return;
         }
-        match self.stack.last().copied() {
-            Some((top, written)) if top == frame => {
-                self.flush();
-                self.stack.pop();
-                if written {
-                    self.emit(&format!("</{}>", frame.tag()));
+        match self.stack.last() {
+            Some(top) if top.frame == frame => {
+                let open = self.stack.pop().expect("checked above");
+                if frame.emits_tag() {
+                    if open.written {
+                        self.emit(&format!("</{}>", frame.tag()));
+                    }
+                } else {
+                    self.apply_case(frame, open.start);
                 }
             }
-            Some((top, _)) => self.issues.push(GkrtIssue::new(
-                CODE_UNBALANCED_TAG,
-                format!(
+            Some(top) => {
+                let message = format!(
                     "</{}> closes <{}>; tags must nest properly",
                     frame.tag(),
-                    top.tag()
-                ),
-            )),
+                    top.frame.tag()
+                );
+                self.issues
+                    .push(GkrtIssue::new(CODE_UNBALANCED_TAG, message));
+            }
             None => self.issues.push(GkrtIssue::new(
                 CODE_UNBALANCED_TAG,
                 format!("</{}> has no matching open tag", frame.tag()),
             )),
+        }
+    }
+
+    /// TMP's `<#RRGGBB>`, closed by `</color>`. Never prose: a bad value is an invalid tag.
+    fn color_shorthand(&mut self, raw: &str) {
+        if raw.ends_with('/') {
+            return self.bad_tag(raw, "only <icon=name/> is self-closing");
+        }
+        let color = normalize_color(raw).filter(|color| color.starts_with('#'));
+        if color.is_none() {
+            self.bad_tag(raw, "color must be #RGB, #RGBA, #RRGGBB or #RRGGBBAA");
+        }
+        self.stack.push(Open {
+            frame: Frame::Color,
+            written: color.is_some(),
+            start: self.out.len(),
+        });
+        if let Some(color) = color {
+            self.emit(&format!("<color={color}>"));
         }
     }
 
@@ -315,9 +398,12 @@ impl Converter<'_> {
         }
         let markup = self.open_markup(frame, rest, raw);
         // A rejected tag still opens a frame so that its closing tag does not cascade.
-        self.flush();
         let written = markup.is_some() && frame.emits_tag();
-        self.stack.push((frame, written));
+        self.stack.push(Open {
+            frame,
+            written,
+            start: self.out.len(),
+        });
         if let (true, Some(markup)) = (written, markup) {
             self.emit(&markup);
         }
@@ -402,14 +488,16 @@ impl Converter<'_> {
     fn sprite(&mut self, rest: &str, raw: &str) {
         let mut name = None;
         for (key, value) in attributes(rest) {
-            if key == "name" && name.is_none() && !value.is_empty() {
-                name = Some(value);
-            } else {
+            if key != "name" || name.is_some() {
                 return self.issues.push(GkrtIssue::new(
                     CODE_UNSUPPORTED_TAG,
                     format!("tag <{raw}> uses sprite attribute \"{key}\"; only name is supported"),
                 ));
             }
+            if value.is_empty() {
+                return self.bad_tag(raw, "the sprite name has no value");
+            }
+            name = Some(value);
         }
         let Some(name) = name else {
             return self.bad_tag(raw, "a sprite needs name=...");
@@ -418,6 +506,18 @@ impl Converter<'_> {
             return self.bad_tag(raw, "sprite names use letters, digits and ._-:");
         }
         self.emit(&format!("<icon={name}/>"));
+    }
+}
+
+fn map_case(text: &str, upper: bool, turkic: bool) -> String {
+    match (upper, turkic) {
+        (true, false) => text.to_uppercase(),
+        (true, true) => text.replace('i', "\u{130}").to_uppercase(),
+        (false, false) => text.to_lowercase(),
+        (false, true) => text
+            .replace('I', "\u{131}")
+            .replace('\u{130}', "i")
+            .to_lowercase(),
     }
 }
 
@@ -615,7 +715,15 @@ mod tests {
     use super::*;
 
     fn convert(input: &str) -> GkrtConversion {
-        let result = tmp_to_gkrt(input, &|name| matches!(name, "info" | "hot" | "a.b-c:d"));
+        convert_in(input, "en")
+    }
+
+    fn convert_in(input: &str, language: &str) -> GkrtConversion {
+        let result = tmp_to_gkrt(
+            input,
+            &|name| matches!(name, "info" | "hot" | "a.b-c:d"),
+            language,
+        );
         if result.issues.is_empty() {
             check_gkrt(&result.text).unwrap_or_else(|issue| {
                 panic!(
@@ -741,7 +849,11 @@ mod tests {
         assert_eq!(ok("1 <3 you"), "1 \\<3 you");
         assert_eq!(ok("a < b > c"), "a \\< b > c");
         assert_eq!(ok("C:\\dir"), "C:\\\\dir");
-        assert_eq!(ok("a \\< b"), "a \\\\\\< b");
+        // A source escape is already the GKRT escape; any other backslash is doubled.
+        assert_eq!(ok("a \\< b"), "a \\< b");
+        assert_eq!(ok("a \\{ b \\\\ c"), "a \\{ b \\\\ c");
+        assert_eq!(ok("a \\< b then c> d"), "a \\< b then c> d");
+        assert_eq!(ok("\\n \\e end\\"), "\\\\n \\\\e end\\\\");
         assert_eq!(ok("open { brace"), "open \\{ brace");
         assert_eq!(ok("{ }"), "\\{ }");
         assert_eq!(ok("a } b > c"), "a } b > c");
@@ -846,5 +958,93 @@ mod tests {
         assert!(check_gkrt("<icon=x>").is_err());
         assert!(check_gkrt("<size=12>x</size>").is_err());
         assert!(check_gkrt("a < b").is_err());
+    }
+
+    #[test]
+    fn escaped_markup_in_source_is_not_a_tag() {
+        assert_eq!(ok("\\<b>x"), "\\<b>x");
+        assert_eq!(ok("\\{0} and {0}"), "\\{0} and {0}");
+        assert!(codes("\\<b never closed").is_empty());
+        assert_eq!(codes("a <b never closed"), [CODE_UNESCAPED]);
+        assert!(convert("a <b never closed").issues[0]
+            .message
+            .contains("in the source"));
+    }
+
+    #[test]
+    fn tmp_color_shorthand_becomes_a_color_tag() {
+        assert_eq!(ok("<#ff0000>x</color>"), "<color=#ff0000>x</color>");
+        assert_eq!(ok("<#F00>x</color>"), "<color=#FF0000>x</color>");
+        assert_eq!(ok("<#11223344>x</color>"), "<color=#11223344>x</color>");
+        assert_eq!(ok("<#f008>x</color>"), "<color=#ff000088>x</color>");
+        assert_eq!(codes("<#ff0000>x"), [CODE_UNBALANCED_TAG]);
+        assert_eq!(codes("<#12345>x</color>"), [CODE_INVALID_TAG]);
+        assert_eq!(codes("<#>x</color>"), [CODE_INVALID_TAG]);
+        assert_eq!(codes("<#gg0000>x</color>"), [CODE_INVALID_TAG]);
+        assert_eq!(codes("<#ff0000/>x"), [CODE_INVALID_TAG]);
+        // Never prose, even unterminated.
+        assert_eq!(codes("a <#ff0000 b"), [CODE_UNESCAPED]);
+        // A rejected shorthand does not cascade into its close.
+        assert_eq!(convert("<#12345>x</color>").text, "x");
+        assert_eq!(
+            ok("<uppercase><#ff0000>red</color> text</uppercase>"),
+            "<color=#ff0000>RED</color> TEXT"
+        );
+    }
+
+    #[test]
+    fn closing_tags_may_have_trailing_spaces() {
+        assert_eq!(ok("<b>x</b >"), "<b>x</b>");
+        assert_eq!(ok("<style=info>x</style  >"), "<style=info>x</style>");
+        assert_eq!(ok("<uppercase>x</uppercase >"), "X");
+        assert_eq!(
+            codes("<b>x</b =1>"),
+            [CODE_INVALID_TAG, CODE_UNBALANCED_TAG]
+        );
+    }
+
+    #[test]
+    fn sprite_without_a_name_value_says_so() {
+        let issue = &convert("<sprite name>").issues[0];
+        assert_eq!(issue.code, CODE_INVALID_TAG);
+        assert!(issue.message.contains("no value"), "{}", issue.message);
+        assert_eq!(codes("<sprite name=>"), [CODE_INVALID_TAG]);
+        assert_eq!(codes("<sprite name=a name=b>"), [CODE_UNSUPPORTED_TAG]);
+    }
+
+    #[test]
+    fn case_mapping_spans_tags_so_final_sigma_is_right() {
+        // The sigma is last in the word even though a tag follows the preceding letters.
+        assert_eq!(ok("<lowercase>ΟΔΟ<b>Σ</b></lowercase>"), "οδο<b>ς</b>");
+        assert_eq!(ok("<lowercase>ΟΔΟΣ <b>Σ</b></lowercase>"), "οδος <b>σ</b>");
+        // Not final when a letter follows across the tag.
+        assert_eq!(ok("<lowercase>ΟΔΟΣ<b>Α</b></lowercase>"), "οδοσ<b>α</b>");
+        // Tags and arguments are never mapped; the inner frame keeps its own mapping.
+        assert_eq!(
+            ok("<uppercase>a<b>b</b>{0}<lowercase>C<i>D</i></lowercase>e</uppercase>"),
+            "A<b>B</b>{0}c<i>d</i>E"
+        );
+        assert_eq!(
+            ok("<uppercase>x\u{2060}y<b>z</b></uppercase>"),
+            "X\u{2060}Y<b>Z</b>"
+        );
+        assert_eq!(
+            codes("<uppercase>a<b>b</uppercase></b>"),
+            [CODE_UNBALANCED_TAG, CODE_UNBALANCED_TAG]
+        );
+    }
+
+    #[test]
+    fn turkish_and_azeri_use_dotted_and_dotless_i() {
+        for language in ["tr", "tr-TR", "az", "az-Latn-AZ", "TR"] {
+            let upper = convert_in("<uppercase>iıIİ <b>ii</b></uppercase>", language);
+            assert_eq!(upper.text, "İIIİ <b>İİ</b>", "{language}");
+            let lower = convert_in("<lowercase>iıIİ <b>II</b></lowercase>", language);
+            assert_eq!(lower.text, "iııi <b>ıı</b>", "{language}");
+        }
+        let en = convert_in("<uppercase>i</uppercase><lowercase>I</lowercase>", "en");
+        assert_eq!(en.text, "Ii");
+        let ti = convert_in("<uppercase>i</uppercase>", "ti");
+        assert_eq!(ti.text, "I");
     }
 }

@@ -78,8 +78,44 @@ enum LocDocumentFormat {
     Legacy(Vec<FileMetadata>),
 }
 
+/// Rejects a malformed `gabkit` value with a message that names it, instead of the
+/// "did not match any variant" error of the untagged document format.
+fn check_gabkit_value(document: &Value) -> Result<()> {
+    let Some(gabkit) = document.get("gabkit") else {
+        return Ok(());
+    };
+    let message = match gabkit {
+        Value::Null => return Ok(()),
+        Value::Object(object) => match object.get("output") {
+            None | Some(Value::String(_)) => return Ok(()),
+            Some(other) => format!(
+                "loc.json gabkit.output must be a directory name string, not {}",
+                json_kind(other)
+            ),
+        },
+        other => format!(
+            "loc.json gabkit must be an object such as {{\"output\": \"{DEFAULT_GABKIT_OUTPUT}\"}}, not {}",
+            json_kind(other)
+        ),
+    };
+    Err(WorkspaceError::Message(message))
+}
+
+fn json_kind(value: &Value) -> &'static str {
+    match value {
+        Value::Null => "null",
+        Value::Bool(_) => "a boolean",
+        Value::Number(_) => "a number",
+        Value::String(_) => "a string",
+        Value::Array(_) => "an array",
+        Value::Object(_) => "an object",
+    }
+}
+
 pub fn parse_loc_document(data: &[u8]) -> Result<LocDocument> {
-    let document = serde_json::from_slice::<LocDocumentFormat>(strip_bom(data))?;
+    let value = serde_json::from_slice::<Value>(strip_bom(data))?;
+    check_gabkit_value(&value)?;
+    let document = serde_json::from_value::<LocDocumentFormat>(value)?;
     Ok(match document {
         LocDocumentFormat::Canonical(document) => document,
         LocDocumentFormat::Legacy(tables) => LocDocument {

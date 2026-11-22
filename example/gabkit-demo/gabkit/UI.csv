@@ -11,3 +11,5 @@ fine_print,Keep {0} HP \< 50 \\ safe,Giữ {0} HP \< 50 \\ an toàn,Gardez {0} P
 directive,[[prediction:slot]] Tap <b>here</b>,[[prediction:slot]] Chạm <b>vào đây</b>,[[prediction:slot]] Touchez <b>ici</b>
 untranslated,Not translated yet,,Pas encore traduit
 blank,\e,\e,\e
+escapes,"Type \<b> then \{ here, path C:\\dir","Gõ \<b> rồi \{ đây, đường dẫn C:\\dir","Tapez \<b> puis \{ ici, chemin C:\\dir"
+tint,<color=#c0392b>Red</color> alert,<color=#c0392b>Đỏ</color> cảnh báo,<color=#c0392b>Rouge</color> alerte

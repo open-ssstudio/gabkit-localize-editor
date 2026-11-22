@@ -14,5 +14,9 @@
       "code": "fr",
       "name": "French"
     }
+  ],
+  "tables": [
+    "Item",
+    "UI"
   ]
 }

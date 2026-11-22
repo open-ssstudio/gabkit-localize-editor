@@ -1,6 +1,10 @@
 {
   "version": 1,
   "styles": {
+    "glow": {
+      "color": "#ffd70080",
+      "size": "1.5em"
+    },
     "hot": {
       "color": "#ff6a3d",
       "bold": true

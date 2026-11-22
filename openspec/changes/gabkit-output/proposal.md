@@ -13,8 +13,13 @@ them. Both outputs come from one workspace, and the Unity side must not change.
   `<Table>.links.json` and `styles.json` into the output directory, in addition to
   the Unity files. `generate --check` reports drift for them.
 - Cells are converted to GKRT: styles stay `<style=name>`, `<sprite name=X>` becomes
-  `<icon=X/>`, `<br>` becomes a newline, `<uppercase>` and `<lowercase>` are applied,
-  literal `<`, `{` and `\` are escaped.
+  `<icon=X/>`, `<br>` becomes a newline, TMP `<#RRGGBB>` becomes `<color=#RRGGBB>`,
+  `<uppercase>` and `<lowercase>` are applied (Unicode-aware, with the Turkish and Azeri `i`),
+  literal `<` and `{` and stray `\` are escaped, and a source `\<`, `\{` or `\\` passes
+  through as the GKRT escape.
+- A GabKit file never overwrites a Unity output or a source (`gabkit_output_collision`).
+  Generate removes stale `*.csv` and `*.links.json` from the GabKit directory, and
+  `languages.json` lists the tables written.
 - Validate, in this mode only, reports per cell: unsupported tags, unbalanced tags,
   unknown styles, argument indices above 9, and unescaped characters, plus bad tag
   values and style definitions GabKit cannot carry.

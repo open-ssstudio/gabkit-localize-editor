@@ -8,3 +8,5 @@ fine_print,,"Keep {hp} HP < 50 \ safe","Giữ {hp} HP < 50 \ an toàn","Gardez {
 directive,,[[prediction:slot]] Tap <b>here</b>,[[prediction:slot]] Chạm <b>vào đây</b>,[[prediction:slot]] Touchez <b>ici</b>,
 untranslated,,Not translated yet,,Pas encore traduit,
 blank,,,,,
+escapes,,"Type \<b> then \{ here, path C:\\dir","Gõ \<b> rồi \{ đây, đường dẫn C:\\dir","Tapez \<b> puis \{ ici, chemin C:\\dir",
+tint,,<#c0392b>Red</color> alert,<#c0392b>Đỏ</color> cảnh báo,<#c0392b>Rouge</color> alerte,

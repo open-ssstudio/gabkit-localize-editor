@@ -184,6 +184,13 @@ fn demo_cells_cover_the_conversion_rules() {
     assert_eq!(rows["two_lines"][0], "First line\nSecond line");
     assert_eq!(rows["fine_print"][0], "Keep {0} HP \\< 50 \\\\ safe");
     assert_eq!(rows["directive"][0], "[[prediction:slot]] Tap <b>here</b>");
+    // A source `\<`, `\{` or `\\` is already the GabKit escape; other text is unchanged.
+    assert_eq!(
+        rows["escapes"][0],
+        "Type \\<b> then \\{ here, path C:\\\\dir"
+    );
+    // TMP colour shorthand closes with </color>.
+    assert_eq!(rows["tint"][2], "<color=#c0392b>Rouge</color> alerte");
     // Missing translation: empty cell. Empty source and translations: intentional `\e`.
     assert_eq!(
         rows["untranslated"],
@@ -325,4 +332,189 @@ fn gabkit_object_without_output_uses_the_default_directory() {
     fs::write(&path, serde_json::to_vec(&loc).unwrap()).unwrap();
     generate(temp.path(), false);
     assert!(temp.path().join("gabkit/UI.csv").exists());
+}
+
+fn write_loc(root: &Path, edit: impl FnOnce(&mut Value)) {
+    let path = root.join("loc.json");
+    let mut loc: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    edit(&mut loc);
+    fs::write(path, serde_json::to_vec_pretty(&loc).unwrap()).unwrap();
+}
+
+#[test]
+fn gabkit_files_never_overwrite_unity_outputs_or_sources() {
+    // The Unity CSV of table `ui` lands exactly where GabKit's UI.csv would.
+    let temp = workspace_copy("gabkit-demo", Some("final"));
+    write_loc(temp.path(), |loc| {
+        loc["tables"][0]["output"] = json!("final/ui.CSV");
+    });
+    let found = errors(temp.path());
+    let collision = found
+        .iter()
+        .find(|d| d.code == "gabkit_output_collision")
+        .unwrap_or_else(|| panic!("no collision in {found:#?}"));
+    // Compared case-insensitively: Unity's `ui.CSV` against GabKit's `ui.csv`.
+    assert_eq!(collision.file.as_deref(), Some("final/ui.csv"));
+    assert!(
+        collision.message.contains("table ui"),
+        "{}",
+        collision.message
+    );
+    assert!(generate_workspace(&Workspace::load(temp.path()).unwrap(), false).is_err());
+
+    // Forced generation keeps the Unity file and the stale sweep leaves `final/` alone.
+    generate(temp.path(), true);
+    let unity = fs::read_to_string(temp.path().join("final/ui.CSV")).unwrap();
+    assert!(unity.starts_with("Key,"), "Unity CSV was replaced: {unity}");
+    assert!(
+        unity.contains("<color="),
+        "Unity CSV was rewritten as GabKit text"
+    );
+    assert!(temp.path().join("final/ItemLocalize.csv").exists());
+    assert!(temp.path().join("final/ItemLocalize.link.json").exists());
+}
+
+#[test]
+fn gabkit_output_may_not_cover_sources_or_character_sets() {
+    for (output, expected) in [
+        ("translator", "translator/"),
+        ("character-set", "character-set/"),
+    ] {
+        let temp = workspace_copy("gabkit-demo", Some(output));
+        // Name a table after a source file so that its GabKit CSV hits it.
+        write_loc(temp.path(), |loc| {
+            loc["tables"][0]["output"] = json!("final/UITranslator.csv");
+        });
+        let before = files(temp.path(), &["loc.json", ".lokate"]);
+        let found = errors(temp.path());
+        if output == "translator" {
+            assert!(
+                found.iter().any(|d| d.code == "gabkit_output_collision"
+                    && d.file.as_deref() == Some("translator/UITranslator.csv")),
+                "{found:#?}"
+            );
+        } else {
+            // Nothing in character-set/ may come from GabKit.
+            assert!(
+                found.iter().any(|d| d.code == "gabkit_output_collision"
+                    && d.file
+                        .as_deref()
+                        .is_some_and(|file| file.starts_with(expected))),
+                "{found:#?}"
+            );
+        }
+        generate(temp.path(), true);
+        let after = files(temp.path(), &["loc.json", ".lokate"]);
+        // The sources survive byte for byte; only Unity outputs are regenerated.
+        for (path, bytes) in &before {
+            if path.starts_with("translator/") || path.starts_with("format/") {
+                assert!(&after[path] == bytes, "{output}: {path} changed");
+            }
+        }
+        assert!(!temp.path().join("character-set/UI.csv").exists());
+    }
+}
+
+#[test]
+fn stale_gabkit_tables_are_removed_only_inside_the_output_directory() {
+    let temp = workspace_copy("gabkit-demo", Some("gabkit"));
+    generate(temp.path(), false);
+    let languages: Value =
+        serde_json::from_slice(&fs::read(temp.path().join("gabkit/languages.json")).unwrap())
+            .unwrap();
+    assert_eq!(languages["tables"], json!(["Item", "UI"]));
+
+    fs::write(temp.path().join("gabkit/Old.csv"), "Key,en\n").unwrap();
+    fs::write(temp.path().join("gabkit/Old.links.json"), "{}").unwrap();
+    fs::write(temp.path().join("gabkit/notes.txt"), "keep").unwrap();
+    fs::create_dir_all(temp.path().join("gabkit/sub")).unwrap();
+    fs::write(temp.path().join("gabkit/sub/Deep.csv"), "keep").unwrap();
+    fs::write(temp.path().join("final/Unrelated.csv"), "keep").unwrap();
+    generate(temp.path(), false);
+    assert!(!temp.path().join("gabkit/Old.csv").exists());
+    assert!(!temp.path().join("gabkit/Old.links.json").exists());
+    assert!(temp.path().join("gabkit/notes.txt").exists());
+    assert!(temp.path().join("gabkit/sub/Deep.csv").exists());
+    assert!(temp.path().join("final/Unrelated.csv").exists());
+    assert!(temp.path().join("gabkit/UI.csv").exists());
+    assert!(temp.path().join("gabkit/Item.links.json").exists());
+}
+
+#[test]
+fn a_malformed_gabkit_value_has_a_clear_error() {
+    for (value, expected) in [
+        (json!(true), "loc.json gabkit must be an object"),
+        (json!("gabkit"), "loc.json gabkit must be an object"),
+        (json!([]), "loc.json gabkit must be an object"),
+        (
+            json!({ "output": 3 }),
+            "gabkit.output must be a directory name string",
+        ),
+    ] {
+        let temp = workspace_copy("gabkit-demo", Some("gabkit"));
+        write_loc(temp.path(), |loc| loc["gabkit"] = value.clone());
+        let error = Workspace::load(temp.path()).unwrap_err().to_string();
+        assert!(error.contains(expected), "{value}: {error}");
+        assert!(!error.contains("untagged"), "{error}");
+    }
+    let temp = workspace_copy("gabkit-demo", Some("gabkit"));
+    write_loc(temp.path(), |loc| loc["gabkit"] = Value::Null);
+    assert!(Workspace::load(temp.path()).unwrap().gabkit.is_none());
+}
+
+#[test]
+fn format_rows_report_the_same_issue_once() {
+    let temp = workspace_copy("gabkit-demo", Some("gabkit"));
+    let path = temp.path().join("format/ItemFormat.csv");
+    let mut text = fs::read_to_string(&path).unwrap();
+    text.push_str("Item1003_des,a <u>b</u>\n");
+    fs::write(path, text).unwrap();
+    let found = errors(temp.path());
+    let issues = found
+        .iter()
+        .filter(|d| d.code == "gabkit_unsupported_tag" && d.key.as_deref() == Some("Item1003_des"))
+        .collect::<Vec<_>>();
+    // <u> and </u> once each, with no language, not three times each.
+    assert_eq!(issues.len(), 2, "{issues:#?}");
+    assert!(issues.iter().all(|d| d.language.is_none()));
+}
+
+#[test]
+fn whitespace_only_cells_are_kept_and_blank_rows_are_intentional() {
+    let temp = workspace_copy("gabkit-demo", Some("gabkit"));
+    append_ui_rows(temp.path(), "spaced,,\" \",\" \",\" \",\n");
+    generate(temp.path(), true);
+    let mut reader = csv::Reader::from_path(temp.path().join("gabkit/UI.csv")).unwrap();
+    let rows = reader
+        .records()
+        .map(|record| {
+            let record = record.unwrap();
+            (
+                record[0].to_string(),
+                record
+                    .iter()
+                    .skip(1)
+                    .map(str::to_string)
+                    .collect::<Vec<_>>(),
+            )
+        })
+        .collect::<BTreeMap<_, _>>();
+    assert_eq!(rows["spaced"], [" ", " ", " "]);
+    assert_eq!(rows["blank"], ["\\e", "\\e", "\\e"]);
+}
+
+#[test]
+fn dynamic_json_names_languages_by_code_and_styles_keep_alpha_and_em() {
+    let temp = workspace_copy("gabkit-demo", Some("gabkit"));
+    generate(temp.path(), false);
+    let dynamic: Value =
+        serde_json::from_slice(&fs::read(temp.path().join("gabkit/dynamic.json")).unwrap())
+            .unwrap();
+    assert_eq!(dynamic["sourceLanguage"], "en");
+    let styles: Value =
+        serde_json::from_slice(&fs::read(temp.path().join("gabkit/styles.json")).unwrap()).unwrap();
+    assert_eq!(
+        styles["styles"]["glow"],
+        json!({ "color": "#ffd70080", "size": "1.5em" })
+    );
 }
