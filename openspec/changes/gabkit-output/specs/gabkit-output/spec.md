@@ -27,24 +27,25 @@ present. The object's `output` is a relative directory that defaults to `gabkit`
 - **WHEN** `gabkit` in `loc.json` is not an object, or its `output` is not a string
 - **THEN** loading the workspace fails with a message that names `gabkit`
 
-### Requirement: GabKit files never replace workspace-owned files
+### Requirement: The GabKit directory is dedicated to Lokate
 
-The system SHALL NOT write a GabKit file onto a path the workspace owns: a table `path`
-or Unity output, a derived `.link.json`, a JSON source, the dynamic schema and metadata
-files, `LokateLinks.g.cs`, anything under `character-set/` or a root `*.json`. Paths SHALL
-be compared case-insensitively. Validate SHALL report `gabkit_output_collision` for each
-such file, and the file SHALL NOT be written even when errors are ignored.
+The system SHALL reject, as `gabkit_output_invalid`, a `gabkit.output` that is `resource`, is
+under `.lokate/`, `character-set/` or `resource/`, or is a directory that directly holds a table
+source, a resource table, a Unity output, a link manifest or dynamic file, or a JSON source named
+in `ref.json`, compared case-insensitively. A rejected directory SHALL get no GabKit file and
+have nothing deleted from it.
 
-#### Scenario: Output directory equals the Unity output directory
+#### Scenario: Directory holds Unity outputs or sources
 
-- **WHEN** `gabkit.output` is `final` and a Unity output is `final/UI.csv`
-- **THEN** Validate reports `gabkit_output_collision` for `final/UI.csv`
-- **AND** the Unity file keeps its content after a forced Generate
+- **WHEN** `gabkit.output` is `final`, `translator`, `resource`, `json` or `.lokate/snapshots`
+- **THEN** Validate reports `gabkit_output_invalid` saying the directory must be dedicated to
+  Lokate's GabKit output
+- **AND** Generate, even with errors ignored, writes no GabKit file and removes nothing
 
-#### Scenario: Case differs
+#### Scenario: Subdirectory
 
-- **WHEN** a Unity output is `final/ui.CSV` and the GabKit file is `final/ui.csv`
-- **THEN** the paths collide
+- **WHEN** `gabkit.output` is `final/gabkit`
+- **THEN** it is accepted
 
 ### Requirement: Generate writes the GabKit files
 
@@ -59,12 +60,6 @@ source, and `styles.json`.
 - **THEN** `languages.json` has `source` `en` and locales `en` and `vi-VN` with names
   `English` and `Vietnamese (Vietnam)`, source first
 - **AND** it has `tables`, the sorted names of the table files written
-
-#### Scenario: Stale table files
-
-- **WHEN** a `*.csv` or `*.links.json` at the top of the GabKit directory is not written by this run
-- **THEN** Generate removes it
-- **AND** it removes nothing else, nothing in a subdirectory and nothing when a path collides
 
 #### Scenario: Table files
 
@@ -96,6 +91,18 @@ source, and `styles.json`.
 
 - **WHEN** a generated GabKit file differs from or is missing in the workspace
 - **THEN** `generate --check` lists it as changed or missing and exits non-zero
+
+#### Scenario: Renamed table
+
+- **WHEN** the previous `languages.json` in the GabKit directory lists table `T`, and this run does not produce `T`
+- **THEN** Generate removes `T.csv` and `T.links.json` from that directory
+- **AND** `generate --check` reports them as stale without removing them
+
+#### Scenario: Nothing else is removed
+
+- **WHEN** the directory holds a file that no previous `languages.json` lists, a symlink, a
+  subdirectory file, or a `languages.json` that is not GabKit's
+- **THEN** Generate leaves it alone, and it never scans the directory for stale files
 
 ### Requirement: Cells are converted to GabKit rich text
 
@@ -172,6 +179,11 @@ SHALL be warnings.
 - **WHEN** a cell contains `{10}`
 - **THEN** Validate reports `gabkit_argument_index`
 
+#### Scenario: Escaped argument
+
+- **WHEN** a cell contains `\{0}` (a backslash before an argument, also from a numbered placeholder)
+- **THEN** Validate reports `gabkit_unescaped_character`, because the text would show `{0}`
+
 #### Scenario: Placeholder name
 
 - **WHEN** a cell contains `{amount}`
@@ -196,7 +208,7 @@ The system SHALL give every GabKit diagnostic one of the documented codes.
 #### Scenario: Output and structure errors
 
 - **WHEN** the output, languages, tables or dynamic schema cannot be written for GabKit
-- **THEN** the code is one of `gabkit_output_invalid`, `gabkit_output_collision`,
+- **THEN** the code is one of `gabkit_output_invalid`,
   `gabkit_duplicate_language`, `gabkit_invalid_table_name`, `gabkit_table_name_collision`,
   `gabkit_dynamic_table_without_output`, `gabkit_dynamic_parameter_type`,
   `gabkit_serialize` or `gabkit_dynamic_serialize`

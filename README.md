@@ -272,12 +272,15 @@ byte-identical either way:
   bold, italic, size } } }`; `color` is `#RRGGBB` or `#RRGGBBAA` and `size` is
   `N%` or `Nem`.
 
-Generate removes every `*.csv` and `*.links.json` at the top level of the
-GabKit directory that this run did not write, so a deleted table leaves no
-stale file, and it never removes anything else. A GabKit file may not replace a
-workspace-owned path: the Unity outputs, table and JSON sources, the dynamic
-and link files, `character-set/` and the root `*.json`. Such a file is not
-written and validation reports `gabkit_output_collision`.
+The GabKit directory is Lokate's: it must be dedicated to this output. Generate rejects
+(`gabkit_output_invalid`) `resource`, anything under `.lokate/`, `character-set/` or `resource/`,
+and any directory that holds a table source, a resource table, a Unity output, a link or
+dynamic file or a JSON source from `ref.json`; `final/gabkit` is fine, `final` is not.
+Generate deletes only what an earlier run wrote: `<T>.csv` and `<T>.links.json` for a table `T`
+that the previous `languages.json` in that directory lists and the new one does not. It never
+removes an unlisted file or a symlink and never scans the directory, so a renamed table leaves
+no stale file and a hand-made file beside the output is safe. `generate --check` reports such a
+listed-but-stale file as drift (`stale_files`) without deleting it.
 
 Cells use GabKit's strict rich-text grammar: `<b> <i> <style=name> <color=...>
 <size=N%|Nem> <icon=name/> <link=id> <fx=name> <nobr>`, `{0}` to `{9}`
@@ -304,8 +307,7 @@ has everywhere is reported once, without a language). Every `gabkit_*` code:
 | `gabkit_unescaped_character` | error | a `{name}` placeholder or a `<` that starts an unclosed tag; write `\{` or `\<` in the source |
 | `gabkit_invalid_tag` | error | a tag with a bad or missing value: color, size, name, sprite |
 | `gabkit_invalid_output` | error | the converted cell fails the GabKit parser check (a Lokate defect) |
-| `gabkit_output_invalid` | error | `gabkit.output` is empty, absolute or leaves the workspace |
-| `gabkit_output_collision` | error | a GabKit file would overwrite a workspace-owned path |
+| `gabkit_output_invalid` | error | `gabkit.output` is empty, absolute, leaves the workspace or is not a directory dedicated to GabKit output |
 | `gabkit_duplicate_language` | error | two languages give the same code |
 | `gabkit_invalid_table_name` | error | an output stem is not a GabKit table name |
 | `gabkit_table_name_collision` | error | two tables give the same GabKit table name |
@@ -320,8 +322,7 @@ has everywhere is reported once, without a language). Every `gabkit_*` code:
 
 Generate also reports the warnings `gabkit_dynamic_skipped` (dynamic errors
 blocked `dynamic.json`) and `gabkit_stale_removed` (a stale table file was
-removed). `generate --check` reports drift in the GabKit files too, but not a
-stale table file. A `gabkit` value in `loc.json` that is not an object with a
+removed). `generate --check` reports drift in the GabKit files too, and listed stale table files. A `gabkit` value in `loc.json` that is not an object with a
 string `output` fails to load with a message that names it.
 `example/gabkit-demo` covers styles, sprites, dynamic entries, links, missing
 translations and escapes, and its `gabkit/` folder is the golden output.

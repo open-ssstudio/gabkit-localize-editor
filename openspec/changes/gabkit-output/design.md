@@ -52,16 +52,19 @@ an empty source is accepted silently. A cell is therefore `\e` when its source t
 empty and empty (missing) when only the translation is. No source syntax is added, so a
 translator cannot blank a non-empty source on purpose; that needs a marker later.
 
-### Path safety and stale files
+### A dedicated directory and list-driven cleanup
 
-Every GabKit file path is compared, case-insensitively, with the workspace-owned paths
-(table sources and outputs, derived link manifests, JSON sources, the dynamic and link
-artifacts, `character-set/`, the root `*.json`). A colliding file is reported as
-`gabkit_output_collision` and dropped, so even a forced Generate cannot replace it. The
-stale sweep removes only top-level `*.csv` and `*.links.json` of the GabKit directory that
-this run did not write, skips workspace-owned paths, and does nothing when any path
-collides. `languages.json` carries `tables`, so a consumer can tell a table from a stale file.
-`generate --check` does not report an extra stale file; it compares only what Generate writes.
+The GabKit directory belongs to Lokate. `gabkit.output` is rejected when it is `resource`, under
+`.lokate/`, `character-set/` or `resource/`, or the parent directory of any workspace-owned file
+(table sources and outputs, resource tables, keyword sources, derived link manifests, `ref.json`
+JSON sources, the dynamic and link artifacts), so a GabKit file cannot land on one. Cleanup is driven
+by what Lokate wrote: before writing, the existing `languages.json` is read, and only if it has
+`version` and `tables`; `<T>.csv` and `<T>.links.json` are removed for a listed `T` that the new
+run does not produce, by exact name (a case-only rename on a case-insensitive filesystem is
+skipped when both names are one file). Symlinks are never followed and the directory is never
+scanned, so an unlisted file survives. `languages.json` is read from the workspace even for
+`generate --check`, which reports the stale files in `stale_files` instead of removing them.
+Rejected: sweeping every `*.csv`, which deleted user files when the directory held sources.
 
 ### Files and drift
 

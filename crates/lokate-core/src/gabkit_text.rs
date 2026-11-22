@@ -142,6 +142,9 @@ impl Converter<'_> {
                 '\\' => match chars.next() {
                     // Already a GKRT escape.
                     Some(next @ ('<' | '{' | '\\')) => {
+                        if next == '{' {
+                            self.escaped_argument(&rest[2..]);
+                        }
                         self.out.push('\\');
                         self.out.push(next);
                         i += 2;
@@ -171,6 +174,21 @@ impl Converter<'_> {
             } else if !open.frame.emits_tag() {
                 self.apply_case(open.frame, open.start);
             }
+        }
+    }
+
+    /// `\{0}` is a literal "{0}", never an argument. It usually comes from a named placeholder
+    /// that follows a backslash and was numbered on the way here, so it is an error.
+    fn escaped_argument(&mut self, after: &str) {
+        let digits = after.bytes().take_while(u8::is_ascii_digit).count();
+        if digits > 0 && after[digits..].starts_with('}') {
+            self.issues.push(GkrtIssue::new(
+                CODE_UNESCAPED,
+                format!(
+                    "\\{{{}}} would show the text {{{0}}} instead of an argument; remove the backslash, or use another wording for a literal {{{0}}}",
+                    &after[..digits]
+                ),
+            ));
         }
     }
 
@@ -963,12 +981,25 @@ mod tests {
     #[test]
     fn escaped_markup_in_source_is_not_a_tag() {
         assert_eq!(ok("\\<b>x"), "\\<b>x");
-        assert_eq!(ok("\\{0} and {0}"), "\\{0} and {0}");
+        assert_eq!(ok("\\{ and {0}"), "\\{ and {0}");
         assert!(codes("\\<b never closed").is_empty());
         assert_eq!(codes("a <b never closed"), [CODE_UNESCAPED]);
         assert!(convert("a <b never closed").issues[0]
             .message
             .contains("in the source"));
+    }
+
+    #[test]
+    fn an_escaped_brace_before_an_argument_is_an_error() {
+        assert_eq!(codes("a \\{0}"), [CODE_UNESCAPED]);
+        assert_eq!(codes("a \\{12} b"), [CODE_UNESCAPED]);
+        assert_eq!(convert("a \\{0}").text, "a \\{0}");
+        let message = &convert("\\{3}").issues[0].message;
+        assert!(message.contains("literal {3}"), "{message}");
+        // A plain escaped brace, or one that is not an argument, is fine.
+        assert!(codes("a \\{ b {0}").is_empty());
+        assert!(codes("a \\{x}").is_empty());
+        assert!(codes("a \\{ 0}").is_empty());
     }
 
     #[test]

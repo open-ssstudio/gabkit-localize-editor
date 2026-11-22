@@ -36,6 +36,10 @@ fn default_generated_file_kind() -> String {
 pub struct GenerateResult {
     pub generated_files: Vec<GeneratedFile>,
     pub warnings: Vec<String>,
+    /// GabKit files of tables that no longer exist, relative to the workspace. Generate removes
+    /// them in place; into another destination it only reports them.
+    #[serde(default)]
+    pub stale_files: Vec<String>,
 }
 
 pub fn generate_workspace(

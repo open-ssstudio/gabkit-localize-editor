@@ -17,9 +17,10 @@ them. Both outputs come from one workspace, and the Unity side must not change.
   `<uppercase>` and `<lowercase>` are applied (Unicode-aware, with the Turkish and Azeri `i`),
   literal `<` and `{` and stray `\` are escaped, and a source `\<`, `\{` or `\\` passes
   through as the GKRT escape.
-- A GabKit file never overwrites a Unity output or a source (`gabkit_output_collision`).
-  Generate removes stale `*.csv` and `*.links.json` from the GabKit directory, and
-  `languages.json` lists the tables written.
+- The GabKit directory is dedicated to Lokate: a directory holding sources, Unity outputs,
+  resource tables or Lokate state is rejected (`gabkit_output_invalid`). `languages.json` lists the
+  tables written, and Generate removes only the files of tables that the previous list had and the
+  new one lacks; `generate --check` reports them as stale.
 - Validate, in this mode only, reports per cell: unsupported tags, unbalanced tags,
   unknown styles, argument indices above 9, and unescaped characters, plus bad tag
   values and style definitions GabKit cannot carry.

@@ -56,10 +56,10 @@ pub struct GabkitOutput {
     pub diagnostics: Vec<Diagnostic>,
     /// `(table key, entry key)` of every dynamic entry, for the "skip on errors" rule.
     pub dynamic_entries: BTreeSet<(String, String)>,
-    /// Lowercase workspace paths that Unity outputs, sources and the like own, `/`-separated.
-    owned_paths: BTreeSet<String>,
-    /// A GabKit file would have overwritten a workspace-owned path and was dropped.
-    has_collision: bool,
+    /// The validated output directory; None when `gabkit.output` is rejected.
+    pub(crate) dir: Option<String>,
+    /// The table names in this run's `languages.json`.
+    pub(crate) tables: Vec<String>,
 }
 
 #[derive(Serialize)]
@@ -162,6 +162,19 @@ pub fn build_gabkit_output(
         );
         return Some(out);
     };
+    if let Some(reason) = reserved_dir_reason(&dir, &workspace_owned_paths(workspace)) {
+        out.diagnostics.push(
+            Diagnostic::error(
+                "gabkit_output_invalid",
+                format!(
+                    "gabkit.output {dir:?} must be a directory dedicated to Lokate's GabKit output, but {reason}."
+                ),
+            )
+            .at_file("loc.json"),
+        );
+        return Some(out);
+    };
+    out.dir = Some(dir.clone());
     let known_style = |name: &str| workspace.styles.contains_key(name);
 
     // languages.json
@@ -496,11 +509,10 @@ pub fn build_gabkit_output(
                     name: name.clone(),
                 })
                 .collect(),
-            tables: produced_tables.into_iter().collect(),
+            tables: produced_tables.iter().cloned().collect(),
         },
     );
-
-    drop_colliding_files(workspace, &mut out);
+    out.tables = produced_tables.into_iter().collect();
     Some(out)
 }
 
@@ -537,6 +549,17 @@ fn workspace_owned_paths(workspace: &Workspace) -> BTreeMap<String, String> {
             );
         }
     }
+    for metadata in &workspace.locs {
+        add(
+            &metadata.keyword,
+            format!("the keyword source of table {}", metadata.key),
+        );
+    }
+    for table in workspace.tables.values().filter(|table| table.is_resource) {
+        if let Some(path) = &table.path {
+            add(path, format!("the resource table {}", table.key));
+        }
+    }
     for metadata in &workspace.refs {
         add(&metadata.path, format!("the JSON source {}", metadata.key));
     }
@@ -559,39 +582,22 @@ fn workspace_owned_paths(workspace: &Workspace) -> BTreeMap<String, String> {
     owned
 }
 
-const CHARACTER_SET_DIR: &str = "character-set/";
-
-/// A GabKit file must never replace a Unity output or a source: report it and do not write it.
-fn drop_colliding_files(workspace: &Workspace, out: &mut GabkitOutput) {
-    let owned = workspace_owned_paths(workspace);
-    let mut collisions = Vec::new();
-    out.files.retain(|file| {
-        let path = normalize_path(&file.relative_path);
-        let what = owned.get(&path).cloned().or_else(|| {
-            path.starts_with(CHARACTER_SET_DIR)
-                .then(|| "the generated character sets".to_string())
-        });
-        match what {
-            Some(what) => {
-                collisions.push((file.relative_path.clone(), what));
-                false
-            }
-            None => true,
-        }
-    });
-    out.has_collision = !collisions.is_empty();
-    for (path, what) in collisions {
-        out.diagnostics.push(
-            Diagnostic::error(
-                "gabkit_output_collision",
-                format!(
-                    "GabKit output {path} would overwrite {what}; choose another gabkit.output directory."
-                ),
-            )
-            .at_file(&path),
-        );
+/// Why a directory cannot hold GabKit output. Generate removes files there that it wrote on an
+/// earlier run, so the directory must hold nothing else the workspace uses: not a table source, a
+/// resource table, a Unity output, a JSON source, a snapshot or a character set.
+fn reserved_dir_reason(dir: &str, owned: &BTreeMap<String, String>) -> Option<String> {
+    let dir = normalize_path(dir);
+    let first = dir.split('/').next().unwrap_or_default();
+    if matches!(first, ".lokate" | "character-set" | "resource") {
+        return Some(format!("{first} is managed by Lokate"));
     }
-    out.owned_paths = owned.into_keys().collect();
+    owned
+        .iter()
+        .find(|(path, _)| {
+            path.rsplit_once('/')
+                .is_some_and(|(parent, _)| parent == dir)
+        })
+        .map(|(path, what)| format!("it already holds {path}, {what}"))
 }
 
 fn push_json<T: Serialize>(
@@ -621,7 +627,81 @@ pub fn validate_gabkit(workspace: &Workspace, token_cache: &mut TextTokenCache) 
         .unwrap_or_default()
 }
 
+/// The `tables` of an existing `languages.json` that this module wrote, or none when the file is
+/// missing, is a symlink or is not a GabKit `languages.json` (a `version` and a `tables` list).
+fn listed_tables(directory: &Path) -> Vec<String> {
+    let path = directory.join("languages.json");
+    if !fs::symlink_metadata(&path).is_ok_and(|meta| meta.file_type().is_file()) {
+        return Vec::new();
+    }
+    let Some(value) = fs::read(&path)
+        .ok()
+        .and_then(|bytes| serde_json::from_slice::<serde_json::Value>(&bytes).ok())
+    else {
+        return Vec::new();
+    };
+    if !value
+        .get("version")
+        .is_some_and(serde_json::Value::is_number)
+    {
+        return Vec::new();
+    }
+    value
+        .get("tables")
+        .and_then(|tables| tables.as_array())
+        .map(|tables| {
+            tables
+                .iter()
+                .filter_map(|name| name.as_str())
+                .filter(|name| {
+                    !name.is_empty()
+                        && name.bytes().all(|byte| {
+                            byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'-'
+                        })
+                })
+                .map(str::to_string)
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// The files of tables that the workspace's current `languages.json` lists and this run no longer
+/// writes, as workspace-relative paths. Only these exact names are ever stale: nothing unlisted,
+/// no symlink and no other directory entry.
+fn stale_table_files(workspace_root: &Path, dir: &str, new_tables: &[String]) -> Vec<String> {
+    let directory = workspace_root.join(dir);
+    if !fs::symlink_metadata(&directory).is_ok_and(|meta| meta.file_type().is_dir()) {
+        return Vec::new();
+    }
+    let mut stale = Vec::new();
+    for name in listed_tables(&directory) {
+        if new_tables.contains(&name) {
+            continue;
+        }
+        for extension in [".csv", ".links.json"] {
+            let file = directory.join(format!("{name}{extension}"));
+            if !fs::symlink_metadata(&file).is_ok_and(|meta| meta.file_type().is_file()) {
+                continue;
+            }
+            // On a case-insensitive filesystem a case-only rename names the file just written.
+            let renamed = new_tables.iter().any(|new| {
+                new.eq_ignore_ascii_case(&name)
+                    && fs::canonicalize(&file).ok()
+                        == fs::canonicalize(directory.join(format!("{new}{extension}"))).ok()
+            });
+            if !renamed {
+                stale.push(format!("{dir}/{name}{extension}"));
+            }
+        }
+    }
+    stale
+}
+
 /// Writes the GabKit files beneath `destination_root`. Unchanged files are left alone.
+///
+/// Generate removes only what an earlier run wrote: `<T>.csv` and `<T>.links.json` for a table `T`
+/// that the workspace's previous `languages.json` lists and this run no longer produces. Into
+/// another destination (`generate --check`) it reports them in `result.stale_files` instead.
 pub(crate) fn write_gabkit_outputs(
     workspace: &Workspace,
     destination_root: &Path,
@@ -633,18 +713,14 @@ pub(crate) fn write_gabkit_outputs(
     let Some(output) = build_gabkit_output(workspace, token_cache) else {
         return Ok(());
     };
-    let Some(dir) = workspace
-        .gabkit
-        .as_ref()
-        .and_then(|config| safe_output_dir(&config.output))
-    else {
+    let Some(dir) = output.dir.clone() else {
         return Ok(());
     };
+    // Read before languages.json is rewritten.
+    let stale = stale_table_files(&workspace.root, &dir, &output.tables);
     let dynamic_blocked = dynamic_entries_have_errors(validation_report, &output.dynamic_entries);
     let mut wrote_dynamic = false;
-    let mut produced = BTreeSet::new();
     for file in &output.files {
-        produced.insert(normalize_path(&file.relative_path));
         if file.kind == KIND_DYNAMIC {
             if dynamic_blocked {
                 result.warnings.push(
@@ -663,44 +739,22 @@ pub(crate) fn write_gabkit_outputs(
             kind: file.kind.to_string(),
         });
     }
-    // Never remove anything while a path collides: the directory may hold Unity outputs.
-    if output.has_collision {
-        return Ok(());
-    }
-    let removable = |relative: &str| {
-        let relative = normalize_path(relative);
-        !output.owned_paths.contains(&relative) && !relative.starts_with(CHARACTER_SET_DIR)
-    };
     if !wrote_dynamic {
-        let relative = format!("{dir}/{DYNAMIC_FILE}");
-        let stale = destination_root.join(&relative);
-        if removable(&relative) && stale.exists() {
-            remove_stale(workspace, &stale, snapshot_existing)?;
+        let stale_dynamic = destination_root.join(format!("{dir}/{DYNAMIC_FILE}"));
+        if fs::symlink_metadata(&stale_dynamic).is_ok_and(|meta| meta.file_type().is_file()) {
+            remove_stale(workspace, &stale_dynamic, snapshot_existing)?;
         }
     }
-    // A table that no longer exists leaves its `<Table>.csv` and `<Table>.links.json` behind.
-    // Only the top level of the GabKit directory is cleaned, and never a path this run produced.
-    let Ok(entries) = fs::read_dir(destination_root.join(&dir)) else {
+    if destination_root != workspace.root {
+        result.stale_files.extend(stale);
         return Ok(());
-    };
-    let mut stale_files = Vec::new();
-    for entry in entries {
-        let entry = entry?;
-        let name = entry.file_name().to_string_lossy().into_owned();
-        let lower = name.to_lowercase();
-        if !(lower.ends_with(".csv") || lower.ends_with(".links.json"))
-            || !entry.file_type()?.is_file()
-        {
-            continue;
-        }
-        let relative = format!("{dir}/{name}");
-        if !produced.contains(&normalize_path(&relative)) && removable(&relative) {
-            stale_files.push((relative, entry.path()));
-        }
     }
-    stale_files.sort();
-    for (relative, path) in stale_files {
-        remove_stale(workspace, &path, snapshot_existing)?;
+    for relative in stale {
+        remove_stale(
+            workspace,
+            &workspace.root.join(&relative),
+            snapshot_existing,
+        )?;
         result
             .warnings
             .push(format!("gabkit_stale_removed: {relative}"));

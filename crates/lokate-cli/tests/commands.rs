@@ -750,3 +750,42 @@ fn generate_check_reports_gabkit_output_drift() {
         .any(|d| d["code"] == "gabkit_unsupported_tag" && d["key"] == "bad"));
     run(root, &["generate", "--check"], 1);
 }
+
+#[test]
+fn generate_check_reports_stale_gabkit_table_files_and_generate_removes_them() {
+    let temp = tempfile::tempdir().unwrap();
+    let root = temp.path();
+    copy_dir(
+        &Path::new(env!("CARGO_MANIFEST_DIR")).join("../../example/gabkit-demo"),
+        root,
+    );
+    run(root, &["generate"], 0);
+    assert_eq!(run(root, &["generate", "--check"], 0)["current"], true);
+
+    // Table ui is renamed to Menu: UI.csv is listed by the last run but no longer produced.
+    let loc = fs::read_to_string(root.join("loc.json"))
+        .unwrap()
+        .replace("final/UILocalize.csv", "final/MenuLocalize.csv");
+    fs::write(root.join("loc.json"), loc).unwrap();
+    fs::write(root.join("gabkit/mine.csv"), "hand made").unwrap();
+    let drift = run(root, &["generate", "--check"], 1);
+    assert_eq!(drift["stale_files"], serde_json::json!(["gabkit/UI.csv"]));
+    assert_eq!(drift["current"], false);
+    assert!(
+        root.join("gabkit/UI.csv").exists(),
+        "--check must not delete"
+    );
+
+    let generated = run(root, &["generate"], 0);
+    assert!(!root.join("gabkit/UI.csv").exists());
+    assert!(root.join("gabkit/Menu.csv").exists());
+    assert!(root.join("gabkit/mine.csv").exists());
+    assert!(generated["warnings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|w| w == "gabkit_stale_removed: gabkit/UI.csv"));
+    let after = run(root, &["generate", "--check"], 0);
+    assert_eq!(after["current"], true);
+    assert_eq!(after["stale_files"], serde_json::json!([]));
+}

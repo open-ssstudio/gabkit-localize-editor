@@ -374,7 +374,11 @@ fn check_outputs(workspace: &Workspace) -> Result<Outcome, String> {
     differing.dedup();
     missing.sort();
     missing.dedup();
-    let current = differing.is_empty() && missing.is_empty();
+    // GabKit files of tables that no longer exist; Generate would remove them.
+    let mut stale = generated.stale_files.clone();
+    stale.sort();
+    stale.dedup();
+    let current = differing.is_empty() && missing.is_empty() && stale.is_empty();
     let summary = if current {
         format!(
             "All {} generated file(s) are current",
@@ -387,12 +391,13 @@ fn check_outputs(workspace: &Workspace) -> Result<Outcome, String> {
                 .iter()
                 .map(|p| format!("changed: {p}"))
                 .chain(missing.iter().map(|p| format!("missing: {p}")))
+                .chain(stale.iter().map(|p| format!("stale: {p}")))
                 .collect::<Vec<_>>()
                 .join("\n")
         )
     };
     outcome(
-        json!({"generated_files": generated.generated_files, "warnings": generated.warnings, "differing_files": differing, "missing_files": missing, "current": current}),
+        json!({"generated_files": generated.generated_files, "warnings": generated.warnings, "differing_files": differing, "missing_files": missing, "stale_files": stale, "current": current}),
         u8::from(!current),
         summary,
     )

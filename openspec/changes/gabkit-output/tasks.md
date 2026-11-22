@@ -21,10 +21,10 @@
 
 ## 4. Review fixes
 
-- [x] 4.1 Path collisions: `gabkit_output_collision`, stale table sweep, `tables` in `languages.json`.
+- [x] 4.1 Dedicated GabKit directory, `tables` in `languages.json`, list-driven stale removal and `--check` drift.
 - [x] 4.2 Source escapes pass through; `<#RRGGBB>` shorthand; `</b >`; sprite name message.
 - [x] 4.3 Case mapping across tags, Turkish and Azeri `i`; whitespace-only cells; format-row issues once.
-- [x] 4.4 Clear error for a malformed `gabkit` value; `sourceLanguage` as language code.
+- [x] 4.4 Clear error for a malformed `gabkit` value that leaves the typed `loc.json` parse in charge; `sourceLanguage` as language code; `\{0}` is an error.
 
 ## 5. Documentation
 

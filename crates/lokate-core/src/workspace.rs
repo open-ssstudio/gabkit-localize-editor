@@ -113,9 +113,14 @@ fn json_kind(value: &Value) -> &'static str {
 }
 
 pub fn parse_loc_document(data: &[u8]) -> Result<LocDocument> {
-    let value = serde_json::from_slice::<Value>(strip_bom(data))?;
-    check_gabkit_value(&value)?;
-    let document = serde_json::from_value::<LocDocumentFormat>(value)?;
+    let data = strip_bom(data);
+    // The typed parse decides what loads, so Unity-only documents behave as before; the untyped
+    // read only rejects a malformed `gabkit` value, by name, before the typed error is returned.
+    let parsed = serde_json::from_slice::<LocDocumentFormat>(data);
+    if let Ok(value) = serde_json::from_slice::<Value>(data) {
+        check_gabkit_value(&value)?;
+    }
+    let document = parsed?;
     Ok(match document {
         LocDocumentFormat::Canonical(document) => document,
         LocDocumentFormat::Legacy(tables) => LocDocument {
