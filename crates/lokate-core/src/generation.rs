@@ -232,6 +232,14 @@ fn generate_workspace_to_with_validation_report(
         &mut result,
         snapshot_existing,
     )?;
+    crate::gabkit::write_gabkit_outputs(
+        workspace,
+        destination_root,
+        token_cache,
+        report,
+        &mut result,
+        snapshot_existing,
+    )?;
 
     let link_report = build_link_manifest_report(workspace, token_cache);
     let link_csharp_report = build_link_csharp_report(workspace, &link_report);
@@ -485,16 +493,8 @@ fn write_dynamic_metadata(
         );
     }
 
-    let dynamic_entry_has_errors = validation_report.diagnostics.iter().any(|diagnostic| {
-        diagnostic.severity == Severity::Error
-            && diagnostic.table.as_ref().is_some_and(|table| {
-                diagnostic.key.as_ref().is_some_and(|key| {
-                    dynamic_report
-                        .dynamic_entries
-                        .contains(&(table.to_ascii_lowercase(), key.clone()))
-                })
-            })
-    });
+    let dynamic_entry_has_errors =
+        dynamic_entries_have_errors(validation_report, &dynamic_report.dynamic_entries);
     if dynamic_report.has_errors() || dynamic_entry_has_errors {
         clear_known_dynamic_artifacts(workspace, destination_root, None, snapshot_existing)?;
         result.warnings.push(
@@ -531,6 +531,21 @@ fn write_dynamic_metadata(
         kind: "dynamic_additional_file".to_string(),
     });
     Ok(())
+}
+
+/// True when an error diagnostic belongs to one of the `(table, key)` dynamic entries.
+pub(crate) fn dynamic_entries_have_errors(
+    validation_report: &DiagnosticReport,
+    dynamic_entries: &BTreeSet<(String, String)>,
+) -> bool {
+    validation_report.diagnostics.iter().any(|diagnostic| {
+        diagnostic.severity == Severity::Error
+            && diagnostic.table.as_ref().is_some_and(|table| {
+                diagnostic.key.as_ref().is_some_and(|key| {
+                    dynamic_entries.contains(&(table.to_ascii_lowercase(), key.clone()))
+                })
+            })
+    })
 }
 
 fn format_diagnostic_warning(diagnostic: &crate::Diagnostic) -> String {
@@ -591,7 +606,7 @@ fn remove_dynamic_artifact(
     Ok(())
 }
 
-fn language_file_stem(language: &str) -> String {
+pub(crate) fn language_file_stem(language: &str) -> String {
     let candidate = language
         .strip_suffix(')')
         .and_then(|without_closing| without_closing.rsplit_once('('))
@@ -635,6 +650,32 @@ pub fn resolve_value_with_tokens(
     value: &str,
     language: &str,
 ) -> String {
+    resolve_value_for_mode(
+        workspace,
+        token_cache,
+        current_table,
+        value,
+        language,
+        RenderMode::Unity,
+    )
+}
+
+/// How resolved text spells styles. Unity expands style.json into TMP tags; GabKit keeps
+/// `<style=name>` and leaves the definition to `styles.json`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum RenderMode {
+    Unity,
+    Gabkit,
+}
+
+pub(crate) fn resolve_value_for_mode(
+    workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
+    current_table: &str,
+    value: &str,
+    language: &str,
+    mode: RenderMode,
+) -> String {
     resolve_value_internal(
         workspace,
         token_cache,
@@ -642,6 +683,7 @@ pub fn resolve_value_with_tokens(
         current_table,
         value,
         language,
+        mode,
         0,
     )
 }
@@ -663,6 +705,7 @@ fn resolve_value_internal(
     style_table: &str,
     value: &str,
     language: &str,
+    mode: RenderMode,
     depth: usize,
 ) -> String {
     if depth > 32 {
@@ -703,10 +746,11 @@ fn resolve_value_internal(
                         style_table,
                         &replacement,
                         language,
+                        mode,
                         depth + 1,
                     );
                     let nested = if target_table.is_some_and(|table| table.stylize) {
-                        wrap_auto_style(workspace, style_table, &nested)
+                        wrap_auto_style(workspace, style_table, &nested, mode)
                     } else {
                         nested
                     };
@@ -739,6 +783,7 @@ fn resolve_value_internal(
                     style_table,
                     &format,
                     language,
+                    mode,
                     depth + 1,
                 );
                 let source_template = if language == workspace.source_language {
@@ -751,6 +796,7 @@ fn resolve_value_internal(
                         style_table,
                         &format,
                         &workspace.source_language,
+                        mode,
                         depth + 1,
                     )
                 };
@@ -764,6 +810,7 @@ fn resolve_value_internal(
                             style_table,
                             arg,
                             language,
+                            mode,
                             depth + 1,
                         )
                     })
@@ -786,11 +833,20 @@ fn resolve_value_internal(
                     continue;
                 };
                 style_stack.push(style.clone());
-                output.push_str(&style_open(workspace, &style));
+                output.push_str(&match mode {
+                    RenderMode::Unity => style_open(workspace, &style),
+                    RenderMode::Gabkit => format!("<style={style}>"),
+                });
             }
             Token::StyleClose { raw, .. } => {
                 if let Some(style) = style_stack.pop() {
-                    output.push_str(&style_close(workspace, &style));
+                    output.push_str(
+                        match mode {
+                            RenderMode::Unity => style_close(workspace, &style),
+                            RenderMode::Gabkit => "</style>".to_string(),
+                        }
+                        .as_str(),
+                    );
                 } else {
                     output.push_str(&raw);
                 }
@@ -1044,7 +1100,12 @@ fn trim_float(value: f64) -> String {
     text
 }
 
-fn wrap_auto_style(workspace: &Workspace, style_table: &str, value: &str) -> String {
+fn wrap_auto_style(
+    workspace: &Workspace,
+    style_table: &str,
+    value: &str,
+    mode: RenderMode,
+) -> String {
     if value.trim().is_empty() || has_outer_rich_text_wrapper(value) {
         return value.to_string();
     }
@@ -1054,8 +1115,11 @@ fn wrap_auto_style(workspace: &Workspace, style_table: &str, value: &str) -> Str
     else {
         return value.to_string();
     };
-    let open = style_open(workspace, style);
-    let close = style_close(workspace, style);
+    let (open, close) = match mode {
+        RenderMode::Unity => (style_open(workspace, style), style_close(workspace, style)),
+        // An undefined style is kept so validation can name it.
+        RenderMode::Gabkit => (format!("<style={style}>"), "</style>".to_string()),
+    };
     if open.is_empty() && close.is_empty() {
         return value.to_string();
     }
@@ -1119,7 +1183,10 @@ fn style_close(workspace: &Workspace, style: &str) -> String {
     out
 }
 
-fn snapshot_file(workspace: &Workspace, path: &std::path::Path) -> crate::workspace::Result<()> {
+pub(crate) fn snapshot_file(
+    workspace: &Workspace,
+    path: &std::path::Path,
+) -> crate::workspace::Result<()> {
     let snapshot_dir = workspace.root.join(".lokate").join("snapshots");
     fs::create_dir_all(&snapshot_dir)?;
     let name = path
@@ -1404,6 +1471,7 @@ mod tests {
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
             dynamic_analyzer: crate::workspace::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs: vec![
                 FileMetadata {
                     key: "item".to_string(),
@@ -1486,6 +1554,7 @@ mod tests {
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
             dynamic_analyzer: crate::workspace::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),
@@ -1556,6 +1625,7 @@ mod tests {
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
             dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),
@@ -1665,6 +1735,7 @@ mod tests {
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
             dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),
@@ -1846,6 +1917,7 @@ mod tests {
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
             dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles,
@@ -1986,6 +2058,7 @@ mod tests {
             languages,
             source_language: "English(en)".to_string(),
             dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),
@@ -2070,6 +2143,7 @@ mod tests {
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
             dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs: Vec::<FileMetadata>::new(),
             refs: Vec::<FileMetadata>::new(),
             styles: BTreeMap::new(),

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "sourceLanguage": "English(en)",
+  "tables": [
+    {
+      "key": "ui",
+      "source": "translator/UITranslator.csv",
+      "output": "UI.csv",
+      "entries": [
+        {
+          "key": "deal_damage",
+          "value": "Deal {0} damage in {1} times.",
+          "params": [
+            {
+              "index": 0,
+              "sourceToken": "10.0",
+              "dataType": "float"
+            },
+            {
+              "index": 1,
+              "sourceToken": "3",
+              "dataType": "int"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

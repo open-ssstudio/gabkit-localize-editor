@@ -1,0 +1,41 @@
+{
+  "dynamicAnalyzer": "Game.LocalizationGenerator",
+  "gabkit": {
+    "output": "gabkit"
+  },
+  "tables": [
+    {
+      "key": "ui",
+      "path": "translator/UITranslator.csv",
+      "output": "final/UILocalize.csv",
+      "istranslator": true
+    },
+    {
+      "key": "item",
+      "path": "translator/ItemTranslator.csv",
+      "istranslator": true,
+      "stylize": true,
+      "linkable": {
+        "type": "item"
+      }
+    },
+    {
+      "key": "keyword",
+      "path": "translator/KeywordTranslator.csv",
+      "istranslator": true,
+      "stylize": true,
+      "linkable": {
+        "type": "keyword"
+      }
+    },
+    {
+      "key": "ItemLocalize",
+      "path": "format/ItemFormat.csv",
+      "output": "final/ItemLocalize.csv",
+      "linkSource": {
+        "type": "item"
+      },
+      "style": "info"
+    }
+  ]
+}

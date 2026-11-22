@@ -1,0 +1,8 @@
+:format=40300
+:texture=icons.png
+:size=64x32
+:pivotpoints=enabled
+:borders=disabled
+
+icon_gold;0;0;32;32; 0.5;0.5; 0;0;0;0
+icon_keyword_101;32;0;32;32; 0.5;0.5; 0;0;0;0

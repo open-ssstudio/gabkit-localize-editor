@@ -708,3 +708,45 @@ fn package_round_trip_and_conflict_checks() {
     assert_eq!(merged["imported"].as_array().unwrap().len(), 1);
     assert_eq!(merged["skipped"].as_array().unwrap().len(), 1);
 }
+
+#[test]
+fn generate_check_reports_gabkit_output_drift() {
+    let temp = tempfile::tempdir().unwrap();
+    let root = temp.path();
+    copy_dir(
+        &Path::new(env!("CARGO_MANIFEST_DIR")).join("../../example/gabkit-demo"),
+        root,
+    );
+    fs::remove_dir_all(root.join("gabkit")).unwrap();
+    let missing = run(root, &["generate", "--check"], 1);
+    let missing_files = missing["missing_files"].as_array().unwrap();
+    assert!(missing_files.iter().any(|file| file == "gabkit/UI.csv"));
+    run(root, &["generate"], 0);
+    assert_eq!(run(root, &["generate", "--check"], 0)["current"], true);
+
+    let ui = root.join("gabkit/UI.csv");
+    let mut text = fs::read_to_string(&ui).unwrap();
+    text.push_str("extra,x,x,x\n");
+    fs::write(&ui, text).unwrap();
+    fs::remove_file(root.join("gabkit/styles.json")).unwrap();
+    let drift = run(root, &["generate", "--check"], 1);
+    assert_eq!(
+        drift["differing_files"],
+        serde_json::json!(["gabkit/UI.csv"])
+    );
+    assert_eq!(
+        drift["missing_files"],
+        serde_json::json!(["gabkit/styles.json"])
+    );
+
+    let bad = fs::read_to_string(root.join("translator/UITranslator.csv")).unwrap()
+        + "bad,,a <u>b</u>,a <u>b</u>,a <u>b</u>,\n";
+    fs::write(root.join("translator/UITranslator.csv"), bad).unwrap();
+    let blocked = run(root, &["validate"], 1);
+    assert!(blocked["diagnostics"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|d| d["code"] == "gabkit_unsupported_tag" && d["key"] == "bad"));
+    run(root, &["generate", "--check"], 1);
+}

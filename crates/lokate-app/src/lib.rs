@@ -4460,6 +4460,7 @@ mod undo_tests {
             languages: vec!["English(en)".to_string(), "French(fr)".to_string()],
             source_language: "English(en)".to_string(),
             dynamic_analyzer: lokate_core::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),

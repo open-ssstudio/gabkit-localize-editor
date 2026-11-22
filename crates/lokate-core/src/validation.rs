@@ -62,6 +62,9 @@ pub fn validate_workspace_with_reference_report(
     report.diagnostics.extend(link_csharp_report.diagnostics);
     validate_glossary_terms(workspace, &mut report);
     report
+        .diagnostics
+        .extend(crate::gabkit::validate_gabkit(workspace, token_cache));
+    report
 }
 
 pub fn preview_row(
@@ -521,6 +524,7 @@ mod sprite_validation_tests {
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
             dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),

@@ -1,6 +1,6 @@
 use crate::diagnostics::{Diagnostic, Severity};
 use crate::generation::{
-    compile_placeholders, resolve_value_with_tokens, source_placeholder_map_with_tokens,
+    compile_placeholders, resolve_value_for_mode, source_placeholder_map_with_tokens, RenderMode,
 };
 use crate::parser::Token;
 use crate::token_cache::{TextTokenCache, TokenLocation};
@@ -77,6 +77,16 @@ pub fn build_dynamic_schema_report(
     workspace: &Workspace,
     token_cache: &mut TextTokenCache,
 ) -> DynamicSchemaReport {
+    build_dynamic_schema_report_for_mode(workspace, token_cache, RenderMode::Unity)
+}
+
+/// `RenderMode::Gabkit` resolves each entry's compiled value with `<style=name>` tags and
+/// omits the Unity additional-file path; the caller converts the value to GabKit rich text.
+pub(crate) fn build_dynamic_schema_report_for_mode(
+    workspace: &Workspace,
+    token_cache: &mut TextTokenCache,
+    mode: RenderMode,
+) -> DynamicSchemaReport {
     let mut dynamic_metadata = workspace
         .locs
         .iter()
@@ -103,6 +113,7 @@ pub fn build_dynamic_schema_report(
     }
     let unity_additional_file = analyzer_name
         .as_deref()
+        .filter(|_| mode == RenderMode::Unity)
         .map(dynamic_additional_file_relative_path);
 
     validate_output_collisions(
@@ -198,12 +209,13 @@ pub fn build_dynamic_schema_report(
             }
             let placeholder_map = source_placeholder_map_with_tokens(source, token_cache);
             let compiled = compile_placeholders(source, &placeholder_map);
-            let value = resolve_value_with_tokens(
+            let value = resolve_value_for_mode(
                 workspace,
                 token_cache,
                 &table.key,
                 &compiled,
                 &workspace.source_language,
+                mode,
             );
             entries.push(DynamicEntrySchema {
                 key: entry.key.clone(),

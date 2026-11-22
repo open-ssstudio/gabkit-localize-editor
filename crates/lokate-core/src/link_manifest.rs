@@ -1001,6 +1001,7 @@ mod tests {
             languages: vec!["English(en)".to_string()],
             source_language: "English(en)".to_string(),
             dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs,
             refs: Vec::new(),
             styles: BTreeMap::new(),

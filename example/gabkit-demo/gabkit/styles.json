@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "styles": {
+    "hot": {
+      "color": "#ff6a3d",
+      "bold": true
+    },
+    "info": {
+      "color": "#40800c",
+      "bold": true,
+      "italic": true,
+      "size": "90%"
+    },
+    "plain": {}
+  }
+}

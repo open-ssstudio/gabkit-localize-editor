@@ -1,0 +1,4 @@
+Key,English(en)
+Item1001_name,[item#1001]
+Item1001_des,Deals [json.item_const.item_1001.Amount] damage with [keyword#101] and guards [item#1002].
+Item1002_name,[item#1002]

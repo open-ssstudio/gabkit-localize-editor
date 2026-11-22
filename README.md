@@ -31,6 +31,7 @@ Lokate currently reads a compatibility-first workspace containing:
 - optional generated `final/LokateLinks.g.cs` compiled relationship data
 - optional generated `final/LokateDynamic.[AnalyzerName].additionalfile`
   dynamic localization metadata
+- optional generated `gabkit/` directory when GabKit output mode is enabled
 - `.lokate/lokate.db` and `.lokate/snapshots/` after initialization or edits
 
 The first language in `language.json` is treated as the source language.
@@ -236,6 +237,55 @@ and out-of-range target types use strings and preserve their original IDs. C#
 arrays cannot be `const`, so generated arrays are `private static readonly` and
 only read-only spans are exposed. Regenerating can change a numeric-only or
 empty accessor from `ReadOnlySpan<string>` to `ReadOnlySpan<int>`.
+
+## GabKit Output Mode
+
+A workspace can also feed GabKit, the Zig engine's localization baker, with
+GabKit rich text instead of Unity TMP. The mode is opt-in per workspace in
+`loc.json`; without it nothing changes, and the Unity outputs stay
+byte-identical either way:
+
+```json
+{
+  "gabkit": { "output": "gabkit" },
+  "tables": []
+}
+```
+
+`output` is a directory relative to the workspace root and defaults to
+`gabkit`. Generate then writes, as UTF-8 without BOM and with LF line endings:
+
+- `languages.json`: the locale list, source first. The code is the trailing
+  `(code)` of the `language.json` entry and the name is the rest.
+- `<Table>.csv` for every table with an `output`; the table name is the Unity
+  output stem without `Localize` (`final/UILocalize.csv` becomes `UI.csv`).
+  The header is `Key,<code>,...`. An empty cell is a missing translation and
+  `\e` is an intentionally empty string: Lokate has no explicit marker, so a
+  cell is `\e` when its source text is empty and empty when only the
+  translation is.
+- `dynamic.json`: the version 1 dynamic schema with `output` pointing at the
+  GabKit table file and `value` in GabKit rich text.
+- `<Table>.links.json`: the `.link.json` manifest of each link source table.
+- `styles.json`: `style.json` as `{ "version": 1, "styles": { name: { color,
+  bold, italic, size } } }`.
+
+Cells use GabKit's strict rich-text grammar: `<b> <i> <style=name> <color=...>
+<size=N%|Nem> <icon=name/> <link=id> <fx=name> <nobr>`, `{0}` to `{9}`
+arguments, and `\<`, `\{`, `\\` escapes. Lokate styles stay as
+`<style=name>` rather than expanding to colors, `<sprite name=X>` becomes
+`<icon=X/>`, `<br>` becomes a newline, `<uppercase>` and `<lowercase>` are
+applied to the text, and literal `<`, `{` and `\` in prose are escaped.
+References resolve as for Unity, and `[[directive]]` text passes through.
+
+`lokate validate` adds one error per bad cell in this mode, with the table,
+key and language: `gabkit_unsupported_tag`, `gabkit_unbalanced_tag`,
+`gabkit_unknown_style`, `gabkit_argument_index` (above `{9}`),
+`gabkit_unescaped_character` (a `{name}` or an unclosed `<` that needs `\{` or
+`\<`) and `gabkit_invalid_tag` (a bad color, size or name). Style definitions
+GabKit cannot carry are warnings (`gabkit_style_*`). `generate --check`
+reports drift in the GabKit files too. `example/gabkit-demo` covers styles,
+sprites, dynamic entries, links, missing translations and escapes, and its
+`gabkit/` folder is the golden output.
 
 ## Desktop App
 

@@ -1,0 +1,12 @@
+{
+  "hot": {
+    "color": "#ff6a3d",
+    "style": "bold"
+  },
+  "info": {
+    "color": "#40800c",
+    "style": "bold,italic",
+    "size": "90%"
+  },
+  "plain": {}
+}

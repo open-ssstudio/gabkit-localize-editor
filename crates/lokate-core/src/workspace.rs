@@ -51,7 +51,24 @@ pub struct FileMetadata {
 pub struct LocDocument {
     #[serde(default = "default_dynamic_analyzer")]
     pub dynamic_analyzer: String,
+    /// Opt-in GabKit output, for example `"gabkit": { "output": "gabkit" }`.
+    #[serde(default)]
+    pub gabkit: Option<GabkitConfig>,
     pub tables: Vec<FileMetadata>,
+}
+
+pub const DEFAULT_GABKIT_OUTPUT: &str = "gabkit";
+
+/// Presence of this object in `loc.json` turns GabKit output mode on for the workspace.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct GabkitConfig {
+    /// Output directory relative to the workspace root.
+    #[serde(default = "default_gabkit_output")]
+    pub output: String,
+}
+
+fn default_gabkit_output() -> String {
+    DEFAULT_GABKIT_OUTPUT.to_string()
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -67,6 +84,7 @@ pub fn parse_loc_document(data: &[u8]) -> Result<LocDocument> {
         LocDocumentFormat::Canonical(document) => document,
         LocDocumentFormat::Legacy(tables) => LocDocument {
             dynamic_analyzer: default_dynamic_analyzer(),
+            gabkit: None,
             tables,
         },
     })
@@ -109,6 +127,8 @@ pub struct Workspace {
     pub source_language: String,
     #[serde(default = "default_dynamic_analyzer")]
     pub dynamic_analyzer: String,
+    #[serde(default)]
+    pub gabkit: Option<GabkitConfig>,
     pub locs: Vec<FileMetadata>,
     pub refs: Vec<FileMetadata>,
     pub styles: BTreeMap<String, StyleEntry>,
@@ -204,6 +224,7 @@ impl Workspace {
         let source_language = languages[0].clone();
         let loc_document = parse_loc_document(&fs::read(root.join("loc.json"))?)?;
         let dynamic_analyzer = loc_document.dynamic_analyzer;
+        let gabkit = loc_document.gabkit;
         let locs = loc_document.tables;
         let refs: Vec<FileMetadata> = read_json(root.join("ref.json"))?;
         let styles = read_styles(root.join("style.json"))?;
@@ -246,6 +267,7 @@ impl Workspace {
             languages,
             source_language,
             dynamic_analyzer,
+            gabkit,
             locs,
             refs,
             styles,
@@ -1575,6 +1597,7 @@ mod tests {
             languages: languages.clone(),
             source_language: "English(en)".to_string(),
             dynamic_analyzer: DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),

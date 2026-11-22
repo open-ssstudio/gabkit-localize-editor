@@ -291,6 +291,12 @@ The root `dynamicAnalyzer` field is optional and must be a non-empty safe
 analyzer assembly name without path separators. It controls the one dynamic
 artifact for the entire workspace.
 
+The root `gabkit` object is optional. `"gabkit": { "output": "gabkit" }` turns on
+GabKit output mode: Generate also writes GabKit rich-text tables, a dynamic
+schema, link manifests, `languages.json` and `styles.json` into that directory
+(default `gabkit`), and Validate checks every cell against GabKit's rich-text
+rules. The Unity outputs are unchanged. See "GabKit Output Mode" in the README.
+
 `linkable.type` is the project-defined target category. A resolved target always
 uses its CSV row `Key`; the `Id` column does not affect normalized links.
 

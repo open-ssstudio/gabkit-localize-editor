@@ -690,6 +690,7 @@ mod tests {
             languages: Vec::new(),
             source_language: String::new(),
             dynamic_analyzer: crate::DEFAULT_DYNAMIC_ANALYZER.to_string(),
+            gabkit: None,
             locs: Vec::new(),
             refs: Vec::new(),
             styles: BTreeMap::new(),

@@ -1,0 +1,13 @@
+Key,en,vi-VN,fr
+title,Hero <style=hot>Guild</style>,<style=hot>Hội</style> anh hùng,<style=hot>Guilde</style> des héros
+deal_damage,Deal {0} damage in {1} times.,Gây {0} sát thương trong {1} lần.,Infligez {0} dégâts en {1} fois.
+shout,LEVEL UP! <icon=icon_gold/>,LÊN CẤP! <icon=icon_gold/>,NIVEAU SUPÉRIEUR ! <icon=icon_gold/>
+quiet,shh now,im nào,chut maintenant
+two_lines,"First line
+Second line","Dòng một
+Dòng hai","Première ligne
+Deuxième ligne"
+fine_print,Keep {0} HP \< 50 \\ safe,Giữ {0} HP \< 50 \\ an toàn,Gardez {0} PV \< 50 \\ sûr
+directive,[[prediction:slot]] Tap <b>here</b>,[[prediction:slot]] Chạm <b>vào đây</b>,[[prediction:slot]] Touchez <b>ici</b>
+untranslated,Not translated yet,,Pas encore traduit
+blank,\e,\e,\e
