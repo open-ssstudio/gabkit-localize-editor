@@ -33,4 +33,4 @@
 - [x] 6.2 `npm run build` in `crates/lokate-desktop`.
 - [x] 6.3 `openspec validate gabkit-only --strict`.
 - [x] 6.4 Generate the 6p10 workspace and bake it with `loc-bake`.
-- [ ] 6.5 `cargo check -p lokate-desktop` (needs GTK development packages; not available on the authoring machine).
+- [x] 6.5 `cargo check -p lokate-desktop` (passes once the GTK and WebKitGTK development packages are installed; the app icon is now RGBA, which Tauri requires).
